@@ -64,11 +64,17 @@ class CardiovascularAppScopeTests(unittest.TestCase):
         additional = json.loads(
             (ROOT / 'data' / 'additionalExposure.json').read_text(encoding='utf-8')
         )
+        additional_v2 = json.loads(
+            (ROOT / 'data' / 'additionalExposureV2.json').read_text(encoding='utf-8')
+        )
         returned = self.client.get('/api/exposures').get_json()
 
-        expected = {name.casefold() for name in [*synonyms, *additional]}
+        expected = {
+            name.casefold()
+            for name in [*synonyms, *additional, *additional_v2]
+        }
         self.assertEqual({name.casefold() for name in returned}, expected)
-        self.assertEqual(len(returned), 417)
+        self.assertEqual(len(returned), 446)
 
     def test_aliases_resolve_but_subcategories_and_other_outcomes_are_rejected(self):
         self.assertEqual(

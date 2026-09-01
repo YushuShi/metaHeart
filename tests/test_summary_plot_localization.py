@@ -55,10 +55,11 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             self.assertTrue(category_label("Other", locale))
             self.assertTrue(exposure_label(REPO_ROOT, "vitamin_d", locale))
 
-    def test_both_exposure_catalogues_resolve_to_reviewed_english_names(self):
+    def test_all_exposure_catalogues_resolve_to_reviewed_english_names(self):
         for relative_path in (
             Path("data") / "synonyms_cache.json",
             Path("data") / "additionalExposure.json",
+            Path("data") / "additionalExposureV2.json",
         ):
             catalog = json.loads((REPO_ROOT / relative_path).read_text(encoding="utf-8"))
             for canonical_name in catalog:

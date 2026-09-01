@@ -1267,7 +1267,7 @@ def get_diseases():
 
 @app.route('/api/synonyms')
 def get_synonyms():
-    """Return current and additional reviewed vocabulary for UI synonym hints."""
+    """Return current and both additional vocabularies for UI synonym hints."""
     raw_synonyms = load_json(os.path.join(DATA_DIR, 'synonyms_cache.json'), {})
     synonyms = {}
     if isinstance(raw_synonyms, dict):
@@ -1279,8 +1279,10 @@ def get_synonyms():
                 if isinstance(value, list):
                     normalized[field] = ', '.join(map(str, value))
             synonyms[str(name)] = normalized
-    additional = load_json(os.path.join(DATA_DIR, 'additionalExposure.json'), {})
-    if isinstance(additional, dict):
+    for filename in ('additionalExposure.json', 'additionalExposureV2.json'):
+        additional = load_json(os.path.join(DATA_DIR, filename), {})
+        if not isinstance(additional, dict):
+            continue
         for name, raw in additional.items():
             entry = raw if isinstance(raw, dict) else {'core': raw}
             normalized = {}
@@ -1302,12 +1304,14 @@ def get_synonyms():
 
 @app.route('/api/exposures')
 def get_exposures():
-    """Return the collision-checked union used by the final exposure UI."""
+    """Return the collision-deduped three-catalog union used by the UI."""
     current = load_json(os.path.join(STATIC_DIR, 'exposures.json'), [])
-    additional = load_json(os.path.join(DATA_DIR, 'additionalExposure.json'), {})
     values = [str(value) for value in current] if isinstance(current, list) else []
-    if isinstance(additional, dict):
-        seen = {value.casefold() for value in values}
+    seen = {value.casefold() for value in values}
+    for filename in ('additionalExposure.json', 'additionalExposureV2.json'):
+        additional = load_json(os.path.join(DATA_DIR, filename), {})
+        if not isinstance(additional, dict):
+            continue
         for name in additional:
             canonical = str(name)
             if canonical.casefold() not in seen:

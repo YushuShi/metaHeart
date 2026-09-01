@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "revision_date": "2026-08-29",
-  "exposure_hierarchy_sha256": "531c09da501dc50a74d68fa1055458d318cc761449793315ff091e64771d180d",
+  "ui_only_catalog_files": [
+    "data/additionalExposureV2.json"
+  ],
+  "exposure_hierarchy_sha256": "937a557a97201c4bffba8754b19068d421a2c14170bea3fa37a93e6717f75f65",
   "sets": {
     "alias_expanded_existing": [
       "Flaxseed",
@@ -12,6 +15,7 @@
       "Vitamin B2",
       "Vitamin B3",
       "Vitamin B5",
+      "Vitamin B6",
       "Vitamin B7"
     ],
     "alias_narrowed_or_reclassified": [
@@ -20,6 +24,7 @@
       "Tomato"
     ],
     "new_in_modified_synonyms": [
+      "Pyridoxal 5′-phosphate (PLP)",
       "Vitamin K1",
       "Vitamin K2",
       "Vitamin K3"
@@ -64,6 +69,6 @@
       "reason": "Nicotinamide riboside participates in vitamin B3/NAD+ metabolism but its evidence must remain separate from Vitamin B3, NAD+, NADH, NMN, and NMNH exposures."
     }
   ],
-  "additional_catalog_rule": "Search every entry in additionalExposure.json once using its canonical search vocabulary; guarded terms remain guarded.",
+  "additional_catalog_rule": "Search every entry in additionalExposure.json once using its canonical search vocabulary; guarded terms remain guarded. By user instruction, data/additionalExposureV2.json is UI/cost-only in MetaHeart and is excluded from PubMed discovery and LLM screening.",
   "third_round_gate": "INCLUDE and PMCID and (JBI Fair or required quantitative field missing/invalid after Wald or exposure classification ambiguous)"
 }

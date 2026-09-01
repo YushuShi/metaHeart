@@ -286,9 +286,10 @@ def _canonical_exposure_labels(repo_root: str) -> dict[str, str]:
 
     MetaHeart caches use filesystem-safe slugs while the exposure catalogues
     retain clinically meaningful capitalization, punctuation, and acronyms.
-    Loading all three catalogue sources also means that an exposure can appear
-    in either ``synonyms_cache.json`` or ``additionalExposure.json`` without
-    requiring a duplicate browser-translation entry.
+    Loading every catalogue source also means that an exposure can appear in
+    ``synonyms_cache.json``, ``additionalExposure.json``, or
+    ``additionalExposureV2.json`` without requiring a duplicate browser
+    translation entry.
     """
 
     root = Path(repo_root)
@@ -306,6 +307,7 @@ def _canonical_exposure_labels(repo_root: str) -> dict[str, str]:
     for relative_path in (
         Path("data") / "synonyms_cache.json",
         Path("data") / "additionalExposure.json",
+        Path("data") / "additionalExposureV2.json",
     ):
         path = root / relative_path
         if not path.is_file():

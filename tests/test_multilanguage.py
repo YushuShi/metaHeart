@@ -70,6 +70,20 @@ class MultiLanguagePageTests(unittest.TestCase):
                         f'{source}: {token}',
                     )
 
+    def test_v2_diet_catalog_has_complete_unambiguous_localizations(self):
+        catalog = json.loads((ROOT / 'static' / 'i18n-translations.json').read_text())
+        v2 = json.loads((ROOT / 'data' / 'additionalExposureV2.json').read_text())
+        locales = {'zh-CN', 'zh-TW', 'nl', 'ko'}
+
+        self.assertEqual(len(v2), 29)
+        self.assertFalse(set(v2) - set(catalog))
+        for exposure in v2:
+            self.assertEqual(set(catalog[exposure]), locales, exposure)
+            self.assertTrue(all(catalog[exposure][locale].strip() for locale in locales))
+        for locale in locales:
+            labels = [catalog[exposure][locale] for exposure in v2]
+            self.assertEqual(len(labels), len(set(labels)), locale)
+
     def test_selector_options_and_requested_chinese_terms_are_translated(self):
         catalog = json.loads((ROOT / 'static' / 'i18n-translations.json').read_text())
         exposures = json.loads((ROOT / 'static' / 'exposures.json').read_text())

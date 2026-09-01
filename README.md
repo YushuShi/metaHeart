@@ -26,7 +26,9 @@ Monthly discovery uses an endpoint-specific PubMed query for every registry
 row. An import-time invariant prevents the query keys and CSV registry from
 drifting apart. The default `combined` exposure catalog is the collision-checked
 union of `static/exposures.json` and `data/additionalExposure.json`; it currently
-contains 417 exposures.
+contains 417 exposures. The 29-entry V2 diet-pattern catalog brings the UI/cost
+union to 446 exposures, but is intentionally excluded from MetaHeart PubMed
+discovery and LLM screening.
 
 ## Effect-measure harmonization
 

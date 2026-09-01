@@ -81,7 +81,7 @@ def estimated_cost_usd(usage: dict[str, Any], model: Any = None) -> float:
 
 
 def configured_exposures(repo_root: Path) -> list[str]:
-    """Return the union of the primary and additional exposure catalogs."""
+    """Return the union of the primary and both additional catalogs."""
     primary = load_json(repo_root / "static" / "exposures.json", [])
     if not isinstance(primary, list):
         primary = []
@@ -97,18 +97,18 @@ def configured_exposures(repo_root: Path) -> list[str]:
 
 
 def additional_configured_exposures(repo_root: Path) -> list[str]:
-    """Return the atomic catalog recorded in data/additionalExposure.json."""
-    values = load_json(repo_root / "data" / "additionalExposure.json", {})
-    if isinstance(values, dict):
-        names = values
-    elif isinstance(values, list):
-        names = {
-            str(item.get("exposure") or item.get("name") or "").strip()
-            for item in values
-            if isinstance(item, dict)
-        }
-    else:
-        names = set()
+    """Return atomics from additionalExposure.json and additionalExposureV2.json."""
+    names: set[str] = set()
+    for filename in ("additionalExposure.json", "additionalExposureV2.json"):
+        values = load_json(repo_root / "data" / filename, {})
+        if isinstance(values, dict):
+            names.update(str(value).strip() for value in values)
+        elif isinstance(values, list):
+            names.update(
+                str(item.get("exposure") or item.get("name") or "").strip()
+                for item in values
+                if isinstance(item, dict)
+            )
     return sorted(
         {str(value).strip() for value in names if str(value).strip()},
         key=str.casefold,
