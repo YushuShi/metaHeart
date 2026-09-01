@@ -1,0 +1,412 @@
+import inspect
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+import app as web_app
+from effect_measure import load_disease_registry
+from scripts import build_summary_plots
+from scripts.plot_localization import (
+    category_label,
+    disease_label,
+    exposure_label,
+    supported_languages,
+    text as plot_text,
+    validate_localizations,
+)
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CARDIOVASCULAR_DISEASES = tuple(
+    str(record["canonical_name"]) for record in load_disease_registry()
+)
+
+
+class SummaryPlotLocalizationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inventory = build_summary_plots.inventory(REPO_ROOT / "Cached_results")
+        cls.exposures = {
+            exposure for caches in cls.inventory.values() for _, exposure in caches
+        }
+
+    def test_all_nine_cardiovascular_disease_labels_are_localized(self):
+        self.assertEqual(len(CARDIOVASCULAR_DISEASES), 9)
+        for disease in CARDIOVASCULAR_DISEASES:
+            for locale in supported_languages(REPO_ROOT):
+                with self.subTest(disease=disease, locale=locale):
+                    self.assertTrue(disease_label(disease, locale))
+
+    def test_every_visible_plot_value_has_a_translation_or_safe_fallback(self):
+        categories = {
+            build_summary_plots.exposure_category(exposure)
+            for exposure in self.exposures
+        }
+        validate_localizations(
+            REPO_ROOT,
+            exposures=self.exposures,
+            diseases=CARDIOVASCULAR_DISEASES,
+            categories=categories,
+        )
+        for locale in supported_languages(REPO_ROOT):
+            self.assertTrue(plot_text("effect_size", locale))
+            self.assertTrue(category_label("Other", locale))
+            self.assertTrue(exposure_label(REPO_ROOT, "vitamin_d", locale))
+
+    def test_both_exposure_catalogues_resolve_to_reviewed_english_names(self):
+        for relative_path in (
+            Path("data") / "synonyms_cache.json",
+            Path("data") / "additionalExposure.json",
+        ):
+            catalog = json.loads((REPO_ROOT / relative_path).read_text(encoding="utf-8"))
+            for canonical_name in catalog:
+                slug = build_summary_plots.safe_component(canonical_name)
+                with self.subTest(catalog=str(relative_path), exposure=canonical_name):
+                    self.assertEqual(
+                        exposure_label(REPO_ROOT, slug, "en"), canonical_name
+                    )
+
+    def test_untranslated_additional_exposure_uses_canonical_english_fallback(self):
+        additional = json.loads(
+            (REPO_ROOT / "data" / "additionalExposure.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        translations = json.loads(
+            (REPO_ROOT / "static" / "i18n-translations.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        canonical_name = next(name for name in additional if name not in translations)
+        slug = build_summary_plots.safe_component(canonical_name)
+        for locale in set(supported_languages(REPO_ROOT)) - {"en"}:
+            with self.subTest(exposure=canonical_name, locale=locale):
+                self.assertEqual(
+                    exposure_label(REPO_ROOT, slug, locale), canonical_name
+                )
+
+    def test_inventory_accepts_disease_and_legacy_cancer_fields(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            cache_root = Path(temporary)
+            fixtures = (
+                ("alpha", "pad_incidence_true_all.json", "disease", "PAD"),
+                ("beta", "stroke_incidence_true_all.json", "cancer", "Stroke"),
+            )
+            for exposure, filename, field, disease in fixtures:
+                path = cache_root / exposure / filename
+                path.parent.mkdir(parents=True)
+                path.write_text(
+                    json.dumps({field: disease, "studies": [{"Study": "Example"}]}),
+                    encoding="utf-8",
+                )
+
+            result = build_summary_plots.inventory(cache_root)
+
+        self.assertEqual(
+            set(result), {"Peripheral artery disease", "Stroke"}
+        )
+        self.assertEqual(result["Peripheral artery disease"][0][1], "alpha")
+        self.assertEqual(result["Stroke"][0][1], "beta")
+
+    def test_inventory_omits_zero_inclusion_authoritative_caches(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            cache_path = (
+                Path(temporary)
+                / "new_atomic_exposure"
+                / "stroke_incidence_true_all.json"
+            )
+            cache_path.parent.mkdir(parents=True)
+            cache_path.write_text(
+                json.dumps(
+                    {
+                        "disease": "Stroke",
+                        "studies": [],
+                        "revision_updates": [
+                            {"mode": "all_history_authoritative"}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(build_summary_plots.inventory(Path(temporary)), {})
+
+    def test_empty_repository_build_writes_an_empty_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            plot_root = root / "Plot"
+            manifest = build_summary_plots.build(
+                root / "Cached_results", plot_root, languages=("en",)
+            )
+            saved = json.loads(
+                (plot_root / "summary_manifest.json").read_text(encoding="utf-8")
+            )
+
+        self.assertEqual(manifest["scopes"], {})
+        self.assertEqual(saved["scopes"], {})
+        self.assertEqual(saved["languages"], ["en"])
+
+    def test_build_keeps_multiple_disease_scopes_in_one_manifest(self):
+        def summary_row(_path, _disease, exposure, _dietary):
+            pooled = 0.9 if exposure == "vitamin_d" else 1.1
+            return {
+                "Exposure": exposure,
+                "number studies": 3,
+                "Pooled RR": pooled,
+                "lower CI RR": pooled - 0.1,
+                "upper CI RR": pooled + 0.1,
+                "lower PI RR": pooled - 0.2,
+                "upper PI RR": pooled + 0.2,
+                "I^2 (%)": 20.0,
+                "eggers p-value": 0.2,
+                "total N": 1000,
+                "total Cases": 100,
+                "category": build_summary_plots.exposure_category(exposure),
+            }
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for exposure, disease in (
+                ("vitamin_d", "Coronary heart disease"),
+                ("lycopene", "Stroke"),
+            ):
+                path = root / "Cached_results" / exposure / (
+                    f"{build_summary_plots.safe_component(disease)}_incidence_true_all.json"
+                )
+                path.parent.mkdir(parents=True)
+                path.write_text(
+                    json.dumps({"disease": disease, "studies": [{"Study": "Example"}]}),
+                    encoding="utf-8",
+                )
+
+            with (
+                patch.object(build_summary_plots, "summarize_cache", side_effect=summary_row),
+                patch.object(build_summary_plots, "workbook"),
+                patch.object(build_summary_plots, "forest_plot", return_value=1),
+                patch.object(build_summary_plots, "heterogeneity_plot", return_value=1),
+            ):
+                manifest = build_summary_plots.build(
+                    root / "Cached_results", root / "Plot", languages=("en",)
+                )
+
+        self.assertEqual(
+            set(manifest["scopes"]), {"coronary_heart_disease", "stroke"}
+        )
+        for scope in manifest["scopes"].values():
+            self.assertEqual(scope["workbooks"]["combined"]["exposure_count"], 1)
+            self.assertTrue(all(plot["available"] for plot in scope["plots"].values()))
+
+    def test_vitamin_k_children_share_the_vitamin_summary_group(self):
+        expected = {"vitamin_k", "vitamin_k1", "vitamin_k2", "vitamin_k3"}
+        self.assertTrue(
+            expected <= build_summary_plots.CATEGORY_MEMBERS["Vitamins A, C, D, E, K"]
+        )
+
+    def test_new_exposure_subtypes_use_specific_summary_groups(self):
+        expected = {
+            "zeaxanthin": "Carotenoids",
+            "alpha_linolenic_acid": "Fatty Acids & Lipids",
+            "docosahexaenoic_acid": "Fatty Acids & Lipids",
+            "eicosapentaenoic_acid": "Fatty Acids & Lipids",
+            "monounsaturated_fat_mufa": "Fatty Acids & Lipids",
+            "polyunsaturated_fat_pufa": "Fatty Acids & Lipids",
+            "genistein": "Phytoestrogens",
+            "ginkgo_biloba": "Herbal & Botanical",
+            "animal_protein_intake": "Metabolites & Amino Acids",
+            "l_tyrosine": "Metabolites & Amino Acids",
+            "l_valine": "Metabolites & Amino Acids",
+        }
+        self.assertEqual(
+            {slug: build_summary_plots.exposure_category(slug) for slug in expected},
+            expected,
+        )
+
+    def test_heterogeneity_plot_uses_direct_colored_exposure_labels(self):
+        source = inspect.getsource(build_summary_plots.heterogeneity_plot)
+        self.assertIn("ax.annotate", source)
+        self.assertIn("exposure_label", source)
+        self.assertIn('color=label["color"]', source)
+        self.assertIn('textcoords="offset points"', source)
+        self.assertIn("_place_close_labels", source)
+        self.assertNotIn("arrowprops", source)
+        self.assertNotIn('textcoords="axes fraction"', source)
+
+    def test_zero_heterogeneity_estimates_remain_in_diagnostic_plot(self):
+        rows = [
+            {
+                "Exposure": "lycopene",
+                "number studies": 3,
+                "Pooled RR": 0.9,
+                "I^2 (%)": 0.0,
+                "category": "Carotenoids",
+            },
+            {
+                "Exposure": "vitamin_d",
+                "number studies": 4,
+                "Pooled RR": 1.1,
+                "I^2 (%)": 0.0,
+                "category": "Vitamins A, C, D, E, K",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "zero-heterogeneity.pdf"
+            count = build_summary_plots.heterogeneity_plot(
+                output, rows, "Stroke", "effect"
+            )
+            self.assertEqual(count, 2)
+            self.assertTrue(output.is_file())
+
+    def test_close_label_placement_retains_collision_avoidance(self):
+        source = inspect.getsource(build_summary_plots._place_close_labels)
+        self.assertIn("overlap_area", source)
+        self.assertIn("marker_hits", source)
+        candidates = build_summary_plots._close_label_candidates(
+            (100.0, 100.0), 60.0, 12.0, 81.0, 100.0
+        )
+        self.assertGreater(len(candidates), 16)
+        self.assertLess(min(candidate[5] for candidate in candidates), 10.0)
+
+    def test_forest_marks_intervals_that_continue_beyond_the_axis(self):
+        axis = Mock()
+        truncated = build_summary_plots._draw_bounded_interval(
+            axis,
+            0.01,
+            50.0,
+            1.0,
+            0.05,
+            20.0,
+            color="#123456",
+            linewidth=1.5,
+        )
+        self.assertTrue(truncated)
+        self.assertEqual(axis.plot.call_args.args[0], [0.05, 20.0])
+        self.assertEqual(
+            {call.kwargs["marker"] for call in axis.scatter.call_args_list},
+            {"<", ">"},
+        )
+
+    def test_log_ticks_use_plain_numbers_for_cjk_font_compatibility(self):
+        self.assertEqual(build_summary_plots._plain_log_tick(0.1, 0), "0.1")
+        self.assertEqual(build_summary_plots._plain_log_tick(1.0, 0), "1")
+
+    def test_summary_page_is_graceful_without_a_built_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            web_app,
+            "SUMMARY_MANIFEST_FILE",
+            str(Path(temporary) / "missing-summary-manifest.json"),
+        ):
+            client = web_app.app.test_client()
+            response = client.get("/summary")
+            response_data = response.data
+            status_code = response.status_code
+            response.close()
+
+        self.assertEqual(status_code, 200)
+        self.assertIn(b"Summary plots are not available yet", response_data)
+        self.assertIn(b"MetaHeart", response_data)
+        self.assertIn(b"Total cardiovascular disease (CVD)", response_data)
+
+    def test_summary_route_serves_declared_localized_pdf(self):
+        filename = "forest_protective_stroke.pdf"
+        with tempfile.TemporaryDirectory() as temporary:
+            plot_root = Path(temporary) / "Plot"
+            localized = plot_root / "locales" / "zh-CN" / filename
+            localized.parent.mkdir(parents=True)
+            (plot_root / filename).write_bytes(b"english-pdf")
+            localized.write_bytes(b"chinese-pdf")
+            manifest_path = plot_root / "summary_manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "scopes": {
+                            "stroke": {
+                                "plots": {
+                                    "forest-protective": {
+                                        "available": True,
+                                        "filename": filename,
+                                        "locales": {
+                                            "en": filename,
+                                            "zh-CN": f"locales/zh-CN/{filename}",
+                                        },
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with (
+                patch.object(web_app, "PLOT_DIR", str(plot_root)),
+                patch.object(web_app, "SUMMARY_MANIFEST_FILE", str(manifest_path)),
+            ):
+                client = web_app.app.test_client()
+                response = client.get(
+                    "/summary/plots/stroke/forest-protective?lang=zh-CN"
+                )
+                response_data = response.data
+                status_code = response.status_code
+                cache_control = response.headers["Cache-Control"]
+                response.close()
+
+        self.assertEqual(status_code, 200)
+        self.assertEqual(response_data, b"chinese-pdf")
+        self.assertIn("no-store", cache_control)
+
+    def test_ui_and_plot_builder_support_the_same_languages(self):
+        self.assertEqual(
+            web_app.SUMMARY_PLOT_LANGUAGES,
+            set(supported_languages(REPO_ROOT)) - {"en"},
+        )
+
+    def test_summary_markup_is_metaheart_and_disease_agnostic(self):
+        page = (REPO_ROOT / "templates" / "summary.html").read_text(encoding="utf-8")
+        javascript = (REPO_ROOT / "static" / "i18n.js").read_text(encoding="utf-8")
+        self.assertIn("MetaHeart", page)
+        self.assertIn("selected_scope_label", page)
+        self.assertIn('name="disease"', page)
+        self.assertIn("data-localized-plot", page)
+        self.assertIn("updateLocalizedPlotUrls", javascript)
+        self.assertIn("plot_reload", javascript)
+        self.assertNotIn("MetaVir", page)
+        self.assertNotIn("Prostate", page)
+
+    def test_summary_figure_ui_text_is_translated_in_every_locale(self):
+        catalog = json.loads(
+            (REPO_ROOT / "static" / "i18n-translations.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        locales = set(supported_languages(REPO_ROOT)) - {"en"}
+        for source in (
+            "Effect size vs heterogeneity",
+            "Egger's test vs heterogeneity",
+            "Open full-size plot ↗",
+            "PDF preview is unavailable.",
+        ):
+            self.assertEqual(set(catalog[source]), locales)
+            self.assertTrue(all(catalog[source].values()))
+
+    def test_summary_selector_and_metaheart_copy_are_translated(self):
+        catalog = json.loads(
+            (REPO_ROOT / "static" / "i18n-translations.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        locales = set(supported_languages(REPO_ROOT)) - {"en"}
+        sources = CARDIOVASCULAR_DISEASES + (
+            "Evidence Summary | MetaHeart",
+            "Compare pooled incidence estimates across exposure categories.",
+            "View summary",
+            "All eligible exposure evidence",
+            "Random-effects estimates grouped by exposure category.",
+        )
+        for source in sources:
+            with self.subTest(source=source):
+                self.assertEqual(set(catalog[source]), locales)
+                self.assertTrue(all(catalog[source].values()))
+
+
+if __name__ == "__main__":
+    unittest.main()
