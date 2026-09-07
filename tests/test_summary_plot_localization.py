@@ -22,6 +22,24 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CARDIOVASCULAR_DISEASES = tuple(
     str(record["canonical_name"]) for record in load_disease_registry()
 )
+EXPECTED_CARDIOVASCULAR_DISEASES = (
+    "Cardiovascular disease",
+    "Atherosclerotic cardiovascular disease",
+    "Coronary heart disease",
+    "Myocardial infarction",
+    "Non-ST elevation myocardial infarction",
+    "ST-elevation myocardial infarction",
+    "Stroke",
+    "Ischemic stroke",
+    "Hemorrhagic stroke",
+    "Heart failure",
+    "Heart failure with reduced ejection fraction",
+    "Heart failure with preserved ejection fraction",
+    "Atrial fibrillation",
+    "Peripheral artery disease",
+    "Aortic stenosis",
+    "Venous thromboembolism",
+)
 
 
 class SummaryPlotLocalizationTests(unittest.TestCase):
@@ -32,8 +50,8 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             exposure for caches in cls.inventory.values() for _, exposure in caches
         }
 
-    def test_all_nine_cardiovascular_disease_labels_are_localized(self):
-        self.assertEqual(len(CARDIOVASCULAR_DISEASES), 9)
+    def test_all_sixteen_cardiovascular_disease_labels_are_localized(self):
+        self.assertEqual(CARDIOVASCULAR_DISEASES, EXPECTED_CARDIOVASCULAR_DISEASES)
         for disease in CARDIOVASCULAR_DISEASES:
             for locale in supported_languages(REPO_ROOT):
                 with self.subTest(disease=disease, locale=locale):
@@ -132,6 +150,59 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(build_summary_plots.inventory(Path(temporary)), {})
+
+    def test_summary_totals_use_the_same_direct_only_pooling_frame(self):
+        studies = [
+            {
+                "Study": "Direct CHD estimate",
+                "PMID": "1",
+                "Effect ID": "direct-chd",
+                "Direct Disease": "Coronary heart disease",
+                "Displayed Disease": "Coronary heart disease",
+                "Disease Hierarchy Inherited": False,
+                "pool_in_parent_meta_analysis": True,
+                "pool_in_disease_parent_meta_analysis": True,
+                "pool_in_exposure_parent_meta_analysis": True,
+                "Effect Type": "RR",
+                "Effect Size": 1.2,
+                "Lower CI": 1.1,
+                "Upper CI": 1.3,
+                "Cases": 100,
+                "Sample Size": 1000,
+                "Quality Score": "Good",
+            },
+            {
+                "Study": "Inherited MI estimate",
+                "PMID": "2",
+                "Effect ID": "inherited-mi",
+                "Direct Disease": "Myocardial infarction",
+                "Displayed Disease": "Coronary heart disease",
+                "Disease Hierarchy Inherited": True,
+                "pool_in_parent_meta_analysis": False,
+                "pool_in_disease_parent_meta_analysis": False,
+                "pool_in_exposure_parent_meta_analysis": True,
+                "Effect Type": "RR",
+                "Effect Size": 3.0,
+                "Lower CI": 2.5,
+                "Upper CI": 3.5,
+                "Cases": 200,
+                "Sample Size": 2000,
+                "Quality Score": "Good",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "cache.json"
+            path.write_text(json.dumps({"studies": studies}), encoding="utf-8")
+            row = build_summary_plots.summarize_cache(
+                path, "Coronary heart disease", "vitamin_d", dietary=False
+            )
+
+        self.assertEqual(row["number studies"], 1)
+        self.assertEqual(row["total N"], 1000)
+        self.assertEqual(row["total Cases"], 100)
+        self.assertEqual(row["evidence records"], 2)
+        self.assertEqual(row["unique articles"], 2)
+        self.assertEqual(row["inherited endpoint records"], 1)
 
     def test_empty_repository_build_writes_an_empty_manifest(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -306,7 +377,7 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
         self.assertEqual(status_code, 200)
         self.assertIn(b"Summary plots are not available yet", response_data)
         self.assertIn(b"MetaHeart", response_data)
-        self.assertIn(b"Total cardiovascular disease (CVD)", response_data)
+        self.assertIn(b"Cardiovascular disease", response_data)
 
     def test_summary_route_serves_declared_localized_pdf(self):
         filename = "forest_protective_stroke.pdf"

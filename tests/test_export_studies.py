@@ -28,6 +28,9 @@ class ExportStudiesTests(unittest.TestCase):
         self.assertIn("studyIdentifier(study, 'PMCID')", script)
         self.assertIn("demographicValue(study, ['Gender', 'gender', 'Sex', 'sex'])", script)
         self.assertIn("demographicValue(study, ['Ethnicity', 'ethnicity'])", script)
+        self.assertIn("study['Direct Disease']", script)
+        self.assertIn("study['Displayed Disease']", script)
+        self.assertIn("study['Disease Hierarchy Inherited']", script)
         self.assertIn("return value && value !== '-' ? value : 'NA';", script)
         self.assertNotIn("study.Ethnicity || study.ethnicity || 'Mixed'", script)
         self.assertIn('metaheart_extracted_studies', script)
@@ -39,7 +42,8 @@ class ExportStudiesTests(unittest.TestCase):
 
         for source in ('Export', 'No studies to export.', 'Row', 'Selected', 'Study',
                        'Effect Type', 'Effect Size', 'Sample Size', 'Quality Score',
-                       'Gender', 'Ethnicity', 'NA'):
+                       'Gender', 'Ethnicity', 'Direct Disease', 'Displayed Disease',
+                       'Disease Hierarchy Inherited', 'NA'):
             self.assertEqual(set(catalog[source]), {'zh-CN', 'zh-TW', 'nl', 'ko'})
         self.assertEqual(catalog['Export']['zh-CN'], '导出')
         self.assertEqual(catalog['Export']['zh-TW'], '匯出')

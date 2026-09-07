@@ -4,9 +4,13 @@ import pandas as pd
 
 from effect_measure import (
     DEFAULT_CARDIOVASCULAR_DISEASE,
+    baseline_risk_details,
     baseline_risk_for_disease,
     baseline_risk_from_percent,
     convert_ratio_to_rr,
+    disease_ancestors,
+    disease_descendants,
+    disease_hierarchy_digest,
     load_disease_registry,
     normalize_effect_type,
     resolve_disease,
@@ -17,14 +21,21 @@ from meta_analysis import add_estimated_cases_to_row, perform_meta_analysis
 class EffectMeasureConversionTests(unittest.TestCase):
     def test_registry_uses_reported_overall_or_equal_sex_weighting(self):
         expected = {
-            "Total cardiovascular disease (CVD)": 0.5795,
-            "Atherosclerotic cardiovascular disease (ASCVD)": 0.281,
+            "Cardiovascular disease": 0.5795,
+            "Atherosclerotic cardiovascular disease": 0.281,
             "Coronary heart disease": 0.4015,
-            "Myocardial infarction": 0.1392,
-            "Atrial fibrillation": 0.37,
-            "Heart failure": 0.2065,
-            "Stroke": 0.17785,
+            "Myocardial infarction": 0.15,
+            "Non-ST elevation myocardial infarction": 0.10,
+            "ST-elevation myocardial infarction": 0.05,
+            "Stroke": 0.249,
+            "Ischemic stroke": 0.183,
+            "Hemorrhagic stroke": 0.082,
+            "Heart failure": 0.2368,
+            "Heart failure with reduced ejection fraction": 0.114,
+            "Heart failure with preserved ejection fraction": 0.193,
+            "Atrial fibrillation": 0.277,
             "Peripheral artery disease": 0.20,
+            "Aortic stenosis": 0.0369,
             "Venous thromboembolism": 0.081,
         }
         self.assertEqual(DEFAULT_CARDIOVASCULAR_DISEASE, next(iter(expected)))
@@ -41,53 +52,169 @@ class EffectMeasureConversionTests(unittest.TestCase):
             for record in load_disease_registry()
         }
         self.assertEqual(
-            records["Atherosclerotic cardiovascular disease (ASCVD)"][
+            records["Atherosclerotic cardiovascular disease"][
                 "baseline_risk_basis"
             ],
             "reported_overall",
         )
         self.assertEqual(
             records["Stroke"]["baseline_risk_basis"],
-            "equal_weight_male_female",
+            "reported_overall",
         )
         self.assertEqual(
             records["Myocardial infarction"]["baseline_risk_basis"],
-            "equal_weight_male_female",
+            "reported_overall",
         )
-        self.assertEqual(
-            records["Myocardial infarction"]["source"],
+        self.assertIn(
             "https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+            records["Myocardial infarction"]["source"],
         )
         self.assertEqual(
             records["Peripheral artery disease"]["baseline_risk_basis"],
             "protocol_pad_override",
         )
+        self.assertEqual(
+            records["Aortic stenosis"]["baseline_risk_basis"],
+            "supplemental_overall_lifetime_prevalence",
+        )
+
+    def test_registry_preserves_all_reported_table_risks(self):
+        expected = {
+            "Cardiovascular disease": (None, 0.603, 0.556),
+            "Atherosclerotic cardiovascular disease": (0.281, 0.301, 0.265),
+            "Coronary heart disease": (None, 0.486, 0.317),
+            "Myocardial infarction": (0.15, 0.1624, 0.116),
+            "Non-ST elevation myocardial infarction": (0.10, None, None),
+            "ST-elevation myocardial infarction": (0.05, None, None),
+            "Stroke": (0.249, 0.247, 0.251),
+            "Ischemic stroke": (0.183, None, None),
+            "Hemorrhagic stroke": (0.082, None, None),
+            "Heart failure": (0.2368, 0.2525, 0.2255),
+            "Heart failure with reduced ejection fraction": (0.114, None, None),
+            "Heart failure with preserved ejection fraction": (0.193, None, None),
+            "Atrial fibrillation": (0.277, 0.299, 0.256),
+            "Peripheral artery disease": (0.116, 0.128, 0.105),
+            "Aortic stenosis": (None, 0.032, None),
+            "Venous thromboembolism": (0.081, 0.077, 0.084),
+        }
+        records = {
+            record["canonical_name"]: record for record in load_disease_registry()
+        }
+
+        self.assertEqual(set(records), set(expected))
+        for disease, reported in expected.items():
+            with self.subTest(disease=disease):
+                observed = (
+                    records[disease]["reported_overall_risk"],
+                    records[disease]["reported_male_risk"],
+                    records[disease]["reported_female_risk"],
+                )
+                for observed_value, expected_value in zip(observed, reported):
+                    if expected_value is None:
+                        self.assertIsNone(observed_value)
+                    else:
+                        self.assertAlmostEqual(observed_value, expected_value)
+
+    def test_gender_specific_then_overall_then_equal_weight_priority(self):
+        expected = {
+            ("Cardiovascular disease", "male"): (0.603, "reported_male"),
+            ("Cardiovascular disease", "female"): (0.556, "reported_female"),
+            ("Cardiovascular disease", "mixed"): (
+                0.5795,
+                "equal_weight_male_female",
+            ),
+            ("Coronary heart disease", "NA"): (
+                0.4015,
+                "equal_weight_male_female",
+            ),
+            ("Myocardial infarction", "men"): (0.1624, "reported_male"),
+            ("Myocardial infarction", "women"): (0.116, "reported_female"),
+            ("Myocardial infarction", "mixed"): (0.15, "reported_overall"),
+            ("Ischemic stroke", "female"): (0.183, "reported_overall"),
+            ("Aortic stenosis", "male"): (0.032, "reported_male"),
+            ("Aortic stenosis", "female"): (
+                0.0369,
+                "supplemental_overall_lifetime_prevalence",
+            ),
+            ("Aortic stenosis", "mixed"): (
+                0.0369,
+                "supplemental_overall_lifetime_prevalence",
+            ),
+        }
+        for (disease, gender), (risk, basis) in expected.items():
+            with self.subTest(disease=disease, gender=gender):
+                details = baseline_risk_details(disease, gender)
+                self.assertAlmostEqual(details["risk"], risk)
+                self.assertEqual(details["basis"], basis)
+
+        for gender in ("male", "female", "mixed", "NA"):
+            with self.subTest(disease="PAD", gender=gender):
+                details = baseline_risk_details("PAD", gender)
+                self.assertEqual(details["risk"], 0.20)
+                self.assertEqual(details["basis"], "protocol_pad_override")
+
+    def test_registry_hierarchy_is_resolved_and_digestible(self):
+        records = list(load_disease_registry())
+        names = {record["canonical_name"] for record in records}
+        self.assertTrue(
+            all(
+                not record["parent_disease"] or record["parent_disease"] in names
+                for record in records
+            )
+        )
+        self.assertEqual(
+            disease_ancestors("NSTEMI"),
+            (
+                "Myocardial infarction",
+                "Coronary heart disease",
+                "Cardiovascular disease",
+            ),
+        )
+        self.assertNotIn(
+            "Atherosclerotic cardiovascular disease",
+            disease_ancestors("Myocardial infarction"),
+        )
+        self.assertEqual(
+            len(disease_descendants("Cardiovascular disease")), 15
+        )
+        self.assertEqual(
+            resolve_disease("Aortic stenosis")["parent_disease"],
+            "Cardiovascular disease",
+        )
+        self.assertRegex(disease_hierarchy_digest(), r"^[0-9a-f]{64}$")
 
     def test_common_disease_aliases_resolve_without_fuzzy_matching(self):
         expected_aliases = {
-            "CVD": 0.5795,
-            "cardiovascular disease": 0.5795,
-            "ASCVD": 0.281,
-            "CHD": 0.4015,
-            "CAD": 0.4015,
-            "MI": 0.1392,
-            "AMI": 0.1392,
-            "heart attack": 0.1392,
-            "acute myocardial infarction": 0.1392,
-            "AF": 0.37,
-            "AFib": 0.37,
-            "HF": 0.2065,
-            "CHF": 0.2065,
-            "CVA": 0.17785,
-            "PAD": 0.20,
-            "peripheral arterial disease": 0.20,
-            "VTE": 0.081,
-            "DVT": 0.081,
-            "PE": 0.081,
+            "CVD": "Cardiovascular disease",
+            "total cardiovascular disease": "Cardiovascular disease",
+            "ASCVD": "Atherosclerotic cardiovascular disease",
+            "CHD": "Coronary heart disease",
+            "CAD": "Coronary heart disease",
+            "MI": "Myocardial infarction",
+            "AMI": "Myocardial infarction",
+            "heart attack": "Myocardial infarction",
+            "acute myocardial infarction": "Myocardial infarction",
+            "NSTEMI": "Non-ST elevation myocardial infarction",
+            "STEMI": "ST-elevation myocardial infarction",
+            "CVA": "Stroke",
+            "ischaemic stroke": "Ischemic stroke",
+            "haemorrhagic stroke": "Hemorrhagic stroke",
+            "HF": "Heart failure",
+            "CHF": "Heart failure",
+            "HFrEF": "Heart failure with reduced ejection fraction",
+            "HFpEF": "Heart failure with preserved ejection fraction",
+            "AF": "Atrial fibrillation",
+            "AFib": "Atrial fibrillation",
+            "PAD": "Peripheral artery disease",
+            "peripheral arterial disease": "Peripheral artery disease",
+            "AS": "Aortic stenosis",
+            "VTE": "Venous thromboembolism",
+            "DVT": "Venous thromboembolism",
+            "PE": "Venous thromboembolism",
         }
-        for alias, risk in expected_aliases.items():
+        for alias, canonical in expected_aliases.items():
             with self.subTest(alias=alias):
-                self.assertAlmostEqual(baseline_risk_for_disease(alias), risk)
+                self.assertEqual(resolve_disease(alias)["canonical_name"], canonical)
 
         self.assertEqual(
             resolve_disease("incidence of PAD")["canonical_name"],
@@ -130,16 +257,26 @@ class EffectMeasureConversionTests(unittest.TestCase):
         ):
             self.assertEqual(normalize_effect_type(label), "RR")
         self.assertEqual(normalize_effect_type("percent increase in odds"), "OR")
-        self.assertEqual(normalize_effect_type("linear regression coefficient (β)"), "OR")
+        self.assertIsNone(normalize_effect_type("linear regression coefficient (β)"))
         self.assertEqual(normalize_effect_type("relative risk ratio (RRR)"), "RR")
         self.assertEqual(normalize_effect_type("RRR"), "RR")
 
-    def test_missing_cases_are_estimated_from_combined_disease_risk(self):
+    def test_missing_cases_use_gender_aware_disease_risk(self):
         row = add_estimated_cases_to_row(
             {"Cases": None, "Sample Size": 1000},
             "Stroke",
         )
-        self.assertEqual(row["Estimated Cases"], 178)
+        self.assertEqual(row["Estimated Cases"], 249)
+        male = add_estimated_cases_to_row(
+            {"Cases": None, "Sample Size": 1000, "Gender": "male"},
+            "Coronary heart disease",
+        )
+        female = add_estimated_cases_to_row(
+            {"Cases": None, "Sample Size": 1000, "Gender": "female"},
+            "Coronary heart disease",
+        )
+        self.assertEqual(male["Estimated Cases"], 486)
+        self.assertEqual(female["Estimated Cases"], 317)
 
     def test_pad_meta_analysis_uses_twenty_percent(self):
         frame = pd.DataFrame([
@@ -164,6 +301,39 @@ class EffectMeasureConversionTests(unittest.TestCase):
         self.assertEqual(result["headline"]["baseline_risk"], 0.20)
         self.assertEqual(result["headline"]["baseline_risk_percent"], 20.0)
         self.assertGreater(result["headline"]["pooled_es"], 1)
+
+    def test_conversion_uses_row_direct_disease_and_gender_baseline(self):
+        frame = pd.DataFrame([
+            {
+                "Study": "Male MI estimate viewed under CVD",
+                "Direct Disease": "Myocardial infarction",
+                "Displayed Disease": "Cardiovascular disease",
+                "Gender": "male",
+                "pool_in_parent_meta_analysis": True,
+                "Effect Type": "OR",
+                "Effect Size": 2.0,
+                "Lower CI": 1.5,
+                "Upper CI": 2.5,
+                "Cases": 100,
+                "Sample Size": 1000,
+            }
+        ])
+
+        result = perform_meta_analysis(
+            frame,
+            "Cardiovascular disease",
+            "Iron",
+            df_all=frame,
+            generate_plots=False,
+        )
+
+        expected = convert_ratio_to_rr(2.0, "OR", 0.1624)
+        displayed_parent_conversion = convert_ratio_to_rr(2.0, "OR", 0.5795)
+        self.assertAlmostEqual(result["headline"]["pooled_es"], round(expected, 2))
+        self.assertNotAlmostEqual(
+            result["headline"]["pooled_es"],
+            round(displayed_parent_conversion, 2),
+        )
 
     def test_hierarchy_children_are_displayed_but_not_pooled_in_parent(self):
         frame = pd.DataFrame([

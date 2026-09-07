@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from flask import Flask, render_template, request, jsonify, send_from_directory, has_request_context, url_for
 from contextlib import contextmanager
 import meta_analysis
 import os
@@ -14,6 +14,8 @@ import threading
 import time
 from effect_measure import (
     DEFAULT_CARDIOVASCULAR_DISEASE,
+    baseline_risk_details,
+    disease_ancestors,
     load_disease_registry,
     resolve_disease,
 )
@@ -68,6 +70,7 @@ except Exception as e:
 
 CACHE_DIR = os.path.join(BASE_DIR, 'Cached_results')
 DATA_DIR = os.path.join(BASE_DIR, 'data')
+EXPOSURE_REVISION_FILE = os.path.join(DATA_DIR, 'exposure_revision_manifest.json')
 PLOT_DIR = os.path.join(BASE_DIR, 'Plot')
 SUMMARY_MANIFEST_FILE = os.path.join(PLOT_DIR, 'summary_manifest.json')
 BUNDLED_VERIFICATIONS_FILE = os.path.join(DATA_DIR, 'verifications.json')
@@ -110,9 +113,17 @@ def _localized_summary_plot_path(filename, language):
     return os.path.join('locales', language, os.path.basename(filename))
 
 def get_scope_config():
-    """Return the nine cardiovascular scopes in registry/CSV order."""
+    """Return the 16 selectable cardiovascular scopes in CSV order."""
     scopes = {}
-    for record in load_disease_registry():
+    registry = load_disease_registry()
+    children_by_parent = {}
+    for record in registry:
+        parent = record.get('parent_disease')
+        if parent:
+            children_by_parent.setdefault(str(parent), []).append(
+                str(record['canonical_name'])
+            )
+    for record in registry:
         disease = str(record['canonical_name'])
         key = re.sub(r'[^a-zA-Z0-9]+', '_', disease.lower()).strip('_')
         scopes[key] = {
@@ -122,12 +133,36 @@ def get_scope_config():
             'disease': disease,
             'endpoint_type': record.get('endpoint_type'),
             'aliases': list(record.get('aliases') or ()),
+            'hierarchy_id': record.get('hierarchy_id'),
+            'hierarchy_level': record.get('hierarchy_level'),
+            'parent_disease': record.get('parent_disease'),
+            'hierarchy_path': record.get('hierarchy_path'),
+            'ancestors': list(disease_ancestors(disease)),
+            'children': children_by_parent.get(disease, []),
             'baseline_risk': float(record['baseline_risk']),
             'baseline_risk_percent': float(record['baseline_risk_percent']),
             # Retain the old field name for callers copied with the framework.
             'lifetime_risk_percent': float(record['baseline_risk_percent']),
             'baseline_risk_basis': record.get('baseline_risk_basis'),
+            'baseline_risk_by_gender': {
+                gender: baseline_risk_details(disease, gender)
+                for gender in ('male', 'female', 'mixed', 'NA')
+            },
+            'reported_overall_risk': record.get('reported_overall_risk'),
+            'reported_male_risk': record.get('reported_male_risk'),
+            'reported_female_risk': record.get('reported_female_risk'),
+            'supplemental_risk_source': record.get('supplemental_risk_source'),
             'source': record.get('source'),
+            'source_urls': list(record.get('source_urls') or ()),
+            'reported_range_or_subgroup': record.get('reported_range_or_subgroup'),
+            'index_age_years': record.get('index_age_years'),
+            'risk_horizon': record.get('risk_horizon'),
+            'estimate_type': record.get('estimate_type'),
+            'population_context': record.get('population_context'),
+            'definition_notes': record.get('definition_notes'),
+            'alternative_lifetime_risk_context': record.get(
+                'alternative_lifetime_risk_context'
+            ),
             'subcategories': [],
         }
     return scopes
@@ -145,9 +180,46 @@ def get_major_scope_key(disease, scopes=None):
     return None
 
 
+def current_subexposure_mode():
+    from scripts.subexposure_policy import include_mode
+    if not has_request_context():
+        return True
+    data = request.get_json(silent=True) or {}
+    value = request.args.get('include_subexposures', data.get('include_subexposures', request.cookies.get('include_subexposures')))
+    return include_mode(value)
+
+
+def interactive_plot_namespace(data):
+    payload = json.dumps(data, sort_keys=True, default=str).encode('utf-8')
+    signature = hashlib.sha256(payload).hexdigest()[:20]
+    return 'subexposure_plots/' + ('yes' if current_subexposure_mode() else 'no') + '/interactive/' + signature
+
+
+def current_summary_root():
+    mode = 'yes' if current_subexposure_mode() else 'no'
+    root = os.path.join(PLOT_DIR, 'subexposures_' + mode)
+    return root if os.path.isfile(os.path.join(root, 'summary_manifest.json')) else PLOT_DIR
+
+
+def current_summary_manifest_file():
+    if SUMMARY_MANIFEST_FILE != os.path.join(PLOT_DIR, 'summary_manifest.json'):
+        return SUMMARY_MANIFEST_FILE
+    return os.path.join(current_summary_root(), 'summary_manifest.json')
+
+
+@app.context_processor
+def subexposure_template_context():
+    mode = current_subexposure_mode()
+    def mode_url(endpoint, **values):
+        if endpoint in {'index', 'summary', 'summary_plot', 'summary_workbook', 'about'}:
+            values.setdefault('include_subexposures', 'yes' if mode else 'no')
+        return url_for(endpoint, **values)
+    return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'url_for': mode_url}
+
+
 def load_summary_manifest():
     """Load generated cross-exposure plot metadata without trusting paths from requests."""
-    manifest = load_json(SUMMARY_MANIFEST_FILE, {})
+    manifest = load_json(current_summary_manifest_file(), {})
     return manifest if isinstance(manifest.get('scopes'), dict) else {'scopes': {}}
 
 
@@ -421,6 +493,10 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
         f"{disease}_{outcome}_{exclude_meta}_{downstream_tag}"
     )
 
+    if has_request_context() and bool(exclude_meta):
+        from scripts.subexposure_views import ensure_cache
+        return str(ensure_cache(CACHE_DIR, disease, canonical_exposure,
+                               current_subexposure_mode(), use_downstream=use_downstream))
     exposure_dir = os.path.join(CACHE_DIR, safe_exposure)
     return os.path.join(exposure_dir, f"{safe_analysis}.json")
 
@@ -433,6 +509,24 @@ def load_json(filepath, default_val):
             print(f"Error loading {filepath}: {e}")
             return default_val
     return default_val
+
+
+def removed_exposure_keys():
+    """Return case-folded canonical exposure labels retired by the protocol."""
+    manifest = load_json(EXPOSURE_REVISION_FILE, {})
+    return {
+        str(value).strip().casefold()
+        for value in manifest.get('removed_exposures', [])
+        if str(value).strip()
+    } if isinstance(manifest, dict) else set()
+
+
+def is_removed_exposure(exposure):
+    """Reject both a retired label and an alias resolving to that label."""
+    raw = str(exposure or '').strip().casefold()
+    canonical = str(meta_analysis.get_canonical_name(exposure) or '').strip().casefold()
+    removed = removed_exposure_keys()
+    return raw in removed or canonical in removed
 
 def save_json(filepath, data):
     try:
@@ -680,8 +774,8 @@ def summary():
     manifest = load_summary_manifest()
     scope_key, summary_scope = summary_scope_for_label(selected_disease, manifest)
     plot_version = None
-    if os.path.isfile(SUMMARY_MANIFEST_FILE):
-        plot_version = int(os.path.getmtime(SUMMARY_MANIFEST_FILE))
+    if os.path.isfile(current_summary_manifest_file()):
+        plot_version = int(os.path.getmtime(current_summary_manifest_file()))
     return render_template(
         'summary.html',
         selected_scope_key=scope_key,
@@ -714,12 +808,12 @@ def summary_plot(scope_key, plot_name):
     )
     filename = (
         localized_filename
-        if localized_is_declared and os.path.isfile(os.path.join(PLOT_DIR, localized_filename))
+        if localized_is_declared and os.path.isfile(os.path.join(current_summary_root(), localized_filename))
         else english_filename
     )
-    if not os.path.isfile(os.path.join(PLOT_DIR, filename)):
+    if not os.path.isfile(os.path.join(current_summary_root(), filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
-    response = send_from_directory(PLOT_DIR, filename, mimetype='application/pdf')
+    response = send_from_directory(current_summary_root(), filename, mimetype='application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     return response
@@ -733,14 +827,14 @@ def summary_workbook(scope_key, dataset):
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
-    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(PLOT_DIR, filename)):
+    if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(current_summary_root(), filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
     return send_from_directory(
-        PLOT_DIR,
+        current_summary_root(),
         filename,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
-        download_name=filename,
+        download_name=('include_subexposures_yes_' if current_subexposure_mode() else 'include_subexposures_no_') + filename,
     )
 
 @app.route('/analyze', methods=['POST'])
@@ -754,6 +848,8 @@ def analyze():
     use_downstream = data.get('use_downstream', False)
     force_refresh = data.get('force_refresh', False)
     scopes = get_scope_config()
+    if is_removed_exposure(exposure):
+        return jsonify({"error": "This exposure has been removed from MetaHeart."}), 400
     major_key = get_major_scope_key(disease, scopes)
     if not major_key:
         return jsonify({"error": "MetaHeart supports the configured cardiovascular diseases only."}), 400
@@ -858,8 +954,10 @@ def analyze():
             study['Ethnicity'] = normalize_ethnicity(
                 study.get('Ethnicity') or study.get('ethnicity')
             )
+            meta_analysis.add_estimated_cases_to_row(study, disease)
+            meta_analysis.normalize_study_imputation_fields(study)
             if 'exposure_measurement_type' not in study or study['exposure_measurement_type'] in [None, '', '-']:
-                study['exposure_measurement_type'] = 'unclear'
+                study['exposure_measurement_type'] = 'NA'
             if 'exposure_measurement_supporting_text' not in study or study['exposure_measurement_supporting_text'] is None:
                 study['exposure_measurement_supporting_text'] = ''
             if 'extraction_supporting_text' not in study or not isinstance(study.get('extraction_supporting_text'), dict):
@@ -923,6 +1021,8 @@ def analyze():
         f"[MetaHeart] Analyze complete in {time.time() - started_at:.1f}s: "
         f"studies={len(result.get('studies', []))}, error={result.get('error')}"
     )
+    if isinstance(result, dict):
+        result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
     return jsonify(sanitize_data(result))
 
 @app.route('/verify', methods=['POST'])
@@ -1185,6 +1285,29 @@ def reanalyze():
         return jsonify({"error": "MetaHeart supports cardiovascular disease incidence only."}), 400
     disease = scopes[major_key]['disease']
     exposure = data.get('exposure', 'Custom Exposure')
+    if is_removed_exposure(exposure):
+        return jsonify({"error": "This exposure has been removed from MetaHeart."}), 400
+    # A hierarchy-mode selection must resolve to this mode's saved source rows.
+    if any(isinstance(row, dict) and row.get('subexposure_projection_id') for row in studies):
+        path = get_cache_path(disease, exposure, 'Incidence', True)
+        packet = load_json(path, {})
+        allowed = {row.get('subexposure_projection_id'): row for row in packet.get('studies', [])}
+        validated = []
+        seen = set()
+        for requested in studies:
+            identity = requested.get('subexposure_projection_id')
+            if not identity or identity not in allowed or identity in seen:
+                return jsonify({'error': 'Choose saved studies from the current hierarchy view.'}), 400
+            seen.add(identity)
+            row = dict(allowed[identity])
+            for field in ('Effect Type','Effect Size','Lower CI','Upper CI','SE','Cases','Sample Size','Participants'):
+                if field in requested:row[field]=requested[field]
+            validated.append(row)
+        studies = validated
+    # The quality dropdown controls table visibility; Fair never enters pooling.
+    from scripts.dietary_only_policy import apply_row
+    studies = [apply_row(study, exposure) for study in studies]
+    studies = [s for s in studies if str(s.get('Quality Score') or '').strip().lower() != 'fair']
     quality_filter = data.get('quality_filter', 'Moderate+')
 
     if quality_filter == 'Moderate+':
@@ -1213,7 +1336,10 @@ def reanalyze():
     result = meta_analysis.perform_meta_analysis(
         df, disease, exposure, outcome="Incidence",
         exclude_meta=data.get('exclude_meta', False),
+        plot_namespace=interactive_plot_namespace(data),
     )
+    if isinstance(result, dict):
+        result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
     return jsonify(sanitize_data(result))
 
 def get_last_updated_time():
@@ -1268,10 +1394,13 @@ def get_diseases():
 @app.route('/api/synonyms')
 def get_synonyms():
     """Return current and both additional vocabularies for UI synonym hints."""
+    removed = removed_exposure_keys()
     raw_synonyms = load_json(os.path.join(DATA_DIR, 'synonyms_cache.json'), {})
     synonyms = {}
     if isinstance(raw_synonyms, dict):
         for name, raw in raw_synonyms.items():
+            if str(name).strip().casefold() in removed:
+                continue
             entry = raw if isinstance(raw, dict) else {'core': raw}
             normalized = dict(entry)
             for field in ('core', 'downstream', 'excluded'):
@@ -1284,6 +1413,8 @@ def get_synonyms():
         if not isinstance(additional, dict):
             continue
         for name, raw in additional.items():
+            if str(name).strip().casefold() in removed:
+                continue
             entry = raw if isinstance(raw, dict) else {'core': raw}
             normalized = {}
             for source, target in (
@@ -1305,8 +1436,12 @@ def get_synonyms():
 @app.route('/api/exposures')
 def get_exposures():
     """Return the collision-deduped three-catalog union used by the UI."""
+    removed = removed_exposure_keys()
     current = load_json(os.path.join(STATIC_DIR, 'exposures.json'), [])
-    values = [str(value) for value in current] if isinstance(current, list) else []
+    values = [
+        str(value) for value in current
+        if str(value).strip().casefold() not in removed
+    ] if isinstance(current, list) else []
     seen = {value.casefold() for value in values}
     for filename in ('additionalExposure.json', 'additionalExposureV2.json'):
         additional = load_json(os.path.join(DATA_DIR, filename), {})
@@ -1314,7 +1449,7 @@ def get_exposures():
             continue
         for name in additional:
             canonical = str(name)
-            if canonical.casefold() not in seen:
+            if canonical.casefold() not in seen and canonical.casefold() not in removed:
                 values.append(canonical)
                 seen.add(canonical.casefold())
     return jsonify(values)
@@ -1324,6 +1459,9 @@ def serve_static(filename):
     return send_from_directory(STATIC_DIR, filename)
 
 if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
+    # Keep local apps on separate ports; preserve PORT for hosted deployments.
+    port = int(os.environ.get('PORT', 5005))
+    host = '0.0.0.0' if 'PORT' in os.environ else '127.0.0.1'
+    print(f'Starting MetaHeart. Open http://127.0.0.1:{port}', flush=True)
     # Disable the reloader so that mid-analysis .pyc file generation in stdlib (like xml.sax) doesn't restart the server
-    app.run(host='0.0.0.0', port=port, debug=False, use_reloader=False)
+    app.run(host=host, port=port, debug=False, use_reloader=False)

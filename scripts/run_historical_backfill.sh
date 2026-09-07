@@ -24,6 +24,9 @@ cd "$repo_root"
 export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/metaheart-mpl}"
 export PYTHONUNBUFFERED=1
 second_screen_batch_size="${SECOND_SCREEN_BATCH_SIZE:-8}"
+first_screen_llm_timeout="${FIRST_SCREEN_LLM_REQUEST_TIMEOUT_SECONDS:-${LLM_REQUEST_TIMEOUT_SECONDS:-600}}"
+second_screen_llm_timeout="${SECOND_SCREEN_LLM_REQUEST_TIMEOUT_SECONDS:-${LLM_REQUEST_TIMEOUT_SECONDS:-600}}"
+full_text_llm_timeout="${FULL_TEXT_LLM_REQUEST_TIMEOUT_SECONDS:-${LLM_REQUEST_TIMEOUT_SECONDS:-600}}"
 
 if [[ "$second_screen_batch_size" != <-> ]] || (( second_screen_batch_size < 1 )); then
   print -u2 "SECOND_SCREEN_BATCH_SIZE must be a positive integer"
@@ -45,10 +48,13 @@ common=(
 
 python scripts/monthly_evidence_update.py "${common[@]}" --stage discover
 python scripts/monthly_evidence_update.py "${common[@]}" --stage cost-report
-python scripts/monthly_evidence_update.py "${common[@]}" --stage first-screen --batch-size 20
-python scripts/monthly_evidence_update.py "${common[@]}" --stage second-screen --batch-size "$second_screen_batch_size"
+LLM_REQUEST_TIMEOUT_SECONDS="$first_screen_llm_timeout" \
+  python scripts/monthly_evidence_update.py "${common[@]}" --stage first-screen --batch-size 20
+LLM_REQUEST_TIMEOUT_SECONDS="$second_screen_llm_timeout" \
+  python scripts/monthly_evidence_update.py "${common[@]}" --stage second-screen --batch-size "$second_screen_batch_size"
 python scripts/monthly_evidence_update.py "${common[@]}" --stage report
-python scripts/monthly_evidence_update.py "${common[@]}" --stage full-text
+LLM_REQUEST_TIMEOUT_SECONDS="$full_text_llm_timeout" \
+  python scripts/monthly_evidence_update.py "${common[@]}" --stage full-text
 python scripts/monthly_evidence_update.py "${common[@]}" --stage finalize
 python scripts/monthly_evidence_update.py "${common[@]}" --stage apply
 python scripts/monthly_evidence_update.py "${common[@]}" --stage cost-report

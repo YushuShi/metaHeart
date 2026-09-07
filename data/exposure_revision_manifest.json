@@ -1,8 +1,14 @@
 {
-  "schema_version": 1,
-  "revision_date": "2026-08-29",
-  "ui_only_catalog_files": [
+  "schema_version": 2,
+  "revision_date": "2026-09-01",
+  "ui_only_catalog_files": [],
+  "additional_catalog_files": [
+    "data/additionalExposure.json",
     "data/additionalExposureV2.json"
+  ],
+  "removed_exposures": [
+    "Diet pill",
+    "Diet pills"
   ],
   "exposure_hierarchy_sha256": "937a557a97201c4bffba8754b19068d421a2c14170bea3fa37a93e6717f75f65",
   "sets": {
@@ -31,10 +37,10 @@
     ]
   },
   "actions": {
-    "alias_expanded_existing": "ncbi_all_history_then_luna_sol_wald_conditional_sol",
+    "alias_expanded_existing": "ncbi_all_history_then_luna_sol_wald_conditional_luna",
     "alias_narrowed_or_reclassified": "review_existing_included_records_only_and_reclassify_without_ncbi_search",
-    "new_in_modified_synonyms": "ncbi_all_history_then_luna_sol_wald_conditional_sol",
-    "additional_atomic_exposures": "ncbi_all_history_then_luna_sol_wald_conditional_sol",
+    "new_in_modified_synonyms": "ncbi_all_history_then_luna_sol_wald_conditional_luna",
+    "additional_atomic_exposures": "ncbi_all_history_then_luna_sol_wald_conditional_luna",
     "unchanged_existing": "skip"
   },
   "reclassification_targets": {
@@ -69,6 +75,6 @@
       "reason": "Nicotinamide riboside participates in vitamin B3/NAD+ metabolism but its evidence must remain separate from Vitamin B3, NAD+, NADH, NMN, and NMNH exposures."
     }
   ],
-  "additional_catalog_rule": "Search every entry in additionalExposure.json once using its canonical search vocabulary; guarded terms remain guarded. By user instruction, data/additionalExposureV2.json is UI/cost-only in MetaHeart and is excluded from PubMed discovery and LLM screening.",
+  "additional_catalog_rule": "Search every entry in additionalExposure.json and additionalExposureV2.json once using its canonical search vocabulary; guarded terms remain guarded. Diet pill and Diet pills are removed exposures and must not enter discovery, screening, or the UI catalog.",
   "third_round_gate": "INCLUDE and PMCID and (JBI Fair or required quantitative field missing/invalid after Wald or exposure classification ambiguous)"
 }

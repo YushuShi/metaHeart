@@ -1,0 +1,7 @@
+<button type="button" id="include-subexposures-toggle" class="header-action subexposure-toggle"
+    aria-pressed="{{ 'true' if include_subexposures else 'false' }}"
+    style="font-size:0.75rem;padding:0.4rem 0.6rem;white-space:nowrap;"
+    title="Include evidence from every descendant in the saved exposure hierarchy">
+    Include subexposures: <span>{{ 'Yes' if include_subexposures else 'No' }}</span>
+</button>
+<script src="{{ url_for('static', filename='subexposures.js') }}" defer></script>

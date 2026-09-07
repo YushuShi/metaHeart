@@ -77,8 +77,9 @@
 
     <div class="about-container">
         <div class="about-toolbar">
-            <a href="/" class="back-link">← Back to Tool</a>
+            <a href="{{ url_for('index') }}" class="back-link">← Back to Tool</a>
             {% include '_language_picker.html' %}
+            {% include '_subexposure_toggle.html' %}
         </div>
 
         <h1>About MetaHeart: Cardiovascular Disease & Nutrition</h1>
@@ -111,7 +112,7 @@
             <li><strong>Performs a Lenient First Screen</strong> with Luna so potentially relevant studies are retained.</li>
             <li><strong>Performs Careful Screening and Extraction</strong> with Sol, including effect estimates,
                 confidence intervals, gender, and ethnicity when reported.</li>
-            <li><strong>Reviews Full Text When Needed</strong> with Sol through PMCID when core eligibility or extraction
+            <li><strong>Reviews Full Text When Needed</strong> with Luna through PMCID when core eligibility or extraction
                 evidence remains unresolved. Missing gender or ethnicity alone does not trigger this additional round.</li>
             <li><strong>Synthesizes Evidence</strong> by pooling the results using a Random-Effects Meta-Analysis model.
             </li>
@@ -125,15 +126,24 @@
 
         <h2>Supported Conditions and Baseline Incidence</h2>
         <p>
-            Odds ratios and hazard ratios are converted to relative risks using the selected condition's combined
-            lifetime incidence. A reported overall incidence is used when available; otherwise MetaHeart uses an
-            equal-weight average of the reported male and female values. Peripheral artery disease (PAD) uses the
-            protocol-specified 20% incidence.
+            Odds ratios and hazard ratios are converted to relative risks using the matching male or female risk when
+            the study population is sex-specific. If that value is unavailable, MetaHeart uses the overall risk. For
+            mixed or unreported gender, it uses the overall risk when available and otherwise gives the reported male
+            and female values equal weight. Peripheral artery disease (PAD) uses the protocol-specified 20% incidence.
+        </p>
+        <p>
+            Disease scopes follow the table's explicit hierarchy. Evidence for a narrower endpoint is listed and
+            counted in each ancestor's evidence inventory, but is not pooled as though it were an independent estimate
+            of the broader endpoint. Overlap with ASCVD is descriptive unless the table declares a parent edge.
         </p>
         <ul style="margin-bottom: 16px; padding-left: 20px;">
             {% for scope in scope_config.values() %}
             <li style="margin-bottom: 8px;">
                 <strong>{{ scope.label }}</strong>: {{ scope.baseline_risk_percent }}%
+                <br><small>{{ scope.hierarchy_path }}</small>
+                {% if scope.supplemental_risk_source %}
+                <br><small><a href="{{ scope.supplemental_risk_source }}" target="_blank" rel="noopener">Supplemental overall-risk source</a></small>
+                {% endif %}
             </li>
             {% endfor %}
         </ul>

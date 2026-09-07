@@ -86,6 +86,7 @@ Phytoestrogens\tPhytoestrogens\t植物雌激素\tFitoestrógenos\tPhytoestrogèn
 Herbal & Botanical\tHerbal & Botanical\t草本与植物制品\tHierbas y productos botánicos\tPlantes et produits botaniques\t草本與植物製品\tKruiden en botanische producten\t허브 및 식물성 제품
 Metabolites & Amino Acids\tMetabolites & Amino Acids\t代谢物与氨基酸\tMetabolitos y aminoácidos\tMétabolites et acides aminés\t代謝物與胺基酸\tMetabolieten en aminozuren\t대사산물 및 아미노산
 Hormones & Endogenous\tHormones & Endogenous\t激素与内源性物质\tHormonas y sustancias endógenas\tHormones et substances endogènes\t荷爾蒙與內源性物質\tHormonen en endogene stoffen\t호르몬 및 내인성 물질
+Diet\tDiet\t饮食模式\tDieta\tRégime alimentaire\t飲食模式\tVoedingspatroon\t식이 패턴
 Other\tOther\t其他\tOtros\tAutres\t其他\tOverig\t기타
 """
 )
@@ -185,14 +186,21 @@ Small intestine cancer\t小肠癌\tcáncer de intestino delgado\tcancer de l'int
 Stomach adenocarcinoma\t胃腺癌\tadenocarcinoma gástrico\tadénocarcinome gastrique\t胃腺癌\tadenocarcinoom van de maag\t위 선암
 Stomach cancer\t胃癌\tcáncer de estómago\tcancer de l'estomac\t胃癌\tmaagkanker\t위암
 Prostate cancer\t前列腺癌\tcáncer de próstata\tcancer de la prostate\t前列腺癌\tprostaatkanker\t전립선암
-Total cardiovascular disease (CVD)\t总心血管疾病（CVD）\tenfermedad cardiovascular total (ECV)\tmaladie cardiovasculaire totale (MCV)\t總心血管疾病（CVD）\ttotale hart- en vaatziekten (CVD)\t전체 심혈관 질환(CVD)
-Atherosclerotic cardiovascular disease (ASCVD)\t动脉粥样硬化性心血管疾病（ASCVD）\tenfermedad cardiovascular aterosclerótica (ASCVD)\tmaladie cardiovasculaire athéroscléreuse (ASCVD)\t動脈粥樣硬化性心血管疾病（ASCVD）\tatherosclerotische hart- en vaatziekte (ASCVD)\t죽상경화성 심혈관 질환(ASCVD)
+Cardiovascular disease\t心血管疾病\tenfermedad cardiovascular\tmaladie cardiovasculaire\t心血管疾病\thart- en vaatziekte\t심혈관질환
+Atherosclerotic cardiovascular disease\t动脉粥样硬化性心血管疾病\tenfermedad cardiovascular aterosclerótica\tmaladie cardiovasculaire athéroscléreuse\t動脈粥樣硬化性心血管疾病\tatherosclerotische hart- en vaatziekte\t죽상경화성 심혈관질환
 Coronary heart disease\t冠心病\tcardiopatía coronaria\tcoronaropathie\t冠心病\tcoronaire hartziekte\t관상동맥 심장 질환
 Myocardial infarction\t心肌梗死\tinfarto de miocardio\tinfarctus du myocarde\t心肌梗塞\tmyocardinfarct\t심근경색
-Atrial fibrillation\t心房颤动\tfibrilación auricular\tfibrillation atriale\t心房顫動\tboezemfibrilleren\t심방세동
-Heart failure\t心力衰竭\tinsuficiencia cardíaca\tinsuffisance cardiaque\t心臟衰竭\thartfalen\t심부전
+Non-ST elevation myocardial infarction\t非ST段抬高型心肌梗死\tinfarto de miocardio sin elevación del segmento ST\tinfarctus du myocarde sans sus-décalage du segment ST\t非ST節段上升型心肌梗塞\tmyocardinfarct zonder ST-segmentelevatie\t비ST분절상승 심근경색
+ST-elevation myocardial infarction\tST段抬高型心肌梗死\tinfarto de miocardio con elevación del segmento ST\tinfarctus du myocarde avec sus-décalage du segment ST\tST節段上升型心肌梗塞\tmyocardinfarct met ST-segmentelevatie\tST분절상승 심근경색
 Stroke\t卒中\taccidente cerebrovascular\taccident vasculaire cérébral\t中風\tberoerte\t뇌졸중
+Ischemic stroke\t缺血性卒中\taccidente cerebrovascular isquémico\taccident vasculaire cérébral ischémique\t缺血性中風\tischemische beroerte\t허혈성 뇌졸중
+Hemorrhagic stroke\t出血性卒中\taccidente cerebrovascular hemorrágico\taccident vasculaire cérébral hémorragique\t出血性中風\themorragische beroerte\t출혈성 뇌졸중
+Heart failure\t心力衰竭\tinsuficiencia cardíaca\tinsuffisance cardiaque\t心臟衰竭\thartfalen\t심부전
+Heart failure with reduced ejection fraction\t射血分数降低的心力衰竭\tinsuficiencia cardíaca con fracción de eyección reducida\tinsuffisance cardiaque à fraction d'éjection réduite\t射血分率降低型心臟衰竭\thartfalen met verminderde ejectiefractie\t박출률 감소 심부전
+Heart failure with preserved ejection fraction\t射血分数保留的心力衰竭\tinsuficiencia cardíaca con fracción de eyección preservada\tinsuffisance cardiaque à fraction d'éjection préservée\t射血分率保留型心臟衰竭\thartfalen met behouden ejectiefractie\t박출률 보존 심부전
+Atrial fibrillation\t心房颤动\tfibrilación auricular\tfibrillation atriale\t心房顫動\tboezemfibrilleren\t심방세동
 Peripheral artery disease\t外周动脉疾病\tenfermedad arterial periférica\tartériopathie périphérique\t周邊動脈疾病\tperifeer arterieel vaatlijden\t말초동맥 질환
+Aortic stenosis\t主动脉瓣狭窄\testenosis aórtica\tsténose aortique\t主動脈瓣狹窄\taortaklepstenose\t대동맥판 협착증
 Venous thromboembolism\t静脉血栓栓塞症\ttromboembolismo venoso\tthromboembolie veineuse\t靜脈血栓栓塞症\tveneuze trombo-embolie\t정맥혈전색전증
 """
 )

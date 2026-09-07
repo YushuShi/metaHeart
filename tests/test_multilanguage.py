@@ -19,7 +19,7 @@ class MultiLanguagePageTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
         picker_position = html.index('data-language-picker')
-        summary_position = html.index('href="/summary"', picker_position)
+        summary_position = html.index('href="/summary?include_subexposures=yes"', picker_position)
         about_position = html.index('href="/about"', picker_position)
         self.assertLess(picker_position, summary_position)
         self.assertLess(summary_position, about_position)
@@ -147,7 +147,7 @@ class MultiLanguagePageTests(unittest.TestCase):
     def test_cross_exposure_summary_supports_each_cardiovascular_scope(self):
         response = self.client.get('/summary')
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Total cardiovascular disease (CVD)', response.data)
+        self.assertIn(b'Cardiovascular disease', response.data)
         pad_response = self.client.get('/summary?disease=PAD')
         self.assertEqual(pad_response.status_code, 200)
         self.assertIn(b'Peripheral artery disease', pad_response.data)
@@ -177,16 +177,16 @@ class MultiLanguagePageTests(unittest.TestCase):
         self.assertNotIn('cursor: help', script)
         self.assertIn('.jbi-tooltip-list', style)
 
-    def test_default_quality_filter_is_moderate_or_better(self):
+    def test_default_table_shows_fair_with_moderate_pooling_gate(self):
         response = self.client.get('/')
         script = (ROOT / 'static' / 'script.js').read_text()
 
-        self.assertIn(b'<option value="Moderate+" selected>Moderate and above</option>', response.data)
-        self.assertIn("const quality = elements.filterQuality ? elements.filterQuality.value : 'Moderate+';", script)
+        self.assertIn(b'<option value="Fair+" selected>Fair and above</option>', response.data)
+        self.assertIn("const quality = elements.filterQuality ? elements.filterQuality.value : 'Fair+';", script)
         self.assertIn('const qualityIsEligible = meetsDefaultJbiThreshold(study);', script)
         self.assertIn('qualityIsEligible && eligibleEffectMeasurement', script)
         self.assertIn('displayedAnalysis = await requestReanalysis(selectedStudies, analysisContext);', script)
-        self.assertIn("quality_filter: elements.filterQuality ? elements.filterQuality.value : 'Moderate+'", script)
+        self.assertIn("quality_filter: 'Moderate+'", script)
 
     def test_dynamic_statistical_interpretations_are_localized_and_rerendered(self):
         script = (ROOT / 'static' / 'script.js').read_text()

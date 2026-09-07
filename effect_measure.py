@@ -9,6 +9,8 @@ the same cumulative-risk transformation once a baseline risk is supplied.
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import math
 import re
 from functools import lru_cache
@@ -16,18 +18,37 @@ from pathlib import Path
 
 
 CARDIOVASCULAR_LIFETIME_RISK_CSV = Path(__file__).with_name(
-    "common_cardiovascular_diseases_lifetime_risk.csv"
+    "CVDcombined.csv"
 )
-DEFAULT_CARDIOVASCULAR_DISEASE = "Total cardiovascular disease (CVD)"
+DEFAULT_CARDIOVASCULAR_DISEASE = "Cardiovascular disease"
 PAD_LIFETIME_RISK = 0.20
 
+# CVDcombined has no overall or female estimate for aortic stenosis.  This
+# population-based Cardiovascular Health Study estimate is used only to fill
+# the otherwise unresolvable overall-risk gap.  Its long follow-up and near-
+# complete mortality were described by the authors as approximating lifetime
+# prevalence; the table's 3.2% male lifetime-incidence estimate remains the
+# preferred value for explicitly male study populations.
+_SUPPLEMENTAL_OVERALL_RISKS = {
+    "Aortic stenosis": {
+        "risk": 0.0369,
+        "basis": "supplemental_overall_lifetime_prevalence",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9068234/",
+    },
+}
+
 # These labels are useful in normal searches but are not spelled out in the
-# table's alias column.  The table remains the source of the disease registry
-# and of every baseline risk other than the protocol-specified PAD override.
+# table's alias column. The table remains the source of the disease registry;
+# risk exceptions are limited to the protocol PAD override and documented AS
+# fallback above.
 _EXTRA_DISEASE_ALIASES = {
-    "Total cardiovascular disease (CVD)": (
-        "cardiovascular disease",
-        "cardiovascular diseases",
+    "Cardiovascular disease": (
+        "Total cardiovascular disease (CVD)",
+        "overall cardiovascular disease",
+        "overall cardiovascular diseases",
+    ),
+    "Atherosclerotic cardiovascular disease": (
+        "Atherosclerotic cardiovascular disease (ASCVD)",
     ),
 }
 
@@ -42,13 +63,15 @@ def normalize_effect_type(effect_type):
 
     Adjustment qualifiers do not change the underlying ratio measure.  The
     review protocol also treats percentage risk statements as RR, percentage
-    odds statements and linear-regression beta estimates as OR, and relative
+    odds statements as OR, and relative
     risk ratios (RRR) as RR.
     """
     raw_label = str(effect_type or "").upper()
     normalized = re.sub(r"[^A-Z]+", " ", raw_label).strip()
+    if normalized in {"ARR", "AOR", "AHR", "AIRR"}:
+        return normalized[1:]
     if re.search(r"\b(?:LINEAR REGRESSION (?:COEFFICIENT )?|BETA)\b", normalized):
-        return "OR"
+        return None
     if "%" in raw_label or re.search(r"\b(?:PERCENT|PCT)\b", normalized):
         if re.search(r"\bODDS?\b", normalized):
             return "OR"
@@ -107,17 +130,69 @@ def _optional_risk_percent(value) -> float | None:
     return baseline_risk_from_percent(text) if text else None
 
 
+def normalize_study_gender(gender) -> str:
+    """Normalize study-population gender for baseline-risk selection."""
+    normalized = re.sub(
+        r"[^a-z]+", " ", str(gender or "").casefold()
+    ).strip()
+    if normalized in {"male", "males", "man", "men", "male only", "men only"}:
+        return "male"
+    if normalized in {
+        "female", "females", "woman", "women", "female only", "women only",
+    }:
+        return "female"
+    if normalized in {
+        "mixed", "both", "both sexes", "both genders", "men and women",
+        "male and female", "males and females",
+    }:
+        return "mixed"
+    return "NA"
+
+
+def _select_baseline_risk(
+    condition: str,
+    *,
+    overall: float | None,
+    male: float | None,
+    female: float | None,
+    gender: str,
+) -> tuple[float, str]:
+    """Apply the protocol's sex-specific, overall, then 50:50 hierarchy."""
+    if _normalize_disease_name(condition) == "peripheral artery disease":
+        return PAD_LIFETIME_RISK, "protocol_pad_override"
+
+    normalized_gender = normalize_study_gender(gender)
+    if normalized_gender == "male" and male is not None:
+        return male, "reported_male"
+    if normalized_gender == "female" and female is not None:
+        return female, "reported_female"
+    if overall is not None:
+        return overall, "reported_overall"
+    if male is not None and female is not None:
+        return 0.5 * male + 0.5 * female, "equal_weight_male_female"
+    raise ValueError(
+        f"{condition!r} needs an overall risk or both male and female risks "
+        "for this study population."
+    )
+
+
 @lru_cache(maxsize=1)
 def _load_disease_registry() -> tuple[
     tuple[dict[str, object], ...], dict[str, int]
 ]:
     """Load ordered disease records and a normalized alias index from CSV."""
     required_columns = {
-        "condition",
+        "hierarchy_id",
+        "hierarchy_level",
+        "disease",
+        "scope_type",
         "common_aliases",
+        "parent_disease",
+        "hierarchy_path",
         "lifetime_risk_overall_percent",
         "lifetime_risk_men_percent",
         "lifetime_risk_women_percent",
+        "source_url",
     }
     with CARDIOVASCULAR_LIFETIME_RISK_CSV.open(
         newline="", encoding="utf-8-sig"
@@ -134,36 +209,33 @@ def _load_disease_registry() -> tuple[
     records: list[dict[str, object]] = []
     alias_index: dict[str, int] = {}
     for row in rows:
-        condition = str(row.get("condition") or "").strip()
+        condition = str(row.get("disease") or "").strip()
         if not condition:
             raise ValueError(
                 "Cardiovascular lifetime-risk CSV contains a blank condition."
             )
 
-        condition_key = _normalize_disease_name(condition)
-        if condition_key == "peripheral artery disease":
-            risk = PAD_LIFETIME_RISK
-            risk_basis = "protocol_pad_override"
-        else:
-            risk = _optional_risk_percent(
-                row.get("lifetime_risk_overall_percent")
-            )
-            if risk is not None:
-                risk_basis = "reported_overall"
-            else:
-                male_risk = _optional_risk_percent(
-                    row.get("lifetime_risk_men_percent")
-                )
-                female_risk = _optional_risk_percent(
-                    row.get("lifetime_risk_women_percent")
-                )
-                if male_risk is None or female_risk is None:
-                    raise ValueError(
-                        f"{condition!r} needs an overall lifetime risk or both "
-                        "male and female lifetime risks."
-                    )
-                risk = 0.5 * male_risk + 0.5 * female_risk
-                risk_basis = "equal_weight_male_female"
+        overall_risk = _optional_risk_percent(
+            row.get("lifetime_risk_overall_percent")
+        )
+        male_risk = _optional_risk_percent(row.get("lifetime_risk_men_percent"))
+        female_risk = _optional_risk_percent(
+            row.get("lifetime_risk_women_percent")
+        )
+        supplemental = _SUPPLEMENTAL_OVERALL_RISKS.get(condition)
+        supplemental_source = ""
+        if overall_risk is None and supplemental:
+            overall_risk = float(supplemental["risk"])
+            supplemental_source = str(supplemental["source"])
+        risk, risk_basis = _select_baseline_risk(
+            condition,
+            overall=overall_risk,
+            male=male_risk,
+            female=female_risk,
+            gender="mixed",
+        )
+        if supplemental and risk_basis == "reported_overall":
+            risk_basis = str(supplemental["basis"])
         risk = round(float(risk), 12)
 
         aliases = {condition}
@@ -202,17 +274,63 @@ def _load_disease_registry() -> tuple[
         records.append(
             {
                 "canonical_name": condition,
-                "endpoint_type": str(row.get("endpoint_type") or "").strip(),
+                "endpoint_type": str(row.get("scope_type") or "").strip(),
                 "aliases": tuple(normalized_aliases),
+                "hierarchy_id": str(row.get("hierarchy_id") or "").strip(),
+                "hierarchy_level": int(str(row.get("hierarchy_level") or "0")),
+                "parent_disease": str(row.get("parent_disease") or "").strip() or None,
+                "hierarchy_path": str(row.get("hierarchy_path") or "").strip(),
                 "baseline_risk": risk,
                 "baseline_risk_percent": round(risk * 100.0, 10),
                 "baseline_risk_basis": risk_basis,
-                "source": str(row.get("source") or "").strip(),
+                "reported_overall_risk": _optional_risk_percent(
+                    row.get("lifetime_risk_overall_percent")
+                ),
+                "reported_male_risk": male_risk,
+                "reported_female_risk": female_risk,
+                "effective_overall_risk": overall_risk,
+                "supplemental_risk_source": supplemental_source,
+                "source": str(row.get("source_url") or "").strip(),
+                "source_urls": tuple(
+                    source.strip()
+                    for source in str(row.get("source_url") or "").split(";")
+                    if source.strip()
+                ),
+                "reported_range_or_subgroup": str(
+                    row.get("reported_range_or_subgroup") or ""
+                ).strip(),
+                "index_age_years": str(row.get("index_age_years") or "").strip(),
+                "risk_horizon": str(row.get("risk_horizon") or "").strip(),
+                "estimate_type": str(row.get("estimate_type") or "").strip(),
+                "population_context": str(row.get("population_context") or "").strip(),
+                "definition_notes": str(row.get("definition_notes") or "").strip(),
+                "alternative_lifetime_risk_context": str(
+                    row.get("alternative_lifetime_risk_context") or ""
+                ).strip(),
             }
         )
 
     if not records:
         raise ValueError("Cardiovascular lifetime-risk CSV contains no diseases.")
+
+    names = {str(record["canonical_name"]) for record in records}
+    by_name = {str(record["canonical_name"]): record for record in records}
+    for record in records:
+        parent = record.get("parent_disease")
+        if parent and parent not in names:
+            raise ValueError(
+                f"Cardiovascular disease parent {parent!r} is not a registered scope."
+            )
+        child = str(record["canonical_name"])
+        visiting = {child}
+        while parent:
+            parent = str(parent)
+            if parent in visiting:
+                raise ValueError(
+                    f"Cycle in cardiovascular disease hierarchy at {parent!r}."
+                )
+            visiting.add(parent)
+            parent = by_name[parent].get("parent_disease")
     return tuple(records), alias_index
 
 
@@ -237,15 +355,94 @@ def resolve_disease(disease) -> dict[str, object]:
     )
 
 
-def baseline_risk_for_disease(disease) -> float:
-    """Return the configured combined cardiovascular lifetime incidence.
+def disease_ancestors(disease) -> tuple[str, ...]:
+    """Return explicit transitive parent scopes, nearest parent first."""
+    records, _alias_index = _load_disease_registry()
+    by_name = {str(record["canonical_name"]): record for record in records}
+    canonical = str(resolve_disease(disease)["canonical_name"])
+    ancestors: list[str] = []
+    visiting = {canonical}
+    parent = by_name[canonical].get("parent_disease")
+    while parent:
+        parent = str(parent)
+        if parent in visiting:
+            raise ValueError(f"Cycle in cardiovascular disease hierarchy at {parent!r}.")
+        visiting.add(parent)
+        ancestors.append(parent)
+        parent = by_name[parent].get("parent_disease")
+    return tuple(ancestors)
 
-    A reported overall value takes precedence.  When it is absent, the value is
-    the equally weighted mean of the male and female risks.  PAD is fixed at
-    20% by protocol.  Study gender and ethnicity are descriptive metadata and
-    do not change this combined baseline.
+
+def disease_descendants(disease) -> tuple[str, ...]:
+    """Return all registered descendants once, in registry order."""
+    canonical = str(resolve_disease(disease)["canonical_name"])
+    return tuple(
+        str(record["canonical_name"])
+        for record in load_disease_registry()
+        if canonical in disease_ancestors(record["canonical_name"])
+    )
+
+
+def disease_hierarchy_digest() -> str:
+    """Return a stable digest for cache materialization provenance."""
+    payload = [
+        {
+            "disease": record["canonical_name"],
+            "parent": record.get("parent_disease"),
+            "level": record.get("hierarchy_level"),
+            "path": record.get("hierarchy_path"),
+        }
+        for record in load_disease_registry()
+    ]
+    material = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def baseline_risk_details(disease, gender=None) -> dict[str, object]:
+    """Return the risk and provenance selected for a study population."""
+    record = resolve_disease(disease)
+    normalized_gender = normalize_study_gender(gender)
+    risk, basis = _select_baseline_risk(
+        str(record["canonical_name"]),
+        overall=record.get("effective_overall_risk"),
+        male=record.get("reported_male_risk"),
+        female=record.get("reported_female_risk"),
+        gender=normalized_gender,
+    )
+    if (
+        basis == "reported_overall"
+        and record.get("supplemental_risk_source")
+    ):
+        basis = "supplemental_overall_lifetime_prevalence"
+    return {
+        "risk": round(float(risk), 12),
+        "risk_percent": round(float(risk) * 100.0, 10),
+        "basis": basis,
+        "gender": normalized_gender,
+        "canonical_name": record["canonical_name"],
+        "source": (
+            "MetaHeart protocol: PAD lifetime risk fixed at 20%"
+            if basis == "protocol_pad_override"
+            else (
+                record.get("supplemental_risk_source")
+                if basis == "supplemental_overall_lifetime_prevalence"
+                else record.get("source")
+            ) or ""
+        ),
+    }
+
+
+def baseline_risk_for_disease(disease, gender=None) -> float:
+    """Return the protocol risk selected for the study's reported gender.
+
+    A matching sex-specific value is preferred. If it is missing, the reported
+    overall value is used. For mixed/unknown populations without an overall
+    value, male and female estimates receive equal weight. PAD remains fixed at
+    20% for every population under the governing protocol.
     """
-    return float(resolve_disease(disease)["baseline_risk"])
+    return float(baseline_risk_details(disease, gender)["risk"])
 
 
 def convert_ratio_to_rr(value, effect_type, baseline_risk: float) -> float:

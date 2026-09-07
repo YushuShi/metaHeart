@@ -791,3 +791,20 @@ button.tab-btn.active {
         height: 520px;
     }
 }
+.imputation-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 5px;
+    border: 1px solid #d8a552;
+    border-radius: 4px;
+    background: #fff4dc;
+    color: #785000;
+    font-size: 0.65rem;
+    line-height: 1.35;
+}
+
+/* Current plot controls: downloads refer to the exact displayed PNG. */
+.baujat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}
+.download-baujat-png{display:inline-flex;align-items:center;padding:.45rem .65rem;border-radius:6px;background:var(--primary,#2855b9);color:#fff!important;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.download-baujat-png[aria-disabled="true"]{pointer-events:none;opacity:.5}
+.loo-significance-note[hidden]{display:none!important}

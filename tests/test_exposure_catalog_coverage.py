@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
+import meta_analysis
 from app import app
 from scripts import cost_accounting, monthly_evidence_update as monthly
 
@@ -43,12 +44,12 @@ class ExposureCatalogCoverageTests(unittest.TestCase):
         )
 
     def test_default_discovery_searches_every_reviewed_exposure(self):
-        expected = [*self.current, *self.additional]
+        expected = [*self.current, *self.additional, *self.additional_v2]
         terms = monthly.exposure_terms()
 
         self.assertEqual(list(terms), expected)
+        self.assertEqual(len(terms), 446)
         self.assertTrue(all(values for values in terms.values()))
-        self.assertFalse(set(self.additional_v2).intersection(terms))
 
         manifest = json.loads(
             (ROOT / "data" / "exposure_revision_manifest.json").read_text(
@@ -57,11 +58,113 @@ class ExposureCatalogCoverageTests(unittest.TestCase):
         )
         self.assertEqual(
             manifest.get("ui_only_catalog_files"),
-            ["data/additionalExposureV2.json"],
+            [],
         )
-        self.assertIn(
-            "excluded from PubMed discovery",
-            manifest["additional_catalog_rule"],
+        self.assertEqual(
+            manifest.get("additional_catalog_files"),
+            [
+                "data/additionalExposure.json",
+                "data/additionalExposureV2.json",
+            ],
+        )
+        self.assertIn("additionalExposureV2.json", manifest["additional_catalog_rule"])
+        self.assertNotIn("excluded", manifest["additional_catalog_rule"].casefold())
+
+    def test_removed_diet_pills_are_absent_from_canonical_and_search_vocabularies(self):
+        terms = monthly.exposure_terms()
+        canonical = {name.casefold() for name in terms}
+        searchable = {
+            term.casefold()
+            for exposure_terms in terms.values()
+            for term in exposure_terms
+        }
+
+        for removed in ("Diet pill", "Diet pills"):
+            with self.subTest(removed=removed):
+                self.assertNotIn(removed.casefold(), canonical)
+                self.assertNotIn(removed.casefold(), searchable)
+
+    def test_vitamin_b6_effective_terms_include_short_intake_and_vitamer_forms(self):
+        terms = set(monthly.exposure_terms()["Vitamin B6"])
+
+        self.assertTrue(
+            {
+                "B6",
+                "dietary vitamin B6",
+                "vitamin B6 intake",
+                "total vitamin B6 intake",
+                "vitamin B6 supplement",
+                "vitamin B6 supplementation",
+                "pyridoxine intake",
+                "pyridoxine supplement",
+                "pyridoxine supplementation",
+                "pyridoxal",
+                "pyridoxamine",
+                "pyridoxol",
+                "pyridoxine 5'-phosphate",
+                "pyridoxine phosphate",
+                "pyridoxamine 5'-phosphate",
+                "pyridoxamine phosphate",
+            }.issubset(terms)
+        )
+
+    def test_bacterial_species_expose_both_reviewed_genus_initial_forms(self):
+        expected_species = {
+            "Akkermansia muciniphila",
+            "Bacillus coagulans",
+            "Bacillus subtilis",
+            "Bifidobacterium animalis subsp. lactis",
+            "Bifidobacterium bifidum",
+            "Lactobacillus acidophilus",
+            "Lactobacillus gasseri",
+            "Lactobacillus plantarum",
+            "Lactobacillus rhamnosus",
+            "Lactobacillus salivarius",
+            "Streptococcus thermophilus",
+        }
+        configured = {
+            name
+            for name, entry in self.additional.items()
+            if entry.get("taxonomy") == "bacterial_species"
+        }
+        self.assertEqual(configured, expected_species)
+
+        effective = monthly.exposure_terms()
+        for species in sorted(expected_species):
+            genus, remainder = species.split(" ", 1)
+            spaced = f"{genus[0]}. {remainder}"
+            compact = f"{genus[0]}.{remainder}"
+            with self.subTest(species=species):
+                self.assertEqual(
+                    monthly.bacterial_genus_initial_aliases(
+                        species, self.additional[species]
+                    ),
+                    [spaced, compact],
+                )
+                self.assertIn(spaced, effective[species])
+                self.assertIn(compact, effective[species])
+
+    def test_bacterial_alias_generation_is_opt_in_and_rejects_genus_only_names(self):
+        self.assertEqual(
+            monthly.bacterial_genus_initial_aliases(
+                "Lactobacillus",
+                {"taxonomy": "bacterial_species"},
+            ),
+            [],
+        )
+        self.assertEqual(
+            monthly.bacterial_genus_initial_aliases(
+                "Saccharomyces boulardii",
+                {"kind": "atomic"},
+            ),
+            [],
+        )
+        self.assertNotIn("L.", monthly.exposure_terms()["Lactobacillus"])
+
+    def test_v2_core_alias_resolves_to_its_canonical_exposure(self):
+        self.assertEqual(
+            meta_analysis.get_canonical_name("30/30/30 diet"),
+            "30-30-30 diet",
         )
 
     def test_public_exposure_api_returns_the_same_union(self):

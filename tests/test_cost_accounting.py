@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 from scripts import cost_accounting
 from scripts import dual_screening
@@ -217,6 +218,158 @@ class CostAccountingTests(unittest.TestCase):
         self.assertTrue(
             all(line.endswith("$0.000000 | $0.000000 | $0.000000") for line in rows)
         )
+
+    def test_candidate_summary_streams_small_chunks_and_ignored_metadata(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            candidate_path = Path(temporary) / "candidates.json"
+            candidate_path.write_text(
+                json.dumps(
+                    {
+                        "publication_date_start": None,
+                        "search_completion": [
+                            {"query": "ignored-" + ("x" * 200)},
+                            {"nested": {"values": list(range(50))}},
+                        ],
+                        "articles": [
+                            {
+                                "abstract": "large-field-" + ("y" * 300),
+                                "candidate_contexts": [
+                                    {"exposure": "Tomato"},
+                                    {"exposure": "Coffee"},
+                                ],
+                            },
+                            {
+                                "candidate_contexts": [
+                                    {"exposure": "Tomato"},
+                                    {"exposure": ""},
+                                ]
+                            },
+                        ],
+                        "publication_date_end": "2026-06-30",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            metadata, exposures = cost_accounting._candidate_summary(
+                candidate_path,
+                chunk_size=7,
+            )
+
+        self.assertEqual(
+            metadata,
+            {
+                "publication_date_start": None,
+                "publication_date_end": "2026-06-30",
+            },
+        )
+        self.assertEqual(exposures, {"Coffee", "Tomato"})
+
+    def test_all_cost_reports_share_one_streamed_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "data" / "monthly_updates" / "run"
+            report_path = root / "data" / "monthly_reports" / "run" / "cost.txt"
+            (root / "static").mkdir(parents=True)
+            (root / "data").mkdir(exist_ok=True)
+            output.mkdir(parents=True)
+            (root / "static" / "exposures.json").write_text(
+                json.dumps(["Coffee", "Tomato"]),
+                encoding="utf-8",
+            )
+            (root / "data" / "additionalExposure.json").write_text(
+                json.dumps({"Coffee": ["coffee"]}),
+                encoding="utf-8",
+            )
+            (root / "data" / "additionalExposureV2.json").write_text(
+                "{}",
+                encoding="utf-8",
+            )
+            (output / "candidates.json").write_text(
+                json.dumps(
+                    {
+                        "publication_date_start": "2026-07-01",
+                        "publication_date_end": "2026-07-31",
+                        "search_completion": [{"query": "z" * 5000}],
+                        "articles": [
+                            {
+                                "pmid": "1",
+                                "abstract": "a" * 5000,
+                                "candidate_contexts": [{"exposure": "Tomato"}],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            usage = {
+                "model": "gpt-5.6-luna",
+                "calls": 1,
+                "input_tokens": 100,
+                "cached_input_tokens": 0,
+                "output_tokens": 10,
+                "reasoning_tokens": 0,
+                "by_exposure": {
+                    "Tomato": {
+                        "calls": 1,
+                        "input_tokens": 100,
+                        "cached_input_tokens": 0,
+                        "output_tokens": 10,
+                        "reasoning_tokens": 0,
+                    }
+                },
+            }
+            (output / "chatgpt_first_screen.json").write_text(
+                json.dumps(
+                    {
+                        "schema_version": 2,
+                        "usage": usage,
+                        "results": [
+                            {
+                                "context_id": "1::Tomato::Cardiovascular disease",
+                                "unused_large_field": "r" * 20_000,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            original_load_json = cost_accounting.load_json
+
+            def guarded_load_json(path, default):
+                if path.name in {"candidates.json", "chatgpt_first_screen.json"}:
+                    raise AssertionError(f"giant packet passed to json.load: {path}")
+                return original_load_json(path, default)
+
+            with (
+                mock.patch.object(
+                    cost_accounting,
+                    "load_json",
+                    side_effect=guarded_load_json,
+                ),
+                mock.patch.object(
+                    cost_accounting,
+                    "_candidate_summary",
+                    wraps=cost_accounting._candidate_summary,
+                ) as candidate_summary,
+            ):
+                root_path = cost_accounting.write_all_cost_reports(
+                    output,
+                    root,
+                    report_path=report_path,
+                )
+
+            root_report = root_path.read_text(encoding="utf-8")
+            mirrored_report = report_path.read_text(encoding="utf-8")
+            additional_exists = (root / "additionalExposureCost.txt").is_file()
+
+        self.assertEqual(candidate_summary.call_count, 1)
+        self.assertEqual(root_report, mirrored_report)
+        self.assertIn("Tomato | yes |", root_report)
+        self.assertIn("First title/abstract/MeSH screen", root_report)
+        self.assertTrue(additional_exists)
+        self.assertNotIn("after each retained API response", root_report)
 
 
 if __name__ == "__main__":

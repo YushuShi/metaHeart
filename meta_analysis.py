@@ -13,6 +13,7 @@ import re
 from functools import lru_cache
 
 import forestplot
+from scripts.interactive_plot_layout import PLOT_LAYOUT_VERSION, render_forest, study_label as plot_study_label
 import matplotlib
 import numpy as np
 import pandas as pd
@@ -20,6 +21,7 @@ import statsmodels.api as sm
 from statsmodels.stats.meta_analysis import combine_effects
 
 from effect_measure import (
+    baseline_risk_details,
     baseline_risk_for_disease,
     convert_ratio_to_rr,
     is_eligible_effect_type,
@@ -32,6 +34,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 SYNONYMS_CACHE = os.path.join(DATA_DIR, "synonyms_cache.json")
+ADDITIONAL_EXPOSURES = os.path.join(DATA_DIR, "additionalExposure.json")
+ADDITIONAL_EXPOSURES_V2 = os.path.join(DATA_DIR, "additionalExposureV2.json")
+EXPOSURE_CATALOG_FILES = (
+    SYNONYMS_CACHE,
+    ADDITIONAL_EXPOSURES,
+    ADDITIONAL_EXPOSURES_V2,
+)
 
 EGGERS_MIN_STUDIES = 10
 EGGERS_FEWER_THAN_TEN_MESSAGE = (
@@ -139,6 +148,39 @@ def is_parent_pooling_eligible(value):
     return False
 
 
+def poolable_meta_analysis_rows(frame):
+    """Return the exact, deduplicated rows eligible for a pooled estimate.
+
+    Disease-ancestor and exposure-ancestor projections remain visible evidence,
+    but neither is treated as an independent estimate of the displayed parent.
+    Legacy caches use the combined ``pool_in_parent_meta_analysis`` gate.
+    """
+    if frame is None:
+        return frame
+    from scripts.evidence_display import exclude_fair_from_pooling
+    pooled = exclude_fair_from_pooling(frame).copy()
+    if 'subexposure_pooling_selected' in pooled:
+        pooled = pooled.loc[~pooled['subexposure_pooling_selected'].eq(False)].copy()
+    for column in (
+        "pool_in_exposure_parent_meta_analysis",
+        "pool_in_disease_parent_meta_analysis",
+        "pool_in_parent_meta_analysis",
+    ):
+        if column in pooled.columns:
+            pooled = pooled.loc[
+                pooled[column].map(is_parent_pooling_eligible)
+            ].copy()
+    if "Effect ID" in pooled.columns:
+        effect_ids = pooled["Effect ID"].fillna("").astype(str).str.strip()
+        identified = pooled.loc[~effect_ids.isin({"", "-", "None", "nan"})]
+        unidentified = pooled.loc[effect_ids.isin({"", "-", "None", "nan"})]
+        identified = identified.loc[
+            ~effect_ids.loc[identified.index].duplicated(keep="first")
+        ]
+        pooled = pd.concat([identified, unidentified]).sort_index()
+    return pooled
+
+
 def p_value_from_effect_ci(effect, lower, upper, effect_type=None):
     """Compute a two-sided normal-approximation p-value from a 95% CI."""
     try:
@@ -175,61 +217,114 @@ def format_computed_p_value(p_value):
 
 
 def get_canonical_name(exposure):
-    """Resolve an exposure or core synonym to its curated canonical name."""
+    """Resolve canonical/core terms across all three exposure catalogs."""
     if not exposure:
         return exposure
 
     exposure_lower = str(exposure).casefold().strip()
-    try:
-        with open(SYNONYMS_CACHE, encoding="utf-8") as handle:
-            cache = json.load(handle)
-    except (OSError, json.JSONDecodeError):
-        return exposure_lower
+    catalogs = []
+    for path in EXPOSURE_CATALOG_FILES:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                values = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(values, dict):
+            catalogs.append(values)
 
-    for canonical in cache:
-        if canonical.casefold().strip() == exposure_lower:
-            return canonical
+    # Exact canonical labels always win over aliases, including when an older
+    # broad synonym overlaps another catalog's reviewed exposure name.
+    canonical_by_key = {
+        str(canonical).casefold().strip(): str(canonical)
+        for catalog in catalogs
+        for canonical in catalog
+    }
+    if exposure_lower in canonical_by_key:
+        return canonical_by_key[exposure_lower]
 
-    for canonical, terms in cache.items():
-        core = terms.get("core", "") if isinstance(terms, dict) else str(terms)
-        core_values = core if isinstance(core, list) else str(core).split(",")
-        core_terms = {str(term).casefold().strip() for term in core_values}
-        if exposure_lower in core_terms:
-            return canonical
-    return exposure_lower
+    alias_by_key = {}
+    for catalog in catalogs:
+        for canonical, terms in catalog.items():
+            core = terms.get("core", "") if isinstance(terms, dict) else str(terms)
+            core_values = core if isinstance(core, list) else str(core).split(",")
+            for term in core_values:
+                key = str(term).casefold().strip()
+                if key:
+                    alias_by_key.setdefault(key, str(canonical))
+    return alias_by_key.get(exposure_lower, exposure_lower)
 
 
 def add_estimated_cases_to_row(row, disease_keyword):
-    """Normalize case counts and estimate missing cases from disease incidence."""
-    raw_cases = row.get("Cases")
-    clean_cases = None
-    if raw_cases is not None:
+    """Keep reported cases separate from a traceable lifetime-risk estimate."""
+    def count(value, *, allow_zero=False):
+        if value is None or isinstance(value, (bool, np.bool_)):
+            return None
         try:
-            # Clean string like '1,200' to 1200
-            clean_cases = int(str(raw_cases).replace(',', '').strip())
+            number = float(str(value).replace(',', '').strip())
         except (TypeError, ValueError):
-            pass
+            return None
+        if not math.isfinite(number) or not number.is_integer():
+            return None
+        if number < 0 or (number == 0 and not allow_zero):
+            return None
+        return int(number)
 
-    sample_size = row.get("Sample Size")
-    clean_n = None
-    if sample_size is not None:
-        try:
-            clean_n = int(str(sample_size).replace(',', '').strip())
-        except (TypeError, ValueError):
-            pass
+    clean_cases = count(row.get("Cases", row.get("cases")), allow_zero=True)
+    clean_n = count(row.get("Sample Size", row.get("total_n", row.get("Participants"))))
+    if clean_cases is not None and clean_n is not None and clean_cases > clean_n:
+        clean_cases = None
+
+    try:
+        risk_details = baseline_risk_details(
+            row.get("Direct Disease") or row.get("direct_disease") or disease_keyword,
+            row.get("Gender") or row.get("gender") or row.get("Sex") or row.get("sex"),
+        )
+    except ValueError:
+        risk_details = None
 
     estimated_cases = None
-    if clean_cases is None and clean_n is not None:
-        try:
-            prev = baseline_risk_for_disease(disease_keyword)
-        except ValueError:
-            prev = 0.0
+    provenance = None
+    if risk_details:
+        row["Baseline Risk"] = risk_details["risk"]
+        row["Baseline Risk Basis"] = risk_details["basis"]
+        row["Baseline Risk Source"] = risk_details["source"]
+        if clean_cases is None and clean_n is not None:
+            estimated_cases = int(round(clean_n * risk_details["risk"]))
+            provenance = {
+                "method": "total_n_times_cardiovascular_lifetime_risk",
+                "total_n": clean_n,
+                "risk": risk_details["risk"],
+                "risk_percent": risk_details["risk_percent"],
+                "basis": risk_details["basis"],
+                "gender": risk_details["gender"],
+                "disease": risk_details["canonical_name"],
+                "source": risk_details["source"],
+                "rounding": "nearest_integer_ties_to_even",
+            }
 
-        if prev > 0:
-            estimated_cases = int(round(clean_n * prev))
-
-    row["Cases"] = clean_cases if clean_cases is not None else None
+    row["Sample Size"] = clean_n
+    row["Cases"] = clean_cases
     row["Estimated Cases"] = estimated_cases
+    row["estimated_cases"] = estimated_cases
+    row["Cases Estimated"] = row["cases_estimated"] = estimated_cases is not None
+    row["Case Estimation"] = row["case_estimation"] = provenance
+    return row
+
+
+def normalize_study_imputation_fields(row):
+    """Expose saved direction provenance without inferring new comparisons."""
+    raw_imputed = row.get("effect_direction_imputed")
+    if str(raw_imputed).strip().casefold() not in {"true", "false", "1", "0", "yes", "no"}:
+        raw_imputed = row.get("Effect Direction Imputed")
+    imputed = str(raw_imputed).strip().casefold() in {"true", "1", "yes"}
+    raw_reason = row.get("effect_direction_imputation_reason")
+    if str(raw_reason or "").strip().casefold() in {"", "nan", "none", "-", "na"}:
+        raw_reason = row.get("Effect Direction Imputation Reason")
+    reason = str(raw_reason or "").strip() if imputed else ""
+    if reason.casefold() in {"nan", "none", "-", "na"}:
+        reason = ""
+    row["Effect Direction Imputed"] = row["effect_direction_imputed"] = imputed
+    row["Effect Direction Imputation Reason"] = row["effect_direction_imputation_reason"] = reason
     return row
 
 
@@ -361,7 +456,7 @@ def get_results_interpretation(disease, exposure, outcome, n_studies, pooled_es,
     return capitalize_sentences(interpretation)
 
 
-def generate_baujat_plot(df, disease, exposure, outcome="Incidence", exclude_meta=False):
+def generate_baujat_plot(df, disease, exposure, outcome="Incidence", exclude_meta=False, plot_namespace=None):
     """
     Generates a Baujat plot to identify studies contributing to heterogeneity and influence.
     X: Contribution to Q (heterogeneity)
@@ -398,7 +493,8 @@ def generate_baujat_plot(df, disease, exposure, outcome="Incidence", exclude_met
     plt.scatter(q_contributions, influence, alpha=0.6, edgecolors='k')
 
     for i, txt in enumerate(df.index):
-        plt.annotate(str(txt), (float(q_contributions[i]), float(influence[i])), fontsize=8, alpha=0.7)
+        plt.annotate(plot_study_label(df.iloc[i], txt), (float(q_contributions[i]), float(influence[i])),
+                     xytext=(4, 4), textcoords='offset points', fontsize=8, alpha=0.7)
 
     plt.xlabel('Contribution to Heterogeneity (Q)')
     plt.ylabel('Influence on Pooled Effect')
@@ -410,7 +506,7 @@ def generate_baujat_plot(df, disease, exposure, outcome="Incidence", exclude_met
     safe_outcome = re.sub(r'[^a-zA-Z0-9]+', '_', outcome.lower()).strip('_')
     safe_meta = "primary" if exclude_meta else "all"
     # Create exposure subfolder
-    exposure_dir = os.path.join("static", safe_exposure)
+    exposure_dir = os.path.join("static", plot_namespace or "", safe_exposure)
     os.makedirs(exposure_dir, exist_ok=True)
 
     path = os.path.join(exposure_dir, f"baujat_{safe_disease}_{safe_outcome}_{safe_meta}.png")
@@ -428,6 +524,7 @@ def perform_meta_analysis(
     df_all=None,
     screening_stats=None,
     generate_plots=True,
+    plot_namespace=None,
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
@@ -444,15 +541,9 @@ def perform_meta_analysis(
     df_clean = filter_curated_meta_analysis_exclusions(
         df_clean, disease, exposure, outcome
     )
-    # Screened child evidence is visible in its hierarchy parents, but the
-    # explicit hierarchy contract forbids pooling those correlated child rows
-    # as independent parent-level estimates.
-    if 'pool_in_parent_meta_analysis' in df_clean.columns:
-        df_clean = df_clean.loc[
-            df_clean['pool_in_parent_meta_analysis'].map(
-                is_parent_pooling_eligible
-            )
-        ].copy()
+    # Screened child evidence is visible in hierarchy parents, but correlated
+    # endpoint/exposure projections are inventory rather than pooled estimates.
+    df_clean = poolable_meta_analysis_rows(df_clean)
     if 'Effect Type' in df_clean.columns:
         eligible_effect = df_clean['Effect Type'].map(is_eligible_effect_type)
         df_clean = df_clean.loc[eligible_effect].copy()
@@ -486,12 +577,31 @@ def perform_meta_analysis(
     # for the selected cardiovascular endpoint, then compute heterogeneity on log(RR).
     p0 = baseline_risk_for_disease(disease)
 
-    def convert_to_rr(es, eff_type):
-        return convert_ratio_to_rr(es, eff_type, p0)
+    def row_baseline(row):
+        direct_disease = row.get('Direct Disease')
+        if not direct_disease or str(direct_disease).strip() in {'-', 'None', 'nan'}:
+            direct_disease = disease
+        return baseline_risk_for_disease(
+            direct_disease,
+            row.get('Gender') or row.get('gender') or row.get('Sex') or row.get('sex'),
+        )
 
-    df_clean['converted_ES'] = df_clean.apply(lambda x: convert_to_rr(x['Effect Size'], x['Effect Type']), axis=1)
-    df_clean['converted_Lower_CI'] = df_clean.apply(lambda x: convert_to_rr(x['Lower CI'], x['Effect Type']), axis=1)
-    df_clean['converted_Upper_CI'] = df_clean.apply(lambda x: convert_to_rr(x['Upper CI'], x['Effect Type']), axis=1)
+    df_clean['conversion_baseline_risk'] = df_clean.apply(row_baseline, axis=1)
+
+    def convert_to_rr(row, column):
+        return convert_ratio_to_rr(
+            row[column], row['Effect Type'], row['conversion_baseline_risk']
+        )
+
+    df_clean['converted_ES'] = df_clean.apply(
+        lambda row: convert_to_rr(row, 'Effect Size'), axis=1
+    )
+    df_clean['converted_Lower_CI'] = df_clean.apply(
+        lambda row: convert_to_rr(row, 'Lower CI'), axis=1
+    )
+    df_clean['converted_Upper_CI'] = df_clean.apply(
+        lambda row: convert_to_rr(row, 'Upper CI'), axis=1
+    )
 
     df_clean['log_ES'] = df_clean.apply(
         lambda x: np.log(x['converted_ES'])
@@ -711,7 +821,7 @@ def perform_meta_analysis(
                 baujat_url = None
                 if generate_plots:
                     try:
-                        baujat_path = generate_baujat_plot(analysis_df, disease, exposure, outcome=outcome, exclude_meta=exclude_meta)
+                        baujat_path = generate_baujat_plot(analysis_df, disease, exposure, outcome=outcome, exclude_meta=exclude_meta, plot_namespace=plot_namespace)
                         if baujat_path:
                             baujat_url = f"{baujat_path}?t=" + str(np.random.randint(0,10000))
                     except Exception as e:
@@ -804,24 +914,15 @@ def perform_meta_analysis(
                 is_log = any(is_eligible_effect_type(row['Effect Type']) for _, row in fp_df.iterrows())
                 xlbl = "Log Relative Risk (95% CI)" if is_log else "Effect Size (95% CI)"
 
-                forest_ax = forestplot.forestplot(
-                    fp_df,
-                    estimate="est",
-                    ll="lb",
-                    hl="ub",
-                    varlabel="label",
-                    rightannote=['Est. RR (95% CI)'],
-                    right_annoteheaders=['Est. RR (95% CI)'],
-                    xlabel=xlbl,
-                    title=f"Forest Plot: {disease} vs {exposure}",
-                    flush=True,
-                    color_alt_rows=True,
-                    figsize=(12, dynamic_height),
+                forest_ax = render_forest(
+                    fp_df, xlabel=xlbl, title=f"Forest Plot: {disease} vs {exposure}",
+                    numeric_column='Est. RR (95% CI)', numeric_header='Est. RR (95% CI)',
+                    height=dynamic_height,
                 )
 
                 if generate_plots:
                     # Create exposure subfolder
-                    exposure_dir = os.path.join("static", safe_exposure)
+                    exposure_dir = os.path.join("static", plot_namespace or "", safe_exposure)
                     os.makedirs(exposure_dir, exist_ok=True)
 
                     # Generate unique filename using pre-defined safe strings
@@ -870,7 +971,7 @@ def perform_meta_analysis(
                 if generate_plots:
                     # Generate unique filename for funnel plot using pre-defined safe strings
                     funnel_filename = f"funnel_{safe_disease}_{safe_outcome}_{safe_meta}.png"
-                    exposure_dir = os.path.join("static", safe_exposure)
+                    exposure_dir = os.path.join("static", plot_namespace or "", safe_exposure)
                     os.makedirs(exposure_dir, exist_ok=True)
 
                     funnel_path = os.path.join(exposure_dir, funnel_filename)
@@ -883,7 +984,15 @@ def perform_meta_analysis(
         # Convert df to records
         # Use df_all for the return list so the table shows everything
         # Gracefully handle fields absent from an older screening packet.
-        cols_to_keep = ['Study', 'PMID', 'Effect ID', 'Direct Exposure', 'Displayed Exposure', 'Hierarchy Inherited', 'pool_in_parent_meta_analysis', 'Effect Size', 'Lower CI', 'Upper CI', 'P Value', 'Population', 'Location', 'Gender', 'Ethnicity', 'Ethnicity Basis', 'Ethnicity Supporting Text', 'Reference', 'Authors', 'Journal', 'Year', 'Link', 'Effect Type', 'SE', 'Sample Size', 'Cases', 'Estimated Cases', 'Design', 'Timing', 'Continent', 'Stage', 'Quality %', 'Quality Score', 'comparison_type', 'JBI', 'exposure_measurement_type', 'exposure_measurement_supporting_text', 'extraction_supporting_text']
+        cols_to_keep = ['Study', 'PMID', 'Effect ID', 'Direct Exposure', 'Displayed Exposure', 'Hierarchy Inherited', 'Direct Disease', 'Displayed Disease', 'Disease Hierarchy Inherited', 'pool_in_exposure_parent_meta_analysis', 'pool_in_disease_parent_meta_analysis', 'pool_in_parent_meta_analysis', 'Baseline Risk', 'Baseline Risk Basis', 'Effect Size', 'Lower CI', 'Upper CI', 'P Value', 'Population', 'Location', 'Gender', 'Ethnicity', 'Ethnicity Basis', 'Ethnicity Supporting Text', 'Reference', 'Authors', 'Journal', 'Year', 'Link', 'Effect Type', 'SE', 'Sample Size', 'Cases', 'Estimated Cases', 'Design', 'Timing', 'Continent', 'Stage', 'Quality %', 'Quality Score', 'comparison_type', 'JBI', 'exposure_measurement_type', 'exposure_measurement_supporting_text', 'extraction_supporting_text']
+        cols_to_keep += ['display_only', 'pooling_exclusion_reason', 'subexposure_pooling_selected', 'subexposure_inherited', 'subexposure_source', 'subexposure_projection_id', 'subexposure_pooling_reason', 'include_subexposures']
+        cols_to_keep += [
+            'PMCID', 'Baseline Risk Source', 'Cases Estimated', 'Case Estimation',
+            'estimated_cases', 'cases_estimated', 'case_estimation',
+            'Effect Direction Imputed', 'Effect Direction Imputation Reason',
+            'effect_direction_imputed', 'effect_direction_imputation_reason',
+            'effect_inverted', 'ci_method', 'p_value_method',
+        ]
 
         # The screening pipeline stores extraction keys in lower-case while the
         # public study table keeps its long-standing title-cased column names.
@@ -893,10 +1002,12 @@ def perform_meta_analysis(
             df_all['Gender'] = df_all['gender']
 
         # Ensure columns exist in df_all
+        from scripts.dietary_only_policy import AUDIT_FIELDS
+        cols_to_keep += [field for field in AUDIT_FIELDS if field in df_all.columns and field not in cols_to_keep]
         for col in cols_to_keep:
             if col not in df_all.columns:
                 if col == 'exposure_measurement_type':
-                    df_all[col] = 'unclear'
+                    df_all[col] = 'NA'
                 elif col == 'exposure_measurement_supporting_text':
                     df_all[col] = ''
                 elif col == 'extraction_supporting_text':
@@ -915,8 +1026,28 @@ def perform_meta_analysis(
                     df_all[col] = exposure
                 elif col == 'Hierarchy Inherited':
                     df_all[col] = False
-                elif col == 'pool_in_parent_meta_analysis':
+                elif col == 'Direct Disease':
+                    df_all[col] = disease
+                elif col == 'Displayed Disease':
+                    df_all[col] = disease
+                elif col == 'Disease Hierarchy Inherited':
+                    df_all[col] = False
+                elif col in {
+                    'pool_in_exposure_parent_meta_analysis',
+                    'pool_in_disease_parent_meta_analysis',
+                    'pool_in_parent_meta_analysis',
+                }:
                     df_all[col] = True
+                elif col == 'Baseline Risk':
+                    df_all[col] = df_all.apply(
+                        lambda row: baseline_risk_for_disease(
+                            row.get('Direct Disease') or disease,
+                            row.get('Gender'),
+                        ),
+                        axis=1,
+                    )
+                elif col == 'Baseline Risk Basis':
+                    df_all[col] = 'legacy_reconstructed'
                 else:
                     df_all[col] = "-"
 
@@ -929,7 +1060,10 @@ def perform_meta_analysis(
             {None: 'NA', '': 'NA', '-': 'NA'}
         ).fillna('NA')
 
-        studies_data = df_all[cols_to_keep].to_dict(orient='records')
+        studies_data = [
+            normalize_study_imputation_fields(add_estimated_cases_to_row(row, disease))
+            for row in df_all[cols_to_keep].to_dict(orient='records')
+        ]
 
         return {
             "success": True,
@@ -937,13 +1071,14 @@ def perform_meta_analysis(
             "summary_html": summary,
             "headline": headline,
             "screening_stats": screening_stats,
+            "plot_layout_version": PLOT_LAYOUT_VERSION,
             "plot_url": (
-                f"static/{safe_exposure}/forest_{safe_disease}_{safe_outcome}_{safe_meta}.png?t="
+                f"static/{(plot_namespace + '/') if plot_namespace else ''}{safe_exposure}/forest_{safe_disease}_{safe_outcome}_{safe_meta}.png?t="
                 + str(np.random.randint(0,10000))
                 if generate_plots else None
             ),
             "funnel_plot_url": (
-                f"static/{safe_exposure}/funnel_{safe_disease}_{safe_outcome}_{safe_meta}.png?t="
+                f"static/{(plot_namespace + '/') if plot_namespace else ''}{safe_exposure}/funnel_{safe_disease}_{safe_outcome}_{safe_meta}.png?t="
                 + str(np.random.randint(0,10000))
                 if generate_plots else None
             ),

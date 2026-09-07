@@ -16,7 +16,8 @@
         <p>Evidence Summary</p>
         <nav class="header-actions" aria-label="Site navigation">
             {% include '_language_picker.html' %}
-            <a href="/summary" class="header-action" aria-current="page">Summary</a>
+            {% include '_subexposure_toggle.html' %}
+            <a href="{{ url_for('summary') }}" class="header-action" aria-current="page">Summary</a>
             <a href="/about" class="header-action header-action--primary">
                 <svg class="header-action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -31,18 +32,19 @@
     </header>
 
     <main class="summary-main">
-        <a href="/" class="summary-back-link">← Back to evidence tool</a>
+        <a href="{{ url_for('index') }}" class="summary-back-link">← Back to evidence tool</a>
 
         <section class="summary-intro" aria-labelledby="summary-title">
             <p class="summary-eyebrow">Cross-exposure overview</p>
             <h1 id="summary-title"><span>{{ selected_scope_label }}</span> <span>Evidence Summary</span></h1>
             <p>Compare pooled incidence estimates across exposure categories.</p>
             <form method="get" action="{{ url_for('summary') }}" style="display: flex; align-items: end; justify-content: center; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem;">
+                <input type="hidden" name="include_subexposures" value="{{ subexposure_mode }}">
                 <label for="summary-disease" style="display: grid; gap: 0.35rem; text-align: left; font-weight: 700;">
                     <span>Disease Scope</span>
                     <select id="summary-disease" name="disease" style="max-width: min(32rem, 82vw); padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text-bright);">
                         {% for scope_key, scope in scope_config.items() %}
-                        <option value="{{ scope.disease }}" {% if scope_key == selected_major_key %}selected{% endif %}>{{ scope.label }}</option>
+                        <option value="{{ scope.disease }}" title="{{ scope.hierarchy_path }}" {% if scope_key == selected_major_key %}selected{% endif %}>{{ scope.label }}</option>
                         {% endfor %}
                     </select>
                 </label>

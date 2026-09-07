@@ -10,28 +10,40 @@ from __future__ import annotations
 import argparse
 import calendar
 import concurrent.futures
+import fcntl
 import glob
 import hashlib
+import heapq
+import http.client
 import json
 import math
 import os
 import re
+import shutil
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
 from Bio import Entrez
+from Bio.Entrez import Parser as EntrezParser
 from dotenv import load_dotenv
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 import meta_analysis  # noqa: E402
-from effect_measure import load_disease_registry  # noqa: E402
+from effect_measure import (  # noqa: E402
+    baseline_risk_details,
+    disease_ancestors,
+    disease_hierarchy_digest,
+    load_disease_registry,
+)
 from scripts import cost_accounting, dual_screening  # noqa: E402
 
 DATA_DIR = REPO_ROOT / "data"
@@ -39,9 +51,20 @@ CACHE_DIR = REPO_ROOT / "Cached_results"
 EXPOSURES_FILE = REPO_ROOT / "static" / "exposures.json"
 SYNONYMS_FILE = DATA_DIR / "synonyms_cache.json"
 ADDITIONAL_EXPOSURES_FILE = DATA_DIR / "additionalExposure.json"
+ADDITIONAL_EXPOSURES_V2_FILE = DATA_DIR / "additionalExposureV2.json"
+ADDITIONAL_EXPOSURE_FILES = (
+    ADDITIONAL_EXPOSURES_FILE,
+    ADDITIONAL_EXPOSURES_V2_FILE,
+)
 EXPOSURE_HIERARCHY_FILE = DATA_DIR / "exposure_hierarchy.json"
 EXPOSURE_REVISION_FILE = DATA_DIR / "exposure_revision_manifest.json"
 CANDIDATE_GENERATION_STATE_NAME = "candidate_generation_state.json"
+DISCOVERY_PROGRESS_NAME = "discovery_progress.json"
+DISCOVERY_EFETCH_PROGRESS_DIR_NAME = "efetch_progress"
+DISCOVERY_LOCK_NAME = "discovery.lock"
+DISCOVERY_CHECKPOINT_INTERVAL = 25
+DISCOVERY_SEARCH_WORKERS = 1
+DISCOVERY_EFETCH_BATCH_SIZE = 100
 
 # Narrowed/reclassified current exposures are deliberately absent here: their
 # already-included records receive a local classification review and must not
@@ -54,7 +77,7 @@ REVISION_NCBI_SCOPE_FIELDS = (
 )
 
 DISEASE_QUERIES = {
-    "Total cardiovascular disease (CVD)": (
+    "Cardiovascular disease": (
         '"total cardiovascular disease"[Title/Abstract] OR '
         '"total cardiovascular diseases"[Title/Abstract] OR '
         '"overall cardiovascular disease"[Title/Abstract] OR '
@@ -64,7 +87,7 @@ DISEASE_QUERIES = {
         '("CVD"[Title/Abstract] AND ("cardiovascular"[Title/Abstract] OR '
         '"cardiac"[Title/Abstract] OR "vascular"[Title/Abstract]))'
     ),
-    "Atherosclerotic cardiovascular disease (ASCVD)": (
+    "Atherosclerotic cardiovascular disease": (
         '"atherosclerotic cardiovascular disease"[Title/Abstract] OR '
         '"atherosclerotic cardiovascular diseases"[Title/Abstract] OR '
         '"ASCVD"[Title/Abstract]'
@@ -73,8 +96,11 @@ DISEASE_QUERIES = {
         '"Coronary Disease"[MeSH Terms] OR '
         '"coronary heart disease"[Title/Abstract] OR '
         '"coronary artery disease"[Title/Abstract] OR '
-        '(("CHD"[Title/Abstract] OR "CAD"[Title/Abstract]) AND '
-        '("coronary"[Title/Abstract] OR "ischemic heart"[Title/Abstract] OR '
+        '"ischemic heart disease"[Title/Abstract] OR '
+        '"ischaemic heart disease"[Title/Abstract] OR '
+        '(("CHD"[Title/Abstract] OR "CAD"[Title/Abstract] OR '
+        '"IHD"[Title/Abstract]) AND ("coronary"[Title/Abstract] OR '
+        '"ischemic heart"[Title/Abstract] OR "ischaemic heart"[Title/Abstract] OR '
         '"atherosclerotic"[Title/Abstract]))'
     ),
     "Myocardial infarction": (
@@ -86,11 +112,44 @@ DISEASE_QUERIES = {
         '(myocardial[Title/Abstract] OR infarct*[Title/Abstract] OR '
         '"acute coronary syndrome"[Title/Abstract]))'
     ),
-    "Atrial fibrillation": (
-        '"Atrial Fibrillation"[MeSH Terms] OR '
-        '"atrial fibrillation"[Title/Abstract] OR "AFib"[Title/Abstract] OR '
-        '("AF"[Title/Abstract] AND ("atrial"[Title/Abstract] OR '
-        '"fibrillation"[Title/Abstract] OR "cardiac arrhythmia"[Title/Abstract]))'
+    "Non-ST elevation myocardial infarction": (
+        '"non-ST elevation myocardial infarction"[Title/Abstract] OR '
+        '"non-ST-elevation myocardial infarction"[Title/Abstract] OR '
+        '"non-ST segment elevation myocardial infarction"[Title/Abstract] OR '
+        '"non-ST-segment elevation myocardial infarction"[Title/Abstract] OR '
+        '"non-ST elevation MI"[Title/Abstract] OR '
+        '"non-ST-elevation MI"[Title/Abstract] OR "NSTEMI"[Title/Abstract]'
+    ),
+    "ST-elevation myocardial infarction": (
+        '"ST elevation myocardial infarction"[Title/Abstract] OR '
+        '"ST-elevation myocardial infarction"[Title/Abstract] OR '
+        '"ST segment elevation myocardial infarction"[Title/Abstract] OR '
+        '"ST-segment elevation myocardial infarction"[Title/Abstract] OR '
+        '"ST elevation MI"[Title/Abstract] OR '
+        '"ST-elevation MI"[Title/Abstract] OR "STEMI"[Title/Abstract]'
+    ),
+    "Stroke": (
+        '"Stroke"[MeSH Terms] OR "stroke"[Title/Abstract] OR '
+        '"strokes"[Title/Abstract] OR "cerebrovascular accident"[Title/Abstract] OR '
+        '("CVA"[Title/Abstract] AND ("cerebrovascular"[Title/Abstract] OR '
+        '"stroke"[Title/Abstract]))'
+    ),
+    "Ischemic stroke": (
+        '"Brain Ischemia"[MeSH Terms] OR "Cerebral Infarction"[MeSH Terms] OR '
+        '"ischemic stroke"[Title/Abstract] OR "ischaemic stroke"[Title/Abstract] OR '
+        '"cerebral infarction"[Title/Abstract] OR '
+        '"ischemic cerebrovascular accident"[Title/Abstract] OR '
+        '"ischemic CVA"[Title/Abstract]'
+    ),
+    "Hemorrhagic stroke": (
+        '"Cerebral Hemorrhage"[MeSH Terms] OR '
+        '"Subarachnoid Hemorrhage"[MeSH Terms] OR '
+        '"hemorrhagic stroke"[Title/Abstract] OR '
+        '"haemorrhagic stroke"[Title/Abstract] OR '
+        '"intracerebral hemorrhage"[Title/Abstract] OR '
+        '"intracerebral haemorrhage"[Title/Abstract] OR '
+        '"hemorrhagic cerebrovascular accident"[Title/Abstract] OR '
+        '"hemorrhagic CVA"[Title/Abstract]'
     ),
     "Heart failure": (
         '"Heart Failure"[MeSH Terms] OR "heart failure"[Title/Abstract] OR '
@@ -99,19 +158,40 @@ DISEASE_QUERIES = {
         '("heart"[Title/Abstract] OR "cardiac"[Title/Abstract] OR '
         '"ventricular"[Title/Abstract]))'
     ),
-    "Stroke": (
-        '"Stroke"[MeSH Terms] OR "stroke"[Title/Abstract] OR '
-        '"strokes"[Title/Abstract] OR "cerebrovascular accident"[Title/Abstract] OR '
-        '("CVA"[Title/Abstract] AND ("cerebrovascular"[Title/Abstract] OR '
-        '"stroke"[Title/Abstract]))'
+    "Heart failure with reduced ejection fraction": (
+        '"heart failure with reduced ejection fraction"[Title/Abstract] OR '
+        '"HF with reduced ejection fraction"[Title/Abstract] OR '
+        '"HF with reduced EF"[Title/Abstract] OR '
+        '"HFrEF"[Title/Abstract] OR "systolic heart failure"[Title/Abstract]'
+    ),
+    "Heart failure with preserved ejection fraction": (
+        '"heart failure with preserved ejection fraction"[Title/Abstract] OR '
+        '"HF with preserved ejection fraction"[Title/Abstract] OR '
+        '"HF with preserved EF"[Title/Abstract] OR '
+        '"HFpEF"[Title/Abstract] OR "diastolic heart failure"[Title/Abstract]'
+    ),
+    "Atrial fibrillation": (
+        '"Atrial Fibrillation"[MeSH Terms] OR '
+        '"atrial fibrillation"[Title/Abstract] OR "AFib"[Title/Abstract] OR '
+        '("AF"[Title/Abstract] AND ("atrial"[Title/Abstract] OR '
+        '"fibrillation"[Title/Abstract] OR "cardiac arrhythmia"[Title/Abstract]))'
     ),
     "Peripheral artery disease": (
         '"Peripheral Arterial Disease"[MeSH Terms] OR '
         '"peripheral artery disease"[Title/Abstract] OR '
         '"peripheral arterial disease"[Title/Abstract] OR '
+        '"lower-extremity peripheral artery disease"[Title/Abstract] OR '
+        '"lower-extremity PAD"[Title/Abstract] OR '
         '("PAD"[Title/Abstract] AND ("peripheral"[Title/Abstract] OR '
         '"arterial"[Title/Abstract] OR "vascular"[Title/Abstract] OR '
         '"lower extremity"[Title/Abstract]))'
+    ),
+    "Aortic stenosis": (
+        '"Aortic Valve Stenosis"[MeSH Terms] OR '
+        '"aortic stenosis"[Title/Abstract] OR '
+        '"aortic valve stenosis"[Title/Abstract] OR '
+        '"calcific aortic stenosis"[Title/Abstract] OR '
+        '"calcific aortic valve stenosis"[Title/Abstract]'
     ),
     "Venous thromboembolism": (
         '"Venous Thromboembolism"[MeSH Terms] OR '
@@ -157,8 +237,69 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def require_candidate_generation_ready(output_dir: Path) -> dict[str, Any] | None:
-    """Fail closed while a superseded candidate generation is being replaced."""
+@contextmanager
+def _exclusive_discovery_lock(output_dir: Path):
+    """Serialize discovery while allowing an unlocked stale lock file to resume."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = output_dir / DISCOVERY_LOCK_NAME
+    handle = lock_path.open("a+", encoding="utf-8")
+    locked = False
+    try:
+        try:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError(
+                "NCBI discovery is already running for this output directory"
+            ) from exc
+        locked = True
+        handle.seek(0)
+        handle.truncate()
+        json.dump(
+            {
+                "pid": os.getpid(),
+                "acquired_at": datetime.now().astimezone().isoformat(),
+            },
+            handle,
+        )
+        handle.flush()
+        yield
+    finally:
+        if locked:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        handle.close()
+
+
+def _discovery_lock_is_active(output_dir: Path) -> bool:
+    """Return whether another live process currently owns the discovery lock."""
+    lock_path = output_dir / DISCOVERY_LOCK_NAME
+    if not lock_path.exists():
+        return False
+    with lock_path.open("a+", encoding="utf-8") as handle:
+        try:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    return False
+
+
+def require_candidate_generation_ready(
+    output_dir: Path,
+    *,
+    allow_discovery_progress: bool = False,
+) -> dict[str, Any] | None:
+    """Fail closed while candidate discovery or replacement is incomplete."""
+    if _discovery_lock_is_active(output_dir) and not allow_discovery_progress:
+        raise RuntimeError(
+            "NCBI discovery is running; wait for the discover stage before running "
+            "downstream stages"
+        )
+    progress_path = output_dir / DISCOVERY_PROGRESS_NAME
+    if progress_path.exists() and not allow_discovery_progress:
+        raise RuntimeError(
+            "NCBI discovery is incomplete; resume the discover stage before running "
+            "downstream stages"
+        )
     state_path = output_dir / CANDIDATE_GENERATION_STATE_NAME
     if not state_path.exists():
         return None
@@ -263,19 +404,41 @@ def saved_contexts() -> set[tuple[str, str, str]]:
         cached = load_json(path, {})
         if not isinstance(cached, dict):
             continue
-        exposure = safe_context_part(cached.get("exposure") or path.parent.name)
-        cancer = safe_context_part(
+        displayed_exposure = str(cached.get("exposure") or path.parent.name)
+        displayed_disease = str(
             cached.get("disease") or cached.get("cancer") or "unknown_disease"
         )
         for study in cached.get("studies", []):
             pmid = str(study.get("PMID") or "").strip()
             if pmid and pmid.lower() not in {"none", "nan"}:
-                values.add((pmid, exposure, cancer))
+                direct_exposure = safe_context_part(
+                    study.get("Direct Exposure") or displayed_exposure
+                )
+                direct_disease = safe_context_part(
+                    study.get("Direct Disease") or displayed_disease
+                )
+                values.add((pmid, direct_exposure, direct_disease))
     return values
 
 
 def clean_search_term(term: str) -> str:
     return re.sub(r"\s+", " ", str(term or "")).strip().strip('"')
+
+
+def bacterial_genus_initial_aliases(
+    exposure: str,
+    entry: dict[str, Any] | None,
+) -> list[str]:
+    """Generate reviewed shorthand only for opt-in bacterial species entries."""
+    if not isinstance(entry, dict) or entry.get("taxonomy") != "bacterial_species":
+        return []
+    match = re.fullmatch(r"([A-Z][A-Za-z-]+)\s+(.+)", str(exposure).strip())
+    if not match:
+        # A genus-only exposure has no species epithet to abbreviate safely.
+        return []
+    genus, remainder = match.groups()
+    initial = genus[0].upper()
+    return [f"{initial}. {remainder}", f"{initial}.{remainder}"]
 
 
 def _split_catalog_scalar(value: Any, exposure: str, field: str) -> list[str]:
@@ -304,14 +467,28 @@ def current_exposure_names() -> list[str]:
 
 
 def additional_exposure_catalog() -> dict[str, dict[str, Any]]:
-    raw = load_json(ADDITIONAL_EXPOSURES_FILE, {})
-    if not isinstance(raw, dict):
-        raise ValueError("data/additionalExposure.json must be a JSON object")
-    return {
-        str(name): dict(entry) if isinstance(entry, dict) else {"core": entry}
-        for name, entry in raw.items()
-        if str(name).strip()
-    }
+    """Return both additional catalogs in stable V1-then-V2 order."""
+    merged: dict[str, dict[str, Any]] = {}
+    owner_by_key: dict[str, Path] = {}
+    for path in ADDITIONAL_EXPOSURE_FILES:
+        raw = load_json(path, {})
+        if not isinstance(raw, dict):
+            raise ValueError(f"data/{path.name} must be a JSON object")
+        for raw_name, entry in raw.items():
+            name = str(raw_name).strip()
+            if not name:
+                continue
+            key = name.casefold()
+            if key in owner_by_key:
+                raise ValueError(
+                    f"Additional exposure {name!r} is duplicated between "
+                    f"data/{owner_by_key[key].name} and data/{path.name}"
+                )
+            owner_by_key[key] = path
+            merged[name] = (
+                dict(entry) if isinstance(entry, dict) else {"core": entry}
+            )
+    return merged
 
 
 def revision_manifest() -> dict[str, Any]:
@@ -319,6 +496,16 @@ def revision_manifest() -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ValueError("data/exposure_revision_manifest.json must be a JSON object")
     return raw
+
+
+def removed_exposure_names() -> set[str]:
+    """Return canonical exposure names explicitly retired by the protocol."""
+    values = revision_manifest().get("removed_exposures", [])
+    if not isinstance(values, list) or not all(
+        isinstance(value, str) for value in values
+    ):
+        raise ValueError("Revision manifest removed_exposures must be a string list")
+    return {value.strip().casefold() for value in values if value.strip()}
 
 
 def _revision_group_names(field_names: tuple[str, ...]) -> set[str]:
@@ -416,6 +603,7 @@ def _source_record_id(source: str, cancer: str, study: dict[str, Any]) -> str:
         "cancer": cancer,
         "pmid": str(study.get("PMID") or ""),
         "direct_exposure": str(study.get("Direct Exposure") or source),
+        "direct_disease": str(study.get("Direct Disease") or cancer),
         "effect_type": str(study.get("Effect Type") or "").upper(),
         "effect_size": study.get("Effect Size"),
         "ci_lower": study.get("Lower CI"),
@@ -433,14 +621,16 @@ def _source_record_id(source: str, cancer: str, study: dict[str, Any]) -> str:
 
 def _canonical_digest(value: Any) -> str:
     """Return a stable digest for durable scope and lineage comparisons."""
-    material = json.dumps(
-        value,
+    encoder = json.JSONEncoder(
         sort_keys=True,
         ensure_ascii=False,
         separators=(",", ":"),
         default=str,
     )
-    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+    digest = hashlib.sha256()
+    for chunk in encoder.iterencode(value):
+        digest.update(chunk.encode("utf-8"))
+    return digest.hexdigest()
 
 
 def _reclassification_source_digest(
@@ -473,9 +663,15 @@ def included_reclassification_records() -> list[dict[str, Any]]:
                     if not pmid or pmid.casefold() in {"none", "nan"}:
                         continue
                     direct = str(study.get("Direct Exposure") or source).strip()
+                    direct_disease = str(
+                        study.get("Direct Disease") or cancer
+                    ).strip()
                     # Child evidence already rolled into a parent is not a direct
                     # source record and must never be reclassified a second time.
-                    if direct.casefold() != source.casefold():
+                    if (
+                        direct.casefold() != source.casefold()
+                        or direct_disease.casefold() != cancer.casefold()
+                    ):
                         continue
                     record_id = _source_record_id(source, cancer, study)
                     if record_id not in records:
@@ -570,7 +766,7 @@ def exposure_terms(
     collisions = sorted(name for name in additional if name.casefold() in current_casefold)
     if collisions:
         raise ValueError(
-            "additionalExposure.json duplicates current canonical exposures: "
+            "Additional exposure catalogs duplicate current canonical exposures: "
             + ", ".join(collisions)
         )
     exposures = []
@@ -586,8 +782,8 @@ def exposure_terms(
                 "Revision manifest names are not current canonical exposures: "
                 + ", ".join(unknown)
             )
-        # A revision run searches expanded/new current entries plus the entire
-        # approved additional catalog. Narrowed entries are intentionally local.
+        # A revision run searches expanded/new current entries plus both complete
+        # additional catalogs. Narrowed entries are intentionally local.
         exposures = [
             name for name in current if name.casefold() in selected_current
         ] + list(additional)
@@ -597,6 +793,13 @@ def exposure_terms(
     additional_by_name = {
         str(name).casefold(): value for name, value in additional.items()
     }
+    removed = removed_exposure_names()
+    prohibited = [name for name in exposures if name.casefold() in removed]
+    if prohibited:
+        raise ValueError(
+            "Removed exposure(s) cannot enter discovery: "
+            + ", ".join(prohibited)
+        )
     result: dict[str, list[str]] = {}
     for exposure in exposures:
         key = str(exposure).casefold()
@@ -608,6 +811,7 @@ def exposure_terms(
             else []
         )
         if isinstance(cache_entry, dict):
+            terms.extend(bacterial_genus_initial_aliases(str(exposure), cache_entry))
             # ``guarded`` terms are deliberately broad discovery hooks that
             # must survive Luna/Sol classification; they are not promoted to
             # interchangeable UI aliases. ``downstream``/``related`` remain
@@ -621,16 +825,30 @@ def exposure_terms(
                     terms.extend(value)
                 else:
                     terms.extend(_split_catalog_scalar(value, str(exposure), field))
+            approved_short = cache_entry.get("approved_short_search_terms", [])
+            if not isinstance(approved_short, list) or not all(
+                isinstance(value, str) for value in approved_short
+            ):
+                raise ValueError(
+                    f"Exposure {exposure!r} approved_short_search_terms must be a string list"
+                )
+            terms.extend(approved_short)
+            approved_short_keys = {
+                clean_search_term(value).casefold()
+                for value in approved_short
+                if clean_search_term(value)
+            }
         else:
             terms.extend(
                 _split_catalog_scalar(cache_entry, str(exposure), "<entry>")
             )
+            approved_short_keys = set()
         seen: set[str] = set()
         cleaned: list[str] = []
         for raw_term in terms:
             term = clean_search_term(raw_term)
             key = term.casefold()
-            if len(term) >= 3 and key not in seen:
+            if (len(term) >= 3 or key in approved_short_keys) and key not in seen:
                 cleaned.append(term)
                 seen.add(key)
         # Keep the explicitly reviewed vocabulary intact. The longest current
@@ -662,6 +880,251 @@ def discovery_context_manifest(exposures: Iterable[str]) -> list[dict[str, str]]
         for exposure in exposures
         for disease in DISEASE_QUERIES
     ]
+
+
+def discovery_search_context_id(exposure: str, disease: str) -> str:
+    """Return a stable checkpoint key for one direct NCBI search context."""
+    material = json.dumps(
+        [str(exposure), str(disease)],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def discovery_progress_input_digest(
+    *,
+    start_date: str | None,
+    end_date: str,
+    catalog: str,
+    revision_aware: bool,
+    rescreen_saved_contexts: bool,
+    selected_exposures: list[str] | None,
+    searched_exposures: list[str],
+    vocabulary_digest: str,
+) -> str:
+    """Bind resumable NCBI progress to the exact immutable search contract."""
+    payload = {
+        "publication_date_start": start_date,
+        "publication_date_end": end_date,
+        "catalog": catalog,
+        "revision_aware": bool(revision_aware),
+        "rescreen_saved_contexts": bool(rescreen_saved_contexts),
+        "selected_exposures": selected_exposures,
+        "searched_exposures": searched_exposures,
+        "vocabulary_digest": vocabulary_digest,
+        "disease_query_digest": disease_query_digest(),
+    }
+    material = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _load_discovery_progress(path: Path) -> dict[str, Any]:
+    """Load an existing checkpoint strictly so interrupted work is never erased."""
+    if not path.exists():
+        return {}
+    try:
+        with path.open(encoding="utf-8") as handle:
+            checkpoint = json.load(handle)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            "Discovery checkpoint is unreadable; preserve it for audit or remove it "
+            f"explicitly to restart discovery: {path}"
+        ) from exc
+    if not isinstance(checkpoint, dict):
+        raise RuntimeError(
+            "Discovery checkpoint must contain a JSON object; preserve it for audit "
+            f"or remove it explicitly to restart discovery: {path}"
+        )
+    return checkpoint
+
+
+def _normalise_esearch_overlap_audit(audit: dict[str, Any]) -> dict[str, Any]:
+    """Validate overlap accounting and upgrade pre-overlap checkpoint rows.
+
+    PubMed's ``pdat`` matching can place one PMID in two adjacent, nominally
+    disjoint date leaves. The complete result is therefore the union of leaf
+    PMIDs, not necessarily the sum of leaf Counts. Older checkpoint rows were
+    only sealable when those values were equal, so they can be upgraded with a
+    zero-overlap audit without repeating their NCBI searches.
+    """
+    if not isinstance(audit, dict):
+        raise ValueError("ESearch audit must be an object")
+    normalised = dict(audit)
+    reported_count = normalised.get("reported_count")
+    leaves = normalised.get("leaf_intervals")
+    if (
+        isinstance(reported_count, bool)
+        or not isinstance(reported_count, int)
+        or reported_count < 0
+        or not isinstance(leaves, list)
+    ):
+        raise ValueError("ESearch root or leaf count is malformed")
+
+    leaf_reported_count_sum = 0
+    for leaf in leaves:
+        if not isinstance(leaf, dict):
+            raise ValueError("ESearch leaf audit must be an object")
+        leaf_count = leaf.get("reported_count")
+        if (
+            isinstance(leaf_count, bool)
+            or not isinstance(leaf_count, int)
+            or leaf_count < 0
+            or leaf.get("returned_unique_pmids") != leaf_count
+        ):
+            raise ValueError("ESearch leaf Count/unique PMID audit is malformed")
+        leaf_reported_count_sum += leaf_count
+
+    overlap_pmids_deduplicated = leaf_reported_count_sum - reported_count
+    if overlap_pmids_deduplicated < 0:
+        raise ValueError("ESearch leaf Counts do not cover the root Count")
+
+    recorded_leaf_sum = normalised.get("leaf_reported_count_sum")
+    recorded_overlap = normalised.get("overlap_pmids_deduplicated")
+    if recorded_leaf_sum is None and recorded_overlap is None:
+        # Before overlap-aware traversal, a row with a nonzero difference could
+        # not pass the parent/child invariant and therefore cannot be legacy.
+        if overlap_pmids_deduplicated != 0:
+            raise ValueError("ESearch overlap accounting is missing")
+        recorded_leaf_sum = leaf_reported_count_sum
+        recorded_overlap = 0
+    if (
+        isinstance(recorded_leaf_sum, bool)
+        or not isinstance(recorded_leaf_sum, int)
+        or recorded_leaf_sum != leaf_reported_count_sum
+        or isinstance(recorded_overlap, bool)
+        or not isinstance(recorded_overlap, int)
+        or recorded_overlap != overlap_pmids_deduplicated
+    ):
+        raise ValueError("ESearch overlap accounting is inconsistent")
+
+    split_intervals = normalised.get("split_intervals")
+    if split_intervals is None:
+        # Legacy successful split traversals necessarily had zero overlap.
+        if overlap_pmids_deduplicated != 0:
+            raise ValueError("ESearch split overlap audit is missing")
+        split_intervals = []
+    if not isinstance(split_intervals, list):
+        raise ValueError("ESearch split interval audit is malformed")
+    split_overlap_sum = 0
+    for split in split_intervals:
+        if not isinstance(split, dict):
+            raise ValueError("ESearch split interval audit is malformed")
+        parent_count = split.get("parent_reported_count")
+        left_count = split.get("left_reported_count")
+        right_count = split.get("right_reported_count")
+        child_sum = split.get("child_reported_count_sum")
+        child_unique = split.get("returned_unique_pmids")
+        split_overlap = split.get("overlap_pmids_deduplicated")
+        values = (
+            parent_count,
+            left_count,
+            right_count,
+            child_sum,
+            child_unique,
+            split_overlap,
+        )
+        if (
+            any(isinstance(value, bool) or not isinstance(value, int) for value in values)
+            or any(value < 0 for value in values)
+            or child_sum != left_count + right_count
+            or child_unique != parent_count
+            or split_overlap != child_sum - child_unique
+            or split.get("complete") is not True
+        ):
+            raise ValueError("ESearch split overlap accounting is inconsistent")
+        split_overlap_sum += split_overlap
+    if split_overlap_sum != overlap_pmids_deduplicated:
+        raise ValueError("ESearch split and root overlap accounting disagree")
+
+    normalised["leaf_reported_count_sum"] = leaf_reported_count_sum
+    normalised["overlap_pmids_deduplicated"] = overlap_pmids_deduplicated
+    normalised["split_intervals"] = split_intervals
+    return normalised
+
+
+def _validated_discovery_progress_rows(
+    checkpoint: dict[str, Any],
+    *,
+    input_digest: str,
+    jobs_by_context: dict[str, tuple[str, str, str]],
+) -> tuple[dict[str, dict[str, Any]], float]:
+    """Load only exact, complete NCBI query rows from a matching checkpoint."""
+    if not checkpoint:
+        return {}, 0.0
+    if checkpoint.get("schema_version") != 1:
+        raise RuntimeError("Discovery checkpoint schema_version is malformed")
+    raw_results = checkpoint.get("results_by_context")
+    if not isinstance(raw_results, dict):
+        raise RuntimeError("Discovery checkpoint results_by_context is malformed")
+    if checkpoint.get("input_digest") != input_digest:
+        # A readable checkpoint for another complete search contract is stale
+        # for this invocation and may be replaced. Matching generations below
+        # remain strict so damaged resumable work is never silently erased.
+        return {}, 0.0
+    validated: dict[str, dict[str, Any]] = {}
+    for context_key, row in raw_results.items():
+        expected = jobs_by_context.get(str(context_key))
+        if expected is None or not isinstance(row, dict):
+            raise RuntimeError("Discovery checkpoint contains an unknown search context")
+        exposure, disease, query = expected
+        pmids = row.get("pmids")
+        audit = row.get("audit")
+        expected_query_sha = hashlib.sha256(query.encode("utf-8")).hexdigest()
+        if not isinstance(audit, dict):
+            raise RuntimeError(
+                f"Discovery checkpoint audit is malformed for {exposure}/{disease}"
+            )
+        try:
+            audit = _normalise_esearch_overlap_audit(audit)
+        except ValueError as exc:
+            raise RuntimeError(
+                f"Discovery checkpoint row is incomplete or stale for {exposure}/{disease}"
+            ) from exc
+        reported_count = audit.get("reported_count")
+        returned_count = audit.get("returned_unique_pmids")
+        request_count = audit.get("request_count")
+        if (
+            row.get("exposure") != exposure
+            or row.get("cancer") != disease
+            or row.get("query_sha256") != expected_query_sha
+            or not isinstance(pmids, list)
+            or not all(
+                isinstance(pmid, str)
+                and re.fullmatch(r"[1-9][0-9]*", pmid) is not None
+                for pmid in pmids
+            )
+            or len(pmids) != len(set(pmids))
+            or audit.get("complete") is not True
+            or isinstance(reported_count, bool)
+            or not isinstance(reported_count, int)
+            or reported_count < 0
+            or isinstance(returned_count, bool)
+            or not isinstance(returned_count, int)
+            or returned_count < 0
+            or reported_count != len(pmids)
+            or returned_count != len(pmids)
+            or isinstance(request_count, bool)
+            or not isinstance(request_count, int)
+            or request_count < 0
+            or not isinstance(audit.get("leaf_intervals"), list)
+        ):
+            raise RuntimeError(
+                f"Discovery checkpoint row is incomplete or stale for {exposure}/{disease}"
+            )
+        validated_row = dict(row)
+        validated_row["audit"] = audit
+        validated[str(context_key)] = validated_row
+    try:
+        elapsed = max(0.0, float(checkpoint.get("elapsed_seconds") or 0.0))
+    except (TypeError, ValueError):
+        elapsed = 0.0
+    return validated, elapsed
 
 
 def validate_current_discovery_scope(candidates: dict[str, Any]) -> list[str]:
@@ -744,6 +1207,75 @@ def inherited_exposures(exposure: str) -> list[str]:
     return inherited
 
 
+def inherited_diseases(disease: str) -> list[str]:
+    """Return explicit disease ancestors; legacy non-CVD fixtures have none."""
+    try:
+        return list(disease_ancestors(disease))
+    except ValueError:
+        return []
+
+
+def evidence_hierarchy_projections(item: dict[str, Any]) -> list[dict[str, Any]]:
+    """Project one direct screened effect into exposure and disease ancestors."""
+    direct_exposure = str(
+        item.get("direct_exposure") or item.get("exposure") or ""
+    )
+    direct_disease = str(
+        item.get("direct_disease") or item.get("cancer") or ""
+    )
+    exposure_targets = [
+        direct_exposure,
+        *[
+            str(value)
+            for value in (
+                item.get("inherited_exposures")
+                or inherited_exposures(direct_exposure)
+            )
+        ],
+    ]
+    disease_targets = [
+        direct_disease,
+        *[
+            str(value)
+            for value in (
+                item.get("inherited_diseases")
+                or inherited_diseases(direct_disease)
+            )
+        ],
+    ]
+    projected: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for target_exposure in exposure_targets:
+        for target_disease in disease_targets:
+            target = (target_exposure, target_disease)
+            if not all(target) or target in seen:
+                continue
+            seen.add(target)
+            exposure_inherited = target_exposure != direct_exposure
+            disease_inherited = target_disease != direct_disease
+            projected.append(
+                {
+                    **item,
+                    "exposure": target_exposure,
+                    "cancer": target_disease,
+                    "direct_exposure": direct_exposure,
+                    "direct_disease": direct_disease,
+                    "hierarchy_inherited": exposure_inherited,
+                    "disease_hierarchy_inherited": disease_inherited,
+                    "pool_in_exposure_parent_meta_analysis": (
+                        not exposure_inherited
+                    ),
+                    "pool_in_disease_parent_meta_analysis": (
+                        not disease_inherited
+                    ),
+                    "pool_in_parent_meta_analysis": (
+                        not exposure_inherited and not disease_inherited
+                    ),
+                }
+            )
+    return projected
+
+
 def dedupe_parent_search_contexts(
     contexts_by_pmid: dict[str, set[tuple[str, str]]],
 ) -> list[dict[str, Any]]:
@@ -822,6 +1354,10 @@ class EntrezSearchIds(list[str]):
         self.audit = audit
 
 
+class EntrezSnapshotChangedError(RuntimeError):
+    """A cross-request ESearch count invariant changed during one traversal."""
+
+
 def entrez_http_status_codes(error: BaseException) -> list[int]:
     """Extract HTTP statuses even when Bio.Entrez wraps them in RuntimeError."""
     statuses: list[int] = []
@@ -842,6 +1378,27 @@ def entrez_http_status_codes(error: BaseException) -> list[int]:
 
 def retryable_entrez_error(error: Exception) -> bool:
     """Classify transient NCBI failures without retrying deterministic invariants."""
+    # Check the concrete type before parsing status-like numbers from messages:
+    # ``IncompleteRead(499 bytes read)`` contains 499, but that is a byte count,
+    # not an HTTP client-error status.
+    if isinstance(
+        error,
+        (
+            http.client.IncompleteRead,
+            EntrezParser.CorruptedXMLError,
+            EntrezParser.NotXMLError,
+        ),
+    ):
+        return True
+    # NCBI intermittently returns its small ``eFetchResult`` error envelope
+    # instead of a PubMedArticleSet. Bio.Entrez's validating parser reports the
+    # envelope as a ValidationError before callers can inspect its ERROR field.
+    # A repeat of the identical production batch has been observed to return the
+    # normal article XML, so treat only this precise parser symptom as transient.
+    if isinstance(error, EntrezParser.ValidationError) and str(
+        getattr(error, "name", "")
+    ).casefold() == "efetchresult":
+        return True
     statuses = entrez_http_status_codes(error)
     if statuses:
         # 400-series request errors are deterministic except for explicit rate
@@ -860,6 +1417,18 @@ def retryable_entrez_error(error: Exception) -> bool:
             "incomplete read",
         )
     )
+
+
+def retryable_entrez_fetch_error(error: Exception) -> bool:
+    """Classify EFetch failures after its PMID request has been validated.
+
+    PubMed has returned an intermittent HTTP 400 for a fixed batch of unique
+    numeric PMIDs and then returned all requested records for the identical
+    request on repetition. Keep ordinary key validation and ESearch strict, but
+    permit bounded retries here where the request shape is deterministic and an
+    exact PMID-set check still gates every durable checkpoint.
+    """
+    return retryable_entrez_error(error) or 400 in entrez_http_status_codes(error)
 
 
 def entrez_search(query: str, start_date: str | None, end_date: str) -> EntrezSearchIds:
@@ -928,11 +1497,11 @@ def entrez_search(query: str, start_date: str | None, end_date: str) -> EntrezSe
             raise RuntimeError("NCBI ESearch returned a negative Count")
         return count
 
-    leaves: list[dict[str, Any]] = []
-
     def collect(
         interval_start: date,
         interval_end: date,
+        leaves: list[dict[str, Any]],
+        splits: list[dict[str, Any]],
         record: dict[str, Any] | None = None,
     ) -> tuple[list[str], int]:
         if record is None:
@@ -946,14 +1515,35 @@ def entrez_search(query: str, start_date: str | None, end_date: str) -> EntrezSe
                     "cannot be established by date splitting."
                 )
             midpoint = interval_start + (interval_end - interval_start) // 2
-            left_ids, left_count = collect(interval_start, midpoint)
-            right_ids, right_count = collect(midpoint + timedelta(days=1), interval_end)
-            if left_count + right_count != count:
-                raise RuntimeError(
-                    "NCBI ESearch child interval Counts do not equal their parent "
-                    f"Count ({left_count} + {right_count} != {count})."
+            left_ids, left_count = collect(interval_start, midpoint, leaves, splits)
+            right_ids, right_count = collect(
+                midpoint + timedelta(days=1), interval_end, leaves, splits
+            )
+            combined_identifiers = left_ids + right_ids
+            unique_identifiers = list(dict.fromkeys(combined_identifiers))
+            overlap_pmids_deduplicated = (
+                len(combined_identifiers) - len(unique_identifiers)
+            )
+            split_audit = {
+                "publication_date_start": interval_start.isoformat(),
+                "publication_date_end": interval_end.isoformat(),
+                "parent_reported_count": count,
+                "left_reported_count": left_count,
+                "right_reported_count": right_count,
+                "child_reported_count_sum": left_count + right_count,
+                "returned_unique_pmids": len(unique_identifiers),
+                "overlap_pmids_deduplicated": overlap_pmids_deduplicated,
+                "complete": len(unique_identifiers) == count,
+            }
+            splits.append(split_audit)
+            if len(unique_identifiers) != count:
+                raise EntrezSnapshotChangedError(
+                    "NCBI ESearch deduplicated child PMID union does not equal its "
+                    f"parent Count ({len(unique_identifiers)} != {count}; child "
+                    f"Counts={left_count}+{right_count}; "
+                    f"overlap_deduplicated={overlap_pmids_deduplicated})."
                 )
-            return left_ids + right_ids, count
+            return unique_identifiers, count
 
         raw_ids = record.get("IdList")
         if not isinstance(raw_ids, (list, tuple)):
@@ -977,23 +1567,59 @@ def entrez_search(query: str, start_date: str | None, end_date: str) -> EntrezSe
         )
         return unique_identifiers, count
 
-    root_record = fetch_interval(lower, upper)
-    identifiers, reported_count = collect(lower, upper, root_record)
-    unique_identifiers = list(dict.fromkeys(identifiers))
-    if len(identifiers) != reported_count or len(unique_identifiers) != reported_count:
-        raise RuntimeError(
-            "NCBI ESearch root Count/unique PMID mismatch after date splitting: "
-            f"Count={reported_count}, returned={len(identifiers)}, "
-            f"unique={len(unique_identifiers)}."
+    # PubMed is a live database, so independently fetched parent and child
+    # interval Counts can legitimately straddle an index update. Retry the
+    # complete traversal, never just the mismatching branch: only one wholly
+    # self-consistent query snapshot may enter the durable discovery checkpoint.
+    snapshot_attempt_limit = 3
+    last_snapshot_error: EntrezSnapshotChangedError | None = None
+    for snapshot_attempt in range(1, snapshot_attempt_limit + 1):
+        leaves: list[dict[str, Any]] = []
+        splits: list[dict[str, Any]] = []
+        try:
+            root_record = fetch_interval(lower, upper)
+            identifiers, reported_count = collect(
+                lower, upper, leaves, splits, root_record
+            )
+            unique_identifiers = list(dict.fromkeys(identifiers))
+            if (
+                len(identifiers) != reported_count
+                or len(unique_identifiers) != reported_count
+            ):
+                raise EntrezSnapshotChangedError(
+                    "NCBI ESearch root Count/unique PMID mismatch after date "
+                    f"splitting: Count={reported_count}, "
+                    f"returned={len(identifiers)}, "
+                    f"unique={len(unique_identifiers)}."
+                )
+        except EntrezSnapshotChangedError as exc:
+            last_snapshot_error = exc
+            if snapshot_attempt == snapshot_attempt_limit:
+                break
+            time.sleep(2 ** (snapshot_attempt - 1))
+            continue
+        leaf_reported_count_sum = sum(
+            int(leaf["reported_count"]) for leaf in leaves
         )
-    audit = {
-        "complete": True,
-        "reported_count": reported_count,
-        "returned_unique_pmids": len(unique_identifiers),
-        "request_count": request_count,
-        "leaf_intervals": leaves,
-    }
-    return EntrezSearchIds(unique_identifiers, audit)
+        audit = {
+            "complete": True,
+            "reported_count": reported_count,
+            "returned_unique_pmids": len(unique_identifiers),
+            "leaf_reported_count_sum": leaf_reported_count_sum,
+            "overlap_pmids_deduplicated": (
+                leaf_reported_count_sum - len(unique_identifiers)
+            ),
+            "request_count": request_count,
+            "snapshot_attempts": snapshot_attempt,
+            "leaf_intervals": leaves,
+            "split_intervals": splits,
+        }
+        return EntrezSearchIds(unique_identifiers, audit)
+
+    raise RuntimeError(
+        "NCBI ESearch could not establish a stable complete-query snapshot after "
+        f"{snapshot_attempt_limit} attempts: {last_snapshot_error}"
+    ) from last_snapshot_error
 
 
 def scalar_text(value: Any) -> str:
@@ -1176,29 +1802,304 @@ def entrez_fetch(pmids: list[str]) -> tuple[dict[str, dict[str, Any]], int]:
     for offset in range(0, len(pmids), 200):
         batch = pmids[offset : offset + 200]
         last_error: Exception | None = None
-        for attempt in range(4):
+        for attempt in range(6):
             try:
+                # Count logical HTTP attempts, including transient failures that
+                # precede a successful response checkpoint.
+                request_count += 1
                 with Entrez.efetch(db="pubmed", id=",".join(batch), retmode="xml") as handle:
                     payload = Entrez.read(handle)
-                request_count += 1
+                batch_records: dict[str, dict[str, Any]] = {}
+                response_pmids: list[str] = []
                 for article in payload.get("PubmedArticle", []):
                     parsed = article_record(article)
                     if parsed["pmid"]:
-                        records[parsed["pmid"]] = parsed
+                        response_pmids.append(parsed["pmid"])
+                        batch_records[parsed["pmid"]] = parsed
                 for article in payload.get("PubmedBookArticle", []):
                     parsed = book_article_record(article)
                     if parsed["pmid"]:
-                        records[parsed["pmid"]] = parsed
+                        response_pmids.append(parsed["pmid"])
+                        batch_records[parsed["pmid"]] = parsed
+                duplicate_pmids = sorted(
+                    pmid
+                    for pmid, count in Counter(response_pmids).items()
+                    if count > 1
+                )
+                unexpected_pmids = sorted(set(response_pmids).difference(batch))
+                if duplicate_pmids or unexpected_pmids:
+                    details = []
+                    if duplicate_pmids:
+                        details.append(
+                            "duplicate PMIDs: " + ", ".join(duplicate_pmids)
+                        )
+                    if unexpected_pmids:
+                        details.append(
+                            "unexpected PMIDs: " + ", ".join(unexpected_pmids)
+                        )
+                    raise RuntimeError(
+                        "NCBI EFetch returned invalid identifiers ("
+                        + "; ".join(details)
+                        + ")"
+                    )
+                records.update(batch_records)
                 last_error = None
                 break
             except Exception as exc:  # pragma: no cover - network retry path
                 last_error = exc
-                if not retryable_entrez_error(exc) or attempt == 3:
+                if not retryable_entrez_fetch_error(exc) or attempt == 5:
                     break
-                time.sleep(2 ** attempt)
+                time.sleep(min(2 ** attempt, 30))
         if last_error:
             raise RuntimeError(f"NCBI EFetch failed after retries: {last_error}")
     return records, request_count
+
+
+def discovery_efetch_input_digest(
+    pmids: list[str],
+    discovery_input_digest: str,
+) -> str:
+    """Bind EFetch checkpoints to the exact ordered discovery PMID universe."""
+    payload = {
+        "schema_version": 1,
+        "discovery_input_digest": str(discovery_input_digest),
+        "batch_size": DISCOVERY_EFETCH_BATCH_SIZE,
+        "pmids": [str(pmid) for pmid in pmids],
+    }
+    material = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _discovery_efetch_batch_digest(
+    input_digest: str,
+    batch_index: int,
+    requested_pmids: list[str],
+) -> str:
+    material = json.dumps(
+        [input_digest, batch_index, requested_pmids],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _discovery_efetch_records_digest(records: list[dict[str, Any]]) -> str:
+    material = json.dumps(
+        records,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _discovery_efetch_checkpoint_path(
+    output_dir: Path,
+    input_digest: str,
+    batch_index: int,
+) -> Path:
+    return (
+        output_dir
+        / DISCOVERY_EFETCH_PROGRESS_DIR_NAME
+        / input_digest
+        / f"batch_{batch_index:06d}.json"
+    )
+
+
+def _load_discovery_efetch_batch(
+    path: Path,
+    *,
+    input_digest: str,
+    batch_index: int,
+    requested_pmids: list[str],
+) -> tuple[dict[str, dict[str, Any]], int] | None:
+    """Load one exact complete EFetch batch, ignoring another generation."""
+    if not path.exists():
+        return None
+    try:
+        with path.open(encoding="utf-8") as handle:
+            checkpoint = json.load(handle)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            "NCBI EFetch checkpoint is unreadable; preserve it for audit or "
+            f"remove it explicitly to refetch this batch: {path}"
+        ) from exc
+    if not isinstance(checkpoint, dict):
+        raise RuntimeError(f"NCBI EFetch checkpoint is malformed: {path}")
+    if checkpoint.get("input_digest") != input_digest:
+        # The parent directory is already named for this exact digest. A
+        # contradictory payload here is corruption; genuinely stale generations
+        # live in other digest-named directories and are never opened.
+        raise RuntimeError(
+            "NCBI EFetch checkpoint is incomplete or corrupt for batch "
+            f"{batch_index + 1}: {path}"
+        )
+
+    records = checkpoint.get("records")
+    returned_pmids = checkpoint.get("returned_pmids")
+    request_count = checkpoint.get("request_count")
+    expected_batch_digest = _discovery_efetch_batch_digest(
+        input_digest,
+        batch_index,
+        requested_pmids,
+    )
+    if (
+        checkpoint.get("schema_version") != 1
+        or checkpoint.get("status") != "complete"
+        or checkpoint.get("batch_index") != batch_index
+        or checkpoint.get("batch_digest") != expected_batch_digest
+        or checkpoint.get("requested_pmids") != requested_pmids
+        or returned_pmids != requested_pmids
+        or not isinstance(records, list)
+        or len(records) != len(requested_pmids)
+        or not all(isinstance(record, dict) for record in records)
+        or [str(record.get("pmid") or "") for record in records]
+        != requested_pmids
+        or checkpoint.get("records_sha256")
+        != _discovery_efetch_records_digest(records)
+        or isinstance(request_count, bool)
+        or not isinstance(request_count, int)
+        or request_count < 1
+    ):
+        raise RuntimeError(
+            "NCBI EFetch checkpoint is incomplete or corrupt for batch "
+            f"{batch_index + 1}: {path}"
+        )
+    return {
+        pmid: record for pmid, record in zip(requested_pmids, records, strict=True)
+    }, request_count
+
+
+def resumable_discovery_efetch(
+    pmids: list[str],
+    output_dir: Path,
+    discovery_input_digest: str,
+) -> tuple[dict[str, dict[str, Any]], int]:
+    """Fetch ordinary-discovery metadata with one atomic file per 100 PMIDs."""
+    requested_pmids = [str(pmid) for pmid in pmids]
+    if (
+        any(re.fullmatch(r"[1-9][0-9]*", pmid) is None for pmid in requested_pmids)
+        or len(requested_pmids) != len(set(requested_pmids))
+    ):
+        raise ValueError("Discovery EFetch PMIDs must be unique positive integers")
+    # Preserve the existing observable behavior for empty candidate universes.
+    if not requested_pmids:
+        return entrez_fetch([])
+
+    input_digest = discovery_efetch_input_digest(
+        requested_pmids,
+        discovery_input_digest,
+    )
+    records: dict[str, dict[str, Any]] = {}
+    request_count = 0
+    resumed_batches = 0
+    total_batches = math.ceil(len(requested_pmids) / DISCOVERY_EFETCH_BATCH_SIZE)
+    for batch_index, offset in enumerate(
+        range(0, len(requested_pmids), DISCOVERY_EFETCH_BATCH_SIZE)
+    ):
+        batch = requested_pmids[offset : offset + DISCOVERY_EFETCH_BATCH_SIZE]
+        checkpoint_path = _discovery_efetch_checkpoint_path(
+            output_dir,
+            input_digest,
+            batch_index,
+        )
+        completed = _load_discovery_efetch_batch(
+            checkpoint_path,
+            input_digest=input_digest,
+            batch_index=batch_index,
+            requested_pmids=batch,
+        )
+        if completed is not None:
+            batch_records, batch_requests = completed
+            resumed_batches += 1
+        else:
+            batch_records, batch_requests = entrez_fetch(batch)
+            if (
+                isinstance(batch_requests, bool)
+                or not isinstance(batch_requests, int)
+                or batch_requests < 1
+            ):
+                raise RuntimeError(
+                    "NCBI EFetch returned an invalid request-attempt count for "
+                    f"batch {batch_index + 1}/{total_batches}"
+                )
+            returned_pmids = set(batch_records)
+            expected_pmids = set(batch)
+            missing_pmids = sorted(expected_pmids.difference(returned_pmids), key=int)
+            unexpected_pmids = sorted(returned_pmids.difference(expected_pmids))
+            malformed_pmids = sorted(
+                pmid
+                for pmid, record in batch_records.items()
+                if not isinstance(record, dict)
+                or str(record.get("pmid") or "") != pmid
+            )
+            if missing_pmids or unexpected_pmids or malformed_pmids:
+                details = []
+                if missing_pmids:
+                    details.append("omitted requested PMIDs: " + ", ".join(missing_pmids))
+                if unexpected_pmids:
+                    details.append(
+                        "returned unexpected PMIDs: " + ", ".join(unexpected_pmids)
+                    )
+                if malformed_pmids:
+                    details.append(
+                        "returned mismatched record PMIDs: " + ", ".join(malformed_pmids)
+                    )
+                raise RuntimeError(
+                    "NCBI EFetch "
+                    + "; ".join(details)
+                    + f" (batch {batch_index + 1}/{total_batches})"
+                )
+            ordered_records = [batch_records[pmid] for pmid in batch]
+            save_json(
+                checkpoint_path,
+                {
+                    "schema_version": 1,
+                    "status": "complete",
+                    "input_digest": input_digest,
+                    "batch_index": batch_index,
+                    "batch_digest": _discovery_efetch_batch_digest(
+                        input_digest,
+                        batch_index,
+                        batch,
+                    ),
+                    "requested_pmids": batch,
+                    "returned_pmids": batch,
+                    "request_count": batch_requests,
+                    "records_sha256": _discovery_efetch_records_digest(
+                        ordered_records
+                    ),
+                    "records": ordered_records,
+                },
+            )
+        records.update(batch_records)
+        request_count += batch_requests
+        completed_batches = batch_index + 1
+        if completed_batches % 25 == 0 or completed_batches == total_batches:
+            print(
+                f"EFetch progress: {completed_batches}/{total_batches} batches; "
+                f"{len(records)}/{len(requested_pmids)} PMID records durable",
+                flush=True,
+            )
+    if resumed_batches:
+        print(
+            f"Resumed {resumed_batches}/{total_batches} completed NCBI EFetch batches.",
+            flush=True,
+        )
+    return records, request_count
+
+
+def cleanup_discovery_efetch_progress(output_dir: Path) -> None:
+    """Remove disposable metadata batches once candidates.json is durable."""
+    shutil.rmtree(
+        output_dir / DISCOVERY_EFETCH_PROGRESS_DIR_NAME,
+        ignore_errors=True,
+    )
 
 
 def discover_reclassification(
@@ -1331,7 +2232,31 @@ def discover(
     catalog: str = "combined",
     revision_aware: bool = False,
 ) -> dict[str, Any]:
-    require_candidate_generation_ready(output_dir)
+    """Run or resume one serialized NCBI candidate-discovery generation."""
+    with _exclusive_discovery_lock(output_dir):
+        return _discover_locked(
+            start_date,
+            end_date,
+            output_dir,
+            force=force,
+            selected_exposures=selected_exposures,
+            rescreen_saved_contexts=rescreen_saved_contexts,
+            catalog=catalog,
+            revision_aware=revision_aware,
+        )
+
+
+def _discover_locked(
+    start_date: str | None,
+    end_date: str,
+    output_dir: Path,
+    force: bool = False,
+    selected_exposures: list[str] | None = None,
+    rescreen_saved_contexts: bool = False,
+    catalog: str = "combined",
+    revision_aware: bool = False,
+) -> dict[str, Any]:
+    require_candidate_generation_ready(output_dir, allow_discovery_progress=True)
     terms_by_exposure = selected_exposure_terms(
         selected_exposures,
         catalog=catalog,
@@ -1347,10 +2272,24 @@ def discover(
     searched_context_manifest = discovery_context_manifest(searched_exposures)
     current_disease_types = list(DISEASE_QUERIES)
     current_disease_query_digest = disease_query_digest()
+    progress_path = output_dir / DISCOVERY_PROGRESS_NAME
+    progress_input_digest = discovery_progress_input_digest(
+        start_date=start_date,
+        end_date=end_date,
+        catalog=catalog,
+        revision_aware=revision_aware,
+        rescreen_saved_contexts=rescreen_saved_contexts,
+        selected_exposures=exposure_filter,
+        searched_exposures=searched_exposures,
+        vocabulary_digest=vocabulary_digest,
+    )
     candidate_path = output_dir / "candidates.json"
     existing = load_json(candidate_path, {})
+    if force:
+        cleanup_discovery_efetch_progress(output_dir)
     if (
         not force
+        and not progress_path.exists()
         and isinstance(existing.get("articles"), list)
         and "publication_date_start" in existing
         and existing.get("publication_date_start") == start_date
@@ -1368,14 +2307,11 @@ def discover(
         and existing.get("discovery_complete") is True
     ):
         window = publication_window_text(start_date, end_date)
+        # A crash after the immutable seal was written may leave disposable
+        # batch files behind. They cannot affect the sealed packet.
+        cleanup_discovery_efetch_progress(output_dir)
         print(f"Reusing immutable candidate packet for {window}; use --force to rediscover.", flush=True)
         return existing
-    api_key_status = configure_entrez()
-    known_contexts = set() if rescreen_saved_contexts else saved_contexts()
-    contexts_by_pmid: dict[str, set[tuple[str, str]]] = defaultdict(set)
-    queries = 0
-    esearch_requests = 0
-    search_completion: list[dict[str, Any]] = []
     total_contexts = len(terms_by_exposure) * len(DISEASE_QUERIES)
     started = time.time()
 
@@ -1384,60 +2320,235 @@ def discover(
         for exposure, terms in terms_by_exposure.items()
         for cancer, cancer_query in DISEASE_QUERIES.items()
     ]
+    jobs_by_context = {
+        discovery_search_context_id(exposure, cancer): (exposure, cancer, query)
+        for exposure, cancer, query in search_jobs
+    }
+    checkpoint = _load_discovery_progress(progress_path) if not force else {}
+    completed_searches, previous_elapsed = _validated_discovery_progress_rows(
+        checkpoint,
+        input_digest=progress_input_digest,
+        jobs_by_context=jobs_by_context,
+    )
+
+    def persist_discovery_progress() -> None:
+        elapsed = previous_elapsed + (time.time() - started)
+        save_json(
+            progress_path,
+            {
+                "schema_version": 1,
+                "updated_at": datetime.now().astimezone().isoformat(),
+                "status": "in_progress",
+                "input_digest": progress_input_digest,
+                "publication_date_start": start_date,
+                "publication_date_end": end_date,
+                "catalog": catalog,
+                "revision_aware": bool(revision_aware),
+                "rescreen_saved_contexts": bool(rescreen_saved_contexts),
+                "selected_exposures": exposure_filter,
+                "vocabulary_digest": vocabulary_digest,
+                "disease_query_digest": current_disease_query_digest,
+                "completed_searches": len(completed_searches),
+                "total_searches": total_contexts,
+                "elapsed_seconds": round(elapsed, 1),
+                "results_by_context": completed_searches,
+            },
+        )
+
+    # Replace a stale digest-bound checkpoint immediately. If discovery is
+    # interrupted, a repeat invocation can now distinguish the new generation.
+    persist_discovery_progress()
+    if completed_searches:
+        print(
+            f"Resuming NCBI discovery with {len(completed_searches)}/{total_contexts} "
+            "search contexts already complete.",
+            flush=True,
+        )
+    api_key_status = configure_entrez()
+    known_contexts = set() if rescreen_saved_contexts else saved_contexts()
 
     def run_search(
         job: tuple[str, str, str]
-    ) -> tuple[str, str, str, EntrezSearchIds]:
+    ) -> tuple[str, str, str, str, EntrezSearchIds]:
         exposure, cancer, query = job
-        return exposure, cancer, query, entrez_search(query, start_date, end_date)
+        context_key = discovery_search_context_id(exposure, cancer)
+        return (
+            context_key,
+            exposure,
+            cancer,
+            query,
+            entrez_search(query, start_date, end_date),
+        )
 
-    # Five workers stay below NCBI's keyed 10-request/second allowance while
-    # avoiding hundreds of sequential network round trips.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-        futures = [executor.submit(run_search, job) for job in search_jobs]
-        for future in concurrent.futures.as_completed(futures):
-            exposure, cancer, query, found_pmids = future.result()
-            audit = getattr(found_pmids, "audit", None)
-            if not isinstance(audit, dict) or audit.get("complete") is not True:
-                raise RuntimeError(
-                    f"NCBI ESearch completeness audit is missing for {exposure}/{cancer}"
-                )
-            esearch_requests += int(audit.get("request_count") or 0)
-            search_completion.append(
+    def record_search_result(
+        result: tuple[str, str, str, str, EntrezSearchIds]
+    ) -> None:
+        context_key, exposure, cancer, query, found_pmids = result
+        audit = getattr(found_pmids, "audit", None)
+        row = {
+            "exposure": exposure,
+            "cancer": cancer,
+            "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
+            "pmids": [str(pmid) for pmid in found_pmids],
+            "audit": audit,
+        }
+        # Apply the exact durable-row invariants before allowing a fresh result
+        # into the in-memory set or checkpoint.
+        validated, _ = _validated_discovery_progress_rows(
+            {
+                "schema_version": 1,
+                "input_digest": progress_input_digest,
+                "results_by_context": {context_key: row},
+            },
+            input_digest=progress_input_digest,
+            jobs_by_context=jobs_by_context,
+        )
+        completed_searches[context_key] = validated[context_key]
+        queries = len(completed_searches)
+        if (
+            queries % DISCOVERY_CHECKPOINT_INTERVAL == 0
+            or queries == total_contexts
+        ):
+            persist_discovery_progress()
+        if queries % 75 == 0 or queries == total_contexts:
+            unique_pmids = len(
                 {
-                    "exposure": exposure,
-                    "cancer": cancer,
-                    "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
-                    **audit,
+                    pmid
+                    for completed in completed_searches.values()
+                    for pmid in completed["pmids"]
                 }
             )
-            for pmid in found_pmids:
-                context = (
-                    str(pmid),
-                    safe_context_part(exposure),
-                    safe_context_part(cancer),
+            print(
+                f"Discovery progress: {queries}/{total_contexts} "
+                f"exposure-disease searches; {unique_pmids} unique PMIDs",
+                flush=True,
+            )
+
+    # Bio.Entrez enforces NCBI's keyed/public pacing for serial calls, but its
+    # process-global request clock can be raced by concurrent caller threads.
+    # Keep ESearch on one worker so that pacing is deterministic and so a fatal
+    # result cannot launch more than one uncheckpointed context.
+    pending_jobs = [
+        job
+        for job in search_jobs
+        if discovery_search_context_id(job[0], job[1]) not in completed_searches
+    ]
+    if pending_jobs:
+        executor = concurrent.futures.ThreadPoolExecutor(
+            max_workers=DISCOVERY_SEARCH_WORKERS
+        )
+        remaining_jobs = iter(pending_jobs)
+        in_flight: dict[concurrent.futures.Future, tuple[str, str, str]] = {}
+
+        def fill_worker_slots() -> None:
+            while len(in_flight) < DISCOVERY_SEARCH_WORKERS:
+                try:
+                    job = next(remaining_jobs)
+                except StopIteration:
+                    break
+                in_flight[executor.submit(run_search, job)] = job
+
+        fill_worker_slots()
+        try:
+            while in_flight:
+                done, _ = concurrent.futures.wait(
+                    tuple(in_flight),
+                    return_when=concurrent.futures.FIRST_COMPLETED,
                 )
-                if context not in known_contexts:
-                    contexts_by_pmid[pmid].add((exposure, cancer))
-            queries += 1
-            if queries % 75 == 0 or queries == total_contexts:
-                print(
-                    f"Discovery progress: {queries}/{total_contexts} exposure-disease searches; "
-                    f"{len(contexts_by_pmid)} unique unsaved PMIDs",
-                    flush=True,
-                )
+                results = []
+                batch_error: BaseException | None = None
+                for future in done:
+                    in_flight.pop(future, None)
+                    try:
+                        results.append(future.result())
+                    except BaseException as exc:
+                        if batch_error is None:
+                            batch_error = exc
+                for result in results:
+                    try:
+                        record_search_result(result)
+                    except BaseException as exc:
+                        if batch_error is None:
+                            batch_error = exc
+                if batch_error is not None:
+                    raise batch_error
+                fill_worker_slots()
+        except BaseException:
+            for future in in_flight:
+                future.cancel()
+            # Preserve any additional successes that completed before
+            # cancellation without allowing a failed/invalid row into progress.
+            for future in list(in_flight):
+                if not future.done() or future.cancelled():
+                    continue
+                try:
+                    record_search_result(future.result())
+                except BaseException:
+                    pass
+            persist_discovery_progress()
+            raise
+        finally:
+            executor.shutdown(wait=True, cancel_futures=True)
+    persist_discovery_progress()
+
+    contexts_by_pmid: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    search_completion: list[dict[str, Any]] = []
+    esearch_requests = 0
+    for exposure, cancer, query in search_jobs:
+        context_key = discovery_search_context_id(exposure, cancer)
+        row = completed_searches.get(context_key)
+        if row is None:
+            raise RuntimeError(
+                f"NCBI discovery checkpoint omitted {exposure}/{cancer}"
+            )
+        audit = row["audit"]
+        found_pmids = row["pmids"]
+        esearch_requests += int(audit.get("request_count") or 0)
+        search_completion.append(
+            {
+                "exposure": exposure,
+                "cancer": cancer,
+                "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
+                **audit,
+            }
+        )
+        for pmid in found_pmids:
+            context = (
+                str(pmid),
+                safe_context_part(exposure),
+                safe_context_part(cancer),
+            )
+            if context not in known_contexts:
+                contexts_by_pmid[str(pmid)].add((exposure, cancer))
+    queries = len(completed_searches)
 
     redundant_parent_contexts = dedupe_parent_search_contexts(contexts_by_pmid)
     pmids = sorted(
         (pmid for pmid, contexts in contexts_by_pmid.items() if contexts),
         key=lambda value: int(value),
     )
-    articles, fetch_requests = entrez_fetch(pmids)
+    articles, fetch_requests = resumable_discovery_efetch(
+        pmids,
+        output_dir,
+        progress_input_digest,
+    )
     missing_pmids = sorted(set(pmids).difference(articles))
-    if missing_pmids:
+    unexpected_pmids = sorted(set(articles).difference(pmids))
+    if (
+        missing_pmids
+        or unexpected_pmids
+        or len(articles) != len(pmids)
+    ):
+        details = []
+        if missing_pmids:
+            details.append("omitted requested PMIDs: " + ", ".join(missing_pmids))
+        if unexpected_pmids:
+            details.append("returned unexpected PMIDs: " + ", ".join(unexpected_pmids))
+        if not details:
+            details.append("returned a non-exact PMID count")
         raise RuntimeError(
-            "NCBI EFetch omitted requested PMIDs; no discovery packet was written: "
-            + ", ".join(missing_pmids)
+            "NCBI EFetch did not reproduce the exact requested PMID universe; "
+            "no discovery packet was written: " + "; ".join(details)
         )
     candidate_records = []
     out_of_window = []
@@ -1486,14 +2597,18 @@ def discover(
         "candidate_pmids": len(candidate_records),
         "candidate_contexts": sum(len(item["candidate_contexts"]) for item in candidate_records),
         "postfetch_out_of_window_omitted": len(out_of_window),
-        "elapsed_seconds": round(time.time() - started, 1),
+        "elapsed_seconds": round(previous_elapsed + time.time() - started, 1),
         "articles": candidate_records,
     }
-    save_json(output_dir / "candidates.json", packet)
+    # candidates.json is the immutable seal: write its companion audit first,
+    # then remove resumable query progress only after the seal is durable.
     save_json(
         output_dir / "out_of_window_records.json",
         {"count": len(out_of_window), "records": out_of_window},
     )
+    save_json(output_dir / "candidates.json", packet)
+    progress_path.unlink(missing_ok=True)
+    cleanup_discovery_efetch_progress(output_dir)
     print(json.dumps({key: value for key, value in packet.items() if key != "articles"}, indent=2))
     return packet
 
@@ -1605,163 +2720,282 @@ def one_line(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+@contextmanager
+def _atomic_text_output(path: Path):
+    """Yield a text handle whose complete contents atomically replace ``path``."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    try:
+        with temporary.open("w", encoding="utf-8") as handle:
+            yield handle
+        temporary.replace(path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def _write_json_record_stream(
+    path: Path,
+    metadata: dict[str, Any],
+    records: Iterable[dict[str, Any]],
+) -> None:
+    """Atomically write a JSON object with a streamed ``records`` array."""
+    with _atomic_text_output(path) as handle:
+        handle.write("{")
+        for key, value in metadata.items():
+            handle.write(json.dumps(str(key), ensure_ascii=False))
+            handle.write(":")
+            json.dump(value, handle, ensure_ascii=False, separators=(",", ":"))
+            handle.write(",")
+        handle.write('"records":[')
+        first = True
+        for record in records:
+            if not first:
+                handle.write(",")
+            json.dump(record, handle, ensure_ascii=False, separators=(",", ":"))
+            first = False
+        handle.write("]}")
+
+
+def _json_lines(path: Path) -> Iterable[dict[str, Any]]:
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                yield json.loads(line)
+
+
+def _exclusion_sort_key(item: dict[str, Any]) -> tuple[str, str, str]:
+    return (
+        str(item.get("pmid") or ""),
+        str(item.get("exposure") or ""),
+        str(item.get("cancer") or ""),
+    )
+
+
+def _merged_exclusion_records(paths: Iterable[Path]) -> Iterable[dict[str, Any]]:
+    streams = [_json_lines(path) for path in paths]
+    yield from heapq.merge(*streams, key=_exclusion_sort_key)
+
+
 def write_reports(output_dir: Path, report_dir: Path) -> dict[str, Any]:
     require_candidate_generation_ready(output_dir)
     candidates = load_json(output_dir / "candidates.json", {})
     first_packet = load_json(output_dir / "first_screen.json", {})
-    second_packet = load_json(output_dir / "second_screen.json", {})
-    if not candidates or not first_packet or not second_packet:
+    if not candidates or not first_packet:
         raise RuntimeError("Candidate, first-screen, and second-screen packets are required")
 
     articles = candidates.get("articles", [])
     article_by_pmid = {str(article.get("pmid")): article for article in articles}
-    first_failures = [item for item in first_packet.get("results", []) if item.get("decision") == "FAIL"]
-    second_exclusions = [
-        item for item in second_packet.get("results", []) if item.get("eligibility") == "EXCLUDE"
-    ]
-    included = [item for item in second_packet.get("results", []) if item.get("eligibility") == "INCLUDE"]
-
-    exclusions = []
-    for item in first_failures:
-        pmid = item["context_id"].split("|", 1)[0]
-        article = article_by_pmid.get(pmid, {})
-        exclusions.append(
-            {
-                "pmid": pmid,
-                "published_date": article.get("published_date") or "Unknown",
-                "title": article.get("title") or "",
-                "exposure": item.get("exposure"),
-                "cancer": item.get("cancer"),
-                "screen_layer": "first",
-                "exclusion_code": "S1-NOT-DIRECT",
-                "reason": item.get("reason") or "Not a direct exposure-disease incidence match.",
-            }
-        )
-    for item in second_exclusions:
-        exclusions.append(
-            {
-                "pmid": item.get("pmid"),
-                "published_date": item.get("published_date") or "Unknown",
-                "title": item.get("title") or "",
-                "exposure": item.get("exposure"),
-                "cancer": item.get("cancer"),
-                "screen_layer": "second",
-                "exclusion_code": item.get("exclusion_code"),
-                "reason": item.get("reason") or "Excluded by the detailed screen.",
-            }
-        )
-    exclusions.sort(key=lambda item: (str(item["pmid"]), str(item["exposure"]), str(item["cancer"])))
-    save_json(output_dir / "exclusions.json", {"count": len(exclusions), "records": exclusions})
+    first_pass_count = first_packet.get("pass")
 
     report_dir.mkdir(parents=True, exist_ok=True)
     report_path = report_dir / "newStudies.txt"
     candidate_path = report_dir / "newCandidatePMIDs.txt"
     exclusion_path = report_dir / "newStudyExclusions.txt"
+    with tempfile.TemporaryDirectory(
+        prefix="report_exclusions_", dir=output_dir
+    ) as temporary:
+        temporary_root = Path(temporary)
+        first_exclusions_path = temporary_root / "first.jsonl"
+        second_exclusions_path = temporary_root / "second.jsonl"
 
-    contexts_by_pmid: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for item in included:
-        contexts_by_pmid[str(item["pmid"])].append(item)
-
-    report_lines = [
-        "MetaHeart new-study report",
-        "============================",
-        "Publication-date search window: "
-        + publication_window_text(
-            candidates.get("publication_date_start"),
-            candidates.get("publication_date_end"),
-        ),
-        "Disease endpoints: " + ", ".join(candidates.get("disease_types") or DISEASE_QUERIES),
-        "Outcome: Incidence",
-        f"Listed exposures searched: {candidates.get('listed_exposures')}",
-        f"Previously saved PMID/exposure/disease contexts omitted: {candidates.get('saved_contexts_omitted')}",
-        f"Unsaved candidate PMIDs indexed: {candidates.get('candidate_pmids')}",
-        f"First-screen passing contexts: {first_packet.get('pass')}",
-        f"Second-screen eligible contexts: {len(included)}",
-        f"Second-screen eligible unique PMIDs: {len(contexts_by_pmid)}",
-        f"Eligible contexts needing full text: {sum(item.get('needs_full_text', False) for item in included)}",
-        f"Eligible contexts with PMCID: {sum(bool(item.get('pmcid')) for item in included)}",
-        "",
-        "IMPORTANT STATUS",
-        "----------------",
-        "This file was written after both relevance screens and before any PMC full-text retrieval, saved-result mutation, or diagnostic regeneration.",
-        "Missing effect sizes or p-values were not used as exclusion reasons.",
-        "",
-        "PRELIMINARILY ELIGIBLE NEW STUDIES",
-        "-----------------------------------",
-    ]
-    for pmid in sorted(contexts_by_pmid, key=int):
-        contexts = contexts_by_pmid[pmid]
-        first = contexts[0]
-        report_lines.extend(
-            [
-                "",
-                f"PMID: {pmid}",
-                f"Published date: {first.get('published_date') or 'Unknown'}",
-                f"PMCID: {first.get('pmcid') or 'None found'}",
-                f"Title: {one_line(first.get('title')) or 'Not available from PubMedArticle XML'}",
-                f"Authors: {', '.join(first.get('authors') or []) or 'Not available'}",
-                f"Journal: {one_line(first.get('journal')) or 'Not available'}",
-                f"PubMed: {first.get('pubmed_url') or ''}",
-            ]
+        first_failures = sorted(
+            (
+                item
+                for item in first_packet.get("results", [])
+                if item.get("decision") == "FAIL"
+            ),
+            key=lambda item: (
+                str(item.get("pmid") or str(item.get("context_id", "")).split("|", 1)[0]),
+                str(item.get("exposure") or ""),
+                str(item.get("cancer") or ""),
+            ),
         )
-        for context in contexts:
-            report_lines.extend(
-                [
-                    f"  Context: {context.get('exposure')} | {context.get('cancer')} | Incidence",
-                    f"  Second-screen reason: {one_line(context.get('reason'))}",
-                    f"  Key evidence complete in title/abstract/MeSH: {'Yes' if not context.get('missing_key_fields') else 'No'}",
-                    f"  Preliminary JBI: {context.get('jbi', {}).get('grade')} ({context.get('jbi', {}).get('score_percent')}%)",
-                    f"  Full text required: {'Yes' if context.get('needs_full_text') else 'No'}",
-                    f"  Missing key fields: {', '.join(map(str, context.get('missing_key_fields') or [])) or 'None'}",
-                ]
+        with first_exclusions_path.open("w", encoding="utf-8") as handle:
+            for item in first_failures:
+                pmid = str(
+                    item.get("pmid")
+                    or str(item.get("context_id", "")).split("|", 1)[0]
+                )
+                article = article_by_pmid.get(pmid, {})
+                record = {
+                    "pmid": pmid,
+                    "published_date": article.get("published_date") or "Unknown",
+                    "title": article.get("title") or "",
+                    "exposure": item.get("exposure"),
+                    "cancer": item.get("cancer"),
+                    "screen_layer": "first",
+                    "exclusion_code": "S1-NOT-DIRECT",
+                    "reason": item.get("reason")
+                    or "Not a direct exposure-disease incidence match.",
+                }
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        first_exclusion_count = len(first_failures)
+        del first_failures, first_packet
+
+        second_packet = load_json(output_dir / "second_screen.json", {})
+        if not second_packet:
+            raise RuntimeError(
+                "Candidate, first-screen, and second-screen packets are required"
             )
-
-    report_lines.extend(
-        [
-            "",
-            "AUDIT FILES",
-            "-----------",
-            f"All unsaved candidate PMIDs: {candidate_path.name}",
-            f"All first- and second-screen exclusions: {exclusion_path.name}",
-            f"Machine-readable audit packet: {output_dir}",
-        ]
-    )
-    report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
-
-    candidate_lines = [
-        "Unsaved PubMed candidates before relevance screening",
-        "====================================================",
-        "PMID | Published date | Candidate contexts | Title",
-    ]
-    for article in sorted(articles, key=lambda item: int(item.get("pmid") or 0)):
-        contexts = "; ".join(
-            f"{item['exposure']} / {item['cancer']} / Incidence"
-            for item in article.get("candidate_contexts", [])
+        second_results = second_packet.pop("results", [])
+        second_exclusions = sorted(
+            (
+                item
+                for item in second_results
+                if item.get("eligibility") == "EXCLUDE"
+            ),
+            key=_exclusion_sort_key,
         )
-        candidate_lines.append(
-            f"{article.get('pmid')} | {article.get('published_date') or 'Unknown'} | {contexts} | {one_line(article.get('title'))}"
-        )
-    candidate_path.write_text("\n".join(candidate_lines) + "\n", encoding="utf-8")
+        with second_exclusions_path.open("w", encoding="utf-8") as handle:
+            for item in second_exclusions:
+                record = {
+                    "pmid": item.get("pmid"),
+                    "published_date": item.get("published_date") or "Unknown",
+                    "title": item.get("title") or "",
+                    "exposure": item.get("exposure"),
+                    "cancer": item.get("cancer"),
+                    "screen_layer": "second",
+                    "exclusion_code": item.get("exclusion_code"),
+                    "reason": item.get("reason") or "Excluded by the detailed screen.",
+                }
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        exclusion_count = first_exclusion_count + len(second_exclusions)
+        del second_exclusions
 
-    exclusion_lines = [
-        "MetaHeart new-study exclusion ledger",
-        "========================================",
-        "PMID | Published date | Screen | Code | Exposure | Disease | Reason",
-    ]
-    exclusion_lines.extend(
-        f"{item['pmid']} | {item['published_date']} | {item['screen_layer']} | {item['exclusion_code']} | "
-        f"{item['exposure']} | {item['cancer']} | {one_line(item['reason'])}"
-        for item in exclusions
-    )
-    exclusion_path.write_text("\n".join(exclusion_lines) + "\n", encoding="utf-8")
+        contexts_by_pmid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for item in second_results:
+            if item.get("eligibility") == "INCLUDE":
+                contexts_by_pmid[str(item["pmid"])].append(item)
+        del second_results, second_packet
+        included_count = sum(len(values) for values in contexts_by_pmid.values())
+        eligible_pmid_count = len(contexts_by_pmid)
+        needs_full_text_count = sum(
+            bool(item.get("needs_full_text"))
+            for values in contexts_by_pmid.values()
+            for item in values
+        )
+        included_with_pmcid = sum(
+            bool(item.get("pmcid"))
+            for values in contexts_by_pmid.values()
+            for item in values
+        )
+
+        exclusion_streams = (first_exclusions_path, second_exclusions_path)
+        _write_json_record_stream(
+            output_dir / "pre_full_text_exclusions.json",
+            {
+                "schema_version": 1,
+                "status": "preliminary_r1_r2",
+                "count": exclusion_count,
+            },
+            _merged_exclusion_records(exclusion_streams),
+        )
+
+        with _atomic_text_output(report_path) as handle:
+            report_lines = [
+                "MetaHeart new-study report",
+                "============================",
+                "Publication-date search window: "
+                + publication_window_text(
+                    candidates.get("publication_date_start"),
+                    candidates.get("publication_date_end"),
+                ),
+                "Disease endpoints: "
+                + ", ".join(candidates.get("disease_types") or DISEASE_QUERIES),
+                "Outcome: Incidence",
+                f"Listed exposures searched: {candidates.get('listed_exposures')}",
+                f"Previously saved PMID/exposure/disease contexts omitted: {candidates.get('saved_contexts_omitted')}",
+                f"Unsaved candidate PMIDs indexed: {candidates.get('candidate_pmids')}",
+                f"First-screen passing contexts: {first_pass_count}",
+                f"Second-screen eligible contexts: {included_count}",
+                f"Second-screen eligible unique PMIDs: {len(contexts_by_pmid)}",
+                f"Eligible contexts needing full text: {needs_full_text_count}",
+                f"Eligible contexts with PMCID: {included_with_pmcid}",
+                "",
+                "IMPORTANT STATUS",
+                "----------------",
+                "This file was written after both relevance screens and before any PMC full-text retrieval, saved-result mutation, or diagnostic regeneration.",
+                "Missing effect sizes or p-values were not used as exclusion reasons.",
+                "",
+                "PRELIMINARILY ELIGIBLE NEW STUDIES",
+                "-----------------------------------",
+            ]
+            handle.write("\n".join(report_lines) + "\n")
+            for pmid in sorted(contexts_by_pmid, key=int):
+                contexts = contexts_by_pmid[pmid]
+                first = contexts[0]
+                article_lines = [
+                    "",
+                    f"PMID: {pmid}",
+                    f"Published date: {first.get('published_date') or 'Unknown'}",
+                    f"PMCID: {first.get('pmcid') or 'None found'}",
+                    f"Title: {one_line(first.get('title')) or 'Not available from PubMedArticle XML'}",
+                    f"Authors: {', '.join(first.get('authors') or []) or 'Not available'}",
+                    f"Journal: {one_line(first.get('journal')) or 'Not available'}",
+                    f"PubMed: {first.get('pubmed_url') or ''}",
+                ]
+                handle.write("\n".join(article_lines) + "\n")
+                for context in contexts:
+                    context_lines = [
+                        f"  Context: {context.get('exposure')} | {context.get('cancer')} | Incidence",
+                        f"  Second-screen reason: {one_line(context.get('reason'))}",
+                        f"  Key evidence complete in title/abstract/MeSH: {'Yes' if not context.get('missing_key_fields') else 'No'}",
+                        f"  Preliminary JBI: {context.get('jbi', {}).get('grade')} ({context.get('jbi', {}).get('score_percent')}%)",
+                        f"  Full text required: {'Yes' if context.get('needs_full_text') else 'No'}",
+                        f"  Missing key fields: {', '.join(map(str, context.get('missing_key_fields') or [])) or 'None'}",
+                    ]
+                    handle.write("\n".join(context_lines) + "\n")
+            audit_lines = [
+                "",
+                "AUDIT FILES",
+                "-----------",
+                f"All unsaved candidate PMIDs: {candidate_path.name}",
+                f"All first- and second-screen exclusions: {exclusion_path.name}",
+                f"Machine-readable audit packet: {output_dir}",
+            ]
+            handle.write("\n".join(audit_lines) + "\n")
+
+        with _atomic_text_output(candidate_path) as handle:
+            handle.write(
+                "Unsaved PubMed candidates before relevance screening\n"
+                "====================================================\n"
+                "PMID | Published date | Candidate contexts | Title\n"
+            )
+            for article in sorted(
+                articles, key=lambda item: int(item.get("pmid") or 0)
+            ):
+                contexts = "; ".join(
+                    f"{item['exposure']} / {item['cancer']} / Incidence"
+                    for item in article.get("candidate_contexts", [])
+                )
+                handle.write(
+                    f"{article.get('pmid')} | {article.get('published_date') or 'Unknown'} | "
+                    f"{contexts} | {one_line(article.get('title'))}\n"
+                )
+
+        with _atomic_text_output(exclusion_path) as handle:
+            handle.write(
+                "MetaHeart preliminary R1/R2 exclusion ledger\n"
+                "==============================================\n"
+                "Finalize replaces this report with the canonical R1/R2/R3 ledger.\n"
+                "PMID | Published date | Screen | Code | Exposure | Disease | Reason\n"
+            )
+            for item in _merged_exclusion_records(exclusion_streams):
+                handle.write(
+                    f"{item['pmid']} | {item['published_date']} | {item['screen_layer']} | "
+                    f"{item['exclusion_code']} | {item['exposure']} | {item['cancer']} | "
+                    f"{one_line(item['reason'])}\n"
+                )
+        del contexts_by_pmid
 
     summary = {
         "new_studies_report": str(report_path),
         "candidate_pmids_report": str(candidate_path),
         "exclusion_report": str(exclusion_path),
-        "eligible_contexts": len(included),
-        "eligible_pmids": len(contexts_by_pmid),
-        "exclusion_contexts": len(exclusions),
+        "eligible_contexts": included_count,
+        "eligible_pmids": eligible_pmid_count,
+        "exclusion_contexts": exclusion_count,
     }
     print(json.dumps(summary, indent=2))
     return summary
@@ -2053,6 +3287,9 @@ def full_text_review(
                 dual_screening.is_full_text_candidate(item)
                 and sources.get(str(item.get("pmcid") or ""), {}).get("status")
                 == "full_text"
+                and not dual_screening.is_pdf_source(
+                    sources.get(str(item.get("pmcid") or ""), {})
+                )
                 for item in second_packets[name].get("results", [])
             )
             if track_needs_model_call:
@@ -2069,7 +3306,7 @@ def full_text_review(
             )
     except dual_screening.ScreeningValidationError:
         # Never leave an older convenience/canonical packet looking current when
-        # the exact gated PMC retrieval or full-text Sol stage is blocked.
+        # the exact gated PMC retrieval or full-text Luna stage is blocked.
         (output_dir / "full_text_review.json").unlink(missing_ok=True)
         raise
     canonical = dict(packets["chatgpt"])
@@ -2097,57 +3334,63 @@ def _write_dual_final_reports(
     canonical: dict[str, Any],
 ) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
-    lines = [
-        "MetaHeart monthly evidence update — canonical ChatGPT disposition",
-        "=================================================================",
-        "Window: "
-        + publication_window_text(
-            canonical.get("publication_date_start"),
-            canonical.get("publication_date_end"),
-        ),
-        "Only ChatGPT INCLUDE_META records may update saved web-platform caches.",
-        "Moderate and Good JBI records are poolable when all key evidence is supported.",
-        "Fair records require PMC full-text review and remain unpooled unless upgraded.",
-        "Mendelian-randomization and genotype-interaction papers are exclusions.",
-    ]
-    for item in canonical.get("results", []):
-        extraction = item.get("extraction") or {}
-        jbi = item.get("jbi") or {}
-        lines.extend(
-            [
-                "",
-                f"PMID: {item.get('pmid')}",
-                f"PMCID: {item.get('pmcid') or 'None found'}",
-                f"Context: {item.get('exposure')} | {item.get('cancer')} | Incidence",
-                f"Title: {one_line(item.get('title'))}",
-                f"Final status: {item.get('final_status')}",
-                f"Code: {item.get('exclusion_code') or 'None'}",
-                f"Reason: {one_line(item.get('reason'))}",
-                f"JBI: {jbi.get('grade') or 'Not applicable'} ({jbi.get('score_percent', 'NA')}%)",
-                f"Exposure subtype: {extraction.get('exposure_subtype') or 'Not applicable'}",
-                f"Gender: {extraction.get('gender') or 'NA'}",
-                f"Ethnicity: {extraction.get('ethnicity') or 'NA'}",
-            ]
+    studies_path = report_dir / "newStudies.txt"
+    with _atomic_text_output(studies_path) as handle:
+        handle.write(
+            "MetaHeart monthly evidence update — canonical ChatGPT disposition\n"
+            "=================================================================\n"
+            "Window: "
+            + publication_window_text(
+                canonical.get("publication_date_start"),
+                canonical.get("publication_date_end"),
+            )
+            + "\n"
+            "Only ChatGPT INCLUDE_META records may update saved web-platform caches.\n"
+            "Moderate and Good JBI records are poolable when all key evidence is supported.\n"
+            "Fair records require PMC full-text review and remain unpooled unless upgraded.\n"
+            "Mendelian-randomization and genotype-interaction papers are exclusions.\n"
         )
-    content = "\n".join(lines).rstrip() + "\n"
-    (report_dir / "newStudies.txt").write_text(content, encoding="utf-8")
-    (report_dir / "summary.txt").write_text(content, encoding="utf-8")
+        for item in canonical.get("results", []):
+            extraction = item.get("extraction") or {}
+            jbi = item.get("jbi") or {}
+            handle.write(
+                "\n"
+                f"PMID: {item.get('pmid')}\n"
+                f"PMCID: {item.get('pmcid') or 'None found'}\n"
+                f"Context: {item.get('exposure')} | {item.get('cancer')} | Incidence\n"
+                f"Title: {one_line(item.get('title'))}\n"
+                f"Final status: {item.get('final_status')}\n"
+                f"Code: {item.get('exclusion_code') or 'None'}\n"
+                f"Reason: {one_line(item.get('reason'))}\n"
+                f"JBI: {jbi.get('grade') or 'Not applicable'} ({jbi.get('score_percent', 'NA')}%)\n"
+                f"Exposure subtype: {extraction.get('exposure_subtype') or 'Not applicable'}\n"
+                f"Gender: {extraction.get('gender') or 'NA'}\n"
+                f"Ethnicity: {extraction.get('ethnicity') or 'NA'}\n"
+            )
 
-    exclusions = load_json(output_dir / "exclusions.json", {}).get("records", [])
-    exclusion_lines = [
-        "MetaHeart canonical exclusion ledger",
-        "===================================",
-        "Every excluded context retains its PMID and one-sentence reason.",
-        "",
-    ]
-    exclusion_lines.extend(
-        f"{item['pmid']} | {item['screen_layer']} | {item['exclusion_code']} | "
-        f"{item['exposure']} | {item['cancer']} | {item['reason']}"
-        for item in exclusions
-    )
-    (report_dir / "newStudyExclusions.txt").write_text(
-        "\n".join(exclusion_lines).rstrip() + "\n", encoding="utf-8"
-    )
+    summary_temporary = (report_dir / "summary.txt").with_suffix(".txt.tmp")
+    try:
+        shutil.copyfile(studies_path, summary_temporary)
+        summary_temporary.replace(report_dir / "summary.txt")
+    except BaseException:
+        summary_temporary.unlink(missing_ok=True)
+        raise
+
+    with _atomic_text_output(report_dir / "newStudyExclusions.txt") as handle:
+        handle.write(
+            "MetaHeart canonical exclusion ledger\n"
+            "===================================\n"
+            "Every excluded context retains its PMID and one-sentence reason.\n\n"
+        )
+        for item in canonical.get("results", []):
+            if item.get("final_status") != "EXCLUDE":
+                continue
+            handle.write(
+                f"{item.get('pmid') or str(item.get('context_id', '')).split('|', 1)[0]} | "
+                f"{item.get('screen_layer')} | {item.get('exclusion_code')} | "
+                f"{item.get('exposure')} | {item.get('cancer')} | "
+                f"{dual_screening.one_sentence(item.get('reason'))}\n"
+            )
 
 
 RECLASSIFICATION_WORDING_BOUNDARIES = {
@@ -2295,32 +3538,439 @@ def apply_reclassification_wording_boundaries(
     return guarded
 
 
+def _validated_finalization_inputs(
+    output_dir: Path,
+    candidates: dict[str, Any],
+    track: str,
+    runtime: dual_screening.TrackRuntime,
+) -> tuple[
+    dict[str, dict[str, Any]],
+    dict[str, tuple[str, str]],
+    dict[str, dict[str, Any]],
+    dict[str, dict[str, Any]],
+    dict[str, Any],
+]:
+    """Validate lineage once while releasing each superseded stage packet."""
+    expected = dual_screening.expected_contexts(candidates)
+    first_packet = load_json(output_dir / f"{track}_first_screen.json", {})
+    if not first_packet:
+        raise RuntimeError(f"Incomplete {track} first-screen packet")
+    dual_screening._validate_packet_header(  # noqa: SLF001
+        first_packet,
+        stage="first",
+        track=track,
+        expected_model=runtime.first_model,
+    )
+    dual_screening._require_exact_context_ids(  # noqa: SLF001
+        first_packet,
+        expected,
+        track=track,
+        stage="first",
+    )
+    for item in first_packet.get("results", []):
+        if item.get("decision") not in {"PASS", "FAIL"}:
+            raise dual_screening.ScreeningValidationError(
+                f"{track} first result {item.get('context_id')} has an invalid decision"
+            )
+    if first_packet.get("input_digest") != dual_screening.first_input_digest(
+        candidates, runtime.first_model
+    ):
+        raise dual_screening.ScreeningValidationError(
+            f"{track} first input_digest does not match candidates.json"
+        )
+    expected_second_digest = dual_screening.second_input_digest(
+        candidates,
+        first_packet,
+        runtime.second_model,
+    )
+    first_index = {
+        str(item["context_id"]): (
+            str(item["decision"]),
+            dual_screening.one_sentence(item.get("reason")),
+        )
+        for item in first_packet.get("results", [])
+    }
+    first_model = first_packet["model"]
+    first_digest = first_packet["input_digest"]
+    del first_packet
+
+    second_packet = load_json(output_dir / f"{track}_second_screen.json", {})
+    if not second_packet:
+        raise RuntimeError(f"Incomplete {track} second-screen packet")
+    dual_screening._validate_packet_header(  # noqa: SLF001
+        second_packet,
+        stage="second",
+        track=track,
+        expected_model=runtime.second_model,
+    )
+    passing = {
+        context_id
+        for context_id, (decision, _reason) in first_index.items()
+        if decision == "PASS"
+    }
+    dual_screening._require_exact_context_ids(  # noqa: SLF001
+        second_packet,
+        passing,
+        track=track,
+        stage="second",
+    )
+    for item in second_packet.get("results", []):
+        if item.get("eligibility") not in {"INCLUDE", "EXCLUDE"}:
+            raise dual_screening.ScreeningValidationError(
+                f"{track} second result {item.get('context_id')} has invalid eligibility"
+            )
+    if second_packet.get("source_first_model") != first_model:
+        raise dual_screening.ScreeningValidationError(
+            f"{track} second packet is not linked to the current first-screen model"
+        )
+    if second_packet.get("source_first_input_digest") != first_digest:
+        raise dual_screening.ScreeningValidationError(
+            f"{track} second packet is not linked to the current first-screen digest"
+        )
+    if second_packet.get("input_digest") != expected_second_digest:
+        raise dual_screening.ScreeningValidationError(
+            f"{track} second input_digest does not match candidate/first-screen lineage"
+        )
+    del passing, expected_second_digest
+
+    full_text_packet = load_json(
+        output_dir / f"{track}_full_text_review.json", {}
+    )
+    if not full_text_packet:
+        raise RuntimeError(f"Incomplete {track} full-text packet")
+    dual_screening.validate_full_text_packet_lineage(
+        second_packet,
+        full_text_packet,
+        track,
+        runtime.full_text_model,
+    )
+    lineage = {
+        "protocol_version": dual_screening.SCREENING_PROTOCOL_VERSION,
+        "screening_models": {
+            "first": first_model,
+            "second": second_packet["model"],
+            "full_text": full_text_packet["model"],
+        },
+        "screening_input_digests": {
+            "first": first_digest,
+            "second": second_packet["input_digest"],
+            "full_text": full_text_packet["input_digest"],
+        },
+    }
+    second_index = {
+        str(item["context_id"]): item
+        for item in second_packet.get("results", [])
+    }
+    full_text_index = {
+        str(item["context_id"]): item
+        for item in full_text_packet.get("results", [])
+    }
+    # The row dictionaries remain owned by the compact indexes; the giant
+    # packet containers and their metadata are no longer live together.
+    del second_packet, full_text_packet
+    return expected, first_index, second_index, full_text_index, lineage
+
+
+def _finalize_track_from_indexes(
+    expected: dict[str, dict[str, Any]],
+    first: dict[str, tuple[str, str]],
+    second: dict[str, dict[str, Any]],
+    full_text: dict[str, dict[str, Any]],
+    track: str,
+    publication_date_start: str | None,
+    publication_date_end: str | None,
+) -> dict[str, Any]:
+    """Finalize validated contexts while consuming the three stage indexes."""
+    results = []
+    wald_confidence_intervals = 0
+    wald_p_values = 0
+    moderate_good_contexts = 0
+    moderate_good_pmids: set[str] = set()
+    missing_field_contexts: Counter[str] = Counter()
+    missing_field_pmids: dict[str, set[str]] = {
+        field: set() for field in dual_screening.KEY_EVIDENCE_FIELDS
+    }
+
+    for cid, base in expected.items():
+        first_item = first.pop(cid, None)
+        if first_item is None:
+            raise dual_screening.ScreeningValidationError(
+                f"{track} finalization lacks first-screen context {cid}"
+            )
+        decision, first_reason = first_item
+        if decision == "FAIL":
+            final = {
+                **{
+                    key: value
+                    for key, value in base.items()
+                    if key != "protocol_exclusion" and not key.startswith("_")
+                },
+                "final_status": "EXCLUDE",
+                "full_text_status": "EXCLUDE",
+                "screen_layer": "first",
+                "exclusion_code": "S1-NOT-DIRECT",
+                "reason": first_reason,
+                "extraction": None,
+                "jbi": None,
+            }
+        else:
+            second_item = second.pop(cid, None)
+            if second_item is None:
+                raise dual_screening.ScreeningValidationError(
+                    f"{track} finalization lacks second-screen context {cid}"
+                )
+            if second_item["eligibility"] == "EXCLUDE":
+                final = {
+                    **second_item,
+                    "final_status": "EXCLUDE",
+                    "full_text_status": "EXCLUDE",
+                    "screen_layer": "second",
+                }
+            elif cid in full_text:
+                final = {**full_text.pop(cid), "screen_layer": "full_text"}
+                if isinstance(final.get("extraction"), dict):
+                    final["extraction"] = dict(final["extraction"])
+                    dual_screening.add_wald_derivations(final["extraction"])
+                    final["missing_key_fields"] = dual_screening.missing_key_fields(
+                        final["extraction"]
+                    )
+                    final["invalid_key_fields"] = dual_screening.invalid_key_fields(
+                        final["extraction"]
+                    )
+                    if final.get("final_status") != "EXCLUDE":
+                        poolable = dual_screening.is_poolable(
+                            final["extraction"], final.get("jbi")
+                        )
+                        final_status = (
+                            "INCLUDE_META" if poolable else "ELIGIBLE_NOT_POOLABLE"
+                        )
+                        if final_status != final.get("final_status"):
+                            final["reason"] = (
+                                "Wald-derived uncertainty completed the key evidence, "
+                                "and the JBI grade is Moderate or Good."
+                                if poolable
+                                else final.get("reason")
+                            )
+                        final["final_status"] = final_status
+                        final["full_text_status"] = final_status
+            else:
+                final_extraction = (
+                    dict(second_item["extraction"])
+                    if isinstance(second_item.get("extraction"), dict)
+                    else second_item.get("extraction")
+                )
+                dual_screening.add_wald_derivations(final_extraction)
+                poolable = dual_screening.is_poolable(
+                    final_extraction, second_item.get("jbi")
+                )
+                final_status = (
+                    "INCLUDE_META" if poolable else "ELIGIBLE_NOT_POOLABLE"
+                )
+                reason = (
+                    "The title, abstract, and MeSH extraction contains complete Moderate-or-Good evidence for pooling."
+                    if poolable
+                    else "The study is relevant, but required evidence remains incomplete or its JBI grade is Fair."
+                )
+                final = {
+                    **second_item,
+                    "final_status": final_status,
+                    "full_text_status": final_status,
+                    "screen_layer": "second",
+                    "reason": reason,
+                    "missing_key_fields": dual_screening.missing_key_fields(
+                        final_extraction
+                    ),
+                    "invalid_key_fields": dual_screening.invalid_key_fields(
+                        final_extraction
+                    ),
+                    "extraction": final_extraction,
+                }
+
+        protocol_block = base.get("protocol_exclusion")
+        if protocol_block:
+            code, reason = protocol_block
+            final.update(
+                {
+                    "final_status": "EXCLUDE",
+                    "full_text_status": "EXCLUDE",
+                    "screen_layer": "deterministic_protocol",
+                    "exclusion_code": code,
+                    "reason": reason,
+                    "extraction": None,
+                    "jbi": None,
+                }
+            )
+        final = dual_screening.apply_whole_food_subtype_disposition(final)
+        final["track"] = track
+        results.append(final)
+        status = str(final["final_status"])
+        extraction = final.get("extraction") or {}
+        if status != "EXCLUDE":
+            wald_confidence_intervals += (
+                extraction.get("ci_method")
+                == dual_screening.WALD_CONFIDENCE_INTERVAL_METHOD
+            )
+            wald_p_values += (
+                extraction.get("p_value_method")
+                == dual_screening.WALD_P_VALUE_METHOD
+            )
+        missing = dual_screening.missing_key_fields(final.get("extraction"))
+        if (
+            status == "ELIGIBLE_NOT_POOLABLE"
+            and (final.get("jbi") or {}).get("grade") in {"Moderate", "Good"}
+            and missing
+        ):
+            pmid = str(final.get("pmid"))
+            moderate_good_contexts += 1
+            moderate_good_pmids.add(pmid)
+            for field in missing:
+                missing_field_contexts[field] += 1
+                missing_field_pmids[field].add(pmid)
+
+    if first or second or full_text:
+        raise dual_screening.ScreeningValidationError(
+            f"{track} finalization retained unexpected screening contexts"
+        )
+    results.sort(key=lambda item: item["context_id"])
+    return {
+        "schema_version": 2,
+        "created_at": dual_screening.utc_now(),
+        "track": track,
+        "publication_date_start": publication_date_start,
+        "publication_date_end": publication_date_end,
+        "counts": dict(Counter(item["final_status"] for item in results)),
+        "wald_confidence_intervals_computed": wald_confidence_intervals,
+        "wald_confidence_interval_method": (
+            dual_screening.WALD_CONFIDENCE_INTERVAL_METHOD
+        ),
+        "wald_p_values_computed": wald_p_values,
+        "wald_p_value_method": dual_screening.WALD_P_VALUE_METHOD,
+        "moderate_good_missing_key_evidence": {
+            "contexts": moderate_good_contexts,
+            "unique_pmids": len(moderate_good_pmids),
+            "by_field_contexts": {
+                field: missing_field_contexts.get(field, 0)
+                for field in dual_screening.KEY_EVIDENCE_FIELDS
+            },
+            "by_field_unique_pmids": {
+                field: len(missing_field_pmids[field])
+                for field in dual_screening.KEY_EVIDENCE_FIELDS
+            },
+        },
+        "results": results,
+    }
+
+
+def _write_canonical_exclusions_streaming(
+    output_dir: Path,
+    final_packet: dict[str, Any],
+) -> None:
+    """Write the complete exclusion ledger without a second giant record list."""
+    count = sum(
+        item.get("final_status") == "EXCLUDE"
+        for item in final_packet.get("results", [])
+    )
+
+    def records() -> Iterable[dict[str, Any]]:
+        for item in final_packet.get("results", []):
+            if item.get("final_status") != "EXCLUDE":
+                continue
+            yield {
+                "context_id": item["context_id"],
+                "pmid": str(
+                    item.get("pmid")
+                    or str(item.get("context_id", "")).split("|", 1)[0]
+                ),
+                "pmcid": item.get("pmcid") or "",
+                "exposure": item.get("exposure"),
+                "cancer": item.get("cancer"),
+                "published_date": item.get("published_date") or "Unknown",
+                "screen_layer": item.get("screen_layer"),
+                "exclusion_code": item.get("exclusion_code"),
+                "reason": dual_screening.one_sentence(item.get("reason")),
+            }
+
+    _write_json_record_stream(
+        output_dir / "exclusions.json",
+        {
+            "schema_version": 2,
+            "created_at": dual_screening.utc_now(),
+            "canonical_track": "chatgpt",
+            "count": count,
+        },
+        records(),
+    )
+
+
+def _write_pending_validation_discrepancies(
+    output_dir: Path,
+    report_dir: Path,
+    canonical: dict[str, Any],
+) -> dict[str, Any]:
+    """Record pending DeepSeek status without indexing every canonical row."""
+    results = canonical.get("results", [])
+    packet = {
+        "schema_version": 1,
+        "created_at": dual_screening.utc_now(),
+        "canonical_track": "chatgpt",
+        "validation_track": "deepseek",
+        "validation_status": dual_screening.DEEPSEEK_VALIDATION_STATUS,
+        "validation_reason": dual_screening.DEEPSEEK_VALIDATION_REASON,
+        "compared_contexts": 0,
+        "pending_contexts": len(results),
+        "track_final_status_counts": {
+            "chatgpt": dict(
+                Counter(
+                    item.get("final_status") or "MISSING" for item in results
+                )
+            ),
+            "deepseek": {},
+        },
+        "discrepancy_count": 0,
+        "records": [],
+    }
+    save_json(output_dir / "discrepancies.json", packet)
+    report_dir.mkdir(parents=True, exist_ok=True)
+    with _atomic_text_output(report_dir / "modelDiscrepancies.txt") as handle:
+        handle.write(
+            "MetaHeart DeepSeek validation status\n"
+            "===================================\n"
+            "Canonical web/cache result: ChatGPT\n"
+            f"Validation status: {packet['validation_status']}\n"
+            f"Pending ChatGPT contexts: {packet['pending_contexts']}\n"
+            f"Reason: {packet['validation_reason']}\n"
+            "No ChatGPT–DeepSeek comparison was performed and no agreement is implied.\n"
+        )
+    return packet
+
+
 def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
     require_candidate_generation_ready(output_dir)
     candidates = load_json(output_dir / "candidates.json", {})
     track_names = _screening_track_names(output_dir)
     final_packets = {}
     for name in track_names:
-        first = load_json(output_dir / f"{name}_first_screen.json", {})
-        second = load_json(output_dir / f"{name}_second_screen.json", {})
-        full_text = load_json(output_dir / f"{name}_full_text_review.json", {})
-        if not first or not second or not full_text:
-            raise RuntimeError(f"Incomplete {name} screening packets")
         runtime = _runtime_stub(name)
-        lineage = dual_screening.validate_track_lineage(
+        (
+            expected,
+            first_index,
+            second_index,
+            full_text_index,
+            lineage,
+        ) = _validated_finalization_inputs(
+            output_dir,
             candidates,
-            first,
-            second,
-            full_text,
             name,
-            {
-                "first": runtime.first_model,
-                "second": runtime.second_model,
-                "full_text": runtime.full_text_model,
-            },
+            runtime,
         )
-        final_packets[name] = dual_screening.finalize_track(
-            candidates, first, second, full_text, name
+        final_packets[name] = _finalize_track_from_indexes(
+            expected,
+            first_index,
+            second_index,
+            full_text_index,
+            name,
+            candidates.get("publication_date_start"),
+            candidates.get("publication_date_end"),
         )
         final_packets[name] = apply_reclassification_wording_boundaries(
             candidates, final_packets[name]
@@ -2332,6 +3982,10 @@ def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
     for item in canonical.get("results", []):
         item["direct_exposure"] = item.get("exposure")
         item["inherited_exposures"] = inherited_exposures(str(item.get("exposure") or ""))
+        item["direct_disease"] = item.get("cancer")
+        item["inherited_diseases"] = inherited_diseases(
+            str(item.get("cancer") or "")
+        )
     canonical["canonical_track"] = "chatgpt"
     canonical["validation_status"] = (
         "completed"
@@ -2339,11 +3993,14 @@ def finalize_evidence(output_dir: Path, report_dir: Path) -> dict[str, Any]:
         else dual_screening.DEEPSEEK_VALIDATION_STATUS
     )
     save_json(output_dir / "final_screening.json", canonical)
-    dual_screening.write_canonical_exclusions(output_dir, canonical)
+    _write_canonical_exclusions_streaming(output_dir, canonical)
     _write_dual_final_reports(output_dir, report_dir, canonical)
-    dual_screening.write_discrepancies(
-        output_dir, report_dir, canonical, final_packets.get("deepseek")
-    )
+    if final_packets.get("deepseek") is None:
+        _write_pending_validation_discrepancies(output_dir, report_dir, canonical)
+    else:
+        dual_screening.write_discrepancies(
+            output_dir, report_dir, canonical, final_packets["deepseek"]
+        )
     dual_screening.write_validation_status(
         output_dir,
         candidates,
@@ -2375,7 +4032,7 @@ def stable_effect_id(item: dict[str, Any]) -> str:
     payload = {
         "pmid": str(item.get("pmid") or ""),
         "direct_exposure": str(item.get("direct_exposure") or item.get("exposure") or ""),
-        "cancer": str(item.get("cancer") or ""),
+        "direct_disease": str(item.get("direct_disease") or item.get("cancer") or ""),
         "outcome": str(item.get("outcome") or "Incidence"),
         "effect_type": extraction.get("effect_type"),
         "effect_size": extraction.get("effect_size"),
@@ -2388,17 +4045,20 @@ def stable_effect_id(item: dict[str, Any]) -> str:
 
 
 def study_row(item: dict[str, Any]) -> dict[str, Any]:
+    from scripts.dietary_only_policy import apply_record, AUDIT_FIELDS
+    item = apply_record(item, item.get("exposure"))
+    from scripts.evidence_display import finite_number
     extraction = item.get("extraction") or {}
     evidence = extraction.get("evidence") or {}
     jbi = item.get("jbi") or {}
     authors = item.get("authors") or []
     first_author = authors[0] if authors else "Unknown"
     year_match = re.search(r"\b(19|20)\d{2}\b", str(item.get("published_date") or ""))
-    effect = extraction.get("effect_size")
-    lower = extraction.get("ci_lower")
-    upper = extraction.get("ci_upper")
+    effect = finite_number(extraction.get("effect_size"))
+    lower = finite_number(extraction.get("ci_lower"))
+    upper = finite_number(extraction.get("ci_upper"))
     was_inverted = bool(extraction.get("needs_inversion"))
-    if was_inverted and effect is not None and lower is not None and upper is not None:
+    if was_inverted and all(value is not None and value > 0 for value in (effect, lower, upper)):
         effect, lower, upper = 1 / float(effect), 1 / float(upper), 1 / float(lower)
     se = (
         round(
@@ -2406,7 +4066,7 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
             / (2.0 * dual_screening.WALD_95_Z),
             16,
         )
-        if lower is not None and upper is not None and float(lower) > 0
+        if lower is not None and upper is not None and 0 < lower < upper
         else None
     )
     p_value = extraction.get("p_value")
@@ -2439,24 +4099,55 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         measurement_type = "human_biospecimen"
     else:
         measurement_type = "unclear"
-    total_n = extraction.get("total_n")
-    cases = extraction.get("cases")
+    total_n = finite_number(extraction.get("total_n"))
+    cases = finite_number(extraction.get("cases"))
+    direct_disease = str(
+        item.get("direct_disease") or item.get("cancer") or ""
+    )
+    try:
+        risk_details = baseline_risk_details(
+            direct_disease,
+            extraction.get("gender"),
+        )
+    except ValueError:
+        # Keep historical non-cardiovascular test/legacy artifacts readable;
+        # they are never part of the current DISEASE_QUERIES registry.
+        risk_details = {
+            "risk": None,
+            "basis": "unsupported_legacy_disease",
+        }
     estimated_cases = (
-        int(round(float(total_n) * meta_analysis.baseline_risk_for_disease(item.get("cancer"))))
-        if cases is None and total_n is not None
+        int(round(float(total_n) * float(risk_details["risk"])))
+        if cases is None and total_n is not None and risk_details["risk"] is not None
         else None
     )
-    return {
+    exposure_inherited = bool(item.get("hierarchy_inherited"))
+    disease_inherited = bool(item.get("disease_hierarchy_inherited"))
+    pool_exposure = bool(
+        item.get("pool_in_exposure_parent_meta_analysis", not exposure_inherited)
+    )
+    pool_disease = bool(
+        item.get("pool_in_disease_parent_meta_analysis", not disease_inherited)
+    )
+    row = {
+        **{field: extraction[field] for field in AUDIT_FIELDS if field in extraction},
         "Effect ID": stable_effect_id(item),
         "Direct Exposure": item.get("direct_exposure") or item.get("exposure"),
         "Displayed Exposure": item.get("exposure"),
-        "Hierarchy Inherited": bool(item.get("hierarchy_inherited")),
+        "Hierarchy Inherited": exposure_inherited,
+        "Direct Disease": direct_disease,
+        "Displayed Disease": item.get("cancer"),
+        "Disease Hierarchy Inherited": disease_inherited,
+        "pool_in_exposure_parent_meta_analysis": pool_exposure,
+        "pool_in_disease_parent_meta_analysis": pool_disease,
         "pool_in_parent_meta_analysis": bool(
             item.get(
                 "pool_in_parent_meta_analysis",
-                not bool(item.get("hierarchy_inherited")),
+                pool_exposure and pool_disease,
             )
         ),
+        "Baseline Risk": risk_details["risk"],
+        "Baseline Risk Basis": risk_details["basis"],
         "Study": f"{first_author} et al. ({year_match.group(0) if year_match else 'Unknown'}) [PMID: {item.get('pmid')}]",
         "PMID": str(item.get("pmid")),
         "PMCID": str(item.get("pmcid") or ""),
@@ -2486,8 +4177,14 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "Stage": None,
         "Quality %": jbi.get("score_percent"),
         "Quality Score": jbi.get("grade"),
+        "display_only": str(jbi.get("grade") or "").strip().lower() == "fair",
+        "pooling_exclusion_reason": "Fair JBI: displayed for review; not included in pooled estimates." if str(jbi.get("grade") or "").strip().lower() == "fair" else None,
         "comparison_type": extraction.get("comparison_type"),
         "effect_inverted": was_inverted,
+        "effect_direction_imputed": bool(extraction.get("effect_direction_imputed")),
+        "effect_direction_imputation_reason": extraction.get("effect_direction_imputation_reason") or "",
+        "Effect Direction Imputed": bool(extraction.get("effect_direction_imputed")),
+        "Effect Direction Imputation Reason": extraction.get("effect_direction_imputation_reason") or "",
         "exposure_subtype": extraction.get("exposure_subtype") or "mixed_or_unclear",
         "pooling_stratum": extraction.get("exposure_subtype") or "mixed_or_unclear",
         "JBI": jbi.get("answers") or {},
@@ -2517,42 +4214,36 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
             "location": excerpt("location"),
         },
     }
+    return meta_analysis.add_estimated_cases_to_row(row, direct_disease)
 
 
-def _validate_current_chatgpt_lineage(
+def _current_chatgpt_lineage_and_result_digest(
     output_dir: Path,
     candidates: dict[str, Any],
-    final_packet: dict[str, Any],
-) -> dict[str, Any]:
-    """Require exact current Luna -> Sol -> conditional Sol provenance."""
-    first = load_json(output_dir / "chatgpt_first_screen.json", {})
-    second = load_json(output_dir / "chatgpt_second_screen.json", {})
-    full_text = load_json(output_dir / "chatgpt_full_text_review.json", {})
-    if not first or not second or not full_text:
-        raise RuntimeError(
-            "Apply requires complete chatgpt_first_screen, chatgpt_second_screen, "
-            "and chatgpt_full_text_review packets."
-        )
-    expected_models = {
-        "first": dual_screening.CHATGPT_FIRST_MODEL,
-        "second": dual_screening.CHATGPT_SECOND_MODEL,
-        "full_text": dual_screening.CHATGPT_FULL_TEXT_MODEL,
-    }
+) -> tuple[dict[str, Any], str]:
+    """Rebuild current canonical content, then retain only its stable digest."""
+    runtime = _runtime_stub("chatgpt")
     try:
-        lineage = dual_screening.validate_track_lineage(
+        (
+            expected,
+            first_index,
+            second_index,
+            full_text_index,
+            lineage,
+        ) = _validated_finalization_inputs(
+            output_dir,
             candidates,
-            first,
-            second,
-            full_text,
             "chatgpt",
-            expected_models,
+            runtime,
         )
-        expected_final = dual_screening.finalize_track(
-            candidates,
-            first,
-            second,
-            full_text,
+        expected_final = _finalize_track_from_indexes(
+            expected,
+            first_index,
+            second_index,
+            full_text_index,
             "chatgpt",
+            candidates.get("publication_date_start"),
+            candidates.get("publication_date_end"),
         )
     except (ValueError, RuntimeError) as exc:
         raise RuntimeError(f"ChatGPT screening lineage validation failed: {exc}") from exc
@@ -2564,6 +4255,18 @@ def _validate_current_chatgpt_lineage(
         item["inherited_exposures"] = inherited_exposures(
             str(item.get("exposure") or "")
         )
+        item["direct_disease"] = item.get("cancer")
+        item["inherited_diseases"] = inherited_diseases(
+            str(item.get("cancer") or "")
+        )
+    return lineage, _canonical_digest(expected_final.get("results", []))
+
+
+def _validate_final_against_current_lineage(
+    final_packet: dict[str, Any],
+    lineage: dict[str, Any],
+    expected_results_digest: str,
+) -> None:
     if final_packet.get("canonical_track") != "chatgpt":
         raise RuntimeError("Apply requires the canonical ChatGPT final packet")
     if final_packet.get("protocol_version") != lineage["protocol_version"]:
@@ -2574,13 +4277,31 @@ def _validate_current_chatgpt_lineage(
         "screening_input_digests"
     ]:
         raise RuntimeError("Final screening digests do not match current stage lineage")
-    if _canonical_digest(final_packet.get("results", [])) != _canonical_digest(
-        expected_final.get("results", [])
-    ):
+    if _canonical_digest(final_packet.get("results", [])) != expected_results_digest:
         raise RuntimeError(
             "Final screening results are stale or differ from the exact current "
-            "candidate-to-Luna-to-Sol-to-conditional-Sol lineage."
+            "candidate-to-Luna-to-Sol-to-conditional-Luna lineage."
         )
+
+
+def _validate_current_chatgpt_lineage(
+    output_dir: Path,
+    candidates: dict[str, Any],
+    final_packet: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Compatibility wrapper for exact current canonical lineage validation."""
+    lineage, expected_results_digest = _current_chatgpt_lineage_and_result_digest(
+        output_dir,
+        candidates,
+    )
+    packet = final_packet
+    if packet is None:
+        packet = load_json(output_dir / "final_screening.json", {})
+    _validate_final_against_current_lineage(
+        packet,
+        lineage,
+        expected_results_digest,
+    )
     return lineage
 
 
@@ -2749,6 +4470,12 @@ def _validate_current_revision_search_scope(
     for audit in completion:
         if not isinstance(audit, dict):
             raise RuntimeError("Revision-aware ESearch audit entries must be objects")
+        try:
+            audit = _normalise_esearch_overlap_audit(audit)
+        except ValueError as exc:
+            raise RuntimeError(
+                "Revision-aware ESearch overlap audit is invalid"
+            ) from exc
         key = (str(audit.get("exposure") or ""), str(audit.get("cancer") or ""))
         if key not in allowed or key in completion_by_context:
             raise RuntimeError("Revision-aware ESearch audit scope is duplicated or stale")
@@ -2800,8 +4527,11 @@ def _validate_current_revision_search_scope(
             leaf_total += leaf_count
         if (
             ordered_leaves[-1].get("publication_date_end") != expected_interval_end
-            or leaf_total != reported
-            or request_count < len(ordered_leaves)
+            or leaf_total != audit.get("leaf_reported_count_sum")
+            or leaf_total - int(audit.get("overlap_pmids_deduplicated") or 0)
+            != reported
+            or request_count
+            < len(ordered_leaves) + len(audit.get("split_intervals") or [])
         ):
             raise RuntimeError("Revision-aware ESearch leaf totals or coverage are invalid")
         audited_requests += request_count
@@ -2904,7 +4634,7 @@ def _empty_cache_result(
         "studies": [],
         "summary_html": (
             "<p>No studies remain after the authoritative all-history revision "
-            "search and Luna-Sol-Sol screening.</p>"
+            "search and Luna-R1/Sol-R2/conditional-Luna-R3 screening.</p>"
         ),
         "headline": None,
         "screening_stats": stats,
@@ -2963,6 +4693,7 @@ def _authoritative_removal_record(
         return None
     pmid = str(study.get("PMID") or "")
     direct = str(study.get("Direct Exposure") or exposure)
+    direct_disease = str(study.get("Direct Disease") or cancer)
     replacement = next(
         (
             row
@@ -2973,7 +4704,7 @@ def _authoritative_removal_record(
         ),
         None,
     )
-    cid = dual_screening.context_id(pmid, direct, cancer)
+    cid = dual_screening.context_id(pmid, direct, direct_disease)
     screened = final_by_context.get(cid)
     deduped = parent_deduplications.get((pmid, exposure, cancer))
     if replacement is not None:
@@ -2999,7 +4730,7 @@ def _authoritative_removal_record(
         code = "REVISION-NOT-INCLUDED"
         reason = (
             "The PMID/effect was not retained by the current all-history search "
-            "and exact Luna-Sol-conditional-Sol screening lineage."
+            "and exact Luna-Sol-conditional-Luna screening lineage."
         )
     try:
         cache_label = str(cache_path.relative_to(REPO_ROOT))
@@ -3009,6 +4740,7 @@ def _authoritative_removal_record(
         "pmid": pmid,
         "cached_exposure": exposure,
         "direct_exposure": direct,
+        "direct_disease": direct_disease,
         "cancer": cancer,
         "effect_id": old_effect_id or None,
         "cache": cache_label,
@@ -3138,6 +4870,7 @@ def _apply_revision_authoritative(
                 if (
                     effect_id not in index_by_effect
                     and not item.get("hierarchy_inherited")
+                    and not item.get("disease_hierarchy_inherited")
                     and pmid in legacy_direct_by_pmid
                 ):
                     index = legacy_direct_by_pmid.pop(pmid)
@@ -3156,14 +4889,7 @@ def _apply_revision_authoritative(
 
         if studies:
             frame = _numeric_study_frame(studies)
-            parent_pooling = (
-                frame["pool_in_parent_meta_analysis"].map(
-                    meta_analysis.is_parent_pooling_eligible
-                )
-                if "pool_in_parent_meta_analysis" in frame
-                else pd.Series(True, index=frame.index)
-            )
-            if parent_pooling.any():
+            if not meta_analysis.poolable_meta_analysis_rows(frame).empty:
                 result = meta_analysis.perform_meta_analysis(
                     frame,
                     cancer,
@@ -3178,8 +4904,8 @@ def _apply_revision_authoritative(
                 result = {
                     "success": True,
                     "summary_html": (
-                        "<p>Screened child-exposure evidence is listed for "
-                        "this parent category but is not pooled in the parent "
+                        "<p>Screened child-exposure or child-disease evidence is "
+                        "listed for this parent category but is not pooled in the parent "
                         "meta-analysis.</p>"
                     ),
                     "headline": None,
@@ -3290,11 +5016,13 @@ def _apply_revision_authoritative(
                 {
                     "exposure": exposure,
                     "cancer": cancer,
+                    "disease": cancer,
                     "outcome": "Incidence",
                     "canonical_track": "chatgpt",
                     "screening_models": screening_models,
                     "screening_input_digests": screening_input_digests,
                     "screening_protocol_version": final_packet["protocol_version"],
+                    "disease_hierarchy_sha256": disease_hierarchy_digest(),
                     "last_run": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 }
             )
@@ -3356,12 +5084,10 @@ def _apply_revision_authoritative(
 
 
 def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
-    """Add only ChatGPT-canonical, poolable studies and rebuild diagnostics."""
+    """Publish canonical evidence, including Fair rows for display only."""
+    from scripts.evidence_display import is_displayable, is_eligible_fair, exclude_fair_from_pooling
     import pandas as pd
 
-    final_packet = load_json(output_dir / "final_screening.json", {})
-    if final_packet.get("canonical_track") != "chatgpt":
-        raise RuntimeError("Saved-result mutation requires the canonical ChatGPT packet")
     candidates = load_json(output_dir / "candidates.json", {})
     searched_revision_contexts: set[tuple[str, str]] | None = None
     if (
@@ -3371,12 +5097,19 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
         # Exact lineage and current all-history search scope are checked before
         # even audit artifacts are written.
         searched_revision_contexts = require_current_revision_apply(output_dir)
+        final_packet = load_json(output_dir / "final_screening.json", {})
     else:
         # Ordinary monthly and included-reclassification applies must prove the
         # same exact conditional-R3 lineage before any mutation.
         if candidates.get("run_mode") != "included_reclassification":
             validate_current_discovery_scope(candidates)
-        _validate_current_chatgpt_lineage(output_dir, candidates, final_packet)
+        _validate_current_chatgpt_lineage(
+            output_dir,
+            candidates,
+        )
+        final_packet = load_json(output_dir / "final_screening.json", {})
+    if final_packet.get("canonical_track") != "chatgpt":
+        raise RuntimeError("Saved-result mutation requires the canonical ChatGPT packet")
     articles_by_pmid = {
         str(article.get("pmid") or ""): article
         for article in candidates.get("articles", [])
@@ -3418,7 +5151,7 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
     ]
     included = [
         item for item in final_packet.get("results", [])
-        if item.get("full_text_status") == "INCLUDE_META"
+        if is_displayable(item)
         and item.get("track") == "chatgpt"
         and not meta_analysis.is_curated_meta_analysis_exclusion(
             item.get("pmid"), item.get("cancer"), item.get("exposure"), "Incidence"
@@ -3426,6 +5159,7 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
     ]
     screening_models = final_packet.get("screening_models")
     screening_input_digests = final_packet.get("screening_input_digests")
+    default_screening_stats = _default_screening_stats(final_packet, 0)
     expected_stages = {"first", "second", "full_text"}
     if included and (
         not isinstance(screening_models, dict)
@@ -3446,21 +5180,9 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
     changes = []
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for item in included:
-        direct = str(item.get("direct_exposure") or item.get("exposure") or "")
-        targets = [direct, *[str(value) for value in item.get("inherited_exposures") or []]]
-        seen_targets: set[str] = set()
-        for target in targets:
-            if not target or target in seen_targets:
-                continue
-            seen_targets.add(target)
-            grouped[(target, item["cancer"])].append(
-                {
-                    **item,
-                    "exposure": target,
-                    "direct_exposure": direct,
-                    "hierarchy_inherited": target != direct,
-                    "pool_in_parent_meta_analysis": target == direct,
-                }
+        for projection in evidence_hierarchy_projections(item):
+            grouped[(projection["exposure"], projection["cancer"])].append(
+                projection
             )
 
     if searched_revision_contexts is not None:
@@ -3474,6 +5196,13 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             searched_revision_contexts,
         )
 
+    # Ordinary history/monthly apply no longer needs candidate abstracts or
+    # excluded final rows once the canonical included projections are grouped.
+    # Retaining both giant source packets throughout thousands of cache rebuilds
+    # needlessly multiplies the working set.
+    del candidates, articles_by_pmid, included
+    final_packet["results"] = []
+
     save_json(
         output_dir / "exposure_subtype_review.json",
         {
@@ -3485,6 +5214,7 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             "records": subtype_review,
         },
     )
+    del subtype_review
 
     for (exposure, cancer), items in grouped.items():
         safe_exposure = re.sub(r"[^a-zA-Z0-9]+", "_", exposure.lower()).strip("_")
@@ -3526,6 +5256,7 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             if (
                 effect_id not in index_by_effect
                 and not item.get("hierarchy_inherited")
+                and not item.get("disease_hierarchy_inherited")
                 and pmid in legacy_direct_by_pmid
             ):
                 # Migrate one legacy direct row in place. Inherited child rows
@@ -3546,16 +5277,33 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             appended.append(pmid)
         if not appended and not refreshed:
             # Consolidate duplicate audit entries from an interrupted/replayed
-            # run without recomputing an unchanged meta-analysis.
+            # run without recomputing an unchanged meta-analysis.  The first
+            # existing path is the authoritative recovery source: a hard stop
+            # may have replaced ``all`` while leaving an older ``core`` file.
+            recovery_writes = []
             for path in cache_paths:
                 cache = load_json(path, dict(source_cache))
+                for key in (
+                    "studies",
+                    "summary_html",
+                    "headline",
+                    "screening_stats",
+                    "plot_url",
+                    "funnel_plot_url",
+                    "baujat_plot_url",
+                ):
+                    cache[key] = studies if key == "studies" else source_cache.get(key)
+                if "last_run" in source_cache:
+                    cache["last_run"] = source_cache["last_run"]
                 cache["exposure"] = exposure
                 cache["cancer"] = cancer
+                cache["disease"] = cancer
                 cache["outcome"] = "Incidence"
                 cache["canonical_track"] = "chatgpt"
                 cache["screening_models"] = dict(screening_models)
                 cache["screening_input_digests"] = dict(screening_input_digests)
                 cache["screening_protocol_version"] = final_packet["protocol_version"]
+                cache["disease_hierarchy_sha256"] = disease_hierarchy_digest()
                 other_updates = [
                     update for update in cache.get("monthly_updates", [])
                     if not (
@@ -3572,7 +5320,8 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                         }
                     )
                 cache["monthly_updates"] = other_updates
-                save_json(path, json_compatible(cache), indent=4, ensure_ascii=True)
+                recovery_writes.append((path, cache, 4, True))
+            _transactional_json_writes(recovery_writes)
             changes.append(
                 {
                     "exposure": exposure,
@@ -3590,32 +5339,10 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                     frame[column].astype(str).str.replace(",", "", regex=False).str.strip(), errors="coerce"
                 )
         screening_stats = source_cache.get("screening_stats") or {
-            "total_fetched": len(final_packet.get("results", [])),
-            "after_prefilter": len(final_packet.get("results", [])),
-            "llm_screened_in": sum(
-                item.get("final_status")
-                in {
-                    "INCLUDE_META",
-                    "ELIGIBLE_NOT_POOLABLE",
-                    "ELIGIBLE_SUBTYPE_REVIEW",
-                }
-                for item in final_packet.get("results", [])
-            ),
-            "llm_screened_out": sum(
-                item.get("final_status") == "EXCLUDE"
-                for item in final_packet.get("results", [])
-            ),
+            **default_screening_stats,
             "extracted": len(studies),
-            "canonical_track": "chatgpt",
         }
-        parent_pooling = (
-            frame["pool_in_parent_meta_analysis"].map(
-                meta_analysis.is_parent_pooling_eligible
-            )
-            if "pool_in_parent_meta_analysis" in frame
-            else pd.Series(True, index=frame.index)
-        )
-        if parent_pooling.any():
+        if not meta_analysis.poolable_meta_analysis_rows(frame).empty:
             result = meta_analysis.perform_meta_analysis(
                 frame,
                 cancer,
@@ -3630,9 +5357,8 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                 "success": True,
                 "studies": json_compatible(studies),
                 "summary_html": (
-                    "<p>Screened child-exposure evidence is listed for this "
-                    "parent category but is not pooled in the parent "
-                    "meta-analysis.</p>"
+                    "<p>Screened evidence is listed for review and is not pooled. No studies currently "
+                    "meet the pooling criteria for this category.</p>"
                 ),
                 "headline": None,
                 "screening_stats": screening_stats,
@@ -3642,6 +5368,7 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             }
         if not result.get("success"):
             raise RuntimeError(f"Meta-analysis rebuild failed for {exposure}/{cancer}: {result}")
+        cache_writes = []
         for path in cache_paths:
             cache = load_json(path, dict(source_cache))
             for key in (
@@ -3651,11 +5378,13 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                 cache[key] = studies if key == "studies" else result.get(key)
             cache["exposure"] = exposure
             cache["cancer"] = cancer
+            cache["disease"] = cancer
             cache["outcome"] = "Incidence"
             cache["canonical_track"] = "chatgpt"
             cache["screening_models"] = dict(screening_models)
             cache["screening_input_digests"] = dict(screening_input_digests)
             cache["screening_protocol_version"] = final_packet["protocol_version"]
+            cache["disease_hierarchy_sha256"] = disease_hierarchy_digest()
             cache["last_run"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             all_added = sorted(recorded_added | set(appended))
             updates = [
@@ -3673,7 +5402,8 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                 }
             )
             cache["monthly_updates"] = updates
-            save_json(path, json_compatible(cache), indent=4, ensure_ascii=True)
+            cache_writes.append((path, cache, 4, True))
+        _transactional_json_writes(cache_writes)
         changes.append(
             {
                 "exposure": exposure,
@@ -3759,9 +5489,11 @@ def _target_effect_is_persisted(
         cached = load_json(path, {})
         for study in cached.get("studies", []):
             direct = str(study.get("Direct Exposure") or target).strip()
+            direct_disease = str(study.get("Direct Disease") or cancer).strip()
             if (
                 str(study.get("PMID") or "") == pmid
                 and direct.casefold() == target.casefold()
+                and direct_disease.casefold() == cancer.casefold()
                 and _same_reported_effect(expected_row, study)
             ):
                 return True
@@ -3783,6 +5515,7 @@ def _rebuild_reclassified_source_cache(
     cache["studies"] = retained
     cache["exposure"] = source
     cache["cancer"] = cancer
+    cache["disease"] = cancer
     cache["outcome"] = "Incidence"
     cache["canonical_track"] = "chatgpt"
     cache["screening_models"] = dict(final_packet.get("screening_models") or {})
@@ -3790,6 +5523,7 @@ def _rebuild_reclassified_source_cache(
         final_packet.get("screening_input_digests") or {}
     )
     cache["screening_protocol_version"] = final_packet.get("protocol_version")
+    cache["disease_hierarchy_sha256"] = disease_hierarchy_digest()
     cache["last_run"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     updates = list(cache.get("reclassification_updates") or [])
     updates.append(
@@ -3861,7 +5595,7 @@ def apply_reclassification_results(output_dir: Path) -> dict[str, Any]:
         raise RuntimeError("Reclassification requires canonical ChatGPT final screening")
     # Fail closed before target or source cache mutation. This validates the
     # exact current source union, approved target roles, protocol, models,
-    # candidate digest, and every Luna -> Sol -> conditional Sol stage packet.
+    # candidate digest, and every Luna -> Sol -> conditional Luna stage packet.
     require_current_reclassification_apply(output_dir)
 
     # This mutation is intentionally ordered: accepted target rows (including
@@ -3907,7 +5641,8 @@ def apply_reclassification_results(output_dir: Path) -> dict[str, Any]:
                     "action": "retained_source_reaffirmed",
                     "accepted_targets": [],
                     "reason": (
-                        "The exact Luna-Sol-Sol pipeline reaffirmed the direct "
+                        "The exact Luna-R1/Sol-R2/conditional-Luna-R3 pipeline "
+                        "reaffirmed the direct "
                         "source exposure classification."
                     ),
                 }
@@ -4063,12 +5798,8 @@ def apply_screened_results(output_dir: Path) -> dict[str, Any]:
 
 def write_run_cost_report(output_dir: Path, report_dir: Path) -> Path:
     """Write per-exposure GPT list-price estimates from actual usage metadata."""
-    root_path = cost_accounting.write_cost_report(output_dir, REPO_ROOT)
-    cost_accounting.write_additional_exposure_cost_report(output_dir, REPO_ROOT)
     report_path = report_dir / "cost.txt"
-    if report_path.resolve() == root_path.resolve():
-        return root_path
-    return cost_accounting.write_cost_report(
+    return cost_accounting.write_all_cost_reports(
         output_dir,
         REPO_ROOT,
         report_path=report_path,
@@ -4095,8 +5826,8 @@ def parse_args() -> argparse.Namespace:
         choices=("current", "additional", "combined"),
         default="combined",
         help=(
-            "choose current, additionalExposure.json, or their collision-checked union "
-            "(default: all 417 exposures in the combined union)"
+            "choose current, both additional exposure catalogs, or their "
+            "collision-checked union (default: all 446 exposures)"
         ),
     )
     parser.add_argument(
@@ -4104,7 +5835,8 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help=(
             "search alias-expanded/new current exposures from the revision manifest "
-            "plus every additional exposure; narrowed exposures are excluded from NCBI"
+            "plus every V1/V2 additional exposure; narrowed exposures are excluded "
+            "from NCBI"
         ),
     )
     parser.add_argument(

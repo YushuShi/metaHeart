@@ -71,7 +71,7 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 "created_at": "2026-08-01T00:00:00Z",
                 "track": track,
                 "model": models["first"],
-                "protocol_version": validator.EXPECTED_PROTOCOL_VERSION,
+                "protocol_version": screening.FIRST_SCREEN_PROTOCOL_VERSION,
                 "input_digest": screening.first_input_digest(
                     candidates, models["first"]
                 ),
@@ -225,6 +225,74 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
         self.assertIsNone(candidates["publication_date_start"])
         self.assertEqual(summary["candidate_contexts"], 0)
 
+    def test_validator_streams_large_aliases_instead_of_loading_duplicates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            updates, reports, _ = self.build_zero_candidate_run(temporary)
+            loaded_names = []
+            original = validator._load_object
+
+            def recording_load(path):
+                loaded_names.append(Path(path).name)
+                return original(path)
+
+            with patch.object(validator, "_load_object", side_effect=recording_load):
+                validator.validate_run(
+                    updates, reports, "2026-07-01", "2026-07-31"
+                )
+
+        self.assertNotIn("first_screen.json", loaded_names)
+        self.assertNotIn("second_screen.json", loaded_names)
+        self.assertNotIn("full_text_review.json", loaded_names)
+        self.assertNotIn("final_screening.json", loaded_names)
+        self.assertNotIn("exclusions.json", loaded_names)
+        self.assertIn("chatgpt_final_screening.json", loaded_names)
+
+    def test_streaming_screening_digests_match_runtime_contract(self):
+        candidates = {
+            "schema_version": 1,
+            "articles": [
+                {
+                    "pmid": "1",
+                    "title": "Diet and cœur disease",
+                    "candidate_contexts": [
+                        {"exposure": "Vitamin B6", "cancer": "Heart failure"}
+                    ],
+                }
+            ],
+        }
+        first = {
+            "model": "gpt-5.6-luna",
+            "input_digest": validator._first_input_digest(
+                candidates, "gpt-5.6-luna"
+            ),
+            "results": [{"context_id": "1|Vitamin B6|Heart failure", "decision": "PASS"}],
+        }
+        manifest = {
+            "PMC1": {
+                "status": "full_text",
+                "characters": 2000,
+                "sha256": "0" * 64,
+                "error": "",
+            }
+        }
+
+        self.assertEqual(
+            validator._first_input_digest(candidates, "gpt-5.6-luna"),
+            screening.first_input_digest(candidates, "gpt-5.6-luna"),
+        )
+        self.assertEqual(
+            validator._second_input_digest(candidates, first, "gpt-5.6-sol"),
+            screening.second_input_digest(candidates, first, "gpt-5.6-sol"),
+        )
+        self.assertEqual(
+            validator._full_text_input_digest(
+                first, "gpt-5.6-luna", manifest, None
+            ),
+            screening.full_text_input_digest(
+                first, "gpt-5.6-luna", manifest, None
+            ),
+        )
+
     def test_validator_rejects_missing_historical_start_marker(self):
         with tempfile.TemporaryDirectory() as temporary:
             updates, reports, update_dir = self.build_zero_candidate_run(
@@ -280,6 +348,77 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 with self.assertRaisesRegex(validator.ArtifactValidationError, message):
                     validator.validate_run(updates, reports, "2026-07-01", "2026-07-31")
 
+    def test_validator_rejects_tampered_optional_r1_and_r2_packet_seals(self):
+        for stage in ("first_screen", "second_screen"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temporary:
+                updates, reports, update_dir = self.build_zero_candidate_run(temporary)
+                path = update_dir / f"chatgpt_{stage}.json"
+                packet = json.loads(path.read_text(encoding="utf-8"))
+                packet["packet_seal_version"] = 1
+                packet["packet_sha256"] = validator._streaming_json_digest(packet)
+                packet["created_at"] = "tampered-after-seal"
+                write_json(path, packet)
+
+                with self.assertRaisesRegex(
+                    validator.ArtifactValidationError,
+                    "packet seal is invalid",
+                ):
+                    validator.validate_run(
+                        updates, reports, "2026-07-01", "2026-07-31"
+                    )
+
+    def test_validator_rejects_partial_seal_downgrades_in_every_stage(self):
+        for stage in ("first_screen", "second_screen", "full_text_review"):
+            for partial in (
+                {"packet_sha256": "0" * 64},
+                {"packet_seal_version": 1},
+                {"packet_seal_version": None, "packet_sha256": "0" * 64},
+            ):
+                with (
+                    self.subTest(stage=stage, partial=partial),
+                    tempfile.TemporaryDirectory() as temporary,
+                ):
+                    updates, reports, update_dir = self.build_zero_candidate_run(
+                        temporary
+                    )
+                    path = update_dir / f"chatgpt_{stage}.json"
+                    packet = json.loads(path.read_text(encoding="utf-8"))
+                    packet.update(partial)
+                    write_json(path, packet)
+
+                    with self.assertRaisesRegex(
+                        validator.ArtifactValidationError,
+                        "packet seal is invalid",
+                    ):
+                        validator.validate_run(
+                            updates, reports, "2026-07-01", "2026-07-31"
+                        )
+
+    def test_validator_rejects_stale_sol_third_round_packet(self):
+        self.assertEqual(
+            validator.EXPECTED_MODELS["chatgpt"],
+            {
+                "first": "gpt-5.6-luna",
+                "second": "gpt-5.6-sol",
+                "full_text": "gpt-5.6-luna",
+            },
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            updates, reports, update_dir = self.build_zero_candidate_run(temporary)
+            path = update_dir / "chatgpt_full_text_review.json"
+            packet = json.loads(path.read_text(encoding="utf-8"))
+            packet["model"] = "gpt-5.6-sol"
+            packet["usage"]["model"] = "gpt-5.6-sol"
+            write_json(path, packet)
+
+            with self.assertRaisesRegex(
+                validator.ArtifactValidationError,
+                "full_text_review.model must be gpt-5.6-luna",
+            ):
+                validator.validate_run(
+                    updates, reports, "2026-07-01", "2026-07-31"
+                )
+
     def test_validator_rejects_broken_full_text_source_lineage(self):
         with tempfile.TemporaryDirectory() as temporary:
             updates, reports, update_dir = self.build_zero_candidate_run(temporary)
@@ -314,13 +453,13 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
         packet = {
             "schema_version": 2,
             "track": "chatgpt",
-            "model": "gpt-5.6-sol",
+            "model": "gpt-5.6-luna",
             "protocol_version": validator.EXPECTED_PROTOCOL_VERSION,
             "input_digest": "0" * 64,
             "contexts": 1,
             "status_counts": {"ELIGIBLE_NOT_POOLABLE": 1},
             "usage": {
-                "model": "gpt-5.6-sol",
+                "model": "gpt-5.6-luna",
                 "calls": 1,
                 "input_tokens": 1,
                 "output_tokens": 1,
@@ -357,13 +496,84 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 "chatgpt",
             )
 
+    def test_exclusion_ledger_requires_complete_one_sentence_records(self):
+        context_id = "123|Tomato|Prostate cancer"
+        final_rows = {
+            context_id: {
+                "context_id": context_id,
+                "pmid": "123",
+                "exposure": "Tomato",
+                "cancer": "Prostate cancer",
+                "final_status": "EXCLUDE",
+                "screen_layer": "second",
+                "exclusion_code": "S2-OUTCOME-MISMATCH",
+                "reason": "The article does not report incident disease.",
+            }
+        }
+        packet = {
+            "schema_version": 2,
+            "canonical_track": "chatgpt",
+            "count": 1,
+            "records": [
+                {
+                    "context_id": context_id,
+                    "pmid": "123",
+                    "exposure": "Tomato",
+                    "cancer": "Prostate cancer",
+                    "screen_layer": "second",
+                    "exclusion_code": "S2-OUTCOME-MISMATCH",
+                    "reason": "The article does not report incident disease.",
+                }
+            ],
+        }
+
+        validator._validate_exclusion_ledger(packet, final_rows)
+        mutations = (
+            ("pmid", "", "needs a PMID"),
+            (
+                "reason",
+                "The article is ineligible. another outcome is studied.",
+                "one simple sentence",
+            ),
+            (
+                "reason",
+                "The article reports prevalence only.",
+                "reason differs from final",
+            ),
+        )
+        for field, value, message in mutations:
+            with self.subTest(field=field, value=value):
+                invalid = deepcopy(packet)
+                invalid["records"][0][field] = value
+                with self.assertRaisesRegex(
+                    validator.ArtifactValidationError,
+                    message,
+                ):
+                    validator._validate_exclusion_ledger(invalid, final_rows)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "exclusions.json"
+            write_json(path, packet)
+            validator._validate_exclusion_ledger_file(path, final_rows)
+            invalid = deepcopy(packet)
+            invalid["records"][0]["reason"] = "The article reports prevalence only."
+            write_json(path, invalid)
+            with self.assertRaisesRegex(
+                validator.ArtifactValidationError,
+                "reason differs from final",
+            ):
+                validator._validate_exclusion_ledger_file(path, final_rows)
+
     def test_provider_final_hierarchy_enrichment_matches_canonical_contract(self):
         provider = {
             "schema_version": 2,
             "results": [
                 {
-                    "context_id": "1|Linoleic acid|Prostate cancer",
+                    "context_id": (
+                        "1|Linoleic acid|Non-ST elevation myocardial infarction"
+                    ),
                     "exposure": "Linoleic acid",
+                    "cancer": "Non-ST elevation myocardial infarction",
                 }
             ],
         }
@@ -375,6 +585,18 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
             row["inherited_exposures"],
             ["Omega-6 fatty acids", "Polyunsaturated fat (PUFA)"],
         )
+        self.assertEqual(
+            row["direct_disease"],
+            "Non-ST elevation myocardial infarction",
+        )
+        self.assertEqual(
+            row["inherited_diseases"],
+            [
+                "Myocardial infarction",
+                "Coronary heart disease",
+                "Cardiovascular disease",
+            ],
+        )
         validator._validate_canonical_provider(enriched, provider)
         mutations = (
             ("direct_exposure", "Omega-6 fatty acids"),
@@ -383,6 +605,8 @@ class MonthlyArtifactValidationTests(unittest.TestCase):
                 "inherited_exposures",
                 ["Polyunsaturated fat (PUFA)", "Omega-6 fatty acids"],
             ),
+            ("direct_disease", "Myocardial infarction"),
+            ("inherited_diseases", []),
         )
         for field, value in mutations:
             with self.subTest(field=field, value=value):

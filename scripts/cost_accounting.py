@@ -38,6 +38,222 @@ STAGES = (
 )
 
 
+class _StreamingJSONError(ValueError):
+    """A JSON file could not be decoded incrementally."""
+
+
+class _IncrementalJSONReader:
+    """Decode or discard one JSON value at a time without loading the file."""
+
+    def __init__(self, path: Path, chunk_size: int = 1024 * 1024) -> None:
+        if not path.is_file() or path.stat().st_size <= 0:
+            raise _StreamingJSONError(f"Missing or empty JSON file: {path}")
+        self.path = path
+        self.handle = path.open(encoding="utf-8")
+        self.chunk_size = chunk_size
+        self.decoder = json.JSONDecoder()
+        self.buffer = ""
+        self.position = 0
+        self.eof = False
+
+    def close(self) -> None:
+        self.handle.close()
+
+    def _fill(self) -> bool:
+        chunk = self.handle.read(self.chunk_size)
+        if chunk:
+            self.buffer += chunk
+            return True
+        self.eof = True
+        return False
+
+    def _compact(self) -> None:
+        if self.position >= self.chunk_size:
+            self.buffer = self.buffer[self.position :]
+            self.position = 0
+
+    def _skip_whitespace(self) -> None:
+        while True:
+            while self.position < len(self.buffer) and self.buffer[
+                self.position
+            ].isspace():
+                self.position += 1
+            if self.position < len(self.buffer) or self.eof:
+                self._compact()
+                return
+            self._fill()
+
+    def peek(self) -> str:
+        self._skip_whitespace()
+        if self.position >= len(self.buffer):
+            raise _StreamingJSONError(f"Unexpected end of JSON in {self.path}")
+        return self.buffer[self.position]
+
+    def expect(self, token: str) -> None:
+        actual = self.peek()
+        if actual != token:
+            raise _StreamingJSONError(
+                f"Invalid JSON in {self.path}: expected {token!r}, found {actual!r}"
+            )
+        self.position += 1
+        self._compact()
+
+    def decode(self) -> Any:
+        self._skip_whitespace()
+        start = self.position
+        while True:
+            try:
+                value, end = self.decoder.raw_decode(self.buffer, start)
+            except json.JSONDecodeError as exc:
+                if not self.eof and self._fill():
+                    continue
+                raise _StreamingJSONError(
+                    f"Invalid JSON in {self.path}: {exc}"
+                ) from exc
+
+            # A scalar ending exactly at a chunk boundary may only be a prefix
+            # of a longer number or literal. Read once more before accepting it.
+            if end == len(self.buffer) and not self.eof and self._fill():
+                continue
+            self.position = end
+            self._compact()
+            return value
+
+    def finish(self) -> None:
+        self._skip_whitespace()
+        if self.position < len(self.buffer):
+            raise _StreamingJSONError(
+                f"Invalid JSON in {self.path}: trailing content"
+            )
+        if not self.eof:
+            self._fill()
+            self._skip_whitespace()
+            if self.position < len(self.buffer):
+                raise _StreamingJSONError(
+                    f"Invalid JSON in {self.path}: trailing content"
+                )
+
+
+def _discard_json_value(reader: _IncrementalJSONReader) -> None:
+    """Validate and discard one value while retaining only parser-sized state."""
+    token = reader.peek()
+    if token == "[":
+        reader.expect("[")
+        if reader.peek() != "]":
+            while True:
+                _discard_json_value(reader)
+                if reader.peek() == "]":
+                    break
+                reader.expect(",")
+        reader.expect("]")
+        return
+    if token == "{":
+        reader.expect("{")
+        if reader.peek() != "}":
+            while True:
+                key = reader.decode()
+                if not isinstance(key, str):
+                    raise _StreamingJSONError(
+                        f"Invalid JSON object key in {reader.path}"
+                    )
+                reader.expect(":")
+                _discard_json_value(reader)
+                if reader.peek() == "}":
+                    break
+                reader.expect(",")
+        reader.expect("}")
+        return
+    reader.decode()
+
+
+def _candidate_summary(
+    path: Path,
+    *,
+    chunk_size: int = 1024 * 1024,
+) -> tuple[dict[str, Any], set[str]]:
+    """Stream candidate window metadata and exposure names in one traversal."""
+    metadata: dict[str, Any] = {}
+    exposures: set[str] = set()
+    try:
+        reader = _IncrementalJSONReader(path, chunk_size=chunk_size)
+    except (OSError, _StreamingJSONError):
+        return metadata, exposures
+    try:
+        reader.expect("{")
+        if reader.peek() != "}":
+            while True:
+                key = reader.decode()
+                if not isinstance(key, str):
+                    raise _StreamingJSONError(f"Invalid JSON object key in {path}")
+                reader.expect(":")
+                if key in {"publication_date_start", "publication_date_end"}:
+                    metadata[key] = reader.decode()
+                elif key == "articles":
+                    reader.expect("[")
+                    if reader.peek() != "]":
+                        while True:
+                            article = reader.decode()
+                            if isinstance(article, dict):
+                                contexts = article.get("candidate_contexts") or []
+                                if isinstance(contexts, list):
+                                    exposures.update(
+                                        str(context.get("exposure") or "").strip()
+                                        for context in contexts
+                                        if isinstance(context, dict)
+                                        and str(context.get("exposure") or "").strip()
+                                    )
+                            if reader.peek() == "]":
+                                break
+                            reader.expect(",")
+                    reader.expect("]")
+                else:
+                    _discard_json_value(reader)
+                if reader.peek() == "}":
+                    break
+                reader.expect(",")
+        reader.expect("}")
+        reader.finish()
+    except (OSError, _StreamingJSONError):
+        return {}, set()
+    finally:
+        reader.close()
+    return metadata, exposures
+
+
+def _top_level_dict_field(path: Path, field: str) -> dict[str, Any]:
+    """Read a small top-level mapping without materializing adjacent arrays.
+
+    Completed screening packets serialize ``usage`` before ``results``. Returning
+    as soon as that field is decoded keeps stage-boundary accounting independent
+    of the potentially enormous result array. Artifact integrity is enforced by
+    the screening/finalization validators, not by this human-readable reporter.
+    """
+    try:
+        reader = _IncrementalJSONReader(path)
+    except (OSError, _StreamingJSONError):
+        return {}
+    try:
+        reader.expect("{")
+        if reader.peek() == "}":
+            return {}
+        while True:
+            key = reader.decode()
+            if not isinstance(key, str):
+                raise _StreamingJSONError(f"Invalid JSON object key in {path}")
+            reader.expect(":")
+            if key == field:
+                value = reader.decode()
+                return value if isinstance(value, dict) else {}
+            _discard_json_value(reader)
+            if reader.peek() == "}":
+                return {}
+            reader.expect(",")
+    except (OSError, _StreamingJSONError):
+        return {}
+    finally:
+        reader.close()
+
+
 def load_json(path: Path, default: Any) -> Any:
     try:
         with path.open(encoding="utf-8") as handle:
@@ -86,11 +302,17 @@ def configured_exposures(repo_root: Path) -> list[str]:
     if not isinstance(primary, list):
         primary = []
     additional = additional_configured_exposures(repo_root)
+    manifest = load_json(repo_root / "data" / "exposure_revision_manifest.json", {})
+    removed = {
+        str(value).strip().casefold()
+        for value in manifest.get("removed_exposures", [])
+        if str(value).strip()
+    } if isinstance(manifest, dict) else set()
     return sorted(
         {
             str(value).strip()
             for value in [*primary, *additional]
-            if str(value).strip()
+            if str(value).strip() and str(value).strip().casefold() not in removed
         },
         key=str.casefold,
     )
@@ -116,23 +338,17 @@ def additional_configured_exposures(repo_root: Path) -> list[str]:
 
 
 def candidate_exposures(output_dir: Path) -> list[str]:
-    packet = load_json(output_dir / "candidates.json", {})
-    values = {
-        str(context.get("exposure") or "").strip()
-        for article in packet.get("articles", [])
-        for context in article.get("candidate_contexts", [])
-        if str(context.get("exposure") or "").strip()
-    }
+    _, values = _candidate_summary(output_dir / "candidates.json")
     return sorted(values, key=str.casefold)
 
 
 def _stage_usage(output_dir: Path, stage: str) -> dict[str, Any]:
-    """Prefer an in-progress checkpoint so the report updates during a run."""
+    """Read usage without loading a completed packet's giant result array."""
     progress = output_dir / f"chatgpt_{stage}_progress.json"
     completed = output_dir / f"chatgpt_{stage}.json"
     if progress.is_file():
-        return load_json(progress, {}).get("usage") or {}
-    return load_json(completed, {}).get("usage") or {}
+        return _top_level_dict_field(progress, "usage")
+    return _top_level_dict_field(completed, "usage")
 
 
 def collect_usage_rows(output_dir: Path) -> list[dict[str, Any]]:
@@ -191,16 +407,22 @@ def _publication_window_label(candidates: dict[str, Any]) -> str:
     return f"{start} through {end}"
 
 
-def render_cost_report(
+def _cost_report_inputs(
+    output_dir: Path,
+) -> tuple[dict[str, Any], set[str], list[dict[str, Any]]]:
+    candidates, candidate_set = _candidate_summary(output_dir / "candidates.json")
+    return candidates, candidate_set, collect_usage_rows(output_dir)
+
+
+def _render_cost_report_from_inputs(
     output_dir: Path,
     repo_root: Path,
+    candidates: dict[str, Any],
+    candidate_set: set[str],
+    rows: list[dict[str, Any]],
     *,
     updated_at: str | None = None,
 ) -> str:
-    """Render all configured exposures, including zero-cost/no-candidate rows."""
-    candidates = load_json(output_dir / "candidates.json", {})
-    candidate_set = set(candidate_exposures(output_dir))
-    rows = collect_usage_rows(output_dir)
     exposures = configured_exposures(repo_root)
     exposures = sorted(
         set(exposures) | candidate_set | {row["exposure"] for row in rows},
@@ -224,7 +446,8 @@ def render_cost_report(
         (
             "Status: complete; final screening and cache application are recorded."
             if complete
-            else "Status: in progress; this file is rewritten after each retained API response."
+            else "Status: in progress; refreshed at completed or resumed stage "
+            "boundaries and by the cost-report command."
         ),
         "",
         "ESTIMATE CAVEAT: Dollar amounts use the supplied public list prices and may "
@@ -295,14 +518,32 @@ def render_cost_report(
     return "\n".join(lines) + "\n"
 
 
-def render_additional_exposure_cost_report(
+def render_cost_report(
     output_dir: Path,
     repo_root: Path,
     *,
     updated_at: str | None = None,
 ) -> str:
-    """Render exactly one cost row for every additional atomic exposure."""
-    rows = collect_usage_rows(output_dir)
+    """Render all configured exposures, including zero-cost/no-candidate rows."""
+    candidates, candidate_set, rows = _cost_report_inputs(output_dir)
+    return _render_cost_report_from_inputs(
+        output_dir,
+        repo_root,
+        candidates,
+        candidate_set,
+        rows,
+        updated_at=updated_at,
+    )
+
+
+def _render_additional_exposure_cost_report_from_inputs(
+    repo_root: Path,
+    candidates: dict[str, Any],
+    rows: list[dict[str, Any]],
+    *,
+    updated_at: str | None = None,
+) -> str:
+    """Render the additional-exposure view from an already bounded snapshot."""
     exposures = additional_configured_exposures(repo_root)
     costs: dict[tuple[str, str], float] = {}
     for row in rows:
@@ -312,7 +553,7 @@ def render_additional_exposure_cost_report(
     lines = [
         "MetaHeart additional-exposure GPT cost",
         "====================================",
-        f"Run: {_publication_window_label(load_json(output_dir / 'candidates.json', {}))}",
+        f"Run: {_publication_window_label(candidates)}",
         f"Updated: {timestamp}",
         "Exposure | Luna | Sol | Total",
     ]
@@ -326,6 +567,30 @@ def render_additional_exposure_cost_report(
     return "\n".join(lines) + "\n"
 
 
+def render_additional_exposure_cost_report(
+    output_dir: Path,
+    repo_root: Path,
+    *,
+    updated_at: str | None = None,
+) -> str:
+    """Render exactly one cost row for every additional atomic exposure."""
+    candidates, _, rows = _cost_report_inputs(output_dir)
+    return _render_additional_exposure_cost_report_from_inputs(
+        repo_root,
+        candidates,
+        rows,
+        updated_at=updated_at,
+    )
+
+
+def _write_text_atomically(path: Path, content: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    temporary.replace(path)
+    return path
+
+
 def write_additional_exposure_cost_report(
     output_dir: Path,
     repo_root: Path,
@@ -333,14 +598,10 @@ def write_additional_exposure_cost_report(
 ) -> Path:
     """Atomically rewrite the dedicated additional-exposure ledger."""
     path = report_path or repo_root / "additionalExposureCost.txt"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(
+    return _write_text_atomically(
+        path,
         render_additional_exposure_cost_report(output_dir, repo_root),
-        encoding="utf-8",
     )
-    temporary.replace(path)
-    return path
 
 
 def write_cost_report(
@@ -350,11 +611,39 @@ def write_cost_report(
 ) -> Path:
     """Atomically rewrite a run's cost report and return its path."""
     path = report_path or repo_root / "cost.txt"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(render_cost_report(output_dir, repo_root), encoding="utf-8")
-    temporary.replace(path)
-    return path
+    return _write_text_atomically(path, render_cost_report(output_dir, repo_root))
+
+
+def write_all_cost_reports(
+    output_dir: Path,
+    repo_root: Path,
+    report_path: Path | None = None,
+) -> Path:
+    """Write root, additional, and optional mirrored reports from one snapshot."""
+    candidates, candidate_set, rows = _cost_report_inputs(output_dir)
+    timestamp = datetime.now().astimezone().isoformat()
+    root_path = repo_root / "cost.txt"
+    root_content = _render_cost_report_from_inputs(
+        output_dir,
+        repo_root,
+        candidates,
+        candidate_set,
+        rows,
+        updated_at=timestamp,
+    )
+    _write_text_atomically(root_path, root_content)
+    _write_text_atomically(
+        repo_root / "additionalExposureCost.txt",
+        _render_additional_exposure_cost_report_from_inputs(
+            repo_root,
+            candidates,
+            rows,
+            updated_at=timestamp,
+        ),
+    )
+    if report_path is not None and report_path.resolve() != root_path.resolve():
+        _write_text_atomically(report_path, root_content)
+    return root_path
 
 
 def find_repo_root(output_dir: Path) -> Path | None:
@@ -373,6 +662,4 @@ def update_cost_report_for_run(output_dir: Path) -> Path:
     if repo_root is None:
         # A standalone run still receives a durable report beside its packets.
         return write_cost_report(output_dir, output_dir, output_dir / "cost.txt")
-    path = write_cost_report(output_dir, repo_root)
-    write_additional_exposure_cost_report(output_dir, repo_root)
-    return path
+    return write_all_cost_reports(output_dir, repo_root)

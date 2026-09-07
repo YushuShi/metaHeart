@@ -1,12 +1,18 @@
 import copy
+import hashlib
+import http.client
 import json
 import tempfile
+import threading
+import time
 import unittest
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import app as webapp
+from Bio.Entrez.Parser import ValidationError as EntrezValidationError
 from scripts import dual_screening as screening
 from scripts import monthly_evidence_update as monthly
 
@@ -176,6 +182,22 @@ def candidate_with_pmids(*pmids):
     return packet
 
 
+def r2_candidates_with_context_counts(context_counts, *, first_pmid=9000):
+    pmids = [str(first_pmid + index) for index in range(len(context_counts))]
+    packet = candidate_with_pmids(*pmids)
+    for article, context_count in zip(packet["articles"], context_counts):
+        pmid = article["pmid"]
+        article["candidate_contexts"] = [
+            {
+                "exposure": f"Exposure {pmid}-{index:02d}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(context_count)
+        ]
+    return packet
+
+
 def first_payload(pmid, decision="PASS"):
     return {
         "results": [
@@ -189,16 +211,150 @@ def first_payload(pmid, decision="PASS"):
 
 
 def second_exclude_payload(pmid):
+    return second_exclusion_payload(
+        [f"{pmid}|Tomato|Prostate cancer"]
+    )
+
+
+def second_exclusion_payload(context_ids):
     return {
         "results": [
             {
-                "context_id": f"{pmid}|Tomato|Prostate cancer",
+                "context_id": context_id,
                 "eligibility": "EXCLUDE",
                 "exclusion_code": "S2-EXPOSURE-MISMATCH",
                 "reason": "The requested exposure is not evaluated.",
                 "extraction": None,
                 "jbi": None,
             }
+            for context_id in context_ids
+        ]
+    }
+
+
+def second_include_payload(pmid, *, extracted=None):
+    return {
+        "results": [
+            {
+                "context_id": f"{pmid}|Tomato|Prostate cancer",
+                "eligibility": "INCLUDE",
+                "exclusion_code": None,
+                "reason": "The eligible prospective study reports incidence.",
+                "extraction": extracted or extraction(),
+                "jbi": jbi_answers(),
+            }
+        ]
+    }
+
+
+def completed_first_packet(candidates, *, decision="PASS", model=None, track="chatgpt"):
+    model = model or screening.CHATGPT_FIRST_MODEL
+    expected = screening.expected_contexts(candidates)
+    results = screening.validate_first(
+        {
+            "results": [
+                {
+                    "context_id": cid,
+                    "decision": decision,
+                    "reason": "The article is relevant."
+                    if decision == "PASS"
+                    else "The article is not relevant.",
+                }
+                for cid in expected
+            ]
+        },
+        expected,
+    )
+    usage = screening.empty_usage(model)
+    if results:
+        usage["calls"] = 1
+    return {
+        "schema_version": 2,
+        "created_at": screening.utc_now(),
+        "track": track,
+        "model": model,
+        "protocol_version": screening.FIRST_SCREEN_PROTOCOL_VERSION,
+        "input_digest": screening.first_input_digest(candidates, model),
+        "source_candidates": len(candidates.get("articles", [])),
+        "source_contexts": len(expected),
+        "pass": sum(item["decision"] == "PASS" for item in results),
+        "fail": sum(item["decision"] == "FAIL" for item in results),
+        "usage": usage,
+        "results": results,
+    }
+
+
+def full_text_contexts(count, *, pmcid="PMC123"):
+    base_extraction = screening._normalise_extraction(extraction(cases=None))
+    jbi = screening._strict_jbi(jbi_answers(yes=5))
+    return [
+        {
+            "context_id": f"123|Exposure {index:02d}|Prostate cancer",
+            "pmid": "123",
+            "pmcid": pmcid,
+            "published_date": "2026-07-15",
+            "title": "Multi-context cardiovascular article",
+            "authors": ["Example A"],
+            "journal": "Journal",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/123/",
+            "exposure": f"Exposure {index:02d}",
+            "cancer": "Prostate cancer",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": None,
+            "reason": "The abstract is eligible but incomplete.",
+            "missing_key_fields": screening.missing_key_fields(base_extraction),
+            "invalid_key_fields": screening.invalid_key_fields(base_extraction),
+            "needs_full_text": True,
+            "full_text_eligible": True,
+            "extraction": copy.deepcopy(base_extraction),
+            "jbi": copy.deepcopy(jbi),
+        }
+        for index in range(count)
+    ]
+
+
+def full_text_contexts_by_pmcid(count):
+    contexts = full_text_contexts(count)
+    for index, context in enumerate(contexts):
+        pmid = str(123 + index)
+        context["pmid"] = pmid
+        context["pmcid"] = f"PMC{pmid}"
+        context["context_id"] = (
+            f"{pmid}|{context['exposure']}|{context['cancer']}"
+        )
+        context["pubmed_url"] = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+    return contexts
+
+
+def second_packet_for_full_text(contexts, *, sealed=False):
+    packet = {
+        "schema_version": 2,
+        "created_at": screening.utc_now(),
+        "track": "chatgpt",
+        "model": screening.CHATGPT_SECOND_MODEL,
+        "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+        "input_digest": "a" * 64,
+        "results": copy.deepcopy(contexts),
+    }
+    if sealed:
+        packet["packet_seal_version"] = 1
+        packet["packet_sha256"] = screening.stable_json_digest(packet)
+    return packet
+
+
+def full_text_exclusion_payload(context_ids):
+    return {
+        "results": [
+            {
+                "context_id": context_id,
+                "status": "EXCLUDE",
+                "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+                "reason": "The complete article does not report the requested estimate.",
+                "extraction": None,
+                "jbi": None,
+            }
+            for context_id in context_ids
         ]
     }
 
@@ -219,6 +375,255 @@ class FakeResponses:
         )
 
 
+class PromptAwareConcurrentResponses:
+    """Return the exact R1 contexts in each prompt and measure call overlap."""
+
+    def __init__(
+        self,
+        *,
+        barrier_parties=0,
+        completion_delays=None,
+        invalid_first_contexts=(),
+    ):
+        self.calls = []
+        self.contexts_by_call = []
+        self.completed_contexts_by_call = []
+        self.active = 0
+        self.max_active = 0
+        self.lock = threading.Lock()
+        self.completion_delays = completion_delays or {}
+        self.invalid_first_contexts = set(invalid_first_contexts)
+        self.attempts_by_first_context = Counter()
+        self.barrier = (
+            threading.Barrier(barrier_parties) if barrier_parties else None
+        )
+
+    def create(self, **kwargs):
+        articles_source = kwargs["input"].split("ARTICLES:\n", 1)[1]
+        articles, _end = json.JSONDecoder().raw_decode(articles_source)
+        context_ids = [
+            context["context_id"]
+            for article in articles
+            for context in article["contexts"]
+        ]
+        with self.lock:
+            self.attempts_by_first_context[context_ids[0]] += 1
+            attempt = self.attempts_by_first_context[context_ids[0]]
+            self.calls.append(kwargs)
+            self.contexts_by_call.append(context_ids)
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+        try:
+            if self.barrier is not None and attempt == 1:
+                self.barrier.wait(timeout=5)
+            time.sleep(self.completion_delays.get(context_ids[0], 0))
+            response_context_ids = (
+                []
+                if context_ids[0] in self.invalid_first_contexts and attempt == 1
+                else context_ids
+            )
+            return SimpleNamespace(
+                output_text=json.dumps(
+                    {
+                        "results": [
+                            {
+                                "context_id": context_id,
+                                "decision": "PASS",
+                                "reason": "The article is relevant.",
+                            }
+                            for context_id in response_context_ids
+                        ]
+                    }
+                ),
+                usage=SimpleNamespace(input_tokens=10, output_tokens=5),
+            )
+        finally:
+            with self.lock:
+                self.completed_contexts_by_call.append(context_ids)
+                self.active -= 1
+
+
+class PromptAwareConcurrentStageResponses:
+    """Return valid R2/R3 rows for each exact prompt and measure overlap."""
+
+    def __init__(
+        self,
+        stage,
+        *,
+        barrier_parties=0,
+        completion_delays=None,
+        fail_first_contexts=(),
+        invalid_context_sets=(),
+    ):
+        self.stage = stage
+        self.calls = []
+        self.contexts_by_call = []
+        self.completed_contexts_by_call = []
+        self.active = 0
+        self.max_active = 0
+        self.lock = threading.Lock()
+        self.completion_delays = completion_delays or {}
+        self.fail_first_contexts = set(fail_first_contexts)
+        self.invalid_context_sets = {
+            tuple(context_ids) for context_ids in invalid_context_sets
+        }
+        self.attempts_by_first_context = Counter()
+        self.barrier = (
+            threading.Barrier(barrier_parties) if barrier_parties else None
+        )
+
+    def _context_ids(self, prompt):
+        if self.stage == "second":
+            payload_source = prompt.split("ARTICLES:\n", 1)[1]
+            articles, _end = json.JSONDecoder().raw_decode(payload_source)
+            return [
+                context["context_id"]
+                for article in articles
+                for context in article["contexts"]
+            ]
+        payload_source = prompt.split("CONTEXTS:\n", 1)[1]
+        contexts, _end = json.JSONDecoder().raw_decode(payload_source)
+        return [context["context_id"] for context in contexts]
+
+    def _payload(self, context_ids):
+        if tuple(context_ids) in self.invalid_context_sets:
+            return {"results": []}
+        if self.stage == "second":
+            return {
+                "results": [
+                    {
+                        "context_id": context_id,
+                        "eligibility": "EXCLUDE",
+                        "exclusion_code": "S2-EXPOSURE-MISMATCH",
+                        "reason": "The requested exposure is not evaluated.",
+                        "extraction": None,
+                        "jbi": None,
+                    }
+                    for context_id in context_ids
+                ]
+            }
+        return full_text_exclusion_payload(context_ids)
+
+    def create(self, **kwargs):
+        context_ids = self._context_ids(kwargs["input"])
+        first_context = context_ids[0]
+        with self.lock:
+            self.attempts_by_first_context[first_context] += 1
+            attempt = self.attempts_by_first_context[first_context]
+            self.calls.append(kwargs)
+            self.contexts_by_call.append(context_ids)
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+        try:
+            if self.barrier is not None and attempt == 1:
+                self.barrier.wait(timeout=5)
+            time.sleep(self.completion_delays.get(first_context, 0))
+            if first_context in self.fail_first_contexts and attempt == 1:
+                raise ConnectionError("temporary gateway outage")
+            return SimpleNamespace(
+                output_text=json.dumps(self._payload(context_ids)),
+                usage=SimpleNamespace(input_tokens=10, output_tokens=5),
+            )
+        finally:
+            with self.lock:
+                self.completed_contexts_by_call.append(context_ids)
+                self.active -= 1
+
+
+class GateControlledR2Responses(PromptAwareConcurrentStageResponses):
+    """Coordinate R2 responses around a coordinator-triggered call-gate stop."""
+
+    def __init__(
+        self,
+        gate_stopped,
+        *,
+        barrier_parties,
+        fail_first_contexts=(),
+        invalid_context_sets=(),
+        wait_first_contexts=(),
+    ):
+        super().__init__(
+            "second",
+            invalid_context_sets=invalid_context_sets,
+        )
+        self.gate_stopped = gate_stopped
+        self.fail_first_contexts = set(fail_first_contexts)
+        self.wait_first_contexts = set(wait_first_contexts)
+        self.barrier = threading.Barrier(barrier_parties)
+        self.initial_calls_started = threading.Event()
+
+    def create(self, **kwargs):
+        context_ids = self._context_ids(kwargs["input"])
+        first_context = context_ids[0]
+        with self.lock:
+            self.calls.append(kwargs)
+            self.contexts_by_call.append(context_ids)
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+            if len(self.calls) >= self.barrier.parties:
+                self.initial_calls_started.set()
+        try:
+            self.barrier.wait(timeout=5)
+            if first_context in self.fail_first_contexts:
+                raise ConnectionError("global gateway outage")
+            if first_context in self.wait_first_contexts:
+                if not self.gate_stopped.wait(timeout=5):
+                    raise AssertionError("screening call gate did not stop")
+            return SimpleNamespace(
+                output_text=json.dumps(self._payload(context_ids)),
+                usage=SimpleNamespace(input_tokens=10, output_tokens=5),
+            )
+        finally:
+            with self.lock:
+                self.completed_contexts_by_call.append(context_ids)
+                self.active -= 1
+
+
+class ReverseReleaseR2Responses(PromptAwareConcurrentStageResponses):
+    """Release a full R2 worker window in a strict reverse unit order."""
+
+    def __init__(self, first_context_order):
+        super().__init__("second")
+        self.rank = {
+            context_id: index
+            for index, context_id in enumerate(first_context_order)
+        }
+        self.next_rank = len(first_context_order) - 1
+        self.arrived = 0
+        self.condition = threading.Condition()
+
+    def create(self, **kwargs):
+        context_ids = self._context_ids(kwargs["input"])
+        first_context = context_ids[0]
+        rank = self.rank[first_context]
+        with self.lock:
+            self.calls.append(kwargs)
+            self.contexts_by_call.append(context_ids)
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+        with self.condition:
+            self.arrived += 1
+            self.condition.notify_all()
+            ready = self.condition.wait_for(
+                lambda: (
+                    self.arrived == len(self.rank)
+                    and rank == self.next_rank
+                ),
+                timeout=5,
+            )
+            if not ready:
+                raise AssertionError("R2 reverse-release worker window stalled")
+            with self.lock:
+                self.completed_contexts_by_call.append(context_ids)
+                self.active -= 1
+            self.next_rank -= 1
+            self.condition.notify_all()
+        return SimpleNamespace(
+            output_text=json.dumps(self._payload(context_ids)),
+            usage=SimpleNamespace(input_tokens=10, output_tokens=5),
+        )
+
+
 class FakeCompletions:
     def __init__(self, payloads):
         self.payloads = list(payloads)
@@ -232,6 +637,17 @@ class FakeCompletions:
             choices=[SimpleNamespace(message=message)],
             usage=SimpleNamespace(prompt_tokens=11, completion_tokens=6),
         )
+
+
+def chatgpt_runtime(api):
+    return screening.TrackRuntime(
+        "chatgpt",
+        SimpleNamespace(responses=api),
+        screening.CHATGPT_FIRST_MODEL,
+        screening.CHATGPT_SECOND_MODEL,
+        screening.CHATGPT_FULL_TEXT_MODEL,
+        "responses",
+    )
 
 
 def runtimes(gpt_payloads, deepseek_payloads):
@@ -276,6 +692,22 @@ class DualScreeningTests(unittest.TestCase):
                 "St. John's wort was evaluated as treatment. "
                 "It was not studied as an incident cancer exposure."
             )
+        for reason in (
+            "The exposure is only incidental. another outcome is studied.",
+            "The exposure is only incidental. 2 cohorts are studied.",
+            "The reported sample size is 200. another outcome is studied.",
+        ):
+            with self.subTest(reason=reason), self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "multiple sentences",
+            ):
+                screening.one_sentence(reason)
+        for reason in (
+            "The S. boulardii exposure is absent.",
+            "The U.S. cohort reports no incident outcome.",
+        ):
+            with self.subTest(reason=reason):
+                self.assertEqual(screening.one_sentence(reason), reason)
 
     def test_discovery_uses_core_and_explicit_downstream_terms(self):
         exposures = ["Tomato", "Ketogenic diet"]
@@ -290,7 +722,10 @@ class DualScreeningTests(unittest.TestCase):
         def fake_load(path, _default):
             if path == monthly.EXPOSURES_FILE:
                 return exposures
-            if path == monthly.ADDITIONAL_EXPOSURES_FILE:
+            if path in {
+                monthly.ADDITIONAL_EXPOSURES_FILE,
+                monthly.ADDITIONAL_EXPOSURES_V2_FILE,
+            }:
                 return {}
             return synonyms
 
@@ -306,18 +741,37 @@ class DualScreeningTests(unittest.TestCase):
             record["canonical_name"] for record in monthly.load_disease_registry()
         ]
         self.assertEqual(list(monthly.DISEASE_QUERIES), registered)
-        self.assertEqual(len(monthly.DISEASE_QUERIES), 9)
-        self.assertEqual(len(monthly.exposure_terms()), 417)
+        self.assertEqual(len(monthly.DISEASE_QUERIES), 16)
+        self.assertEqual(len(monthly.exposure_terms()), 446)
+        self.assertEqual(
+            len(monthly.DISEASE_QUERIES) * len(monthly.exposure_terms()),
+            7_136,
+        )
 
         aliases = {
-            "Total cardiovascular disease (CVD)": ("total cardiovascular disease", "CVD"),
-            "Atherosclerotic cardiovascular disease (ASCVD)": ("ASCVD",),
+            "Cardiovascular disease": ("total cardiovascular disease", "CVD"),
+            "Atherosclerotic cardiovascular disease": ("ASCVD",),
             "Coronary heart disease": ("coronary artery disease", "CHD", "CAD"),
             "Myocardial infarction": ("heart attack", "MI", "AMI"),
-            "Atrial fibrillation": ("AFib", "AF"),
-            "Heart failure": ("congestive heart failure", "HF", "CHF"),
+            "Non-ST elevation myocardial infarction": (
+                "non-ST-elevation myocardial infarction", "NSTEMI",
+            ),
+            "ST-elevation myocardial infarction": (
+                "ST elevation myocardial infarction", "STEMI",
+            ),
             "Stroke": ("cerebrovascular accident", "CVA"),
+            "Ischemic stroke": ("ischaemic stroke", "ischemic CVA"),
+            "Hemorrhagic stroke": ("haemorrhagic stroke", "hemorrhagic CVA"),
+            "Heart failure": ("congestive heart failure", "HF", "CHF"),
+            "Heart failure with reduced ejection fraction": (
+                "HFrEF", "systolic heart failure",
+            ),
+            "Heart failure with preserved ejection fraction": (
+                "HFpEF", "diastolic heart failure",
+            ),
+            "Atrial fibrillation": ("AFib", "AF"),
             "Peripheral artery disease": ("peripheral arterial disease", "PAD"),
+            "Aortic stenosis": ("aortic valve stenosis", "calcific aortic stenosis"),
             "Venous thromboembolism": (
                 "deep vein thrombosis", "pulmonary embolism", "VTE", "DVT", "PE"
             ),
@@ -379,6 +833,8 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIn("Vitamin B3", terms)
         self.assertIn("Vitamin K1", terms)
         self.assertIn("PQQ", terms)
+        self.assertIn("30-30-30 diet", terms)
+        self.assertIn("30/30/30 diet", terms["30-30-30 diet"])
         self.assertNotIn("Fish oil", terms)
         self.assertNotIn("Tomato", terms)
         self.assertIn("DHA", terms["Docosahexaenoic acid"])
@@ -421,6 +877,275 @@ class DualScreeningTests(unittest.TestCase):
             }.difference(searchable)
         )
 
+    def test_disease_hierarchy_uses_only_explicit_transitive_edges(self):
+        expected = [
+            "Myocardial infarction",
+            "Coronary heart disease",
+            "Cardiovascular disease",
+        ]
+        self.assertEqual(
+            monthly.inherited_diseases("Non-ST elevation myocardial infarction"),
+            expected,
+        )
+        self.assertEqual(monthly.inherited_diseases("NSTEMI"), expected)
+        self.assertEqual(
+            monthly.inherited_diseases("Heart failure with preserved ejection fraction"),
+            ["Heart failure", "Cardiovascular disease"],
+        )
+        self.assertNotIn(
+            "Atherosclerotic cardiovascular disease",
+            monthly.inherited_diseases("Myocardial infarction"),
+        )
+
+    def test_disease_projection_preserves_stable_id_and_direct_risk_provenance(self):
+        direct = {
+            "pmid": "123",
+            "pmcid": "PMC123",
+            "published_date": "2026-07-15",
+            "title": "NSTEMI incidence example",
+            "authors": ["Example A"],
+            "journal": "Journal",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/123/",
+            "exposure": "Tomato",
+            "direct_exposure": "Tomato",
+            "cancer": "Non-ST elevation myocardial infarction",
+            "direct_disease": "Non-ST elevation myocardial infarction",
+            "outcome": "Incidence",
+            "extraction": screening._normalise_extraction(extraction(cases=None)),
+            "jbi": screening._strict_jbi(jbi_answers(yes=6)),
+        }
+        projection = {
+            **direct,
+            "cancer": "Cardiovascular disease",
+            "disease_hierarchy_inherited": True,
+            "pool_in_disease_parent_meta_analysis": False,
+            "pool_in_parent_meta_analysis": False,
+        }
+
+        direct_row = monthly.study_row(direct)
+        projected_row = monthly.study_row(projection)
+        self.assertEqual(direct_row["Effect ID"], projected_row["Effect ID"])
+        self.assertEqual(projected_row["Direct Disease"], direct["direct_disease"])
+        self.assertEqual(projected_row["Displayed Disease"], "Cardiovascular disease")
+        self.assertTrue(projected_row["Disease Hierarchy Inherited"])
+        self.assertFalse(projected_row["pool_in_disease_parent_meta_analysis"])
+        self.assertFalse(projected_row["pool_in_parent_meta_analysis"])
+        self.assertEqual(projected_row["Baseline Risk"], 0.10)
+        self.assertEqual(projected_row["Baseline Risk Basis"], "reported_overall")
+        self.assertEqual(projected_row["Estimated Cases"], 100)
+
+    def test_apply_materializes_narrow_disease_into_each_explicit_parent_cache(self):
+        item = {
+            "context_id": "123|Tomato|Non-ST elevation myocardial infarction",
+            "pmid": "123",
+            "pmcid": "PMC123",
+            "published_date": "2026-07-15",
+            "title": "NSTEMI incidence example",
+            "authors": ["Example A"],
+            "journal": "Journal",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/123/",
+            "track": "chatgpt",
+            "exposure": "Tomato",
+            "cancer": "Non-ST elevation myocardial infarction",
+            "outcome": "Incidence",
+            "full_text_status": "INCLUDE_META",
+            "final_status": "INCLUDE_META",
+            "reason": "The cohort reports incident NSTEMI.",
+            "extraction": screening._normalise_extraction(extraction(cases=None)),
+            "jbi": screening._strict_jbi(jbi_answers(yes=6)),
+        }
+        stage_models = {
+            "first": screening.CHATGPT_FIRST_MODEL,
+            "second": screening.CHATGPT_SECOND_MODEL,
+            "full_text": screening.CHATGPT_FULL_TEXT_MODEL,
+        }
+        final_packet = {
+            "canonical_track": "chatgpt",
+            "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+            "publication_date_start": "2026-07-01",
+            "publication_date_end": "2026-07-31",
+            "screening_models": stage_models,
+            "screening_input_digests": {stage: "a" * 64 for stage in stage_models},
+            "results": [item],
+        }
+
+        def fake_meta(frame, *_args, **_kwargs):
+            return {
+                "success": True,
+                "studies": frame.to_dict("records"),
+                "summary_html": "direct summary",
+                "headline": "direct headline",
+                "screening_stats": {},
+                "plot_url": None,
+                "funnel_plot_url": None,
+                "baujat_plot_url": None,
+            }
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "run"
+            cache_dir = Path(temporary) / "cache"
+            monthly.save_json(output / "candidates.json", candidate())
+            monthly.save_json(output / "final_screening.json", final_packet)
+            with (
+                patch.object(monthly, "CACHE_DIR", cache_dir),
+                patch.object(
+                    monthly, "_validate_current_chatgpt_lineage", return_value={}
+                ),
+                patch.object(
+                    monthly.meta_analysis,
+                    "perform_meta_analysis",
+                    side_effect=fake_meta,
+                ) as meta,
+            ):
+                changes = monthly.apply_to_saved_results(output)
+
+            expected_diseases = [
+                "Non-ST elevation myocardial infarction",
+                "Myocardial infarction",
+                "Coronary heart disease",
+                "Cardiovascular disease",
+            ]
+            self.assertEqual(
+                [change["cancer"] for change in changes["changes"]],
+                expected_diseases,
+            )
+            rows = {}
+            summaries = {}
+            for disease in expected_diseases:
+                safe_disease = monthly.safe_context_part(disease)
+                cache = json.loads(
+                    (
+                        cache_dir
+                        / "tomato"
+                        / f"{safe_disease}_incidence_true_all.json"
+                    ).read_text()
+                )
+                rows[disease] = cache["studies"][0]
+                summaries[disease] = cache["summary_html"]
+
+        meta.assert_called_once()
+        effect_ids = {row["Effect ID"] for row in rows.values()}
+        self.assertEqual(len(effect_ids), 1)
+        self.assertFalse(
+            rows["Non-ST elevation myocardial infarction"][
+                "Disease Hierarchy Inherited"
+            ]
+        )
+        for disease in expected_diseases[1:]:
+            with self.subTest(disease=disease):
+                row = rows[disease]
+                self.assertEqual(
+                    row["Direct Disease"],
+                    "Non-ST elevation myocardial infarction",
+                )
+                self.assertEqual(row["Displayed Disease"], disease)
+                self.assertTrue(row["Disease Hierarchy Inherited"])
+                self.assertFalse(row["pool_in_disease_parent_meta_analysis"])
+                self.assertFalse(row["pool_in_parent_meta_analysis"])
+                self.assertIn("not pooled", summaries[disease])
+
+    def test_disease_projection_does_not_replace_same_pmid_legacy_parent_row(self):
+        item = {
+            "pmid": "123",
+            "pmcid": "PMC123",
+            "published_date": "2026-07-15",
+            "title": "NSTEMI incidence example",
+            "authors": ["Example A"],
+            "journal": "Journal",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/123/",
+            "track": "chatgpt",
+            "exposure": "Tomato",
+            "cancer": "Non-ST elevation myocardial infarction",
+            "outcome": "Incidence",
+            "full_text_status": "INCLUDE_META",
+            "final_status": "INCLUDE_META",
+            "extraction": screening._normalise_extraction(extraction()),
+            "jbi": screening._strict_jbi(jbi_answers(yes=6)),
+        }
+        projection = {
+            **item,
+            "cancer": "Cardiovascular disease",
+            "direct_exposure": "Tomato",
+            "direct_disease": "Non-ST elevation myocardial infarction",
+            "hierarchy_inherited": False,
+            "disease_hierarchy_inherited": True,
+            "pool_in_exposure_parent_meta_analysis": True,
+            "pool_in_disease_parent_meta_analysis": False,
+            "pool_in_parent_meta_analysis": False,
+        }
+        stages = ("first", "second", "full_text")
+        final_packet = {
+            "canonical_track": "chatgpt",
+            "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+            "publication_date_start": "2026-07-01",
+            "publication_date_end": "2026-07-31",
+            "screening_models": {stage: stage for stage in stages},
+            "screening_input_digests": {stage: "a" * 64 for stage in stages},
+            "results": [item],
+        }
+        legacy_parent = {
+            "PMID": "123",
+            "Study": "Legacy direct CVD estimate",
+            "Effect Type": "RR",
+            "Effect Size": 1.1,
+            "Lower CI": 1.0,
+            "Upper CI": 1.2,
+            "Cases": 10,
+            "Sample Size": 100,
+        }
+
+        def fake_meta(frame, *_args, **_kwargs):
+            return {
+                "success": True,
+                "studies": frame.to_dict("records"),
+                "summary_html": "summary",
+                "headline": "headline",
+                "screening_stats": {},
+                "plot_url": None,
+                "funnel_plot_url": None,
+                "baujat_plot_url": None,
+            }
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "run"
+            cache_dir = Path(temporary) / "cache"
+            parent_path = (
+                cache_dir
+                / "tomato"
+                / "cardiovascular_disease_incidence_true_all.json"
+            )
+            monthly.save_json(output / "candidates.json", candidate())
+            monthly.save_json(output / "final_screening.json", final_packet)
+            monthly.save_json(parent_path, {"studies": [legacy_parent]})
+            with (
+                patch.object(monthly, "CACHE_DIR", cache_dir),
+                patch.object(
+                    monthly, "_validate_current_chatgpt_lineage", return_value={}
+                ),
+                patch.object(
+                    monthly,
+                    "evidence_hierarchy_projections",
+                    return_value=[projection],
+                ),
+                patch.object(
+                    monthly.meta_analysis,
+                    "perform_meta_analysis",
+                    side_effect=fake_meta,
+                ),
+            ):
+                monthly.apply_to_saved_results(output)
+            studies = json.loads(parent_path.read_text())["studies"]
+
+        self.assertEqual(len(studies), 2)
+        self.assertIn(legacy_parent, studies)
+        inherited = next(study for study in studies if study.get("Effect ID"))
+        self.assertEqual(
+            inherited["Direct Disease"],
+            "Non-ST elevation myocardial infarction",
+        )
+        self.assertTrue(inherited["Disease Hierarchy Inherited"])
+        self.assertFalse(inherited["pool_in_disease_parent_meta_analysis"])
+
     def test_same_pmid_parent_context_is_not_screened_twice(self):
         contexts = {
             "1": {
@@ -437,6 +1162,52 @@ class DualScreeningTests(unittest.TestCase):
         self.assertTrue(all(item["reason"].endswith("omitted.") for item in removed))
         self.assertEqual(contexts["1"], {("Linoleic acid", "Prostate cancer")})
         self.assertEqual(contexts["2"], {("Omega-6 fatty acids", "Prostate cancer")})
+
+    def test_parent_and_child_disease_contexts_are_both_screened_directly(self):
+        contexts = {
+            "1": {
+                ("Tomato", "Myocardial infarction"),
+                ("Tomato", "Non-ST elevation myocardial infarction"),
+            }
+        }
+
+        removed = monthly.dedupe_parent_search_contexts(contexts)
+
+        self.assertEqual(removed, [])
+        self.assertEqual(
+            contexts["1"],
+            {
+                ("Tomato", "Myocardial infarction"),
+                ("Tomato", "Non-ST elevation myocardial infarction"),
+            },
+        )
+
+    def test_saved_contexts_use_direct_disease_not_displayed_parent(self):
+        cached = {
+            "exposure": "Tomato",
+            "disease": "Cardiovascular disease",
+            "studies": [
+                {
+                    "PMID": "123",
+                    "Direct Exposure": "Tomato",
+                    "Displayed Exposure": "Tomato",
+                    "Direct Disease": "Non-ST elevation myocardial infarction",
+                    "Displayed Disease": "Cardiovascular disease",
+                    "Disease Hierarchy Inherited": True,
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            cache_dir = Path(temporary) / "cache"
+            monthly.save_json(cache_dir / "tomato" / "parent.json", cached)
+            with patch.object(monthly, "CACHE_DIR", cache_dir):
+                contexts = monthly.saved_contexts()
+
+        self.assertEqual(
+            contexts,
+            {("123", "tomato", "non_st_elevation_myocardial_infarction")},
+        )
+        self.assertNotIn(("123", "tomato", "cardiovascular_disease"), contexts)
 
     def test_vitamin_k_child_discovery_does_not_create_parent_screen_contexts(self):
         records = {
@@ -538,11 +1309,545 @@ class DualScreeningTests(unittest.TestCase):
                 )
             self.assertFalse((output / "candidates.json").exists())
 
+    def test_discovery_resume_skips_checkpointed_ncbi_contexts(self):
+        diseases = {
+            "Cardiovascular disease": '"cardiovascular disease"[Title/Abstract]',
+            "Myocardial infarction": '"myocardial infarction"[Title/Abstract]',
+        }
+        empty_audit = {
+            "complete": True,
+            "reported_count": 0,
+            "returned_unique_pmids": 0,
+            "request_count": 1,
+            "leaf_intervals": [],
+        }
+        empty_search = monthly.EntrezSearchIds([], empty_audit)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch.object(monthly, "DISEASE_QUERIES", diseases):
+                terms = monthly.selected_exposure_terms(["Vitamin K1"])
+                exposure = "Vitamin K1"
+                completed_disease = "Cardiovascular disease"
+                completed_query = monthly.build_query(
+                    terms[exposure], diseases[completed_disease]
+                )
+                completed_key = monthly.discovery_search_context_id(
+                    exposure, completed_disease
+                )
+                input_digest = monthly.discovery_progress_input_digest(
+                    start_date="2026-07-01",
+                    end_date="2026-07-31",
+                    catalog="combined",
+                    revision_aware=False,
+                    rescreen_saved_contexts=False,
+                    selected_exposures=[exposure],
+                    searched_exposures=[exposure],
+                    vocabulary_digest=monthly.exposure_vocabulary_digest(terms),
+                )
+                monthly.save_json(
+                    output / monthly.DISCOVERY_PROGRESS_NAME,
+                    {
+                        "schema_version": 1,
+                        "input_digest": input_digest,
+                        "elapsed_seconds": 12.5,
+                        "results_by_context": {
+                            completed_key: {
+                                "exposure": exposure,
+                                "cancer": completed_disease,
+                                "query_sha256": hashlib.sha256(
+                                    completed_query.encode("utf-8")
+                                ).hexdigest(),
+                                "pmids": [],
+                                "audit": empty_audit,
+                            }
+                        },
+                    },
+                )
+
+                with (
+                    patch.object(monthly, "configure_entrez", return_value="working"),
+                    patch.object(monthly, "saved_contexts", return_value=set()),
+                    patch.object(
+                        monthly, "entrez_search", return_value=empty_search
+                    ) as search,
+                    patch.object(monthly, "entrez_fetch", return_value=({}, 0)),
+                ):
+                    packet = monthly.discover(
+                        "2026-07-01",
+                        "2026-07-31",
+                        output,
+                        selected_exposures=[exposure],
+                    )
+
+            missing_query = monthly.build_query(
+                terms[exposure], diseases["Myocardial infarction"]
+            )
+            search.assert_called_once_with(
+                missing_query, "2026-07-01", "2026-07-31"
+            )
+            self.assertEqual(len(packet["search_completion"]), 2)
+            self.assertEqual(packet["ncbi_requests"]["esearch"], 2)
+            self.assertTrue((output / "candidates.json").is_file())
+            self.assertFalse((output / monthly.DISCOVERY_PROGRESS_NAME).exists())
+
+    def test_matching_old_candidates_do_not_override_resumable_progress(self):
+        diseases = {
+            "Cardiovascular disease": '"cardiovascular disease"[Title/Abstract]'
+        }
+        empty_audit = {
+            "complete": True,
+            "reported_count": 0,
+            "returned_unique_pmids": 0,
+            "request_count": 1,
+            "leaf_intervals": [],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch.object(monthly, "DISEASE_QUERIES", diseases):
+                old_candidates = current_discovery_candidate()
+                old_candidates["generation_marker"] = "old-sealed-packet"
+                monthly.save_json(output / "candidates.json", old_candidates)
+
+                exposure = "Vitamin K1"
+                terms = monthly.selected_exposure_terms([exposure])
+                query = monthly.build_query(terms[exposure], next(iter(diseases.values())))
+                context_key = monthly.discovery_search_context_id(
+                    exposure, next(iter(diseases))
+                )
+                input_digest = monthly.discovery_progress_input_digest(
+                    start_date="2026-07-01",
+                    end_date="2026-07-31",
+                    catalog="combined",
+                    revision_aware=False,
+                    rescreen_saved_contexts=False,
+                    selected_exposures=[exposure],
+                    searched_exposures=[exposure],
+                    vocabulary_digest=monthly.exposure_vocabulary_digest(terms),
+                )
+                monthly.save_json(
+                    output / monthly.DISCOVERY_PROGRESS_NAME,
+                    {
+                        "schema_version": 1,
+                        "input_digest": input_digest,
+                        "elapsed_seconds": 4.0,
+                        "results_by_context": {
+                            context_key: {
+                                "exposure": exposure,
+                                "cancer": next(iter(diseases)),
+                                "query_sha256": hashlib.sha256(
+                                    query.encode("utf-8")
+                                ).hexdigest(),
+                                "pmids": [],
+                                "audit": empty_audit,
+                            }
+                        },
+                    },
+                )
+
+                with (
+                    patch.object(monthly, "configure_entrez", return_value="working"),
+                    patch.object(monthly, "saved_contexts", return_value=set()),
+                    patch.object(
+                        monthly,
+                        "entrez_search",
+                        side_effect=AssertionError(
+                            "checkpointed ESearch must not be repeated"
+                        ),
+                    ) as search,
+                    patch.object(monthly, "entrez_fetch", return_value=({}, 0)),
+                ):
+                    packet = monthly.discover(
+                        "2026-07-01",
+                        "2026-07-31",
+                        output,
+                        selected_exposures=[exposure],
+                    )
+
+            search.assert_not_called()
+            self.assertNotIn("generation_marker", packet)
+            self.assertEqual(packet["candidate_pmids"], 0)
+            self.assertFalse((output / monthly.DISCOVERY_PROGRESS_NAME).exists())
+
+    def test_corrupt_discovery_checkpoint_fails_closed_without_network(self):
+        for raw, message in (
+            ("{truncated", "unreadable"),
+            ("[]", "must contain a JSON object"),
+            (
+                '{"schema_version": 2, "results_by_context": {}}',
+                "schema_version is malformed",
+            ),
+        ):
+            with self.subTest(raw=raw), tempfile.TemporaryDirectory() as temporary:
+                output = Path(temporary)
+                monthly.save_json(
+                    output / "candidates.json",
+                    current_discovery_candidate(),
+                )
+                progress_path = output / monthly.DISCOVERY_PROGRESS_NAME
+                progress_path.write_text(raw, encoding="utf-8")
+                with patch.object(monthly, "configure_entrez") as configure:
+                    with self.assertRaisesRegex(RuntimeError, message):
+                        monthly.discover(
+                            "2026-07-01",
+                            "2026-07-31",
+                            output,
+                            selected_exposures=["Vitamin K1"],
+                        )
+
+                configure.assert_not_called()
+                self.assertEqual(progress_path.read_text(encoding="utf-8"), raw)
+
+    def test_discovery_checkpoint_rejects_bad_audit_before_network(self):
+        diseases = {
+            "Cardiovascular disease": '"cardiovascular disease"[Title/Abstract]'
+        }
+        cases = (
+            (["not-a-pmid"], 1, [], 1),
+            ([], "bad", [], 0),
+            ([], 1, None, 0),
+        )
+        for pmids, request_count, leaves, reported_count in cases:
+            with (
+                self.subTest(
+                    pmids=pmids,
+                    request_count=request_count,
+                    leaves=leaves,
+                ),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
+                output = Path(temporary)
+                with patch.object(monthly, "DISEASE_QUERIES", diseases):
+                    exposure = "Vitamin K1"
+                    terms = monthly.selected_exposure_terms([exposure])
+                    disease = next(iter(diseases))
+                    query = monthly.build_query(terms[exposure], diseases[disease])
+                    context_key = monthly.discovery_search_context_id(
+                        exposure, disease
+                    )
+                    input_digest = monthly.discovery_progress_input_digest(
+                        start_date="2026-07-01",
+                        end_date="2026-07-31",
+                        catalog="combined",
+                        revision_aware=False,
+                        rescreen_saved_contexts=False,
+                        selected_exposures=[exposure],
+                        searched_exposures=[exposure],
+                        vocabulary_digest=monthly.exposure_vocabulary_digest(terms),
+                    )
+                    checkpoint = {
+                        "schema_version": 1,
+                        "input_digest": input_digest,
+                        "results_by_context": {
+                            context_key: {
+                                "exposure": exposure,
+                                "cancer": disease,
+                                "query_sha256": hashlib.sha256(
+                                    query.encode("utf-8")
+                                ).hexdigest(),
+                                "pmids": pmids,
+                                "audit": {
+                                    "complete": True,
+                                    "reported_count": reported_count,
+                                    "returned_unique_pmids": reported_count,
+                                    "request_count": request_count,
+                                    "leaf_intervals": leaves,
+                                },
+                            }
+                        },
+                    }
+                    progress_path = output / monthly.DISCOVERY_PROGRESS_NAME
+                    monthly.save_json(progress_path, checkpoint)
+                    original = progress_path.read_bytes()
+                    with patch.object(monthly, "configure_entrez") as configure:
+                        with self.assertRaisesRegex(
+                            RuntimeError,
+                            "incomplete or stale",
+                        ):
+                            monthly.discover(
+                                "2026-07-01",
+                                "2026-07-31",
+                                output,
+                                selected_exposures=[exposure],
+                            )
+
+                configure.assert_not_called()
+                self.assertEqual(progress_path.read_bytes(), original)
+
+    def test_discovery_serializes_esearch_and_checkpoints_before_failure(self):
+        diseases = {
+            f"Disease {index:02d}": f'"disease {index:02d}"[Title/Abstract]'
+            for index in range(30)
+        }
+        audit = {
+            "complete": True,
+            "reported_count": 0,
+            "returned_unique_pmids": 0,
+            "request_count": 1,
+            "leaf_intervals": [],
+        }
+        calls = []
+        calls_lock = threading.Lock()
+        active_calls = 0
+        max_active_calls = 0
+
+        def controlled_search(query, _start, _end):
+            nonlocal active_calls, max_active_calls
+            with calls_lock:
+                calls.append(query)
+                active_calls += 1
+                max_active_calls = max(max_active_calls, active_calls)
+            try:
+                # Make overlapping workers observable if the one-worker safety
+                # contract is accidentally relaxed.
+                threading.Event().wait(0.01)
+                if '"disease 04"' in query:
+                    raise RuntimeError("simulated fatal ESearch failure")
+                return monthly.EntrezSearchIds([], audit)
+            finally:
+                with calls_lock:
+                    active_calls -= 1
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(monthly, "DISEASE_QUERIES", diseases),
+                patch.object(monthly, "configure_entrez", return_value="working"),
+                patch.object(monthly, "saved_contexts", return_value=set()),
+                patch.object(
+                    monthly,
+                    "entrez_search",
+                    side_effect=controlled_search,
+                ),
+                patch.object(monthly, "entrez_fetch") as fetch,
+                self.assertRaisesRegex(
+                    RuntimeError,
+                    "simulated fatal ESearch failure",
+                ),
+            ):
+                monthly.discover(
+                    "2026-07-01",
+                    "2026-07-31",
+                    output,
+                    selected_exposures=["Vitamin K1"],
+                )
+
+            progress = json.loads(
+                (output / monthly.DISCOVERY_PROGRESS_NAME).read_text(
+                    encoding="utf-8"
+                )
+            )
+            fetch.assert_not_called()
+            self.assertEqual(max_active_calls, 1)
+            self.assertEqual(len(calls), 5)
+            self.assertEqual(progress["completed_searches"], 4)
+            self.assertEqual(
+                progress["completed_searches"],
+                len(progress["results_by_context"]),
+            )
+            self.assertFalse((output / "candidates.json").exists())
+
+    def test_discovery_input_digest_mismatch_resets_stale_checkpoint(self):
+        diseases = {
+            "Cardiovascular disease": '"cardiovascular disease"[Title/Abstract]',
+            "Myocardial infarction": '"myocardial infarction"[Title/Abstract]',
+        }
+        empty_audit = {
+            "complete": True,
+            "reported_count": 0,
+            "returned_unique_pmids": 0,
+            "request_count": 1,
+            "leaf_intervals": [],
+        }
+        empty_search = monthly.EntrezSearchIds([], empty_audit)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            monthly.save_json(
+                output / monthly.DISCOVERY_PROGRESS_NAME,
+                {
+                    "schema_version": 1,
+                    "input_digest": "0" * 64,
+                    "elapsed_seconds": 999,
+                    "results_by_context": {
+                        "stale-context": {
+                            "exposure": "Vitamin K1",
+                            "cancer": "Cardiovascular disease",
+                            "query_sha256": "0" * 64,
+                            "pmids": ["999"],
+                            "audit": {
+                                "complete": True,
+                                "reported_count": 1,
+                                "returned_unique_pmids": 1,
+                                "request_count": 1,
+                            },
+                        }
+                    },
+                },
+            )
+            with (
+                patch.object(monthly, "DISEASE_QUERIES", diseases),
+                patch.object(monthly, "configure_entrez", return_value="working"),
+                patch.object(monthly, "saved_contexts", return_value=set()),
+                patch.object(
+                    monthly, "entrez_search", return_value=empty_search
+                ) as search,
+                patch.object(monthly, "entrez_fetch", return_value=({}, 0)) as fetch,
+            ):
+                packet = monthly.discover(
+                    "2026-07-01",
+                    "2026-07-31",
+                    output,
+                    selected_exposures=["Vitamin K1"],
+                )
+
+            self.assertEqual(search.call_count, 2)
+            fetch.assert_called_once_with([])
+            self.assertEqual(packet["candidate_pmids"], 0)
+            self.assertEqual(packet["ncbi_requests"]["esearch"], 2)
+            self.assertFalse((output / monthly.DISCOVERY_PROGRESS_NAME).exists())
+
+    def test_discovery_keeps_search_progress_until_candidates_are_sealed(self):
+        diseases = {
+            "Cardiovascular disease": '"cardiovascular disease"[Title/Abstract]'
+        }
+        empty_search = monthly.EntrezSearchIds(
+            [],
+            {
+                "complete": True,
+                "reported_count": 0,
+                "returned_unique_pmids": 0,
+                "request_count": 1,
+                "leaf_intervals": [],
+            },
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(monthly, "DISEASE_QUERIES", diseases),
+                patch.object(monthly, "DISCOVERY_CHECKPOINT_INTERVAL", 1),
+                patch.object(monthly, "configure_entrez", return_value="working"),
+                patch.object(monthly, "saved_contexts", return_value=set()),
+                patch.object(monthly, "entrez_search", return_value=empty_search),
+                patch.object(
+                    monthly,
+                    "entrez_fetch",
+                    side_effect=RuntimeError("simulated EFetch interruption"),
+                ),
+                self.assertRaisesRegex(RuntimeError, "simulated EFetch interruption"),
+            ):
+                monthly.discover(
+                    "2026-07-01",
+                    "2026-07-31",
+                    output,
+                    selected_exposures=["Vitamin K1"],
+                )
+
+            progress_path = output / monthly.DISCOVERY_PROGRESS_NAME
+            progress = json.loads(progress_path.read_text(encoding="utf-8"))
+            self.assertEqual(progress["completed_searches"], 1)
+            self.assertEqual(progress["total_searches"], 1)
+            self.assertEqual(len(progress["results_by_context"]), 1)
+            self.assertFalse((output / "candidates.json").exists())
+
+            with (
+                patch.object(monthly, "DISEASE_QUERIES", diseases),
+                patch.object(monthly, "configure_entrez", return_value="working"),
+                patch.object(monthly, "saved_contexts", return_value=set()),
+                patch.object(
+                    monthly,
+                    "entrez_search",
+                    side_effect=AssertionError(
+                        "completed ESearch context must not be repeated"
+                    ),
+                ) as search,
+                patch.object(monthly, "entrez_fetch", return_value=({}, 0)),
+            ):
+                packet = monthly.discover(
+                    "2026-07-01",
+                    "2026-07-31",
+                    output,
+                    selected_exposures=["Vitamin K1"],
+                )
+
+            search.assert_not_called()
+            self.assertTrue(packet["discovery_complete"])
+            self.assertTrue((output / "candidates.json").is_file())
+            self.assertFalse(progress_path.exists())
+
+    def test_downstream_stage_rejects_candidates_while_discovery_is_incomplete(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            monthly.save_json(output / "candidates.json", current_discovery_candidate())
+            monthly.save_json(
+                output / monthly.DISCOVERY_PROGRESS_NAME,
+                {"schema_version": 1, "status": "in_progress"},
+            )
+
+            with self.assertRaisesRegex(RuntimeError, "NCBI discovery is incomplete"):
+                monthly.require_candidate_generation_ready(output)
+
+            self.assertIsNone(
+                monthly.require_candidate_generation_ready(
+                    output, allow_discovery_progress=True
+                )
+            )
+
+    def test_live_discovery_lock_blocks_downstream_and_concurrent_discovery(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            monthly.save_json(output / "candidates.json", current_discovery_candidate())
+            progress_path = output / monthly.DISCOVERY_PROGRESS_NAME
+            monthly.save_json(
+                progress_path,
+                {"schema_version": 1, "owner": "first-discovery"},
+            )
+            original_progress = progress_path.read_bytes()
+
+            with monthly._exclusive_discovery_lock(output):
+                with self.assertRaisesRegex(RuntimeError, "NCBI discovery is running"):
+                    monthly.require_candidate_generation_ready(output)
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    "NCBI discovery is already running",
+                ):
+                    monthly.discover(
+                        "2026-07-01",
+                        "2026-07-31",
+                        output,
+                        selected_exposures=["Vitamin K1"],
+                    )
+                self.assertEqual(progress_path.read_bytes(), original_progress)
+
+            self.assertFalse(monthly._discovery_lock_is_active(output))
+            with self.assertRaisesRegex(RuntimeError, "NCBI discovery is incomplete"):
+                monthly.require_candidate_generation_ready(output)
+
+    def test_unlocked_stale_discovery_lock_does_not_block_crash_resume(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            lock_path = output / monthly.DISCOVERY_LOCK_NAME
+            lock_path.write_text('{"pid": 999999}', encoding="utf-8")
+
+            self.assertFalse(monthly._discovery_lock_is_active(output))
+            self.assertIsNone(monthly.require_candidate_generation_ready(output))
+            with monthly._exclusive_discovery_lock(output):
+                self.assertTrue(monthly._discovery_lock_is_active(output))
+            self.assertFalse(monthly._discovery_lock_is_active(output))
+
     def test_matching_window_discovery_reuses_immutable_candidates(self):
         original = current_discovery_candidate()
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             monthly.save_json(output / "candidates.json", original)
+            leftover = (
+                output
+                / monthly.DISCOVERY_EFETCH_PROGRESS_DIR_NAME
+                / ("0" * 64)
+                / "batch_000000.json"
+            )
+            monthly.save_json(leftover, {"stale": True})
             with patch.object(
                 monthly,
                 "configure_entrez",
@@ -555,9 +1860,13 @@ class DualScreeningTests(unittest.TestCase):
                     selected_exposures=["Vitamin K1"],
                 )
             persisted = json.loads((output / "candidates.json").read_text())
+            fetch_progress_exists = (
+                output / monthly.DISCOVERY_EFETCH_PROGRESS_DIR_NAME
+            ).exists()
 
         self.assertEqual(reused, original)
         self.assertEqual(persisted, original)
+        self.assertFalse(fetch_progress_exists)
 
     def test_all_history_discovery_reuses_explicit_null_lower_bound(self):
         original = current_discovery_candidate()
@@ -581,17 +1890,17 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIsNone(reused["publication_date_start"])
         self.assertEqual(reused["publication_date_end"], "2026-06-30")
 
-    def test_discovery_rejects_stale_eight_disease_candidate_scope(self):
+    def test_discovery_rejects_stale_incomplete_disease_candidate_scope(self):
         original = current_discovery_candidate()
         original["disease_types"] = [
             disease
             for disease in original["disease_types"]
-            if disease != "Myocardial infarction"
+            if disease != "Aortic stenosis"
         ]
         original["searched_contexts"] = [
             context
             for context in original["searched_contexts"]
-            if context["cancer"] != "Myocardial infarction"
+            if context["cancer"] != "Aortic stenosis"
         ]
         empty_search = monthly.EntrezSearchIds(
             [],
@@ -631,7 +1940,7 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(search.call_count, len(monthly.DISEASE_QUERIES))
         self.assertEqual(refreshed["disease_types"], list(monthly.DISEASE_QUERIES))
         self.assertIn(
-            "Myocardial infarction",
+            "Aortic stenosis",
             {context["cancer"] for context in refreshed["searched_contexts"]},
         )
 
@@ -775,9 +2084,309 @@ class DualScreeningTests(unittest.TestCase):
         ):
             records, requests = monthly.entrez_fetch(["123"])
         self.assertEqual(records, {"123": parsed})
-        self.assertEqual(requests, 1)
+        self.assertEqual(requests, 2)
         self.assertEqual(fetch.call_count, 2)
         sleep.assert_called_once_with(1)
+
+    def test_efetch_retries_production_shaped_incomplete_read_499_bytes(self):
+        class FakeHandle:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        parsed = {"pmid": "123", "title": "Fetched"}
+        incomplete = http.client.IncompleteRead(b"x" * 499, None)
+        # The generic status parser sees the byte count as 499; the concrete
+        # exception type must take precedence over that false HTTP-status hit.
+        self.assertEqual(monthly.entrez_http_status_codes(incomplete), [499])
+        self.assertTrue(monthly.retryable_entrez_error(incomplete))
+        with (
+            patch.object(
+                monthly.Entrez,
+                "efetch",
+                side_effect=[incomplete, FakeHandle()],
+            ) as fetch,
+            patch.object(
+                monthly.Entrez,
+                "read",
+                return_value={"PubmedArticle": [{}], "PubmedBookArticle": []},
+            ),
+            patch.object(monthly, "article_record", return_value=parsed),
+            patch.object(monthly.time, "sleep") as sleep,
+        ):
+            records, requests = monthly.entrez_fetch(["123"])
+
+        self.assertEqual(records, {"123": parsed})
+        self.assertEqual(requests, 2)
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_efetch_retries_transient_efetch_result_error_envelope(self):
+        class FakeHandle:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        parsed = {"pmid": "123", "title": "Fetched"}
+        envelope_error = EntrezValidationError("eFetchResult")
+        with (
+            patch.object(monthly.Entrez, "efetch", return_value=FakeHandle()) as fetch,
+            patch.object(
+                monthly.Entrez,
+                "read",
+                side_effect=[
+                    envelope_error,
+                    {"PubmedArticle": [{}], "PubmedBookArticle": []},
+                ],
+            ),
+            patch.object(monthly, "article_record", return_value=parsed),
+            patch.object(monthly.time, "sleep") as sleep,
+        ):
+            records, requests = monthly.entrez_fetch(["123"])
+
+        self.assertEqual(records, {"123": parsed})
+        self.assertEqual(requests, 2)
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_efetch_rejects_duplicate_parsed_pmids_before_dict_overwrite(self):
+        class FakeHandle:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        with (
+            patch.object(monthly.Entrez, "efetch", return_value=FakeHandle()) as fetch,
+            patch.object(
+                monthly.Entrez,
+                "read",
+                return_value={"PubmedArticle": [{}, {}], "PubmedBookArticle": []},
+            ),
+            patch.object(
+                monthly,
+                "article_record",
+                side_effect=[{"pmid": "123"}, {"pmid": "123"}],
+            ),
+            patch.object(monthly.time, "sleep") as sleep,
+            self.assertRaisesRegex(RuntimeError, "duplicate PMIDs: 123"),
+        ):
+            monthly.entrez_fetch(["123"])
+
+        fetch.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_discovery_efetch_resumes_completed_atomic_batches(self):
+        pmids = [str(100000 + index) for index in range(205)]
+
+        def records_for(batch):
+            return {pmid: {"pmid": pmid, "title": f"Article {pmid}"} for pmid in batch}
+
+        first_calls = []
+
+        def interrupted_fetch(batch):
+            first_calls.append(list(batch))
+            if len(first_calls) == 2:
+                raise RuntimeError("simulated EFetch interruption")
+            return records_for(batch), 1
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(monthly, "entrez_fetch", side_effect=interrupted_fetch),
+                self.assertRaisesRegex(RuntimeError, "simulated EFetch interruption"),
+            ):
+                monthly.resumable_discovery_efetch(
+                    pmids,
+                    output,
+                    "1" * 64,
+                )
+
+            input_digest = monthly.discovery_efetch_input_digest(pmids, "1" * 64)
+            first_checkpoint = monthly._discovery_efetch_checkpoint_path(
+                output,
+                input_digest,
+                0,
+            )
+            second_checkpoint = monthly._discovery_efetch_checkpoint_path(
+                output,
+                input_digest,
+                1,
+            )
+            self.assertTrue(first_checkpoint.is_file())
+            self.assertFalse(second_checkpoint.exists())
+            self.assertEqual(first_calls, [pmids[:100], pmids[100:200]])
+
+            resumed_calls = []
+
+            def resumed_fetch(batch):
+                resumed_calls.append(list(batch))
+                return records_for(batch), 1
+
+            with patch.object(monthly, "entrez_fetch", side_effect=resumed_fetch):
+                records, requests = monthly.resumable_discovery_efetch(
+                    pmids,
+                    output,
+                    "1" * 64,
+                )
+
+            self.assertEqual(resumed_calls, [pmids[100:200], pmids[200:]])
+            self.assertEqual(list(records), pmids)
+            self.assertEqual(requests, 3)
+            self.assertTrue(second_checkpoint.is_file())
+
+    def test_discovery_efetch_ignores_stale_generation_directory(self):
+        pmids = ["101", "102"]
+        discovery_digest = "2" * 64
+        input_digest = monthly.discovery_efetch_input_digest(pmids, discovery_digest)
+        stale_input_digest = monthly.discovery_efetch_input_digest(
+            pmids,
+            "9" * 64,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            stale_checkpoint_path = monthly._discovery_efetch_checkpoint_path(
+                output,
+                stale_input_digest,
+                0,
+            )
+            monthly.save_json(
+                stale_checkpoint_path,
+                {
+                    "stale_generation": True,
+                },
+            )
+            fetched = {pmid: {"pmid": pmid} for pmid in pmids}
+            with patch.object(
+                monthly,
+                "entrez_fetch",
+                return_value=(fetched, 1),
+            ) as fetch:
+                records, requests = monthly.resumable_discovery_efetch(
+                    pmids,
+                    output,
+                    discovery_digest,
+                )
+
+            fetch.assert_called_once_with(pmids)
+            self.assertEqual(records, fetched)
+            self.assertEqual(requests, 1)
+            self.assertTrue(stale_checkpoint_path.is_file())
+            checkpoint_path = monthly._discovery_efetch_checkpoint_path(
+                output,
+                input_digest,
+                0,
+            )
+            replaced = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+            self.assertEqual(replaced["input_digest"], input_digest)
+            self.assertEqual(replaced["returned_pmids"], pmids)
+
+    def test_discovery_efetch_rejects_contradictory_digest_in_current_shard(self):
+        pmids = ["101"]
+        discovery_digest = "8" * 64
+        input_digest = monthly.discovery_efetch_input_digest(pmids, discovery_digest)
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            checkpoint_path = monthly._discovery_efetch_checkpoint_path(
+                output,
+                input_digest,
+                0,
+            )
+            monthly.save_json(
+                checkpoint_path,
+                {
+                    "schema_version": 1,
+                    "status": "complete",
+                    "input_digest": "0" * 64,
+                },
+            )
+            original = checkpoint_path.read_bytes()
+            with (
+                patch.object(monthly, "entrez_fetch") as fetch,
+                self.assertRaisesRegex(RuntimeError, "incomplete or corrupt"),
+            ):
+                monthly.resumable_discovery_efetch(
+                    pmids,
+                    output,
+                    discovery_digest,
+                )
+
+            fetch.assert_not_called()
+            self.assertEqual(checkpoint_path.read_bytes(), original)
+
+    def test_discovery_efetch_fails_closed_on_corrupt_matching_checkpoint(self):
+        pmids = ["101", "102"]
+        discovery_digest = "3" * 64
+        input_digest = monthly.discovery_efetch_input_digest(pmids, discovery_digest)
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            checkpoint_path = monthly._discovery_efetch_checkpoint_path(
+                output,
+                input_digest,
+                0,
+            )
+            monthly.save_json(
+                checkpoint_path,
+                {
+                    "schema_version": 1,
+                    "status": "complete",
+                    "input_digest": input_digest,
+                    "batch_index": 0,
+                    "requested_pmids": pmids,
+                    "returned_pmids": ["101"],
+                    "records": [{"pmid": "101"}],
+                    "request_count": 1,
+                },
+            )
+            original = checkpoint_path.read_bytes()
+            with (
+                patch.object(monthly, "entrez_fetch") as fetch,
+                self.assertRaisesRegex(RuntimeError, "incomplete or corrupt"),
+            ):
+                monthly.resumable_discovery_efetch(
+                    pmids,
+                    output,
+                    discovery_digest,
+                )
+
+            fetch.assert_not_called()
+            self.assertEqual(checkpoint_path.read_bytes(), original)
+
+    def test_discovery_efetch_does_not_checkpoint_incomplete_response(self):
+        pmids = ["101", "102"]
+        discovery_digest = "4" * 64
+        input_digest = monthly.discovery_efetch_input_digest(pmids, discovery_digest)
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    monthly,
+                    "entrez_fetch",
+                    return_value=({"101": {"pmid": "101"}}, 1),
+                ),
+                self.assertRaisesRegex(
+                    RuntimeError,
+                    "EFetch omitted requested PMIDs: 102",
+                ),
+            ):
+                monthly.resumable_discovery_efetch(
+                    pmids,
+                    output,
+                    discovery_digest,
+                )
+
+            self.assertFalse(
+                monthly._discovery_efetch_checkpoint_path(
+                    output,
+                    input_digest,
+                    0,
+                ).exists()
+            )
 
     def test_api_key_validation_uses_the_same_retry_taxonomy(self):
         class FakeHandle:
@@ -864,7 +2473,193 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(len(found), 10001)
         self.assertEqual(found.audit["reported_count"], 10001)
         self.assertEqual(found.audit["returned_unique_pmids"], 10001)
+        self.assertEqual(found.audit["leaf_reported_count_sum"], 10001)
+        self.assertEqual(found.audit["overlap_pmids_deduplicated"], 0)
         self.assertEqual(len(found.audit["leaf_intervals"]), 2)
+        self.assertEqual(len(found.audit["split_intervals"]), 1)
+        self.assertEqual(
+            found.audit["split_intervals"][0]["returned_unique_pmids"],
+            10001,
+        )
+
+    def test_esearch_accepts_fuzzy_pdat_overlap_when_child_union_matches_parent(self):
+        class FakeHandle:
+            def __init__(self, record):
+                self.record = record
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        # PubMed can assign an imprecisely dated PMID to both adjacent pdat
+        # leaves. These counts reproduce the persistent Calcium/CHD failure:
+        # 3,455 + 7,036 leaf hits, with 61 shared PMIDs, yield 10,430 unique.
+        left_ids = [str(value) for value in range(1, 3456)]
+        right_ids = [str(value) for value in range(3395, 10431)]
+        records = {
+            ("2026/07/01", "2026/07/02"): {
+                "Count": "10430",
+                "IdList": [],
+            },
+            ("2026/07/01", "2026/07/01"): {
+                "Count": "3455",
+                "IdList": left_ids,
+            },
+            ("2026/07/02", "2026/07/02"): {
+                "Count": "7036",
+                "IdList": right_ids,
+            },
+        }
+
+        def fake_search(**kwargs):
+            return FakeHandle(records[(kwargs["mindate"], kwargs["maxdate"])])
+
+        with (
+            patch.object(monthly.Entrez, "esearch", side_effect=fake_search),
+            patch.object(monthly.Entrez, "read", side_effect=lambda handle: handle.record),
+            patch.object(monthly.time, "sleep") as sleep,
+        ):
+            found = monthly.entrez_search(
+                "calcium and coronary heart disease",
+                "2026-07-01",
+                "2026-07-02",
+            )
+
+        self.assertEqual(len(found), 10430)
+        self.assertEqual(len(set(found)), 10430)
+        self.assertEqual(found.audit["reported_count"], 10430)
+        self.assertEqual(found.audit["leaf_reported_count_sum"], 10491)
+        self.assertEqual(found.audit["overlap_pmids_deduplicated"], 61)
+        self.assertEqual(found.audit["snapshot_attempts"], 1)
+        self.assertEqual(found.audit["request_count"], 3)
+        self.assertEqual(
+            found.audit["split_intervals"],
+            [
+                {
+                    "publication_date_start": "2026-07-01",
+                    "publication_date_end": "2026-07-02",
+                    "parent_reported_count": 10430,
+                    "left_reported_count": 3455,
+                    "right_reported_count": 7036,
+                    "child_reported_count_sum": 10491,
+                    "returned_unique_pmids": 10430,
+                    "overlap_pmids_deduplicated": 61,
+                    "complete": True,
+                }
+            ],
+        )
+        sleep.assert_not_called()
+
+    def test_esearch_retries_the_whole_query_after_live_count_drift(self):
+        class FakeHandle:
+            def __init__(self, record):
+                self.record = record
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        left_ids = [str(value) for value in range(1, 4001)]
+        first_right_ids = [str(value) for value in range(4001, 10001)]
+        right_ids = [str(value) for value in range(4001, 10003)]
+        records = iter(
+            [
+                {"Count": "10001", "IdList": []},
+                {"Count": "4000", "IdList": left_ids},
+                {"Count": "6000", "IdList": first_right_ids},
+                {"Count": "10002", "IdList": []},
+                {"Count": "4000", "IdList": left_ids},
+                {"Count": "6002", "IdList": right_ids},
+            ]
+        )
+        calls = []
+
+        def fake_search(**kwargs):
+            calls.append((kwargs["mindate"], kwargs["maxdate"]))
+            return FakeHandle(next(records))
+
+        with (
+            patch.object(monthly.Entrez, "esearch", side_effect=fake_search),
+            patch.object(monthly.Entrez, "read", side_effect=lambda handle: handle.record),
+            patch.object(monthly.time, "sleep") as sleep,
+        ):
+            found = monthly.entrez_search(
+                "example query", "2026-07-01", "2026-07-02"
+            )
+
+        expected_traversal = [
+            ("2026/07/01", "2026/07/02"),
+            ("2026/07/01", "2026/07/01"),
+            ("2026/07/02", "2026/07/02"),
+        ]
+        self.assertEqual(calls, expected_traversal * 2)
+        self.assertEqual(len(found), 10002)
+        self.assertEqual(found.audit["reported_count"], 10002)
+        self.assertEqual(found.audit["request_count"], 6)
+        self.assertEqual(found.audit["snapshot_attempts"], 2)
+        self.assertEqual(found.audit["leaf_reported_count_sum"], 10002)
+        self.assertEqual(found.audit["overlap_pmids_deduplicated"], 0)
+        self.assertEqual(len(found.audit["leaf_intervals"]), 2)
+        sleep.assert_called_once_with(1)
+
+    def test_esearch_fails_closed_after_bounded_live_count_drift_retries(self):
+        class FakeHandle:
+            def __init__(self, record):
+                self.record = record
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        records = {
+            ("2026/07/01", "2026/07/02"): {
+                "Count": "10001",
+                "IdList": [],
+            },
+            ("2026/07/01", "2026/07/01"): {
+                "Count": "5000",
+                "IdList": [str(value) for value in range(1, 5001)],
+            },
+            ("2026/07/02", "2026/07/02"): {
+                "Count": "5002",
+                "IdList": [str(value) for value in range(5001, 10003)],
+            },
+        }
+        calls = []
+
+        def fake_search(**kwargs):
+            interval = (kwargs["mindate"], kwargs["maxdate"])
+            calls.append(interval)
+            return FakeHandle(records[interval])
+
+        with (
+            patch.object(monthly.Entrez, "esearch", side_effect=fake_search),
+            patch.object(monthly.Entrez, "read", side_effect=lambda handle: handle.record),
+            patch.object(monthly.time, "sleep") as sleep,
+            self.assertRaisesRegex(
+                RuntimeError,
+                "stable complete-query snapshot after 3 attempts",
+            ),
+        ):
+            monthly.entrez_search(
+                "example query", "2026-07-01", "2026-07-02"
+            )
+
+        self.assertEqual(len(calls), 9)
+        self.assertEqual(
+            calls[0::3],
+            [("2026/07/01", "2026/07/02")] * 3,
+        )
+        self.assertEqual(
+            [item.args[0] for item in sleep.call_args_list],
+            [1, 2],
+        )
 
     def test_esearch_fails_when_one_day_exceeds_10000(self):
         class FakeHandle:
@@ -986,6 +2781,14 @@ class DualScreeningTests(unittest.TestCase):
         )
 
         self.assertEqual(gpt_api.calls[0]["model"], "gpt-5.6-luna")
+        self.assertEqual(
+            [
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+            ],
+            ["gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-luna"],
+        )
         self.assertIn("text", gpt_api.calls[0])
         self.assertEqual(gpt_api.calls[0]["text"]["format"]["type"], "json_schema")
         self.assertNotIn("messages", gpt_api.calls[0])
@@ -1016,8 +2819,45 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(calls[1]["api_key"], "cornell-secret")
         self.assertEqual(calls[0]["base_url"], "https://gateway.example/v1")
         self.assertEqual(calls[1]["base_url"], "https://gateway.example/v1")
+        self.assertEqual(calls[0]["timeout"], 600.0)
+        self.assertEqual(calls[1]["timeout"], 600.0)
+        self.assertEqual(calls[0]["max_retries"], 0)
+        self.assertEqual(calls[1]["max_retries"], 0)
         self.assertEqual(gpt.api_style, "responses")
         self.assertEqual(deepseek.api_style, "chat_completions")
+
+    def test_gateway_timeout_is_configurable_and_validated(self):
+        calls = []
+
+        def factory(**kwargs):
+            calls.append(kwargs)
+            return object()
+
+        environment = {
+            "CORNELL_API_KEY": "cornell-secret",
+            "CORNELL_API_BASE_URL": "https://gateway.example/v1",
+            "LLM_REQUEST_TIMEOUT_SECONDS": "725.5",
+        }
+        with patch.dict("os.environ", environment, clear=True):
+            screening.configure_runtime("chatgpt", Path("/missing"), factory)
+        self.assertEqual(calls[0]["timeout"], 725.5)
+        self.assertEqual(calls[0]["max_retries"], 0)
+
+        for invalid in ("", "zero", "0", "-1", "nan", "inf"):
+            with self.subTest(invalid=invalid), patch.dict(
+                "os.environ",
+                {**environment, "LLM_REQUEST_TIMEOUT_SECONDS": invalid},
+                clear=True,
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    "LLM_REQUEST_TIMEOUT_SECONDS",
+                ):
+                    screening.configure_runtime(
+                        "chatgpt",
+                        Path("/missing"),
+                        factory,
+                    )
 
     def test_cornell_gateway_credentials_are_required_for_both_tracks(self):
         with patch.dict("os.environ", {}, clear=True):
@@ -1065,12 +2905,13 @@ class DualScreeningTests(unittest.TestCase):
         self.assertTrue(screening.is_poolable(complete, moderate))
         self.assertTrue(screening.needs_full_text(complete, fair))
         self.assertFalse(screening.is_poolable(complete, fair))
-        self.assertTrue(screening.needs_full_text(incomplete, moderate))
+        self.assertFalse(screening.needs_full_text(incomplete, moderate))
+        self.assertTrue(screening.is_poolable(incomplete, moderate))
 
         missing_comparison = screening._normalise_extraction(extraction())
         missing_comparison["comparison_type"] = None
-        self.assertTrue(screening.needs_full_text(missing_comparison, moderate))
-        self.assertFalse(screening.is_poolable(missing_comparison, moderate))
+        self.assertFalse(screening.needs_full_text(missing_comparison, moderate))
+        self.assertTrue(screening.is_poolable(missing_comparison, moderate))
 
     def test_wald_ci_from_p_completes_key_evidence(self):
         raw = extraction()
@@ -1113,6 +2954,160 @@ class DualScreeningTests(unittest.TestCase):
         ):
             screening._number_or_none(0, "p_value")
 
+    def test_p_value_wrappers_preserve_reported_form_and_bound_semantics(self):
+        for reported, expected, exact in (
+            ("P = 0.03", 0.03, True),
+            ("p<0.01", 0.01, False),
+            ("P(trend) ≤ 0.05", 0.05, False),
+            ("P less than .05", 0.05, False),
+            ("P-value ≥ 0.20", 0.20, False),
+        ):
+            with self.subTest(reported=reported):
+                raw = extraction()
+                raw["p_value"] = reported
+                raw["evidence"]["p_value"] = evidence_entry(
+                    f"The reported result was {reported}."
+                )
+                normalized = screening._normalise_extraction(raw)
+
+                self.assertEqual(normalized["p_value"], expected)
+                self.assertEqual(normalized["p_value_reported_as"], reported)
+                self.assertIs(normalized["p_value_is_exact"], exact)
+
+    def test_unparseable_qualitative_p_value_becomes_missing_not_invalid(self):
+        self.assertIsNone(
+            screening._number_or_none("P reported only as highly significant", "p_value")
+        )
+        self.assertIsNone(
+            screening._number_or_none("P reported as 5%", "p_value")
+        )
+        raw = extraction()
+        raw["ci_lower"] = None
+        raw["ci_upper"] = None
+        raw["p_value"] = "significance could not be estimated from the abstract"
+        raw["evidence"]["confidence_interval"] = None
+        raw["evidence"]["p_value"] = evidence_entry(
+            "Statistical significance could not be estimated from the abstract."
+        )
+
+        normalized = screening._normalise_extraction(raw)
+
+        self.assertIsNone(normalized["p_value"])
+        self.assertEqual(
+            normalized["p_value_reported_as"],
+            "significance could not be estimated from the abstract",
+        )
+        self.assertFalse(normalized["p_value_is_exact"])
+        self.assertIn("ci_lower", screening.missing_key_fields(normalized))
+
+    def test_reported_trend_p_without_excerpt_cannot_drive_wald_ci(self):
+        raw = extraction()
+        raw["ci_lower"] = None
+        raw["ci_upper"] = None
+        raw["p_value"] = "P(trend) = 0.03"
+        raw["evidence"]["confidence_interval"] = None
+        raw["evidence"]["p_value"] = None
+
+        normalized = screening._normalise_extraction(raw)
+
+        self.assertEqual(normalized["p_value"], 0.03)
+        self.assertFalse(normalized["p_value_is_exact"])
+        self.assertIsNone(normalized["ci_lower"])
+        self.assertIsNone(normalized["ci_upper"])
+
+    def test_special_bound_and_qualitative_p_reports_cannot_drive_wald_ci(self):
+        special_reports = (
+            "P for linear trend = 0.03",
+            "P linear trend = 0.03",
+            "P-value for trend = 0.03",
+            "P for nonlinearity = 0.03",
+            "P for curvature = 0.03",
+            "likelihood-ratio-test p = 0.03",
+            "log-rank p = 0.03",
+            "joint-test p = 0.03",
+            "ANOVA P = 0.03",
+            "chi-square test P = 0.03",
+            "LRT P = 0.03",
+            "P for homogeneity = 0.03",
+        )
+        for reported in special_reports:
+            with self.subTest(reported=reported):
+                raw = extraction()
+                raw["ci_lower"] = None
+                raw["ci_upper"] = None
+                raw["p_value"] = reported
+                raw["evidence"]["confidence_interval"] = None
+                raw["evidence"]["p_value"] = None
+
+                normalized = screening._normalise_extraction(raw)
+
+                self.assertEqual(normalized["p_value"], 0.03)
+                self.assertEqual(normalized["p_value_reported_as"], reported)
+                self.assertFalse(normalized["p_value_is_exact"])
+                self.assertIsNone(normalized["ci_lower"])
+                self.assertIsNone(normalized["ci_upper"])
+
+        for reported in (
+            "P under 0.05",
+            "P over 0.05",
+            "P not exceeding 0.05",
+            "P did not exceed 0.05",
+            "P does not exceed 0.05",
+            "P approximately 0.05",
+            "P about 0.05",
+            "P ≈ 0.05",
+        ):
+            with self.subTest(reported=reported):
+                raw = extraction()
+                raw["ci_lower"] = None
+                raw["ci_upper"] = None
+                raw["p_value"] = reported
+                raw["evidence"]["confidence_interval"] = None
+                raw["evidence"]["p_value"] = None
+                normalized = screening._normalise_extraction(raw)
+                self.assertEqual(normalized["p_value"], 0.05)
+                self.assertFalse(normalized["p_value_is_exact"])
+                self.assertIsNone(normalized["ci_lower"])
+
+        qualitative = extraction()
+        qualitative["p_value"] = "not statistically significant at 0.05"
+        normalized = screening._normalise_extraction(qualitative)
+        self.assertIsNotNone(normalized["p_value"])
+        self.assertEqual(
+            normalized["p_value_reported_as"],
+            "not statistically significant at 0.05",
+        )
+        self.assertEqual(normalized["p_value_method"], screening.WALD_P_VALUE_METHOD)
+
+        for reported in (
+            "P unavailable for the endpoint; subgroup category 0.5",
+            "P was not reported for the endpoint; category 0.5",
+        ):
+            with self.subTest(reported=reported):
+                raw = extraction()
+                raw["p_value"] = reported
+                normalized = screening._normalise_extraction(raw)
+                self.assertIsNotNone(normalized["p_value"])
+                self.assertEqual(normalized["p_value_reported_as"], reported)
+                self.assertFalse(normalized["p_value_is_exact"])
+                self.assertEqual(normalized["p_value_method"], screening.WALD_P_VALUE_METHOD)
+
+    def test_exact_p_is_not_bounded_by_unrelated_comparison_prose(self):
+        raw = extraction()
+        raw["ci_lower"] = None
+        raw["ci_upper"] = None
+        raw["p_value"] = "P = 0.03"
+        raw["evidence"]["confidence_interval"] = None
+        raw["evidence"]["p_value"] = evidence_entry(
+            "Participants were older than 50 years and above the median; P = 0.03."
+        )
+
+        normalized = screening._normalise_extraction(raw)
+
+        self.assertTrue(normalized["p_value_is_exact"])
+        self.assertIsNotNone(normalized["ci_lower"])
+        self.assertIsNotNone(normalized["ci_upper"])
+
     def test_wald_ci_is_not_inverted_from_a_p_value_lower_bound(self):
         raw = extraction()
         raw["ci_lower"] = None
@@ -1145,6 +3140,10 @@ class DualScreeningTests(unittest.TestCase):
         extraction_record["p_value"] = 0
         moderate = screening._strict_jbi(jbi_answers(yes=6))
 
+        self.assertEqual(screening.invalid_key_fields(extraction_record), [])
+        self.assertTrue(screening.is_poolable(extraction_record, moderate))
+        extraction_record["ci_lower"] = None
+        extraction_record["ci_upper"] = None
         self.assertEqual(screening.invalid_key_fields(extraction_record), ["p_value"])
         self.assertTrue(screening.needs_full_text(extraction_record, moderate))
         self.assertFalse(screening.is_poolable(extraction_record, moderate))
@@ -1177,7 +3176,7 @@ class DualScreeningTests(unittest.TestCase):
             "ELIGIBLE_NOT_POOLABLE",
         )
 
-    def test_unclear_comparison_direction_is_missing_and_triggers_full_text(self):
+    def test_unclear_comparison_direction_is_imputed_without_triggering_full_text(self):
         unclear = extraction()
         unclear["comparison_type"] = "unclear"
         unclear["evidence"]["comparison"] = evidence_entry(
@@ -1186,9 +3185,10 @@ class DualScreeningTests(unittest.TestCase):
         normalized = screening._normalise_extraction(unclear)
         moderate = screening._strict_jbi(jbi_answers(yes=6))
 
-        self.assertIsNone(normalized["comparison_type"])
-        self.assertIn("comparison_type", screening.missing_key_fields(normalized))
-        self.assertTrue(screening.needs_full_text(normalized, moderate))
+        self.assertEqual(normalized["comparison_type"], "Higher versus lower")
+        self.assertTrue(normalized["effect_direction_imputed"])
+        self.assertNotIn("comparison_type", screening.missing_key_fields(normalized))
+        self.assertFalse(screening.needs_full_text(normalized, moderate))
 
     def test_jbi_na_answers_cannot_inflate_quality(self):
         answers = {f"q{index}": "NA" for index in range(1, 14)}
@@ -1323,10 +3323,8 @@ class DualScreeningTests(unittest.TestCase):
 
         normalized = screening._normalise_extraction(raw, source_text="No numerical sample statement.")
 
-        self.assertGreater(normalized["p_value"], 0)
-        self.assertEqual(
-            normalized["p_value_method"], screening.WALD_P_VALUE_METHOD
-        )
+        self.assertIsNotNone(normalized["p_value"])
+        self.assertEqual(normalized["p_value_method"], screening.WALD_P_VALUE_METHOD)
         self.assertEqual(normalized["total_n"], 398)
         self.assertEqual(normalized["cases"], 133)
         self.assertIsNone(normalized["evidence"]["sample_size"])
@@ -1359,6 +3357,27 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(result["eligibility"], "EXCLUDE")
         self.assertEqual(result["exclusion_code"], "S2-NO-TARGET-ESTIMATE")
         self.assertIsNone(result["extraction"])
+
+    def test_model_exclusion_with_extraction_or_jbi_fails_closed(self):
+        candidates = candidate()
+        expected = screening.expected_contexts(candidates)
+        for field, value, omit in (
+            ("extraction", extraction(), False),
+            ("jbi", jbi_answers(yes=6), False),
+            ("extraction", None, True),
+            ("jbi", None, True),
+        ):
+            with self.subTest(field=field, omit=omit):
+                payload = second_exclude_payload("123")
+                if omit:
+                    del payload["results"][0][field]
+                else:
+                    payload["results"][0][field] = value
+                with self.assertRaisesRegex(
+                    screening.ScreeningValidationError,
+                    rf"must have null {field}",
+                ):
+                    screening.validate_second(payload, expected)
 
     def test_gender_ethnicity_and_field_specific_evidence_are_saved(self):
         normalized = screening._normalise_extraction(extraction())
@@ -1852,14 +3871,14 @@ class DualScreeningTests(unittest.TestCase):
                 for stage in ("first_screen", "second_screen", "full_text_review")
             }
             cases = (
-                ("first_screen", lambda packet: packet.update(track="deepseek"), "track"),
-                ("first_screen", lambda packet: packet.update(model="substituted-model"), "model"),
-                ("first_screen", lambda packet: packet.update(protocol_version=0), "protocol_version"),
-                ("first_screen", lambda packet: packet.update(input_digest="0" * 64), "candidates.json"),
+                ("first_screen", lambda packet: packet.update(track="deepseek"), "integrity seal"),
+                ("first_screen", lambda packet: packet.update(model="substituted-model"), "integrity seal"),
+                ("first_screen", lambda packet: packet.update(protocol_version=0), "integrity seal"),
+                ("first_screen", lambda packet: packet.update(input_digest="0" * 64), "integrity seal"),
                 (
                     "second_screen",
                     lambda packet: packet.update(source_first_input_digest="0" * 64),
-                    "current first-screen digest",
+                    "integrity seal",
                 ),
                 (
                     "second_screen",
@@ -1871,17 +3890,22 @@ class DualScreeningTests(unittest.TestCase):
                             }
                         ]
                     ),
-                    "context lineage mismatch",
+                    "integrity seal",
                 ),
                 (
                     "full_text_review",
                     lambda packet: packet.update(source_second_model="substituted-model"),
-                    "current second-screen model",
+                    "integrity seal",
+                ),
+                (
+                    "full_text_review",
+                    lambda packet: packet.update(model="gpt-5.6-sol"),
+                    "integrity seal",
                 ),
                 (
                     "full_text_review",
                     lambda packet: packet.update(input_digest="0" * 64),
-                    "source lineage",
+                    "integrity seal",
                 ),
             )
             for stage, mutate, error in cases:
@@ -2227,17 +4251,7 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_second_screen_uses_the_same_defer_then_revisit_contract(self):
         candidates = candidate_with_pmids("123", "124", "125")
-        first_packet = {
-            "model": screening.CHATGPT_FIRST_MODEL,
-            "input_digest": "a" * 64,
-            "results": [
-                {
-                    "context_id": f"{pmid}|Tomato|Prostate cancer",
-                    "decision": "PASS",
-                }
-                for pmid in ("123", "124", "125")
-            ],
-        }
+        first_packet = completed_first_packet(candidates)
         fake_api = FakeResponses(
             [
                 OSError("Connection error"),
@@ -2277,21 +4291,13 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_smaller_resume_batches_resolve_older_grouped_problem_records(self):
         candidates = candidate_with_pmids("123", "124")
-        first_packet = {
-            "model": screening.CHATGPT_FIRST_MODEL,
-            "input_digest": "a" * 64,
-            "results": [
-                {
-                    "context_id": f"{pmid}|Tomato|Prostate cancer",
-                    "decision": "PASS",
-                }
-                for pmid in ("123", "124")
-            ],
-        }
+        first_packet = completed_first_packet(candidates)
         failing_runtime = screening.TrackRuntime(
             "chatgpt",
             SimpleNamespace(
-                responses=FakeResponses([{"results": []} for _ in range(4)])
+                # Each grouped failure bisects to a singleton, which receives
+                # one feedback-bearing correction before the unit is deferred.
+                responses=FakeResponses([{"results": []} for _ in range(6)])
             ),
             screening.CHATGPT_FIRST_MODEL,
             screening.CHATGPT_SECOND_MODEL,
@@ -2332,6 +4338,2818 @@ class DualScreeningTests(unittest.TestCase):
         self.assertEqual(
             [item["event"] for item in ledger["events"]],
             ["deferred", "deferred", "resolved"],
+        )
+
+    def test_first_screen_concurrency_configuration_is_bounded_and_validated(self):
+        with patch.dict(screening.os.environ, {}, clear=True):
+            self.assertEqual(
+                screening._first_screen_concurrency(),
+                screening.DEFAULT_FIRST_SCREEN_CONCURRENCY,
+            )
+        for raw, expected in (
+            ("1", 1),
+            ("2", 2),
+            ("3", 3),
+            ("4", 4),
+            ("5", 5),
+            ("6", 6),
+            ("7", 7),
+            ("8", 8),
+            (" 2 ", 2),
+        ):
+            with self.subTest(raw=raw), patch.dict(
+                screening.os.environ,
+                {"FIRST_SCREEN_CONCURRENCY": raw},
+                clear=False,
+            ):
+                self.assertEqual(screening._first_screen_concurrency(), expected)
+        for raw in ("", "0", "-1", "9", "2.0", "many"):
+            with self.subTest(raw=raw), patch.dict(
+                screening.os.environ,
+                {"FIRST_SCREEN_CONCURRENCY": raw},
+                clear=False,
+            ), self.assertRaisesRegex(ValueError, "between 1 and 8"):
+                screening._first_screen_concurrency()
+        with self.assertRaisesRegex(ValueError, "between 1 and 8"):
+            screening._first_screen_concurrency(True)
+
+    def test_concurrent_first_screen_preserves_exact_batch20_prompts_and_serializes_writes(self):
+        candidates = candidate_with_pmids(
+            *(str(value) for value in range(1000, 1040))
+        )
+
+        def runtime_for(api):
+            return screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+
+        sequential_api = PromptAwareConcurrentResponses()
+        concurrent_api = PromptAwareConcurrentResponses(barrier_parties=2)
+        original_save = screening.save_json
+        write_guard = threading.Lock()
+        active_writes = 0
+        max_active_writes = 0
+
+        def observed_save(path, data):
+            nonlocal active_writes, max_active_writes
+            with write_guard:
+                active_writes += 1
+                max_active_writes = max(max_active_writes, active_writes)
+            try:
+                time.sleep(0.002)
+                return original_save(path, data)
+            finally:
+                with write_guard:
+                    active_writes -= 1
+
+        with tempfile.TemporaryDirectory() as first_temporary, tempfile.TemporaryDirectory() as second_temporary:
+            with (
+                patch.object(
+                    screening,
+                    "utc_now",
+                    return_value="2026-09-03T00:00:00-04:00",
+                ),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                sequential = screening.run_first_track(
+                    Path(first_temporary),
+                    candidates,
+                    runtime_for(sequential_api),
+                    batch_size=20,
+                    concurrency=1,
+                )
+            with (
+                patch.object(screening, "save_json", side_effect=observed_save),
+                patch.object(
+                    screening,
+                    "utc_now",
+                    return_value="2026-09-03T00:00:00-04:00",
+                ),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                concurrent = screening.run_first_track(
+                    Path(second_temporary),
+                    candidates,
+                    runtime_for(concurrent_api),
+                    batch_size=20,
+                    concurrency=2,
+                )
+            temporary_files = list(Path(second_temporary).rglob("*.tmp"))
+
+        self.assertEqual(concurrent_api.max_active, 2)
+        self.assertEqual(len(concurrent_api.calls), 2)
+        self.assertEqual(
+            sorted(len(values) for values in concurrent_api.contexts_by_call),
+            [20, 20],
+        )
+        sequential_prompts = {
+            tuple(contexts): call["input"]
+            for contexts, call in zip(
+                sequential_api.contexts_by_call,
+                sequential_api.calls,
+            )
+        }
+        concurrent_prompts = {
+            tuple(contexts): call["input"]
+            for contexts, call in zip(
+                concurrent_api.contexts_by_call,
+                concurrent_api.calls,
+            )
+        }
+        self.assertEqual(concurrent_prompts, sequential_prompts)
+        self.assertEqual(concurrent, sequential)
+        self.assertEqual(concurrent["usage"]["calls"], 2)
+        self.assertEqual(concurrent["usage"]["input_tokens"], 20)
+        self.assertEqual(concurrent["usage"]["output_tokens"], 10)
+        self.assertEqual(max_active_writes, 1)
+        self.assertEqual(temporary_files, [])
+
+    def test_w4_reverse_completion_keeps_ordered_commits_exact_accounting_and_one_temp_writer(self):
+        candidates = candidate_with_pmids(
+            *(str(value) for value in range(2000, 2080))
+        )
+        for article in candidates["articles"]:
+            article["candidate_contexts"][0]["exposure"] = (
+                f"Exposure {article['pmid']}"
+            )
+        first_context_ids = [
+            f"{pmid}|Exposure {pmid}|Prostate cancer"
+            for pmid in ("2000", "2020", "2040", "2060")
+        ]
+        delays = {
+            first_context_ids[0]: 0.06,
+            first_context_ids[1]: 0.04,
+            first_context_ids[2]: 0.02,
+            first_context_ids[3]: 0.0,
+        }
+        sequential_api = PromptAwareConcurrentResponses()
+        concurrent_api = PromptAwareConcurrentResponses(
+            barrier_parties=4,
+            completion_delays=delays,
+        )
+
+        def runtime_for(api):
+            return screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+
+        original_save = screening.save_json
+        original_writer = screening._write_screening_result_shard
+        write_guard = threading.Lock()
+        active_writes = 0
+        max_active_writes = 0
+        shard_commit_order = []
+
+        def observed_save(path, data):
+            nonlocal active_writes, max_active_writes
+            with write_guard:
+                active_writes += 1
+                max_active_writes = max(max_active_writes, active_writes)
+            try:
+                time.sleep(0.01)
+                return original_save(path, data)
+            finally:
+                with write_guard:
+                    active_writes -= 1
+
+        def observed_shard_writer(*args, **kwargs):
+            shard_commit_order.append(kwargs["results"][0]["context_id"])
+            return original_writer(*args, **kwargs)
+
+        fixed_time = "2026-09-03T00:00:00-04:00"
+        with tempfile.TemporaryDirectory() as serial_temporary, tempfile.TemporaryDirectory() as concurrent_temporary:
+            with (
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                serial_packet = screening.run_first_track(
+                    Path(serial_temporary),
+                    candidates,
+                    runtime_for(sequential_api),
+                    batch_size=20,
+                    concurrency=1,
+                )
+            with (
+                patch.object(screening, "save_json", side_effect=observed_save),
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=observed_shard_writer,
+                ),
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                concurrent_packet = screening.run_first_track(
+                    Path(concurrent_temporary),
+                    candidates,
+                    runtime_for(concurrent_api),
+                    batch_size=20,
+                    concurrency=4,
+                )
+            temporary_files = list(Path(concurrent_temporary).rglob("*.tmp"))
+
+        self.assertEqual(concurrent_api.max_active, 4)
+        self.assertEqual(
+            [values[0] for values in concurrent_api.completed_contexts_by_call],
+            list(reversed(first_context_ids)),
+        )
+        self.assertEqual(shard_commit_order, first_context_ids)
+        self.assertTrue(
+            all(len(contexts) == 20 for contexts in concurrent_api.contexts_by_call)
+        )
+        serial_prompts = {
+            tuple(contexts): call["input"]
+            for contexts, call in zip(
+                sequential_api.contexts_by_call,
+                sequential_api.calls,
+            )
+        }
+        concurrent_prompts = {
+            tuple(contexts): call["input"]
+            for contexts, call in zip(
+                concurrent_api.contexts_by_call,
+                concurrent_api.calls,
+            )
+        }
+        self.assertEqual(concurrent_prompts, serial_prompts)
+        self.assertEqual(concurrent_packet, serial_packet)
+        self.assertEqual(
+            json.dumps(concurrent_packet, ensure_ascii=False, indent=2),
+            json.dumps(serial_packet, ensure_ascii=False, indent=2),
+        )
+        self.assertEqual(concurrent_packet["usage"]["calls"], 4)
+        self.assertEqual(concurrent_packet["usage"]["input_tokens"], 40)
+        self.assertEqual(concurrent_packet["usage"]["output_tokens"], 20)
+        self.assertEqual(max_active_writes, 1)
+        self.assertEqual(temporary_files, [])
+
+    def test_w8_reverse_completion_preserves_prompt_bytes_accounting_and_temp_safety(self):
+        candidates = candidate_with_pmids(
+            *(str(value) for value in range(8000, 8160))
+        )
+        for article in candidates["articles"]:
+            article["candidate_contexts"][0]["exposure"] = (
+                f"Exposure {article['pmid']}"
+            )
+        first_context_ids = [
+            f"{pmid}|Exposure {pmid}|Prostate cancer"
+            for pmid in ("8000", "8020", "8040", "8060", "8080", "8100", "8120", "8140")
+        ]
+        delays = {
+            context_id: (len(first_context_ids) - index - 1) * 0.025
+            for index, context_id in enumerate(first_context_ids)
+        }
+        sequential_api = PromptAwareConcurrentResponses()
+        concurrent_api = PromptAwareConcurrentResponses(
+            barrier_parties=8,
+            completion_delays=delays,
+        )
+
+        def runtime_for(api):
+            return screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+
+        original_save = screening.save_json
+        original_writer = screening._write_screening_result_shard
+        write_guard = threading.Lock()
+        active_writes = 0
+        max_active_writes = 0
+        shard_commit_order = []
+
+        def observed_save(path, data):
+            nonlocal active_writes, max_active_writes
+            with write_guard:
+                active_writes += 1
+                max_active_writes = max(max_active_writes, active_writes)
+            try:
+                time.sleep(0.005)
+                return original_save(path, data)
+            finally:
+                with write_guard:
+                    active_writes -= 1
+
+        def observed_shard_writer(*args, **kwargs):
+            shard_commit_order.append(kwargs["results"][0]["context_id"])
+            return original_writer(*args, **kwargs)
+
+        fixed_time = "2026-09-03T00:00:00-04:00"
+        with tempfile.TemporaryDirectory() as serial_temporary, tempfile.TemporaryDirectory() as concurrent_temporary:
+            with (
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                serial_packet = screening.run_first_track(
+                    Path(serial_temporary),
+                    candidates,
+                    runtime_for(sequential_api),
+                    batch_size=20,
+                    concurrency=1,
+                )
+            with (
+                patch.object(screening, "save_json", side_effect=observed_save),
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=observed_shard_writer,
+                ),
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                concurrent_packet = screening.run_first_track(
+                    Path(concurrent_temporary),
+                    candidates,
+                    runtime_for(concurrent_api),
+                    batch_size=20,
+                    concurrency=8,
+                )
+            temporary_files = list(Path(concurrent_temporary).rglob("*.tmp"))
+
+        self.assertEqual(concurrent_api.max_active, 8)
+        self.assertEqual(
+            [values[0] for values in concurrent_api.completed_contexts_by_call],
+            list(reversed(first_context_ids)),
+        )
+        self.assertEqual(shard_commit_order, first_context_ids)
+        self.assertTrue(
+            all(len(contexts) == 20 for contexts in concurrent_api.contexts_by_call)
+        )
+        serial_prompts = {
+            tuple(contexts): call["input"].encode("utf-8")
+            for contexts, call in zip(
+                sequential_api.contexts_by_call,
+                sequential_api.calls,
+            )
+        }
+        concurrent_prompts = {
+            tuple(contexts): call["input"].encode("utf-8")
+            for contexts, call in zip(
+                concurrent_api.contexts_by_call,
+                concurrent_api.calls,
+            )
+        }
+        self.assertEqual(concurrent_prompts, serial_prompts)
+        self.assertEqual(concurrent_packet, serial_packet)
+        self.assertEqual(
+            json.dumps(concurrent_packet, ensure_ascii=False, indent=2).encode(),
+            json.dumps(serial_packet, ensure_ascii=False, indent=2).encode(),
+        )
+        self.assertEqual(concurrent_packet["usage"]["calls"], 8)
+        self.assertEqual(concurrent_packet["usage"]["input_tokens"], 80)
+        self.assertEqual(concurrent_packet["usage"]["output_tokens"], 40)
+        self.assertEqual(max_active_writes, 1)
+        self.assertEqual(temporary_files, [])
+
+    def test_w4_validation_repair_counts_each_response_once(self):
+        candidates = candidate_with_pmids("4000", "4001", "4002", "4003")
+        for article in candidates["articles"]:
+            article["candidate_contexts"][0]["exposure"] = (
+                f"Exposure {article['pmid']}"
+            )
+        repaired_context = "4000|Exposure 4000|Prostate cancer"
+        api = PromptAwareConcurrentResponses(
+            barrier_parties=4,
+            invalid_first_contexts={repaired_context},
+        )
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ):
+            packet = screening.run_first_track(
+                Path(temporary),
+                candidates,
+                runtime,
+                batch_size=1,
+                concurrency=4,
+            )
+
+        self.assertEqual(api.max_active, 4)
+        self.assertEqual(len(api.calls), 5)
+        self.assertEqual(api.attempts_by_first_context[repaired_context], 2)
+        self.assertTrue(
+            all(
+                api.attempts_by_first_context[
+                    f"{pmid}|Exposure {pmid}|Prostate cancer"
+                ]
+                == 1
+                for pmid in ("4001", "4002", "4003")
+            )
+        )
+        self.assertEqual(packet["usage"]["calls"], 5)
+        self.assertEqual(packet["usage"]["input_tokens"], 50)
+        self.assertEqual(packet["usage"]["output_tokens"], 25)
+        self.assertEqual(
+            packet["usage"]["by_exposure"]["Exposure 4000"]["calls"],
+            2,
+        )
+        for pmid in ("4001", "4002", "4003"):
+            self.assertEqual(
+                packet["usage"]["by_exposure"][f"Exposure {pmid}"]["calls"],
+                1,
+            )
+        self.assertEqual(
+            list(packet["usage"]["by_exposure"]),
+            sorted(packet["usage"]["by_exposure"], key=str.casefold),
+        )
+        self.assertEqual(len(packet["results"]), 4)
+
+    def test_concurrent_interruption_drains_started_result_and_resume_does_not_recall_it(self):
+        candidates = candidate_with_pmids("123", "124", "125")
+        interrupted_api = PromptAwareConcurrentResponses(barrier_parties=2)
+        interrupted_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=interrupted_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        original_writer = screening._write_screening_result_shard
+        writer_calls = 0
+
+        def write_then_interrupt(*args, **kwargs):
+            nonlocal writer_calls
+            writer_calls += 1
+            durable = original_writer(*args, **kwargs)
+            if writer_calls == 1:
+                raise KeyboardInterrupt("interrupt after first concurrent shard seal")
+            return durable
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=write_then_interrupt,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "concurrent shard seal"),
+            ):
+                screening.run_first_track(
+                    output,
+                    candidates,
+                    interrupted_runtime,
+                    batch_size=1,
+                    concurrency=2,
+                )
+
+            state = json.loads(
+                (output / "chatgpt_first_screen_progress.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            shards = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "first"
+                ).rglob("shard_*.json")
+            )
+            self.assertEqual(interrupted_api.max_active, 2)
+            self.assertEqual(len(interrupted_api.calls), 2)
+            self.assertEqual(state["usage"]["calls"], 2)
+            self.assertEqual(state["completed_contexts"], 2)
+            self.assertEqual(len(shards), 2)
+
+            resumed_api = PromptAwareConcurrentResponses()
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_first_track(
+                    output,
+                    candidates,
+                    resumed_runtime,
+                    batch_size=1,
+                    concurrency=2,
+                )
+
+        self.assertEqual(
+            resumed_api.contexts_by_call,
+            [["125|Tomato|Prostate cancer"]],
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+        self.assertEqual(len(packet["results"]), 3)
+
+    def test_w4_multiple_fatals_are_isolated_and_all_started_results_resume_without_recall(self):
+        candidates = candidate_with_pmids("3000", "3001", "3002", "3003", "3004")
+        interrupted_api = PromptAwareConcurrentResponses(barrier_parties=4)
+        interrupted_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=interrupted_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        original_writer = screening._write_screening_result_shard
+        writer_attempts = Counter()
+        fatal_contexts = {
+            "3000|Tomato|Prostate cancer": KeyboardInterrupt(
+                "primary W4 coordinator interruption"
+            ),
+            "3001|Tomato|Prostate cancer": RuntimeError(
+                "secondary W4 commit failure"
+            ),
+            "3002|Tomato|Prostate cancer": RuntimeError(
+                "third W4 commit failure"
+            ),
+        }
+
+        def write_then_fail_once(*args, **kwargs):
+            context_id = kwargs["results"][0]["context_id"]
+            writer_attempts[context_id] += 1
+            durable = original_writer(*args, **kwargs)
+            if writer_attempts[context_id] == 1 and context_id in fatal_contexts:
+                raise fatal_contexts[context_id]
+            return durable
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=write_then_fail_once,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(
+                    KeyboardInterrupt,
+                    "primary W4 coordinator interruption",
+                ),
+            ):
+                screening.run_first_track(
+                    output,
+                    candidates,
+                    interrupted_runtime,
+                    batch_size=1,
+                    concurrency=4,
+                )
+
+            state = json.loads(
+                (output / "chatgpt_first_screen_progress.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            shards = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "first"
+                ).rglob("shard_*.json")
+            )
+            self.assertEqual(interrupted_api.max_active, 4)
+            self.assertEqual(len(interrupted_api.calls), 4)
+            self.assertEqual(state["usage"]["calls"], 4)
+            self.assertEqual(state["completed_contexts"], 4)
+            self.assertEqual(len(shards), 4)
+            for context_id in fatal_contexts:
+                self.assertEqual(writer_attempts[context_id], 2)
+            self.assertEqual(
+                writer_attempts["3003|Tomato|Prostate cancer"],
+                1,
+            )
+
+            resumed_api = PromptAwareConcurrentResponses()
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_first_track(
+                    output,
+                    candidates,
+                    resumed_runtime,
+                    batch_size=1,
+                    concurrency=4,
+                )
+
+        self.assertEqual(
+            resumed_api.contexts_by_call,
+            [["3004|Tomato|Prostate cancer"]],
+        )
+        self.assertEqual(packet["usage"]["calls"], 5)
+        self.assertEqual(packet["usage"]["input_tokens"], 50)
+        self.assertEqual(len(packet["results"]), 5)
+
+    def test_w8_multiple_fatals_drain_all_started_and_resume_only_untouched_work(self):
+        pmids = tuple(str(value) for value in range(8200, 8209))
+        candidates = candidate_with_pmids(*pmids)
+        interrupted_api = PromptAwareConcurrentResponses(barrier_parties=8)
+        interrupted_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=interrupted_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        original_writer = screening._write_screening_result_shard
+        writer_attempts = Counter()
+        started_contexts = [
+            f"{pmid}|Tomato|Prostate cancer" for pmid in pmids[:8]
+        ]
+        fatal_contexts = {
+            started_contexts[0]: KeyboardInterrupt(
+                "primary W8 coordinator interruption"
+            ),
+            started_contexts[1]: RuntimeError("secondary W8 commit failure 1"),
+            started_contexts[2]: ValueError("secondary W8 commit failure 2"),
+            started_contexts[3]: SystemExit("secondary W8 commit failure 3"),
+            started_contexts[4]: RuntimeError("secondary W8 commit failure 4"),
+            started_contexts[5]: ValueError("secondary W8 commit failure 5"),
+            started_contexts[6]: SystemExit("secondary W8 commit failure 6"),
+            started_contexts[7]: RuntimeError("secondary W8 commit failure 7"),
+        }
+
+        def write_then_fail_once(*args, **kwargs):
+            context_id = kwargs["results"][0]["context_id"]
+            writer_attempts[context_id] += 1
+            durable = original_writer(*args, **kwargs)
+            if writer_attempts[context_id] == 1:
+                raise fatal_contexts[context_id]
+            return durable
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=write_then_fail_once,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(
+                    KeyboardInterrupt,
+                    "primary W8 coordinator interruption",
+                ),
+            ):
+                screening.run_first_track(
+                    output,
+                    candidates,
+                    interrupted_runtime,
+                    batch_size=1,
+                    concurrency=8,
+                )
+
+            state = json.loads(
+                (output / "chatgpt_first_screen_progress.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            shards = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "first"
+                ).rglob("shard_*.json")
+            )
+            self.assertEqual(interrupted_api.max_active, 8)
+            self.assertEqual(len(interrupted_api.calls), 8)
+            self.assertEqual(state["usage"]["calls"], 8)
+            self.assertEqual(state["completed_contexts"], 8)
+            self.assertEqual(len(shards), 8)
+            self.assertEqual(set(writer_attempts), set(started_contexts))
+            self.assertTrue(
+                all(writer_attempts[context_id] == 2 for context_id in started_contexts)
+            )
+            self.assertEqual(list(output.rglob("*.tmp")), [])
+
+            resumed_api = PromptAwareConcurrentResponses()
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_first_track(
+                    output,
+                    candidates,
+                    resumed_runtime,
+                    batch_size=1,
+                    concurrency=8,
+                )
+
+        self.assertEqual(
+            resumed_api.contexts_by_call,
+            [[f"{pmids[8]}|Tomato|Prostate cancer"]],
+        )
+        self.assertEqual(packet["usage"]["calls"], 9)
+        self.assertEqual(packet["usage"]["input_tokens"], 90)
+        self.assertEqual(packet["usage"]["output_tokens"], 45)
+        self.assertEqual(len(packet["results"]), 9)
+
+    def test_concurrent_circuit_stops_dispatch_and_audits_started_failure(self):
+        units = list(range(5000))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = []
+        attempt_lock = threading.Lock()
+        deferred = {}
+
+        def process(unit):
+            with attempt_lock:
+                attempts.append(unit)
+            raise screening.ScreeningGatewayError("global gateway outage")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch("builtins.print"), self.assertRaisesRegex(
+                screening.UnresolvedScreeningProblems,
+                "3 consecutive recoverable",
+            ):
+                screening._run_units_with_problem_deferral(
+                    output,
+                    runtime,
+                    "first",
+                    units,
+                    process,
+                    lambda unit: [f"{unit}|Exposure|Disease"],
+                    lambda unit: f"unit {unit}",
+                    deferred,
+                    lambda: None,
+                    max_workers=2,
+                    state_lock=threading.RLock(),
+                )
+            ledger = json.loads(
+                (output / "screening_problem_ledger.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+        self.assertEqual(set(attempts), {0, 1, 2, 3})
+        self.assertEqual(len(attempts), 4)
+        self.assertFalse(set(attempts) & set(range(4, len(units))))
+        self.assertEqual(len(deferred), 4)
+        self.assertEqual(ledger["pending_count"], 4)
+        self.assertEqual(len(ledger["events"]), 4)
+
+    def test_w4_main_circuit_audits_six_started_units_and_dispatches_no_seventh(self):
+        units = list(range(5000))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = []
+        attempt_lock = threading.Lock()
+        deferred = {}
+
+        def process(unit):
+            with attempt_lock:
+                attempts.append(unit)
+            raise screening.ScreeningGatewayError("global gateway outage")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch("builtins.print"), self.assertRaisesRegex(
+                screening.UnresolvedScreeningProblems,
+                "3 consecutive recoverable",
+            ):
+                screening._run_units_with_problem_deferral(
+                    output,
+                    runtime,
+                    "first",
+                    units,
+                    process,
+                    lambda unit: [f"{unit}|Exposure|Disease"],
+                    lambda unit: f"unit {unit}",
+                    deferred,
+                    lambda: None,
+                    max_workers=4,
+                    state_lock=threading.RLock(),
+                )
+            ledger = json.loads(
+                (output / "screening_problem_ledger.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+
+        self.assertEqual(set(attempts), set(range(6)))
+        self.assertEqual(len(attempts), 6)
+        self.assertFalse(set(attempts) & set(range(6, len(units))))
+        self.assertEqual(len(deferred), 6)
+        self.assertEqual(ledger["pending_count"], 6)
+        self.assertEqual(len(ledger["events"]), 6)
+
+    def test_w8_main_circuit_audits_ten_started_units_and_dispatches_no_eleventh(self):
+        units = list(range(5000))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = []
+        attempt_lock = threading.Lock()
+        deferred = {}
+
+        def process(unit):
+            with attempt_lock:
+                attempts.append(unit)
+            raise screening.ScreeningGatewayError("global gateway outage")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch("builtins.print"), self.assertRaisesRegex(
+                screening.UnresolvedScreeningProblems,
+                "3 consecutive recoverable",
+            ):
+                screening._run_units_with_problem_deferral(
+                    output,
+                    runtime,
+                    "first",
+                    units,
+                    process,
+                    lambda unit: [f"{unit}|Exposure|Disease"],
+                    lambda unit: f"unit {unit}",
+                    deferred,
+                    lambda: None,
+                    max_workers=8,
+                    state_lock=threading.RLock(),
+                )
+            ledger = json.loads(
+                (output / "screening_problem_ledger.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+
+        expected_started = (
+            screening.MAX_CONSECUTIVE_RECOVERABLE_UNIT_FAILURES + (8 - 1)
+        )
+        self.assertEqual(expected_started, 10)
+        self.assertEqual(set(attempts), set(range(expected_started)))
+        self.assertEqual(len(attempts), expected_started)
+        self.assertFalse(
+            set(attempts) & set(range(expected_started, len(units)))
+        )
+        self.assertEqual(len(deferred), expected_started)
+        self.assertEqual(ledger["pending_count"], expected_started)
+        self.assertEqual(len(ledger["events"]), expected_started)
+
+    def test_w4_circuit_drain_isolates_fatal_and_classifies_every_started_unit(self):
+        units = list(range(100))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = Counter()
+        commits = Counter()
+        deferred = {}
+
+        def process(unit):
+            attempts[unit] += 1
+            if unit in {0, 1, 2, 5}:
+                raise screening.ScreeningGatewayError("gateway outage")
+            return unit
+
+        def commit(_unit, result):
+            commits[result] += 1
+            if result == 3 and commits[result] == 1:
+                raise RuntimeError("fatal while draining unit 3")
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_write_problem_event"
+        ), patch("builtins.print"), self.assertRaisesRegex(
+            RuntimeError,
+            "fatal while draining unit 3",
+        ):
+            screening._run_units_with_problem_deferral(
+                Path(temporary),
+                runtime,
+                "first",
+                units,
+                process,
+                lambda unit: [f"{unit}|Exposure|Disease"],
+                lambda unit: f"unit {unit}",
+                deferred,
+                lambda: None,
+                max_workers=4,
+                state_lock=threading.RLock(),
+                commit_unit=commit,
+            )
+
+        self.assertEqual(set(attempts), set(range(6)))
+        self.assertTrue(all(count == 1 for count in attempts.values()))
+        self.assertEqual(commits, Counter({3: 2, 4: 1}))
+        self.assertEqual(
+            {
+                record["context_ids"][0].split("|", 1)[0]
+                for record in deferred.values()
+            },
+            {"0", "1", "2", "5"},
+        )
+
+    def test_concurrent_deferred_retry_circuit_leaves_untouched_units_for_resume(self):
+        units = list(range(20))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = Counter()
+        attempt_lock = threading.Lock()
+
+        def process(unit):
+            with attempt_lock:
+                attempts[unit] += 1
+            if unit % 2 == 0:
+                raise screening.ScreeningGatewayError("intermittent outage")
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_write_problem_event"
+        ), patch("builtins.print"), self.assertRaisesRegex(
+            screening.UnresolvedScreeningProblems,
+            "3 consecutive deferred-retry",
+        ):
+            screening._run_units_with_problem_deferral(
+                Path(temporary),
+                runtime,
+                "first",
+                units,
+                process,
+                lambda unit: [f"{unit}|Exposure|Disease"],
+                lambda unit: f"unit {unit}",
+                {},
+                lambda: None,
+                max_workers=2,
+                state_lock=threading.RLock(),
+            )
+
+        self.assertEqual(sum(attempts.values()), len(units) + 4)
+        self.assertEqual(
+            {unit for unit, count in attempts.items() if count == 2},
+            {0, 2, 4, 6},
+        )
+        self.assertTrue(all(attempts[unit] == 1 for unit in range(8, 20, 2)))
+
+    def test_w4_retry_circuit_retries_six_deferred_units_and_leaves_rest_untouched(self):
+        units = list(range(20))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = Counter()
+        attempt_lock = threading.Lock()
+
+        def process(unit):
+            with attempt_lock:
+                attempts[unit] += 1
+            if unit % 2 == 0:
+                raise screening.ScreeningGatewayError("intermittent outage")
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_write_problem_event"
+        ), patch("builtins.print"), self.assertRaisesRegex(
+            screening.UnresolvedScreeningProblems,
+            "3 consecutive deferred-retry",
+        ):
+            screening._run_units_with_problem_deferral(
+                Path(temporary),
+                runtime,
+                "first",
+                units,
+                process,
+                lambda unit: [f"{unit}|Exposure|Disease"],
+                lambda unit: f"unit {unit}",
+                {},
+                lambda: None,
+                max_workers=4,
+                state_lock=threading.RLock(),
+            )
+
+        self.assertEqual(sum(attempts.values()), len(units) + 6)
+        self.assertEqual(
+            {unit for unit, count in attempts.items() if count == 2},
+            {0, 2, 4, 6, 8, 10},
+        )
+        self.assertTrue(all(attempts[unit] == 1 for unit in range(12, 20, 2)))
+
+    def test_w8_retry_circuit_retries_ten_units_and_leaves_later_work_untouched(self):
+        units = list(range(40))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = Counter()
+        attempt_lock = threading.Lock()
+
+        def process(unit):
+            with attempt_lock:
+                attempts[unit] += 1
+            if unit % 2 == 0:
+                raise screening.ScreeningGatewayError("intermittent outage")
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_write_problem_event"
+        ), patch("builtins.print"), self.assertRaisesRegex(
+            screening.UnresolvedScreeningProblems,
+            "3 consecutive deferred-retry",
+        ):
+            screening._run_units_with_problem_deferral(
+                Path(temporary),
+                runtime,
+                "first",
+                units,
+                process,
+                lambda unit: [f"{unit}|Exposure|Disease"],
+                lambda unit: f"unit {unit}",
+                {},
+                lambda: None,
+                max_workers=8,
+                state_lock=threading.RLock(),
+            )
+
+        expected_retried = (
+            screening.MAX_CONSECUTIVE_RECOVERABLE_UNIT_FAILURES + (8 - 1)
+        )
+        self.assertEqual(expected_retried, 10)
+        self.assertEqual(sum(attempts.values()), len(units) + expected_retried)
+        self.assertEqual(
+            {unit for unit, count in attempts.items() if count == 2},
+            set(range(0, expected_retried * 2, 2)),
+        )
+        self.assertTrue(
+            all(
+                attempts[unit] == 1
+                for unit in range(expected_retried * 2, len(units), 2)
+            )
+        )
+        self.assertTrue(all(attempts[unit] == 1 for unit in range(1, len(units), 2)))
+
+    def test_first_shard_resume_survives_force_interruption_and_preserves_usage(self):
+        candidates = candidate_with_pmids("123", "124", "125")
+        old_packet = completed_first_packet(candidates, decision="FAIL")
+        interrupted_api = FakeResponses([first_payload("123")])
+        interrupted_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=interrupted_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        original_writer = screening._write_screening_result_shard
+
+        def write_then_interrupt(*args, **kwargs):
+            original_writer(*args, **kwargs)
+            raise KeyboardInterrupt("simulated process interruption after shard seal")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            screening.save_json(output / "chatgpt_first_screen.json", old_packet)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=write_then_interrupt,
+                ),
+                patch.object(screening, "_update_cost_report") as cost_update,
+                self.assertRaisesRegex(KeyboardInterrupt, "after shard seal"),
+            ):
+                screening.run_first_track(
+                    output,
+                    candidates,
+                    interrupted_runtime,
+                    batch_size=1,
+                    force=True,
+                )
+
+            self.assertFalse((output / "chatgpt_first_screen.json").exists())
+            state = json.loads(
+                (output / "chatgpt_first_screen_progress.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(state["checkpoint_layout"], screening.SCREENING_PROGRESS_LAYOUT)
+            self.assertEqual(state["completed_contexts"], 0)
+            self.assertEqual(state["usage"]["calls"], 1)
+            self.assertEqual(
+                len(
+                    list(
+                        screening._screening_progress_root(
+                            output, "chatgpt", "first"
+                        ).rglob("shard_*.json")
+                    )
+                ),
+                1,
+            )
+            cost_update.assert_not_called()
+
+            resumed_api = FakeResponses([first_payload("124"), first_payload("125")])
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report") as cost_update:
+                packet = screening.run_first_track(
+                    output,
+                    candidates,
+                    resumed_runtime,
+                    batch_size=1,
+                )
+
+            self.assertEqual(len(resumed_api.calls), 2)
+            self.assertEqual(packet["usage"]["calls"], 3)
+            self.assertEqual(len(packet["results"]), 3)
+            self.assertTrue(all(item["decision"] == "PASS" for item in packet["results"]))
+            self.assertFalse((output / "chatgpt_first_screen_progress.json").exists())
+            self.assertFalse(
+                screening._screening_progress_root(output, "chatgpt", "first").exists()
+            )
+            cost_update.assert_called_once()
+
+    def test_second_shard_resume_skips_durable_context_and_preserves_usage(self):
+        candidates = candidate_with_pmids("123", "124", "125")
+        first_packet = completed_first_packet(candidates)
+        interrupted_api = FakeResponses([second_exclude_payload("123")])
+        interrupted_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=interrupted_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        original_writer = screening._write_screening_result_shard
+
+        def write_then_interrupt(*args, **kwargs):
+            original_writer(*args, **kwargs)
+            raise KeyboardInterrupt("simulated R2 interruption")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=write_then_interrupt,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "R2 interruption"),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    interrupted_runtime,
+                    batch_size=1,
+                )
+
+            resumed_api = FakeResponses(
+                [second_exclude_payload("124"), second_exclude_payload("125")]
+            )
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report") as cost_update:
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    resumed_runtime,
+                    batch_size=1,
+                )
+
+            self.assertEqual(len(resumed_api.calls), 2)
+            self.assertEqual(packet["usage"]["calls"], 3)
+            self.assertEqual(packet["exclude"], 3)
+            cost_update.assert_called_once()
+
+    def test_interruption_after_usage_before_shard_recalls_context_and_adds_usage(self):
+        candidates = candidate()
+        first_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=FakeResponses([first_payload("123")])),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=KeyboardInterrupt("before shard"),
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "before shard"),
+            ):
+                screening.run_first_track(output, candidates, first_runtime)
+
+            state = json.loads(
+                (output / "chatgpt_first_screen_progress.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(state["usage"]["calls"], 1)
+            self.assertEqual(state["completed_contexts"], 0)
+            self.assertEqual(
+                list(
+                    screening._screening_progress_root(
+                        output, "chatgpt", "first"
+                    ).rglob("shard_*.json")
+                ),
+                [],
+            )
+
+            resumed_api = FakeResponses([first_payload("123")])
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_first_track(output, candidates, resumed_runtime)
+
+        self.assertEqual(len(resumed_api.calls), 1)
+        self.assertEqual(packet["usage"]["calls"], 2)
+
+    def test_legacy_monolithic_first_checkpoint_migrates_before_next_call(self):
+        candidates = candidate_with_pmids("123", "124")
+        expected = screening.expected_contexts(candidates)
+        input_digest = screening.first_input_digest(
+            candidates, screening.CHATGPT_FIRST_MODEL
+        )
+        context_digests = screening.first_context_input_digests(
+            candidates, screening.CHATGPT_FIRST_MODEL
+        )
+        cid = "123|Tomato|Prostate cancer"
+        migrated_result = screening.validate_first(
+            first_payload("123"),
+            {cid: expected[cid]},
+        )[0]
+        usage = screening.empty_usage(screening.CHATGPT_FIRST_MODEL)
+        usage["calls"] = 1
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            screening.save_json(
+                output / "chatgpt_first_screen_progress.json",
+                {
+                    "model": screening.CHATGPT_FIRST_MODEL,
+                    "input_digest": input_digest,
+                    "usage": usage,
+                    "results_by_context": {cid: migrated_result},
+                    "context_input_digests": {cid: context_digests[cid]},
+                    "deferred_screening_problems": [],
+                },
+            )
+            interrupted_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=FakeResponses([KeyboardInterrupt("stop")])) ,
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with (
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "stop"),
+            ):
+                screening.run_first_track(
+                    output,
+                    candidates,
+                    interrupted_runtime,
+                    batch_size=1,
+                )
+
+            state = json.loads(
+                (output / "chatgpt_first_screen_progress.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(state["checkpoint_layout"], screening.SCREENING_PROGRESS_LAYOUT)
+            self.assertEqual(state["results_by_context"], {})
+            self.assertEqual(state["completed_contexts"], 1)
+            self.assertEqual(
+                len(
+                    list(
+                        screening._screening_progress_root(
+                            output, "chatgpt", "first"
+                        ).rglob("shard_*.json")
+                    )
+                ),
+                1,
+            )
+
+            resumed_api = FakeResponses([first_payload("124")])
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_first_track(
+                    output,
+                    candidates,
+                    resumed_runtime,
+                    batch_size=1,
+                )
+
+        self.assertEqual(len(resumed_api.calls), 1)
+        self.assertEqual(packet["usage"]["calls"], 2)
+        self.assertEqual(len(packet["results"]), 2)
+
+    def test_legacy_monolithic_second_checkpoint_migrates_and_resumes(self):
+        candidates = candidate_with_pmids("123", "124")
+        first_packet = completed_first_packet(candidates)
+        expected_all = screening.expected_contexts(candidates)
+        expected = {
+            cid: expected_all[cid]
+            for cid in ("123|Tomato|Prostate cancer",)
+        }
+        result = screening.validate_second(second_exclude_payload("123"), expected)[0]
+        input_digest = screening.second_input_digest(
+            candidates, first_packet, screening.CHATGPT_SECOND_MODEL
+        )
+        usage = screening.empty_usage(screening.CHATGPT_SECOND_MODEL)
+        usage["calls"] = 1
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            screening.save_json(
+                output / "chatgpt_second_screen_progress.json",
+                {
+                    "model": screening.CHATGPT_SECOND_MODEL,
+                    "input_digest": input_digest,
+                    "usage": usage,
+                    "results_by_context": {result["context_id"]: result},
+                    "deferred_screening_problems": [],
+                },
+            )
+            api = FakeResponses([second_exclude_payload("124")])
+            runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    runtime,
+                    batch_size=1,
+                )
+
+        self.assertEqual(len(api.calls), 1)
+        self.assertEqual(packet["usage"]["calls"], 2)
+        self.assertEqual(packet["exclude"], 2)
+
+    def test_matching_corrupt_result_shard_fails_before_paid_call(self):
+        candidates = candidate()
+        expected = screening.expected_contexts(candidates)
+        input_digest = screening.first_input_digest(
+            candidates, screening.CHATGPT_FIRST_MODEL
+        )
+        context_digests = screening.first_context_input_digests(
+            candidates, screening.CHATGPT_FIRST_MODEL
+        )
+        result = screening.validate_first(
+            first_payload("123"), expected
+        )
+        usage = screening.empty_usage(screening.CHATGPT_FIRST_MODEL)
+        usage["calls"] = 1
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            screening._write_screening_result_shard(
+                output,
+                track="chatgpt",
+                stage="first",
+                model=screening.CHATGPT_FIRST_MODEL,
+                input_digest=input_digest,
+                results=result,
+                expected=expected,
+                context_input_digests=context_digests,
+            )
+            screening._write_screening_progress_state(
+                output / "chatgpt_first_screen_progress.json",
+                track="chatgpt",
+                stage="first",
+                model=screening.CHATGPT_FIRST_MODEL,
+                input_digest=input_digest,
+                usage=usage,
+                completed_contexts=1,
+                deferred_by_key={},
+            )
+            shard_path = next(
+                screening._screening_progress_root(
+                    output, "chatgpt", "first"
+                ).rglob("shard_*.json")
+            )
+            shard = json.loads(shard_path.read_text(encoding="utf-8"))
+            shard["results"][0]["decision"] = "FAIL"
+            screening.save_json(shard_path, shard)
+            api = FakeResponses([])
+            runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "incomplete or corrupt",
+            ):
+                screening.run_first_track(output, candidates, runtime)
+
+        self.assertEqual(api.calls, [])
+
+    def test_tampered_manifest_usage_fails_closed_before_paid_call(self):
+        candidates = candidate()
+        input_digest = screening.first_input_digest(
+            candidates, screening.CHATGPT_FIRST_MODEL
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            progress_path = output / "chatgpt_first_screen_progress.json"
+            screening._write_screening_progress_state(
+                progress_path,
+                track="chatgpt",
+                stage="first",
+                model=screening.CHATGPT_FIRST_MODEL,
+                input_digest=input_digest,
+                usage=screening.empty_usage(screening.CHATGPT_FIRST_MODEL),
+                completed_contexts=0,
+                deferred_by_key={},
+            )
+            state = json.loads(progress_path.read_text(encoding="utf-8"))
+            state["usage"]["calls"] = 99
+            screening.save_json(progress_path, state)
+            original = progress_path.read_bytes()
+            api = FakeResponses([])
+            runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "checkpoint state is incomplete or corrupt",
+            ):
+                screening.run_first_track(output, candidates, runtime)
+
+            self.assertEqual(progress_path.read_bytes(), original)
+            self.assertEqual(api.calls, [])
+
+    def test_valid_final_packet_wins_over_corrupt_leftover_progress(self):
+        candidates = candidate()
+        packet = completed_first_packet(candidates)
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            screening.save_json(output / "chatgpt_first_screen.json", packet)
+            progress_path = output / "chatgpt_first_screen_progress.json"
+            progress_path.write_text("{truncated", encoding="utf-8")
+            junk = (
+                screening._screening_progress_root(output, "chatgpt", "first")
+                / "junk.json"
+            )
+            junk.parent.mkdir(parents=True)
+            junk.write_text("{bad", encoding="utf-8")
+            api = FakeResponses([])
+            runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report") as cost_update:
+                reused = screening.run_first_track(output, candidates, runtime)
+
+            self.assertEqual(reused, packet)
+            self.assertEqual(api.calls, [])
+            self.assertFalse(progress_path.exists())
+            self.assertFalse(
+                screening._screening_progress_root(output, "chatgpt", "first").exists()
+            )
+            cost_update.assert_called_once()
+
+    def test_current_final_packet_seal_rejects_semantic_tampering(self):
+        candidates = candidate()
+        api = FakeResponses([first_payload("123")])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch.object(screening, "_update_cost_report"):
+                screening.run_first_track(output, candidates, runtime)
+            output_path = output / "chatgpt_first_screen.json"
+            packet = json.loads(output_path.read_text(encoding="utf-8"))
+            packet["results"][0]["reason"] = "Another valid-looking reason."
+            screening.save_json(output_path, packet)
+            original = output_path.read_bytes()
+            no_calls = FakeResponses([])
+            replay_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=no_calls),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "final packet seal is invalid",
+            ):
+                screening.run_first_track(output, candidates, replay_runtime)
+
+            self.assertEqual(output_path.read_bytes(), original)
+            self.assertEqual(no_calls.calls, [])
+
+    def test_partial_final_seal_metadata_cannot_downgrade_to_legacy(self):
+        candidates = candidate()
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=FakeResponses([first_payload("123")])),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch.object(screening, "_update_cost_report"):
+                original = screening.run_first_track(output, candidates, runtime)
+            output_path = output / "chatgpt_first_screen.json"
+            cases = []
+            missing_version = copy.deepcopy(original)
+            missing_version.pop("packet_seal_version")
+            cases.append(missing_version)
+            null_version = copy.deepcopy(original)
+            null_version["packet_seal_version"] = None
+            cases.append(null_version)
+            missing_sha = copy.deepcopy(original)
+            missing_sha.pop("packet_sha256")
+            cases.append(missing_sha)
+            for broken in cases:
+                screening.save_json(output_path, broken)
+                no_calls = FakeResponses([])
+                replay_runtime = screening.TrackRuntime(
+                    "chatgpt",
+                    SimpleNamespace(responses=no_calls),
+                    screening.CHATGPT_FIRST_MODEL,
+                    screening.CHATGPT_SECOND_MODEL,
+                    screening.CHATGPT_FULL_TEXT_MODEL,
+                    "responses",
+                )
+                with self.assertRaisesRegex(
+                    screening.ScreeningValidationError,
+                    "final packet seal is invalid",
+                ):
+                    screening.run_first_track(output, candidates, replay_runtime)
+                self.assertEqual(no_calls.calls, [])
+
+    def test_same_stage_lock_prevents_duplicate_paid_calls(self):
+        candidates = candidate()
+        api = FakeResponses([])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with screening._exclusive_screening_stage_lock(
+                output, "chatgpt", "first"
+            ), self.assertRaisesRegex(RuntimeError, "already running"):
+                screening.run_first_track(output, candidates, runtime)
+        self.assertEqual(api.calls, [])
+
+    def test_r2_shard_preserves_nonexact_p_value_without_renormalizing(self):
+        candidates = candidate()
+        candidates["articles"][0]["abstract"] = candidates["articles"][0][
+            "abstract"
+        ].replace(
+            "The two-sided p value for this hazard ratio was 0.03.",
+            "The two-sided p value for this hazard ratio was P<0.01.",
+        )
+        expected = screening.expected_contexts(candidates)
+        raw_extraction = extraction()
+        raw_extraction["p_value"] = "<0.01"
+        raw_extraction["evidence"]["p_value"] = evidence_entry(
+            "The two-sided p value for this hazard ratio was P<0.01."
+        )
+        normalised = screening.validate_second(
+            second_include_payload("123", extracted=raw_extraction),
+            expected,
+        )
+        self.assertEqual(normalised[0]["extraction"]["p_value_reported_as"], "<0.01")
+        self.assertFalse(normalised[0]["extraction"]["p_value_is_exact"])
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            input_digest = "a" * 64
+            stored = screening._write_screening_result_shard(
+                output,
+                track="chatgpt",
+                stage="second",
+                model=screening.CHATGPT_SECOND_MODEL,
+                input_digest=input_digest,
+                results=normalised,
+                expected=expected,
+            )
+            replayed = screening._load_screening_result_shards(
+                output,
+                track="chatgpt",
+                stage="second",
+                model=screening.CHATGPT_SECOND_MODEL,
+                input_digest=input_digest,
+                expected=expected,
+            )
+
+        self.assertEqual(stored, normalised)
+        self.assertEqual(replayed[normalised[0]["context_id"]], normalised[0])
+        self.assertEqual(
+            replayed[normalised[0]["context_id"]]["extraction"]["p_value_reported_as"],
+            "<0.01",
+        )
+        self.assertFalse(
+            replayed[normalised[0]["context_id"]]["extraction"]["p_value_is_exact"]
+        )
+
+    def test_r2_rejects_invalid_first_lineage_before_paid_call(self):
+        candidates = candidate()
+        first_packet = completed_first_packet(candidates)
+        first_packet["input_digest"] = "0" * 64
+        api = FakeResponses([])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary, self.assertRaisesRegex(
+            screening.ScreeningValidationError,
+            "first-screen final packet",
+        ):
+            screening.run_second_track(
+                Path(temporary), candidates, first_packet, runtime
+            )
+        self.assertEqual(api.calls, [])
+
+    def test_r2_proactively_caps_contexts_within_one_article(self):
+        candidates = candidate()
+        candidates["articles"][0]["candidate_contexts"] = [
+            {
+                "exposure": f"Exposure {index:02d}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(17)
+        ]
+        first_packet = completed_first_packet(candidates)
+        context_ids = list(screening.expected_contexts(candidates))
+
+        def payload(values):
+            return {
+                "results": [
+                    {
+                        "context_id": context_id,
+                        "eligibility": "EXCLUDE",
+                        "exclusion_code": "S2-EXPOSURE-MISMATCH",
+                        "reason": "The requested exposure is not evaluated.",
+                        "extraction": None,
+                        "jbi": None,
+                    }
+                    for context_id in values
+                ]
+            }
+
+        chunks = list(
+            screening._chunks(
+                context_ids,
+                screening.SECOND_SCREEN_CONTEXTS_PER_CALL,
+            )
+        )
+        api = FakeResponses([payload(chunk) for chunk in chunks])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ) as cost_update:
+            packet = screening.run_second_track(
+                Path(temporary),
+                candidates,
+                first_packet,
+                runtime,
+                batch_size=1,
+            )
+
+        prompt_context_counts = []
+        for call in api.calls:
+            article_payload = call["input"].split("\n\nARTICLES:\n", 1)[1].split(
+                "\n\nOUTPUT CONTRACT:", 1
+            )[0]
+            prompt_context_counts.append(
+                sum(
+                    len(article["contexts"])
+                    for article in json.loads(article_payload)
+                )
+            )
+        self.assertEqual(prompt_context_counts, [8, 8, 1])
+        self.assertEqual(len(packet["results"]), 17)
+        self.assertEqual(packet["usage"]["calls"], 3)
+        cost_update.assert_called_once()
+
+    def test_r2_strict_failure_splits_without_recalling_successful_contexts(self):
+        candidates = candidate()
+        candidates["articles"][0]["candidate_contexts"] = [
+            {
+                "exposure": f"Exposure {index:02d}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(4)
+        ]
+        first_packet = completed_first_packet(candidates)
+        context_ids = list(screening.expected_contexts(candidates))
+
+        def payload(values):
+            return {
+                "results": [
+                    {
+                        "context_id": context_id,
+                        "eligibility": "EXCLUDE",
+                        "exclusion_code": "S2-EXPOSURE-MISMATCH",
+                        "reason": "The requested exposure is not evaluated.",
+                        "extraction": None,
+                        "jbi": None,
+                    }
+                    for context_id in values
+                ]
+            }
+
+        api = FakeResponses(
+            [
+                {"results": []},
+                payload(context_ids[:2]),
+                payload(context_ids[2:]),
+            ]
+        )
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ):
+            packet = screening.run_second_track(
+                Path(temporary), candidates, first_packet, runtime, batch_size=1
+            )
+
+        call_memberships = [
+            [context_id for context_id in context_ids if context_id in call["input"]]
+            for call in api.calls
+        ]
+        self.assertEqual(
+            call_memberships,
+            [context_ids, context_ids[:2], context_ids[2:]],
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+        self.assertEqual(len(packet["results"]), 4)
+
+    def test_r2_singleton_omission_gets_feedback_repair(self):
+        candidates = candidate()
+        first_packet = completed_first_packet(candidates)
+        api = FakeResponses(
+            [
+                {"results": []},
+                second_exclude_payload("123"),
+            ]
+        )
+        runtime = chatgpt_runtime(api)
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ):
+            output = Path(temporary)
+            packet = screening.run_second_track(
+                output,
+                candidates,
+                first_packet,
+                runtime,
+                batch_size=1,
+                concurrency=1,
+            )
+            ledger_exists = (output / "screening_problem_ledger.json").exists()
+
+        self.assertEqual(len(api.calls), 2)
+        self.assertNotIn("VALIDATION FEEDBACK", api.calls[0]["input"])
+        self.assertIn("VALIDATION FEEDBACK", api.calls[1]["input"])
+        self.assertIn("Model omitted contexts", api.calls[1]["input"])
+        self.assertIn("123|Tomato|Prostate cancer", api.calls[1]["input"])
+        self.assertEqual(packet["usage"]["calls"], 2)
+        self.assertEqual(packet["exclude"], 1)
+        self.assertFalse(ledger_exists)
+
+    def test_r2_persistent_singleton_omission_is_durable_and_resumable(self):
+        candidates = candidate()
+        first_packet = completed_first_packet(candidates)
+        failing_api = FakeResponses([{"results": []} for _ in range(4)])
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(
+                    screening.UnresolvedScreeningProblems,
+                    "1 unresolved deferred screening work unit",
+                ),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(failing_api),
+                    batch_size=1,
+                    concurrency=1,
+                )
+
+            checkpoint = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            ledger_before = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+            resumed_api = FakeResponses([second_exclude_payload("123")])
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=1,
+                )
+            ledger_after = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+
+        self.assertEqual(len(failing_api.calls), 4)
+        self.assertEqual(
+            ["VALIDATION FEEDBACK" in call["input"] for call in failing_api.calls],
+            [False, True, False, True],
+        )
+        self.assertEqual(checkpoint["completed_contexts"], 0)
+        self.assertEqual(checkpoint["usage"]["calls"], 4)
+        self.assertEqual(checkpoint["usage"]["input_tokens"], 40)
+        self.assertEqual(checkpoint["usage"]["output_tokens"], 20)
+        self.assertEqual(len(checkpoint["deferred_screening_problems"]), 1)
+        self.assertEqual(ledger_before["pending_count"], 1)
+        self.assertEqual(
+            [event["event"] for event in ledger_before["events"]],
+            ["deferred", "deferred"],
+        )
+        self.assertEqual(
+            [event["deferrals"] for event in ledger_before["events"]],
+            [1, 2],
+        )
+        self.assertEqual(len(resumed_api.calls), 1)
+        self.assertEqual(packet["usage"]["calls"], 5)
+        self.assertEqual(packet["usage"]["input_tokens"], 50)
+        self.assertEqual(packet["usage"]["output_tokens"], 25)
+        self.assertEqual(packet["exclude"], 1)
+        self.assertEqual(ledger_after["pending_count"], 0)
+        self.assertEqual(
+            [event["event"] for event in ledger_after["events"]],
+            ["deferred", "deferred", "resolved"],
+        )
+
+    def test_r2_singleton_repair_interruption_preserves_usage_for_resume(self):
+        candidates = candidate()
+        first_packet = completed_first_packet(candidates)
+        interrupted_api = FakeResponses(
+            [
+                {"results": []},
+                KeyboardInterrupt("singleton correction interrupted"),
+            ]
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(
+                    KeyboardInterrupt,
+                    "singleton correction interrupted",
+                ),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(interrupted_api),
+                    batch_size=1,
+                    concurrency=1,
+                )
+            checkpoint = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            resumed_api = FakeResponses([second_exclude_payload("123")])
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=1,
+                )
+            ledger_exists = (output / "screening_problem_ledger.json").exists()
+
+        self.assertEqual(len(interrupted_api.calls), 2)
+        self.assertIn("VALIDATION FEEDBACK", interrupted_api.calls[1]["input"])
+        self.assertEqual(checkpoint["completed_contexts"], 0)
+        self.assertEqual(checkpoint["usage"]["calls"], 1)
+        self.assertEqual(len(resumed_api.calls), 1)
+        self.assertEqual(packet["usage"]["calls"], 2)
+        self.assertEqual(packet["exclude"], 1)
+        self.assertFalse(ledger_exists)
+
+    def test_r2_singleton_feedback_obeys_circuit_gate_and_resumes(self):
+        candidates = candidate_with_pmids("123", "124", "125", "126")
+        first_packet = completed_first_packet(candidates)
+        context_ids = list(screening.expected_contexts(candidates))
+        failing_ids = set(context_ids[:3])
+        delayed_id = context_ids[3]
+        gate_stopped = threading.Event()
+
+        class ThreeOutagesThenInvalid:
+            def __init__(self):
+                self.calls = []
+                self.lock = threading.Lock()
+                self.barrier = threading.Barrier(4)
+
+            def create(inner_self, **kwargs):
+                prompt = kwargs["input"]
+                article_source = prompt.split("ARTICLES:\n", 1)[1]
+                articles, _end = json.JSONDecoder().raw_decode(article_source)
+                context_id = articles[0]["contexts"][0]["context_id"]
+                with inner_self.lock:
+                    inner_self.calls.append(kwargs)
+                inner_self.barrier.wait(timeout=5)
+                if context_id in failing_ids:
+                    raise ConnectionError("global gateway outage")
+                if not gate_stopped.wait(timeout=5):
+                    raise AssertionError("screening call gate did not stop")
+                return SimpleNamespace(
+                    output_text=json.dumps({"results": []}),
+                    usage=SimpleNamespace(input_tokens=10, output_tokens=5),
+                )
+
+        api = ThreeOutagesThenInvalid()
+        original_stop = screening._ScreeningCallGate.stop
+
+        def stop_and_release(gate):
+            original_stop(gate)
+            gate_stopped.set()
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(
+                    screening.UnresolvedScreeningProblems,
+                    "3 consecutive recoverable",
+                ),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(api),
+                    batch_size=1,
+                    concurrency=4,
+                )
+            checkpoint = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            ledger_before = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+            resumed_api = PromptAwareConcurrentStageResponses(
+                "second",
+                barrier_parties=4,
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=4,
+                )
+            ledger_after = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+
+        self.assertEqual(len(api.calls), 4)
+        self.assertFalse(any("VALIDATION FEEDBACK" in call["input"] for call in api.calls))
+        self.assertEqual(checkpoint["completed_contexts"], 0)
+        self.assertEqual(checkpoint["usage"]["calls"], 1)
+        self.assertEqual(ledger_before["pending_count"], 3)
+        self.assertEqual(len(resumed_api.calls), 4)
+        self.assertTrue(
+            any(delayed_id in call["input"] for call in resumed_api.calls)
+        )
+        self.assertEqual(packet["usage"]["calls"], 5)
+        self.assertEqual(packet["exclude"], 4)
+        self.assertEqual(ledger_after["pending_count"], 0)
+
+    def test_systemic_failure_circuit_breaker_bounds_large_main_pass(self):
+        units = list(range(5000))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = []
+        persists = []
+
+        def process(unit):
+            attempts.append(unit)
+            raise screening.ScreeningGatewayError("global gateway outage")
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_write_problem_event"
+        ) as ledger_write, self.assertRaisesRegex(
+            screening.UnresolvedScreeningProblems,
+            "3 consecutive recoverable",
+        ):
+            screening._run_units_with_problem_deferral(
+                Path(temporary),
+                runtime,
+                "first",
+                units,
+                process,
+                lambda unit: [f"{unit}|Exposure|Disease"],
+                lambda unit: f"unit {unit}",
+                {},
+                lambda: persists.append(True),
+            )
+        self.assertEqual(attempts, [0, 1, 2])
+        self.assertEqual(len(persists), 3)
+        self.assertEqual(ledger_write.call_count, 3)
+
+    def test_deferred_retry_circuit_stops_after_three_consecutive_failures(self):
+        units = list(range(2000))
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            None,
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        attempts = Counter()
+
+        def process(unit):
+            attempts[unit] += 1
+            if unit % 2 or attempts[unit] > 1:
+                raise screening.ScreeningGatewayError("intermittent outage")
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_write_problem_event"
+        ), patch("builtins.print"), self.assertRaisesRegex(
+            screening.UnresolvedScreeningProblems,
+            "3 consecutive deferred-retry",
+        ):
+            screening._run_units_with_problem_deferral(
+                Path(temporary),
+                runtime,
+                "first",
+                units,
+                process,
+                lambda unit: [f"{unit}|Exposure|Disease"],
+                lambda unit: f"unit {unit}",
+                {},
+                lambda: None,
+            )
+        self.assertEqual(sum(attempts.values()), len(units) + 3)
+        self.assertEqual(
+            sum(value == 2 for value in attempts.values()),
+            3,
+        )
+
+    def test_r3_shards_resume_after_interruption_without_recalling_results(self):
+        contexts = full_text_contexts(5)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        source_text = "BEGIN_FULL_TEXT " + "x" * 3000 + " END_FULL_TEXT"
+        sources = {
+            "PMC123": {"status": "full_text", "text": source_text, "error": ""}
+        }
+        first_ids = [item["context_id"] for item in contexts[:4]]
+        interrupted_api = FakeResponses([full_text_exclusion_payload(first_ids)])
+        interrupted_runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=interrupted_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        original_writer = screening._write_screening_result_shard
+
+        def write_then_interrupt(*args, **kwargs):
+            result = original_writer(*args, **kwargs)
+            raise KeyboardInterrupt("R3 shard sealed")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=write_then_interrupt,
+                ),
+                patch.object(screening, "_update_cost_report") as cost_update,
+                self.assertRaisesRegex(KeyboardInterrupt, "R3 shard sealed"),
+            ):
+                screening.run_full_text_track(
+                    output, second_packet, sources, interrupted_runtime
+                )
+            state = json.loads(
+                (output / "chatgpt_full_text_review_progress.json").read_text()
+            )
+            self.assertEqual(state["checkpoint_layout"], screening.SCREENING_PROGRESS_LAYOUT)
+            self.assertEqual(state["completed_contexts"], 0)
+            self.assertEqual(state["usage"]["calls"], 1)
+            self.assertEqual(
+                len(
+                    list(
+                        screening._screening_progress_root(
+                            output, "chatgpt", "full_text"
+                        ).rglob("shard_*.json")
+                    )
+                ),
+                1,
+            )
+            cost_update.assert_not_called()
+
+            progress_path = output / "chatgpt_full_text_review_progress.json"
+            durable_state_before_outage = progress_path.read_bytes()
+            outage_api = FakeResponses([])
+            outage_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=outage_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "complete verified PMC full text",
+            ):
+                screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    {
+                        "PMC123": {
+                            "status": "fetch_failed",
+                            "text": "",
+                            "error": "temporary NCBI outage",
+                        }
+                    },
+                    outage_runtime,
+                )
+            self.assertEqual(outage_api.calls, [])
+            self.assertEqual(progress_path.read_bytes(), durable_state_before_outage)
+            self.assertEqual(
+                len(
+                    list(
+                        screening._screening_progress_root(
+                            output, "chatgpt", "full_text"
+                        ).rglob("source_blocked.json")
+                    )
+                ),
+                1,
+            )
+
+            final_id = contexts[-1]["context_id"]
+            resumed_api = FakeResponses([full_text_exclusion_payload([final_id])])
+            resumed_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=resumed_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report") as cost_update:
+                packet = screening.run_full_text_track(
+                    output, second_packet, sources, resumed_runtime
+                )
+
+            self.assertEqual(len(resumed_api.calls), 1)
+            self.assertNotIn(first_ids[0], resumed_api.calls[0]["input"])
+            self.assertEqual(packet["usage"]["calls"], 2)
+            self.assertEqual(len(packet["results"]), 5)
+            self.assertFalse(
+                screening._screening_progress_root(
+                    output, "chatgpt", "full_text"
+                ).exists()
+            )
+            cost_update.assert_called_once()
+
+    def test_r3_bounds_same_pmcid_units_and_keeps_complete_text(self):
+        contexts = full_text_contexts(10)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        source_text = "BEGIN_FULL_TEXT " + "x" * 3500 + " END_FULL_TEXT"
+        context_ids = [item["context_id"] for item in contexts]
+        chunks = list(
+            screening._chunks(context_ids, screening.FULL_TEXT_CONTEXTS_PER_CALL)
+        )
+        api = FakeResponses(
+            [full_text_exclusion_payload(chunk) for chunk in chunks]
+        )
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        sources = {
+            "PMC123": {"status": "full_text", "text": source_text, "error": ""}
+        }
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ) as cost_update, patch.object(
+            screening, "_cleanup_screening_progress"
+        ):
+            output = Path(temporary)
+            packet = screening.run_full_text_track(
+                output, second_packet, sources, runtime
+            )
+            state_path = output / "chatgpt_full_text_review_progress.json"
+            state = json.loads(state_path.read_text())
+            state_size = state_path.stat().st_size
+            shard_paths = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "full_text"
+                ).rglob("shard_*.json")
+            )
+
+        memberships = [
+            [context_id for context_id in context_ids if context_id in call["input"]]
+            for call in api.calls
+        ]
+        self.assertEqual(memberships, chunks)
+        self.assertTrue(
+            all(
+                "BEGIN_FULL_TEXT" in call["input"]
+                and "END_FULL_TEXT" in call["input"]
+                for call in api.calls
+            )
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+        self.assertEqual(state["results_by_context"], {})
+        self.assertEqual(state["completed_contexts"], 10)
+        self.assertLess(state_size, 10_000)
+        self.assertEqual(len(shard_paths), 3)
+        self.assertEqual(packet["packet_sha256"], screening.stable_json_digest(
+            {key: value for key, value in packet.items() if key != "packet_sha256"}
+        ))
+        cost_update.assert_called_once()
+
+    def test_r3_strict_failure_adaptively_splits_contexts(self):
+        contexts = full_text_contexts(4)
+        context_ids = [item["context_id"] for item in contexts]
+        second_packet = second_packet_for_full_text(contexts)
+        api = FakeResponses(
+            [
+                {"results": []},
+                full_text_exclusion_payload(context_ids[:2]),
+                full_text_exclusion_payload(context_ids[2:]),
+            ]
+        )
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        source_text = "Complete article. " * 200
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ):
+            packet = screening.run_full_text_track(
+                Path(temporary),
+                second_packet,
+                {"PMC123": {"status": "full_text", "text": source_text, "error": ""}},
+                runtime,
+            )
+
+        memberships = [
+            [context_id for context_id in context_ids if context_id in call["input"]]
+            for call in api.calls
+        ]
+        self.assertEqual(
+            memberships,
+            [context_ids, context_ids[:2], context_ids[2:]],
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+
+    def test_r3_oversized_complete_text_blocks_before_paid_call(self):
+        contexts = full_text_contexts(1)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        source_text = "BEGIN_FULL_TEXT " + "x" * 2600 + " END_FULL_TEXT"
+        api = FakeResponses([])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "FULL_TEXT_MAX_PROMPT_CHARACTERS", 2800
+        ), patch.object(screening, "_update_cost_report") as cost_update:
+            output = Path(temporary)
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "no source was truncated",
+            ):
+                screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    {"PMC123": {"status": "full_text", "text": source_text, "error": ""}},
+                    runtime,
+                )
+            state = json.loads(
+                (output / "chatgpt_full_text_review_progress.json").read_text()
+            )
+        self.assertEqual(api.calls, [])
+        self.assertEqual(state["results_by_context"], {})
+        self.assertEqual(state["completed_contexts"], 0)
+        cost_update.assert_not_called()
+
+    def test_tampered_sealed_r2_packet_blocks_r3_before_paid_call(self):
+        contexts = full_text_contexts(1)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        second_packet["results"][0]["reason"] = "A plausible-looking mutation."
+        api = FakeResponses([])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary, self.assertRaisesRegex(
+            screening.ScreeningValidationError,
+            "integrity seal",
+        ):
+            screening.run_full_text_track(
+                Path(temporary), second_packet, {}, runtime
+            )
+        self.assertEqual(api.calls, [])
+
+    def test_legacy_monolithic_r3_checkpoint_migrates_without_recall(self):
+        contexts = full_text_contexts(1)
+        context = contexts[0]
+        second_packet = second_packet_for_full_text(contexts)
+        source_text = "Complete methods and results. " * 120
+        sources = {
+            "PMC123": {"status": "full_text", "text": source_text, "error": ""}
+        }
+        source_manifest = screening.full_text_source_manifest(sources, {"PMC123"})
+        result = screening.validate_full_text(
+            full_text_exclusion_payload([context["context_id"]]),
+            {context["context_id"]: context},
+            source_text=source_text,
+            source_identifier="PMC123",
+        )[0]
+        result.update(
+            {
+                "third_round_status": "COMPLETED",
+                "third_round_model": screening.CHATGPT_FULL_TEXT_MODEL,
+                "full_text_characters_reviewed": len(source_text),
+                "pmc_source_sha256": source_manifest["PMC123"]["sha256"],
+            }
+        )
+        usage = screening.empty_usage(screening.CHATGPT_FULL_TEXT_MODEL)
+        usage["calls"] = 1
+        input_digest = screening.full_text_input_digest(
+            second_packet,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            source_manifest,
+        )
+        api = FakeResponses([])
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "_update_cost_report"
+        ):
+            output = Path(temporary)
+            screening.save_json(
+                output / "chatgpt_full_text_review_progress.json",
+                {
+                    "model": screening.CHATGPT_FULL_TEXT_MODEL,
+                    "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+                    "input_digest": input_digest,
+                    "source_second_model": second_packet["model"],
+                    "source_second_input_digest": second_packet["input_digest"],
+                    "source_manifest": source_manifest,
+                    "source_manifest_digest": screening.stable_json_digest(
+                        source_manifest
+                    ),
+                    "usage": usage,
+                    "results_by_context": {context["context_id"]: result},
+                    "deferred_screening_problems": [],
+                },
+            )
+            packet = screening.run_full_text_track(
+                output, second_packet, sources, runtime
+            )
+
+        self.assertEqual(api.calls, [])
+        self.assertEqual(packet["usage"]["calls"], 1)
+        self.assertEqual(packet["results"], [result])
+
+    def test_same_generation_tampered_r3_final_fails_before_recall(self):
+        contexts = full_text_contexts(1)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        source_text = "Complete article. " * 200
+        sources = {
+            "PMC123": {"status": "full_text", "text": source_text, "error": ""}
+        }
+        initial_api = FakeResponses(
+            [full_text_exclusion_payload([contexts[0]["context_id"]])]
+        )
+        runtime = screening.TrackRuntime(
+            "chatgpt",
+            SimpleNamespace(responses=initial_api),
+            screening.CHATGPT_FIRST_MODEL,
+            screening.CHATGPT_SECOND_MODEL,
+            screening.CHATGPT_FULL_TEXT_MODEL,
+            "responses",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with patch.object(screening, "_update_cost_report"):
+                initial = screening.run_full_text_track(
+                    output, second_packet, sources, runtime
+                )
+            output_path = output / "chatgpt_full_text_review.json"
+            outage_replay_api = FakeResponses([])
+            outage_replay_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=outage_replay_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with patch.object(screening, "_update_cost_report"):
+                reused = screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    {},
+                    outage_replay_runtime,
+                )
+            self.assertEqual(reused, initial)
+            self.assertEqual(outage_replay_api.calls, [])
+            packet = json.loads(output_path.read_text())
+            packet["results"][0]["reason"] = "Another plausible reason."
+            screening.save_json(output_path, packet)
+            before = output_path.read_bytes()
+            replay_api = FakeResponses([])
+            replay_runtime = screening.TrackRuntime(
+                "chatgpt",
+                SimpleNamespace(responses=replay_api),
+                screening.CHATGPT_FIRST_MODEL,
+                screening.CHATGPT_SECOND_MODEL,
+                screening.CHATGPT_FULL_TEXT_MODEL,
+                "responses",
+            )
+            with self.assertRaisesRegex(
+                screening.ScreeningValidationError,
+                "integrity seal",
+            ):
+                screening.run_full_text_track(
+                    output, second_packet, sources, replay_runtime
+                )
+            self.assertEqual(output_path.read_bytes(), before)
+        self.assertEqual(replay_api.calls, [])
+
+    def test_sharded_checkpoint_state_writes_remain_bounded_at_scale(self):
+        context_count = 2000
+        expected = {
+            f"{100000 + index}|Exposure {index}|Disease": {
+                "context_id": f"{100000 + index}|Exposure {index}|Disease",
+                "pmid": str(100000 + index),
+                "exposure": f"Exposure {index}",
+                "cancer": "Disease",
+                "outcome": "Incidence",
+            }
+            for index in range(context_count)
+        }
+        context_digests = {
+            cid: hashlib.sha256(cid.encode("utf-8")).hexdigest() for cid in expected
+        }
+        usage = screening.empty_usage(screening.CHATGPT_FIRST_MODEL)
+        manifest_sizes = []
+        original_save = screening.save_json
+
+        def recording_save(path, data):
+            if path.name == "chatgpt_first_screen_progress.json":
+                manifest_sizes.append(
+                    len(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+                )
+                self.assertEqual(data["results_by_context"], {})
+            original_save(path, data)
+
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+            screening, "save_json", side_effect=recording_save
+        ):
+            output = Path(temporary)
+            completed = 0
+            for context_ids in screening._chunks(list(expected), 20):
+                results = [
+                    {
+                        "context_id": cid,
+                        "pmid": expected[cid]["pmid"],
+                        "exposure": expected[cid]["exposure"],
+                        "cancer": "Disease",
+                        "outcome": "Incidence",
+                        "decision": "PASS",
+                        "reason": "The article is relevant.",
+                    }
+                    for cid in context_ids
+                ]
+                screening._write_screening_result_shard(
+                    output,
+                    track="chatgpt",
+                    stage="first",
+                    model=screening.CHATGPT_FIRST_MODEL,
+                    input_digest="b" * 64,
+                    results=results,
+                    expected=expected,
+                    context_input_digests=context_digests,
+                )
+                completed += len(results)
+                usage["calls"] += 1
+                screening._write_screening_progress_state(
+                    output / "chatgpt_first_screen_progress.json",
+                    track="chatgpt",
+                    stage="first",
+                    model=screening.CHATGPT_FIRST_MODEL,
+                    input_digest="b" * 64,
+                    usage=usage,
+                    completed_contexts=completed,
+                    deferred_by_key={},
+                )
+
+            shard_paths = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "first"
+                ).rglob("shard_*.json")
+            )
+
+        self.assertEqual(len(manifest_sizes), context_count // 20)
+        self.assertLess(max(manifest_sizes), 1000)
+        self.assertLess(max(manifest_sizes) - min(manifest_sizes), 20)
+        self.assertEqual(len(shard_paths), context_count // 20)
+
+    def test_context_and_prompt_indexes_are_linear_and_preserve_order(self):
+        class CountingDict(dict):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.items_calls = 0
+
+            def items(self):
+                self.items_calls += 1
+                return super().items()
+
+        contexts = CountingDict(
+            {
+                f"{100000 + index}|Exposure|Disease": {
+                    "pmid": str(100000 + index),
+                    "exposure": "Exposure",
+                    "cancer": "Disease",
+                }
+                for index in range(1000)
+            }
+        )
+        articles = [
+            {
+                "pmid": str(100000 + index),
+                "title": f"Article {index}",
+                "abstract": "Abstract.",
+                "mesh": [],
+            }
+            for index in range(1000)
+        ]
+        by_pmid, rank = screening._context_index(contexts)
+        for article_batch in screening._chunks(articles, 10):
+            screening._unit_context_ids(article_batch, by_pmid, rank)
+        self.assertEqual(contexts.items_calls, 1)
+
+        prompt_contexts = CountingDict(contexts)
+        screening._first_prompt(articles, prompt_contexts)
+        self.assertEqual(prompt_contexts.items_calls, 1)
+
+    def test_streaming_screening_digest_matches_legacy_bytes_and_avoids_dumps(self):
+        payload = {
+            "records": [
+                {"index": index, "text": "évidence" * 20}
+                for index in range(500)
+            ]
+        }
+        canonical = {
+            "protocol_version": screening.FIRST_SCREEN_PROTOCOL_VERSION,
+            "stage": "first",
+            "model": screening.CHATGPT_FIRST_MODEL,
+            "system": screening.FIRST_SYSTEM,
+            "instructions": screening.FIRST_INSTRUCTIONS,
+            "response_schema": screening.response_schema("first"),
+            "payload": payload,
+        }
+        legacy = hashlib.sha256(
+            json.dumps(
+                canonical,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+                default=str,
+            ).encode("utf-8")
+        ).hexdigest()
+        with patch.object(
+            screening.json,
+            "dumps",
+            side_effect=AssertionError("screening digest must stream"),
+        ):
+            streamed = screening.screening_input_digest(
+                "first", screening.CHATGPT_FIRST_MODEL, payload
+            )
+        self.assertEqual(streamed, legacy)
+
+    def test_stable_json_digest_streams_exact_canonical_bytes(self):
+        payload = {
+            "records": [
+                {"index": index, "text": "évidence" * 20}
+                for index in range(500)
+            ]
+        }
+        legacy = hashlib.sha256(
+            json.dumps(
+                payload,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+                default=str,
+            ).encode("utf-8")
+        ).hexdigest()
+        with patch.object(
+            screening.json,
+            "dumps",
+            side_effect=AssertionError("stable packet digest must stream"),
+        ):
+            streamed = screening.stable_json_digest(payload)
+        self.assertEqual(streamed, legacy)
+
+    def test_expected_contexts_share_one_abstract_string_per_article(self):
+        candidates = candidate()
+        article = candidates["articles"][0]
+        article["candidate_contexts"] = [
+            {
+                "exposure": f"Exposure {index}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(1000)
+        ]
+        expected = screening.expected_contexts(candidates)
+        abstract_objects = [item["_abstract_text"] for item in expected.values()]
+        self.assertEqual(len(abstract_objects), 1000)
+        self.assertTrue(
+            all(value is abstract_objects[0] for value in abstract_objects[1:])
         )
 
     def test_first_and_second_prompts_include_the_complete_abstract(self):
@@ -2470,6 +7288,7 @@ class DualScreeningTests(unittest.TestCase):
             monthly.second_screen(output)
             monthly.full_text_review(output)
             final = monthly.finalize_evidence(output, reports)
+            exclusions = json.loads((output / "exclusions.json").read_text())
 
             for track in screening.TRACK_NAMES:
                 second = json.loads((output / f"{track}_second_screen.json").read_text())
@@ -2481,6 +7300,22 @@ class DualScreeningTests(unittest.TestCase):
 
         self.assertEqual(final["counts"], {"EXCLUDE": 1})
         self.assertEqual(final["results"][0]["screen_layer"], "first")
+        self.assertEqual(
+            exclusions["records"],
+            [
+                {
+                    "context_id": cid,
+                    "pmid": "123",
+                    "pmcid": "",
+                    "exposure": "Tomato",
+                    "cancer": "Prostate cancer",
+                    "published_date": "2026-07-15",
+                    "screen_layer": "first",
+                    "exclusion_code": "S1-NOT-DIRECT",
+                    "reason": "The exposure is only incidental.",
+                }
+            ],
+        )
         self.assertEqual(len(gpt_api.calls), 1)
         self.assertEqual(len(deepseek_api.calls), 1)
 
@@ -2670,7 +7505,10 @@ class DualScreeningTests(unittest.TestCase):
             "jbi": screening._strict_jbi(jbi_answers(yes=5)),
         }
         second_packet = {
+            "schema_version": 2,
+            "track": "chatgpt",
             "model": screening.CHATGPT_SECOND_MODEL,
+            "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
             "input_digest": "a" * 64,
             "results": [context],
         }
@@ -2731,7 +7569,10 @@ class DualScreeningTests(unittest.TestCase):
         }
         self.assertFalse(screening.is_full_text_candidate(context))
         second_packet = {
+            "schema_version": 2,
+            "track": "chatgpt",
             "model": screening.CHATGPT_SECOND_MODEL,
+            "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
             "input_digest": "a" * 64,
             "results": [context],
         }
@@ -2756,7 +7597,7 @@ class DualScreeningTests(unittest.TestCase):
             "schema_version": 2,
             "track": "chatgpt",
             "model": screening.CHATGPT_FIRST_MODEL,
-            "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+            "protocol_version": screening.FIRST_SCREEN_PROTOCOL_VERSION,
             "input_digest": screening.first_input_digest(
                 candidates, screening.CHATGPT_FIRST_MODEL
             ),
@@ -2883,13 +7724,11 @@ class DualScreeningTests(unittest.TestCase):
                 ("final_screening.json", final),
             ):
                 monthly.save_json(output / name, packet)
-            with self.assertRaisesRegex(
-                RuntimeError, "lacks a completed gpt-5.6-sol"
-            ):
+            with self.assertRaisesRegex(RuntimeError, "integrity seal"):
                 monthly.apply_to_saved_results(output)
             self.assertFalse((output / "applied_changes.json").exists())
 
-    def test_sol_full_text_can_recover_missing_cases_and_upgrade_fair_jbi(self):
+    def test_luna_full_text_can_recover_missing_cases_and_upgrade_fair_jbi(self):
         base_extraction = screening._normalise_extraction(extraction(cases=None))
         context = {
             "context_id": "123|Tomato|Prostate cancer",
@@ -2956,7 +7795,14 @@ class DualScreeningTests(unittest.TestCase):
             screening.CHATGPT_FULL_TEXT_MODEL,
             "responses",
         )
-        second_packet = {"results": [context]}
+        second_packet = {
+            "schema_version": 2,
+            "track": "chatgpt",
+            "model": screening.CHATGPT_SECOND_MODEL,
+            "protocol_version": screening.SCREENING_PROTOCOL_VERSION,
+            "input_digest": "a" * 64,
+            "results": [context],
+        }
         full_text = (
             "x" * 180001
             + " A total of 140 incident prostate cancers were documented."
@@ -2980,7 +7826,7 @@ class DualScreeningTests(unittest.TestCase):
             )
 
         self.assertEqual(len(fake_api.calls), 2)
-        self.assertEqual(fake_api.calls[0]["model"], "gpt-5.6-sol")
+        self.assertEqual(fake_api.calls[0]["model"], "gpt-5.6-luna")
         self.assertEqual(ledger["pending_count"], 0)
         self.assertEqual(
             [item["event"] for item in ledger["events"]],
@@ -3230,6 +8076,9 @@ class DualScreeningTests(unittest.TestCase):
             "final_status": "ELIGIBLE_NOT_POOLABLE",
             "full_text_status": "ELIGIBLE_NOT_POOLABLE",
             "reason": "The Fair appraisal requires further review.",
+            "invalid_key_fields": screening.invalid_key_fields(
+                context["extraction"]
+            ),
             "pmc_source_status": "full_text",
             "full_text_characters_reviewed": len(full_text),
             "pmc_source_sha256": source_manifest["PMC123"]["sha256"],
@@ -3316,6 +8165,8 @@ class DualScreeningTests(unittest.TestCase):
             )
             legacy_packet.pop("manual_full_text_adjudications")
             legacy_packet.pop("manual_full_text_adjudications_digest")
+            legacy_packet.pop("packet_seal_version", None)
+            legacy_packet.pop("packet_sha256", None)
             legacy_packet["input_digest"] = existing_packet["input_digest"]
             monthly.save_json(
                 output / "chatgpt_full_text_review.json",
@@ -3502,7 +8353,7 @@ class DualScreeningTests(unittest.TestCase):
             "authors": ["Example A"],
             "journal": "Journal",
             "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/123/",
-            "cancer": "Total cardiovascular disease (CVD)",
+            "cancer": "Cardiovascular disease",
             "extraction": normalized,
             "jbi": screening._strict_jbi(jbi_answers(yes=6)),
         }
@@ -3579,6 +8430,1724 @@ class DualScreeningTests(unittest.TestCase):
         self.assertIn("Capsicum annuum", synonyms["Pepper (Capsicum)"]["core"])
         self.assertNotIn("black pepper", synonyms["Pepper (Capsicum)"]["core"].casefold())
         self.assertIn("modified Atkins diet", synonyms["Ketogenic diet"]["core"])
+
+    def test_second_screen_concurrency_configuration_is_bounded_and_validated(self):
+        with patch.dict(screening.os.environ, {}, clear=True):
+            self.assertEqual(
+                screening._second_screen_concurrency(),
+                screening.DEFAULT_SECOND_SCREEN_CONCURRENCY,
+            )
+        for raw, expected in (
+            ("1", 1),
+            ("2", 2),
+            ("3", 3),
+            ("4", 4),
+            ("5", 5),
+            ("6", 6),
+            ("7", 7),
+            ("8", 8),
+            (" 2 ", 2),
+        ):
+            with self.subTest(raw=raw), patch.dict(
+                screening.os.environ,
+                {"SECOND_SCREEN_CONCURRENCY": raw},
+                clear=False,
+            ):
+                self.assertEqual(screening._second_screen_concurrency(), expected)
+        for raw in ("", "0", "-1", "9", "2.0", "many"):
+            with self.subTest(raw=raw), patch.dict(
+                screening.os.environ,
+                {"SECOND_SCREEN_CONCURRENCY": raw},
+                clear=False,
+            ), self.assertRaisesRegex(ValueError, "between 1 and 8"):
+                screening._second_screen_concurrency()
+        with self.assertRaisesRegex(ValueError, "between 1 and 8"):
+            screening._second_screen_concurrency(True)
+        with self.assertRaisesRegex(ValueError, "between 1 and 8"):
+            screening._second_screen_concurrency(6.0)
+
+    def test_r2_w6_w8_reverse_completion_preserves_prompts_packets_usage_and_locks(self):
+        for workers in (6, 8):
+            with self.subTest(workers=workers):
+                candidates = r2_candidates_with_context_counts(
+                    [1] * (workers * screening.SECOND_SCREEN_CONTEXTS_PER_CALL),
+                    first_pmid=10_000 + workers * 100,
+                )
+                first_packet = completed_first_packet(candidates)
+                expected_ids = list(screening.expected_contexts(candidates))
+                first_context_order = expected_ids[
+                    :: screening.SECOND_SCREEN_CONTEXTS_PER_CALL
+                ]
+                serial_api = PromptAwareConcurrentStageResponses("second")
+                concurrent_api = ReverseReleaseR2Responses(first_context_order)
+                original_save = screening.save_json
+                write_guard = threading.Lock()
+                active_writes = 0
+                max_active_writes = 0
+
+                def observed_save(path, data):
+                    nonlocal active_writes, max_active_writes
+                    with write_guard:
+                        active_writes += 1
+                        max_active_writes = max(max_active_writes, active_writes)
+                    try:
+                        time.sleep(0.002)
+                        return original_save(path, data)
+                    finally:
+                        with write_guard:
+                            active_writes -= 1
+
+                fixed_time = "2026-09-03T00:00:00-04:00"
+                with tempfile.TemporaryDirectory() as serial_temporary, tempfile.TemporaryDirectory() as concurrent_temporary:
+                    serial_output = Path(serial_temporary)
+                    concurrent_output = Path(concurrent_temporary)
+                    with (
+                        patch.object(screening, "utc_now", return_value=fixed_time),
+                        patch.object(screening, "_update_cost_report"),
+                    ):
+                        serial_packet = screening.run_second_track(
+                            serial_output,
+                            candidates,
+                            first_packet,
+                            chatgpt_runtime(serial_api),
+                            batch_size=screening.SECOND_SCREEN_CONTEXTS_PER_CALL,
+                            concurrency=1,
+                        )
+                    with (
+                        patch.object(
+                            screening,
+                            "save_json",
+                            side_effect=observed_save,
+                        ),
+                        patch.object(screening, "utc_now", return_value=fixed_time),
+                        patch.object(screening, "_update_cost_report"),
+                    ):
+                        concurrent_packet = screening.run_second_track(
+                            concurrent_output,
+                            candidates,
+                            first_packet,
+                            chatgpt_runtime(concurrent_api),
+                            batch_size=screening.SECOND_SCREEN_CONTEXTS_PER_CALL,
+                            concurrency=workers,
+                        )
+                    temporary_files = list(concurrent_output.rglob("*.tmp"))
+                    problem_ledger_exists = (
+                        concurrent_output / "screening_problem_ledger.json"
+                    ).exists()
+
+                serial_prompts = {
+                    tuple(context_ids): call["input"].encode("utf-8")
+                    for context_ids, call in zip(
+                        serial_api.contexts_by_call,
+                        serial_api.calls,
+                    )
+                }
+                concurrent_prompts = {
+                    tuple(context_ids): call["input"].encode("utf-8")
+                    for context_ids, call in zip(
+                        concurrent_api.contexts_by_call,
+                        concurrent_api.calls,
+                    )
+                }
+                self.assertEqual(concurrent_api.max_active, workers)
+                self.assertEqual(
+                    [
+                        context_ids[0]
+                        for context_ids in concurrent_api.completed_contexts_by_call
+                    ],
+                    list(reversed(first_context_order)),
+                )
+                self.assertTrue(
+                    all(
+                        len(context_ids)
+                        == screening.SECOND_SCREEN_CONTEXTS_PER_CALL
+                        for context_ids in concurrent_api.contexts_by_call
+                    )
+                )
+                self.assertEqual(concurrent_prompts, serial_prompts)
+                self.assertEqual(concurrent_packet, serial_packet)
+                self.assertEqual(
+                    json.dumps(
+                        concurrent_packet,
+                        ensure_ascii=False,
+                        indent=2,
+                    ).encode("utf-8"),
+                    json.dumps(
+                        serial_packet,
+                        ensure_ascii=False,
+                        indent=2,
+                    ).encode("utf-8"),
+                )
+                self.assertEqual(concurrent_packet["usage"]["calls"], workers)
+                self.assertEqual(
+                    concurrent_packet["usage"]["input_tokens"],
+                    workers * 10,
+                )
+                self.assertEqual(
+                    concurrent_packet["usage"]["output_tokens"],
+                    workers * 5,
+                )
+                self.assertEqual(max_active_writes, 1)
+                self.assertEqual(temporary_files, [])
+                self.assertFalse(problem_ledger_exists)
+
+    def test_r2_w6_interrupt_seals_subchunks_and_resumes_without_recall(self):
+        workers = 6
+        candidates = r2_candidates_with_context_counts(
+            [16] * workers,
+            first_pmid=12_000,
+        )
+        expected_ids = list(screening.expected_contexts(candidates))
+        context_groups = [
+            expected_ids[index : index + 16]
+            for index in range(0, len(expected_ids), 16)
+        ]
+        first_contexts = {group[0] for group in context_groups}
+        completed_contexts = {
+            context_id
+            for group in context_groups
+            for context_id in group[: screening.SECOND_SCREEN_CONTEXTS_PER_CALL]
+        }
+        remaining_groups = {
+            tuple(group[screening.SECOND_SCREEN_CONTEXTS_PER_CALL :])
+            for group in context_groups
+        }
+        first_packet = completed_first_packet(candidates)
+        gate_stopped = threading.Event()
+        interrupted_api = GateControlledR2Responses(
+            gate_stopped,
+            barrier_parties=workers,
+            wait_first_contexts=first_contexts,
+        )
+        original_gate_stop = screening._ScreeningCallGate.stop
+        original_future_result = screening.Future.result
+        interrupt_lock = threading.Lock()
+        interrupted = False
+
+        def stop_and_release(gate):
+            original_gate_stop(gate)
+            gate_stopped.set()
+
+        def interrupt_first_main_result(future, timeout=None):
+            nonlocal interrupted
+            should_interrupt = False
+            if threading.current_thread() is threading.main_thread():
+                with interrupt_lock:
+                    if not interrupted:
+                        interrupted = True
+                        should_interrupt = True
+            if should_interrupt:
+                if not interrupted_api.initial_calls_started.wait(timeout=5):
+                    raise AssertionError("all W6 R2 workers did not start")
+                raise KeyboardInterrupt("main-thread W6 R2 interrupt")
+            return original_future_result(future, timeout=timeout)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(
+                    screening.Future,
+                    "result",
+                    new=interrupt_first_main_result,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(KeyboardInterrupt, "W6 R2 interrupt"),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(interrupted_api),
+                    batch_size=1,
+                    concurrency=workers,
+                )
+            state = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            shards = list(
+                screening._screening_progress_root(
+                    output,
+                    "chatgpt",
+                    "second",
+                ).rglob("shard_*.json")
+            )
+            ledger_exists_before_resume = (
+                output / "screening_problem_ledger.json"
+            ).exists()
+            resumed_api = PromptAwareConcurrentStageResponses(
+                "second",
+                barrier_parties=workers,
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=workers,
+                )
+            temporary_files = list(output.rglob("*.tmp"))
+
+        self.assertEqual(interrupted_api.max_active, workers)
+        self.assertEqual(len(interrupted_api.calls), workers)
+        self.assertTrue(
+            all(
+                len(context_ids) == screening.SECOND_SCREEN_CONTEXTS_PER_CALL
+                for context_ids in interrupted_api.contexts_by_call
+            )
+        )
+        self.assertEqual(state["completed_contexts"], workers * 8)
+        self.assertEqual(state["usage"]["calls"], workers)
+        self.assertEqual(state["usage"]["input_tokens"], workers * 10)
+        self.assertEqual(state["usage"]["output_tokens"], workers * 5)
+        self.assertEqual(len(shards), workers)
+        self.assertFalse(ledger_exists_before_resume)
+        self.assertEqual(resumed_api.max_active, workers)
+        self.assertEqual(
+            {tuple(context_ids) for context_ids in resumed_api.contexts_by_call},
+            remaining_groups,
+        )
+        self.assertTrue(
+            all(
+                completed_contexts.isdisjoint(context_ids)
+                for context_ids in resumed_api.contexts_by_call
+            )
+        )
+        self.assertEqual(packet["usage"]["calls"], workers * 2)
+        self.assertEqual(packet["usage"]["input_tokens"], workers * 20)
+        self.assertEqual(packet["usage"]["output_tokens"], workers * 10)
+        self.assertEqual(len(packet["results"]), workers * 16)
+        self.assertEqual(temporary_files, [])
+
+    def test_full_text_concurrency_configuration_is_bounded_and_validated(self):
+        with patch.dict(screening.os.environ, {}, clear=True):
+            self.assertEqual(
+                screening._full_text_concurrency(),
+                screening.DEFAULT_FULL_TEXT_CONCURRENCY,
+            )
+        for raw, expected in (("1", 1), ("2", 2), (" 2 ", 2)):
+            with self.subTest(raw=raw), patch.dict(
+                screening.os.environ,
+                {"FULL_TEXT_CONCURRENCY": raw},
+                clear=False,
+            ):
+                self.assertEqual(screening._full_text_concurrency(), expected)
+        for raw in ("", "0", "-1", "3", "2.0", "many"):
+            with self.subTest(raw=raw), patch.dict(
+                screening.os.environ,
+                {"FULL_TEXT_CONCURRENCY": raw},
+                clear=False,
+            ), self.assertRaisesRegex(ValueError, "between 1 and 2"):
+                screening._full_text_concurrency()
+        with self.assertRaisesRegex(ValueError, "between 1 and 2"):
+            screening._full_text_concurrency(True)
+
+    def test_concurrent_second_screen_preserves_prompts_caps_accounting_and_single_writer(self):
+        candidates = candidate_with_pmids(
+            *(str(value) for value in range(1000, 1016))
+        )
+        first_packet = completed_first_packet(candidates)
+        serial_api = PromptAwareConcurrentStageResponses("second")
+        first_contexts = (
+            "1000|Tomato|Prostate cancer",
+            "1008|Tomato|Prostate cancer",
+        )
+        concurrent_api = PromptAwareConcurrentStageResponses(
+            "second",
+            barrier_parties=2,
+            completion_delays={first_contexts[0]: 0.05},
+        )
+        original_save = screening.save_json
+        write_guard = threading.Lock()
+        active_writes = 0
+        max_active_writes = 0
+
+        def observed_save(path, data):
+            nonlocal active_writes, max_active_writes
+            with write_guard:
+                active_writes += 1
+                max_active_writes = max(max_active_writes, active_writes)
+            try:
+                time.sleep(0.002)
+                return original_save(path, data)
+            finally:
+                with write_guard:
+                    active_writes -= 1
+
+        fixed_time = "2026-09-03T00:00:00-04:00"
+        with tempfile.TemporaryDirectory() as serial_temporary, tempfile.TemporaryDirectory() as concurrent_temporary:
+            with (
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                serial = screening.run_second_track(
+                    Path(serial_temporary),
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(serial_api),
+                    batch_size=8,
+                    concurrency=1,
+                )
+            with (
+                patch.object(screening, "save_json", side_effect=observed_save),
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                concurrent = screening.run_second_track(
+                    Path(concurrent_temporary),
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(concurrent_api),
+                    batch_size=8,
+                    concurrency=2,
+                )
+            temporary_files = list(Path(concurrent_temporary).rglob("*.tmp"))
+
+        serial_prompts = {
+            tuple(contexts): call["input"]
+            for contexts, call in zip(serial_api.contexts_by_call, serial_api.calls)
+        }
+        concurrent_prompts = {
+            tuple(contexts): call["input"]
+            for contexts, call in zip(
+                concurrent_api.contexts_by_call,
+                concurrent_api.calls,
+            )
+        }
+        self.assertEqual(concurrent_api.max_active, 2)
+        self.assertEqual(
+            [contexts[0] for contexts in concurrent_api.completed_contexts_by_call],
+            list(reversed(first_contexts)),
+        )
+        self.assertTrue(
+            all(
+                len(contexts) <= screening.SECOND_SCREEN_CONTEXTS_PER_CALL
+                for contexts in concurrent_api.contexts_by_call
+            )
+        )
+        self.assertEqual(concurrent_prompts, serial_prompts)
+        self.assertEqual(concurrent, serial)
+        self.assertEqual(concurrent["usage"]["calls"], 2)
+        self.assertEqual(concurrent["usage"]["input_tokens"], 20)
+        self.assertEqual(concurrent["usage"]["output_tokens"], 10)
+        self.assertEqual(max_active_writes, 1)
+        self.assertEqual(temporary_files, [])
+
+    def test_concurrent_full_text_preserves_complete_sources_bindings_and_manual_adjudication(self):
+        contexts = full_text_contexts_by_pmcid(4)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        sources = {
+            context["pmcid"]: {
+                "status": "full_text",
+                "text": (
+                    f"BEGIN_{context['pmcid']} "
+                    + f"complete source for {context['pmcid']}. " * 120
+                    + f"END_{context['pmcid']}"
+                ),
+                "error": "",
+            }
+            for context in contexts
+        }
+        serial_api = PromptAwareConcurrentStageResponses("full_text")
+        concurrent_api = PromptAwareConcurrentStageResponses(
+            "full_text",
+            barrier_parties=2,
+        )
+        fixed_time = "2026-09-03T00:00:00-04:00"
+        adjudication = {
+            "schema_version": 1,
+            "recorded_at": fixed_time,
+            "adjudications": [
+                {
+                    "context_id": contexts[0]["context_id"],
+                    "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+                    "exclusion_code": None,
+                    "reason": "The complete article remains eligible but not poolable.",
+                }
+            ],
+        }
+        original_save = screening.save_json
+        write_guard = threading.Lock()
+        active_writes = 0
+        max_active_writes = 0
+
+        def observed_save(path, data):
+            nonlocal active_writes, max_active_writes
+            with write_guard:
+                active_writes += 1
+                max_active_writes = max(max_active_writes, active_writes)
+            try:
+                time.sleep(0.002)
+                return original_save(path, data)
+            finally:
+                with write_guard:
+                    active_writes -= 1
+
+        with tempfile.TemporaryDirectory() as serial_temporary, tempfile.TemporaryDirectory() as concurrent_temporary:
+            serial_output = Path(serial_temporary)
+            concurrent_output = Path(concurrent_temporary)
+            screening.save_json(
+                serial_output / screening.FULL_TEXT_MANUAL_ADJUDICATIONS_FILENAME,
+                adjudication,
+            )
+            screening.save_json(
+                concurrent_output / screening.FULL_TEXT_MANUAL_ADJUDICATIONS_FILENAME,
+                adjudication,
+            )
+            with (
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                serial = screening.run_full_text_track(
+                    serial_output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(serial_api),
+                    concurrency=1,
+                )
+            with (
+                patch.object(screening, "save_json", side_effect=observed_save),
+                patch.object(screening, "utc_now", return_value=fixed_time),
+                patch.object(screening, "_update_cost_report"),
+            ):
+                concurrent = screening.run_full_text_track(
+                    concurrent_output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(concurrent_api),
+                    concurrency=2,
+                )
+            temporary_files = list(concurrent_output.rglob("*.tmp"))
+
+        serial_prompts = {
+            tuple(context_ids): call["input"]
+            for context_ids, call in zip(serial_api.contexts_by_call, serial_api.calls)
+        }
+        concurrent_prompts = {
+            tuple(context_ids): call["input"]
+            for context_ids, call in zip(
+                concurrent_api.contexts_by_call,
+                concurrent_api.calls,
+            )
+        }
+        self.assertEqual(concurrent_api.max_active, 2)
+        self.assertEqual(concurrent_prompts, serial_prompts)
+        self.assertEqual(concurrent, serial)
+        self.assertTrue(
+            all(
+                len(context_ids) <= screening.FULL_TEXT_CONTEXTS_PER_CALL
+                for context_ids in concurrent_api.contexts_by_call
+            )
+        )
+        for context_ids, call in zip(
+            concurrent_api.contexts_by_call,
+            concurrent_api.calls,
+        ):
+            item = next(
+                context
+                for context in contexts
+                if context["context_id"] == context_ids[0]
+            )
+            pmcid = item["pmcid"]
+            self.assertIn(f"BEGIN_{pmcid}", call["input"])
+            self.assertIn(f"END_{pmcid}", call["input"])
+            self.assertTrue(
+                all(
+                    f"BEGIN_{other}" not in call["input"]
+                    for other in sources
+                    if other != pmcid
+                )
+            )
+            self.assertLessEqual(
+                len(call["input"]) + len(screening.FULL_TEXT_SYSTEM),
+                screening.FULL_TEXT_MAX_PROMPT_CHARACTERS,
+            )
+        by_context = {item["context_id"]: item for item in concurrent["results"]}
+        for context in contexts:
+            result = by_context[context["context_id"]]
+            source = sources[context["pmcid"]]["text"]
+            self.assertEqual(result["full_text_characters_reviewed"], len(source))
+            self.assertEqual(
+                result["pmc_source_sha256"],
+                hashlib.sha256(source.encode("utf-8")).hexdigest(),
+            )
+            self.assertEqual(
+                result["extraction"]["gender"],
+                context["extraction"]["gender"],
+            )
+            self.assertEqual(
+                result["extraction"]["ethnicity"],
+                context["extraction"]["ethnicity"],
+            )
+            self.assertEqual(
+                result["extraction"]["location"],
+                context["extraction"]["location"],
+            )
+        self.assertTrue(
+            by_context[contexts[0]["context_id"]]["manual_full_text_adjudication"]
+        )
+        self.assertEqual(concurrent["usage"]["calls"], 4)
+        self.assertEqual(max_active_writes, 1)
+        self.assertEqual(temporary_files, [])
+
+    def test_r2_concurrent_interruption_keeps_started_shards_and_resumes_without_recall(self):
+        candidates = candidate_with_pmids("123", "124")
+        first_packet = completed_first_packet(candidates)
+        interrupted_api = PromptAwareConcurrentStageResponses(
+            "second",
+            barrier_parties=2,
+        )
+        original_writer = screening._write_screening_result_shard
+        writer_lock = threading.Lock()
+        writer_calls = 0
+
+        def seal_then_interrupt_once(*args, **kwargs):
+            nonlocal writer_calls
+            durable = original_writer(*args, **kwargs)
+            with writer_lock:
+                writer_calls += 1
+                should_interrupt = writer_calls == 1
+            if should_interrupt:
+                raise KeyboardInterrupt("R2 concurrent subchunk sealed")
+            return durable
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=seal_then_interrupt_once,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "R2 concurrent subchunk"),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(interrupted_api),
+                    batch_size=1,
+                    concurrency=2,
+                )
+            shards = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "second"
+                ).rglob("shard_*.json")
+            )
+            resumed_api = PromptAwareConcurrentStageResponses("second")
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=2,
+                )
+
+        self.assertEqual(interrupted_api.max_active, 2)
+        self.assertEqual(len(interrupted_api.calls), 2)
+        self.assertEqual(len(shards), 2)
+        self.assertEqual(resumed_api.calls, [])
+        self.assertEqual(packet["usage"]["calls"], 2)
+        self.assertEqual(len(packet["results"]), 2)
+
+    def test_r3_concurrent_interruption_keeps_started_shards_and_resumes_without_recall(self):
+        contexts = full_text_contexts_by_pmcid(2)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        sources = {
+            context["pmcid"]: {
+                "status": "full_text",
+                "text": f"Complete source for {context['pmcid']}. " * 120,
+                "error": "",
+            }
+            for context in contexts
+        }
+        interrupted_api = PromptAwareConcurrentStageResponses(
+            "full_text",
+            barrier_parties=2,
+        )
+        original_writer = screening._write_screening_result_shard
+        writer_lock = threading.Lock()
+        writer_calls = 0
+
+        def seal_then_interrupt_once(*args, **kwargs):
+            nonlocal writer_calls
+            durable = original_writer(*args, **kwargs)
+            with writer_lock:
+                writer_calls += 1
+                should_interrupt = writer_calls == 1
+            if should_interrupt:
+                raise KeyboardInterrupt("R3 concurrent subchunk sealed")
+            return durable
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening,
+                    "_write_screening_result_shard",
+                    side_effect=seal_then_interrupt_once,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "R3 concurrent subchunk"),
+            ):
+                screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(interrupted_api),
+                    concurrency=2,
+                )
+            shards = list(
+                screening._screening_progress_root(
+                    output, "chatgpt", "full_text"
+                ).rglob("shard_*.json")
+            )
+            resumed_api = PromptAwareConcurrentStageResponses("full_text")
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(resumed_api),
+                    concurrency=2,
+                )
+
+        self.assertEqual(interrupted_api.max_active, 2)
+        self.assertEqual(len(interrupted_api.calls), 2)
+        self.assertEqual(len(shards), 2)
+        self.assertEqual(resumed_api.calls, [])
+        self.assertEqual(packet["usage"]["calls"], 2)
+        self.assertEqual(len(packet["results"]), 2)
+
+    def test_r2_adaptive_split_subchunk_is_durable_before_later_interruption(self):
+        candidates = candidate()
+        candidates["articles"][0]["candidate_contexts"] = [
+            {
+                "exposure": f"Exposure {index:02d}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(8)
+        ]
+        context_ids = list(screening.expected_contexts(candidates))
+        first_packet = completed_first_packet(candidates)
+        initial_api = FakeResponses(
+            [
+                {"results": []},
+                second_exclusion_payload(context_ids[:4]),
+                KeyboardInterrupt("R2 later split interrupted"),
+            ]
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "R2 later split"),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(initial_api),
+                    batch_size=8,
+                    concurrency=2,
+                )
+            state = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            resumed_api = FakeResponses(
+                [second_exclusion_payload(context_ids[4:])]
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=8,
+                    concurrency=2,
+                )
+
+        initial_memberships = [
+            [context_id for context_id in context_ids if context_id in call["input"]]
+            for call in initial_api.calls
+        ]
+        self.assertEqual(
+            initial_memberships,
+            [context_ids, context_ids[:4], context_ids[4:]],
+        )
+        self.assertEqual(state["completed_contexts"], 4)
+        self.assertEqual(state["usage"]["calls"], 2)
+        self.assertTrue(
+            all(context_id not in resumed_api.calls[0]["input"] for context_id in context_ids[:4])
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+        self.assertEqual(len(packet["results"]), 8)
+
+    def test_r3_adaptive_split_subchunk_is_durable_before_later_interruption(self):
+        contexts = full_text_contexts(4)
+        context_ids = [context["context_id"] for context in contexts]
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        source_text = "Complete source. " * 200
+        sources = {
+            "PMC123": {"status": "full_text", "text": source_text, "error": ""}
+        }
+        initial_api = FakeResponses(
+            [
+                {"results": []},
+                full_text_exclusion_payload(context_ids[:2]),
+                KeyboardInterrupt("R3 later split interrupted"),
+            ]
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "R3 later split"),
+            ):
+                screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(initial_api),
+                    concurrency=2,
+                )
+            state = json.loads(
+                (output / "chatgpt_full_text_review_progress.json").read_text()
+            )
+            resumed_api = FakeResponses(
+                [full_text_exclusion_payload(context_ids[2:])]
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(resumed_api),
+                    concurrency=2,
+                )
+
+        initial_memberships = [
+            [context_id for context_id in context_ids if context_id in call["input"]]
+            for call in initial_api.calls
+        ]
+        self.assertEqual(
+            initial_memberships,
+            [context_ids, context_ids[:2], context_ids[2:]],
+        )
+        self.assertEqual(state["completed_contexts"], 2)
+        self.assertEqual(state["usage"]["calls"], 2)
+        self.assertTrue(
+            all(context_id not in resumed_api.calls[0]["input"] for context_id in context_ids[:2])
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+        self.assertEqual(len(packet["results"]), 4)
+
+    def test_concurrent_r2_and_r3_defer_then_resolve_without_lost_ledger_events(self):
+        candidates = candidate_with_pmids("123", "124", "125", "126")
+        first_packet = completed_first_packet(candidates)
+        r2_first_context = "123|Tomato|Prostate cancer"
+        r2_api = PromptAwareConcurrentStageResponses(
+            "second",
+            barrier_parties=2,
+            fail_first_contexts={r2_first_context},
+        )
+        contexts = full_text_contexts_by_pmcid(4)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        sources = {
+            context["pmcid"]: {
+                "status": "full_text",
+                "text": f"Complete source for {context['pmcid']}. " * 120,
+                "error": "",
+            }
+            for context in contexts
+        }
+        r3_first_context = contexts[0]["context_id"]
+        r3_api = PromptAwareConcurrentStageResponses(
+            "full_text",
+            barrier_parties=2,
+            fail_first_contexts={r3_first_context},
+        )
+        with tempfile.TemporaryDirectory() as r2_temporary, tempfile.TemporaryDirectory() as r3_temporary:
+            r2_output = Path(r2_temporary)
+            r3_output = Path(r3_temporary)
+            with patch.object(screening, "_update_cost_report"):
+                r2_packet = screening.run_second_track(
+                    r2_output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(r2_api),
+                    batch_size=1,
+                    concurrency=2,
+                )
+                r3_packet = screening.run_full_text_track(
+                    r3_output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(r3_api),
+                    concurrency=2,
+                )
+            ledgers = [
+                json.loads(
+                    (output / "screening_problem_ledger.json").read_text()
+                )
+                for output in (r2_output, r3_output)
+            ]
+
+        for api, first_context, packet, ledger in (
+            (r2_api, r2_first_context, r2_packet, ledgers[0]),
+            (r3_api, r3_first_context, r3_packet, ledgers[1]),
+        ):
+            self.assertEqual(api.max_active, 2)
+            self.assertEqual(api.attempts_by_first_context[first_context], 2)
+            self.assertEqual(packet["usage"]["calls"], 4)
+            self.assertEqual(len(packet["results"]), 4)
+            self.assertEqual(ledger["pending_count"], 0)
+            self.assertEqual(
+                [event["event"] for event in ledger["events"]],
+                ["deferred", "resolved"],
+            )
+
+    def test_r2_and_r3_concurrent_circuit_bounds_started_work(self):
+        runtime = chatgpt_runtime(None)
+        for stage, workers, expected_started in (
+            ("second", 4, 6),
+            ("full_text", 2, 4),
+        ):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temporary:
+                output = Path(temporary)
+                attempts = []
+                attempt_lock = threading.Lock()
+                deferred = {}
+
+                def process(unit):
+                    with attempt_lock:
+                        attempts.append(unit)
+                    raise screening.ScreeningGatewayError("global gateway outage")
+
+                with patch("builtins.print"), self.assertRaisesRegex(
+                    screening.UnresolvedScreeningProblems,
+                    "3 consecutive recoverable",
+                ):
+                    screening._run_units_with_problem_deferral(
+                        output,
+                        runtime,
+                        stage,
+                        list(range(5000)),
+                        process,
+                        lambda unit: [f"{unit}|Exposure|Disease"],
+                        lambda unit: f"unit {unit}",
+                        deferred,
+                        lambda: None,
+                        max_workers=workers,
+                        state_lock=threading.RLock(),
+                    )
+                ledger = json.loads(
+                    (output / "screening_problem_ledger.json").read_text()
+                )
+                self.assertEqual(len(attempts), expected_started)
+                self.assertEqual(ledger["pending_count"], expected_started)
+
+    def test_r2_w6_w8_global_outage_bounds_outer_units_and_serializes_ledger(self):
+        runtime = chatgpt_runtime(None)
+        for workers in (6, 8):
+            with self.subTest(workers=workers), tempfile.TemporaryDirectory() as temporary:
+                output = Path(temporary)
+                attempts = []
+                attempt_lock = threading.Lock()
+                deferred = {}
+                original_save = screening.save_json
+                write_lock = threading.Lock()
+                active_writes = 0
+                max_active_writes = 0
+
+                def process(unit):
+                    with attempt_lock:
+                        attempts.append(unit)
+                    raise screening.ScreeningGatewayError(
+                        "global gateway outage"
+                    )
+
+                def observed_save(path, data):
+                    nonlocal active_writes, max_active_writes
+                    with write_lock:
+                        active_writes += 1
+                        max_active_writes = max(
+                            max_active_writes,
+                            active_writes,
+                        )
+                    try:
+                        time.sleep(0.002)
+                        return original_save(path, data)
+                    finally:
+                        with write_lock:
+                            active_writes -= 1
+
+                with (
+                    patch.object(
+                        screening,
+                        "save_json",
+                        side_effect=observed_save,
+                    ),
+                    patch("builtins.print"),
+                    self.assertRaisesRegex(
+                        screening.UnresolvedScreeningProblems,
+                        "3 consecutive recoverable",
+                    ),
+                ):
+                    screening._run_units_with_problem_deferral(
+                        output,
+                        runtime,
+                        "second",
+                        list(range(5000)),
+                        process,
+                        lambda unit: [f"{unit}|Exposure|Disease"],
+                        lambda unit: f"unit {unit}",
+                        deferred,
+                        lambda: None,
+                        max_workers=workers,
+                        state_lock=threading.RLock(),
+                        call_gate=screening._ScreeningCallGate(),
+                    )
+                ledger = json.loads(
+                    (output / "screening_problem_ledger.json").read_text()
+                )
+                temporary_files = list(output.rglob("*.tmp"))
+
+                expected_started = (
+                    screening.MAX_CONSECUTIVE_RECOVERABLE_UNIT_FAILURES
+                    + workers
+                    - 1
+                )
+                self.assertEqual(expected_started, workers + 2)
+                self.assertEqual(set(attempts), set(range(expected_started)))
+                self.assertEqual(len(attempts), expected_started)
+                self.assertFalse(
+                    set(attempts) & set(range(expected_started, 5000))
+                )
+                self.assertEqual(len(deferred), expected_started)
+                self.assertEqual(ledger["pending_count"], expected_started)
+                self.assertEqual(
+                    [event["location"] for event in ledger["events"]],
+                    [f"unit {unit}" for unit in range(expected_started)],
+                )
+                self.assertEqual(max_active_writes, 1)
+                self.assertEqual(temporary_files, [])
+
+    def test_r2_w8_breaker_gate_stops_all_later_normal_and_adaptive_calls(self):
+        workers = 8
+        context_counts = [1, 1, 1, 16, 16, 16, 8, 8]
+        candidates = r2_candidates_with_context_counts(
+            context_counts,
+            first_pmid=13_000,
+        )
+        expected_ids = list(screening.expected_contexts(candidates))
+        context_groups = []
+        offset = 0
+        for count in context_counts:
+            context_groups.append(expected_ids[offset : offset + count])
+            offset += count
+        failure_groups = context_groups[:3]
+        normal_groups = context_groups[3:6]
+        adaptive_groups = context_groups[6:]
+        failed_first_contexts = {group[0] for group in failure_groups}
+        waiting_first_contexts = {
+            group[0] for group in normal_groups + adaptive_groups
+        }
+        invalid_context_sets = {
+            tuple(group) for group in adaptive_groups
+        }
+        completed_contexts = {
+            context_id
+            for group in normal_groups
+            for context_id in group[: screening.SECOND_SCREEN_CONTEXTS_PER_CALL]
+        }
+        first_packet = completed_first_packet(candidates)
+        gate_stopped = threading.Event()
+        outage_api = GateControlledR2Responses(
+            gate_stopped,
+            barrier_parties=workers,
+            fail_first_contexts=failed_first_contexts,
+            invalid_context_sets=invalid_context_sets,
+            wait_first_contexts=waiting_first_contexts,
+        )
+        original_gate_stop = screening._ScreeningCallGate.stop
+        original_gate_admit = screening._ScreeningCallGate.admit
+        rejected_lock = threading.Lock()
+        rejected_after_stop = 0
+
+        def stop_and_release(gate):
+            original_gate_stop(gate)
+            gate_stopped.set()
+
+        def observed_admit(gate):
+            nonlocal rejected_after_stop
+            try:
+                original_gate_admit(gate)
+            except screening._ScreeningCallCancelled:
+                with rejected_lock:
+                    rejected_after_stop += 1
+                raise
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "admit",
+                    new=observed_admit,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(
+                    screening.UnresolvedScreeningProblems,
+                    "3 consecutive recoverable",
+                ),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(outage_api),
+                    batch_size=1,
+                    concurrency=workers,
+                )
+            state = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            ledger_before_resume = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+            shards = list(
+                screening._screening_progress_root(
+                    output,
+                    "chatgpt",
+                    "second",
+                ).rglob("shard_*.json")
+            )
+            temporary_files_before_resume = list(output.rglob("*.tmp"))
+            resumed_api = PromptAwareConcurrentStageResponses(
+                "second",
+                barrier_parties=workers,
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=workers,
+                )
+            ledger_after_resume = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+            temporary_files_after_resume = list(output.rglob("*.tmp"))
+
+        self.assertEqual(outage_api.max_active, workers)
+        self.assertEqual(len(outage_api.calls), workers)
+        self.assertTrue(
+            all(
+                len(context_ids) <= screening.SECOND_SCREEN_CONTEXTS_PER_CALL
+                for context_ids in outage_api.contexts_by_call
+            )
+        )
+        self.assertEqual(rejected_after_stop, 5)
+        self.assertEqual(state["completed_contexts"], len(completed_contexts))
+        self.assertEqual(state["usage"]["calls"], 5)
+        self.assertEqual(state["usage"]["input_tokens"], 50)
+        self.assertEqual(state["usage"]["output_tokens"], 25)
+        self.assertEqual(len(shards), 3)
+        self.assertEqual(ledger_before_resume["pending_count"], 3)
+        self.assertEqual(
+            [event["event"] for event in ledger_before_resume["events"]],
+            ["deferred", "deferred", "deferred"],
+        )
+        self.assertEqual(temporary_files_before_resume, [])
+        self.assertEqual(resumed_api.max_active, workers)
+        self.assertEqual(len(resumed_api.calls), workers)
+        self.assertTrue(
+            all(
+                completed_contexts.isdisjoint(context_ids)
+                for context_ids in resumed_api.contexts_by_call
+            )
+        )
+        self.assertEqual(packet["usage"]["calls"], 13)
+        self.assertEqual(packet["usage"]["input_tokens"], 130)
+        self.assertEqual(packet["usage"]["output_tokens"], 65)
+        self.assertEqual(len(packet["results"]), sum(context_counts))
+        self.assertEqual(ledger_after_resume["pending_count"], 0)
+        self.assertEqual(
+            Counter(
+                event["event"] for event in ledger_after_resume["events"]
+            ),
+            Counter({"deferred": 3, "resolved": 3}),
+        )
+        self.assertEqual(temporary_files_after_resume, [])
+
+    def test_r2_w8_fatal_gate_stops_interleaved_normal_and_adaptive_calls(self):
+        workers = 8
+        context_counts = [16, 16, 16, 16, 8, 8, 8, 8]
+        candidates = r2_candidates_with_context_counts(
+            context_counts,
+            first_pmid=14_000,
+        )
+        expected_ids = list(screening.expected_contexts(candidates))
+        context_groups = []
+        offset = 0
+        for count in context_counts:
+            context_groups.append(expected_ids[offset : offset + count])
+            offset += count
+        normal_groups = context_groups[:4]
+        adaptive_groups = context_groups[4:]
+        initial_context_sets = {
+            tuple(group[: screening.SECOND_SCREEN_CONTEXTS_PER_CALL])
+            for group in context_groups
+        }
+        invalid_context_sets = {
+            tuple(group) for group in adaptive_groups
+        }
+        completed_contexts = {
+            context_id
+            for group in normal_groups
+            for context_id in group[: screening.SECOND_SCREEN_CONTEXTS_PER_CALL]
+        }
+        first_packet = completed_first_packet(candidates)
+        gate_stopped = threading.Event()
+        interrupted_api = GateControlledR2Responses(
+            gate_stopped,
+            barrier_parties=workers,
+            invalid_context_sets=invalid_context_sets,
+            wait_first_contexts={group[0] for group in context_groups},
+        )
+        original_gate_stop = screening._ScreeningCallGate.stop
+        original_gate_admit = screening._ScreeningCallGate.admit
+        original_future_result = screening.Future.result
+        interrupt_lock = threading.Lock()
+        rejection_lock = threading.Lock()
+        interrupted = False
+        rejected_after_stop = 0
+
+        def stop_and_release(gate):
+            original_gate_stop(gate)
+            gate_stopped.set()
+
+        def observed_admit(gate):
+            nonlocal rejected_after_stop
+            try:
+                original_gate_admit(gate)
+            except screening._ScreeningCallCancelled:
+                with rejection_lock:
+                    rejected_after_stop += 1
+                raise
+
+        def interrupt_first_main_result(future, timeout=None):
+            nonlocal interrupted
+            should_interrupt = False
+            if threading.current_thread() is threading.main_thread():
+                with interrupt_lock:
+                    if not interrupted:
+                        interrupted = True
+                        should_interrupt = True
+            if should_interrupt:
+                if not interrupted_api.initial_calls_started.wait(timeout=5):
+                    raise AssertionError("all W8 R2 workers did not start")
+                raise KeyboardInterrupt("main-thread W8 mixed R2 interrupt")
+            return original_future_result(future, timeout=timeout)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "admit",
+                    new=observed_admit,
+                ),
+                patch.object(
+                    screening.Future,
+                    "result",
+                    new=interrupt_first_main_result,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(
+                    KeyboardInterrupt,
+                    "W8 mixed R2 interrupt",
+                ),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(interrupted_api),
+                    batch_size=1,
+                    concurrency=workers,
+                )
+            state = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            shards = list(
+                screening._screening_progress_root(
+                    output,
+                    "chatgpt",
+                    "second",
+                ).rglob("shard_*.json")
+            )
+            ledger_exists_before_resume = (
+                output / "screening_problem_ledger.json"
+            ).exists()
+            temporary_files_before_resume = list(output.rglob("*.tmp"))
+            resumed_api = PromptAwareConcurrentStageResponses(
+                "second",
+                barrier_parties=workers,
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=workers,
+                )
+            temporary_files_after_resume = list(output.rglob("*.tmp"))
+
+        self.assertEqual(interrupted_api.max_active, workers)
+        self.assertEqual(len(interrupted_api.calls), workers)
+        self.assertEqual(
+            {tuple(context_ids) for context_ids in interrupted_api.contexts_by_call},
+            initial_context_sets,
+        )
+        self.assertEqual(rejected_after_stop, workers)
+        self.assertEqual(state["completed_contexts"], len(completed_contexts))
+        self.assertEqual(state["usage"]["calls"], workers)
+        self.assertEqual(state["usage"]["input_tokens"], workers * 10)
+        self.assertEqual(state["usage"]["output_tokens"], workers * 5)
+        self.assertEqual(len(shards), len(normal_groups))
+        self.assertFalse(ledger_exists_before_resume)
+        self.assertEqual(temporary_files_before_resume, [])
+        self.assertEqual(resumed_api.max_active, workers)
+        self.assertEqual(len(resumed_api.calls), workers)
+        self.assertTrue(
+            all(
+                completed_contexts.isdisjoint(context_ids)
+                for context_ids in resumed_api.contexts_by_call
+            )
+        )
+        self.assertEqual(packet["usage"]["calls"], workers * 2)
+        self.assertEqual(packet["usage"]["input_tokens"], workers * 20)
+        self.assertEqual(packet["usage"]["output_tokens"], workers * 10)
+        self.assertEqual(len(packet["results"]), sum(context_counts))
+        self.assertEqual(temporary_files_after_resume, [])
+
+    def test_r2_main_thread_interrupt_stops_started_multicall_worker_and_resumes(self):
+        candidates = candidate_with_pmids("100", "101")
+        candidates["articles"][1]["candidate_contexts"] = [
+            {
+                "exposure": f"Tail exposure {index:02d}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(24)
+        ]
+        expected_ids = list(screening.expected_contexts(candidates))
+        single_id = expected_ids[0]
+        tail_ids = expected_ids[1:]
+        first_packet = completed_first_packet(candidates)
+        gate_stopped = threading.Event()
+        interrupted_api = GateControlledR2Responses(
+            gate_stopped,
+            barrier_parties=2,
+            wait_first_contexts={single_id, tail_ids[0]},
+        )
+        original_gate_stop = screening._ScreeningCallGate.stop
+        original_future_result = screening.Future.result
+        interrupt_lock = threading.Lock()
+        interrupted = False
+
+        def stop_and_release(gate):
+            original_gate_stop(gate)
+            gate_stopped.set()
+
+        def interrupt_first_main_result(future, timeout=None):
+            nonlocal interrupted
+            should_interrupt = False
+            if threading.current_thread() is threading.main_thread():
+                with interrupt_lock:
+                    if not interrupted:
+                        interrupted = True
+                        should_interrupt = True
+            if should_interrupt:
+                if not interrupted_api.initial_calls_started.wait(timeout=5):
+                    raise AssertionError("R2 workers did not both start")
+                raise KeyboardInterrupt("main-thread R2 interrupt")
+            return original_future_result(future, timeout=timeout)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(
+                    screening.Future,
+                    "result",
+                    new=interrupt_first_main_result,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(KeyboardInterrupt, "main-thread R2"),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(interrupted_api),
+                    batch_size=1,
+                    concurrency=2,
+                )
+            state = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            resumed_api = PromptAwareConcurrentStageResponses("second")
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=2,
+                )
+
+        self.assertEqual(len(interrupted_api.calls), 2)
+        self.assertEqual(interrupted_api.max_active, 2)
+        self.assertEqual(state["completed_contexts"], 9)
+        self.assertEqual(state["usage"]["calls"], 2)
+        initially_completed = {single_id, *tail_ids[:8]}
+        self.assertTrue(
+            all(
+                initially_completed.isdisjoint(context_ids)
+                for context_ids in resumed_api.contexts_by_call
+            )
+        )
+        self.assertEqual(len(resumed_api.calls), 2)
+        self.assertEqual(packet["usage"]["calls"], 4)
+        self.assertEqual(len(packet["results"]), 25)
+
+    def test_r2_global_outage_stops_started_multicall_worker_and_resumes(self):
+        candidates = candidate_with_pmids("100", "101", "102", "103")
+        candidates["articles"][3]["candidate_contexts"] = [
+            {
+                "exposure": f"Tail exposure {index:02d}",
+                "cancer": "Prostate cancer",
+                "outcome": "Incidence",
+            }
+            for index in range(24)
+        ]
+        expected_ids = list(screening.expected_contexts(candidates))
+        outage_ids = set(expected_ids[:3])
+        tail_ids = expected_ids[3:]
+        first_packet = completed_first_packet(candidates)
+        gate_stopped = threading.Event()
+        outage_api = GateControlledR2Responses(
+            gate_stopped,
+            barrier_parties=4,
+            fail_first_contexts=outage_ids,
+            wait_first_contexts={tail_ids[0]},
+        )
+        original_gate_stop = screening._ScreeningCallGate.stop
+
+        def stop_and_release(gate):
+            original_gate_stop(gate)
+            gate_stopped.set()
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(
+                    screening.UnresolvedScreeningProblems,
+                    "3 consecutive recoverable",
+                ),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(outage_api),
+                    batch_size=1,
+                    concurrency=4,
+                )
+            state = json.loads(
+                (output / "chatgpt_second_screen_progress.json").read_text()
+            )
+            ledger_before_resume = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+            resumed_api = PromptAwareConcurrentStageResponses("second")
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=4,
+                )
+            ledger_after_resume = json.loads(
+                (output / "screening_problem_ledger.json").read_text()
+            )
+
+        self.assertEqual(len(outage_api.calls), 4)
+        self.assertEqual(outage_api.max_active, 4)
+        self.assertEqual(state["completed_contexts"], 8)
+        self.assertEqual(state["usage"]["calls"], 1)
+        self.assertEqual(ledger_before_resume["pending_count"], 3)
+        self.assertEqual(
+            [event["event"] for event in ledger_before_resume["events"]],
+            ["deferred", "deferred", "deferred"],
+        )
+        self.assertTrue(
+            all(
+                set(tail_ids[:8]).isdisjoint(context_ids)
+                for context_ids in resumed_api.contexts_by_call
+            )
+        )
+        self.assertEqual(len(resumed_api.calls), 5)
+        self.assertEqual(packet["usage"]["calls"], 6)
+        self.assertEqual(len(packet["results"]), 27)
+        self.assertEqual(ledger_after_resume["pending_count"], 0)
+
+    def test_r3_global_outage_stops_started_adaptive_split_and_resumes(self):
+        leading_contexts = full_text_contexts_by_pmcid(3)
+        tail_contexts = full_text_contexts(4, pmcid="PMC999")
+        for index, context in enumerate(tail_contexts):
+            context["pmid"] = "999"
+            context["exposure"] = f"Tail exposure {index:02d}"
+            context["context_id"] = (
+                f"999|{context['exposure']}|{context['cancer']}"
+            )
+            context["pubmed_url"] = "https://pubmed.ncbi.nlm.nih.gov/999/"
+        contexts = leading_contexts + tail_contexts
+        leading_ids = [context["context_id"] for context in leading_contexts]
+        tail_ids = [context["context_id"] for context in tail_contexts]
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        sources = {
+            context["pmcid"]: {
+                "status": "full_text",
+                "text": f"Complete source for {context['pmcid']}. " * 120,
+                "error": "",
+            }
+            for context in contexts
+        }
+        gate_stopped = threading.Event()
+        tail_started = threading.Event()
+
+        class AdaptiveOutageResponses(PromptAwareConcurrentStageResponses):
+            def __init__(self):
+                super().__init__("full_text")
+
+            def create(inner_self, **kwargs):
+                context_ids = inner_self._context_ids(kwargs["input"])
+                first_context = context_ids[0]
+                with inner_self.lock:
+                    inner_self.calls.append(kwargs)
+                    inner_self.contexts_by_call.append(context_ids)
+                    inner_self.active += 1
+                    inner_self.max_active = max(
+                        inner_self.max_active,
+                        inner_self.active,
+                    )
+                try:
+                    if first_context == leading_ids[2]:
+                        if not tail_started.wait(timeout=5):
+                            raise AssertionError("adaptive R3 worker did not start")
+                        raise ConnectionError("global gateway outage")
+                    if first_context in leading_ids[:2]:
+                        raise ConnectionError("global gateway outage")
+                    if first_context == tail_ids[0]:
+                        tail_started.set()
+                        if not gate_stopped.wait(timeout=5):
+                            raise AssertionError("screening call gate did not stop")
+                        payload = {"results": []}
+                    else:
+                        raise AssertionError(
+                            "R3 adaptive subcall launched after the call gate stopped"
+                        )
+                    return SimpleNamespace(
+                        output_text=json.dumps(payload),
+                        usage=SimpleNamespace(input_tokens=10, output_tokens=5),
+                    )
+                finally:
+                    with inner_self.lock:
+                        inner_self.completed_contexts_by_call.append(context_ids)
+                        inner_self.active -= 1
+
+        outage_api = AdaptiveOutageResponses()
+        original_gate_stop = screening._ScreeningCallGate.stop
+
+        def stop_and_release(gate):
+            original_gate_stop(gate)
+            gate_stopped.set()
+
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(
+                    screening._ScreeningCallGate,
+                    "stop",
+                    new=stop_and_release,
+                ),
+                patch.object(screening, "_update_cost_report"),
+                patch("builtins.print"),
+                self.assertRaisesRegex(
+                    screening.UnresolvedScreeningProblems,
+                    "3 consecutive recoverable",
+                ),
+            ):
+                screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(outage_api),
+                    concurrency=2,
+                )
+            state = json.loads(
+                (output / "chatgpt_full_text_review_progress.json").read_text()
+            )
+            resumed_api = PromptAwareConcurrentStageResponses("full_text")
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_full_text_track(
+                    output,
+                    second_packet,
+                    sources,
+                    chatgpt_runtime(resumed_api),
+                    concurrency=2,
+                )
+
+        self.assertEqual(len(outage_api.calls), 4)
+        self.assertEqual(outage_api.contexts_by_call[-1], tail_ids)
+        self.assertEqual(state["completed_contexts"], 0)
+        self.assertEqual(state["usage"]["calls"], 1)
+        self.assertEqual(len(resumed_api.calls), 4)
+        self.assertEqual(packet["usage"]["calls"], 5)
+        self.assertEqual(len(packet["results"]), 7)
+
+    def test_serial_r2_checkpoint_resumes_remaining_work_concurrently(self):
+        candidates = candidate_with_pmids("123", "124", "125")
+        first_packet = completed_first_packet(candidates)
+        serial_api = FakeResponses(
+            [
+                second_exclude_payload("123"),
+                KeyboardInterrupt("serial R2 interrupted"),
+            ]
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            with (
+                patch.object(screening, "_update_cost_report"),
+                self.assertRaisesRegex(KeyboardInterrupt, "serial R2 interrupted"),
+            ):
+                screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(serial_api),
+                    batch_size=1,
+                    concurrency=1,
+                )
+            resumed_api = PromptAwareConcurrentStageResponses(
+                "second",
+                barrier_parties=2,
+            )
+            with patch.object(screening, "_update_cost_report"):
+                packet = screening.run_second_track(
+                    output,
+                    candidates,
+                    first_packet,
+                    chatgpt_runtime(resumed_api),
+                    batch_size=1,
+                    concurrency=2,
+                )
+
+        self.assertEqual(resumed_api.max_active, 2)
+        self.assertEqual(
+            {tuple(contexts) for contexts in resumed_api.contexts_by_call},
+            {
+                ("124|Tomato|Prostate cancer",),
+                ("125|Tomato|Prostate cancer",),
+            },
+        )
+        self.assertEqual(packet["usage"]["calls"], 3)
+        self.assertEqual(len(packet["results"]), 3)
+
+    def test_second_and_full_text_stage_locks_prevent_duplicate_paid_calls(self):
+        candidates = candidate()
+        first_packet = completed_first_packet(candidates)
+        contexts = full_text_contexts(1)
+        second_packet = second_packet_for_full_text(contexts, sealed=True)
+        sources = {
+            "PMC123": {
+                "status": "full_text",
+                "text": "Complete source. " * 200,
+                "error": "",
+            }
+        }
+        for stage in ("second", "full_text"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temporary:
+                output = Path(temporary)
+                api = FakeResponses([])
+                with screening._exclusive_screening_stage_lock(
+                    output,
+                    "chatgpt",
+                    stage,
+                ), self.assertRaisesRegex(RuntimeError, "already running"):
+                    if stage == "second":
+                        screening.run_second_track(
+                            output,
+                            candidates,
+                            first_packet,
+                            chatgpt_runtime(api),
+                            concurrency=2,
+                        )
+                    else:
+                        screening.run_full_text_track(
+                            output,
+                            second_packet,
+                            sources,
+                            chatgpt_runtime(api),
+                            concurrency=2,
+                        )
+                self.assertEqual(api.calls, [])
 
     def test_strict_validation_rejects_duplicate_contexts(self):
         expected = screening.expected_contexts(candidate())

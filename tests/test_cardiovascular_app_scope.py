@@ -34,8 +34,9 @@ class CardiovascularAppScopeTests(unittest.TestCase):
             [float(option[1]) for option in options],
             [record['baseline_risk'] for record in self.registry],
         )
-        self.assertEqual(len(options), 9)
+        self.assertEqual(len(options), 16)
         self.assertIn('value="57.95"', html)
+        self.assertIn('data-baseline-risk-percent="3.69"', html)
         self.assertNotIn('Prostate cancer', html)
 
     def test_disease_api_exposes_incidence_only_and_protocol_values(self):
@@ -55,7 +56,24 @@ class CardiovascularAppScopeTests(unittest.TestCase):
             by_name['Coronary heart disease']['baseline_risk_basis'],
             'equal_weight_male_female',
         )
-        self.assertEqual(by_name['Myocardial infarction']['baseline_risk'], 0.1392)
+        self.assertEqual(by_name['Myocardial infarction']['baseline_risk'], 0.15)
+        self.assertEqual(
+            by_name['Aortic stenosis']['baseline_risk_basis'],
+            'supplemental_overall_lifetime_prevalence',
+        )
+        self.assertEqual(by_name['Aortic stenosis']['baseline_risk'], 0.0369)
+        self.assertEqual(
+            by_name['Non-ST elevation myocardial infarction']['ancestors'],
+            [
+                'Myocardial infarction',
+                'Coronary heart disease',
+                'Cardiovascular disease',
+            ],
+        )
+        self.assertNotIn(
+            'Atherosclerotic cardiovascular disease',
+            by_name['Myocardial infarction']['ancestors'],
+        )
 
     def test_exposure_api_covers_both_requested_vocabulary_files(self):
         synonyms = json.loads(
@@ -84,6 +102,14 @@ class CardiovascularAppScopeTests(unittest.TestCase):
         self.assertEqual(
             app_module.get_scope_config()[app_module.get_major_scope_key('heart attack')]['disease'],
             'Myocardial infarction',
+        )
+        self.assertEqual(
+            app_module.get_scope_config()[app_module.get_major_scope_key('NSTEMI')]['disease'],
+            'Non-ST elevation myocardial infarction',
+        )
+        self.assertEqual(
+            app_module.get_scope_config()[app_module.get_major_scope_key('HFpEF')]['disease'],
+            'Heart failure with preserved ejection fraction',
         )
         self.assertEqual(self.client.get('/summary?disease=PAD').status_code, 200)
         self.assertEqual(self.client.get('/summary?disease=Prostate%20cancer').status_code, 400)

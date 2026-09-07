@@ -24,7 +24,7 @@ STUDY = {
 
 REPORT = {
     "pmid": "123",
-    "disease": "Total cardiovascular disease (CVD)",
+    "disease": "Cardiovascular disease",
     "exposure": "Tomato",
     "outcome": "Incidence",
 }
@@ -97,7 +97,7 @@ class ReviewReportingTests(unittest.TestCase):
         self.assertEqual(second.get_json()["count"], 2)
         self.assertTrue(second.get_json()["notification_sent"])
         self.assertFalse(second.get_json()["results_changed"])
-        saved = persisted["123"]["contexts"]["total_cardiovascular_disease_cvd_tomato_incidence"]
+        saved = persisted["123"]["contexts"]["cardiovascular_disease_tomato_incidence"]
         self.assertEqual(saved["submissions"][0]["data"]["Effect Size"], 1.10)
         notify.assert_called_once()
 
@@ -118,7 +118,7 @@ class ReviewReportingTests(unittest.TestCase):
 
         self.assertEqual(
             first.get_json()["context_key"],
-            "total_cardiovascular_disease_cvd_tomato_incidence",
+            "cardiovascular_disease_tomato_incidence",
         )
         self.assertEqual(first.get_json()["exclusions"], 1)
         self.assertTrue(duplicate.get_json()["already_flagged"])

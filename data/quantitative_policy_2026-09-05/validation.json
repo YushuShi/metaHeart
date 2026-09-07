@@ -1,0 +1,25 @@
+{
+  "date": "2026-09-05",
+  "policy_version": "relaxed-poolability-2026-09-05-v2",
+  "first_screen_protocol_version": 12,
+  "second_and_third_screen_protocol_version": 14,
+  "fable_prompt_version": 3,
+  "first_screen_digest_compatibility": "identical to preserved original source in regression test",
+  "r1_checkpoint": {
+    "path": "data/monthly_updates/all_history_through_2026-09-02/chatgpt_first_screen_progress.json",
+    "sha256": "a04c4ff909d6c66b79a5f763112754bf710487c0b0893d41101ca4dc9267462c",
+    "input_digest": "2e7478593b35104400032f61f082ffdc1e92165d9b7d0e8ebdd0007f8110c3ab",
+    "completed_contexts": 298820
+  },
+  "r2_started": {
+    "chatgpt": false,
+    "claude_gemini": false
+  },
+  "model_calls_made": 0,
+  "tests": {
+    "screening_policy_ui_merge_and_runner": 240,
+    "comparison_and_effect_conversion": 37,
+    "all_passed": true
+  },
+  "extra_regression": "Explicit inverse numeric-dose direction is retained"
+}

@@ -60,72 +60,7 @@ COLUMNS = [
     "total Cases",
 ]
 
-CATEGORY_MEMBERS = {
-    "Carotenoids": {"beta_carotene", "lycopene", "lutein", "zeaxanthin"},
-    "Vitamins A, C, D, E, K": {
-        "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_e", "vitamin_k",
-        "vitamin_k1", "vitamin_k2", "vitamin_k3",
-    },
-    "B Vitamins": {
-        "folic_acid", "pantothenic_acid", "vitamin_b1", "vitamin_b2",
-        "vitamin_b3", "vitamin_b6", "vitamin_b12",
-    },
-    "Antioxidants": {"antioxidants", "coenzyme_q10", "n_acetylcysteine"},
-    "Minerals & Trace Elements": {
-        "calcium", "cesium", "chromium", "copper", "fluoride", "iodine",
-        "iron", "magnesium", "manganese", "mineral_supplements", "molybdenum",
-        "phosphorus", "potassium", "selenium", "zinc",
-    },
-    "Polyphenols & Flavonoids": {
-        "green_tea", "quercetin", "resveratrol", "tea",
-    },
-    "Fruits & Vegetables": {
-        "garlic", "grape", "grapefruit", "legumes", "mushrooms", "olive",
-        "papaya", "pepper_capsicum", "tomato",
-    },
-    "Fermented Foods & Probiotics": {
-        "fermented_foods", "kefir", "kimchi", "lactobacillus", "miso", "natto",
-        "pickled_vegetables", "probiotics", "sauerkraut", "skyr", "yogurt",
-    },
-    "Fatty Acids & Lipids": {
-        "alpha_linolenic_acid", "butyric_acid", "chia_seeds", "cod_liver_oil",
-        "conjugated_linoleic_acid", "docosahexaenoic_acid",
-        "eicosapentaenoic_acid", "fish_oil", "hemp_seeds", "linoleic_acid",
-        "monounsaturated_fat_mufa", "omega_3_fatty_acids",
-        "omega_6_fatty_acids", "phosphatidylcholine",
-        "polyunsaturated_fat_pufa",
-    },
-    "Phytoestrogens": {"flax", "flaxseed", "genistein", "red_clover", "soy"},
-    "Herbal & Botanical": {
-        "black_cohosh", "blue_green_algae", "cannabidiol", "ginkgo",
-        "ginkgo_biloba", "ginseng", "sage", "saw_palmetto",
-    },
-    "Metabolites & Amino Acids": {
-        "animal_protein_intake", "bcaas", "betaine", "carnitine", "choline",
-        "chondroitin", "citrulline", "creatine", "dietary_protein_intake",
-        "egg_protein", "glucosamine", "glutamine", "glycine", "inositol",
-        "isoleucine", "l_tryptophan", "l_tyrosine", "l_valine", "leucine",
-        "nitric_oxide", "plant_protein_intake", "protein_intake", "pyruvate",
-    },
-    "Hormones & Endogenous": {"dehydroepiandrosterone", "melatonin"},
-}
-
-CATEGORY_COLORS = {
-    "Carotenoids": "#E55300",
-    "Vitamins A, C, D, E, K": "#C79000",
-    "B Vitamins": "#0057B8",
-    "Antioxidants": "#1565C0",
-    "Minerals & Trace Elements": "#007C7C",
-    "Polyphenols & Flavonoids": "#6A0DAD",
-    "Fruits & Vegetables": "#2E7D32",
-    "Fermented Foods & Probiotics": "#00838F",
-    "Fatty Acids & Lipids": "#B5001F",
-    "Phytoestrogens": "#7B4A00",
-    "Herbal & Botanical": "#00695C",
-    "Metabolites & Amino Acids": "#880E4F",
-    "Hormones & Endogenous": "#4527A0",
-    "Other": "#37474F",
-}
+from scripts.exposure_taxonomy import CATEGORY_MEMBERS, CATEGORY_COLORS, exposure_category as shared_exposure_category
 
 
 def safe_component(value: Any) -> str:
@@ -146,10 +81,23 @@ def _use_plain_log_ticks(axis: Any) -> None:
 
 
 def exposure_category(slug: str) -> str:
-    return next(
-        (category for category, members in CATEGORY_MEMBERS.items() if slug in members),
-        "Other",
-    )
+    return shared_exposure_category(slug, REPO_ROOT)
+
+
+def draw_hierarchy_mode(fig, path, locale):
+    parts = set(Path(path).parts)
+    mode = 'yes' if 'subexposures_yes' in parts else 'no' if 'subexposures_no' in parts else None
+    if mode is None:
+        return
+    labels = {'en': ('Include subexposures', 'Yes', 'No'),
+              'zh-CN': ('纳入子暴露', '是', '否'), 'zh-TW': ('納入子暴露', '是', '否'),
+              'nl': ('Subblootstellingen opnemen', 'Ja', 'Nee'),
+              'ko': ('하위 노출 포함', '예', '아니요'),
+              'es': ('Incluir subexposiciones', 'Sí', 'No'),
+              'fr': ('Inclure les sous-expositions', 'Oui', 'Non')}
+    label, yes, no = labels.get(locale, labels['en'])
+    fig.text(0.995, 1.005, f"{label}: {yes if mode == 'yes' else no}",
+             ha='right', va='bottom', fontsize=8, color='#37474F')
 
 
 def _numeric(frame: pd.DataFrame, column: str) -> pd.Series:
@@ -164,12 +112,19 @@ def analysis_cases(frame: pd.DataFrame, disease: str) -> pd.Series:
     reported = _numeric(frame, "Cases")
     estimated = _numeric(frame, "Estimated Cases")
     sample_size = _numeric(frame, "Sample Size")
-    baseline = meta_analysis.baseline_risk_for_disease(disease)
-    derived = (
-        np.floor(sample_size * float(baseline) + 0.5)
-        if baseline is not None
-        else pd.Series(np.nan, index=frame.index)
-    )
+    def row_baseline(row: pd.Series) -> float:
+        direct_disease = row.get("Direct Disease")
+        if pd.isna(direct_disease) or str(direct_disease).strip() in {
+            "", "-", "None", "nan",
+        }:
+            direct_disease = disease
+        return meta_analysis.baseline_risk_for_disease(
+            direct_disease,
+            row.get("Gender") or row.get("gender"),
+        )
+
+    baselines = frame.apply(row_baseline, axis=1)
+    derived = np.floor(sample_size * baselines.astype(float) + 0.5)
     return reported.fillna(estimated).fillna(derived)
 
 
@@ -185,6 +140,29 @@ def eligible_effect_type(value: Any) -> bool:
 def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
     payload = json.loads(path.read_text(encoding="utf-8"))
     frame = pd.DataFrame(payload.get("studies", []))
+    if frame.empty:
+        return None
+
+    evidence_records = int(len(frame))
+    unique_articles = int(
+        frame.get("PMID", pd.Series(index=frame.index, dtype=object))
+        .fillna("")
+        .astype(str)
+        .replace({"": np.nan, "None": np.nan, "nan": np.nan})
+        .nunique(dropna=True)
+    )
+    inherited_endpoint_records = int(
+        frame.get(
+            "Disease Hierarchy Inherited", pd.Series(False, index=frame.index)
+        )
+        .map(lambda value: str(value).strip().casefold() in {"true", "1", "yes"})
+        .sum()
+    )
+    frame = meta_analysis.poolable_meta_analysis_rows(frame)
+    if frame.empty:
+        return None
+    from scripts.subexposure_views import selected_pooling_rows
+    frame = pd.DataFrame(selected_pooling_rows(frame.to_dict(orient="records")))
     if frame.empty:
         return None
     if dietary:
@@ -206,7 +184,6 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         (frame["Effect Size"] > 0)
         & (frame["Lower CI"] > 0)
         & (frame["Upper CI"] > frame["Lower CI"])
-        & (cases >= 50)
         & effects
         & quality.isin({"good", "moderate"})
     ].copy()
@@ -241,6 +218,9 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         "eggers p-value": headline.get("eggers_p"),
         "total N": int(sample_sizes.sum()),
         "total Cases": int(case_counts.sum()),
+        "evidence records": evidence_records,
+        "unique articles": unique_articles,
+        "inherited endpoint records": inherited_endpoint_records,
         "category": exposure_category(exposure),
     }
 
@@ -250,7 +230,7 @@ def inventory(cache_root: Path) -> dict[str, list[tuple[Path, str]]]:
 
     The monthly pipeline retains the legacy ``cancer`` key for artifact
     compatibility, while newer MetaHeart caches may use ``disease``. Accepting
-    both keeps old evidence usable and lets all nine disease scopes coexist in
+    both keeps old evidence usable and lets all 16 disease scopes coexist in
     one summary manifest.
     """
 
@@ -280,6 +260,15 @@ def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
     export = pd.DataFrame(rows, columns=COLUMNS)
     export.to_excel(path, index=False)
     book = load_workbook(path)
+    parts = set(path.parts)
+    mode = 'Yes' if 'subexposures_yes' in parts else 'No' if 'subexposures_no' in parts else None
+    if mode:
+        metadata = book.create_sheet('Analysis mode')
+        metadata.append(['Include subexposures', mode])
+        metadata.append(['Evidence rule', 'Transitive child evidence included' if mode == 'Yes' else 'Direct exposure evidence only'])
+        metadata.append(['Pooling rule', 'Eligible independent populations counted once'])
+        metadata.column_dimensions['A'].width = 26
+        metadata.column_dimensions['B'].width = 55
     sheet = book.active
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
@@ -326,13 +315,14 @@ def _forest_caption(
     disease: str,
     locale: str,
     interval_truncated: bool = False,
+    has_significant: bool = False,
 ) -> str:
     disease_text = disease_label(disease, locale)
     association_key = "inverse_caption" if direction == "protective" else "positive_caption"
     parts = [
         plot_text(association_key, locale, disease=disease_text),
         plot_text("pooled_marker_caption", locale),
-        plot_text("significant_caption", locale),
+        *([plot_text("significant_caption", locale)] if has_significant else []),
         plot_text("nonsignificant_caption", locale),
         plot_text("prediction_interval_caption", locale),
     ]
@@ -607,7 +597,9 @@ def forest_plot(
         fig.text(
             0.02,
             0.012,
-            _forest_caption(direction, disease, locale, interval_truncated),
+            _forest_caption(direction, disease, locale, interval_truncated,
+                            has_significant=any((row["upper CI RR"] < 1 or row["lower CI RR"] > 1)
+                                                and x_min <= row["Pooled RR"] <= x_max for row in rows)),
             ha="left",
             va="bottom",
             fontsize=6.8,
@@ -616,6 +608,7 @@ def forest_plot(
             wrap=True,
         )
         path.parent.mkdir(parents=True, exist_ok=True)
+        draw_hierarchy_mode(fig, path, locale)
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(rows)
@@ -873,6 +866,7 @@ def heterogeneity_plot(
             )
         _place_close_labels(fig, ax, labels)
         path.parent.mkdir(parents=True, exist_ok=True)
+        draw_hierarchy_mode(fig, path, locale)
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(eligible)
@@ -907,7 +901,7 @@ def build(
     manifest: dict[str, Any] = {
         "schema_version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "eligibility_note": "Good or Moderate JBI, eligible ratio effect, at least 50 reported or estimated cases; forest summaries require at least two studies per exposure.",
+        "eligibility_note": "Good or Moderate JBI, eligible ratio effect and total sample size; forest summaries require at least two studies per exposure.",
         "languages": list(languages),
         "scopes": {},
     }
@@ -1010,6 +1004,19 @@ def main() -> int:
         help="Generate only these supported language variants (default: all).",
     )
     args = parser.parse_args()
+    if 'Subexposure_views' not in args.cache_root.parts:
+        from scripts.subexposure_views import build_views, view_root
+        build_views(args.cache_root, generate_plots=True)
+        summary = {}
+        for mode in ('yes', 'no'):
+            destination = args.plot_root / ('subexposures_' + mode)
+            manifest = build(view_root(args.cache_root, mode == 'yes'), destination,
+                             tuple(args.languages) if args.languages else None)
+            manifest['include_subexposures'] = mode
+            (destination / 'summary_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+            summary[mode] = {'scopes': len(manifest['scopes']), 'plot_root': str(destination)}
+        print(json.dumps(summary, indent=2))
+        return 0
     manifest = build(
         args.cache_root,
         args.plot_root,

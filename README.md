@@ -8,36 +8,61 @@ multilingual Flask application.
 
 ## Disease and exposure scope
 
-The disease registry is
-[`common_cardiovascular_diseases_lifetime_risk.csv`](common_cardiovascular_diseases_lifetime_risk.csv).
-Its ordered endpoints are:
+The disease registry is [`CVDcombined.csv`](CVDcombined.csv). Its 16 selectable
+endpoints, shown in their automatic evidence-roll-up hierarchy, are:
 
-- Total cardiovascular disease (CVD)
-- Atherosclerotic cardiovascular disease (ASCVD)
-- Coronary heart disease
-- Myocardial infarction
-- Atrial fibrillation
-- Heart failure
-- Stroke
-- Peripheral artery disease
-- Venous thromboembolism
+```text
+Cardiovascular disease
+├── Atherosclerotic cardiovascular disease
+├── Coronary heart disease
+│   └── Myocardial infarction
+│       ├── Non-ST elevation myocardial infarction
+│       └── ST-elevation myocardial infarction
+├── Stroke
+│   ├── Ischemic stroke
+│   └── Hemorrhagic stroke
+├── Heart failure
+│   ├── Heart failure with reduced ejection fraction
+│   └── Heart failure with preserved ejection fraction
+├── Atrial fibrillation
+├── Peripheral artery disease
+├── Valvular heart disease (virtual; not selectable or searched)
+│   └── Aortic stenosis
+└── Venous thromboembolism
+```
+
+Evidence accepted for a narrower endpoint is counted transitively in each
+explicit ancestor: for example, NSTEMI evidence also counts toward myocardial
+infarction, coronary heart disease, and cardiovascular disease. Direct and
+inherited copies of the same evidence are deduplicated in a broader scope.
+ASCVD is an overlapping composite sibling in the supplied hierarchy, so CHD,
+MI, ischemic stroke, and PAD evidence is not inferred into ASCVD. Valvular
+heart disease is a conceptual node used only for Aortic-stenosis roll-up; it is
+not a seventeenth website endpoint.
 
 Monthly discovery uses an endpoint-specific PubMed query for every registry
 row. An import-time invariant prevents the query keys and CSV registry from
 drifting apart. The default `combined` exposure catalog is the collision-checked
-union of `static/exposures.json` and `data/additionalExposure.json`; it currently
-contains 417 exposures. The 29-entry V2 diet-pattern catalog brings the UI/cost
-union to 446 exposures, but is intentionally excluded from MetaHeart PubMed
-discovery and LLM screening.
+union of `data/synonyms_cache.json`, `data/additionalExposure.json`, and
+`data/additionalExposureV2.json`. Its 446 exposures produce 7,136 directly
+searched exposure/disease contexts. Species-level bacterial exposures include
+both spaced and compact genus-initial aliases (for example, `A. muciniphila`
+and `A.muciniphila`). `Diet pill` and `Diet pills` are explicitly excluded.
 
 ## Effect-measure harmonization
 
 Eligible OR, HR, and IRR estimates are converted to RR using the disease's
-lifetime incidence in the CSV registry. If an overall incidence is absent, the
-protocol uses a 50% male / 50% female estimate from the two sex-specific values.
-Peripheral artery disease uses the protocol-specified 20% incidence. The same
-disease-specific baseline risk is used when a saved row must estimate cases
-from a reported total sample size.
+lifetime incidence in the CSV registry. A male- or female-only study uses the
+matching gender-specific risk when it is available and otherwise uses the
+overall risk. A mixed or `NA` study uses the overall risk; if the overall value
+is absent, the protocol estimates it with a 50% male / 50% female average.
+Peripheral artery disease uses the protocol-specified 20% incidence. For
+Aortic stenosis, whose registry row has no overall or female estimate, the
+overall fallback is the source-backed
+[3.69% approximate lifetime prevalence](https://pmc.ncbi.nlm.nih.gov/articles/PMC9068234/);
+the table's 3.2% lifetime incidence remains the male-study value. The same
+disease- and gender-specific baseline selection is used when a saved row must
+estimate cases from a reported total sample size.
 
 ## Evidence screening
 
@@ -48,23 +73,30 @@ track:
 | --- | --- | --- |
 | 1 | Lenient, high-recall title/abstract/MeSH screen | `gpt-5.6-luna` |
 | 2 | Careful eligibility screen, JBI appraisal, and extraction | `gpt-5.6-sol` |
-| 3 | Conditional PMC full-text review | `gpt-5.6-sol` |
+| 3 | Conditional PMC full-text review | `gpt-5.6-luna` |
 
 Round three runs only for an included context with usable PMCID text when JBI
-is Fair, a required quantitative field is missing or invalid, or exposure
-classification remains ambiguous. It is not triggered by missing gender or
-ethnicity.
+is Fair or a required quantitative field remains missing or invalid after Wald
+completion. Pooling requires total sample size, a ratio effect and its confidence
+interval (reported or computed from an exact two-sided p value), and Moderate or
+Good JBI. Case counts, units/scale, adjustment model, subgroup/stratum, direct
+measurement and exposure classification may be unavailable. Missing cases are
+estimated from total N and cardiovascular lifetime risk, labeled as estimated.
+Unstated directions default to higher versus lower or yes versus no and are
+labeled as imputed in the app and exports.
 
 Round two records gender as exactly `male`, `female`, `mixed`, or `NA`, and
 records ethnicity when the article supplies field-specific evidence. If Sol
 cannot find either demographic field, it remains `NA`. Round three preserves
 the round-two demographic values and cannot infer or overwrite them.
 
-Excluded records retain their PMID and one-sentence reason. Included
-quantitative fields retain original-article excerpts, URLs, and source
-locations. ChatGPT is canonical for saved web results. DeepSeek validation
-remains pending until the required Cornell models are available and never
-writes the evidence cache.
+The pre-full-text report contains preliminary round-one and round-two
+exclusions. Finalization replaces it with the canonical Luna-R1, Sol-R2, and
+conditional-Luna-R3 exclusion ledger. Every excluded record retains its PMID
+and one-sentence reason. Included quantitative fields retain original-article
+excerpts, URLs, and source locations. ChatGPT is canonical for saved web
+results. DeepSeek validation remains pending until the required Cornell models
+are available and never writes the evidence cache.
 
 ## Monthly workflow
 
@@ -79,7 +111,9 @@ python scripts/monthly_evidence_update.py \
 ```
 
 The pipeline supports stage-level resumability and a no-lower-date historical
-mode. See [MONTHLY_UPDATE.md](MONTHLY_UPDATE.md) and
+mode. Repeating an all-history run reuses compatible Luna-R1 and Sol-R2
+checkpoints and resumes any missing or model-stale conditional Luna-R3 work.
+See [MONTHLY_UPDATE.md](MONTHLY_UPDATE.md) and
 [docs/monthly-evidence-workflow.md](docs/monthly-evidence-workflow.md) for the
 artifact and lineage contracts.
 
@@ -98,7 +132,13 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`. The public application reads saved analyses from
+Open `http://127.0.0.1:5005`.
+
+Each meta-analysis repository uses a distinct default local port so multiple apps
+can run together. Use the address printed at startup. Setting `PORT` overrides
+this default; choose an unused port.
+
+The public application reads saved analyses from
 `Cached_results/`; new evidence reaches it only through the audited monthly
 workflow.
 
@@ -128,8 +168,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 app.py                                  Flask web application
 meta_analysis.py                        statistical pooling and plots
 effect_measure.py                       registry-backed OR/HR/IRR-to-RR conversion
-common_cardiovascular_diseases_lifetime_risk.csv
-                                        disease registry and incidence inputs
+CVDcombined.csv                         disease hierarchy, aliases, and risk inputs
 scripts/dual_screening.py               staged LLM screening and extraction
 scripts/monthly_evidence_update.py      PubMed discovery, audit, and cache apply
 scripts/build_summary_plots.py          cross-exposure summaries
@@ -139,3 +178,11 @@ data/                                   exposure catalogs and audit artifacts
 static/ and templates/                  multilingual web interface
 tests/                                  unit and regression tests
 ```
+
+### PDF-only source rule for unfinished R3 (2026-09-06)
+
+The conditional full-text runner in `scripts/dual_screening.py` requires an affirmative PDF-only availability statement from the exact official article before writing terminal `EXCLUDE` with code `R3-PDF-ONLY`. A verified PDF download, PDF link, short body, or failed XML/HTML validation is insufficient. A PDF fallback without positive proof remains unresolved and makes no model call. No publication-age cutoff is inferred.
+
+`scripts/pdf_only_source_policy.py` verifies the expected PMID/PMCID and, when available, title against the official XML or HTML availability stub. The monthly source loader captures matching XML stubs before article extraction. Existing repair callers can supply `official_source_xml`, `official_source_html`, or a replayable `pdf_only_proof` in their prevalidated source. The frozen stub, checksum, identity, and affirmative statement are stored in `full_text/<PMCID>.pdf_only_proof.json` within the run, and retained in its source manifest. The proof is replayed at exclusion creation, checkpoint resume, and final validation. No source retrieval or model client is needed to reuse a valid cached proof.
+
+Policy decisions retain the explicit source-format reason and zero model calls in resumable result shards and the final packet. Completed sealed model reviews are reused unchanged, including earlier reviews that used PDF text. Ordinary source failures remain blocked for retry. The monthly runner does not configure a model client for a policy-only run. Regression coverage is in `tests/test_pdf_only_r3_policy.py` and the existing `tests/test_dual_screening.py` suite.
