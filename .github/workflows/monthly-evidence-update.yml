@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 330
     permissions:
       contents: read
+      actions: write
     steps:
       - name: Check out the one-time start gate
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -43,9 +44,14 @@ jobs:
         env:
           NOT_BEFORE: ${{ inputs.not_before }}
         run: python3 -u automation/wait_until.py
+      - name: Start a fresh update with the current repository secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh workflow run monthly-evidence-update.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH" -f mode=update -f not_before=
   update:
     needs: wait_for_start
-    if: ${{ always() && !cancelled() && (needs.wait_for_start.result == 'success' || needs.wait_for_start.result == 'skipped') }}
+    if: ${{ always() && !cancelled() && needs.wait_for_start.result == 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:

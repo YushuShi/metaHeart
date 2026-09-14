@@ -1,4 +1,8 @@
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import re
+import shlex
+from types import SimpleNamespace
 
 import pytest
 
@@ -71,3 +75,57 @@ def test_clock_adjustment_cannot_wait_beyond_hard_limit():
         clock.wait("2026-09-14T04:00:00Z", sleep=frozen_wall_clock)
     assert clock.elapsed == MAX_WAIT_SECONDS
     assert max(clock.sleeps) <= 30
+
+
+def workflow_job(name):
+    path = Path(__file__).resolve().parents[1] / ".github/workflows/monthly-evidence-update.yml"
+    match = re.search(r"^  " + name + r":\n(.*?)(?=^  [A-Za-z_]|\Z)",
+                      path.read_text(), re.MULTILINE | re.DOTALL)
+    assert match, f"Workflow job {name} is missing"
+    return match.group(1)
+
+
+def job_condition(name, event, mode, not_before, result, cancelled):
+    expression = next(line.removeprefix("    if: ") for line in workflow_job(name).splitlines()
+                      if line.startswith("    if: "))
+    expression = expression.removeprefix("${{").removesuffix("}}").strip()
+    expression = expression.replace("&&", " and ").replace("||", " or ")
+    expression = expression.replace("!cancelled()", "not cancelled()")
+    # Evaluate the workflow's small Boolean guard using synthetic event contexts.
+    context = {"github": SimpleNamespace(event_name=event),
+               "inputs": SimpleNamespace(mode=mode, not_before=not_before),
+               "needs": SimpleNamespace(wait_for_start=SimpleNamespace(result=result)),
+               "always": lambda: True, "cancelled": lambda: cancelled}
+    return eval(expression, {"__builtins__": {}}, context)
+
+
+@pytest.mark.parametrize("event,mode,not_before,result,cancelled,waits,updates", [
+    ("schedule", "", "", "skipped", False, False, True),
+    ("workflow_dispatch", "preflight", "", "skipped", False, False, True),
+    ("workflow_dispatch", "preflight", "2026-09-14T04:00:00Z", "skipped", False, False, True),
+    ("workflow_dispatch", "update", "", "skipped", False, False, True),
+    ("workflow_dispatch", "update", "2026-09-14T04:00:00Z", "success", False, True, False),
+    ("workflow_dispatch", "update", "2026-09-14T04:00:00Z", "failure", False, True, False),
+    ("workflow_dispatch", "update", "2026-09-14T04:00:00Z", "cancelled", True, True, False),
+    ("workflow_dispatch", "update", "", "skipped", True, False, False),
+])
+def test_workflow_routes_each_event_without_duplicate_screening(event, mode, not_before,
+                                                               result, cancelled, waits, updates):
+    arguments = (event, mode, not_before, result, cancelled)
+    assert job_condition("wait_for_start", *arguments) is waits
+    assert job_condition("update", *arguments) is updates
+
+
+def test_delayed_gate_queues_fresh_immediate_update_without_api_credentials():
+    body = workflow_job("wait_for_start")
+    assert "${{ secrets." not in body
+    assert "      actions: write" in body
+    assert "GH_TOKEN: ${{ github.token }}" in body
+    assert "DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}" in body
+    dispatch = next(line.strip().removeprefix("run: ") for line in body.splitlines()
+                    if line.strip().startswith("run: gh workflow run"))
+    assert shlex.split(dispatch) == [
+        "gh", "workflow", "run", "monthly-evidence-update.yml",
+        "--repo", "$GITHUB_REPOSITORY", "--ref", "$DEFAULT_BRANCH",
+        "-f", "mode=update", "-f", "not_before=",
+    ]
