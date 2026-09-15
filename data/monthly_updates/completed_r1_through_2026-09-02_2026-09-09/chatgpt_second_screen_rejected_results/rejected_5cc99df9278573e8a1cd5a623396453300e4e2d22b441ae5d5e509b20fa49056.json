@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T23:00:36.776388-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "17158526|Alcohol|Coronary heart disease",
+    "17160636|Docosahexaenoic acid|Cardiovascular disease",
+    "17160636|Docosahexaenoic acid|Stroke",
+    "17160636|Eicosapentaenoic acid|Cardiovascular disease",
+    "17160636|Eicosapentaenoic acid|Stroke",
+    "17161035|Calcium|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17158526|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "17158526|Alcohol|Coronary heart disease",
+      "pmid": "17158526",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Alcohol intake and incidence of coronary disease in Australian aborigines.",
+      "authors": [
+        "Burke V",
+        "Lee AH",
+        "Hunter E",
+        "Spargo R",
+        "Smith R",
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Alcohol and alcoholism (Oxford, Oxfordshire)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident coronary heart disease risk by alcohol intake in Australian Aborigines.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.25,
+        "effect_type": "HR",
+        "ci_lower": 1.03,
+        "ci_upper": 4.9,
+        "p_value": 0.04153919217320635,
+        "ci_confidence_level": 95,
+        "total_n": 514,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Alcohol intake measured in 1988-1989; cardiovascular outcomes ascertained through 2002",
+        "continent": "Oceania",
+        "country": "Australia",
+        "location": "Western Australia",
+        "ethnicity": "Australian Aborigines",
+        "population": "Western Australian Aborigines",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To examine risk for coronary heart disease (CHD) and cardiovascular disease (CVD) in relation to alcohol in a cohort of Australian Aborigines. In 1988-1989, alcohol intake, drinking pattern, and beverage preference were elicited by interviewer-administered questionnaire in Western Australian Aborigines (258 men, 256 women) and cardiovascular outcomes ascertained through linkage to mortality and hospital admission records to 2002.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Methods; total_n derived from reported group counts 258 + 256 = 514"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In proportional hazards models, risk for CHD, relative to lifetime abstainers, was significantly increased in ex-drinkers [Hazard ratio (HR) 2.29, 95% CL 1.23, 4.27], those drinking 41-60 g/day in men or 21-40 g/day in women (HR 2.80, 95% CL 1.04, 7.53), and those drinking >150 g/day for men or >100 g/day for women (HR 2.25, 95% CL 1.03, 4.90) with a J-shaped relationship.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In proportional hazards models, risk for CHD, relative to lifetime abstainers, was significantly increased in ex-drinkers [Hazard ratio (HR) 2.29, 95% CL 1.23, 4.27], those drinking 41-60 g/day in men or 21-40 g/day in women (HR 2.80, 95% CL 1.04, 7.53), and those drinking >150 g/day for men or >100 g/day for women (HR 2.25, 95% CL 1.03, 4.90) with a J-shaped relationship.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "risk for CHD, relative to lifetime abstainers, was significantly increased in ex-drinkers [Hazard ratio (HR) 2.29, 95% CL 1.23, 4.27], those drinking 41-60 g/day in men or 21-40 g/day in women (HR 2.80, 95% CL 1.04, 7.53), and those drinking >150 g/day for men or >100 g/day for women (HR 2.25, 95% CL 1.03, 4.90)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "in a cohort of Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Objective"
+          },
+          "timing": {
+            "excerpt": "In 1988-1989, alcohol intake, drinking pattern, and beverage preference were elicited by interviewer-administered questionnaire in Western Australian Aborigines (258 men, 256 women) and cardiovascular outcomes ascertained through linkage to mortality and hospital admission records to 2002.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Western Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Methods"
+          },
+          "ethnicity": {
+            "excerpt": "Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Objective"
+          },
+          "location": {
+            "excerpt": "Western Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "258 men, 256 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "alcohol intake, drinking pattern, and beverage preference were elicited by interviewer-administered questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17158526/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.39788394459734094,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17160636|Docosahexaenoic acid|Cardiovascular disease",
+      "pmid": "17160636",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Metolachlor-mediated selection of a microalgal strain producing novel polyunsaturated fatty acids.",
+      "authors": [
+        "Robert S",
+        "Mansour MP",
+        "Blackburn SI"
+      ],
+      "journal": "Marine biotechnology (New York, N.Y.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17160636/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This preclinical microalgal study does not examine cardiovascular disease incidence in humans.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17160636|Docosahexaenoic acid|Stroke",
+      "pmid": "17160636",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Metolachlor-mediated selection of a microalgal strain producing novel polyunsaturated fatty acids.",
+      "authors": [
+        "Robert S",
+        "Mansour MP",
+        "Blackburn SI"
+      ],
+      "journal": "Marine biotechnology (New York, N.Y.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17160636/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This preclinical microalgal study does not examine stroke incidence in humans.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17160636|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "17160636",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Metolachlor-mediated selection of a microalgal strain producing novel polyunsaturated fatty acids.",
+      "authors": [
+        "Robert S",
+        "Mansour MP",
+        "Blackburn SI"
+      ],
+      "journal": "Marine biotechnology (New York, N.Y.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17160636/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This preclinical microalgal study does not examine cardiovascular disease incidence in humans.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17160636|Eicosapentaenoic acid|Stroke",
+      "pmid": "17160636",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Metolachlor-mediated selection of a microalgal strain producing novel polyunsaturated fatty acids.",
+      "authors": [
+        "Robert S",
+        "Mansour MP",
+        "Blackburn SI"
+      ],
+      "journal": "Marine biotechnology (New York, N.Y.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17160636/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This preclinical microalgal study does not examine stroke incidence in humans.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17161035|Calcium|Coronary heart disease",
+      "pmid": "17161035",
+      "pmcid": "",
+      "published_date": "2007-01-01",
+      "title": "Comparative use of radionuclide stress testing, coronary artery calcium scanning, and noninvasive coronary angiography for diagnostic and prognostic cardiac assessment.",
+      "authors": [
+        "Berman DS",
+        "Shaw LJ",
+        "Hachamovitch R",
+        "Friedman JD",
+        "Polk DM",
+        "Hayes SW",
+        "Thomson LE",
+        "Germano G",
+        "Wong ND",
+        "Kang X",
+        "Rozanski A"
+      ],
+      "journal": "Seminars in nuclear medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17161035/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of cardiac imaging rather than an original incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

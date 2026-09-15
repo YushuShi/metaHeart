@@ -1,0 +1,2225 @@
+{
+  "records": [
+    {
+      "context_id": "20827346|Vitamin B6|Stroke",
+      "pmid": "20827346",
+      "exposure": "Vitamin B6",
+      "cancer": "Stroke",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/response_1.json",
+          "sha256": "5c9f5291712c4a3e4e98d2951e3e8f8f2c3857c29ad220a244c10749c6075b5f",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/request_1.json",
+          "request_sha256": "f4c80551f54b9bd7606b7c7d8cd732231ed53594a0b3c85a76716a6b2ca5f95b",
+          "row": {
+            "context_id": "20827346|Vitamin B6|Stroke",
+            "pmid": "20827346",
+            "pmcid": "PMC2933448",
+            "published_date": "2010-08-01",
+            "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+            "authors": [
+              "Park Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "exposure": "Vitamin B6",
+            "cancer": "Stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This case-control study reports incident first-event stroke in relation to dietary vitamin B6 intake.",
+            "missing_key_fields": [
+              "effect_size",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": "OR",
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": 95.0,
+              "total_n": 138,
+              "cases": 69,
+              "comparison_type": "Higher versus lower",
+              "design": "case_control",
+              "timing": "Dietary intake during the year before interview; first-event stroke cases",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "Korea",
+              "ethnicity": "NA",
+              "population": "Patients with first-event stroke and matched healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We recruited patients admitted to Hanyang University Seoul Hospital for treatment of first event of stroke (n = 69) between May 2007 and January 2009 to participate in the present study. The 69 cases were age-, sex-, and body mass index-matched to healthy controls (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects; total_n derived from reported group counts 69 + 69 = 138"
+                },
+                "cases": {
+                  "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "effect_size": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Results, paragraph 2"
+                },
+                "confidence_interval": null,
+                "p_value": {
+                  "excerpt": "A P value of < 0.05 was considered statistically significant.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "design": {
+                  "excerpt": "Multivariable logistic models were used to determine the independent effects on stroke status.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Introduction, final paragraph"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+                  "location": "Title"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Unclear",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/response_2.json",
+          "sha256": "89abfa543555e4b38a0ab9c72edee43daa38b8d11da9488ec28c43d7454732d0",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/request_2.json",
+          "request_sha256": "22c88226abdd9f47dda2d125fa67c7b16a6169dbf597c5daaf6c6ee99d2aa09d",
+          "row": {
+            "context_id": "20827346|Vitamin B6|Stroke",
+            "pmid": "20827346",
+            "pmcid": "PMC2933448",
+            "published_date": "2010-08-01",
+            "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+            "authors": [
+              "Park Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "exposure": "Vitamin B6",
+            "cancer": "Stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "The full text reports a case-control study of incident stroke and dietary vitamin B6, but does not provide a recoverable vitamin-B6-specific effect estimate or confidence interval in the supplied text.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 138,
+              "cases": 69,
+              "comparison_type": "Higher versus lower",
+              "design": "case_control",
+              "timing": "Dietary intake during the year before interview; first stroke event cases recruited May 2007-January 2009",
+              "continent": "Asia",
+              "country": "Korea",
+              "location": "Korea",
+              "ethnicity": "NA",
+              "population": "Patients with a first stroke event and age-, sex-, and BMI-matched healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": false,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We recruited patients admitted to Hanyang University Seoul Hospital for treatment of first event of stroke (n = 69) between May 2007 and January 2009 to participate in the present study. The 69 cases were age-, sex-, and body mass index-matched to healthy controls (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Abstract; total_n derived from reported group counts 69 + 69 = 138"
+                },
+                "cases": {
+                  "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects"
+                },
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Statistical analysis"
+                },
+                "design": {
+                  "excerpt": "Multivariable logistic models were used to determine the independent effects on stroke status.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Statistical analysis"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Title"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+                  "location": "Title"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Dietary intake"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 100.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "20827346|Vitamin C|Stroke",
+      "pmid": "20827346",
+      "exposure": "Vitamin C",
+      "cancer": "Stroke",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/response_1.json",
+          "sha256": "5c9f5291712c4a3e4e98d2951e3e8f8f2c3857c29ad220a244c10749c6075b5f",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/request_1.json",
+          "request_sha256": "f4c80551f54b9bd7606b7c7d8cd732231ed53594a0b3c85a76716a6b2ca5f95b",
+          "row": {
+            "context_id": "20827346|Vitamin C|Stroke",
+            "pmid": "20827346",
+            "pmcid": "PMC2933448",
+            "published_date": "2010-08-01",
+            "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+            "authors": [
+              "Park Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "exposure": "Vitamin C",
+            "cancer": "Stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This case-control study reports incident first-event stroke in relation to dietary vitamin C intake.",
+            "missing_key_fields": [
+              "effect_size",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": "OR",
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": 95.0,
+              "total_n": 138,
+              "cases": 69,
+              "comparison_type": "Higher versus lower",
+              "design": "case_control",
+              "timing": "Dietary intake during the year before interview; first-event stroke cases",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "Korea",
+              "ethnicity": "NA",
+              "population": "Patients with first-event stroke and matched healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We recruited patients admitted to Hanyang University Seoul Hospital for treatment of first event of stroke (n = 69) between May 2007 and January 2009 to participate in the present study. The 69 cases were age-, sex-, and body mass index-matched to healthy controls (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects; total_n derived from reported group counts 69 + 69 = 138"
+                },
+                "cases": {
+                  "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "effect_size": {
+                  "excerpt": "However, intake of antioxidant vitamins, such as carotene, vitamin C, and vitamin E was not associated with the risk of stroke.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Results, paragraph 2"
+                },
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "design": {
+                  "excerpt": "Multivariable logistic models were used to determine the independent effects on stroke status.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Introduction, final paragraph"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+                  "location": "Title"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Unclear",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/response_3.json",
+          "sha256": "00fb06901ea2d8e77364e6f75e3caee825b77d1bd9255d30f8839ee06e6d2c63",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/request_3.json",
+          "request_sha256": "47e48ffa301a5722bb8a52cd96426b4b47dddc91d5a199f326a454a5e5742fe7",
+          "row": {
+            "context_id": "20827346|Vitamin C|Stroke",
+            "pmid": "20827346",
+            "pmcid": "PMC2933448",
+            "published_date": "2010-08-01",
+            "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+            "authors": [
+              "Park Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "exposure": "Vitamin C",
+            "cancer": "Stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This relevant case-control study reported no numerical vitamin C estimate, so it is retained but not poolable.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 138,
+              "cases": 69,
+              "comparison_type": "Higher versus lower",
+              "design": "case-control",
+              "timing": "Dietary intake during the year before interview; first-event stroke cases recruited May 2007 to January 2009",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "Korea",
+              "ethnicity": "NA",
+              "population": "Korean adults with first-event stroke and healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": false,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We recruited patients admitted to Hanyang University Seoul Hospital for treatment of first event of stroke (n = 69) between May 2007 and January 2009 to participate in the present study. The 69 cases were age-, sex-, and body mass index-matched to healthy controls (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects; total_n derived from reported group counts 69 + 69 = 138"
+                },
+                "cases": {
+                  "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "effect_size": {
+                  "excerpt": "However, intake of antioxidant vitamins, such as carotene, vitamin C, and vitamin E was not associated with the risk of stroke.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Results, paragraph 2"
+                },
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": null,
+                "design": {
+                  "excerpt": "Multivariable logistic models were used to determine the independent effects on stroke status.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Statistical analysis"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Introduction, final paragraph"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+                  "location": "Title"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 100.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "20827346|Vitamin E|Stroke",
+      "pmid": "20827346",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/response_1.json",
+          "sha256": "5c9f5291712c4a3e4e98d2951e3e8f8f2c3857c29ad220a244c10749c6075b5f",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/request_1.json",
+          "request_sha256": "f4c80551f54b9bd7606b7c7d8cd732231ed53594a0b3c85a76716a6b2ca5f95b",
+          "row": {
+            "context_id": "20827346|Vitamin E|Stroke",
+            "pmid": "20827346",
+            "pmcid": "PMC2933448",
+            "published_date": "2010-08-01",
+            "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+            "authors": [
+              "Park Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "exposure": "Vitamin E",
+            "cancer": "Stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This case-control study reports incident first-event stroke in relation to dietary vitamin E intake.",
+            "missing_key_fields": [
+              "effect_size",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": "OR",
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": 95.0,
+              "total_n": 138,
+              "cases": 69,
+              "comparison_type": "Higher versus lower",
+              "design": "case_control",
+              "timing": "Dietary intake during the year before interview; first-event stroke cases",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "Korea",
+              "ethnicity": "NA",
+              "population": "Patients with first-event stroke and matched healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We recruited patients admitted to Hanyang University Seoul Hospital for treatment of first event of stroke (n = 69) between May 2007 and January 2009 to participate in the present study. The 69 cases were age-, sex-, and body mass index-matched to healthy controls (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects; total_n derived from reported group counts 69 + 69 = 138"
+                },
+                "cases": {
+                  "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "effect_size": {
+                  "excerpt": "However, intake of antioxidant vitamins, such as carotene, vitamin C, and vitamin E was not associated with the risk of stroke.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Results, paragraph 2"
+                },
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "design": {
+                  "excerpt": "Multivariable logistic models were used to determine the independent effects on stroke status.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Statistical analysis"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Introduction, final paragraph"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+                  "location": "Title"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Unclear",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/response_3.json",
+          "sha256": "00fb06901ea2d8e77364e6f75e3caee825b77d1bd9255d30f8839ee06e6d2c63",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/acf74ac5eae1591be702ed7574dd9e8f5a6b5c9ebf1c1eb62e1b4c0981b7c94a/request_3.json",
+          "request_sha256": "47e48ffa301a5722bb8a52cd96426b4b47dddc91d5a199f326a454a5e5742fe7",
+          "row": {
+            "context_id": "20827346|Vitamin E|Stroke",
+            "pmid": "20827346",
+            "pmcid": "PMC2933448",
+            "published_date": "2010-08-01",
+            "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+            "authors": [
+              "Park Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "exposure": "Vitamin E",
+            "cancer": "Stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This relevant case-control study reported no numerical vitamin E estimate, so it is retained but not poolable.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 138,
+              "cases": 69,
+              "comparison_type": "Higher versus lower",
+              "design": "case-control",
+              "timing": "Dietary intake during the year before interview; first-event stroke cases recruited May 2007 to January 2009",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "Korea",
+              "ethnicity": "NA",
+              "population": "Korean adults with first-event stroke and healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": false,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "We recruited patients admitted to Hanyang University Seoul Hospital for treatment of first event of stroke (n = 69) between May 2007 and January 2009 to participate in the present study. The 69 cases were age-, sex-, and body mass index-matched to healthy controls (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects; total_n derived from reported group counts 69 + 69 = 138"
+                },
+                "cases": {
+                  "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "effect_size": {
+                  "excerpt": "However, intake of antioxidant vitamins, such as carotene, vitamin C, and vitamin E was not associated with the risk of stroke.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Results, paragraph 2"
+                },
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": null,
+                "design": {
+                  "excerpt": "Multivariable logistic models were used to determine the independent effects on stroke status.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Statistical analysis"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Subjects"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Introduction, final paragraph"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+                  "location": "Title"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933448/",
+                  "location": "Subjects and Methods, Dietary intake"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 100.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "27698959|Folic acid|Ischemic stroke",
+      "pmid": "27698959",
+      "exposure": "Folic acid",
+      "cancer": "Ischemic stroke",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/f816a85f6a9623c49ebe4e2d3cd791fc95eece55d95f068f8282e29f1f3628d8",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/f816a85f6a9623c49ebe4e2d3cd791fc95eece55d95f068f8282e29f1f3628d8/response_1.json",
+          "sha256": "7137b96fbb0a55eba0a6c16080a6e0846556718389cab0701d44ef7d93361ad5",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/f816a85f6a9623c49ebe4e2d3cd791fc95eece55d95f068f8282e29f1f3628d8/request_1.json",
+          "request_sha256": "15d55d52bfc5e8b0c49430ffba93a1a9b41c85535c4f5424fc512e01e1973709",
+          "row": {
+            "context_id": "27698959|Folic acid|Ischemic stroke",
+            "pmid": "27698959",
+            "pmcid": "PMC5037069",
+            "published_date": "2016-10-01",
+            "title": "Intake of antioxidants and B vitamins is inversely associated with ischemic stroke and cerebral atherosclerosis.",
+            "authors": [
+              "Choe H",
+              "Hwang JY",
+              "Yun JA",
+              "Kim JM",
+              "Song TJ",
+              "Chang N",
+              "Kim YJ",
+              "Kim Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+            "exposure": "Folic acid",
+            "cancer": "Ischemic stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "The full text provides an adjusted odds ratio and 95% confidence interval for dietary folate and ischemic stroke.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.155,
+              "effect_type": "OR",
+              "ci_lower": 0.025,
+              "ci_upper": 0.939,
+              "p_value": 0.043853481999050134,
+              "ci_confidence_level": 95.0,
+              "total_n": 120,
+              "cases": 60,
+              "comparison_type": "Higher versus lower",
+              "design": "case-control",
+              "timing": "Dietary intake was assessed within 7 days of stroke onset.",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "metropolitan area of Seoul, Korea",
+              "ethnicity": "NA",
+              "population": "Adults with acute ischemic stroke and control subjects",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "As a result, twenty patients were excluded because of negative diffusion-weighted brain magnetic resonance imaging (MRI) results, three were excluded due to stroke of other determined etiology (SOD), and one was excluded because of an absence of clinical data. Thus, a total of 117 patients were included in comparison of dietary intake and blood homocysteine concentration among different subtypes categorized according to TOAST.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Recruitment of ischemic stroke patients and controls; total_n derived from reported group counts 117 + 3 = 120"
+                },
+                "cases": {
+                  "excerpt": "Thus, the case and control groups contained 60 subjects each.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Recruitment of ischemic stroke patients and controls"
+                },
+                "effect_size": {
+                  "excerpt": "Dietary intake of vitamin C (OR, 0.093; 95% CI, 0.016-0.536) and folate (OR, 0.155; 95% CI, 0.025-0.939) were also negatively associated with the risk of stroke after adjusting for conventional risk factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Results, Dietary intake of fruits and vegetables and dietary intake of subjects"
+                },
+                "confidence_interval": {
+                  "excerpt": "Dietary intake of vitamin C (OR, 0.093; 95% CI, 0.016-0.536) and folate (OR, 0.155; 95% CI, 0.025-0.939) were also negatively associated with the risk of stroke after adjusting for conventional risk factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Results, Dietary intake of fruits and vegetables and dietary intake of subjects"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "The intakes of fruits, vegetables, vitamin C, and folate were inversely associated with the risk of ischemic stroke after adjusting for confounding factors.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, results"
+                },
+                "design": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Recruitment of ischemic stroke patients and controls"
+                },
+                "timing": {
+                  "excerpt": "FFQ administration took approximately 30 min and was completed within 7 days of stroke onset.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Dietary assessment"
+                },
+                "continent": {
+                  "excerpt": "A total of 147 patients and 144 control subjects were recruited consecutively in the metropolitan area of Seoul, Korea.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Abstract, Subjects/Methods"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "metropolitan area of Seoul, Korea",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, methods"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Dietary assessment"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 100.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/f816a85f6a9623c49ebe4e2d3cd791fc95eece55d95f068f8282e29f1f3628d8/response_3.json",
+          "sha256": "f579bdedc6452f95e53e8aa329cf98204f1281bafa3a4ebdb14eccde4a200a08",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/f816a85f6a9623c49ebe4e2d3cd791fc95eece55d95f068f8282e29f1f3628d8/request_3.json",
+          "request_sha256": "61d20463cccc273c2c80d74062d9d16d46c1d2ad056a91f429d41bf56f4eb85b",
+          "row": {
+            "context_id": "27698959|Folic acid|Ischemic stroke",
+            "pmid": "27698959",
+            "pmcid": "PMC5037069",
+            "published_date": "2016-10-01",
+            "title": "Intake of antioxidants and B vitamins is inversely associated with ischemic stroke and cerebral atherosclerosis.",
+            "authors": [
+              "Choe H",
+              "Hwang JY",
+              "Yun JA",
+              "Kim JM",
+              "Song TJ",
+              "Chang N",
+              "Kim YJ",
+              "Kim Y"
+            ],
+            "journal": "Nutrition research and practice",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+            "exposure": "Folic acid",
+            "cancer": "Ischemic stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This case-control study reports incident ischemic stroke and an adjusted folate intake association with stroke risk.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.155,
+              "effect_type": "OR",
+              "ci_lower": 0.025,
+              "ci_upper": 0.939,
+              "p_value": 0.043853481999050134,
+              "ci_confidence_level": 95,
+              "total_n": 120,
+              "cases": 60,
+              "comparison_type": "Higher versus lower dietary folate intake category; reference category not specified in the supplied text",
+              "design": "case-control",
+              "timing": "Dietary intake was assessed within 7 days of stroke onset in cases; controls were assessed during recruitment.",
+              "continent": "Asia",
+              "country": "South Korea",
+              "location": "metropolitan area of Seoul, Korea",
+              "ethnicity": "NA",
+              "population": "Adults with acute ischemic stroke and control subjects",
+              "gender": "NA",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, methods"
+                },
+                "cases": {
+                  "excerpt": "Sixty participants each in the case and control groups were included in analyses after 1:1 frequency matching.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, methods"
+                },
+                "effect_size": {
+                  "excerpt": "Dietary intake of vitamin C (OR, 0.093; 95% CI, 0.016-0.536) and folate (OR, 0.155; 95% CI, 0.025-0.939) were also negatively associated with the risk of stroke after adjusting for conventional risk factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Results, Dietary intake of fruits and vegetables and dietary intake of subjects"
+                },
+                "confidence_interval": {
+                  "excerpt": "Dietary intake of vitamin C (OR, 0.093; 95% CI, 0.016-0.536) and folate (OR, 0.155; 95% CI, 0.025-0.939) were also negatively associated with the risk of stroke after adjusting for conventional risk factors.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Results, Dietary intake of fruits and vegetables and dietary intake of subjects"
+                },
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "The intakes of fruits, vegetables, vitamin C, and folate were inversely associated with the risk of ischemic stroke after adjusting for confounding factors.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, results"
+                },
+                "design": {
+                  "excerpt": "A total of 147 patients and 144 control subjects were recruited consecutively in the metropolitan area of Seoul, Korea. Sixty participants each in the case and control groups were included in analyses after 1:1 frequency matching.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, methods"
+                },
+                "timing": {
+                  "excerpt": "FFQ administration took approximately 30 min and was completed within 7 days of stroke onset.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Dietary assessment"
+                },
+                "continent": null,
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "metropolitan area of Seoul, Korea",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27698959/",
+                  "location": "Abstract, methods"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5037069/",
+                  "location": "Subjects and Methods, Dietary assessment"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "No",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "35886483|Dairy|Coronary heart disease",
+      "pmid": "35886483",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in ci_or_p_value, effect_size, poolability. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619",
+      "differing_fields": [
+        "ci_or_p_value",
+        "effect_size",
+        "poolability"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/response_1.json",
+          "sha256": "81408b6b4f191381c39c85eac22e57ca6e8b457a1637b48016ecceb7b25d9d54",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/request_1.json",
+          "request_sha256": "da3c4a88a896966119cdc7e70127e7b001e44f6c8e7b21b918312cff8bdbe856",
+          "row": {
+            "context_id": "35886483|Dairy|Coronary heart disease",
+            "pmid": "35886483",
+            "pmcid": "PMC9318796",
+            "published_date": "2022-07-15",
+            "title": "Dietary Habits of Patients with Coronary Artery Disease: A Case-Control Study from Pakistan.",
+            "authors": [
+              "Hanif MK",
+              "Fan Y",
+              "Wang L",
+              "Jiang H",
+              "Li Z",
+              "Ma M",
+              "Ma L",
+              "Ma M"
+            ],
+            "journal": "International journal of environmental research and public health",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+            "exposure": "Dairy",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This case-control study reports an in-scope coronary artery disease outcome and an adjusted odds ratio for milk consumption.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 1.4,
+              "effect_type": "OR",
+              "ci_lower": 0.91,
+              "ci_upper": 2.16,
+              "p_value": 0.075,
+              "ci_confidence_level": 95,
+              "total_n": 500,
+              "cases": 250,
+              "comparison_type": "Higher versus lower",
+              "design": "case_control",
+              "timing": "Data collected August 2021 to March 2022",
+              "continent": "Asia",
+              "country": "Pakistan",
+              "location": "Lahore",
+              "ethnicity": "NA",
+              "population": "Adults with coronary artery disease and healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 500 subjects were selected, of which 250 were coronary artery disease patients and 250 were healthy controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract; section 2.1 Enrollment of Patients"
+                },
+                "cases": {
+                  "excerpt": "The sample size was 246 cases and 246 controls which were rounded off as 250 cases and 250 controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "effect_size": {
+                  "excerpt": "1.40 0.91",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.91 2.16",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "p_value": {
+                  "excerpt": "0.075",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "design": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract; section 2 Materials and Methods"
+                },
+                "timing": {
+                  "excerpt": "The data was collected from August 2021 to March 2022.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.1 Enrollment of Patients"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "data was collected from the Punjab Institute of Cardiology in Lahore and the University of Lahore Teaching Hospital",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "A Harvard University food-frequency questionnaire was customized to evaluate diet patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.4 Assessment of Food Habits"
+                }
+              },
+              "p_value_reported_as": "0.075",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "No",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/response_2.json",
+          "sha256": "7353475cb2809637fb2c24896038a53c4d5227c71e6131f6ad573ce243d07644",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/request_2.json",
+          "request_sha256": "e1d3a80b4628e186529bac19300461d378e5742c4bd18065e206bbaffe36470c",
+          "row": {
+            "context_id": "35886483|Dairy|Coronary heart disease",
+            "pmid": "35886483",
+            "pmcid": "PMC9318796",
+            "published_date": "2022-07-15",
+            "title": "Dietary Habits of Patients with Coronary Artery Disease: A Case-Control Study from Pakistan.",
+            "authors": [
+              "Hanif MK",
+              "Fan Y",
+              "Wang L",
+              "Jiang H",
+              "Li Z",
+              "Ma M",
+              "Ma L",
+              "Ma M"
+            ],
+            "journal": "International journal of environmental research and public health",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+            "exposure": "Dairy",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "The case-control study reports incident coronary artery disease but provides separate milk and yogurt estimates rather than one aggregate dairy estimate.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 500,
+              "cases": 250,
+              "comparison_type": "Higher versus lower",
+              "design": "case-control",
+              "timing": "August 2021 to March 2022",
+              "continent": "Asia",
+              "country": "Pakistan",
+              "location": "Lahore",
+              "ethnicity": "NA",
+              "population": "Adults with coronary artery disease and age- and gender-matched healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": true,
+              "wald_inputs_same_estimate": false,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 500 subjects were selected, of which 250 were coronary artery disease patients and 250 were healthy controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract; section 2.1, Enrollment of Patients"
+                },
+                "cases": {
+                  "excerpt": "The sample size was 246 cases and 246 controls which were rounded off as 250 cases and 250 controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.1, Enrollment of Patients; Table 4"
+                },
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "The controls were age and gender-matched healthy people from the same hospital who came with patients as attendants.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.1, Enrollment of Patients"
+                },
+                "design": {
+                  "excerpt": "A non-probability convenient sampling technique was used to collect the data for this case control study.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.1, Enrollment of Patients"
+                },
+                "timing": {
+                  "excerpt": "The data was collected from August 2021 to March 2022.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.1, Enrollment of Patients, paragraph 3"
+                },
+                "continent": {
+                  "excerpt": "Adults in South Asian countries have high chances of developing coronary artery disease (CAD)",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "data was collected from the Punjab Institute of Cardiology in Lahore and the University of Lahore Teaching Hospital",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "A Harvard University food-frequency questionnaire was customized to evaluate diet patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.4, Assessment of Food Habits"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "No",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "35886483|Fermented foods|Coronary heart disease",
+      "pmid": "35886483",
+      "exposure": "Fermented foods",
+      "cancer": "Coronary heart disease",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/response_1.json",
+          "sha256": "81408b6b4f191381c39c85eac22e57ca6e8b457a1637b48016ecceb7b25d9d54",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/request_1.json",
+          "request_sha256": "da3c4a88a896966119cdc7e70127e7b001e44f6c8e7b21b918312cff8bdbe856",
+          "row": {
+            "context_id": "35886483|Fermented foods|Coronary heart disease",
+            "pmid": "35886483",
+            "pmcid": "PMC9318796",
+            "published_date": "2022-07-15",
+            "title": "Dietary Habits of Patients with Coronary Artery Disease: A Case-Control Study from Pakistan.",
+            "authors": [
+              "Hanif MK",
+              "Fan Y",
+              "Wang L",
+              "Jiang H",
+              "Li Z",
+              "Ma M",
+              "Ma L",
+              "Ma M"
+            ],
+            "journal": "International journal of environmental research and public health",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+            "exposure": "Fermented foods",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This case-control study reports an in-scope coronary artery disease outcome and an adjusted odds ratio for yogurt consumption.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.59,
+              "effect_type": "OR",
+              "ci_lower": 0.37,
+              "ci_upper": 0.95,
+              "p_value": 0.027,
+              "ci_confidence_level": 95,
+              "total_n": 500,
+              "cases": 250,
+              "comparison_type": "Higher versus lower",
+              "design": "case_control",
+              "timing": "Data collected August 2021 to March 2022",
+              "continent": "Asia",
+              "country": "Pakistan",
+              "location": "Lahore",
+              "ethnicity": "NA",
+              "population": "Adults with coronary artery disease and healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 500 subjects were selected, of which 250 were coronary artery disease patients and 250 were healthy controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract; section 2.1 Enrollment of Patients"
+                },
+                "cases": {
+                  "excerpt": "The sample size was 246 cases and 246 controls which were rounded off as 250 cases and 250 controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "effect_size": {
+                  "excerpt": "After multivariable adjustment for potential confounding factors, a significant association was found for chicken (2.523 (1.54–4.12), p -value: 0.000), beef (2.83 (1.73–4.63) p -value: 0.000), eggs (2.77 (1.76–4.35), p -value: 0.000), yogurt (0.59 (0.37–0.95), p -value: 0.027), junk food (4.61 (2.73–7.76), p -value: 0.000), fruits (0.52 (0.33–0.79), p -value: 0.002) and vegetables (0.34 (0.21–0.55), p -value 0.000), respectively, among cases and controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "confidence_interval": {
+                  "excerpt": "After multivariable adjustment for potential confounding factors, a significant association was found for chicken (2.523 (1.54–4.12), p -value: 0.000), beef (2.83 (1.73–4.63) p -value: 0.000), eggs (2.77 (1.76–4.35), p -value: 0.000), yogurt (0.59 (0.37–0.95), p -value: 0.027), junk food (4.61 (2.73–7.76), p -value: 0.000), fruits (0.52 (0.33–0.79), p -value: 0.002) and vegetables (0.34 (0.21–0.55), p -value 0.000), respectively, among cases and controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "p_value": {
+                  "excerpt": "After multivariable adjustment for potential confounding factors, a significant association was found for chicken (2.523 (1.54–4.12), p -value: 0.000), beef (2.83 (1.73–4.63) p -value: 0.000), eggs (2.77 (1.76–4.35), p -value: 0.000), yogurt (0.59 (0.37–0.95), p -value: 0.027), junk food (4.61 (2.73–7.76), p -value: 0.000), fruits (0.52 (0.33–0.79), p -value: 0.002) and vegetables (0.34 (0.21–0.55), p -value 0.000), respectively, among cases and controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4, Adjusted odds ratio for dietary patterns"
+                },
+                "design": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract; section 2 Materials and Methods"
+                },
+                "timing": {
+                  "excerpt": "The data was collected from August 2021 to March 2022.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.1 Enrollment of Patients"
+                },
+                "continent": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Abstract"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "data was collected from the Punjab Institute of Cardiology in Lahore and the University of Lahore Teaching Hospital",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "A Harvard University food-frequency questionnaire was customized to evaluate diet patterns.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Section 2.4 Assessment of Food Habits"
+                }
+              },
+              "p_value_reported_as": "0.027",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "No",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/response_3.json",
+          "sha256": "a75366a48fcf52a1e3c346581f62aa791625a211c40446ed6dbe21fc675fbc27",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/8a06d72a7f7be5ef180f70fae98fdf997a871625d006f3cb4af4fd3d20120619/request_3.json",
+          "request_sha256": "37a884b796f3d6ffff51ac2999052ab596974fd96d3e62f06deb6bc0575449dd",
+          "row": {
+            "context_id": "35886483|Fermented foods|Coronary heart disease",
+            "pmid": "35886483",
+            "pmcid": "PMC9318796",
+            "published_date": "2022-07-15",
+            "title": "Dietary Habits of Patients with Coronary Artery Disease: A Case-Control Study from Pakistan.",
+            "authors": [
+              "Hanif MK",
+              "Fan Y",
+              "Wang L",
+              "Jiang H",
+              "Li Z",
+              "Ma M",
+              "Ma L",
+              "Ma M"
+            ],
+            "journal": "International journal of environmental research and public health",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+            "exposure": "Fermented foods",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "The study reports an adjusted association between yogurt consumption and coronary artery disease in a case-control population.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.59,
+              "effect_type": "OR",
+              "ci_lower": 0.37,
+              "ci_upper": 0.95,
+              "p_value": 0.027,
+              "ci_confidence_level": 95,
+              "total_n": 500,
+              "cases": 250,
+              "comparison_type": "Higher versus lower",
+              "design": "case-control",
+              "timing": null,
+              "continent": "Asia",
+              "country": "Pakistan",
+              "location": "Lahore",
+              "ethnicity": "NA",
+              "population": "Adults with coronary artery disease and healthy controls",
+              "gender": "NA",
+              "exposure_subtype": "whole_food",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "A total of 500 subjects were selected, of which 250 were coronary artery disease patients and 250 were healthy controls.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "cases": {
+                  "excerpt": "A case-control study was conducted, with data was collected from the Punjab Institute of Cardiology in Lahore and the University of Lahore Teaching Hospital. A total of 500 subjects were selected, of which 250 were coronary artery disease patients and 250 were healthy controls.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "effect_size": {
+                  "excerpt": "After multivariable adjustment for potential confounding factors, a significant association was found for chicken (2.523 (1.54–4.12), p -value: 0.000), beef (2.83 (1.73–4.63) p -value: 0.000), eggs (2.77 (1.76–4.35), p -value: 0.000), yogurt (0.59 (0.37–0.95), p -value: 0.027), junk food (4.61 (2.73–7.76), p -value: 0.000), fruits (0.52 (0.33–0.79), p -value: 0.002) and vegetables (0.34 (0.21–0.55), p -value 0.000), respectively, among cases and controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Results, paragraph 4"
+                },
+                "confidence_interval": {
+                  "excerpt": "After multivariable adjustment for potential confounding factors, a significant association was found for chicken (2.523 (1.54–4.12), p -value: 0.000), beef (2.83 (1.73–4.63) p -value: 0.000), eggs (2.77 (1.76–4.35), p -value: 0.000), yogurt (0.59 (0.37–0.95), p -value: 0.027), junk food (4.61 (2.73–7.76), p -value: 0.000), fruits (0.52 (0.33–0.79), p -value: 0.002) and vegetables (0.34 (0.21–0.55), p -value 0.000), respectively, among cases and controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4"
+                },
+                "p_value": {
+                  "excerpt": "After multivariable adjustment for potential confounding factors, a significant association was found for chicken (2.523 (1.54–4.12), p -value: 0.000), beef (2.83 (1.73–4.63) p -value: 0.000), eggs (2.77 (1.76–4.35), p -value: 0.000), yogurt (0.59 (0.37–0.95), p -value: 0.027), junk food (4.61 (2.73–7.76), p -value: 0.000), fruits (0.52 (0.33–0.79), p -value: 0.002) and vegetables (0.34 (0.21–0.55), p -value 0.000), respectively, among cases and controls.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4"
+                },
+                "comparison": {
+                  "excerpt": "Yogurt >2 times/week",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Table 4"
+                },
+                "design": {
+                  "excerpt": "A case-control study was conducted",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "timing": null,
+                "continent": {
+                  "excerpt": "Adults in South Asian countries have high chances of developing coronary artery disease (CAD)",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "data was collected from the Punjab Institute of Cardiology in Lahore and the University of Lahore Teaching Hospital",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35886483/",
+                  "location": "abstract"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9318796/",
+                  "location": "Methods, section 2.4 Assessment of Food Habits"
+                }
+              },
+              "p_value_reported_as": "0.027",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "reported_effect_type": "OR"
+            },
+            "jbi": {
+              "checklist_type": "case_control",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Unclear",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "NA",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 90.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "35953437|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "35953437",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "track": "chatgpt",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Versions are retained and this context is held from pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/5c289d37c3345a31a227eb8ec0599d667cb8fde74f25e76e62d257a81c920d87",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/5c289d37c3345a31a227eb8ec0599d667cb8fde74f25e76e62d257a81c920d87/response_1.json",
+          "sha256": "299136d980eefcf35b6ac39f455bc446f3d0bb773a7d95ab6e065d34fd1d616d",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/5c289d37c3345a31a227eb8ec0599d667cb8fde74f25e76e62d257a81c920d87/request_1.json",
+          "request_sha256": "df11bda53e99f987240198a800815dcb53d694e93c3a88f849f0b8e622d38eba",
+          "row": {
+            "context_id": "35953437|Eicosapentaenoic acid|Cardiovascular disease",
+            "pmid": "35953437",
+            "pmcid": "PMC9892866",
+            "published_date": "2023-02-02",
+            "title": "Potential effects of icosapent ethyl on cardiovascular outcomes in cigarette smokers: REDUCE-IT smoking.",
+            "authors": [
+              "Miller M",
+              "Bhatt DL",
+              "Steg PG",
+              "Brinton EA",
+              "Jacobson TA",
+              "Jiao L",
+              "Tardif JC",
+              "Ballantyne CM",
+              "Budoff M",
+              "Mason RP"
+            ],
+            "journal": "European heart journal. Cardiovascular pharmacotherapy",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+            "exposure": "Eicosapentaenoic acid",
+            "cancer": "Cardiovascular disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This randomized trial reports an in-scope cardiovascular disease endpoint with a ratio effect estimate and confidence interval.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.77,
+              "effect_type": "HR",
+              "ci_lower": 0.68,
+              "ci_upper": 0.87,
+              "p_value": 0.0001,
+              "ci_confidence_level": 95,
+              "total_n": 4913,
+              "cases": null,
+              "comparison_type": "Icosapent ethyl versus placebo",
+              "design": "Randomized double-blind placebo-controlled trial",
+              "timing": "Median follow-up 4.9 years",
+              "continent": null,
+              "country": null,
+              "location": "NA",
+              "ethnicity": "NA",
+              "population": "Statin-treated patients with elevated triglycerides and cardiovascular risk who were current or former smokers",
+              "gender": "NA",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": "ratio",
+              "effect_scale": "ratio",
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Compared with placebo, IPE use in combined current and former smokers (n = 4913) was associated with significant reductions in time to the primary composite endpoint {hazard ratio: 0.77 [95% confidence interval (CI): 0.68-0.87]; P < 0.0001} and in total events [rate ratio: 0.71 (95% CI: 0.61-0.82); P < 0.0001].",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Results"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Compared with placebo, IPE use in combined current and former smokers (n = 4913) was associated with significant reductions in time to the primary composite endpoint {hazard ratio: 0.77 [95% confidence interval (CI): 0.68-0.87]; P < 0.0001} and in total events [rate ratio: 0.71 (95% CI: 0.61-0.82); P < 0.0001]. These benefits remained significant when subdivided into current and former smokers (P = 0.04, P = 0.005), with reductions in the key secondary composite endpoint (P < 0.0001) and in the individual components of CV death or non-fatal MI (P = 0.04, P = 0.01) and fatal or non-fatal MI (P = 0.009, P = 0.01), respectively.",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Results"
+                },
+                "confidence_interval": {
+                  "excerpt": "Compared with placebo, IPE use in combined current and former smokers (n = 4913) was associated with significant reductions in time to the primary composite endpoint {hazard ratio: 0.77 [95% confidence interval (CI): 0.68-0.87]; P < 0.0001} and in total events [rate ratio: 0.71 (95% CI: 0.61-0.82); P < 0.0001].",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Results"
+                },
+                "p_value": {
+                  "excerpt": "P < 0.0001",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Results"
+                },
+                "comparison": {
+                  "excerpt": "Compared with placebo, IPE use in combined current and former smokers",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Results"
+                },
+                "design": {
+                  "excerpt": "",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Methods"
+                },
+                "timing": {
+                  "excerpt": "with a median follow-up period of 4.9 years",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+                  "location": "Methods"
+                },
+                "continent": null,
+                "ethnicity": null,
+                "location": null,
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Methods"
+                }
+              },
+              "p_value_reported_as": "<0.0001",
+              "p_value_is_exact": false,
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "reported_effect_type": "HR",
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "rct",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Unclear",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Unclear",
+                "q7": "Yes",
+                "q8": "Unclear",
+                "q9": "Unclear",
+                "q10": "Yes",
+                "q11": "Yes",
+                "q12": "Yes",
+                "q13": "Yes"
+              },
+              "score_percent": 69.2,
+              "grade": "Moderate"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/5c289d37c3345a31a227eb8ec0599d667cb8fde74f25e76e62d257a81c920d87/response_2.json",
+          "sha256": "6c41d57c967d36e083c51da62b903897f6a54208179280c34bd8db2beeeeb63c",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt/groups/chatgpt/5c289d37c3345a31a227eb8ec0599d667cb8fde74f25e76e62d257a81c920d87/request_2.json",
+          "request_sha256": "5d112b09d07b4958e63b4fd4bda72eaddc594fe97f13de2d5ff2c1df03a382b7",
+          "row": {
+            "context_id": "35953437|Eicosapentaenoic acid|Cardiovascular disease",
+            "pmid": "35953437",
+            "pmcid": "PMC9892866",
+            "published_date": "2023-02-02",
+            "title": "Potential effects of icosapent ethyl on cardiovascular outcomes in cigarette smokers: REDUCE-IT smoking.",
+            "authors": [
+              "Miller M",
+              "Bhatt DL",
+              "Steg PG",
+              "Brinton EA",
+              "Jacobson TA",
+              "Jiao L",
+              "Tardif JC",
+              "Ballantyne CM",
+              "Budoff M",
+              "Mason RP"
+            ],
+            "journal": "European heart journal. Cardiovascular pharmacotherapy",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35953437/",
+            "exposure": "Eicosapentaenoic acid",
+            "cancer": "Cardiovascular disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This randomized double-blind trial reports an adjusted cardiovascular endpoint effect for icosapent ethyl versus placebo in smokers.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.77,
+              "effect_type": "HR",
+              "ci_lower": 0.68,
+              "ci_upper": 0.87,
+              "p_value": 0.0001,
+              "ci_confidence_level": 95,
+              "total_n": 4913,
+              "cases": null,
+              "comparison_type": "Higher versus lower",
+              "design": "Post hoc subgroup analysis of a randomized, double-blind, placebo-controlled trial",
+              "timing": "Median follow-up 4.9 years",
+              "continent": null,
+              "country": null,
+              "location": "NA",
+              "ethnicity": "NA",
+              "population": "Statin-treated patients with elevated triglycerides and cardiovascular risk who were current or former smokers",
+              "gender": "NA",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": "ratio",
+              "effect_scale": "ratio",
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "In patients classified as current smokers and compared with placebo, IPE significantly decreased the incidence of the primary composite endpoint from 24.5 to 19.7% (HR: 0.79; 95% CI: 0.62–1.00; P = 0.05) with an absolute risk reduction (ARR) of 4.7 and number needed to treat (NNT) of 21 to prevent 1 major CVD event over a median 5.8 year period as well as in total events (rate ratio: 0.74: 95% CI: 0.55–0.99; P = 0.04). When combining current and former smokers ( n = 4913), IPE use was associated with significant reductions in time to the primary composite endpoint (HR: 0.77; 95% CI: 0.68–0.87; P < 0.0001) with an ARR of 4.9 (95% CI: 2.6, 7.2) and NNT of 20 and in total events (rate ratio: 0.71: 95% CI: 0.61–0.82; P < 0.0001) ( Figure 1 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Abstract, Methods; Results—Study population and baseline characteristics"
+                },
+                "cases": null,
+                "effect_size": {
+                  "excerpt": "Compared with placebo, IPE use in combined current and former smokers ( n = 4913) was associated with significant reductions in time to the primary composite endpoint {hazard ratio: 0.77 [95% confidence interval (CI): 0.68–0.87]; P < 0.0001} and in total events [rate ratio: 0.71 (95% CI: 0.61–0.82); P < 0.0001]. These benefits remained significant when subdivided into current and former smokers ( P = 0.04, P = 0.005), with reductions in the key secondary composite endpoint ( P < 0.0001) and in the individual components of CV death or non-fatal MI ( P = 0.04, P = 0.01) and fatal or non-fatal MI ( P = 0.009, P = 0.01), respectively.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Results—Clinical outcomes, first paragraph"
+                },
+                "confidence_interval": {
+                  "excerpt": "Compared with placebo, IPE use in combined current and former smokers ( n = 4913) was associated with significant reductions in time to the primary composite endpoint {hazard ratio: 0.77 [95% confidence interval (CI): 0.68–0.87]; P < 0.0001} and in total events [rate ratio: 0.71 (95% CI: 0.61–0.82); P < 0.0001].",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Abstract, Methods; Results—Clinical outcomes, first paragraph"
+                },
+                "p_value": {
+                  "excerpt": "29.8% (P < 0.0001)], with associated co-morbidities that included obesity [59.4 vs.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Abstract; Results—Clinical outcomes, first paragraph"
+                },
+                "comparison": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Abstract; Results—Clinical outcomes"
+                },
+                "design": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Abstract; Methods, first paragraph"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Abstract; Results—Clinical outcomes"
+                },
+                "continent": null,
+                "ethnicity": null,
+                "location": null,
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892866/",
+                  "location": "Methods, first paragraph"
+                }
+              },
+              "p_value_reported_as": "<0.0001",
+              "p_value_is_exact": false,
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "reported_effect_type": "HR",
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "rct",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Unclear",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Unclear",
+                "q9": "Unclear",
+                "q10": "Yes",
+                "q11": "Yes",
+                "q12": "Yes",
+                "q13": "Unclear"
+              },
+              "score_percent": 69.2,
+              "grade": "Moderate"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    }
+  ],
+  "completed_contexts_audited": 1904,
+  "policy": "No material difference between independently valid paid retry versions is silently accepted for pooling"
+}

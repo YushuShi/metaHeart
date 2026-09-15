@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:40:17.674876-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15054443|Folic acid|Coronary heart disease",
+    "15054443|Folic acid|Myocardial infarction",
+    "15054443|Vitamin B6|Coronary heart disease",
+    "15054443|Vitamin B6|Myocardial infarction",
+    "15054973|Calcium|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15054443|Folic acid|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "15054443|Folic acid|Coronary heart disease",
+      "pmid": "15054443",
+      "pmcid": "",
+      "published_date": "2004-09-01",
+      "title": "Folate and vitamin B(6) intake and risk of acute myocardial infarction in Italy.",
+      "authors": [
+        "Tavani A",
+        "Pelucchi C",
+        "Parpinel M",
+        "Negri E",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+      "exposure": "Folic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports acute myocardial infarction incidence, not coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15054443|Folic acid|Myocardial infarction",
+      "pmid": "15054443",
+      "pmcid": "",
+      "published_date": "2004-09-01",
+      "title": "Folate and vitamin B(6) intake and risk of acute myocardial infarction in Italy.",
+      "authors": [
+        "Tavani A",
+        "Pelucchi C",
+        "Parpinel M",
+        "Negri E",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+      "exposure": "Folic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports folate intake and first acute myocardial infarction risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.56,
+        "effect_type": "OR",
+        "ci_lower": 0.35,
+        "ci_upper": 0.88,
+        "p_value": 0.013695334918322347,
+        "ci_confidence_level": 95,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "highest versus lowest tertile of intake",
+        "design": "hospital-based case-control study",
+        "timing": "1995 to 1999",
+        "continent": null,
+        "country": "Italy",
+        "location": "Milan, Italy",
+        "ethnicity": "NA",
+        "population": "Mediterranean population",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases were 507 patients with a first episode of nonfatal AMI, and controls were 478 patients admitted to hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "Cases were 507 patients with a first episode of nonfatal AMI, and controls were 478 patients admitted to hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Compared to patients in the lowest tertile of intake, the ORs for those in the highest tertile were 0.56 (95% CI 0.35-0.88) for folate and 0.34 (95% CI 0.19-0.60) for vitamin B6. The OR was consistently below unity in strata of sex, age, alcohol, methionine, tobacco smoking, coffee, hypertension and family history of AMI; the inverse association was apparently stronger for vitamin B6 in regular alcohol drinkers than in no or occasional drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to patients in the lowest tertile of intake, the ORs for those in the highest tertile were 0.56 (95% CI 0.35-0.88) for folate and 0.34 (95% CI 0.19-0.60) for vitamin B6.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared to patients in the lowest tertile of intake, the ORs for those in the highest tertile were 0.56 (95% CI 0.35-0.88) for folate",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A hospital-based case-control study was conducted in Milan, Italy, between 1995 and 1999.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "between 1995 and 1999",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Milan, Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected by interviewer-administered questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.23520553445403153,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15054443|Vitamin B6|Coronary heart disease",
+      "pmid": "15054443",
+      "pmcid": "",
+      "published_date": "2004-09-01",
+      "title": "Folate and vitamin B(6) intake and risk of acute myocardial infarction in Italy.",
+      "authors": [
+        "Tavani A",
+        "Pelucchi C",
+        "Parpinel M",
+        "Negri E",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+      "exposure": "Vitamin B6",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports acute myocardial infarction incidence, not coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15054443|Vitamin B6|Myocardial infarction",
+      "pmid": "15054443",
+      "pmcid": "",
+      "published_date": "2004-09-01",
+      "title": "Folate and vitamin B(6) intake and risk of acute myocardial infarction in Italy.",
+      "authors": [
+        "Tavani A",
+        "Pelucchi C",
+        "Parpinel M",
+        "Negri E",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+      "exposure": "Vitamin B6",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports vitamin B6 intake and first acute myocardial infarction risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.34,
+        "effect_type": "OR",
+        "ci_lower": 0.19,
+        "ci_upper": 0.6,
+        "p_value": 0.00023546816206099574,
+        "ci_confidence_level": 95,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "Higher versus lower",
+        "design": "hospital-based case-control study",
+        "timing": "1995 to 1999",
+        "continent": null,
+        "country": "Italy",
+        "location": "Milan, Italy",
+        "ethnicity": "NA",
+        "population": "Mediterranean population",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases were 507 patients with a first episode of nonfatal AMI, and controls were 478 patients admitted to hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "Cases were 507 patients with a first episode of nonfatal AMI, and controls were 478 patients admitted to hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Compared to patients in the lowest tertile of intake, the ORs for those in the highest tertile were 0.56 (95% CI 0.35-0.88) for folate and 0.34 (95% CI 0.19-0.60) for vitamin B6. The OR was consistently below unity in strata of sex, age, alcohol, methionine, tobacco smoking, coffee, hypertension and family history of AMI; the inverse association was apparently stronger for vitamin B6 in regular alcohol drinkers than in no or occasional drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to patients in the lowest tertile of intake, the ORs for those in the highest tertile were 0.56 (95% CI 0.35-0.88) for folate and 0.34 (95% CI 0.19-0.60) for vitamin B6.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A hospital-based case-control study was conducted in Milan, Italy, between 1995 and 1999.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "between 1995 and 1999",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Milan, Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected by interviewer-administered questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15054443/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.29334865133389415,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15054973|Calcium|Cardiovascular disease",
+      "pmid": "15054973",
+      "pmcid": "",
+      "published_date": "2004-03-01",
+      "title": "Osteoporosis--diagnosis, treatment and management.",
+      "authors": [
+        "Phillips P",
+        "Braddon J"
+      ],
+      "journal": "Australian family physician",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15054973/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative management article does not present an original study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

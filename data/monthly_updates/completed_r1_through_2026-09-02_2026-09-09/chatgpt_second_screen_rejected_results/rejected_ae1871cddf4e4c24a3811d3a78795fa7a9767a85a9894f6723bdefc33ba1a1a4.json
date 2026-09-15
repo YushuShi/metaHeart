@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T12:09:56.539828-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "27881409|Monounsaturated fat (MUFA)|Coronary heart disease",
+    "27881409|Polyunsaturated fat (PUFA)|Coronary heart disease",
+    "27881409|Whole-grain intake|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 27881409|Monounsaturated fat (MUFA)|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "27881409|Monounsaturated fat (MUFA)|Coronary heart disease",
+      "pmid": "27881409",
+      "pmcid": "PMC5121105",
+      "published_date": "2016-11-23",
+      "title": "Intake of individual saturated fatty acids and risk of coronary heart disease in US men and women: two prospective longitudinal cohort studies.",
+      "authors": [
+        "Zong G",
+        "Li Y",
+        "Wanders AJ",
+        "Alssema M",
+        "Zock PL",
+        "Willett WC",
+        "Hu FB",
+        "Sun Q"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study reports incident coronary heart disease associated with replacing saturated fat energy with monounsaturated fat.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.95,
+        "effect_type": "HR",
+        "ci_lower": 0.9,
+        "ci_upper": 1.01,
+        "p_value": 0.08,
+        "ci_confidence_level": 95,
+        "total_n": 115782,
+        "cases": 7035,
+        "comparison_type": "Higher versus lower",
+        "design": "Prospective longitudinal cohort study",
+        "timing": "Nurses' Health Study 1984-2012 and Health Professionals Follow-up Study 1986-2010",
+        "continent": "North America",
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Health professionals free of major chronic diseases at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "73 147 women in the Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010), who were free of major chronic diseases at baseline. Incidence of coronary heart disease (n=7035) was self-reported, and related deaths were identified by searching National Death Index or through report of next of kin or postal authority.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods; total_n derived from reported group counts 73147 + 42635 = 115782"
+          },
+          "cases": {
+            "excerpt": "Incidence of coronary heart disease (n=7035) was self-reported, and related deaths were identified by searching National Death Index or through report of next of kin or postal authority. Cases were confirmed by medical records review.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were 0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat, 0.95 (0.90 to 1.01; P=0.08) for monounsaturated fat, 0.94 (0.91 to 0.97; P<0.001) for whole grain carbohydrates, and 0.93 (0.89 to 0.97; P=0.001) for plant proteins. For individual SFAs, the lowest risk of coronary heart disease was observed when the most abundant SFA, 16:0, was replaced.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were 0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat, 0.95 (0.90 to 1.01; P=0.08) for monounsaturated fat, 0.94 (0.91 to 0.97; P<0.001) for whole grain carbohydrates, and 0.93 (0.89 to 0.97; P=0.001) for plant proteins.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "0.95 (0.90 to 1.01; P=0.08) for monounsaturated fat",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "Prospective, longitudinal cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Health professionals in the United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Health professionals in the United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Setting"
+          },
+          "gender": {
+            "excerpt": "73 147 women in the Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were 0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat, 0.95 (0.90 to 1.01; P=0.08) for monounsaturated fat",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "0.08",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "27881409|Polyunsaturated fat (PUFA)|Coronary heart disease",
+      "pmid": "27881409",
+      "pmcid": "PMC5121105",
+      "published_date": "2016-11-23",
+      "title": "Intake of individual saturated fatty acids and risk of coronary heart disease in US men and women: two prospective longitudinal cohort studies.",
+      "authors": [
+        "Zong G",
+        "Li Y",
+        "Wanders AJ",
+        "Alssema M",
+        "Zock PL",
+        "Willett WC",
+        "Hu FB",
+        "Sun Q"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study reports incident coronary heart disease associated with replacing saturated fat energy with polyunsaturated fat.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.92,
+        "effect_type": "HR",
+        "ci_lower": 0.89,
+        "ci_upper": 0.96,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 115782,
+        "cases": 7035,
+        "comparison_type": "Higher versus lower",
+        "design": "Prospective longitudinal cohort study",
+        "timing": "Nurses' Health Study 1984-2012 and Health Professionals Follow-up Study 1986-2010",
+        "continent": "North America",
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Health professionals free of major chronic diseases at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "73 147 women in the Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010), who were free of major chronic diseases at baseline. Incidence of coronary heart disease (n=7035) was self-reported, and related deaths were identified by searching National Death Index or through report of next of kin or postal authority.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods; total_n derived from reported group counts 73147 + 42635 = 115782"
+          },
+          "cases": {
+            "excerpt": "Incidence of coronary heart disease (n=7035) was self-reported, and related deaths were identified by searching National Death Index or through report of next of kin or postal authority. Cases were confirmed by medical records review.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Hazard ratios of coronary heart disease for replacing 1% energy from 16:0 were 0.88 (95% confidence interval 0.81 to 0.96; P=0.002) for polyunsaturated fat, 0.92 (0.83 to 1.02; P=0.10) for monounsaturated fat, 0.90 (0.83 to 0.97; P=0.01) for whole grain carbohydrates, and 0.89 (0.82 to 0.97; P=0.01) for plant proteins. Higher dietary intakes of major SFAs are associated with an increased risk of coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Hazard ratios of coronary heart disease for replacing 1% energy from 16:0 were 0.88 (95% confidence interval 0.81 to 0.96; P=0.002) for polyunsaturated fat, 0.92 (0.83 to 1.02; P=0.10) for monounsaturated fat, 0.90 (0.83 to 0.97; P=0.01) for whole grain carbohydrates, and 0.89 (0.82 to 0.97; P=0.01) for plant proteins.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "Prospective, longitudinal cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Health professionals in the United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Health professionals in the United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Setting"
+          },
+          "gender": {
+            "excerpt": "73 147 women in the Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were 0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "27881409|Whole-grain intake|Coronary heart disease",
+      "pmid": "27881409",
+      "pmcid": "PMC5121105",
+      "published_date": "2016-11-23",
+      "title": "Intake of individual saturated fatty acids and risk of coronary heart disease in US men and women: two prospective longitudinal cohort studies.",
+      "authors": [
+        "Zong G",
+        "Li Y",
+        "Wanders AJ",
+        "Alssema M",
+        "Zock PL",
+        "Willett WC",
+        "Hu FB",
+        "Sun Q"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+      "exposure": "Whole-grain intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study reports incident coronary heart disease associated with replacing saturated fat energy with whole-grain carbohydrates.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.94,
+        "effect_type": "HR",
+        "ci_lower": 0.91,
+        "ci_upper": 0.97,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 115782,
+        "cases": 7035,
+        "comparison_type": "Higher versus lower",
+        "design": "Prospective longitudinal cohort study",
+        "timing": "Nurses' Health Study 1984-2012 and Health Professionals Follow-up Study 1986-2010",
+        "continent": "North America",
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Health professionals free of major chronic diseases at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "73 147 women in the Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010), who were free of major chronic diseases at baseline. Incidence of coronary heart disease (n=7035) was self-reported, and related deaths were identified by searching National Death Index or through report of next of kin or postal authority.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods; total_n derived from reported group counts 73147 + 42635 = 115782"
+          },
+          "cases": {
+            "excerpt": "Incidence of coronary heart disease (n=7035) was self-reported, and related deaths were identified by searching National Death Index or through report of next of kin or postal authority. Cases were confirmed by medical records review.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were 0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat, 0.95 (0.90 to 1.01; P=0.08) for monounsaturated fat, 0.94 (0.91 to 0.97; P<0.001) for whole grain carbohydrates, and 0.93 (0.89 to 0.97; P=0.001) for plant proteins. For individual SFAs, the lowest risk of coronary heart disease was observed when the most abundant SFA, 16:0, was replaced.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were 0.92 (95% confidence interval 0.89 to 0.96; P<0.001) for polyunsaturated fat, 0.95 (0.90 to 1.01; P=0.08) for monounsaturated fat, 0.94 (0.91 to 0.97; P<0.001) for whole grain carbohydrates, and 0.93 (0.89 to 0.97; P=0.001) for plant proteins.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "0.94 (0.91 to 0.97; P<0.001) for whole grain carbohydrates",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "Hazard ratios of coronary heart disease for isocaloric replacement of 1% energy from 12:0-18:0 were",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "Prospective, longitudinal cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Health professionals in the United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Health professionals in the United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Setting"
+          },
+          "gender": {
+            "excerpt": "73 147 women in the Nurses' Health Study (1984-2012) and 42 635 men in the Health Professionals Follow-up Study (1986-2010)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "0.94 (0.91 to 0.97; P<0.001) for whole grain carbohydrates",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27881409/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

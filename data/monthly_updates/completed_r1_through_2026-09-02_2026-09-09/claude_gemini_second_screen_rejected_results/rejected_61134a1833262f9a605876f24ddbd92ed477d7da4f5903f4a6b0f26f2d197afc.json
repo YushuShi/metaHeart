@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T10:57:39.050535-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "32762493|Calcium|Atrial fibrillation",
+    "32762555|D-mannose|Coronary heart disease",
+    "32762555|D-mannose|Myocardial infarction",
+    "32762673|Vitamin D|Cardiovascular disease",
+    "32762673|Vitamin D|Ischemic stroke",
+    "32762673|Vitamin D|Myocardial infarction",
+    "32762673|Vitamin D|Stroke",
+    "32762831|Calcium|Heart failure"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 32762555|D-mannose|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "32762493|Calcium|Atrial fibrillation",
+      "pmid": "32762493",
+      "pmcid": "PMC7604886",
+      "published_date": "2020-09-25",
+      "title": "Atrial Myocyte NLRP3/CaMKII Nexus Forms a Substrate for Postoperative Atrial Fibrillation.",
+      "authors": [
+        "Heijman J",
+        "Muna AP",
+        "Veleva T",
+        "Molina CE",
+        "Sutanto H",
+        "Tekook M",
+        "Wang Q",
+        "Abu-Taha IH",
+        "Gorka M",
+        "Künzel S",
+        "El-Armouche A",
+        "Reichenspurner H",
+        "Kamler M",
+        "Nikolaev V",
+        "Ravens U",
+        "Li N",
+        "Nattel S",
+        "Wehrens XHT",
+        "Dobrev D"
+      ],
+      "journal": "Circulation research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762493/",
+      "exposure": "Calcium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DIAGNOSTIC-MECHANISTIC",
+      "reason": "This is a mechanistic bench study of intracellular calcium handling and NLRP3/CaMKII signalling in atrial cardiomyocytes and cell lines, not a study of a calcium exposure and atrial fibrillation incidence risk in a population.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "32762555|D-mannose|Coronary heart disease",
+      "pmid": "32762555",
+      "pmcid": "",
+      "published_date": "2020-09-01",
+      "title": "Molecular and Biochemical Parameters Related to Plasma Mannose Levels in Coronary Artery Disease Among Nondiabetic Patients.",
+      "authors": [
+        "Koseler A",
+        "Arslan I",
+        "Sabirli R",
+        "Zeytunluoglu A",
+        "Kılıç O",
+        "Kilic ID"
+      ],
+      "journal": "Genetic testing and molecular biomarkers",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+      "exposure": "D-mannose",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Human case-control study relating plasma mannose levels to subsequent coronary artery disease occurrence, reporting an association with increased CAD risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 240,
+        "cases": 120,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": null,
+        "country": "Turkey",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Nondiabetic patients with coronary artery disease and healthy volunteers",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "<b><i>Aims:</i></b> Nondiabetic patients were studied to determine whether modest elevations in plasma mannose may be associated with a greater incidence of coronary artery disease (CAD). <b><i>Materials and Methods:</i></b> Plasma insulin, mannose, glucose, hexokinase 1-2, GLUT1-GLUT4 levels, and serum mannose phosphate isomerase enzyme levels were evaluated with respect to subsequent CAD using records from 120 nondiabetic CAD patients and 120 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+            "location": "Materials and Methods; total_n derived from reported group counts 120 + 120 = 240"
+          },
+          "cases": {
+            "excerpt": "<b><i>Results:</i></b> Of 120 nondiabetic CAD patients studied, their plasma GLUT4 and HK1 levels were significantly lower than those of the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "elevated baseline mannose levels in plasma are associated with an increased risk of CAD over time",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+            "location": "Conclusion"
+          },
+          "design": {
+            "excerpt": "were evaluated with respect to subsequent CAD using records from 120 nondiabetic CAD patients and 120 healthy volunteers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+            "location": "Materials and Methods"
+          },
+          "timing": {
+            "excerpt": "using records from 120 nondiabetic CAD patients and 120 healthy volunteers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+            "location": "Materials and Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+            "location": "Materials and Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "32762555|D-mannose|Myocardial infarction",
+      "pmid": "32762555",
+      "pmcid": "",
+      "published_date": "2020-09-01",
+      "title": "Molecular and Biochemical Parameters Related to Plasma Mannose Levels in Coronary Artery Disease Among Nondiabetic Patients.",
+      "authors": [
+        "Koseler A",
+        "Arslan I",
+        "Sabirli R",
+        "Zeytunluoglu A",
+        "Kılıç O",
+        "Kilic ID"
+      ],
+      "journal": "Genetic testing and molecular biomarkers",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762555/",
+      "exposure": "D-mannose",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is only part of the combined coronary artery disease definition (myocardial infarction plus new angina) and no separate myocardial infarction incidence result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "32762673|Vitamin D|Cardiovascular disease",
+      "pmid": "32762673",
+      "pmcid": "PMC7409709",
+      "published_date": "2020-08-06",
+      "title": "The use of activated vitamin D and risks of hospitalization for infection and amputation in incident hemodialysis patients in Taiwan: a nationwide population-based cohort study.",
+      "authors": [
+        "Chao JY",
+        "Li CY",
+        "Wang MC",
+        "Kao Yang YH"
+      ],
+      "journal": "BMC nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports separate outcomes (acute myocardial infarction, ischemic stroke, amputation, infection) and no composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "32762673|Vitamin D|Ischemic stroke",
+      "pmid": "32762673",
+      "pmcid": "PMC7409709",
+      "published_date": "2020-08-06",
+      "title": "The use of activated vitamin D and risks of hospitalization for infection and amputation in incident hemodialysis patients in Taiwan: a nationwide population-based cohort study.",
+      "authors": [
+        "Chao JY",
+        "Li CY",
+        "Wang MC",
+        "Kao Yang YH"
+      ],
+      "journal": "BMC nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+      "exposure": "Vitamin D",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nationwide cohort of incident hemodialysis patients comparing activated vitamin D users with non-users for incident ischemic stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 52757,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Taiwan",
+        "location": "Taiwan",
+        "ethnicity": "NA",
+        "population": "Incident maintenance hemodialysis patients older than 20 years",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a retrospective observational cohort study by recruiting 52,757 patients older than 20 years from Taiwan National Health Insurance Research Database (NHIRD) who initiated maintenance hemodialysis between 2001 and 2009.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We conducted a retrospective observational cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During the median follow-up of 1019 days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "Taiwan National Health Insurance Research Database (NHIRD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "incident hemodialysis patients in Taiwan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Patients who were prescribed activated vitamin D before the 360th day from hemodialysis initiation were defined as vitamin D users",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "32762673|Vitamin D|Myocardial infarction",
+      "pmid": "32762673",
+      "pmcid": "PMC7409709",
+      "published_date": "2020-08-06",
+      "title": "The use of activated vitamin D and risks of hospitalization for infection and amputation in incident hemodialysis patients in Taiwan: a nationwide population-based cohort study.",
+      "authors": [
+        "Chao JY",
+        "Li CY",
+        "Wang MC",
+        "Kao Yang YH"
+      ],
+      "journal": "BMC nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+      "exposure": "Vitamin D",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nationwide cohort of incident hemodialysis patients comparing activated vitamin D users with non-users for incident acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 52757,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Taiwan",
+        "location": "Taiwan",
+        "ethnicity": "NA",
+        "population": "Incident maintenance hemodialysis patients older than 20 years",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a retrospective observational cohort study by recruiting 52,757 patients older than 20 years from Taiwan National Health Insurance Research Database (NHIRD) who initiated maintenance hemodialysis between 2001 and 2009.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We conducted a retrospective observational cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During the median follow-up of 1019 days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "Taiwan National Health Insurance Research Database (NHIRD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "incident hemodialysis patients in Taiwan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Patients who were prescribed activated vitamin D before the 360th day from hemodialysis initiation were defined as vitamin D users",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "32762673|Vitamin D|Stroke",
+      "pmid": "32762673",
+      "pmcid": "PMC7409709",
+      "published_date": "2020-08-06",
+      "title": "The use of activated vitamin D and risks of hospitalization for infection and amputation in incident hemodialysis patients in Taiwan: a nationwide population-based cohort study.",
+      "authors": [
+        "Chao JY",
+        "Li CY",
+        "Wang MC",
+        "Kao Yang YH"
+      ],
+      "journal": "BMC nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762673/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic stroke is reported; there is no result for overall stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "32762831|Calcium|Heart failure",
+      "pmid": "32762831",
+      "pmcid": "",
+      "published_date": "2020",
+      "title": "Current and Emerging Drugs in the Treatment of Anemia in Patients with Chronic Kidney Disease.",
+      "authors": [
+        "Zhong H",
+        "Lin W",
+        "Zhou T"
+      ],
+      "journal": "Journal of pharmacy & pharmaceutical sciences : a publication of the Canadian Society for Pharmaceutical Sciences, Societe canadienne des sciences pharmaceutiques",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32762831/",
+      "exposure": "Calcium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of anemia treatment in chronic kidney disease with no original data on calcium and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

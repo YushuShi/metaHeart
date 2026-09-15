@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:20:12.185288-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "20227258|Lutein|Coronary heart disease",
+    "20227258|Lutein|Myocardial infarction",
+    "20227258|Vitamin A|Coronary heart disease",
+    "20227258|Vitamin A|Myocardial infarction",
+    "20227456|Arachidonic acid|Ischemic stroke",
+    "20227456|Arachidonic acid|Stroke",
+    "20228001|Magnesium|Coronary heart disease",
+    "20228001|Magnesium|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 20227258|Lutein|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "20227258|Lutein|Coronary heart disease",
+      "pmid": "20227258",
+      "pmcid": "PMC2891412",
+      "published_date": "2011-09-01",
+      "title": "Plasma carotenoids and risk of acute myocardial infarction in the Singapore Chinese Health Study.",
+      "authors": [
+        "Koh WP",
+        "Yuan JM",
+        "Wang R",
+        "Lee YP",
+        "Lee BL",
+        "Yu MC",
+        "Ong CN"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+      "exposure": "Lutein",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is incident acute myocardial infarction, not coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20227258|Lutein|Myocardial infarction",
+      "pmid": "20227258",
+      "pmcid": "PMC2891412",
+      "published_date": "2011-09-01",
+      "title": "Plasma carotenoids and risk of acute myocardial infarction in the Singapore Chinese Health Study.",
+      "authors": [
+        "Koh WP",
+        "Yuan JM",
+        "Wang R",
+        "Lee YP",
+        "Lee BL",
+        "Yu MC",
+        "Ong CN"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+      "exposure": "Lutein",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a prospective cohort reporting prediagnostic plasma lutein and incidence of acute myocardial infarction with an odds ratio and confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.58,
+        "effect_type": "OR",
+        "ci_lower": 0.35,
+        "ci_upper": 0.94,
+        "p_value": 0.030668887919032804,
+        "ci_confidence_level": 95,
+        "total_n": 840,
+        "cases": 280,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": "prospective nested case-control with prediagnostic plasma measurement",
+        "continent": "Asia",
+        "country": "Singapore",
+        "location": "Singapore",
+        "ethnicity": "Chinese",
+        "population": "Chinese men and women aged 45-74 years in the Singapore Chinese Health Study",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 280 incident cases of acute myocardial infarction and 560 matched controls nested within the Singapore Chinese Health Study, a prospective cohort of 63,257 Chinese men and women aged 45-74 years old enrolled in 1993-1998 in Singapore.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods; total_n derived from reported group counts 280 + 560 = 840"
+          },
+          "cases": {
+            "excerpt": "The study included 280 incident cases of acute myocardial infarction and 560 matched controls nested within the Singapore Chinese Health Study, a prospective cohort of 63,257 Chinese men and women aged 45-74 years old enrolled in 1993-1998 in Singapore.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "For lutein, the odds ratios (95% confidence intervals) for the combined Q2-Q3 and the combined Q4-Q5 versus Q1 were 0.71 (0.45-1.12) and 0.58 (0.35-0.94) respectively (P for trend=0.03). There was no statistically significant association between other carotenoids or retinol and risk of acute myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "For lutein, the odds ratios (95% confidence intervals) for the combined Q2-Q3 and the combined Q4-Q5 versus Q1 were 0.71 (0.45-1.12) and 0.58 (0.35-0.94) respectively (P for trend=0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the combined Q4-Q5 versus Q1",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "560 matched controls nested within the Singapore Chinese Health Study, a prospective cohort of 63,257 Chinese men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Retinol and carotenoids in prediagnostic plasma were quantified",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "enrolled in 1993-1998 in Singapore",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "a prospective cohort of 63,257 Chinese men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "location": {
+            "excerpt": "Singapore Chinese Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, title"
+          },
+          "gender": {
+            "excerpt": "Chinese men and women aged 45-74 years old",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Retinol and carotenoids in prediagnostic plasma were quantified using high-performance liquid chromatography",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2520318558334205,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "20227258|Vitamin A|Coronary heart disease",
+      "pmid": "20227258",
+      "pmcid": "PMC2891412",
+      "published_date": "2011-09-01",
+      "title": "Plasma carotenoids and risk of acute myocardial infarction in the Singapore Chinese Health Study.",
+      "authors": [
+        "Koh WP",
+        "Yuan JM",
+        "Wang R",
+        "Lee YP",
+        "Lee BL",
+        "Yu MC",
+        "Ong CN"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+      "exposure": "Vitamin A",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports incident acute myocardial infarction only, not coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20227258|Vitamin A|Myocardial infarction",
+      "pmid": "20227258",
+      "pmcid": "PMC2891412",
+      "published_date": "2011-09-01",
+      "title": "Plasma carotenoids and risk of acute myocardial infarction in the Singapore Chinese Health Study.",
+      "authors": [
+        "Koh WP",
+        "Yuan JM",
+        "Wang R",
+        "Lee YP",
+        "Lee BL",
+        "Yu MC",
+        "Ong CN"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+      "exposure": "Vitamin A",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study reporting prediagnostic plasma retinol (vitamin A) and incidence of acute myocardial infarction, though only a qualitative null result is given.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 840,
+        "cases": 280,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective nested case-control with prediagnostic plasma measurement",
+        "continent": "Asia",
+        "country": "Singapore",
+        "location": "Singapore",
+        "ethnicity": "Chinese",
+        "population": "Chinese men and women aged 45-74 years in the Singapore Chinese Health Study",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 280 incident cases of acute myocardial infarction and 560 matched controls nested within the Singapore Chinese Health Study, a prospective cohort of 63,257 Chinese men and women aged 45-74 years old enrolled in 1993-1998 in Singapore.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods; total_n derived from reported group counts 280 + 560 = 840"
+          },
+          "cases": {
+            "excerpt": "The study included 280 incident cases of acute myocardial infarction and 560 matched controls nested within the Singapore Chinese Health Study, a prospective cohort of 63,257 Chinese men and women aged 45-74 years old enrolled in 1993-1998 in Singapore.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "matched controls nested within the Singapore Chinese Health Study, a prospective cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Retinol and carotenoids in prediagnostic plasma were quantified",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "enrolled in 1993-1998 in Singapore",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "63,257 Chinese men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "location": {
+            "excerpt": "Singapore Chinese Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, title"
+          },
+          "gender": {
+            "excerpt": "Chinese men and women aged 45-74 years old",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Retinol and carotenoids in prediagnostic plasma were quantified using high-performance liquid chromatography",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20227258/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "20227456|Arachidonic acid|Ischemic stroke",
+      "pmid": "20227456",
+      "pmcid": "",
+      "published_date": "2010-05-30",
+      "title": "CYP4F2 gene V433M polymorphism is associated with ischemic stroke in the male Northern Chinese Han population.",
+      "authors": [
+        "Deng S",
+        "Zhu G",
+        "Liu F",
+        "Zhang H",
+        "Qin X",
+        "Li L",
+        "Zhiyi H"
+      ],
+      "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20227456/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study evaluates a CYP4F2 gene polymorphism, not any measured arachidonic acid exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20227456|Arachidonic acid|Stroke",
+      "pmid": "20227456",
+      "pmcid": "",
+      "published_date": "2010-05-30",
+      "title": "CYP4F2 gene V433M polymorphism is associated with ischemic stroke in the male Northern Chinese Han population.",
+      "authors": [
+        "Deng S",
+        "Zhu G",
+        "Liu F",
+        "Zhang H",
+        "Qin X",
+        "Li L",
+        "Zhiyi H"
+      ],
+      "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20227456/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The analysis concerns a CYP4F2 genotype rather than a population-wide arachidonic acid exposure estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20228001|Magnesium|Coronary heart disease",
+      "pmid": "20228001",
+      "pmcid": "",
+      "published_date": "2009-12-01",
+      "title": "Magnesium homeostasis and aging.",
+      "authors": [
+        "Barbagallo M",
+        "Belvedere M",
+        "Dominguez LJ"
+      ],
+      "journal": "Magnesium research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20228001/",
+      "exposure": "Magnesium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of magnesium homeostasis and aging without original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20228001|Magnesium|Stroke",
+      "pmid": "20228001",
+      "pmcid": "",
+      "published_date": "2009-12-01",
+      "title": "Magnesium homeostasis and aging.",
+      "authors": [
+        "Barbagallo M",
+        "Belvedere M",
+        "Dominguez LJ"
+      ],
+      "journal": "Magnesium research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20228001/",
+      "exposure": "Magnesium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of magnesium homeostasis and aging without original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

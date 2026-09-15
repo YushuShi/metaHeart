@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T01:50:38.303584-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "19372211|Magnesium|Ischemic stroke",
+    "19372211|Magnesium|Stroke",
+    "19372899|Protease|Cardiovascular disease",
+    "19372900|Protease|Cardiovascular disease",
+    "19372970|Protease|Cardiovascular disease",
+    "19372972|Protease|Cardiovascular disease",
+    "19373039|Protease|Cardiovascular disease",
+    "19375762|Calorie-restricted diet|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 19372211|Magnesium|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "19372211|Magnesium|Ischemic stroke",
+      "pmid": "19372211",
+      "pmcid": "PMC2727202",
+      "published_date": "2009-06-15",
+      "title": "Serum and dietary magnesium and risk of ischemic stroke: the Atherosclerosis Risk in Communities Study.",
+      "authors": [
+        "Ohira T",
+        "Peacock JM",
+        "Iso H",
+        "Chambless LE",
+        "Rosamond WD",
+        "Folsom AR"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+      "exposure": "Magnesium",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective ARIC cohort reporting incidence of ischemic stroke by serum (and dietary) magnesium level with rate ratios and confidence intervals.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.75,
+        "effect_type": "RR",
+        "ci_lower": 0.59,
+        "ci_upper": 0.95,
+        "p_value": 0.017912849586111564,
+        "ci_confidence_level": 95,
+        "total_n": 14221,
+        "cases": 577,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Baseline examination 1987-1989 with 15-year follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "Blacks and whites",
+        "population": "Men and women aged 45-64 years in the ARIC cohort",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Between 1987 and 1989, 14,221 men and women aged 45-64 years took part in the first examination of the Atherosclerosis Risk in Communities Study cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During the 15-year follow-up, 577 ischemic strokes occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The age-, sex-, and race-adjusted rate ratios of ischemic stroke for those with serum magnesium levels of <or=1.5, 1.6, 1.7, and >or=1.8 mEq/L were 1.0, 0.78 (95% confidence interval (CI): 0.62, 0.96), 0.70 (95% CI: 0.56, 0.88), and 0.75 (95% CI: 0.59, 0.95) (P(trend) = 0.005).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The age-, sex-, and race-adjusted rate ratios of ischemic stroke for those with serum magnesium levels of <or=1.5, 1.6, 1.7, and >or=1.8 mEq/L were 1.0, 0.78 (95% confidence interval (CI): 0.62, 0.96), 0.70 (95% CI: 0.56, 0.88), and 0.75 (95% CI: 0.59, 0.95) (P(trend) = 0.005).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "took part in the first examination of the Atherosclerosis Risk in Communities Study cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, methods and results"
+          },
+          "continent": {
+            "excerpt": "Atherosclerosis Risk in Communities Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "title"
+          },
+          "ethnicity": {
+            "excerpt": "among blacks and whites",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, objective"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "14,221 men and women aged 45-64 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum magnesium was inversely associated with ischemic stroke incidence.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12151739813897765,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "19372211|Magnesium|Stroke",
+      "pmid": "19372211",
+      "pmcid": "PMC2727202",
+      "published_date": "2009-06-15",
+      "title": "Serum and dietary magnesium and risk of ischemic stroke: the Atherosclerosis Risk in Communities Study.",
+      "authors": [
+        "Ohira T",
+        "Peacock JM",
+        "Iso H",
+        "Chambless LE",
+        "Rosamond WD",
+        "Folsom AR"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19372211/",
+      "exposure": "Magnesium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic stroke incidence is reported; no result for total stroke as the named endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19372899|Protease|Cardiovascular disease",
+      "pmid": "19372899",
+      "pmcid": "",
+      "published_date": "2007-07-01",
+      "title": "Adipose tissue inflammation and altered adipokine and cytokine production in antiretroviral therapy-associated lipodystrophy.",
+      "authors": [
+        "Hammond E",
+        "Nolan D"
+      ],
+      "journal": "Current opinion in HIV and AIDS",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19372899/",
+      "exposure": "Protease",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of adipose tissue pathology in antiretroviral therapy-associated lipodystrophy, not original study data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19372900|Protease|Cardiovascular disease",
+      "pmid": "19372900",
+      "pmcid": "",
+      "published_date": "2007-07-01",
+      "title": "Antiretroviral therapy-induced lipid alterations: in-vitro, animal and human studies.",
+      "authors": [
+        "Mallon PW"
+      ],
+      "journal": "Current opinion in HIV and AIDS",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19372900/",
+      "exposure": "Protease",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review describing antiretroviral therapy-induced lipid alterations without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19372970|Protease|Cardiovascular disease",
+      "pmid": "19372970",
+      "pmcid": "",
+      "published_date": "2008-05-01",
+      "title": "Antiretroviral therapy as a cardiovascular disease risk factor: fact or fiction? A review of clinical and surrogate outcome studies.",
+      "authors": [
+        "Friis-Møller N",
+        "Smieja M",
+        "Klein D"
+      ],
+      "journal": "Current opinion in HIV and AIDS",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19372970/",
+      "exposure": "Protease",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Review of clinical and surrogate outcome studies rather than an original human cohort analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19372972|Protease|Cardiovascular disease",
+      "pmid": "19372972",
+      "pmcid": "",
+      "published_date": "2008-05-01",
+      "title": "Pathogenesis of cardiovascular disease in HIV infection.",
+      "authors": [
+        "Carr A"
+      ],
+      "journal": "Current opinion in HIV and AIDS",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19372972/",
+      "exposure": "Protease",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of the pathogenesis of cardiovascular disease in HIV infection without original data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19373039|Protease|Cardiovascular disease",
+      "pmid": "19373039",
+      "pmcid": "PMC2680222",
+      "published_date": "2008-11-01",
+      "title": "HIV protease inhibitors and insulin resistance: lessons from in-vitro, rodent and healthy human volunteer models.",
+      "authors": [
+        "Hruz PW"
+      ],
+      "journal": "Current opinion in HIV and AIDS",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19373039/",
+      "exposure": "Protease",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Review summarizing in-vitro, rodent and volunteer mechanistic evidence, with no incident cardiovascular disease results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19375762|Calorie-restricted diet|Coronary heart disease",
+      "pmid": "19375762",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Modified alternate-day fasting and cardioprotection: relation to adipose tissue dynamics and dietary fat intake.",
+      "authors": [
+        "Varady KA",
+        "Hudak CS",
+        "Hellerstein MK"
+      ],
+      "journal": "Metabolism: clinical and experimental",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19375762/",
+      "exposure": "Calorie-restricted diet",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Experiment conducted exclusively in male C57BL/6 mice, so it is preclinical animal research.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

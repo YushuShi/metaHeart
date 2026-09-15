@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:13:04.384694-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "16721635|Antioxidants|Cardiovascular disease",
+    "16721635|Antioxidants|Hemorrhagic stroke",
+    "16721635|Green tea|Cardiovascular disease",
+    "16721635|Green tea|Hemorrhagic stroke",
+    "16721635|Tea|Cardiovascular disease",
+    "16721635|Tea|Hemorrhagic stroke",
+    "16722031|Calcium|Cardiovascular disease",
+    "16722031|Magnesium|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 16721635|Green tea|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "16721635|Antioxidants|Cardiovascular disease",
+      "pmid": "16721635",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Habitual green tea consumption and risk of an aneurysmal rupture subarachnoid hemorrhage: a case-control study in Nagoya, Japan.",
+      "authors": [
+        "Okamoto K"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Antioxidants are only mentioned as a constituent of green tea; the measured exposure is green tea drinking frequency, not antioxidant intake or status.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16721635|Antioxidants|Hemorrhagic stroke",
+      "pmid": "16721635",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Habitual green tea consumption and risk of an aneurysmal rupture subarachnoid hemorrhage: a case-control study in Nagoya, Japan.",
+      "authors": [
+        "Okamoto K"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+      "exposure": "Antioxidants",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "No antioxidant intake or biomarker exposure was assessed; only habitual green tea consumption was measured.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16721635|Green tea|Cardiovascular disease",
+      "pmid": "16721635",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Habitual green tea consumption and risk of an aneurysmal rupture subarachnoid hemorrhage: a case-control study in Nagoya, Japan.",
+      "authors": [
+        "Okamoto K"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+      "exposure": "Green tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The only endpoint is aneurysmal subarachnoid hemorrhage; no composite cardiovascular disease incidence result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16721635|Green tea|Hemorrhagic stroke",
+      "pmid": "16721635",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Habitual green tea consumption and risk of an aneurysmal rupture subarachnoid hemorrhage: a case-control study in Nagoya, Japan.",
+      "authors": [
+        "Okamoto K"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+      "exposure": "Green tea",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting adjusted odds ratios for habitual green tea consumption and incident aneurysmal subarachnoid hemorrhage, a hemorrhagic stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.56,
+        "effect_type": "OR",
+        "ci_lower": 0.32,
+        "ci_upper": 0.98,
+        "p_value": 0.042283334619035495,
+        "ci_confidence_level": 95.0,
+        "total_n": 603,
+        "cases": 201,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "April 1992 to March 1997",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "Nagoya, Japan",
+        "ethnicity": "NA",
+        "population": "Incident subarachnoid hemorrhage patients with matched hospital and community controls",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Incident SAH cases (n=201) were identified and individually matched by age (+/-2 years) and gender to hospital (n=201) and community controls (n=201) from April 1992 to March 1997.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, methods; total_n derived from reported group counts 201 + 201 + 201 = 603"
+          },
+          "cases": {
+            "excerpt": "Incident SAH cases (n=201) were identified and individually matched by age (+/-2 years) and gender to hospital (n=201) and community controls (n=201) from April 1992 to March 1997.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Multivariate analyses showed that green tea consumption was inversely associated with SAH risk. Subjects consuming <1, and >or=1 time per day had adjusted ORs of 0.74 (CI: 0.34-1.58), and 0.56 (CI: 0.32-0.98) in comparison with non daily green tea drinkers, respectively (p-trend <0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Subjects consuming <1, and >or=1 time per day had adjusted ORs of 0.74 (CI: 0.34-1.58), and 0.56 (CI: 0.32-0.98) in comparison with non daily green tea drinkers, respectively (p-trend <0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "in comparison with non daily green tea drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "using a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "from April 1992 to March 1997",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "a case-control study in Japan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "a case-control study in Nagoya, Japan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Habitual regular tea consumption was assessed with a structured questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.28552350571214613,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "16721635|Tea|Cardiovascular disease",
+      "pmid": "16721635",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Habitual green tea consumption and risk of an aneurysmal rupture subarachnoid hemorrhage: a case-control study in Nagoya, Japan.",
+      "authors": [
+        "Okamoto K"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+      "exposure": "Tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only aneurysmal subarachnoid hemorrhage was studied; no composite cardiovascular disease incidence endpoint is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16721635|Tea|Hemorrhagic stroke",
+      "pmid": "16721635",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Habitual green tea consumption and risk of an aneurysmal rupture subarachnoid hemorrhage: a case-control study in Nagoya, Japan.",
+      "authors": [
+        "Okamoto K"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16721635/",
+      "exposure": "Tea",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The reported estimates are specific to green tea rather than total tea consumption, so no general tea exposure result is available.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16722031|Calcium|Cardiovascular disease",
+      "pmid": "16722031",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Relationship between serum magnesium, parathyroid hormone, and vascular calcification in patients on dialysis: a literature review.",
+      "authors": [
+        "Wei M",
+        "Esbaei K",
+        "Bargman J",
+        "Oreopoulos DG"
+      ],
+      "journal": "Peritoneal dialysis international : journal of the International Society for Peritoneal Dialysis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16722031/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review of published studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16722031|Magnesium|Cardiovascular disease",
+      "pmid": "16722031",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Relationship between serum magnesium, parathyroid hormone, and vascular calcification in patients on dialysis: a literature review.",
+      "authors": [
+        "Wei M",
+        "Esbaei K",
+        "Bargman J",
+        "Oreopoulos DG"
+      ],
+      "journal": "Peritoneal dialysis international : journal of the International Society for Peritoneal Dialysis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16722031/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review summarising published studies rather than original primary research.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

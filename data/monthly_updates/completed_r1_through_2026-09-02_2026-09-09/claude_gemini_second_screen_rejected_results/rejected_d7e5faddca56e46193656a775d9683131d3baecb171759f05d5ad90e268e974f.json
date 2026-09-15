@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T11:11:53.415149-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "33183526|Caffeine|Heart failure",
+    "33183532|Low-carbohydrate diet|Cardiovascular disease",
+    "33183675|Vitamin D|Venous thromboembolism"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33183526|Caffeine|Heart failure",
+  "results": [
+    {
+      "context_id": "33183526|Caffeine|Heart failure",
+      "pmid": "33183526",
+      "pmcid": "",
+      "published_date": "2020-12-01",
+      "title": "Coffee consumption and risk of heart failure in the Physicians' Health Study.",
+      "authors": [
+        "Bodar V",
+        "Chen J",
+        "Sesso HD",
+        "Gaziano JM",
+        "Djoussé L"
+      ],
+      "journal": "Clinical nutrition ESPEN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+      "exposure": "Caffeine",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of US male physicians reporting incident heart failure risk by dietary caffeine intake quintiles, matching the requested exposure and endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.15,
+        "effect_type": "HR",
+        "ci_lower": 0.92,
+        "ci_upper": 1.44,
+        "p_value": 0.22139502876591655,
+        "ci_confidence_level": 95,
+        "total_n": 20433,
+        "cases": 901,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Middle-aged and older male physicians in the Physicians' Health Study",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively studied 20,433 middle-aged and older men from the Physicians' Health Study (PHS).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract methods"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 9.3 years, 901 new cases of HF were reported.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract results"
+          },
+          "effect_size": {
+            "excerpt": "In a secondary analysis, dietary caffeine intake was not associated with HF risk: multivariable adjusted HR (95% CI) were 1.00 (reference), 1.07 (0.87-1.31), 0.95 (0.77-1.18), 1.06 (0.86-1.31), and 1.15 (0.92-1.44) across consecutive quintiles of dietary caffeine (P for linear trend - 0.34). We found no association between either coffee consumption or dietary caffeine intake with HF risk among US male physicians.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "In a secondary analysis, dietary caffeine intake was not associated with HF risk: multivariable adjusted HR (95% CI) were 1.00 (reference), 1.07 (0.87-1.31), 0.95 (0.77-1.18), 1.06 (0.86-1.31), and 1.15 (0.92-1.44) across consecutive quintiles of dietary caffeine (P for linear trend - 0.34).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract results"
+          },
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract results"
+          },
+          "comparison": {
+            "excerpt": "across consecutive quintiles of dietary caffeine",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "We prospectively studied 20,433 middle-aged and older men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 9.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract results"
+          },
+          "continent": {
+            "excerpt": "no large-scale long-term prospective study has evaluated the relation between coffee consumption and heart failure (HF) among US population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "20,433 middle-aged and older men from the Physicians' Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Coffee consumption was assessed using a semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11429412123409467,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "33183532|Low-carbohydrate diet|Cardiovascular disease",
+      "pmid": "33183532",
+      "pmcid": "",
+      "published_date": "2020-12-01",
+      "title": "Low-carbohydrate diets: Effects on metabolism and exercise - A comprehensive literature review.",
+      "authors": [
+        "Macedo RCO",
+        "Santos HO",
+        "Tinsley GM",
+        "Reischak-Oliveira A"
+      ],
+      "journal": "Clinical nutrition ESPEN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33183532/",
+      "exposure": "Low-carbohydrate diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a comprehensive narrative literature review, not an original human study of incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33183675|Vitamin D|Venous thromboembolism",
+      "pmid": "33183675",
+      "pmcid": "",
+      "published_date": "2020-11-01",
+      "title": "Association between serum vitamin D levels and venous thromboembolism (VTE): A systematic review and meta-analysis of observational studies.",
+      "authors": [
+        "Wan J",
+        "Yuan J",
+        "Li X",
+        "Bao Y",
+        "Hou Y",
+        "Li Z",
+        "Tan SC",
+        "Low TY",
+        "Chu Y"
+      ],
+      "journal": "Complementary therapies in medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33183675/",
+      "exposure": "Vitamin D",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a systematic review and meta-analysis of observational studies rather than original primary research.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

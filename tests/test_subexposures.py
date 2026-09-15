@@ -79,6 +79,8 @@ let subexposureRequestSequence=1, finish;
 const window={metaIncludeSubexposures:()=>false};
 const elements={outcome:{value:'Incidence'}};
 const uiText=x=>x;
+const selectedQualityFilter=()=>'Moderate+';
+const fairQualityRequested=()=>false;
 const fetch=async()=>{await new Promise(resolve=>finish=resolve);return {ok:true,json:async()=>({include_subexposures:'no'})};};
 '''+function+'''
 (async()=>{

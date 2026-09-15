@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:55:05.834157-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "8996483|Alcohol|Ischemic stroke",
+    "8996483|Alcohol|Stroke",
+    "8997978|Alcohol|Hemorrhagic stroke",
+    "8998103|Caffeine|Myocardial infarction",
+    "9006315|Monounsaturated fat (MUFA)|Coronary heart disease",
+    "9006315|Vitamin E|Coronary heart disease",
+    "9006575|Protease|Hemorrhagic stroke",
+    "9006806|Arachidonic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8996483|Alcohol|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "8996483|Alcohol|Ischemic stroke",
+      "pmid": "8996483",
+      "pmcid": "",
+      "published_date": "1997-01-01",
+      "title": "Lifestyle-associated risk factors for acute brain infarction among persons of working age.",
+      "authors": [
+        "Haapaniemi H",
+        "Hillbom M",
+        "Juvela S"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting recent alcohol intake as an independent risk factor for acute first-ever brain infarction (ischemic stroke).",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001,
+        "ci_confidence_level": null,
+        "total_n": 851,
+        "cases": 506,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Alcohol intake within 24 hours and 1 week before illness onset, assessed retrospectively",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Persons of working age aged 16 to 60 years with acute first-ever symptomatic brain infarction and hospitalized controls",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Health habits and previous diseases of 506 patients (366 men and 140 women aged 16 to 60 years) with acute first-ever symptomatic brain infarction were compared with those of 345 hospitalized control patients (219 men and 126 women) who did not differ from case subjects in respect to day of onset of symptoms or acuteness of disease onset.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, methods; total_n derived from reported group counts 506 + 345 = 851"
+          },
+          "cases": {
+            "excerpt": "Health habits and previous diseases of 506 patients (366 men and 140 women aged 16 to 60 years) with acute first-ever symptomatic brain infarction were compared with those of 345 hospitalized control patients (219 men and 126 women) who did not differ from case subjects in respect to day of onset of symptoms or acuteness of disease onset.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Intake of > 40 g ethanol within the 24 hours preceding the onset of illness increased the risk for acute brain infarction both among men (P < .001) and women (P < .01) independently from other risk factors.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Intake of > 40 g ethanol within the 24 hours preceding the onset of illness increased the risk for acute brain infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "amount of alcohol consumed within 24 hours and 1 week before the illness",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "366 men and 140 women aged 16 to 60 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "8996483|Alcohol|Stroke",
+      "pmid": "8996483",
+      "pmcid": "",
+      "published_date": "1997-01-01",
+      "title": "Lifestyle-associated risk factors for acute brain infarction among persons of working age.",
+      "authors": [
+        "Haapaniemi H",
+        "Hillbom M",
+        "Juvela S"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8996483/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports only acute brain infarction (ischemic stroke), not overall stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8997978|Alcohol|Hemorrhagic stroke",
+      "pmid": "8997978",
+      "pmcid": "",
+      "published_date": "1996-10-01",
+      "title": "An unconscious adult man with apparent alcohol intoxication.",
+      "authors": [
+        "Barnes-Butler C"
+      ],
+      "journal": "Journal of emergency nursing",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8997978/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a single non-comparative clinical case report without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8998103|Caffeine|Myocardial infarction",
+      "pmid": "8998103",
+      "pmcid": "",
+      "published_date": "1997-01-01",
+      "title": "Myocardial infarction resulting from caffeine overdose in an anorectic woman.",
+      "authors": [
+        "Forman J",
+        "Aizer A",
+        "Young CR"
+      ],
+      "journal": "Annals of emergency medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8998103/",
+      "exposure": "Caffeine",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Single case report of caffeine overdose with no comparative incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9006315|Monounsaturated fat (MUFA)|Coronary heart disease",
+      "pmid": "9006315",
+      "pmcid": "",
+      "published_date": "1997-01-15",
+      "title": "Measurement error correction for logistic regression models with an \"alloyed gold standard\".",
+      "authors": [
+        "Spiegelman D",
+        "Schneeweiss S",
+        "McDermott A"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9006315/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Statistical methods paper that mentions fat measurement only as an illustration and reports no monounsaturated fat estimate for coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9006315|Vitamin E|Coronary heart disease",
+      "pmid": "9006315",
+      "pmcid": "",
+      "published_date": "1997-01-15",
+      "title": "Measurement error correction for logistic regression models with an \"alloyed gold standard\".",
+      "authors": [
+        "Spiegelman D",
+        "Schneeweiss S",
+        "McDermott A"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9006315/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Measurement-error methodology paper that uses vitamin E and coronary heart disease only as an example without reporting a usable incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9006575|Protease|Hemorrhagic stroke",
+      "pmid": "9006575",
+      "pmcid": "",
+      "published_date": "1997-01-01",
+      "title": "HIV protease inhibitors and increased bleeding in hemophilia?",
+      "authors": [
+        "Hélal A"
+      ],
+      "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9006575/",
+      "exposure": "Protease",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure is HIV protease inhibitor drug treatment, not the requested dietary/biomarker exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9006806|Arachidonic acid|Coronary heart disease",
+      "pmid": "9006806",
+      "pmcid": "",
+      "published_date": "1996-11-15",
+      "title": "The serum cholesterol ester fatty acid composition but not the serum concentration of alpha tocopherol predicts the development of myocardial infarction in 50-year-old men: 19 years follow-up.",
+      "authors": [
+        "Ohrvall M",
+        "Berglund L",
+        "Salminen I",
+        "Lithell H",
+        "Aro A",
+        "Vessby B"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9006806/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is incident myocardial infarction rather than coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

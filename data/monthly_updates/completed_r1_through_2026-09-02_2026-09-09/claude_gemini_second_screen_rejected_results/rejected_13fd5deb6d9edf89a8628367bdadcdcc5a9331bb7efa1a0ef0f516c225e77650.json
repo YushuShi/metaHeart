@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T20:24:37.142125-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "9875251|Alcohol|Coronary heart disease",
+    "9877124|Vitamin A|Coronary heart disease",
+    "9877124|Vitamin C|Coronary heart disease",
+    "9877124|Vitamin E|Coronary heart disease",
+    "9877225|Nitric oxide|Stroke",
+    "9878681|Lipase|Coronary heart disease",
+    "9882734|Dietary protein intake|Cardiovascular disease",
+    "9882734|Dietary protein intake|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 9877124|Vitamin A|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "9875251|Alcohol|Coronary heart disease",
+      "pmid": "9875251",
+      "pmcid": "PMC1229887",
+      "published_date": "1998-12-15",
+      "title": "Cost-effectiveness of beer versus red wine for the prevention of symptomatic coronary artery disease.",
+      "authors": [
+        "Innes G"
+      ],
+      "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9875251/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a satirical spoof publication indexed under \"Wit and Humor as Topic\", not an original human study of alcohol and coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9877124|Vitamin A|Coronary heart disease",
+      "pmid": "9877124",
+      "pmcid": "",
+      "published_date": "1998-11-01",
+      "title": "Antioxidant vitamins and coronary artery disease risk in South African males.",
+      "authors": [
+        "Delport R",
+        "Ubbink JB",
+        "Human JA",
+        "Becker PJ",
+        "Myburgh DP",
+        "Vermaak WJ"
+      ],
+      "journal": "Clinica chimica acta; international journal of clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+      "exposure": "Vitamin A",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting that lower plasma vitamin A concentrations were associated with increased risk of angiographically demonstrated coronary artery disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 82,
+        "cases": 41,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Africa",
+        "country": "South Africa",
+        "location": "South Africa",
+        "ethnicity": "White",
+        "population": "Men with angiographically demonstrated coronary artery disease and apparently healthy age- and smoking-matched controls",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study was performed as a case-control study with 41 patients with angiographically demonstrated CAD and 41 apparently healthy age- and smoking status-matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods; total_n derived from reported group counts 41 + 41 = 82"
+          },
+          "cases": {
+            "excerpt": "The study was performed as a case-control study with 41 patients with angiographically demonstrated CAD and 41 apparently healthy age- and smoking status-matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Per quartile decrease in vitamin A and E concentrations was associated with increased risk of CAD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The study was performed as a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "location": {
+            "excerpt": "Antioxidant vitamins and coronary artery disease risk in South African males",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "title"
+          },
+          "gender": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma vitamin E, C and A concentrations were significantly decreased in CAD patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "9877124|Vitamin C|Coronary heart disease",
+      "pmid": "9877124",
+      "pmcid": "",
+      "published_date": "1998-11-01",
+      "title": "Antioxidant vitamins and coronary artery disease risk in South African males.",
+      "authors": [
+        "Delport R",
+        "Ubbink JB",
+        "Human JA",
+        "Becker PJ",
+        "Myburgh DP",
+        "Vermaak WJ"
+      ],
+      "journal": "Clinica chimica acta; international journal of clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+      "exposure": "Vitamin C",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting a vitamin C-specific result for coronary artery disease risk (no significant association after adjustment).",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 82,
+        "cases": 41,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Africa",
+        "country": "South Africa",
+        "location": "South Africa",
+        "ethnicity": "White",
+        "population": "Men with angiographically demonstrated coronary artery disease and apparently healthy age- and smoking-matched controls",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study was performed as a case-control study with 41 patients with angiographically demonstrated CAD and 41 apparently healthy age- and smoking status-matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods; total_n derived from reported group counts 41 + 41 = 82"
+          },
+          "cases": {
+            "excerpt": "The study was performed as a case-control study with 41 patients with angiographically demonstrated CAD and 41 apparently healthy age- and smoking status-matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "per quartile decrease in vitamin C concentrations was not associated with significant CAD risk after adjusting for CAD risk factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The study was performed as a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "location": {
+            "excerpt": "Antioxidant vitamins and coronary artery disease risk in South African males",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "title"
+          },
+          "gender": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma vitamin E, C and A concentrations were significantly decreased in CAD patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "9877124|Vitamin E|Coronary heart disease",
+      "pmid": "9877124",
+      "pmcid": "",
+      "published_date": "1998-11-01",
+      "title": "Antioxidant vitamins and coronary artery disease risk in South African males.",
+      "authors": [
+        "Delport R",
+        "Ubbink JB",
+        "Human JA",
+        "Becker PJ",
+        "Myburgh DP",
+        "Vermaak WJ"
+      ],
+      "journal": "Clinica chimica acta; international journal of clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting that lower plasma vitamin E concentrations were independently associated with increased coronary artery disease risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 82,
+        "cases": 41,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Africa",
+        "country": "South Africa",
+        "location": "South Africa",
+        "ethnicity": "White",
+        "population": "Men with angiographically demonstrated coronary artery disease and apparently healthy age- and smoking-matched controls",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study was performed as a case-control study with 41 patients with angiographically demonstrated CAD and 41 apparently healthy age- and smoking status-matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods; total_n derived from reported group counts 41 + 41 = 82"
+          },
+          "cases": {
+            "excerpt": "The study was performed as a case-control study with 41 patients with angiographically demonstrated CAD and 41 apparently healthy age- and smoking status-matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Per quartile decrease in vitamin A and E concentrations was associated with increased risk of CAD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The study was performed as a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "location": {
+            "excerpt": "Antioxidant vitamins and coronary artery disease risk in South African males",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "title"
+          },
+          "gender": {
+            "excerpt": "white male South Africans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, conclusion"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma vitamin E, C and A concentrations were significantly decreased in CAD patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9877124/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "9877225|Nitric oxide|Stroke",
+      "pmid": "9877225",
+      "pmcid": "",
+      "published_date": "1998",
+      "title": "Streptozotocin-induced diabetes enhances protective effects of enalapril on nitric oxide-deficient stroke in stroke-prone rats.",
+      "authors": [
+        "Ahmad S",
+        "Eisa AK"
+      ],
+      "journal": "Life sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9877225/",
+      "exposure": "Nitric oxide",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Experimental study conducted exclusively in stroke-prone spontaneously hypertensive rats, with no human data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9878681|Lipase|Coronary heart disease",
+      "pmid": "9878681",
+      "pmcid": "",
+      "published_date": "1999-01-01",
+      "title": "Ionizing radiation and genetic risks. VI. Chronic multifactorial diseases: a review of epidemiological and genetical aspects of coronary heart disease, essential hypertension and diabetes mellitus.",
+      "authors": [
+        "Sankaranarayanan K",
+        "Chakraborty R",
+        "Boerwinkle EA"
+      ],
+      "journal": "Mutation research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9878681/",
+      "exposure": "Lipase",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of epidemiological and genetic aspects of multifactorial disease, with no original human incidence analysis of lipase and coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9882734|Dietary protein intake|Cardiovascular disease",
+      "pmid": "9882734",
+      "pmcid": "PMC2269112",
+      "published_date": "1999-02-01",
+      "title": "Intrauterine nutrition: its importance during critical periods for cardiovascular and endocrine development.",
+      "authors": [
+        "Hoet JJ",
+        "Hanson MA"
+      ],
+      "journal": "The Journal of physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9882734/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of experimental intrauterine nutrition research rather than an original human study of protein intake and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9882734|Dietary protein intake|Coronary heart disease",
+      "pmid": "9882734",
+      "pmcid": "PMC2269112",
+      "published_date": "1999-02-01",
+      "title": "Intrauterine nutrition: its importance during critical periods for cardiovascular and endocrine development.",
+      "authors": [
+        "Hoet JJ",
+        "Hanson MA"
+      ],
+      "journal": "The Journal of physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9882734/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review discussing animal and developmental evidence, with no original human coronary heart disease incidence results for protein intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

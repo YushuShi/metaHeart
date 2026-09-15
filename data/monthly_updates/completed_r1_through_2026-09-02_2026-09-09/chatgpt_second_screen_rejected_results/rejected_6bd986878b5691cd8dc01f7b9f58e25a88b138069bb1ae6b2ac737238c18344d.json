@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:07:26.758350-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "6809176|Dairy|Coronary heart disease",
+    "6809186|Linoleic acid|Coronary heart disease",
+    "6809186|Linoleic acid|Myocardial infarction",
+    "6809186|Phosphatidylcholine|Coronary heart disease",
+    "6809186|Phosphatidylcholine|Myocardial infarction",
+    "6812744|Arachidonic acid|Coronary heart disease",
+    "6812744|Arachidonic acid|Myocardial infarction",
+    "6812744|Eicosapentaenoic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 6812744|Arachidonic acid|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "6809176|Dairy|Coronary heart disease",
+      "pmid": "6809176",
+      "pmcid": "PMC1499063",
+      "published_date": "1982-08-21",
+      "title": "Communicable disease associated with milk and dairy products.",
+      "authors": [
+        "Segall J"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6809176/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The supplied title and MeSH terms do not report incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6809186|Linoleic acid|Coronary heart disease",
+      "pmid": "6809186",
+      "pmcid": "PMC1499910",
+      "published_date": "1982-09-11",
+      "title": "Low dietary intake of linoleic acid predisposes to myocardial infarction.",
+      "authors": [
+        "Simpson HC",
+        "Barker K",
+        "Carter RD",
+        "Cassels E",
+        "Mann JI"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6809186/",
+      "exposure": "Linoleic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports myocardial infarction rather than a coronary heart disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6809186|Linoleic acid|Myocardial infarction",
+      "pmid": "6809186",
+      "pmcid": "PMC1499910",
+      "published_date": "1982-09-11",
+      "title": "Low dietary intake of linoleic acid predisposes to myocardial infarction.",
+      "authors": [
+        "Simpson HC",
+        "Barker K",
+        "Carter RD",
+        "Cassels E",
+        "Mann JI"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6809186/",
+      "exposure": "Linoleic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "Linoleic acid biomarkers were measured only after the patients had experienced myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6809186|Phosphatidylcholine|Coronary heart disease",
+      "pmid": "6809186",
+      "pmcid": "PMC1499910",
+      "published_date": "1982-09-11",
+      "title": "Low dietary intake of linoleic acid predisposes to myocardial infarction.",
+      "authors": [
+        "Simpson HC",
+        "Barker K",
+        "Carter RD",
+        "Cassels E",
+        "Mann JI"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6809186/",
+      "exposure": "Phosphatidylcholine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Phosphatidylcholine was the analyzed membrane fraction rather than the evaluated exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6809186|Phosphatidylcholine|Myocardial infarction",
+      "pmid": "6809186",
+      "pmcid": "PMC1499910",
+      "published_date": "1982-09-11",
+      "title": "Low dietary intake of linoleic acid predisposes to myocardial infarction.",
+      "authors": [
+        "Simpson HC",
+        "Barker K",
+        "Carter RD",
+        "Cassels E",
+        "Mann JI"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6809186/",
+      "exposure": "Phosphatidylcholine",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Phosphatidylcholine was the analyzed membrane fraction rather than the evaluated exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6812744|Arachidonic acid|Coronary heart disease",
+      "pmid": "6812744",
+      "pmcid": "PMC1500325",
+      "published_date": "1982-10-09",
+      "title": "Fatty-acid composition of serum lipids predicts myocardial infarction.",
+      "authors": [
+        "Miettinen TA",
+        "Naukkarinen V",
+        "Huttunen JK",
+        "Mattila S",
+        "Kumlin T"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Baseline serum phospholipid arachidonic acid was compared between men who developed coronary events and matched controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 97,
+        "cases": 33,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study within a prospective cohort",
+        "timing": "five to seven years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "middle-aged men initially free of coronary heart disease",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During a follow-up of five to seven years 33 out of 1222 middle-aged men initially free of coronary heart disease sustained fatal or non-fatal myocardial infarction or died suddenly. The fatty-acid composition of serum triglycerides, phospholipids, and cholesterol esters had been measured at the start of the surveillance in these men and in a control group of 64 men matched for age, serum cholesterol and triglyceride concentrations, blood pressure, obesity, smoking, and one-hour glucose tolerance.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first and second sentences; total_n derived from reported group counts 33 + 64 = 97"
+          },
+          "cases": {
+            "excerpt": "During a follow-up of five to seven years 33 out of 1222 middle-aged men initially free of coronary heart disease sustained fatal or non-fatal myocardial infarction or died suddenly.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "arachidonic acid and eicosapentaenoic acid, of phospholipids were lower in the subjects who sustained coronary events compared with the controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, third sentence"
+          },
+          "design": {
+            "excerpt": "During a follow-up of five to seven years 33 out of 1222 middle-aged men initially free of coronary heart disease sustained fatal or non-fatal myocardial infarction or died suddenly.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "During a follow-up of five to seven years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "1222 middle-aged men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "The fatty-acid composition of serum triglycerides, phospholipids, and cholesterol esters had been measured at the start of the surveillance",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, second sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "6812744|Arachidonic acid|Myocardial infarction",
+      "pmid": "6812744",
+      "pmcid": "PMC1500325",
+      "published_date": "1982-10-09",
+      "title": "Fatty-acid composition of serum lipids predicts myocardial infarction.",
+      "authors": [
+        "Miettinen TA",
+        "Naukkarinen V",
+        "Huttunen JK",
+        "Mattila S",
+        "Kumlin T"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction was inseparable from sudden death in the reported coronary-event composite.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6812744|Eicosapentaenoic acid|Coronary heart disease",
+      "pmid": "6812744",
+      "pmcid": "PMC1500325",
+      "published_date": "1982-10-09",
+      "title": "Fatty-acid composition of serum lipids predicts myocardial infarction.",
+      "authors": [
+        "Miettinen TA",
+        "Naukkarinen V",
+        "Huttunen JK",
+        "Mattila S",
+        "Kumlin T"
+      ],
+      "journal": "British medical journal (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Baseline serum phospholipid eicosapentaenoic acid was compared between men who developed coronary events and matched controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 97,
+        "cases": 33,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study within a prospective cohort",
+        "timing": "five to seven years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "middle-aged men initially free of coronary heart disease",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During a follow-up of five to seven years 33 out of 1222 middle-aged men initially free of coronary heart disease sustained fatal or non-fatal myocardial infarction or died suddenly. The fatty-acid composition of serum triglycerides, phospholipids, and cholesterol esters had been measured at the start of the surveillance in these men and in a control group of 64 men matched for age, serum cholesterol and triglyceride concentrations, blood pressure, obesity, smoking, and one-hour glucose tolerance.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first and second sentences; total_n derived from reported group counts 33 + 64 = 97"
+          },
+          "cases": {
+            "excerpt": "During a follow-up of five to seven years 33 out of 1222 middle-aged men initially free of coronary heart disease sustained fatal or non-fatal myocardial infarction or died suddenly.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "arachidonic acid and eicosapentaenoic acid, of phospholipids were lower in the subjects who sustained coronary events compared with the controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, third sentence"
+          },
+          "design": {
+            "excerpt": "During a follow-up of five to seven years 33 out of 1222 middle-aged men initially free of coronary heart disease sustained fatal or non-fatal myocardial infarction or died suddenly.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "During a follow-up of five to seven years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "1222 middle-aged men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, first sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "The fatty-acid composition of serum triglycerides, phospholipids, and cholesterol esters had been measured at the start of the surveillance",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6812744/",
+            "location": "Abstract, second sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

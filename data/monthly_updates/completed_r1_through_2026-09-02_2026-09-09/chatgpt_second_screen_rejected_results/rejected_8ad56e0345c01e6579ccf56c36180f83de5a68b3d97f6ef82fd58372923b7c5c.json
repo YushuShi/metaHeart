@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T15:46:07.294324-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "33418501|Arachidonic acid|Peripheral artery disease",
+    "33418501|Arachidonic acid|Stroke",
+    "33418501|Arachidonic acid|Venous thromboembolism",
+    "33418574|Calcium|Cardiovascular disease",
+    "33418574|Calcium|Ischemic stroke",
+    "33418574|Calcium|Myocardial infarction",
+    "33418574|Calcium|Stroke",
+    "33419368|Prebiotics|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33418574|Calcium|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "33418501|Arachidonic acid|Peripheral artery disease",
+      "pmid": "33418501",
+      "pmcid": "PMC7804604",
+      "published_date": "2021-01-01",
+      "title": "The associations of plasma phospholipid arachidonic acid with cardiovascular diseases: A Mendelian randomization study.",
+      "authors": [
+        "Zhang T",
+        "Zhao JV",
+        "Schooling CM"
+      ],
+      "journal": "EBioMedicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418501/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33418501|Arachidonic acid|Stroke",
+      "pmid": "33418501",
+      "pmcid": "PMC7804604",
+      "published_date": "2021-01-01",
+      "title": "The associations of plasma phospholipid arachidonic acid with cardiovascular diseases: A Mendelian randomization study.",
+      "authors": [
+        "Zhang T",
+        "Zhao JV",
+        "Schooling CM"
+      ],
+      "journal": "EBioMedicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418501/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33418501|Arachidonic acid|Venous thromboembolism",
+      "pmid": "33418501",
+      "pmcid": "PMC7804604",
+      "published_date": "2021-01-01",
+      "title": "The associations of plasma phospholipid arachidonic acid with cardiovascular diseases: A Mendelian randomization study.",
+      "authors": [
+        "Zhang T",
+        "Zhao JV",
+        "Schooling CM"
+      ],
+      "journal": "EBioMedicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418501/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33418574|Calcium|Cardiovascular disease",
+      "pmid": "33418574",
+      "pmcid": "",
+      "published_date": "2021-01-08",
+      "title": "Plasma Ionized Calcium and Risk of Cardiovascular Disease: 106 774 Individuals from the Copenhagen General Population Study.",
+      "authors": [
+        "Kobylecki CJ",
+        "Nordestgaard BG",
+        "Afzal S"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported combined myocardial infarction or ischemic stroke endpoint is not the requested cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33418574|Calcium|Ischemic stroke",
+      "pmid": "33418574",
+      "pmcid": "",
+      "published_date": "2021-01-08",
+      "title": "Plasma Ionized Calcium and Risk of Cardiovascular Disease: 106 774 Individuals from the Copenhagen General Population Study.",
+      "authors": [
+        "Kobylecki CJ",
+        "Nordestgaard BG",
+        "Afzal S"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+      "exposure": "Calcium",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports incident ischemic stroke risk associated with plasma ionized calcium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.28,
+        "effect_type": "HR",
+        "ci_lower": 0.81,
+        "ci_upper": 2.02,
+        "p_value": 0.2896297393050145,
+        "ci_confidence_level": 95,
+        "total_n": 106774,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "median follow-up of 9.2 years",
+        "continent": null,
+        "country": null,
+        "location": "Copenhagen",
+        "ethnicity": "NA",
+        "population": "individuals from the Copenhagen General Population Study",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We included 106 774 individuals from the Copenhagen General Population Study, and defined hypocalcemia and hypercalcemia by the lowest and highest 2.5 percentiles, respectively, using the central 95% reference interval.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "During a median follow-up of 9.2 years, 4932 individuals received a diagnosis of either myocardial infarction or ischemic stroke. Hypercalcemia was associated with subdistribution hazard ratios of 1.67 (95%CI: 1.05-2.67) for myocardial infarction, 1.28 (0.81-2.02) for ischemic stroke, and of 1.54 (1.10-2.15) for the combined endpoint compared to individuals with plasma ionized calcium within the reference interval; hypocalcemia was not associated with cardiovascular disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Hypercalcemia was associated with subdistribution hazard ratios of 1.67 (95%CI: 1.05-2.67) for myocardial infarction, 1.28 (0.81-2.02) for ischemic stroke, and of 1.54 (1.10-2.15) for the combined endpoint compared to individuals with plasma ionized calcium within the reference interval; hypocalcemia was not associated with cardiovascular disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Hypercalcemia was associated with subdistribution hazard ratios of 1.67 (95%CI: 1.05-2.67) for myocardial infarction, 1.28 (0.81-2.02) for ischemic stroke, and of 1.54 (1.10-2.15) for the combined endpoint compared to individuals with plasma ionized calcium within the reference interval",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We included 106 774 individuals from the Copenhagen General Population Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 9.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Copenhagen General Population Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "high plasma ionized calcium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2331212588437467,
+        "wald_derivations": [
+          {
+            "formula_version": 2,
+            "policy_version": "relaxed-poolability-2026-09-05-v2",
+            "output": "p_value",
+            "effect_size": 1.28,
+            "effect_type": "HR",
+            "ci_lower": 0.81,
+            "ci_upper": 2.02,
+            "ci_confidence_level": 95,
+            "two_sided_p_value": 0.2896297393050145,
+            "same_estimate": true
+          }
+        ],
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "33418574|Calcium|Myocardial infarction",
+      "pmid": "33418574",
+      "pmcid": "",
+      "published_date": "2021-01-08",
+      "title": "Plasma Ionized Calcium and Risk of Cardiovascular Disease: 106 774 Individuals from the Copenhagen General Population Study.",
+      "authors": [
+        "Kobylecki CJ",
+        "Nordestgaard BG",
+        "Afzal S"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports incident myocardial infarction risk associated with plasma ionized calcium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.67,
+        "effect_type": "HR",
+        "ci_lower": 1.05,
+        "ci_upper": 2.67,
+        "p_value": 0.031246166909245622,
+        "ci_confidence_level": 95,
+        "total_n": 106774,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "median follow-up of 9.2 years",
+        "continent": null,
+        "country": null,
+        "location": "Copenhagen",
+        "ethnicity": "NA",
+        "population": "individuals from the Copenhagen General Population Study",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We included 106 774 individuals from the Copenhagen General Population Study, and defined hypocalcemia and hypercalcemia by the lowest and highest 2.5 percentiles, respectively, using the central 95% reference interval.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "During a median follow-up of 9.2 years, 4932 individuals received a diagnosis of either myocardial infarction or ischemic stroke. Hypercalcemia was associated with subdistribution hazard ratios of 1.67 (95%CI: 1.05-2.67) for myocardial infarction, 1.28 (0.81-2.02) for ischemic stroke, and of 1.54 (1.10-2.15) for the combined endpoint compared to individuals with plasma ionized calcium within the reference interval; hypocalcemia was not associated with cardiovascular disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Hypercalcemia was associated with subdistribution hazard ratios of 1.67 (95%CI: 1.05-2.67) for myocardial infarction, 1.28 (0.81-2.02) for ischemic stroke, and of 1.54 (1.10-2.15) for the combined endpoint compared to individuals with plasma ionized calcium within the reference interval; hypocalcemia was not associated with cardiovascular disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Hypercalcemia was associated with subdistribution hazard ratios of 1.67 (95%CI: 1.05-2.67) for myocardial infarction, 1.28 (0.81-2.02) for ischemic stroke, and of 1.54 (1.10-2.15) for the combined endpoint compared to individuals with plasma ionized calcium within the reference interval",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We included 106 774 individuals from the Copenhagen General Population Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 9.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Copenhagen General Population Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "high plasma ionized calcium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+            "location": "Abstract, objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.23808812702794174,
+        "wald_derivations": [
+          {
+            "formula_version": 2,
+            "policy_version": "relaxed-poolability-2026-09-05-v2",
+            "output": "p_value",
+            "effect_size": 1.67,
+            "effect_type": "HR",
+            "ci_lower": 1.05,
+            "ci_upper": 2.67,
+            "ci_confidence_level": 95,
+            "two_sided_p_value": 0.031246166909245622,
+            "same_estimate": true
+          }
+        ],
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "33418574|Calcium|Stroke",
+      "pmid": "33418574",
+      "pmcid": "",
+      "published_date": "2021-01-08",
+      "title": "Plasma Ionized Calcium and Risk of Cardiovascular Disease: 106 774 Individuals from the Copenhagen General Population Study.",
+      "authors": [
+        "Kobylecki CJ",
+        "Nordestgaard BG",
+        "Afzal S"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33418574/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract reports ischemic stroke rather than the requested overall stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33419368|Prebiotics|Cardiovascular disease",
+      "pmid": "33419368",
+      "pmcid": "PMC7767061",
+      "published_date": "2020-12-20",
+      "title": "Probiotics, Prebiotics and Synbiotics-A Promising Strategy in Prevention and Treatment of Cardiovascular Diseases?",
+      "authors": [
+        "Olas B"
+      ],
+      "journal": "International journal of molecular sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33419368/",
+      "exposure": "Prebiotics",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a review of probiotics, prebiotics, and synbiotics in cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T19:15:01.200904-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "39261811|Antioxidants|Cardiovascular disease",
+    "39261811|Antioxidants|Myocardial infarction",
+    "39262189|Mediterranean diet|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 39261811|Antioxidants|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "39261811|Antioxidants|Cardiovascular disease",
+      "pmid": "39261811",
+      "pmcid": "PMC11391677",
+      "published_date": "2024-09-12",
+      "title": "High dietary antioxidant intake linked to lower risk of myocardial infarction: a nested case-control study.",
+      "authors": [
+        "Naziri Z",
+        "Rahimlou M",
+        "Rezaei M",
+        "Tabrizi R",
+        "Nasr M",
+        "Motazedian M",
+        "Kardeh S"
+      ],
+      "journal": "BMC cardiovascular disorders",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports myocardial infarction rather than the broader cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39261811|Antioxidants|Myocardial infarction",
+      "pmid": "39261811",
+      "pmcid": "PMC11391677",
+      "published_date": "2024-09-12",
+      "title": "High dietary antioxidant intake linked to lower risk of myocardial infarction: a nested case-control study.",
+      "authors": [
+        "Naziri Z",
+        "Rahimlou M",
+        "Rezaei M",
+        "Tabrizi R",
+        "Nasr M",
+        "Motazedian M",
+        "Kardeh S"
+      ],
+      "journal": "BMC cardiovascular disorders",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+      "exposure": "Antioxidants",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study reports dietary antioxidant intake and incident myocardial infarction risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.88,
+        "effect_type": "OR",
+        "ci_lower": 0.85,
+        "ci_upper": 0.92,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 468,
+        "cases": 156,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study",
+        "timing": null,
+        "continent": null,
+        "country": "Iran",
+        "location": "Fasa, Iran",
+        "ethnicity": "NA",
+        "population": "Individuals aged 35-70 from the Fasa Adults Cohort Study; 156 myocardial infarction cases and 312 healthy controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a nested case-control study involving 156 MI cases and 312 healthy controls, utilizing data from the Fasa Adults Cohort Study (FACS), a population-based study of individuals aged 35-70 residing in Fasa, Iran, with 11,097 participants included at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, methods; total_n derived from reported group counts 156 + 312 = 468"
+          },
+          "cases": {
+            "excerpt": "We conducted a nested case-control study involving 156 MI cases and 312 healthy controls, utilizing data from the Fasa Adults Cohort Study (FACS), a population-based study of individuals aged 35-70 residing in Fasa, Iran, with 11,097 participants included at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "In a multiple conditional logistic regression analysis, after adjusting for key variables-including body mass index (BMI), smoking status, education level, and serum levels of triglycerides (TG), low-density lipoprotein (LDL), high-density lipoprotein (HDL), total cholesterol (TC), fasting blood sugar (FBS), saturated fatty acids (SFA), and polyunsaturated fatty acids (PUFA)-an inverse association was found between DAI and the risk of myocardial infarction (MI) [adjusted Odds Ratio (Adj OR) = 0.88, 95% Confidence Interval (CI): 0.85-0.92; P < 0.001].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In a multiple conditional logistic regression analysis, after adjusting for key variables-including body mass index (BMI), smoking status, education level, and serum levels of triglycerides (TG), low-density lipoprotein (LDL), high-density lipoprotein (HDL), total cholesterol (TC), fasting blood sugar (FBS), saturated fatty acids (SFA), and polyunsaturated fatty acids (PUFA)-an inverse association was found between DAI and the risk of myocardial infarction (MI) [adjusted Odds Ratio (Adj OR) = 0.88, 95% Confidence Interval (CI): 0.85-0.92; P < 0.001].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P < 0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "We conducted a nested case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "individuals aged 35-70 residing in Fasa, Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The DAI was determined by normalizing the intake values of six dietary vitamins and minerals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39261811/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted OR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "39262189|Mediterranean diet|Cardiovascular disease",
+      "pmid": "39262189",
+      "pmcid": "",
+      "published_date": "2024-09-11",
+      "title": "[Dietary adaptations and cardiovascular risk factors: what are the evidences ?].",
+      "authors": [
+        "Schreiter-Milcent K",
+        "Godio Delay M",
+        "Wuerzner G",
+        "Gobin N"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39262189/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing evidence and does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

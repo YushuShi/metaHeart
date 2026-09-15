@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T20:57:24.142327-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "42625742|Magnesium|Hemorrhagic stroke",
+    "42628748|Plant-based diet|Coronary heart disease",
+    "42628748|Plant-based diet|Stroke",
+    "42630190|Prebiotics|Cardiovascular disease",
+    "42630190|Total dietary fiber intake|Cardiovascular disease",
+    "4263183|Alcohol|Heart failure"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 42628748|Plant-based diet|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "42625742|Magnesium|Hemorrhagic stroke",
+      "pmid": "42625742",
+      "pmcid": "PMC13489897",
+      "published_date": "2026",
+      "title": "Association of low magnesium status with incident intracranial hemorrhage: a matched-control database study.",
+      "authors": [
+        "Hung KC",
+        "Yu TS",
+        "Lai YC",
+        "Chen IW"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+      "exposure": "Magnesium",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort reports incident hemorrhagic cerebrovascular events by serum magnesium status.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.74,
+        "effect_type": "HR",
+        "ci_lower": 1.59,
+        "ci_upper": 1.89,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 532266,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort study",
+        "timing": "incident nontraumatic intracranial hemorrhage over 5 years",
+        "continent": null,
+        "country": null,
+        "location": "TriNetX Global Collaborative Network",
+        "ethnicity": "NA",
+        "population": "large adult population",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Low magnesium status was associated with a higher intracranial hemorrhage risk (HR, 1.74; 95% CI, 1.59-1.89; <i>p</i> < 0.001), as well as intracerebral hemorrhage (HR, 1.79; <i>p</i> < 0.001), subarachnoid hemorrhage (HR, 1.64; <i>p</i> < 0.001), all-cause mortality (HR, 1.49; <i>p</i> < 0.001), and systolic blood pressure >180 mmHg (HR, 1.07; <i>p</i> < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Low magnesium status was associated with a higher intracranial hemorrhage risk (HR, 1.74; 95% CI, 1.59-1.89; <i>p</i> < 0.001), as well as intracerebral hemorrhage (HR, 1.79; <i>p</i> < 0.001), subarachnoid hemorrhage (HR, 1.64; <i>p</i> < 0.001), all-cause mortality (HR, 1.49; <i>p</i> < 0.001), and systolic blood pressure >180 mmHg (HR, 1.07; <i>p</i> < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "Severe low magnesium levels (<1.5 mg/dL) showed a stronger association with intracranial hemorrhage (HR, 2.00; <i>p</i> < 0.001), suggesting an exposure-gradient relationship.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Low magnesium status was defined as two serum magnesium measurements <1.7 mg/dL within 1 year, and the comparator cohort had two normal values (1.70-2.20 mg/dL).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "This retrospective cohort study used the TriNetX Global Collaborative Network (2010-2024).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "The primary outcome was incident nontraumatic intracranial hemorrhage over 5 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "TriNetX Global Collaborative Network",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Low magnesium status was defined as two serum magnesium measurements <1.7 mg/dL within 1 year",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42625742/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "42628748|Plant-based diet|Coronary heart disease",
+      "pmid": "42628748",
+      "pmcid": "",
+      "published_date": "2026-08-21",
+      "title": "Plant-based diets, stroke, and heart outcomes: a prospective study of the REasons for Geographic and Racial Differences in Stroke cohort.",
+      "authors": [
+        "Belarmino EH",
+        "Blair J",
+        "Zakai NA",
+        "Cushman M",
+        "Safford MM",
+        "Oladele CR",
+        "Judd SE"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+      "exposure": "Plant-based diet",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort reports incident coronary heart disease in relation to plant-based diet scores.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.72,
+        "effect_type": "HR",
+        "ci_lower": 0.58,
+        "ci_upper": 0.9,
+        "p_value": 0.003380495695737914,
+        "ci_confidence_level": 95.0,
+        "total_n": 14776,
+        "cases": 1047,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "between baseline (2003-2007) and 2019",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "adults in the REGARDS study",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This prospective cohort study examined associations between plant-based diets and stroke incidence, coronary heart disease (CHD) incidence, and CHD mortality among participants in the REasons for Geographic and Racial Differences in Stroke (REGARDS) study. This study included 14,776 adults.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Between baseline (2003-2007) and 2019 there were 700 cases of incident stroke, 1047 cases of incident CHD, and 944 CHD deaths.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Comparing the highest to lowest quintile, higher hPDI was associated with lower CHD incidence (HR 0.72 (0.58, 0.90), p-trend=0.03). An interaction (p=0.03) between hPDI and sex for CHD mortality revealed an inverse association between hPDI and mortality among females only.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Comparing the highest to lowest quintile, higher hPDI was associated with lower CHD incidence (HR 0.72 (0.58, 0.90), p-trend=0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Comparing the highest to lowest quintile, higher hPDI was associated with lower CHD incidence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "This prospective cohort study examined associations between plant-based diets and stroke incidence, coronary heart disease (CHD) incidence, and CHD mortality among participants in the REasons for Geographic and Racial Differences in Stroke (REGARDS) study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Between baseline (2003-2007) and 2019",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "continent": {
+            "excerpt": "Black and rural Americans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Three plant-based diet scores were calculated from food frequency questionnaires: plant-based diet-index (PDI), healthy plant-based diet index (hPDI), and unhealthy plant-based diet index (uPDI).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1120853911728772,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "42628748|Plant-based diet|Stroke",
+      "pmid": "42628748",
+      "pmcid": "",
+      "published_date": "2026-08-21",
+      "title": "Plant-based diets, stroke, and heart outcomes: a prospective study of the REasons for Geographic and Racial Differences in Stroke cohort.",
+      "authors": [
+        "Belarmino EH",
+        "Blair J",
+        "Zakai NA",
+        "Cushman M",
+        "Safford MM",
+        "Oladele CR",
+        "Judd SE"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+      "exposure": "Plant-based diet",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort explicitly evaluates incident stroke in relation to plant-based diet scores.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 14776,
+        "cases": 700,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "between baseline (2003-2007) and 2019",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "adults in the REGARDS study",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This prospective cohort study examined associations between plant-based diets and stroke incidence, coronary heart disease (CHD) incidence, and CHD mortality among participants in the REasons for Geographic and Racial Differences in Stroke (REGARDS) study. This study included 14,776 adults.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Between baseline (2003-2007) and 2019 there were 700 cases of incident stroke, 1047 cases of incident CHD, and 944 CHD deaths.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This prospective cohort study examined associations between plant-based diets and stroke incidence, coronary heart disease (CHD) incidence, and CHD mortality among participants in the REasons for Geographic and Racial Differences in Stroke (REGARDS) study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Between baseline (2003-2007) and 2019",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, results"
+          },
+          "continent": {
+            "excerpt": "Black and rural Americans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Three plant-based diet scores were calculated from food frequency questionnaires: plant-based diet-index (PDI), healthy plant-based diet index (hPDI), and unhealthy plant-based diet index (uPDI).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42628748/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "42630190|Prebiotics|Cardiovascular disease",
+      "pmid": "42630190",
+      "pmcid": "PMC13493275",
+      "published_date": "2026",
+      "title": "Millet: a functional powerhouse against chronic lifestyle disease.",
+      "authors": [
+        "Ray S",
+        "Francis GA",
+        "Jeyakumar SS",
+        "Chavan P",
+        "Supreethee S",
+        "Vashishth R"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42630190/",
+      "exposure": "Prebiotics",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review that synthesizes existing evidence rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "42630190|Total dietary fiber intake|Cardiovascular disease",
+      "pmid": "42630190",
+      "pmcid": "PMC13493275",
+      "published_date": "2026",
+      "title": "Millet: a functional powerhouse against chronic lifestyle disease.",
+      "authors": [
+        "Ray S",
+        "Francis GA",
+        "Jeyakumar SS",
+        "Chavan P",
+        "Supreethee S",
+        "Vashishth R"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42630190/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review that synthesizes existing evidence rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "4263183|Alcohol|Heart failure",
+      "pmid": "4263183",
+      "pmcid": "",
+      "published_date": "1972-10-01",
+      "title": "Cobalt-beer cardiomyopathy. A clinical and pathologic study of twenty-eight cases.",
+      "authors": [
+        "Alexander CS"
+      ],
+      "journal": "The American journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/4263183/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative clinical and pathological case series of 28 cardiomyopathy cases.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

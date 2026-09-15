@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T16:56:51.878050-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "35294969|Multivitamin|Cardiovascular disease",
+    "35296940|Calcium|Cardiovascular disease",
+    "35296940|Calcium|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35294969|Multivitamin|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "35294969|Multivitamin|Cardiovascular disease",
+      "pmid": "35294969",
+      "pmcid": "PMC9170475",
+      "published_date": "2022-06-07",
+      "title": "Multivitamins in the prevention of cancer and cardiovascular disease: the COcoa Supplement and Multivitamin Outcomes Study (COSMOS) randomized clinical trial.",
+      "authors": [
+        "Sesso HD",
+        "Rist PM",
+        "Aragaki AK",
+        "Rautiainen S",
+        "Johnson LG",
+        "Friedenberg G",
+        "Copeland T",
+        "Clar A",
+        "Mora S",
+        "Moorthy MV",
+        "Sarkissian A",
+        "Wactawski-Wende J",
+        "Tinker LF",
+        "Carrick WR",
+        "Anderson GL",
+        "Manson JE",
+        "COSMOS Research Group"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+      "exposure": "Multivitamin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident composite cardiovascular disease for daily multivitamin use versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.98,
+        "effect_type": "HR",
+        "ci_lower": 0.86,
+        "ci_upper": 1.12,
+        "p_value": 0.7643282273259104,
+        "ci_confidence_level": 95,
+        "total_n": 21442,
+        "cases": 866,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized, double-blind, placebo-controlled, 2-by-2 factorial trial",
+        "timing": "median follow-up of 3.6 years; intervention phase June 2015 through December 2020",
+        "continent": null,
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "older US adults free of major cardiovascular disease and recently diagnosed cancer",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We performed a randomized, double-blind, placebo-controlled, 2-by-2 factorial trial of a daily MVM and cocoa extract for prevention of cancer and cardiovascular disease (CVD) among 21,442 US adults (12,666 women aged ≥65 y and 8776 men aged ≥60 y) free of major CVD and recently diagnosed cancer.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "We observed a protective effect of a daily MVM on lung cancer (HR: 0.62; 95% CI: 0.42, 0.92). The composite CVD outcome occurred in 429 participants in the MVM group and 437 participants in the placebo group (HR: 0.98; 95% CI: 0.86, 1.12).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Results; cases derived from reported group counts 429 + 437 = 866"
+          },
+          "effect_size": {
+            "excerpt": "The composite CVD outcome occurred in 429 participants in the MVM group and 437 participants in the placebo group (HR: 0.98; 95% CI: 0.86, 1.12).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "The composite CVD outcome occurred in 429 participants in the MVM group and 437 participants in the placebo group (HR: 0.98; 95% CI: 0.86, 1.12).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Participants were randomly assigned to daily MVM or placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We performed a randomized, double-blind, placebo-controlled, 2-by-2 factorial trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "The intervention phase was from June 2015 through December 2020.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "12,666 women aged ≥65 y and 8776 men aged ≥60 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Participants were randomly assigned to daily MVM or placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.06738684412703012,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 46.2,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "35296940|Calcium|Cardiovascular disease",
+      "pmid": "35296940",
+      "pmcid": "PMC9485503",
+      "published_date": "2022-08-01",
+      "title": "Improving Cardiovascular Disease Prediction Using Automated Coronary Artery Calcium Scoring from Existing Chest CTs.",
+      "authors": [
+        "Barda N",
+        "Dagan N",
+        "Stemmer A",
+        "Yuval J",
+        "Bachmat E",
+        "Elnekave E",
+        "Balicer R"
+      ],
+      "journal": "Journal of digital imaging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35296940/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The calcium exposure is coronary artery calcification measured by imaging rather than the requested nutritional calcium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35296940|Calcium|Coronary heart disease",
+      "pmid": "35296940",
+      "pmcid": "PMC9485503",
+      "published_date": "2022-08-01",
+      "title": "Improving Cardiovascular Disease Prediction Using Automated Coronary Artery Calcium Scoring from Existing Chest CTs.",
+      "authors": [
+        "Barda N",
+        "Dagan N",
+        "Stemmer A",
+        "Yuval J",
+        "Bachmat E",
+        "Elnekave E",
+        "Balicer R"
+      ],
+      "journal": "Journal of digital imaging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35296940/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The calcium exposure is coronary artery calcification measured by imaging rather than the requested nutritional calcium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

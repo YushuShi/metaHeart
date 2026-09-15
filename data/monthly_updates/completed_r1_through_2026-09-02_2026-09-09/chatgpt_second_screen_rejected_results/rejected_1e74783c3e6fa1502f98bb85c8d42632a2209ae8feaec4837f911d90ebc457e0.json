@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:16:27.181672-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "11273140|Iron|Coronary heart disease",
+    "11273841|Folic acid|Cardiovascular disease",
+    "11273841|L-arginine|Cardiovascular disease",
+    "11273841|Omega-3 fatty acids|Cardiovascular disease",
+    "11273846|Monounsaturated fat (MUFA)|Coronary heart disease",
+    "11273846|Monounsaturated fat (MUFA)|Myocardial infarction",
+    "11273849|Linoleic acid|Coronary heart disease",
+    "11273849|Omega-3 fatty acids|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 11273140|Iron|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "11273140|Iron|Coronary heart disease",
+      "pmid": "11273140",
+      "pmcid": "",
+      "published_date": "2000-05-01",
+      "title": "Dietary and serum iron, body iron stores and coronary heart disease.",
+      "authors": [
+        "Gupta R",
+        "Rastogi S",
+        "Nagar R",
+        "Kastia S",
+        "Kaul V"
+      ],
+      "journal": "The Journal of the Association of Physicians of India",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study compared dietary iron intake between newly diagnosed coronary heart disease cases and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 82,
+        "cases": 58,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "newly diagnosed",
+        "continent": null,
+        "country": "India",
+        "location": "India",
+        "ethnicity": "NA",
+        "population": "Newly diagnosed coronary heart disease patients and controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A case-control study was performed in 58 newly diagnosed CHD patients and 24 controls who were evaluated using clinical history, dietary history and biochemical examination.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Methods; total_n derived from reported group counts 58 + 24 = 82"
+          },
+          "cases": {
+            "excerpt": "A case-control study was performed in 58 newly diagnosed CHD patients and 24 controls who were evaluated using clinical history, dietary history and biochemical examination.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Dietary iron intake was 11.2 +/- 3.4 mg/day in cases and 11.3 +/- 3.8 mg/day in controls (p > 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "Dietary iron intake was 11.2 +/- 3.4 mg/day in cases and 11.3 +/- 3.8 mg/day in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "A case-control study was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "newly diagnosed CHD patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In Indian CHD patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Conclusion"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary iron was determined by history",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273140/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": ">0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "No",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "11273841|Folic acid|Cardiovascular disease",
+      "pmid": "11273841",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "Dietary modulation of endothelial function: implications for cardiovascular disease.",
+      "authors": [
+        "Brown AA",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273841/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews clinical and experimental evidence rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11273841|L-arginine|Cardiovascular disease",
+      "pmid": "11273841",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "Dietary modulation of endothelial function: implications for cardiovascular disease.",
+      "authors": [
+        "Brown AA",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273841/",
+      "exposure": "L-arginine",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews clinical and experimental evidence rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11273841|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "11273841",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "Dietary modulation of endothelial function: implications for cardiovascular disease.",
+      "authors": [
+        "Brown AA",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273841/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews clinical and experimental evidence rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11273846|Monounsaturated fat (MUFA)|Coronary heart disease",
+      "pmid": "11273846",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "Moderate dietary fat consumption as a risk factor for ischemic heart disease in a population with a low fat intake: a case-control study in Korean men.",
+      "authors": [
+        "Suh I",
+        "Oh KW",
+        "Lee KH",
+        "Psaty BM",
+        "Nam CM",
+        "Kim SI",
+        "Kang HG",
+        "Cho SY",
+        "Shim WH"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reported higher monounsaturated-fat intake among incident ischemic heart disease cases than controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 250,
+        "cases": 108,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": "Republic of Korea",
+        "location": "Seoul, Republic of Korea",
+        "ethnicity": "NA",
+        "population": "Korean men admitted to a university teaching hospital",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The case group consisted of 108 patients with electrocardiogram-confirmed myocardial infarction or angiographically confirmed (> or =50% stenosis) IHD who were admitted to a university teaching hospital in Seoul, Republic of Korea. The controls were 142 age-matched patients admitted to the departments of ophthalmology and orthopedic surgery at the same hospital.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Methods; total_n derived from reported group counts 108 + 142 = 250"
+          },
+          "cases": {
+            "excerpt": "The case group consisted of 108 patients with electrocardiogram-confirmed myocardial infarction or angiographically confirmed (> or =50% stenosis) IHD who were admitted to a university teaching hospital in Seoul, Republic of Korea.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the mean percentages of energy from total fat, saturated fatty acids, and monounsaturated fatty acids were significantly higher in the cases than in the controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We conducted a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "a university teaching hospital in Seoul, Republic of Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "a case-control study in Korean men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary fat intake was assessed by a nutritionist using a semiquantitative food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "11273846|Monounsaturated fat (MUFA)|Myocardial infarction",
+      "pmid": "11273846",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "Moderate dietary fat consumption as a risk factor for ischemic heart disease in a population with a low fat intake: a case-control study in Korean men.",
+      "authors": [
+        "Suh I",
+        "Oh KW",
+        "Lee KH",
+        "Psaty BM",
+        "Nam CM",
+        "Kim SI",
+        "Kang HG",
+        "Cho SY",
+        "Shim WH"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273846/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Myocardial infarction cases were inseparable from other ischemic heart disease cases in the monounsaturated-fat result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11273849|Linoleic acid|Coronary heart disease",
+      "pmid": "11273849",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "APOE polymorphism and the hypertriglyceridemic effect of dietary sucrose.",
+      "authors": [
+        "Erkkilä AT",
+        "Sarkkinen ES",
+        "Lindi V",
+        "Lehto S",
+        "Laakso M",
+        "Uusitupa MI"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273849/",
+      "exposure": "Linoleic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11273849|Omega-3 fatty acids|Coronary heart disease",
+      "pmid": "11273849",
+      "pmcid": "",
+      "published_date": "2001-04-01",
+      "title": "APOE polymorphism and the hypertriglyceridemic effect of dietary sucrose.",
+      "authors": [
+        "Erkkilä AT",
+        "Sarkkinen ES",
+        "Lindi V",
+        "Lehto S",
+        "Laakso M",
+        "Uusitupa MI"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11273849/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

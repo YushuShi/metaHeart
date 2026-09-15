@@ -1,0 +1,1206 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.54,
+    "ci_low": 0.53,
+    "ci_upp": 4.5,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Not statistically significant",
+    "i2": 90.2,
+    "tau2": 0.54,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.082,
+    "baseline_risk_percent": 8.2,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an effect size of 1.54 (95% CI: 0.53–4.5), indicating no statistically significant association between potassium and hemorrhagic stroke. Although the point estimate suggests a potential positive relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 90.20%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Seth A et al. (2014) [PMID: 25190445]</th>\n      <td>-0.0800</td>\n      <td>0.1286</td>\n      <td>-0.3321</td>\n      <td>0.1721</td>\n      <td>484.0</td>\n      <td>90137.0</td>\n    </tr>\n    <tr>\n      <th>Smith NL et al. (2003) [PMID: 14553958]</th>\n      <td>1.0188</td>\n      <td>0.3191</td>\n      <td>0.3934</td>\n      <td>1.6442</td>\n      <td>125.0</td>\n      <td>2522.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/potassium/forest_hemorrhagic_stroke_incidence_primary.png?t=4213",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/potassium/funnel_hemorrhagic_stroke_incidence_primary.png?t=1999",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:2a4a0de112e0d39c5e7b3d24",
+      "Direct Exposure": "Potassium",
+      "Displayed Exposure": "Potassium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Smith NL et al. (2003) [PMID: 14553958]",
+      "PMID": "14553958",
+      "PMCID": "",
+      "Effect Size": 3.29,
+      "Lower CI": 1.45,
+      "Upper CI": 7.48,
+      "P Value": 0.0044369842487890256,
+      "Population": "treated hypertensive adults, 30 to 79 years old",
+      "Location": "Group Health Cooperative",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Serum potassium and stroke risk among treated hypertensive adults.",
+      "Authors": "Smith NL, Lemaitre RN, Heckbert SR, Kaplan RC, Tirschwell DL, Longstreth WT, Psaty BM",
+      "Journal": "American journal of hypertension",
+      "Year": "2003",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+      "Effect Type": "OR",
+      "SE": 0.4185457611709432,
+      "Sample Size": 2522,
+      "Cases": 125,
+      "Estimated Cases": null,
+      "Design": "population-based case-control study",
+      "Timing": "most recent serum potassium measurement in the year before the index date",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 70.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Unclear",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Serum potassium (K(+)) levels were collected from GHC laboratory database.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "comparison": {
+          "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "confidence_interval": {
+          "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "an on-going, population-based, case-control study of incident stroke",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "effect_size": {
+          "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Serum potassium (K(+)) levels were collected from GHC laboratory database.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "Group Health Cooperative (GHC)",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+          "location": "Results; total_n derived from reported group counts 125 + 2397 = 2522",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        },
+        "timing": {
+          "excerpt": "the most recent serum K(+) measure in the year before the index date",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+      "extraction_supporting_text": {
+        "sample_size": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+        "cases": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+        "effect_size": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+        "effect_direction": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+        "design": "an on-going, population-based, case-control study of incident stroke",
+        "timing": "the most recent serum K(+) measure in the year before the index date",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "Group Health Cooperative (GHC)"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "14553958|Potassium|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 125,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.45,
+        "ci_scale": "ratio",
+        "ci_upper": 7.48,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "population-based case-control study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 3.29,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "comparison": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "confidence_interval": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "an on-going, population-based, case-control study of incident stroke",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "effect_size": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Serum potassium (K(+)) levels were collected from GHC laboratory database.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "Group Health Cooperative (GHC)",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "location": "Results; total_n derived from reported group counts 125 + 2397 = 2522",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          },
+          "timing": {
+            "excerpt": "the most recent serum K(+) measure in the year before the index date",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "Group Health Cooperative",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0044369842487890256,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "treated hypertensive adults, 30 to 79 years old",
+        "reported_effect_type": "OR",
+        "standard_error": 0.4185457611709432,
+        "timing": "most recent serum potassium measurement in the year before the index date",
+        "total_n": 2522,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "0b44dcd2bfff2bd8b9e0641b219fb00d8e532ce9e962ce8ec1e1fac54e5aa448",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b7848fdb225e6f8182693e8201f4b578473bc54a18e61e5b057445a7ea140743"
+      },
+      "Screening Record ID": "14553958|Potassium|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Potassium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "6dd0f560ebbcec9aee8e036b0c414f7600d898ec57d1e740258189fb6aa27eac",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:cf41a674f757289b2745f359",
+      "Direct Exposure": "Potassium",
+      "Displayed Exposure": "Potassium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Seth A et al. (2014) [PMID: 25190445]",
+      "PMID": "25190445",
+      "PMCID": "PMC4175295",
+      "Effect Size": 0.92,
+      "Lower CI": 0.71,
+      "Upper CI": 1.2,
+      "P Value": 0.5334196263319346,
+      "Population": "postmenopausal women aged 50 to 79 years who were free of stroke history at baseline",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Potassium intake and risk of stroke in women with hypertension and nonhypertension in the Women's Health Initiative.",
+      "Authors": "Seth A, Mossavar-Rahmani Y, Kamensky V, Silver B, Lakshminarayan K, Prentice R, Van Horn L, Wassertheil-Smoller S",
+      "Journal": "Stroke",
+      "Year": "2014",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/25190445/",
+      "Effect Type": "HR",
+      "SE": 0.1338830381273278,
+      "Sample Size": 90137,
+      "Cases": 484,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "average follow-up of 11 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "No",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Participants completed food frequency questionnaires (FFQ) at enrollment and Year 3 of follow-up.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "484",
+          "location": "Table 2, All-cause mortality and stroke rates by quartiles of dietary potassium intake",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+        },
+        "comparison": {
+          "excerpt": "Hazard ratios (HRs) were estimated from Cox proportional hazards models comparing highest quartile to lowest quartile of potassium intake.",
+          "location": "Statistical Methods/Analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+        },
+        "confidence_interval": {
+          "excerpt": "0.92 (0.71 – 1.20)",
+          "location": "Table 3, Hazard Ratios for All-cause mortality and Stroke by Quartiles of Potassium",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "followed up prospectively for an average of 11 years",
+          "location": "Abstract, sentence 2",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25190445/"
+        },
+        "effect_size": {
+          "excerpt": "0.92 (0.71 – 1.20)",
+          "location": "Results, Dietary Potassium and Stroke Risk",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Participants completed food frequency questionnaires (FFQ) at enrollment and Year 3 of follow-up.",
+          "location": "Subjects and Methods, Dietary Assessment of Potassium",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+        },
+        "gender": {
+          "excerpt": "90 137 postmenopausal women aged 50 to 79 at enrollment",
+          "location": "Abstract, sentence 2",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25190445/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The analytic cohort of 90,137 post-menopausal women with no history of stroke at baseline, had mean age 63.6 years at baseline, standard deviation (SD) 7.4 years.",
+          "location": "Subjects and Methods, Study Population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+        },
+        "timing": {
+          "excerpt": "followed up prospectively for an average of 11 years",
+          "location": "Abstract, sentence 2",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25190445/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/",
+      "extraction_supporting_text": {
+        "sample_size": "The analytic cohort of 90,137 post-menopausal women with no history of stroke at baseline, had mean age 63.6 years at baseline, standard deviation (SD) 7.4 years.",
+        "cases": "484",
+        "effect_size": "0.92 (0.71 – 1.20)",
+        "effect_direction": "Hazard ratios (HRs) were estimated from Cox proportional hazards models comparing highest quartile to lowest quartile of potassium intake.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "0.92 (0.71 – 1.20)",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Hazard ratios (HRs) were estimated from Cox proportional hazards models comparing highest quartile to lowest quartile of potassium intake.",
+        "design": "followed up prospectively for an average of 11 years",
+        "timing": "followed up prospectively for an average of 11 years",
+        "continent": "",
+        "gender": "90 137 postmenopausal women aged 50 to 79 at enrollment",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "25190445|Potassium|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 484,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.71,
+        "ci_scale": null,
+        "ci_upper": 1.2,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 0.92,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "484",
+            "location": "Table 2, All-cause mortality and stroke rates by quartiles of dietary potassium intake",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+          },
+          "comparison": {
+            "excerpt": "Hazard ratios (HRs) were estimated from Cox proportional hazards models comparing highest quartile to lowest quartile of potassium intake.",
+            "location": "Statistical Methods/Analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+          },
+          "confidence_interval": {
+            "excerpt": "0.92 (0.71 – 1.20)",
+            "location": "Table 3, Hazard Ratios for All-cause mortality and Stroke by Quartiles of Potassium",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "followed up prospectively for an average of 11 years",
+            "location": "Abstract, sentence 2",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25190445/"
+          },
+          "effect_size": {
+            "excerpt": "0.92 (0.71 – 1.20)",
+            "location": "Results, Dietary Potassium and Stroke Risk",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Participants completed food frequency questionnaires (FFQ) at enrollment and Year 3 of follow-up.",
+            "location": "Subjects and Methods, Dietary Assessment of Potassium",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+          },
+          "gender": {
+            "excerpt": "90 137 postmenopausal women aged 50 to 79 at enrollment",
+            "location": "Abstract, sentence 2",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25190445/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The analytic cohort of 90,137 post-menopausal women with no history of stroke at baseline, had mean age 63.6 years at baseline, standard deviation (SD) 7.4 years.",
+            "location": "Subjects and Methods, Study Population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4175295/"
+          },
+          "timing": {
+            "excerpt": "followed up prospectively for an average of 11 years",
+            "location": "Abstract, sentence 2",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25190445/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.5334196263319346,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "postmenopausal women aged 50 to 79 years who were free of stroke history at baseline",
+        "reported_effect_type": "HR",
+        "timing": "average follow-up of 11 years",
+        "total_n": 90137,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "0481a672f9412cde8876a601e3731c6614cb2fe5fc2f9916b792ba20eeb74cb6",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "1b2a59697bf37453e9817d96fadc8c3dafc0605d8efe05f1883a2202e3266296"
+      },
+      "Screening Record ID": "25190445|Potassium|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Potassium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "b49011d8458228b0e9805678966da91971521ad57a8d83045d1b9e32a3369b07",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:681e9ce996d3e712a735756f",
+      "Direct Exposure": "Potassium",
+      "Displayed Exposure": "Potassium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Johnson LS et al. (2017) [PMID: 28974633]",
+      "PMID": "28974633",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Mainly healthy population screened in early mid-life (Malmö Preventive Project)",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Serum Potassium Is Positively Associated With Stroke and Mortality in the Large, Population-Based Malmö Preventive Project Cohort.",
+      "Authors": "Johnson LS, Mattsson N, Sajadieh A, Wollmer P, Söderholm M",
+      "Journal": "Stroke",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28974633/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 21353,
+      "Cases": null,
+      "Estimated Cases": 1751,
+      "Design": "cohort",
+      "Timing": "Mean follow-up 26.9 years for stroke analyses",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "per 1 mmol/L higher serum potassium",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Serum potassium measurements and covariates were available in 21 353 individuals",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "an independent, linear association between serum potassium, per mmol/L increase",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "",
+          "location": "MeSH terms",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        },
+        "design": {
+          "excerpt": "the Malmö Preventive Project, a large cohort with screening in early mid-life and follow-up >25 years",
+          "location": "abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        },
+        "effect_size": {
+          "excerpt": "The association was positive and significant for both ischemic stroke and intracerebral hemorrhage",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Serum potassium measurements and covariates were available in 21 353 individuals",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We aimed to study the relation between serum potassium and incident stroke and mortality in the Malmö Preventive Project, a large cohort with screening in early mid-life and follow-up >25 years. Serum potassium measurements and covariates were available in 21 353 individuals (79% men, mean age 44 years).",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        },
+        "timing": {
+          "excerpt": "Mean follow-up time was 26.9 years for stroke analyses",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28974633/",
+      "extraction_supporting_text": {
+        "sample_size": "We aimed to study the relation between serum potassium and incident stroke and mortality in the Malmö Preventive Project, a large cohort with screening in early mid-life and follow-up >25 years. Serum potassium measurements and covariates were available in 21 353 individuals (79% men, mean age 44 years).",
+        "cases": "",
+        "effect_size": "The association was positive and significant for both ischemic stroke and intracerebral hemorrhage",
+        "effect_direction": "an independent, linear association between serum potassium, per mmol/L increase",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "an independent, linear association between serum potassium, per mmol/L increase",
+        "design": "the Malmö Preventive Project, a large cohort with screening in early mid-life and follow-up >25 years",
+        "timing": "Mean follow-up time was 26.9 years for stroke analyses",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 1751,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 21353,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 21353,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "28974633|Potassium|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "per 1 mmol/L higher serum potassium",
+        "continent": "Europe",
+        "country": "Sweden",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "an independent, linear association between serum potassium, per mmol/L increase",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "",
+            "location": "MeSH terms",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          },
+          "design": {
+            "excerpt": "the Malmö Preventive Project, a large cohort with screening in early mid-life and follow-up >25 years",
+            "location": "abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          },
+          "effect_size": {
+            "excerpt": "The association was positive and significant for both ischemic stroke and intracerebral hemorrhage",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Serum potassium measurements and covariates were available in 21 353 individuals",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We aimed to study the relation between serum potassium and incident stroke and mortality in the Malmö Preventive Project, a large cohort with screening in early mid-life and follow-up >25 years. Serum potassium measurements and covariates were available in 21 353 individuals (79% men, mean age 44 years).",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          },
+          "timing": {
+            "excerpt": "Mean follow-up time was 26.9 years for stroke analyses",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28974633/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Mainly healthy population screened in early mid-life (Malmö Preventive Project)",
+        "timing": "Mean follow-up 26.9 years for stroke analyses",
+        "total_n": 21353,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "f31cff1f2fd037ba7adbaec48139e32433cb37c026618e1d096f859713841e24",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "1dab8fed76b3c9729f823213c80143c8830fe671633b1a0f1c7a060111d57b3d"
+      },
+      "Screening Record ID": "28974633|Potassium|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Potassium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "b141cf7498f2baceda2a3fb5e7f6996fe4d4a0bfaf72d2606359983b8211fea3"
+    },
+    {
+      "Effect ID": "combined:9a1573021536293cfb2290c2",
+      "Direct Exposure": "Potassium",
+      "Displayed Exposure": "Potassium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Judge C et al. (2021) [PMID: 33197265]",
+      "PMID": "33197265",
+      "PMCID": "PMC8057138",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Patients with acute first stroke and matched controls from 27 countries in the INTERSTROKE study",
+      "Location": "27 countries",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Urinary Sodium and Potassium, and Risk of Ischemic and Hemorrhagic Stroke (INTERSTROKE): A Case-Control Study.",
+      "Authors": "Judge C, O'Donnell MJ, Hankey GJ, Rangarajan S, Chin SL, Rao-Melacini P, Ferguson J, Smyth A, Xavier D, Lisheng L, Zhang H, Lopez-Jaramillo P, Damasceno A, Langhorne P, Rosengren A, Dans AL, Elsayed A, Avezum A, Mondo C, Ryglewicz D, Czlonkowska A, Pogosova N, Weimar C, Diaz R, Yusoff K, Yusufali A, Oguz A, Wang X, Lanas F, Ogah OS, Ogunniyi A, Iversen HK, Malaga G, Rumboldt Z, Oveisgharan S, Al Hussain F, Yusuf S",
+      "Journal": "American journal of hypertension",
+      "Year": "2021",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/33197265/",
+      "Effect Type": "OR",
+      "SE": null,
+      "Sample Size": 19001,
+      "Cases": 1919,
+      "Estimated Cases": null,
+      "Design": "case_control",
+      "Timing": "retrospective",
+      "Continent": "multicontinental",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "1,919 (21.9)",
+          "location": "Table 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Results, Estimated potassium excretion and risk of stroke and stroke subtypes, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "confidence_interval": {
+          "excerpt": "",
+          "location": "Results, Estimated potassium excretion and risk of stroke and stroke subtypes, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Table 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "design": {
+          "excerpt": "INTERSTROKE is a large, international case–control study of risk factors for first stroke.",
+          "location": "Methods, Study design and participants, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "effect_size": {
+          "excerpt": "",
+          "location": "Results, Estimated potassium excretion and risk of stroke and stroke subtypes, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Blood and urine collection and analysis, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "from 27 countries",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33197265/"
+        },
+        "p_value": {
+          "excerpt": "",
+          "location": "Abstract, Results",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "sample_size": {
+          "excerpt": "INTERSTROKE participants Between 11 January 2007 and 8 August 2015, the INTERTSROKE study enrolled 9,275 cases of acute first stroke and 9,726 matched controls (8,761 matched pairs for conditional analysis) who also had urinary samples collected.",
+          "location": "Abstract, Methods; total_n derived from reported group counts 9275 + 9726 = 19001",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        },
+        "timing": {
+          "excerpt": "13,462 stroke patients and 13,483 matched controls were recruited between 11 January 2007 and 8 August 2015.",
+          "location": "Methods, Study design and participants, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/",
+      "extraction_supporting_text": {
+        "sample_size": "INTERSTROKE participants Between 11 January 2007 and 8 August 2015, the INTERTSROKE study enrolled 9,275 cases of acute first stroke and 9,726 matched controls (8,761 matched pairs for conditional analysis) who also had urinary samples collected.",
+        "cases": "1,919 (21.9)",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "INTERSTROKE is a large, international case–control study of risk factors for first stroke.",
+        "timing": "13,462 stroke patients and 13,483 matched controls were recruited between 11 January 2007 and 8 August 2015.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "from 27 countries"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "33197265|Potassium|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1919,
+        "ci_confidence_level": 95,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "multicontinental",
+        "country": "27 countries",
+        "design": "case_control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "1,919 (21.9)",
+            "location": "Table 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Results, Estimated potassium excretion and risk of stroke and stroke subtypes, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "location": "Results, Estimated potassium excretion and risk of stroke and stroke subtypes, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Table 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "design": {
+            "excerpt": "INTERSTROKE is a large, international case–control study of risk factors for first stroke.",
+            "location": "Methods, Study design and participants, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "effect_size": {
+            "excerpt": "",
+            "location": "Results, Estimated potassium excretion and risk of stroke and stroke subtypes, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Blood and urine collection and analysis, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "from 27 countries",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33197265/"
+          },
+          "p_value": {
+            "excerpt": "",
+            "location": "Abstract, Results",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "sample_size": {
+            "excerpt": "INTERSTROKE participants Between 11 January 2007 and 8 August 2015, the INTERTSROKE study enrolled 9,275 cases of acute first stroke and 9,726 matched controls (8,761 matched pairs for conditional analysis) who also had urinary samples collected.",
+            "location": "Abstract, Methods; total_n derived from reported group counts 9275 + 9726 = 19001",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          },
+          "timing": {
+            "excerpt": "13,462 stroke patients and 13,483 matched controls were recruited between 11 January 2007 and 8 August 2015.",
+            "location": "Methods, Study design and participants, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8057138/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "27 countries",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Patients with acute first stroke and matched controls from 27 countries in the INTERSTROKE study",
+        "reported_effect_type": "OR",
+        "timing": "retrospective",
+        "total_n": 19001,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "f0d8e10476cdac76f05f2cc1b2f133fa6fb66ba4feac367b8b6a81d447a0d886",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "fc95dd8197b8189979801b9b64c4e0436c9fc088a199a7afee731dd1b2b7ea94"
+      },
+      "Screening Record ID": "33197265|Potassium|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Potassium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "721d98dda9ec04a274876d90a651177322b558722a60581a0663dbc6de8571c7"
+    }
+  ],
+  "exposure": "Potassium",
+  "cancer": "Hemorrhagic stroke",
+  "disease": "Hemorrhagic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 4,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "c98411eeebb984345767fef6863de26285425e3cca194abff44a5e0e1b44b7ef",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

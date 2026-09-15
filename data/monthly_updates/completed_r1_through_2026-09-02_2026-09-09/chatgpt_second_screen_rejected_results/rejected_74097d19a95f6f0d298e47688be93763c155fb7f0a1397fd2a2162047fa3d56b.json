@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:11:30.290605-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "10716523|Alcohol|Myocardial infarction",
+    "1071703|Alcohol|Coronary heart disease",
+    "1071703|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 10716523|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "10716523|Alcohol|Myocardial infarction",
+      "pmid": "10716523",
+      "pmcid": "",
+      "published_date": "2000-02-01",
+      "title": "Risk factors for non-fatal acute myocardial infarction in middle-aged and older Japanese. Fukuoka Heart Study Group.",
+      "authors": [
+        "Miyake Y"
+      ],
+      "journal": "Japanese circulation journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study assessed alcohol use in relation to first nonfatal acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1040,
+        "cases": 384,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "September 1996 to January 1998",
+        "continent": null,
+        "country": "Japan",
+        "location": "Japan",
+        "ethnicity": "Japanese",
+        "population": "Middle-aged and older Japanese aged 40-79 years",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Community controls were recruited by using the resident registers of the municipalities with individual matching by gender, year of birth (within 2 years), and proximity in residence. The present study used 384 sets of 384 cases and 656 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "abstract; total_n derived from reported group counts 384 + 656 = 1040"
+          },
+          "cases": {
+            "excerpt": "The present study used 384 sets of 384 cases and 656 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Based on a case-control study, risk factors for nonfatal acute myocardial infarction (AMI) were assessed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "patients who were admitted to 22 collaborating hospitals for the first AMI between September 1996 and January 1998",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "middle-aged (40-64 years) and older (65-79 years) Japanese",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "abstract"
+          },
+          "location": {
+            "excerpt": "middle-aged and older Japanese",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "alcohol use and leisure-time exercise were related to a decreased risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10716523/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "1071703|Alcohol|Coronary heart disease",
+      "pmid": "1071703",
+      "pmcid": "",
+      "published_date": "1976-12-01",
+      "title": "Alcohol use, hypertension and coronary heart disease.",
+      "authors": [
+        "Mathews JD"
+      ],
+      "journal": "Clinical science and molecular medicine. Supplement",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1071703/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The supplied abstract reports mortality and hypertension prevalence rather than incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1071703|Alcohol|Stroke",
+      "pmid": "1071703",
+      "pmcid": "",
+      "published_date": "1976-12-01",
+      "title": "Alcohol use, hypertension and coronary heart disease.",
+      "authors": [
+        "Mathews JD"
+      ],
+      "journal": "Clinical science and molecular medicine. Supplement",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1071703/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The supplied abstract reports stroke death rates rather than incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

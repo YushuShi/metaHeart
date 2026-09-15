@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T23:44:51.898470-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "15950410|Alcohol|Coronary heart disease",
+    "1595100|Alcohol|Ischemic stroke",
+    "1595100|Alcohol|Stroke",
+    "15951677|Calcium|Cardiovascular disease",
+    "15951677|Calcium|Myocardial infarction",
+    "15951677|Magnesium|Cardiovascular disease",
+    "15951677|Magnesium|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15951677|Calcium|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "15950410|Alcohol|Coronary heart disease",
+      "pmid": "15950410",
+      "pmcid": "",
+      "published_date": "2005-07-16",
+      "title": "Cardiovascular risk factors in a cohort of Danish women born in 1936 prior to use of hormone therapy.",
+      "authors": [
+        "Løkkegaard E",
+        "Eplov LF",
+        "Køster A",
+        "Garde K"
+      ],
+      "journal": "Maturitas",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15950410/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study compares baseline cardiovascular risk factor profiles of hormone therapy users, with alcohol only as a baseline characteristic, and reports no incident coronary heart disease results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1595100|Alcohol|Ischemic stroke",
+      "pmid": "1595100",
+      "pmcid": "",
+      "published_date": "1992-06-01",
+      "title": "Lifestyle factors and risk of cerebral infarction.",
+      "authors": [
+        "Ellekjaer EF",
+        "Wyller TB",
+        "Sverre JM",
+        "Holmen J"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study of lifestyle factors including alcohol consumption and incident acute cerebral infarction (ischemic stroke), with a qualitative null finding for alcohol.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 730,
+        "cases": 163,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "nested case-control within a prospective health survey",
+        "continent": "Europe",
+        "country": "Norway",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Participants of the North Trøndelag Health Survey, cases admitted to a stroke unit with acute cerebral infarction",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "The cases comprised 163 persons (median age 69 years) admitted to a stroke unit and diagnosed with acute cerebral infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "No difference in risk was detected at different levels of alcohol consumption, salt intake, physical activity, or body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We used a nested case-control design.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "All cases had earlier participated in the North Trøndelag Health Survey.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "North Trøndelag Health Survey",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "We evaluated the impact of lifestyle factors on the risk of ischemic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+            "location": "abstract, aim"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "1595100|Alcohol|Stroke",
+      "pmid": "1595100",
+      "pmcid": "",
+      "published_date": "1992-06-01",
+      "title": "Lifestyle factors and risk of cerebral infarction.",
+      "authors": [
+        "Ellekjaer EF",
+        "Wyller TB",
+        "Sverre JM",
+        "Holmen J"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1595100/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The outcome is specifically acute cerebral infarction (ischemic stroke), so no separate all-stroke incidence result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15951677|Calcium|Cardiovascular disease",
+      "pmid": "15951677",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Daily intake of magnesium and calcium from drinking water in relation to myocardial infarction.",
+      "authors": [
+        "Rosenlund M",
+        "Berglind N",
+        "Hallqvist J",
+        "Bellander T",
+        "Bluhm G"
+      ],
+      "journal": "Epidemiology (Cambridge, Mass.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for myocardial infarction incidence, with no composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15951677|Calcium|Myocardial infarction",
+      "pmid": "15951677",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Daily intake of magnesium and calcium from drinking water in relation to myocardial infarction.",
+      "authors": [
+        "Rosenlund M",
+        "Berglind N",
+        "Hallqvist J",
+        "Bellander T",
+        "Bluhm G"
+      ],
+      "journal": "Epidemiology (Cambridge, Mass.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study examining daily drinking-water calcium intake and incident myocardial infarction, reporting a null exposure-response finding for calcium.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1174,
+        "cases": 497,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "population-based case-control study conducted during 1992-1994",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women aged 45-70 years in the Stockholm Heart Epidemiology Program",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Our analyses are based on 497 cases age 45-70 years, and 677 controls matched on age, sex, and hospital catchment area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods; total_n derived from reported group counts 497 + 677 = 1174"
+          },
+          "cases": {
+            "excerpt": "Our analyses are based on 497 cases age 45-70 years, and 677 controls matched on age, sex, and hospital catchment area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "There was no apparent sign of any exposure-response pattern related to water intake of magnesium or calcium.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a population-based case-control study conducted during 1992-1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "conducted during 1992-1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "data from the Stockholm Heart Epidemiology Program",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Individual data on magnesium, calcium, and hardness of the domestic drinking water were assessed from waterwork registers or analyses of well water.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "15951677|Magnesium|Cardiovascular disease",
+      "pmid": "15951677",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Daily intake of magnesium and calcium from drinking water in relation to myocardial infarction.",
+      "authors": [
+        "Rosenlund M",
+        "Berglind N",
+        "Hallqvist J",
+        "Bellander T",
+        "Bluhm G"
+      ],
+      "journal": "Epidemiology (Cambridge, Mass.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only myocardial infarction incidence is reported; no composite cardiovascular disease incidence endpoint is presented.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15951677|Magnesium|Myocardial infarction",
+      "pmid": "15951677",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Daily intake of magnesium and calcium from drinking water in relation to myocardial infarction.",
+      "authors": [
+        "Rosenlund M",
+        "Berglind N",
+        "Hallqvist J",
+        "Bellander T",
+        "Bluhm G"
+      ],
+      "journal": "Epidemiology (Cambridge, Mass.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+      "exposure": "Magnesium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study reporting an adjusted odds ratio for myocardial infarction with above-median versus below-median drinking-water magnesium intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.88,
+        "effect_type": "OR",
+        "ci_lower": 0.67,
+        "ci_upper": 1.15,
+        "p_value": 0.35364253130061507,
+        "ci_confidence_level": 95,
+        "total_n": 1174,
+        "cases": 497,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "population-based case-control study conducted during 1992-1994",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women aged 45-70 years in the Stockholm Heart Epidemiology Program",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Our analyses are based on 497 cases age 45-70 years, and 677 controls matched on age, sex, and hospital catchment area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods; total_n derived from reported group counts 497 + 677 = 1174"
+          },
+          "cases": {
+            "excerpt": "Our analyses are based on 497 cases age 45-70 years, and 677 controls matched on age, sex, and hospital catchment area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for the matching variables and smoking, hypertension, socioeconomic status, job strain, body mass index, diabetes, and physical inactivity, the odds ratio for myocardial infarction was 1.09 (95% confidence interval = 0.81-1.46) associated with a tap water hardness above the median (>4.4 German hardness degrees) and 0.88 (0.67-1.15) associated with a water magnesium intake above the median (>1.86 mg/d).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for the matching variables and smoking, hypertension, socioeconomic status, job strain, body mass index, diabetes, and physical inactivity, the odds ratio for myocardial infarction was 1.09 (95% confidence interval = 0.81-1.46) associated with a tap water hardness above the median (>4.4 German hardness degrees) and 0.88 (0.67-1.15) associated with a water magnesium intake above the median (>1.86 mg/d).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "associated with a water magnesium intake above the median (>1.86 mg/d)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a population-based case-control study conducted during 1992-1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "conducted during 1992-1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "data from the Stockholm Heart Epidemiology Program",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Individual data on magnesium, calcium, and hardness of the domestic drinking water were assessed from waterwork registers or analyses of well water.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15951677/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.13781873372001333,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

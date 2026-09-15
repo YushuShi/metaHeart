@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T23:06:48.695218-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "17919573|Fish oil|Atrial fibrillation",
+    "17921367|Dairy|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17921367|Dairy|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "17919573|Fish oil|Atrial fibrillation",
+      "pmid": "17919573",
+      "pmcid": "",
+      "published_date": "2007-10-09",
+      "title": "Fish oil and prevention of atrial fibrillation.",
+      "authors": [
+        "Mozaffarian D"
+      ],
+      "journal": "Journal of the American College of Cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17919573/",
+      "exposure": "Fish oil",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "The supplied record describes an exclusively animal dog study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17921367|Dairy|Coronary heart disease",
+      "pmid": "17921367",
+      "pmcid": "",
+      "published_date": "2007-10-01",
+      "title": "Plasma and erythrocyte biomarkers of dairy fat intake and risk of ischemic heart disease.",
+      "authors": [
+        "Sun Q",
+        "Ma J",
+        "Campos H",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study reports incident ischemic heart disease associated with a plasma biomarker of dairy fat intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.36,
+        "effect_type": "RR",
+        "ci_lower": 1.16,
+        "ci_upper": 4.78,
+        "p_value": 0.017453724907931584,
+        "ci_confidence_level": 95,
+        "total_n": 493,
+        "cases": 166,
+        "comparison_type": "highest versus lowest tertile of plasma 15:0 concentration",
+        "design": "nested case-control study",
+        "timing": "Blood samples collected in 1989-1990; incident cases ascertained between baseline and 1996",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Participants in the Nurses' Health Study who provided blood samples",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989-1990, 166 incident cases of IHD were ascertained between baseline and 1996. These cases were matched with 327 controls for age, smoking, fasting status, and date of blood drawing.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 4; total_n derived from reported group counts 166 + 327 = 493"
+          },
+          "cases": {
+            "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989-1990, 166 incident cases of IHD were ascertained between baseline and 1996.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 3"
+          },
+          "effect_size": {
+            "excerpt": "In multivariate analyses, with control for age, smoking, and other risk factors of IHD, women with higher plasma concentrations of 15:0 had a significantly higher risk of IHD. The multivariate-adjusted relative risks (95% CI) from the lowest to highest tertile of 15:0 concentrations in plasma were 1.0 (reference), 2.18 (1.20, 3.98), and 2.36 (1.16, 4.78) (P for trend = 0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 7"
+          },
+          "confidence_interval": {
+            "excerpt": "The multivariate-adjusted relative risks (95% CI) from the lowest to highest tertile of 15:0 concentrations in plasma were 1.0 (reference), 2.18 (1.20, 3.98), and 2.36 (1.16, 4.78) (P for trend = 0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 7"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The multivariate-adjusted relative risks (95% CI) from the lowest to highest tertile of 15:0 concentrations in plasma were 1.0 (reference), 2.18 (1.20, 3.98), and 2.36 (1.16, 4.78) (P for trend = 0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 7"
+          },
+          "design": {
+            "excerpt": "These cases were matched with 327 controls for age, smoking, fasting status, and date of blood drawing.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 4"
+          },
+          "timing": {
+            "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989-1990, 166 incident cases of IHD were ascertained between baseline and 1996.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 3"
+          },
+          "continent": {
+            "excerpt": "higher concentrations of these biomarkers are associated with a greater risk of IHD in US women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 2"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "higher concentrations of these biomarkers are associated with a greater risk of IHD in US women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "We aimed to explore biomarkers of dairy fat intake in plasma and erythrocytes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17921367/",
+            "location": "Abstract, sentence 2"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3612363677482039,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

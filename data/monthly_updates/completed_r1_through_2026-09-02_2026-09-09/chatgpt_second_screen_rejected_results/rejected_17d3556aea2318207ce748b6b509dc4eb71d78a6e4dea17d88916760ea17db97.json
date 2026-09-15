@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T19:06:57.889848-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "39004238|BCAAs|Ischemic stroke",
+    "39004238|BCAAs|Stroke",
+    "39004238|Isoleucine|Ischemic stroke",
+    "39004238|Isoleucine|Stroke",
+    "39006413|Creatine|Coronary heart disease",
+    "39006413|Creatine|Myocardial infarction",
+    "39006838|Collagen|Hemorrhagic stroke",
+    "39006838|Collagen|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 39004238|BCAAs|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "39004238|BCAAs|Ischemic stroke",
+      "pmid": "39004238",
+      "pmcid": "",
+      "published_date": "2024-09-01",
+      "title": "Sex differences in the association between plasma branched-chain amino acids and risk of ischemic stroke: A nested case-control study from China.",
+      "authors": [
+        "Zhou M",
+        "Liu D",
+        "Tan S",
+        "Mu Y",
+        "Zhou Z",
+        "Gu S",
+        "Zuo H"
+      ],
+      "journal": "Journal of stroke and cerebrovascular diseases : the official journal of National Stroke Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+      "exposure": "BCAAs",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Plasma total BCAAs were prospectively associated with incident ischemic stroke in women.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.03,
+        "effect_type": "OR",
+        "ci_lower": 1.05,
+        "ci_upper": 3.95,
+        "p_value": 0.04,
+        "ci_confidence_level": 95,
+        "total_n": 358,
+        "cases": 179,
+        "comparison_type": "highest versus lowest quartile",
+        "design": "nested case-control study within a community-based cohort",
+        "timing": "prospective follow-up during 2013-2018",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "NA",
+        "population": "women in a community-based cohort",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "cases": {
+            "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "The OR for the highest compared to the lowest quartile was 2.22",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We conducted a nested case-control study within a community-based cohort in China.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "The cohort consisted of 15,926 participants in 2013-2018. A total of 321 ischemic stroke cases were identified during the follow up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "within a community-based cohort in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "within a community-based cohort in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "Plasma isoleucine and total BCAAs were significantly associated with ischemic stroke risk in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, conclusion"
+          },
+          "exposure_measurement": {
+            "excerpt": "prospective associations between plasma branched-chain amino acids (BCAAs) and the risk of ischemic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, objective"
+          }
+        },
+        "p_value_reported_as": "P trend = 0.04",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted OR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "39004238|BCAAs|Stroke",
+      "pmid": "39004238",
+      "pmcid": "",
+      "published_date": "2024-09-01",
+      "title": "Sex differences in the association between plasma branched-chain amino acids and risk of ischemic stroke: A nested case-control study from China.",
+      "authors": [
+        "Zhou M",
+        "Liu D",
+        "Tan S",
+        "Mu Y",
+        "Zhou Z",
+        "Gu S",
+        "Zuo H"
+      ],
+      "journal": "Journal of stroke and cerebrovascular diseases : the official journal of National Stroke Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+      "exposure": "BCAAs",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports ischemic stroke rather than the broader stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39004238|Isoleucine|Ischemic stroke",
+      "pmid": "39004238",
+      "pmcid": "",
+      "published_date": "2024-09-01",
+      "title": "Sex differences in the association between plasma branched-chain amino acids and risk of ischemic stroke: A nested case-control study from China.",
+      "authors": [
+        "Zhou M",
+        "Liu D",
+        "Tan S",
+        "Mu Y",
+        "Zhou Z",
+        "Gu S",
+        "Zuo H"
+      ],
+      "journal": "Journal of stroke and cerebrovascular diseases : the official journal of National Stroke Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+      "exposure": "Isoleucine",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Elevated plasma isoleucine was prospectively associated with incident ischemic stroke in women.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.22,
+        "effect_type": "OR",
+        "ci_lower": 1.11,
+        "ci_upper": 4.44,
+        "p_value": 0.005,
+        "ci_confidence_level": 95,
+        "total_n": 358,
+        "cases": 179,
+        "comparison_type": "highest versus lowest quartile",
+        "design": "nested case-control study within a community-based cohort",
+        "timing": "prospective follow-up during 2013-2018",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "NA",
+        "population": "women in a community-based cohort",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "cases": {
+            "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Elevated plasma isoleucine was associated with a higher risk of ischemic stroke in women. The OR for the highest compared to the lowest quartile was 2.22 (95% CI: 1.11-4.44, P trend = 0.005) after adjustment for body mass index, education attainment, smoking, hypertension, renal function, menopause and physical activity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The OR for the highest compared to the lowest quartile was 2.22 (95% CI: 1.11-4.44, P trend = 0.005) after adjustment for body mass index, education attainment, smoking, hypertension, renal function, menopause and physical activity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "The OR for the highest compared to the lowest quartile was 2.22 (95% CI: 1.11-4.44, P trend = 0.005)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "The OR for the highest compared to the lowest quartile was 2.22",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We conducted a nested case-control study within a community-based cohort in China.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "The cohort consisted of 15,926 participants in 2013-2018. A total of 321 ischemic stroke cases were identified during the follow up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "within a community-based cohort in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "within a community-based cohort in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "Elevated plasma isoleucine was associated with a higher risk of ischemic stroke in women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Elevated plasma isoleucine was associated with a higher risk of ischemic stroke in women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+            "location": "Abstract, results"
+          }
+        },
+        "p_value_reported_as": "P trend = 0.005",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted OR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "39004238|Isoleucine|Stroke",
+      "pmid": "39004238",
+      "pmcid": "",
+      "published_date": "2024-09-01",
+      "title": "Sex differences in the association between plasma branched-chain amino acids and risk of ischemic stroke: A nested case-control study from China.",
+      "authors": [
+        "Zhou M",
+        "Liu D",
+        "Tan S",
+        "Mu Y",
+        "Zhou Z",
+        "Gu S",
+        "Zuo H"
+      ],
+      "journal": "Journal of stroke and cerebrovascular diseases : the official journal of National Stroke Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+      "exposure": "Isoleucine",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports ischemic stroke rather than the broader stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39006413|Creatine|Coronary heart disease",
+      "pmid": "39006413",
+      "pmcid": "PMC11245069",
+      "published_date": "2024-07-01",
+      "title": "Associations of Circulating Biomarkers with Disease Risks: a Two-Sample Mendelian Randomization Study.",
+      "authors": [
+        "Elmas A",
+        "Spehar K",
+        "Do R",
+        "Castellano JM",
+        "Huang KL"
+      ],
+      "journal": "medRxiv : the preprint server for health sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39006413/",
+      "exposure": "Creatine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39006413|Creatine|Myocardial infarction",
+      "pmid": "39006413",
+      "pmcid": "PMC11245069",
+      "published_date": "2024-07-01",
+      "title": "Associations of Circulating Biomarkers with Disease Risks: a Two-Sample Mendelian Randomization Study.",
+      "authors": [
+        "Elmas A",
+        "Spehar K",
+        "Do R",
+        "Castellano JM",
+        "Huang KL"
+      ],
+      "journal": "medRxiv : the preprint server for health sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39006413/",
+      "exposure": "Creatine",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39006838|Collagen|Hemorrhagic stroke",
+      "pmid": "39006838",
+      "pmcid": "PMC11241092",
+      "published_date": "2024",
+      "title": "<i>Col4a2</i> Mutations Contribute to Infantile Epileptic Spasm Syndrome and Neuroinflammation.",
+      "authors": [
+        "Hu C",
+        "Liu D",
+        "Wang H"
+      ],
+      "journal": "International journal of medical sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39006838/",
+      "exposure": "Collagen",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study focuses on a Col4a2 mutation and provides no population-wide collagen exposure estimate for incident hemorrhagic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39006838|Collagen|Stroke",
+      "pmid": "39006838",
+      "pmcid": "PMC11241092",
+      "published_date": "2024",
+      "title": "<i>Col4a2</i> Mutations Contribute to Infantile Epileptic Spasm Syndrome and Neuroinflammation.",
+      "authors": [
+        "Hu C",
+        "Liu D",
+        "Wang H"
+      ],
+      "journal": "International journal of medical sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39006838/",
+      "exposure": "Collagen",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study focuses on a Col4a2 mutation and provides no population-wide collagen exposure estimate for incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T04:45:03.094176-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "23894522|Inositol|Coronary heart disease",
+    "23895475|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "23897046|Vitamin D|Cardiovascular disease",
+    "23897094|Vitamin D|Cardiovascular disease",
+    "2389752|Tea|Coronary heart disease",
+    "2389752|Tea|Myocardial infarction",
+    "23897849|Chocolate|Cardiovascular disease",
+    "23899914|Arachidonic acid|Ischemic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 23899914|Arachidonic acid|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "23894522|Inositol|Coronary heart disease",
+      "pmid": "23894522",
+      "pmcid": "PMC3722201",
+      "published_date": "2013",
+      "title": "A replication study for association of ITPKC and CASP3 two-locus analysis in IVIG unresponsiveness and coronary artery lesion in Kawasaki disease.",
+      "authors": [
+        "Kuo HC",
+        "Hsu YW",
+        "Wu CM",
+        "Chen SH",
+        "Hung KS",
+        "Chang WP",
+        "Yang KD",
+        "Hsieh KS",
+        "Chen WC",
+        "Onouchi Y",
+        "Chang WC"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23894522/",
+      "exposure": "Inositol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study examines ITPKC and CASP3 gene polymorphisms in Kawasaki disease, not inositol intake or status as an exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23895475|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "23895475",
+      "pmcid": "",
+      "published_date": "2013-08-01",
+      "title": "Review of the evidence for the potential impact and feasibility of substituting saturated fat in the New Zealand diet.",
+      "authors": [
+        "Foster RH",
+        "Wilson N"
+      ],
+      "journal": "Australian and New Zealand journal of public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23895475/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review of meta-analyses combined with survey-based modelling, not an original cohort or trial analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23897046|Vitamin D|Cardiovascular disease",
+      "pmid": "23897046",
+      "pmcid": "",
+      "published_date": "2013",
+      "title": "Vitamin D deficiency and cardiovascular disease.",
+      "authors": [
+        "Ahmed S",
+        "Ratanapo S",
+        "Kittanamongkolchai W",
+        "Cheungpasitporn W",
+        "Suksaranjit P",
+        "Chongnarungsin D"
+      ],
+      "journal": "Swiss medical weekly",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23897046/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a letter to the editor with no original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23897094|Vitamin D|Cardiovascular disease",
+      "pmid": "23897094",
+      "pmcid": "",
+      "published_date": "2013",
+      "title": "Reply to the letter to the editor \"Vitamin D deficiency and cardiovascular disease\" by Ahmed et al.",
+      "authors": [
+        "Guessous I",
+        "Bochud M"
+      ],
+      "journal": "Swiss medical weekly",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23897094/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is an author reply to a letter, containing no original study data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2389752|Tea|Coronary heart disease",
+      "pmid": "2389752",
+      "pmcid": "",
+      "published_date": "1990-09-01",
+      "title": "Coffee use prior to myocardial infarction restudied: heavier intake may increase the risk.",
+      "authors": [
+        "Klatsky AL",
+        "Friedman GD",
+        "Armstrong MA"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+      "exposure": "Tea",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "For tea the abstract only notes no relation to \"other coronary diagnoses\" without any separable coronary heart disease incidence result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2389752|Tea|Myocardial infarction",
+      "pmid": "2389752",
+      "pmcid": "",
+      "published_date": "1990-09-01",
+      "title": "Coffee use prior to myocardial infarction restudied: heavier intake may increase the risk.",
+      "authors": [
+        "Klatsky AL",
+        "Friedman GD",
+        "Armstrong MA"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+      "exposure": "Tea",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of tea use and incident myocardial infarction hospitalizations reports a null tea-MI association in a human population.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 101774,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Kaiser Permanente hospitals in northern California",
+        "ethnicity": "NA",
+        "population": "Persons admitted to Kaiser Permanente hospitals, 1978-1986",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Because of conflicting evidence about the relation of coffee use to coronary artery disease, the authors conducted a new cohort study of hospitalizations among 101,774 white persons and black persons admitted to Kaiser Permanente hospitals in northern California in 1978-1986.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "the authors conducted a new cohort study of hospitalizations",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "admitted to Kaiser Permanente hospitals in northern California in 1978-1986",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Kaiser Permanente hospitals in northern California",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "admitted to Kaiser Permanente hospitals in northern California",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Tea use was unrelated to myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2389752/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "23897849|Chocolate|Cardiovascular disease",
+      "pmid": "23897849",
+      "pmcid": "PMC3745769",
+      "published_date": "2013-07-30",
+      "title": "Consumption of plant seeds and cardiovascular health: epidemiological and clinical trial evidence.",
+      "authors": [
+        "Ros E",
+        "Hu FB"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23897849/",
+      "exposure": "Chocolate",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article summarises existing epidemiological and clinical trial evidence on plant seed consumption rather than reporting an original cohort analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23899914|Arachidonic acid|Ischemic stroke",
+      "pmid": "23899914",
+      "pmcid": "PMC3892376",
+      "published_date": "2013-10-01",
+      "title": "Serum fatty acids and incidence of ischemic stroke among postmenopausal women.",
+      "authors": [
+        "Yaemsiri S",
+        "Sen S",
+        "Tinker LF",
+        "Robinson WR",
+        "Evans RW",
+        "Rosamond W",
+        "Wasserthiel-Smoller S",
+        "He K"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested prospective case-control study reports an adjusted odds ratio for serum arachidonic acid and incident ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.81,
+        "effect_type": "OR",
+        "ci_lower": 0.7232689167145692,
+        "ci_upper": 0.9071314760494862,
+        "p_value": 0.0002655807191817189,
+        "ci_confidence_level": 95.0,
+        "total_n": 1928,
+        "cases": 964,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Postmenopausal US women aged 50 to 79 years",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a prospective case-control study nested in the Women's Health Initiative Observational Study cohort of postmenopausal US women aged 50 to 79 years. Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls on age, race, and length of follow-up (964 matched pairs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, methods; total_n derived from reported group counts 964 + 964 = 1928"
+          },
+          "cases": {
+            "excerpt": "Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls on age, race, and length of follow-up (964 matched pairs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The multivariable-adjusted odds ratios and 99.9% CI of ischemic stroke associated with a 1-SD increment in serum fatty acid concentration were 1.38 (99.9% CI, 1.05-1.83) for linoelaidic acid (18:2tt, SD=0.04%), 1.27 (99.9% CI, 1.06-1.51) for palmitic acid (16:0, SD=2.74%), 1.20 (99.9% CI, 1.01-1.43) for oleic acid (18:1n9, SD=2.32%), 0.72 (99.9% CI, 0.59-0.87) for docosapentaenoic acid (22:5n3, SD=0.18%), 0.72 (99.9% CI, 0.59-0.87) for docosahexaenoic acid (22:6n3, SD=0.91%), and 0.81 (99.9% CI, 0.67-0.98) for arachidonic acid (20:4n6, SD=2.02%).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "associated with a 1-SD increment in serum fatty acid concentration",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We conducted a prospective case-control study nested in the Women's Health Initiative Observational Study cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Between 1993 and 2003, incident cases of ischemic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "postmenopausal US women aged 50 to 79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "postmenopausal US women aged 50 to 79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "serum fatty acid concentration",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_original_reported_bounds": [
+          0.67,
+          0.98
+        ],
+        "ci_original_confidence_level": 99.9,
+        "ci_level_conversion": "Two-sided Wald conversion of reported confidence level to 95% on log scale",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.05778328065841138,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:49:55.279683-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "1775493|Magnesium|Cardiovascular disease",
+    "17761110|Vitamin B3|Atherosclerotic cardiovascular disease",
+    "17761110|Vitamin B3|Cardiovascular disease",
+    "17761915|Alcohol|Hemorrhagic stroke",
+    "17761915|Alcohol|Stroke",
+    "17762526|Vitamin K|Hemorrhagic stroke",
+    "17763182|Folic acid|Cardiovascular disease",
+    "17763182|Folic acid|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17761915|Alcohol|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "1775493|Magnesium|Cardiovascular disease",
+      "pmid": "1775493",
+      "pmcid": "",
+      "published_date": "1991",
+      "title": "Cardiovascular disease and magnesium: epidemiological and experimental data.",
+      "authors": [
+        "Itokawa Y"
+      ],
+      "journal": "Proceedings of the Finnish Dental Society. Suomen Hammaslaakariseuran toimituksia",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1775493/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarizing epidemiological and animal evidence on magnesium and cardiovascular disease, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17761110|Vitamin B3|Atherosclerotic cardiovascular disease",
+      "pmid": "17761110",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Combination therapy of dyslipidemia.",
+      "authors": [
+        "Goldberg AC"
+      ],
+      "journal": "Current treatment options in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17761110/",
+      "exposure": "Vitamin B3",
+      "cancer": "Atherosclerotic cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of combination lipid-lowering drug therapy with no original incidence results for niacin.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17761110|Vitamin B3|Cardiovascular disease",
+      "pmid": "17761110",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Combination therapy of dyslipidemia.",
+      "authors": [
+        "Goldberg AC"
+      ],
+      "journal": "Current treatment options in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17761110/",
+      "exposure": "Vitamin B3",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of dyslipidemia drug combinations without original data on niacin and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17761915|Alcohol|Hemorrhagic stroke",
+      "pmid": "17761915",
+      "pmcid": "",
+      "published_date": "2007-10-01",
+      "title": "Risk factors for intracerebral hemorrhage in a pooled prospective study.",
+      "authors": [
+        "Sturgeon JD",
+        "Folsom AR",
+        "Longstreth WT",
+        "Shahar E",
+        "Rosamond WD",
+        "Cushman M"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Pooled prospective cohort study reporting alcohol intake as a baseline risk factor for incident intracerebral hemorrhage.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 21680,
+        "cases": 135,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Community-dwelling men and women aged 45 years and older in the ARIC and Cardiovascular Health Study cohorts",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The ARIC cohort was recruited in 1987 to 1989 and involves 15 792 men and women, aged 45 to 64 years at baseline, sampled from 4 US communities. The CHS cohort was recruited in 1989 to 1993 and involves 5888 men and women, aged 65 or over at baseline, sampled from 4 US communities.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "abstract, methods; total_n derived from reported group counts 15792 + 5888 = 21680"
+          },
+          "cases": {
+            "excerpt": "Over 263 489 person-years of follow-up, 135 incident ICH events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We studied risk factors for ICH in a pooled cohort of the Atherosclerosis Risk in Communities Study (ARIC) and the Cardiovascular Health Study (CHS).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Risk factors for intracerebral hemorrhage in a pooled prospective study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "title"
+          },
+          "continent": {
+            "excerpt": "sampled from 4 US communities",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "involves 15 792 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Baseline measurements included many potential vascular risk factors.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17761915|Alcohol|Stroke",
+      "pmid": "17761915",
+      "pmcid": "",
+      "published_date": "2007-10-01",
+      "title": "Risk factors for intracerebral hemorrhage in a pooled prospective study.",
+      "authors": [
+        "Sturgeon JD",
+        "Folsom AR",
+        "Longstreth WT",
+        "Shahar E",
+        "Rosamond WD",
+        "Cushman M"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17761915/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for intracerebral hemorrhage, with no separate alcohol estimate for total stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17762526|Vitamin K|Hemorrhagic stroke",
+      "pmid": "17762526",
+      "pmcid": "",
+      "published_date": "2007-09-01",
+      "title": "Late vitamin K deficiency bleeding: 16 cases reviewed.",
+      "authors": [
+        "Doneray H",
+        "Tan H",
+        "Buyukavci M",
+        "Karakelleoglu C"
+      ],
+      "journal": "Blood coagulation & fibrinolysis : an international journal in haemostasis and thrombosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17762526/",
+      "exposure": "Vitamin K",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Non-comparative case series of 16 infants with vitamin K deficiency bleeding, without incidence comparison.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17763182|Folic acid|Cardiovascular disease",
+      "pmid": "17763182",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Folate in colorectal cancer, prostate cancer and cardiovascular disease.",
+      "authors": [
+        "van Guelpen B"
+      ],
+      "journal": "Scandinavian journal of clinical and laboratory investigation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17763182/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Publication has no abstract or original comparative results on folate and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17763182|Folic acid|Myocardial infarction",
+      "pmid": "17763182",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Folate in colorectal cancer, prostate cancer and cardiovascular disease.",
+      "authors": [
+        "van Guelpen B"
+      ],
+      "journal": "Scandinavian journal of clinical and laboratory investigation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17763182/",
+      "exposure": "Folic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "No abstract or original data are presented for folate and incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

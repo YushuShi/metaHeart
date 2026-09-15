@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:57:22.138109-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "14618045|Magnesium|Atrial fibrillation",
+    "14619193|Alcohol|Cardiovascular disease",
+    "14621457|Alcohol|Cardiovascular disease",
+    "14623484|Eicosapentaenoic acid|Coronary heart disease",
+    "14623484|Fish oil|Coronary heart disease",
+    "14624415|Lipase|Cardiovascular disease",
+    "14624957|Arachidonic acid|Coronary heart disease",
+    "14626640|Folic acid|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 14618045|Magnesium|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "14618045|Magnesium|Atrial fibrillation",
+      "pmid": "14618045",
+      "pmcid": "",
+      "published_date": "2003-06-01",
+      "title": "Combination therapy for prevention of atrial fibrillation after coronary artery bypass surgery: a randomized trial of sotalol and magnesium.",
+      "authors": [
+        "Forlani S",
+        "Moscarelli M",
+        "Scafuri A",
+        "Pellegrino A",
+        "Chiariello L"
+      ],
+      "journal": "Cardiac electrophysiology review",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+      "exposure": "Magnesium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized trial with a magnesium-alone arm reporting incidence of new-onset postoperative atrial fibrillation versus a no-antiarrhythmic control group, so the requested exposure and the endpoint-specific incidence result are separable.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.007,
+        "ci_confidence_level": null,
+        "total_n": 104,
+        "cases": 27,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "Magnesium 1.5 g daily for six days starting in the operating room before cardiopulmonary bypass, with atrial fibrillation assessed postoperatively",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Consecutive coronary artery bypass surgery patients with ejection fraction 40% or higher",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Patients with an ejection fraction <40% were excluded. The incidence of postoperative AF was 11.8% (6/51) in the sotalol group, 14.8% (8/54) in the magnesium group, 1.9% (1/52) in sotalol+magnesium group and 38% (19/50) in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Results; total_n derived from reported group counts 54 + 50 = 104"
+          },
+          "cases": {
+            "excerpt": "The incidence of postoperative AF was 11.8% (6/51) in the sotalol group, 14.8% (8/54) in the magnesium group, 1.9% (1/52) in sotalol+magnesium group and 38% (19/50) in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Results; cases derived from reported group counts 8 + 19 = 27"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "between the control group and the other three groups (sotalol, magnesium and sotalol + magnesium groups: p = 0.002, p = 0.007 and p < 0.0001 respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "Two hundreds and seven consecutive coronary artery bypass patients were randomized",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "magnesium alone (1.5 g daily for six days starting in the operating room just before cardiopulmonary bypass)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "magnesium alone (1.5 g daily for six days starting in the operating room just before cardiopulmonary bypass)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14618045/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.007",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "No",
+          "q5": "No",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "14619193|Alcohol|Cardiovascular disease",
+      "pmid": "14619193",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "[Alcohol and cardiovascular diseases. Current knowledge and controversies].",
+      "authors": [
+        "Iacoviello L",
+        "de Gaetano G"
+      ],
+      "journal": "Recenti progressi in medicina",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14619193/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarising epidemiological studies and a meta-analysis rather than an original study with its own incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14621457|Alcohol|Cardiovascular disease",
+      "pmid": "14621457",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Beyond the French paradox: the impact of moderate beverage alcohol and wine consumption in the prevention of cardiovascular disease.",
+      "authors": [
+        "Goldfinger TM"
+      ],
+      "journal": "Cardiology clinics",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14621457/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review article discussing moderate alcohol and wine consumption without original participant-level incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14623484|Eicosapentaenoic acid|Coronary heart disease",
+      "pmid": "14623484",
+      "pmcid": "",
+      "published_date": "2003-12-01",
+      "title": "Health benefits and potential risks related to consumption of fish or fish oil.",
+      "authors": [
+        "Sidhu KS"
+      ],
+      "journal": "Regulatory toxicology and pharmacology : RTP",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14623484/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a literature review and risk assessment of fish consumption, not an original study reporting coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14623484|Fish oil|Coronary heart disease",
+      "pmid": "14623484",
+      "pmcid": "",
+      "published_date": "2003-12-01",
+      "title": "Health benefits and potential risks related to consumption of fish or fish oil.",
+      "authors": [
+        "Sidhu KS"
+      ],
+      "journal": "Regulatory toxicology and pharmacology : RTP",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14623484/",
+      "exposure": "Fish oil",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Findings come from an extensive literature search and regulatory risk estimation rather than an original cohort or trial with coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14624415|Lipase|Cardiovascular disease",
+      "pmid": "14624415",
+      "pmcid": "",
+      "published_date": "2003-11-01",
+      "title": "High-density lipoprotein-cholesterol, its subfractions, and responses to exercise training are dependent on endothelial lipase genotype.",
+      "authors": [
+        "Halverstadt A",
+        "Phares DA",
+        "Ferrell RE",
+        "Wilund KR",
+        "Goldberg AP",
+        "Hagberg JM"
+      ],
+      "journal": "Metabolism: clinical and experimental",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14624415/",
+      "exposure": "Lipase",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14624957|Arachidonic acid|Coronary heart disease",
+      "pmid": "14624957",
+      "pmcid": "",
+      "published_date": "2003",
+      "title": "A perinatal strategy to prevent coronary heart disease.",
+      "authors": [
+        "Das UN"
+      ],
+      "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14624957/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The author critically reviewed existing literature on fatty acid metabolism, so it is a narrative review without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14626640|Folic acid|Cardiovascular disease",
+      "pmid": "14626640",
+      "pmcid": "",
+      "published_date": "2003-10-05",
+      "title": "[Public health control of hyperhomocysteinemia and its consequences].",
+      "authors": [
+        "Czeizel E",
+        "Kalina A"
+      ],
+      "journal": "Orvosi hetilap",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14626640/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative public health review of homocysteine and B-vitamin fortification rather than an original study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

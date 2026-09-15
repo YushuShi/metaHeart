@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:35:43.980966-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "17339565|Caffeine|Cardiovascular disease",
+    "17339565|Caffeine|Myocardial infarction",
+    "17339565|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "17339565|Polyunsaturated fat (PUFA)|Myocardial infarction",
+    "17339565|Total dietary fiber intake|Cardiovascular disease",
+    "17339565|Total dietary fiber intake|Myocardial infarction",
+    "17341713|Calorie-restricted diet|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17339565|Caffeine|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "17339565|Caffeine|Cardiovascular disease",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Caffeine",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports risk factors for nonfatal acute myocardial infarction only, not incidence of the composite cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17339565|Caffeine|Myocardial infarction",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Caffeine",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study reporting caffeine intake as an independent risk factor for nonfatal acute myocardial infarction with a caffeine-specific population-attributable risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2056,
+        "cases": 889,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "North America",
+        "country": "Costa Rica",
+        "location": "Costa Rica",
+        "ethnicity": "NA",
+        "population": "Costa Ricans without a history of diabetes, hypertension, or regular use of medication",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We estimated the population-attributable risk (PAR) for major MI risk factors among Costa Ricans without a history of diabetes, hypertension, or regular use of medication (889 MI cases, 1167 population-based controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract, methods sentence; total_n derived from reported group counts 889 + 1167 = 2056"
+          },
+          "cases": {
+            "excerpt": "We estimated the population-attributable risk (PAR) for major MI risk factors among Costa Ricans without a history of diabetes, hypertension, or regular use of medication (889 MI cases, 1167 population-based controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract, methods sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "889 MI cases, 1167 population-based controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract, methods sentence"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "Nonfatal acute myocardial infarction in Costa Rica",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "among Costa Ricans",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract, methods sentence"
+          },
+          "gender": {
+            "excerpt": "Compared with women, men were more likely to smoke (31% versus 10%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Lifestyle and dietary variables were measured with validated questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17339565|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only nonfatal myocardial infarction was studied; no composite cardiovascular disease incidence endpoint is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17339565|Polyunsaturated fat (PUFA)|Myocardial infarction",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Polyunsaturated fat appears only as a descriptive guideline-adherence percentage, with no myocardial infarction risk result for this exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17339565|Total dietary fiber intake|Cardiovascular disease",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is nonfatal myocardial infarction, not incidence of the composite cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17339565|Total dietary fiber intake|Myocardial infarction",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Fiber intake is mentioned only as the proportion of participants with low intake, without any fiber-specific myocardial infarction risk estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17341713|Calorie-restricted diet|Cardiovascular disease",
+      "pmid": "17341713",
+      "pmcid": "",
+      "published_date": "2007-03-07",
+      "title": "Aging, adiposity, and calorie restriction.",
+      "authors": [
+        "Fontana L",
+        "Klein S"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17341713/",
+      "exposure": "Calorie-restricted diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review of calorie restriction studies rather than an original human study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

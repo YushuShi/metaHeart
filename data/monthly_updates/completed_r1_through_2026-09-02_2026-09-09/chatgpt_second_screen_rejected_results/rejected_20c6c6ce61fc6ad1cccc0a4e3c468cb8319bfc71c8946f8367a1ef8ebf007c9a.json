@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:28:57.781616-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "8266383|Alcohol|Stroke",
+    "8266905|Alcohol|Atherosclerotic cardiovascular disease",
+    "8266905|Alcohol|Cardiovascular disease",
+    "8268279|Polyunsaturated fat (PUFA)|Coronary heart disease",
+    "8268279|Vitamin C|Coronary heart disease",
+    "8268882|Alcohol|Cardiovascular disease",
+    "8268882|Alcohol|Hemorrhagic stroke",
+    "8268882|Alcohol|Ischemic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8268279|Polyunsaturated fat (PUFA)|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "8266383|Alcohol|Stroke",
+      "pmid": "8266383",
+      "pmcid": "",
+      "published_date": "1994-01-01",
+      "title": "The role of lifestyle factors in the etiology of stroke. A population-based case-control study in Perth, Western Australia.",
+      "authors": [
+        "Jamrozik K",
+        "Broadhurst RJ",
+        "Anderson CS",
+        "Stewart-Wynne EG"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8266383/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This population-based case-control study reports alcohol consumption in relation to first-ever stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": 536,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based case-control study",
+        "timing": "Alcohol consumption in the preceding week; stroke register compiled in 1989 to 1990",
+        "continent": null,
+        "country": "Australia",
+        "location": "Perth, Western Australia",
+        "ethnicity": "NA",
+        "population": "Stroke cases from a population-based register and controls from the same geographical area",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": {
+            "excerpt": "Each case subject meeting World Health Organization criteria for stroke (n = 536) from a population-based register of acute cerebrovascular events compiled in Perth, Western Australia, in 1989 to 1990 was matched for age and sex with up to five control subjects drawn from the same geographical area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8266383/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This was a population-based case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8266383/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "Consumption of 1 to 20 g/d alcohol in the preceding week",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8266383/",
+            "location": "Abstract, sixth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "compiled in Perth, Western Australia, in 1989 to 1990",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8266383/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Data on medical history and lifestyle factors were collected from case and control subjects by interview of the subject or a proxy informant.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8266383/",
+            "location": "Abstract, fifth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "8266905|Alcohol|Atherosclerotic cardiovascular disease",
+      "pmid": "8266905",
+      "pmcid": "",
+      "published_date": "1993-12-15",
+      "title": "Plasma fibrinogen: levels and correlates in young adults. The Coronary Artery Risk Development in Young Adults (CARDIA) Study.",
+      "authors": [
+        "Folsom AR",
+        "Qamhieh HT",
+        "Flack JM",
+        "Hilner JE",
+        "Liu K",
+        "Howard BV",
+        "Tracy RP"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8266905/",
+      "exposure": "Alcohol",
+      "cancer": "Atherosclerotic cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study examines fibrinogen correlates rather than incident atherosclerotic cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8266905|Alcohol|Cardiovascular disease",
+      "pmid": "8266905",
+      "pmcid": "",
+      "published_date": "1993-12-15",
+      "title": "Plasma fibrinogen: levels and correlates in young adults. The Coronary Artery Risk Development in Young Adults (CARDIA) Study.",
+      "authors": [
+        "Folsom AR",
+        "Qamhieh HT",
+        "Flack JM",
+        "Hilner JE",
+        "Liu K",
+        "Howard BV",
+        "Tracy RP"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8266905/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study examines fibrinogen correlates rather than incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8268279|Polyunsaturated fat (PUFA)|Coronary heart disease",
+      "pmid": "8268279",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Diet and coronary heart disease: a case-control study in Athens, Greece.",
+      "authors": [
+        "Tzonou A",
+        "Kalandidi A",
+        "Trichopoulou A",
+        "Hsieh CC",
+        "Toupadaki N",
+        "Willett W",
+        "Trichopoulos D"
+      ],
+      "journal": "Epidemiology (Cambridge, Mass.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports dietary polyunsaturated fat in relation to coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 899,
+        "cases": 329,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "January 1990 to April 1991",
+        "continent": null,
+        "country": "Greece",
+        "location": "Athens, Greece",
+        "ethnicity": "NA",
+        "population": "Patients with a first coronary infarct or first positive coronary arteriogram and hospital controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The case series comprised 329 patients with electrocardiographically confirmed first coronary infarct or a first positive coronary arteriogram, or both, who were admitted to a major teaching hospital during a 16-month period. Controls were 570 patients admitted to the same hospital for minor conditions believed to be unrelated to nutrition.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, second sentence; total_n derived from reported group counts 329 + 570 = 899"
+          },
+          "cases": {
+            "excerpt": "The case series comprised 329 patients with electrocardiographically confirmed first coronary infarct or a first positive coronary arteriogram, or both, who were admitted to a major teaching hospital during a 16-month period.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, second sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We conducted a case-control study in Athens, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "between January 1990 and April 1991",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in Athens, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, first sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Major fat components (saturated, monounsaturated, and polyunsaturated fat) did not appear to have differential risk implications for coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, sixth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8268279|Vitamin C|Coronary heart disease",
+      "pmid": "8268279",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Diet and coronary heart disease: a case-control study in Athens, Greece.",
+      "authors": [
+        "Tzonou A",
+        "Kalandidi A",
+        "Trichopoulou A",
+        "Hsieh CC",
+        "Toupadaki N",
+        "Willett W",
+        "Trichopoulos D"
+      ],
+      "journal": "Epidemiology (Cambridge, Mass.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+      "exposure": "Vitamin C",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports dietary vitamin C in relation to coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 899,
+        "cases": 329,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "January 1990 to April 1991",
+        "continent": null,
+        "country": "Greece",
+        "location": "Athens, Greece",
+        "ethnicity": "NA",
+        "population": "Patients with a first coronary infarct or first positive coronary arteriogram and hospital controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The case series comprised 329 patients with electrocardiographically confirmed first coronary infarct or a first positive coronary arteriogram, or both, who were admitted to a major teaching hospital during a 16-month period. Controls were 570 patients admitted to the same hospital for minor conditions believed to be unrelated to nutrition.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, second and third sentences; total_n derived from reported group counts 329 + 570 = 899"
+          },
+          "cases": {
+            "excerpt": "The case series comprised 329 patients with electrocardiographically confirmed first coronary infarct or a first positive coronary arteriogram, or both, who were admitted to a major teaching hospital during a 16-month period.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, second sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We conducted a case-control study in Athens, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "between January 1990 and April 1991",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in Athens, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, first sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary proteins, cholesterol, and vitamin C were not associated with coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8268279/",
+            "location": "Abstract, final sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8268882|Alcohol|Cardiovascular disease",
+      "pmid": "8268882",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Alcohol, hypertension and cardiovascular disease--implications for management.",
+      "authors": [
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Clinical and experimental hypertension (New York, N.Y. : 1993)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8268882/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative management overview does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8268882|Alcohol|Hemorrhagic stroke",
+      "pmid": "8268882",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Alcohol, hypertension and cardiovascular disease--implications for management.",
+      "authors": [
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Clinical and experimental hypertension (New York, N.Y. : 1993)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8268882/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative management overview does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8268882|Alcohol|Ischemic stroke",
+      "pmid": "8268882",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Alcohol, hypertension and cardiovascular disease--implications for management.",
+      "authors": [
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Clinical and experimental hypertension (New York, N.Y. : 1993)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8268882/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative management overview does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,2406 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.87,
+    "ci_low": 0.63,
+    "ci_upp": 1.22,
+    "pi_low": 0.21,
+    "pi_upp": 3.57,
+    "interpretation": "Not statistically significant",
+    "i2": 81.22,
+    "tau2": 0.08,
+    "eggers_p": 0.993312560134106,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Liang W et al. (2011) [PMID: 21324252]",
+        "pooled_es": 0.9447425568979118,
+        "ci_low": 0.6069966747520079,
+        "ci_upp": 1.4704174436847712,
+        "is_significant": false
+      },
+      {
+        "omitted": "Helte E et al. (2022) [PMID: 35816459]",
+        "pooled_es": 0.9102954457640466,
+        "ci_low": 0.44185486761141746,
+        "ci_upp": 1.875361932885839,
+        "is_significant": false
+      },
+      {
+        "omitted": "Larsson SC et al. (2008) [PMID: 18332289]",
+        "pooled_es": 0.8219946963037212,
+        "ci_low": 0.37818655606973445,
+        "ci_upp": 1.7866189844856837,
+        "is_significant": false
+      },
+      {
+        "omitted": "Adebamowo SN et al. (2014) [PMID: 25116874]",
+        "pooled_es": 0.7601052994323335,
+        "ci_low": 0.5865647910972925,
+        "ci_upp": 0.984989339616338,
+        "is_significant": true
+      }
+    ],
+    "baseline_risk": 0.183,
+    "baseline_risk_percent": 18.3,
+    "results_interpretation": "The pooled analysis of 4 studies yielded an effect size of 0.87 (95% CI: 0.63–1.22), indicating no statistically significant association between magnesium and ischemic stroke. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 81.22%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Liang W et al. (2011) [PMID: 21324252]</th>\n      <td>-1.0065</td>\n      <td>0.4979</td>\n      <td>-1.9824</td>\n      <td>-0.0307</td>\n      <td>374.0</td>\n      <td>838.0</td>\n    </tr>\n    <tr>\n      <th>Helte E et al. (2022) [PMID: 35816459]</th>\n      <td>-0.3406</td>\n      <td>0.1160</td>\n      <td>-0.5680</td>\n      <td>-0.1132</td>\n      <td>2279.0</td>\n      <td>26733.0</td>\n    </tr>\n    <tr>\n      <th>Larsson SC et al. (2008) [PMID: 18332289]</th>\n      <td>-0.1625</td>\n      <td>0.0622</td>\n      <td>-0.2845</td>\n      <td>-0.0405</td>\n      <td>2702.0</td>\n      <td>26556.0</td>\n    </tr>\n    <tr>\n      <th>Adebamowo SN et al. (2014) [PMID: 25116874]</th>\n      <td>0.4511</td>\n      <td>0.1871</td>\n      <td>0.0843</td>\n      <td>0.8179</td>\n      <td>459.0</td>\n      <td>918.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/magnesium/forest_ischemic_stroke_incidence_primary.png?t=2605",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/magnesium/funnel_ischemic_stroke_incidence_primary.png?t=2261",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/magnesium/baujat_ischemic_stroke_incidence_primary.png?t=257",
+  "studies": [
+    {
+      "Effect ID": "combined:5f4e4c82fb731fa4ca67ef41",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Iso H et al. (1999) [PMID: 10471422]",
+      "PMID": "10471422",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Nurses' Health Study women aged 34 to 59 years and free of diagnosed cardiovascular disease and cancer",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Prospective study of calcium, potassium, and magnesium intake and risk of stroke in women.",
+      "Authors": "Iso H, Stampfer MJ, Manson JE, Rexrode K, Hennekens CH, Colditz GA, Speizer FE, Willett WC",
+      "Journal": "Stroke",
+      "Year": "1999",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/10471422/",
+      "Effect Type": "RR",
+      "SE": null,
+      "Sample Size": 85764,
+      "Cases": 347,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "1980 to 1994",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "completed dietary questionnaires from which we calculated intakes of calcium, potassium, and magnesium",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "By 1994, after 1.16 million person-years of follow-up, 690 incident strokes (129 subarachnoid hemorrhages, 74 intraparenchymal hemorrhages, 386 ischemic strokes, and 101 strokes of undetermined type) had been documented. Intakes of calcium, potassium, and magnesium were each inversely associated with age- and smoking-adjusted relative risks of ischemic stroke, excluding embolic infarction of nonatherogenic origin (n=347).",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "In 1980, 85 764 women in the Nurses' Health Study cohort",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        },
+        "effect_size": {
+          "excerpt": "Intakes of calcium, potassium, and magnesium were each inversely associated with age- and smoking-adjusted relative risks of ischemic stroke",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "completed dietary questionnaires from which we calculated intakes of calcium, potassium, and magnesium",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        },
+        "gender": {
+          "excerpt": "85 764 women in the Nurses' Health Study cohort, aged 34 to 59 years",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In 1980, 85 764 women in the Nurses' Health Study cohort, aged 34 to 59 years and free of diagnosed cardiovascular disease and cancer, completed dietary questionnaires from which we calculated intakes of calcium, potassium, and magnesium.",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        },
+        "timing": {
+          "excerpt": "By 1994, after 1.16 million person-years of follow-up",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/10471422/",
+      "extraction_supporting_text": {
+        "sample_size": "In 1980, 85 764 women in the Nurses' Health Study cohort, aged 34 to 59 years and free of diagnosed cardiovascular disease and cancer, completed dietary questionnaires from which we calculated intakes of calcium, potassium, and magnesium.",
+        "cases": "By 1994, after 1.16 million person-years of follow-up, 690 incident strokes (129 subarachnoid hemorrhages, 74 intraparenchymal hemorrhages, 386 ischemic strokes, and 101 strokes of undetermined type) had been documented. Intakes of calcium, potassium, and magnesium were each inversely associated with age- and smoking-adjusted relative risks of ischemic stroke, excluding embolic infarction of nonatherogenic origin (n=347).",
+        "effect_size": "Intakes of calcium, potassium, and magnesium were each inversely associated with age- and smoking-adjusted relative risks of ischemic stroke",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "In 1980, 85 764 women in the Nurses' Health Study cohort",
+        "timing": "By 1994, after 1.16 million person-years of follow-up",
+        "continent": "",
+        "gender": "85 764 women in the Nurses' Health Study cohort, aged 34 to 59 years",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "10471422|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 347,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "By 1994, after 1.16 million person-years of follow-up, 690 incident strokes (129 subarachnoid hemorrhages, 74 intraparenchymal hemorrhages, 386 ischemic strokes, and 101 strokes of undetermined type) had been documented. Intakes of calcium, potassium, and magnesium were each inversely associated with age- and smoking-adjusted relative risks of ischemic stroke, excluding embolic infarction of nonatherogenic origin (n=347).",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "In 1980, 85 764 women in the Nurses' Health Study cohort",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          },
+          "effect_size": {
+            "excerpt": "Intakes of calcium, potassium, and magnesium were each inversely associated with age- and smoking-adjusted relative risks of ischemic stroke",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "completed dietary questionnaires from which we calculated intakes of calcium, potassium, and magnesium",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          },
+          "gender": {
+            "excerpt": "85 764 women in the Nurses' Health Study cohort, aged 34 to 59 years",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In 1980, 85 764 women in the Nurses' Health Study cohort, aged 34 to 59 years and free of diagnosed cardiovascular disease and cancer, completed dietary questionnaires from which we calculated intakes of calcium, potassium, and magnesium.",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          },
+          "timing": {
+            "excerpt": "By 1994, after 1.16 million person-years of follow-up",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10471422/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Nurses' Health Study women aged 34 to 59 years and free of diagnosed cardiovascular disease and cancer",
+        "reported_effect_type": "RR",
+        "timing": "1980 to 1994",
+        "total_n": 85764,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "e577fd805136f7f065d61bc24c2b20aaae66f8a345b3d056b351f698f8a4bbd2",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "3aac50357c896bb4d152913e0df54852dcc8831d0cf0672af19542c6d8a69a7d"
+      },
+      "Screening Record ID": "10471422|Magnesium|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "e0959610680b04e23af5f9ab8e32b2ddbfa33d93384685de3e69af025421549f"
+    },
+    {
+      "Effect ID": "combined:a179a02fd5d4719246d8a011",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Karaszewski B et al. (2007) [PMID: 17624662]",
+      "PMID": "17624662",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Men with acute ischemic stroke and a control group",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "High magnesium or potassium hair accumulation is not associated with ischemic stroke risk reduction: a pilot study.",
+      "Authors": "Karaszewski B, Kozera G, Dorosz A, Łukasiak J, Szczyrba S, Łysiak-Szydłowska W, Nyka WM",
+      "Journal": "Clinical neurology and neurosurgery",
+      "Year": "2007",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/17624662/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": null,
+      "Cases": 48,
+      "Estimated Cases": null,
+      "Design": "case_control",
+      "Timing": "Hair sampled in patients with acute ischemic stroke, reflecting longer-term element concentrations",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 30.0,
+      "Quality Score": "Fair",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Unclear",
+        "q10": "Unclear",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Unclear",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "No",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "The concentrations of Mg and K in hair of 48 men with acute ischemic stroke and a control group were measured using spectroscopic methods.",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "We investigated Mg and K levels in hair of patients with acute ischemic stroke.",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+        },
+        "gender": {
+          "excerpt": "48 men with acute ischemic stroke",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The concentrations of Mg and K in hair of 48 men with acute ischemic stroke and a control group were measured",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+        },
+        "timing": {
+          "excerpt": "The elements hair accumulation analysis might provide historical information on their concentrations over a longer period of time",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/17624662/",
+      "extraction_supporting_text": {
+        "sample_size": "The concentrations of Mg and K in hair of 48 men with acute ischemic stroke and a control group were measured",
+        "cases": "The concentrations of Mg and K in hair of 48 men with acute ischemic stroke and a control group were measured using spectroscopic methods.",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "We investigated Mg and K levels in hair of patients with acute ischemic stroke.",
+        "timing": "The elements hair accumulation analysis might provide historical information on their concentrations over a longer period of time",
+        "continent": "",
+        "gender": "48 men with acute ischemic stroke",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "17624662|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 48,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "case_control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "The concentrations of Mg and K in hair of 48 men with acute ischemic stroke and a control group were measured using spectroscopic methods.",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "We investigated Mg and K levels in hair of patients with acute ischemic stroke.",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+          },
+          "gender": {
+            "excerpt": "48 men with acute ischemic stroke",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The concentrations of Mg and K in hair of 48 men with acute ischemic stroke and a control group were measured",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+          },
+          "timing": {
+            "excerpt": "The elements hair accumulation analysis might provide historical information on their concentrations over a longer period of time",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17624662/"
+          }
+        },
+        "exposure_classification_ambiguous": true,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Men with acute ischemic stroke and a control group",
+        "timing": "Hair sampled in patients with acute ischemic stroke, reflecting longer-term element concentrations",
+        "total_n": null,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": true,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "e6026f2402c6a9824c2f7e71b4072e56a5fd978bb56c29df1199aeba0fdfd7f1",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "55dcb5ebf40422f4b261327f9bd2222bafd35f078a905963f0b1b4d499e3178e"
+      },
+      "Screening Record ID": "17624662|Magnesium|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "46e3c95dcfa53f5042db7d807f2e693ac49a8521c2ec1d0e7148483a97279b6c"
+    },
+    {
+      "Effect ID": "combined:fd1d2be2162d195d66082156",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Larsson SC et al. (2008) [PMID: 18332289]",
+      "PMID": "18332289",
+      "PMCID": "",
+      "Effect Size": 0.85,
+      "Lower CI": 0.76,
+      "Upper CI": 0.97,
+      "P Value": 0.004,
+      "Population": "Finnish male smokers aged 50 to 69 years who were free from stroke at baseline",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Magnesium, calcium, potassium, and sodium intakes and risk of stroke in male smokers.",
+      "Authors": "Larsson SC, Virtanen MJ, Mars M, Männistö S, Pietinen P, Albanes D, Virtamo J",
+      "Journal": "Archives of internal medicine",
+      "Year": "2008",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/18332289/",
+      "Effect Type": "RR",
+      "SE": 0.0622403371035173,
+      "Sample Size": 26556,
+      "Cases": 2702,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Baseline assessment with a mean follow-up of 13.6 years (1985-2004)",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest quintile versus lowest quintile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary intake was assessed at baseline using a detailed and validated food frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 13.6 years (1985-2004), 2702 cerebral infarctions, 383 intracerebral hemorrhages, and 196 subarachnoid hemorrhages were identified in the national registries.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "comparison": {
+          "excerpt": "for men in the highest quintile of magnesium intake compared with those in the lowest quintile",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "confidence_interval": {
+          "excerpt": "The multivariate relative risk of cerebral infarction was 0.85 (95% confidence interval, 0.76-0.97; P for trend = .004) for men in the highest quintile of magnesium intake compared with those in the lowest quintile.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "prospective data relating intake of these minerals to risk of stroke",
+          "location": "Background and methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "effect_size": {
+          "excerpt": "After adjustment for age and cardiovascular risk factors, a high magnesium intake was associated with a statistically significant lower risk of cerebral infarction but not with intracerebral or subarachnoid hemorrhages. The multivariate relative risk of cerebral infarction was 0.85 (95% confidence interval, 0.76-0.97; P for trend = .004) for men in the highest quintile of magnesium intake compared with those in the lowest quintile.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary intake was assessed at baseline using a detailed and validated food frequency questionnaire.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "gender": {
+          "excerpt": "Finnish male smokers",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "location": null,
+        "p_value": {
+          "excerpt": "P for trend = .004",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "sample_size": {
+          "excerpt": "We examined the relationship of dietary magnesium, calcium, potassium, and sodium intake with risk of stroke in a cohort of 26 556 Finnish male smokers, aged 50 to 69 years, who were free from stroke at baseline.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 13.6 years (1985-2004)",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/18332289/",
+      "extraction_supporting_text": {
+        "sample_size": "We examined the relationship of dietary magnesium, calcium, potassium, and sodium intake with risk of stroke in a cohort of 26 556 Finnish male smokers, aged 50 to 69 years, who were free from stroke at baseline.",
+        "cases": "During a mean follow-up of 13.6 years (1985-2004), 2702 cerebral infarctions, 383 intracerebral hemorrhages, and 196 subarachnoid hemorrhages were identified in the national registries.",
+        "effect_size": "After adjustment for age and cardiovascular risk factors, a high magnesium intake was associated with a statistically significant lower risk of cerebral infarction but not with intracerebral or subarachnoid hemorrhages. The multivariate relative risk of cerebral infarction was 0.85 (95% confidence interval, 0.76-0.97; P for trend = .004) for men in the highest quintile of magnesium intake compared with those in the lowest quintile.",
+        "effect_direction": "for men in the highest quintile of magnesium intake compared with those in the lowest quintile",
+        "p_value": "P for trend = .004",
+        "confidence_interval": "The multivariate relative risk of cerebral infarction was 0.85 (95% confidence interval, 0.76-0.97; P for trend = .004) for men in the highest quintile of magnesium intake compared with those in the lowest quintile.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "for men in the highest quintile of magnesium intake compared with those in the lowest quintile",
+        "design": "prospective data relating intake of these minerals to risk of stroke",
+        "timing": "During a mean follow-up of 13.6 years (1985-2004)",
+        "continent": "",
+        "gender": "Finnish male smokers",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "18332289|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2702,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.76,
+        "ci_scale": "ratio",
+        "ci_upper": 0.97,
+        "comparison_type": "highest quintile versus lowest quintile",
+        "continent": null,
+        "country": "Finland",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.85,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 13.6 years (1985-2004), 2702 cerebral infarctions, 383 intracerebral hemorrhages, and 196 subarachnoid hemorrhages were identified in the national registries.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "comparison": {
+            "excerpt": "for men in the highest quintile of magnesium intake compared with those in the lowest quintile",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "confidence_interval": {
+            "excerpt": "The multivariate relative risk of cerebral infarction was 0.85 (95% confidence interval, 0.76-0.97; P for trend = .004) for men in the highest quintile of magnesium intake compared with those in the lowest quintile.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "prospective data relating intake of these minerals to risk of stroke",
+            "location": "Background and methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for age and cardiovascular risk factors, a high magnesium intake was associated with a statistically significant lower risk of cerebral infarction but not with intracerebral or subarachnoid hemorrhages. The multivariate relative risk of cerebral infarction was 0.85 (95% confidence interval, 0.76-0.97; P for trend = .004) for men in the highest quintile of magnesium intake compared with those in the lowest quintile.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary intake was assessed at baseline using a detailed and validated food frequency questionnaire.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "gender": {
+            "excerpt": "Finnish male smokers",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "location": null,
+          "p_value": {
+            "excerpt": "P for trend = .004",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "sample_size": {
+            "excerpt": "We examined the relationship of dietary magnesium, calcium, potassium, and sodium intake with risk of stroke in a cohort of 26 556 Finnish male smokers, aged 50 to 69 years, who were free from stroke at baseline.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 13.6 years (1985-2004)",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18332289/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.004,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "P for trend = .004",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Finnish male smokers aged 50 to 69 years who were free from stroke at baseline",
+        "reported_effect_type": "RR",
+        "timing": "Baseline assessment with a mean follow-up of 13.6 years (1985-2004)",
+        "total_n": 26556,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "33376ef1b3af6b8c171b9cc808beab0fe548605cc79f4be571c76113a2ed07d6",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "6bcaed67517d4d463081f414c30f35a65b17d083c61f9237cfbbbf28c5316304"
+      },
+      "Screening Record ID": "18332289|Magnesium|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "0dfcaca70eaa02026df55a28d9b6b65000e047e98ce0219bc714e2c61c231807",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:9f96f37a023a4ee9977d05d4",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Liang W et al. (2011) [PMID: 21324252]",
+      "PMID": "21324252",
+      "PMCID": "PMC3073431",
+      "Effect Size": 0.32,
+      "Lower CI": 0.11,
+      "Upper CI": 0.91,
+      "P Value": 0.0345276413555972,
+      "Population": "Southern Chinese adults",
+      "Location": "Guangdong Province, China",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008.",
+      "Authors": "Liang W, Lee AH, Binns CW",
+      "Journal": "Preventing chronic disease",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21324252/",
+      "Effect Type": "OR",
+      "SE": 0.5390313930218291,
+      "Sample Size": 838,
+      "Cases": 374,
+      "Estimated Cases": null,
+      "Design": "case-control",
+      "Timing": "Dietary intake during the year before interview; incident first-ever ischemic stroke cases recruited July 2007 through July 2008",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "The minerals available for analysis from the nutrient database were iron, sodium, potassium, calcium, and magnesium.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "We conducted a case-control study to ascertain the associations between intake of dietary potassium, calcium, magnesium, sodium, and iron and the ischemic stroke risk in the southern Chinese population. Information on lifestyle and typical food consumption was obtained from 374 hospital inpatients with ischemic stroke and 464 hospital-based control patients.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+        },
+        "comparison": {
+          "excerpt": "The lowest intake level was the reference category in each model.",
+          "location": "Statistical analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+        },
+        "confidence_interval": {
+          "excerpt": "0.32 (0.11-0.91) Abbreviation: CI, confidence interval.",
+          "location": "Table 2, Magnesium row, highest intake quartile",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+        },
+        "continent": {
+          "excerpt": "the southern Chinese population",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+        },
+        "design": {
+          "excerpt": "We conducted a case-control study",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+        },
+        "effect_size": {
+          "excerpt": "Lower stroke risk was associated with higher weekly dietary calcium or magnesium levels (adjusted odds ratio, 0.32) for the highest versus lowest category of intake, and significant dose-response relationships were seen.",
+          "location": "Results, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "The minerals available for analysis from the nutrient database were iron, sodium, potassium, calcium, and magnesium.",
+          "location": "Methods, Measurement of exposure",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008.",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Information on lifestyle and typical food consumption was obtained from 374 hospital inpatients with ischemic stroke and 464 hospital-based control patients.",
+          "location": "abstract; total_n derived from reported group counts 374 + 464 = 838",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+        },
+        "timing": {
+          "excerpt": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008.",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/",
+      "extraction_supporting_text": {
+        "sample_size": "Information on lifestyle and typical food consumption was obtained from 374 hospital inpatients with ischemic stroke and 464 hospital-based control patients.",
+        "cases": "We conducted a case-control study to ascertain the associations between intake of dietary potassium, calcium, magnesium, sodium, and iron and the ischemic stroke risk in the southern Chinese population. Information on lifestyle and typical food consumption was obtained from 374 hospital inpatients with ischemic stroke and 464 hospital-based control patients.",
+        "effect_size": "Lower stroke risk was associated with higher weekly dietary calcium or magnesium levels (adjusted odds ratio, 0.32) for the highest versus lowest category of intake, and significant dose-response relationships were seen.",
+        "effect_direction": "The lowest intake level was the reference category in each model.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "0.32 (0.11-0.91) Abbreviation: CI, confidence interval.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "The lowest intake level was the reference category in each model.",
+        "design": "We conducted a case-control study",
+        "timing": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008.",
+        "continent": "the southern Chinese population",
+        "gender": "",
+        "ethnicity": "",
+        "location": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008."
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "21324252|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 374,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.11,
+        "ci_scale": null,
+        "ci_upper": 0.91,
+        "comparison_type": "Higher versus lower",
+        "continent": "Asia",
+        "country": "China",
+        "design": "case-control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_is_adjusted": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.32,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "We conducted a case-control study to ascertain the associations between intake of dietary potassium, calcium, magnesium, sodium, and iron and the ischemic stroke risk in the southern Chinese population. Information on lifestyle and typical food consumption was obtained from 374 hospital inpatients with ischemic stroke and 464 hospital-based control patients.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+          },
+          "comparison": {
+            "excerpt": "The lowest intake level was the reference category in each model.",
+            "location": "Statistical analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+          },
+          "confidence_interval": {
+            "excerpt": "0.32 (0.11-0.91) Abbreviation: CI, confidence interval.",
+            "location": "Table 2, Magnesium row, highest intake quartile",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+          },
+          "continent": {
+            "excerpt": "the southern Chinese population",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+          },
+          "design": {
+            "excerpt": "We conducted a case-control study",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+          },
+          "effect_size": {
+            "excerpt": "Lower stroke risk was associated with higher weekly dietary calcium or magnesium levels (adjusted odds ratio, 0.32) for the highest versus lowest category of intake, and significant dose-response relationships were seen.",
+            "location": "Results, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "The minerals available for analysis from the nutrient database were iron, sodium, potassium, calcium, and magnesium.",
+            "location": "Methods, Measurement of exposure",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3073431/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008.",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Information on lifestyle and typical food consumption was obtained from 374 hospital inpatients with ischemic stroke and 464 hospital-based control patients.",
+            "location": "abstract; total_n derived from reported group counts 374 + 464 = 838",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+          },
+          "timing": {
+            "excerpt": "Dietary intake of minerals and the risk of ischemic stroke in Guangdong Province, China, 2007-2008.",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21324252/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "Guangdong Province, China",
+        "needs_inversion": false,
+        "p_value": 0.0345276413555972,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Southern Chinese adults",
+        "reported_effect_type": "adjusted odds ratio",
+        "timing": "Dietary intake during the year before interview; incident first-ever ischemic stroke cases recruited July 2007 through July 2008",
+        "total_n": 838,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "c9dc6a28e6aff9fa987f567b1bbdd1bbd3140f874051ccf37a500e5e34c1a560",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "7e5522d9bc338a59ddb727ee5796daf1e260b527a1911ad45318ea23bb601b76"
+      },
+      "Screening Record ID": "21324252|Magnesium|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "141c3d33b48bdee62a354cb6589a7b16fafd24070c2479faa2bdf206d8b189c1",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:5ea43517c754a87d8ea23560",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Larsson SC et al. (2011) [PMID: 21540318]",
+      "PMID": "21540318",
+      "PMCID": "",
+      "Effect Size": 0.63,
+      "Lower CI": 0.42,
+      "Upper CI": 0.93,
+      "P Value": 0.02270444176195671,
+      "Population": "Women 49-83 years of age in the Swedish Mammography Cohort; estimate reported among women with a history of hypertension",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Potassium, calcium, and magnesium intakes and risk of stroke in women.",
+      "Authors": "Larsson SC, Virtamo J, Wolk A",
+      "Journal": "American journal of epidemiology",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21540318/",
+      "Effect Type": "RR",
+      "SE": 0.2027919597350241,
+      "Sample Size": 34670,
+      "Cases": 1310,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "mean follow-up of 10.4 years (1998-2008)",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 45.5,
+      "Quality Score": "Fair",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "highest vs. lowest intake",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "dietary potassium, calcium, and magnesium intakes",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 10.4 years (1998-2008), 1,680 stroke events were ascertained, including 1,310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+          "location": "Third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "comparison": {
+          "excerpt": "for highest vs. lowest quintile",
+          "location": "Fifth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "confidence_interval": {
+          "excerpt": "lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+          "location": "Fifth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "examined the association between dietary potassium, calcium, and magnesium intakes and the incidence of stroke among 34,670 women 49-83 years of age in the Swedish Mammography Cohort",
+          "location": "First sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "effect_size": {
+          "excerpt": "lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+          "location": "Fifth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "dietary potassium, calcium, and magnesium intakes",
+          "location": "First sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "gender": {
+          "excerpt": "among 34,670 women 49-83 years of age",
+          "location": "First sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The authors examined the association between dietary potassium, calcium, and magnesium intakes and the incidence of stroke among 34,670 women 49-83 years of age in the Swedish Mammography Cohort who completed a food frequency questionnaire in 1997.",
+          "location": "First sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 10.4 years (1998-2008)",
+          "location": "Third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/21540318/",
+      "extraction_supporting_text": {
+        "sample_size": "The authors examined the association between dietary potassium, calcium, and magnesium intakes and the incidence of stroke among 34,670 women 49-83 years of age in the Swedish Mammography Cohort who completed a food frequency questionnaire in 1997.",
+        "cases": "During a mean follow-up of 10.4 years (1998-2008), 1,680 stroke events were ascertained, including 1,310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+        "effect_size": "lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+        "effect_direction": "for highest vs. lowest quintile",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "for highest vs. lowest quintile",
+        "design": "examined the association between dietary potassium, calcium, and magnesium intakes and the incidence of stroke among 34,670 women 49-83 years of age in the Swedish Mammography Cohort",
+        "timing": "During a mean follow-up of 10.4 years (1998-2008)",
+        "continent": "",
+        "gender": "among 34,670 women 49-83 years of age",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "21540318|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1310,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.42,
+        "ci_scale": "ratio",
+        "ci_upper": 0.93,
+        "comparison_type": "highest vs. lowest intake",
+        "continent": null,
+        "country": "Sweden",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.63,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 10.4 years (1998-2008), 1,680 stroke events were ascertained, including 1,310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+            "location": "Third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "comparison": {
+            "excerpt": "for highest vs. lowest quintile",
+            "location": "Fifth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "confidence_interval": {
+            "excerpt": "lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+            "location": "Fifth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "examined the association between dietary potassium, calcium, and magnesium intakes and the incidence of stroke among 34,670 women 49-83 years of age in the Swedish Mammography Cohort",
+            "location": "First sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "effect_size": {
+            "excerpt": "lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+            "location": "Fifth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "dietary potassium, calcium, and magnesium intakes",
+            "location": "First sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "gender": {
+            "excerpt": "among 34,670 women 49-83 years of age",
+            "location": "First sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The authors examined the association between dietary potassium, calcium, and magnesium intakes and the incidence of stroke among 34,670 women 49-83 years of age in the Swedish Mammography Cohort who completed a food frequency questionnaire in 1997.",
+            "location": "First sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 10.4 years (1998-2008)",
+            "location": "Third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21540318/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.02270444176195671,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Women 49-83 years of age in the Swedish Mammography Cohort; estimate reported among women with a history of hypertension",
+        "reported_effect_type": "RR",
+        "standard_error": 0.20279195973502406,
+        "timing": "mean follow-up of 10.4 years (1998-2008)",
+        "total_n": 34670,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "21540318|Magnesium|Ischemic stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "poolability",
+            "quote": "There was no overall association between potassium, calcium, or magnesium intake and the risk of any stroke or cerebral infarction.",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "However, among women with a history of hypertension, potassium intake was inversely associated with risk of all types of stroke (for highest vs. lowest quintile, adjusted relative risk = 0.64, 95% confidence interval (CI): 0.45, 0.92) and cerebral infarction (corresponding adjusted relative risk = 0.56, 95% CI: 0.38, 0.84), and magnesium intake was inversely associated with risk of cerebral infarction (corresponding adjusted relative risk = 0.63, 95% CI: 0.42, 0.93).",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The study addresses incident cerebral infarction, but the supplied quantitative magnesium estimate is restricted to women with hypertension, not the requested initially healthy population. The overall association is described without a poolable estimate. ELIGIBLE_NOT_POOLABLE is supported by the supplied abstract; retained numbers are for display only and are not endorsed as an eligible population bundle.",
+        "source_sufficient": true,
+        "verdict": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "887a653093aabf4f464739964cd5a96ee62fc43fd4770502ca71ad323a984f52",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "e0316240e6a5bb6b132d5994ced43367140f81fec0d35f39d13d6086901222c0",
+        "selected_source_sha256": "5e61ce1d6c1dd964f46b7cd0d8ac66d1c879a38169402d014b6ab8835480d7b2",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "9d905617ff1bf58933b1ef48e662619f467b48ecf665d6c7aecf058e25d4f787",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "21540318|Magnesium|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "0688b5a0d87eb0100cec7522ede3da9ae5755a4d64fa23b8ee0e641531090266"
+    },
+    {
+      "Effect ID": "combined:55cee7a33778d43609f9af01",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Lin PH et al. (2013) [PMID: 24066367]",
+      "PMID": "24066367",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": 0.043,
+      "Population": "Taiwanese adults",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "Chinese",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary intakes consistent with the DASH dietary pattern reduce blood pressure increase with age and risk for stroke in a Chinese population.",
+      "Authors": "Lin PH, Yeh WT, Svetkey LP, Chuang SY, Chang YC, Wang C, Pan WH",
+      "Journal": "Asia Pacific journal of clinical nutrition",
+      "Year": "2013",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/24066367/",
+      "Effect Type": "HR",
+      "SE": null,
+      "Sample Size": 2061,
+      "Cases": null,
+      "Estimated Cases": 377,
+      "Design": "cohort",
+      "Timing": "prospective",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "2061 Taiwanese adults",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "design": {
+          "excerpt": "stroke risk were assessed in 1420 and 2061 Taiwanese adults from 1989 to 2002",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "effect_size": {
+          "excerpt": "Similar findings were observed for DASH nutrient score (p=0.011) and magnesium intake (p=0.043) with the HR for ischemic stroke.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "ethnicity": {
+          "excerpt": "reduction of stroke risk in this Chinese population",
+          "location": "abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "MeSH terms",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "magnesium intake (p=0.043) with the HR for ischemic stroke",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "sample_size": {
+          "excerpt": "Associations between adherence to DASH foods or nutrients and BP or stroke risk were assessed in 1420 and 2061 Taiwanese adults from 1989 to 2002, respectively.",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        },
+        "timing": {
+          "excerpt": "from 1989 to 2002",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/24066367/",
+      "extraction_supporting_text": {
+        "sample_size": "Associations between adherence to DASH foods or nutrients and BP or stroke risk were assessed in 1420 and 2061 Taiwanese adults from 1989 to 2002, respectively.",
+        "cases": "",
+        "effect_size": "Similar findings were observed for DASH nutrient score (p=0.011) and magnesium intake (p=0.043) with the HR for ischemic stroke.",
+        "effect_direction": "",
+        "p_value": "magnesium intake (p=0.043) with the HR for ischemic stroke",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "stroke risk were assessed in 1420 and 2061 Taiwanese adults from 1989 to 2002",
+        "timing": "from 1989 to 2002",
+        "continent": "2061 Taiwanese adults",
+        "gender": "",
+        "ethnicity": "reduction of stroke risk in this Chinese population",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 377,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 2061,
+        "risk": 0.183,
+        "risk_percent": 18.3,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Ischemic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 2061,
+        "risk": 0.183,
+        "risk_percent": 18.3,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Ischemic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "24066367|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Asia",
+        "country": "Taiwan",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "HR",
+        "ethnicity": "Chinese",
+        "evidence": {
+          "cases": null,
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "2061 Taiwanese adults",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "design": {
+            "excerpt": "stroke risk were assessed in 1420 and 2061 Taiwanese adults from 1989 to 2002",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "effect_size": {
+            "excerpt": "Similar findings were observed for DASH nutrient score (p=0.011) and magnesium intake (p=0.043) with the HR for ischemic stroke.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "ethnicity": {
+            "excerpt": "reduction of stroke risk in this Chinese population",
+            "location": "abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "MeSH terms",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "magnesium intake (p=0.043) with the HR for ischemic stroke",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "sample_size": {
+            "excerpt": "Associations between adherence to DASH foods or nutrients and BP or stroke risk were assessed in 1420 and 2061 Taiwanese adults from 1989 to 2002, respectively.",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          },
+          "timing": {
+            "excerpt": "from 1989 to 2002",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24066367/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.043,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.043",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Taiwanese adults",
+        "reported_effect_type": "HR",
+        "timing": "prospective",
+        "total_n": 2061,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "p_value",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "p_value",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 16,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "c3c69d6e8083fb88f87b492492e73f681b0d034276cade5351cd2fc153350586",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "83cac5426e244e8c5e0861029f24478a672c3f498019298053b764e72f6bce73"
+      },
+      "Screening Record ID": "24066367|Magnesium|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "19af69a855999410f225ab43073c90c53e5da14b87570a485214f3c17769777c"
+    },
+    {
+      "Effect ID": "combined:92ede40d1bac93361856691d",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Adebamowo SN et al. (2014) [PMID: 25116874]",
+      "PMID": "25116874",
+      "PMCID": "PMC4175301",
+      "Effect Size": 1.57,
+      "Lower CI": 1.09,
+      "Upper CI": 2.27,
+      "P Value": 0.01,
+      "Population": "Nurses' Health Study participants who provided blood samples in 1989-1990",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Plasma magnesium and risk of ischemic stroke among women.",
+      "Authors": "Adebamowo SN, Jiménez MC, Chiuve SE, Spiegelman D, Willett WC, Rexrode KM",
+      "Journal": "Stroke",
+      "Year": "2014",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/25116874/",
+      "Effect Type": "RR",
+      "SE": 0.1871468407171814,
+      "Sample Size": 918,
+      "Cases": 459,
+      "Estimated Cases": null,
+      "Design": "nested case-control study",
+      "Timing": "Blood samples collected in 1989-1990 with incident ischemic strokes identified through 2006",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 90.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989 to 1990",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989 to 1990, incident ischemic strokes were identified and confirmed by medical records through 2006. We conducted a nested case-control analysis of 459 cases, matched 1:1 to controls on age, race/ethnicity, smoking status, date of blood draw, fasting status, menopausal status, and hormone use.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "confidence_interval": {
+          "excerpt": "Women with magnesium levels<0.82 mmol/L had significantly greater risk of total ischemic stroke (multivariable relative risk, 1.57; 95% confidence interval, 1.09-2.27; P=0.01) and thrombotic stroke (multivariable relative risk, 1.66; 95% confidence interval, 1.03-2.65; P=0.03) compared with women with magnesium levels≥0.82 mmol/L.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We conducted a nested case-control analysis of 459 cases, matched 1:1 to controls",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "effect_size": {
+          "excerpt": "Women with magnesium levels<0.82 mmol/L had significantly greater risk of total ischemic stroke (multivariable relative risk, 1.57; 95% confidence interval, 1.09-2.27; P=0.01) and thrombotic stroke (multivariable relative risk, 1.66; 95% confidence interval, 1.03-2.65; P=0.03) compared with women with magnesium levels≥0.82 mmol/L. No significant effect modification was observed by age, body mass index, hypertension, or diabetes mellitus.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989 to 1990",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "gender": {
+          "excerpt": "Lower plasma magnesium levels may contribute to higher risk of ischemic stroke among women.",
+          "location": "Conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "location": null,
+        "p_value": {
+          "excerpt": "P=0.01",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "sample_size": {
+          "excerpt": "",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        },
+        "timing": {
+          "excerpt": "provided blood samples in 1989 to 1990, incident ischemic strokes were identified and confirmed by medical records through 2006",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/25116874/",
+      "extraction_supporting_text": {
+        "sample_size": "",
+        "cases": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989 to 1990, incident ischemic strokes were identified and confirmed by medical records through 2006. We conducted a nested case-control analysis of 459 cases, matched 1:1 to controls on age, race/ethnicity, smoking status, date of blood draw, fasting status, menopausal status, and hormone use.",
+        "effect_size": "Women with magnesium levels<0.82 mmol/L had significantly greater risk of total ischemic stroke (multivariable relative risk, 1.57; 95% confidence interval, 1.09-2.27; P=0.01) and thrombotic stroke (multivariable relative risk, 1.66; 95% confidence interval, 1.03-2.65; P=0.03) compared with women with magnesium levels≥0.82 mmol/L. No significant effect modification was observed by age, body mass index, hypertension, or diabetes mellitus.",
+        "effect_direction": "",
+        "p_value": "P=0.01",
+        "confidence_interval": "Women with magnesium levels<0.82 mmol/L had significantly greater risk of total ischemic stroke (multivariable relative risk, 1.57; 95% confidence interval, 1.09-2.27; P=0.01) and thrombotic stroke (multivariable relative risk, 1.66; 95% confidence interval, 1.03-2.65; P=0.03) compared with women with magnesium levels≥0.82 mmol/L.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "We conducted a nested case-control analysis of 459 cases, matched 1:1 to controls",
+        "timing": "provided blood samples in 1989 to 1990, incident ischemic strokes were identified and confirmed by medical records through 2006",
+        "continent": "",
+        "gender": "Lower plasma magnesium levels may contribute to higher risk of ischemic stroke among women.",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "25116874|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 459,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.09,
+        "ci_scale": "ratio",
+        "ci_upper": 2.27,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "nested case-control study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.57,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989 to 1990, incident ischemic strokes were identified and confirmed by medical records through 2006. We conducted a nested case-control analysis of 459 cases, matched 1:1 to controls on age, race/ethnicity, smoking status, date of blood draw, fasting status, menopausal status, and hormone use.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "confidence_interval": {
+            "excerpt": "Women with magnesium levels<0.82 mmol/L had significantly greater risk of total ischemic stroke (multivariable relative risk, 1.57; 95% confidence interval, 1.09-2.27; P=0.01) and thrombotic stroke (multivariable relative risk, 1.66; 95% confidence interval, 1.03-2.65; P=0.03) compared with women with magnesium levels≥0.82 mmol/L.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We conducted a nested case-control analysis of 459 cases, matched 1:1 to controls",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "effect_size": {
+            "excerpt": "Women with magnesium levels<0.82 mmol/L had significantly greater risk of total ischemic stroke (multivariable relative risk, 1.57; 95% confidence interval, 1.09-2.27; P=0.01) and thrombotic stroke (multivariable relative risk, 1.66; 95% confidence interval, 1.03-2.65; P=0.03) compared with women with magnesium levels≥0.82 mmol/L. No significant effect modification was observed by age, body mass index, hypertension, or diabetes mellitus.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Among 32,826 participants in the Nurses' Health Study who provided blood samples in 1989 to 1990",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "gender": {
+            "excerpt": "Lower plasma magnesium levels may contribute to higher risk of ischemic stroke among women.",
+            "location": "Conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "location": null,
+          "p_value": {
+            "excerpt": "P=0.01",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "sample_size": {
+            "excerpt": "",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          },
+          "timing": {
+            "excerpt": "provided blood samples in 1989 to 1990, incident ischemic strokes were identified and confirmed by medical records through 2006",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25116874/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.01,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Nurses' Health Study participants who provided blood samples in 1989-1990",
+        "reported_effect_type": "RR",
+        "timing": "Blood samples collected in 1989-1990 with incident ischemic strokes identified through 2006",
+        "total_n": 918,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "829eaa18063f84a1c26ed0d41d599db645648f31dd8fd7588340fadc58b2912e",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b43c53f5ccc6c99209567d96bf2fc80b2e9ca902abc040a37b8d0bd9c16c4d37"
+      },
+      "Screening Record ID": "25116874|Magnesium|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "4d2c4c1e914cb21f4bc592e9d994d2a3a8ee1e6dd3ffa0cebcbb49b71df2a2a9",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:3044b674878ed5576fc3f1b3",
+      "Direct Exposure": "Magnesium",
+      "Displayed Exposure": "Magnesium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Helte E et al. (2022) [PMID: 35816459]",
+      "PMID": "35816459",
+      "PMCID": "PMC9535516",
+      "Effect Size": 0.69,
+      "Lower CI": 0.54,
+      "Upper CI": 0.88,
+      "P Value": 0.002896936433572742,
+      "Population": "Postmenopausal women in the Swedish Mammography Cohort",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Calcium and magnesium in drinking water and risk of myocardial infarction and stroke-a population-based cohort study.",
+      "Authors": "Helte E, Säve-Söderbergh M, Larsson SC, Åkesson A",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35816459/",
+      "Effect Type": "HR",
+      "SE": 0.1245820769580453,
+      "Sample Size": 26733,
+      "Cases": 2279,
+      "Estimated Cases": null,
+      "Design": "population-based cohort study",
+      "Timing": "16 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "We linked drinking water monitoring data to residential information",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During 16 years of follow-up, we ascertained 2023, 2279, and 452 cases of myocardial infarction, ischemic stroke, and hemorrhagic stroke, respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "comparison": null,
+        "confidence_interval": {
+          "excerpt": "In separate analyses, only drinking water magnesium, not calcium, remained associated with ischemic stroke (HR: 0.69; 95% CI: 0.54, 0.88).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "population-based Swedish Mammography Cohort",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "effect_size": {
+          "excerpt": "In separate analyses, only drinking water magnesium, not calcium, remained associated with ischemic stroke (HR: 0.69; 95% CI: 0.54, 0.88). Drinking water with a high concentration of calcium and magnesium, particularly magnesium, may lower the risk of stroke in postmenopausal women.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "We linked drinking water monitoring data to residential information",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "gender": {
+          "excerpt": "26,733 women",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We linked drinking water monitoring data to residential information of 26,733 women from the population-based Swedish Mammography Cohort, who completed a 96-item FFQ at baseline.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        },
+        "timing": {
+          "excerpt": "During 16 years of follow-up",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/35816459/",
+      "extraction_supporting_text": {
+        "sample_size": "We linked drinking water monitoring data to residential information of 26,733 women from the population-based Swedish Mammography Cohort, who completed a 96-item FFQ at baseline.",
+        "cases": "During 16 years of follow-up, we ascertained 2023, 2279, and 452 cases of myocardial infarction, ischemic stroke, and hemorrhagic stroke, respectively.",
+        "effect_size": "In separate analyses, only drinking water magnesium, not calcium, remained associated with ischemic stroke (HR: 0.69; 95% CI: 0.54, 0.88). Drinking water with a high concentration of calcium and magnesium, particularly magnesium, may lower the risk of stroke in postmenopausal women.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "In separate analyses, only drinking water magnesium, not calcium, remained associated with ischemic stroke (HR: 0.69; 95% CI: 0.54, 0.88).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "population-based Swedish Mammography Cohort",
+        "timing": "During 16 years of follow-up",
+        "continent": "",
+        "gender": "26,733 women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "35816459|Magnesium|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2279,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.54,
+        "ci_scale": "ratio",
+        "ci_upper": 0.88,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Sweden",
+        "design": "population-based cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.69,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During 16 years of follow-up, we ascertained 2023, 2279, and 452 cases of myocardial infarction, ischemic stroke, and hemorrhagic stroke, respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "comparison": null,
+          "confidence_interval": {
+            "excerpt": "In separate analyses, only drinking water magnesium, not calcium, remained associated with ischemic stroke (HR: 0.69; 95% CI: 0.54, 0.88).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "population-based Swedish Mammography Cohort",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "effect_size": {
+            "excerpt": "In separate analyses, only drinking water magnesium, not calcium, remained associated with ischemic stroke (HR: 0.69; 95% CI: 0.54, 0.88). Drinking water with a high concentration of calcium and magnesium, particularly magnesium, may lower the risk of stroke in postmenopausal women.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "We linked drinking water monitoring data to residential information",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "gender": {
+            "excerpt": "26,733 women",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We linked drinking water monitoring data to residential information of 26,733 women from the population-based Swedish Mammography Cohort, who completed a 96-item FFQ at baseline.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          },
+          "timing": {
+            "excerpt": "During 16 years of follow-up",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35816459/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.002896936433572742,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women in the Swedish Mammography Cohort",
+        "reported_effect_type": "HR",
+        "standard_error": 0.1245820769580453,
+        "timing": "16 years of follow-up",
+        "total_n": 26733,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "d21ab2b893e3d0b463309237faa503e3d93ac59e976b1e581bd988eb55c2b678",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "8a4cd79e2861a03afd98220b830c9d501e65a342f3378176f9b4ab41c3bb6690"
+      },
+      "Screening Record ID": "35816459|Magnesium|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Magnesium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "70027a9bad7d5ca944321a03c4de68c05ae84161626e0a6a083625d9fec71617",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Magnesium",
+  "cancer": "Ischemic stroke",
+  "disease": "Ischemic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 8,
+    "canonical_track": "combined",
+    "pooling_records": 4
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "933fb9e6077e69622c4beadcf932e389a2e3c18294393e31ef73b64fc7b1cef5",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

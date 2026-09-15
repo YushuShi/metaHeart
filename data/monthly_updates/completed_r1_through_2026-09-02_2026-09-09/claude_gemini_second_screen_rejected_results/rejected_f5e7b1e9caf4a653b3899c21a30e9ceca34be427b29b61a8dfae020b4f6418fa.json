@@ -1,0 +1,801 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:45:22.165511-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "8627973|Total dietary fiber intake|Coronary heart disease",
+    "8629875|Antioxidants|Stroke",
+    "8629875|Beta-carotene|Stroke",
+    "8629875|Quercetin|Stroke",
+    "8629875|Tea|Stroke",
+    "8629875|Vitamin C|Stroke",
+    "8629875|Vitamin E|Stroke",
+    "8633596|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8633596|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "8627973|Total dietary fiber intake|Coronary heart disease",
+      "pmid": "8627973",
+      "pmcid": "",
+      "published_date": "1996-02-14",
+      "title": "High fiber intake. Indicator of a healthy lifestyle.",
+      "authors": [
+        "Wynder EL",
+        "Stellman SD",
+        "Zang EA"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8627973/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Short commentary-style title with no abstract and no original comparative results on fiber intake and coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8629875|Antioxidants|Stroke",
+      "pmid": "8629875",
+      "pmcid": "",
+      "published_date": "1996-03-25",
+      "title": "Dietary flavonoids, antioxidant vitamins, and incidence of stroke: the Zutphen study.",
+      "authors": [
+        "Keli SO",
+        "Hertog MG",
+        "Feskens EJ",
+        "Kromhout D"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+      "exposure": "Antioxidants",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Only individual antioxidant nutrients (beta-carotene, vitamin C, vitamin E) are reported; no combined antioxidant-specific stroke estimate is separable.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8629875|Beta-carotene|Stroke",
+      "pmid": "8629875",
+      "pmcid": "",
+      "published_date": "1996-03-25",
+      "title": "Dietary flavonoids, antioxidant vitamins, and incidence of stroke: the Zutphen study.",
+      "authors": [
+        "Keli SO",
+        "Hertog MG",
+        "Feskens EJ",
+        "Kromhout D"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+      "exposure": "Beta-carotene",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Dutch men reporting an adjusted relative risk for dietary beta-carotene intake and incident first fatal or nonfatal stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.54,
+        "effect_type": "RR",
+        "ci_lower": 0.22,
+        "ci_upper": 1.33,
+        "p_value": 0.17946345274362735,
+        "ci_confidence_level": 95,
+        "total_n": 552,
+        "cases": 42,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "men aged 50 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years was examined in 1970 and followed up for 15 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Forty-two cases of first fatal or nonfatal stroke were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The relative risk (RR) of the highest vs the lowest quartile of flavonoid intake ( > or = 28.6 mg/d vs <18.3 mg/d) was 0.27 (95% confidence interval [CI], 0.11 to 0.70). A lower stroke risk was also observed for the highest quartile of beta-carotene intake (RR, 0.54; 95% CI, 0.22 to 1.33).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "A lower stroke risk was also observed for the highest quartile of beta-carotene intake (RR, 0.54; 95% CI, 0.22 to 1.33).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the highest quartile of beta-carotene intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "examined in 1970 and followed up for 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the Zutphen study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Mean nutrient and food intake was calculated from cross-check dietary histories taken in 1960, 1965, and 1970.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.45901523932483973,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8629875|Quercetin|Stroke",
+      "pmid": "8629875",
+      "pmcid": "",
+      "published_date": "1996-03-25",
+      "title": "Dietary flavonoids, antioxidant vitamins, and incidence of stroke: the Zutphen study.",
+      "authors": [
+        "Keli SO",
+        "Hertog MG",
+        "Feskens EJ",
+        "Kromhout D"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+      "exposure": "Quercetin",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "The reported estimate is for total dietary flavonoid intake, with no quercetin-specific stroke result separable from the flavonoid mixture.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8629875|Tea|Stroke",
+      "pmid": "8629875",
+      "pmcid": "",
+      "published_date": "1996-03-25",
+      "title": "Dietary flavonoids, antioxidant vitamins, and incidence of stroke: the Zutphen study.",
+      "authors": [
+        "Keli SO",
+        "Hertog MG",
+        "Feskens EJ",
+        "Kromhout D"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+      "exposure": "Tea",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting an adjusted relative risk for tea consumption and incident first fatal or nonfatal stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.31,
+        "effect_type": "RR",
+        "ci_lower": 0.12,
+        "ci_upper": 0.84,
+        "p_value": 0.018310281332435178,
+        "ci_confidence_level": 95,
+        "total_n": 552,
+        "cases": 42,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "men aged 50 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years was examined in 1970 and followed up for 15 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Forty-two cases of first fatal or nonfatal stroke were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The RR for a daily consumption of 4.7 cups or more of tea vs less than 2.6 cups of tea was 0.31 (95% CI, 0.12 to 0.84).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The RR for a daily consumption of 4.7 cups or more of tea vs less than 2.6 cups of tea was 0.31 (95% CI, 0.12 to 0.84).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "a daily consumption of 4.7 cups or more of tea vs less than 2.6 cups of tea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "examined in 1970 and followed up for 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the Zutphen study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Mean nutrient and food intake was calculated from cross-check dietary histories taken in 1960, 1965, and 1970.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.4964147720071402,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8629875|Vitamin C|Stroke",
+      "pmid": "8629875",
+      "pmcid": "",
+      "published_date": "1996-03-25",
+      "title": "Dietary flavonoids, antioxidant vitamins, and incidence of stroke: the Zutphen study.",
+      "authors": [
+        "Keli SO",
+        "Hertog MG",
+        "Feskens EJ",
+        "Kromhout D"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+      "exposure": "Vitamin C",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting dietary vitamin C intake in relation to incident stroke, though only a null narrative result is given.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 552,
+        "cases": 42,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "men aged 50 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years was examined in 1970 and followed up for 15 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Forty-two cases of first fatal or nonfatal stroke were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "examined in 1970 and followed up for 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the Zutphen study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Mean nutrient and food intake was calculated from cross-check dietary histories taken in 1960, 1965, and 1970.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8629875|Vitamin E|Stroke",
+      "pmid": "8629875",
+      "pmcid": "",
+      "published_date": "1996-03-25",
+      "title": "Dietary flavonoids, antioxidant vitamins, and incidence of stroke: the Zutphen study.",
+      "authors": [
+        "Keli SO",
+        "Hertog MG",
+        "Feskens EJ",
+        "Kromhout D"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting dietary vitamin E intake in relation to incident stroke, though only a null narrative result is given.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 552,
+        "cases": 42,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "men aged 50 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years was examined in 1970 and followed up for 15 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Forty-two cases of first fatal or nonfatal stroke were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "examined in 1970 and followed up for 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the Zutphen study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A cohort of 552 men aged 50 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Mean nutrient and food intake was calculated from cross-check dietary histories taken in 1960, 1965, and 1970.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8629875/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8633596|Alcohol|Myocardial infarction",
+      "pmid": "8633596",
+      "pmcid": "",
+      "published_date": "1996-06-01",
+      "title": "Alcohol consumption and myocardial infarction: a case-control study in France and Northern Ireland.",
+      "authors": [
+        "Marques-Vidal P",
+        "Ducimetière P",
+        "Evans A",
+        "Cambou JP",
+        "Arveiler D"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study comparing alcohol consumption in men with incident myocardial infarction versus healthy controls, reporting an adjusted protective association.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1204,
+        "cases": 561,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "France; United Kingdom (Northern Ireland)",
+        "location": "France and Northern Ireland",
+        "ethnicity": "NA",
+        "population": "men with myocardial infarction and healthy controls",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The effect of alcohol consumption was assessed in 561 men with myocardial infarction and 643 healthy controls recruited from France and Northern Ireland between 1988 and 1991 in the ECTIM Study (Enquête Cas-Témoins de I'Infarctus du Myocarde).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, methods; total_n derived from reported group counts 561 + 643 = 1204"
+          },
+          "cases": {
+            "excerpt": "Alcohol consumption and myocardial infarction: a case-control study in France and Northern Ireland. The effect of alcohol consumption was assessed in 561 men with myocardial infarction and 643 healthy controls recruited from France and Northern Ireland between 1988 and 1991 in the ECTIM Study (Enquête Cas-Témoins de I'Infarctus du Myocarde).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "a case-control study in France and Northern Ireland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "recruited from France and Northern Ireland between 1988 and 1991 in the ECTIM Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "France and Northern Ireland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "recruited from France and Northern Ireland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "561 men with myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "In total, patients consumed less wine than did controls, while non-wine-derived alcohol consumption did not differ significantly.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8633596/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

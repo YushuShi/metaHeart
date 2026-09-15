@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T15:32:52.892133-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "3314446|Omega-3 fatty acids|Myocardial infarction",
+    "33148143|Alcohol|Ischemic stroke",
+    "33148143|Alcohol|Stroke",
+    "33148481|Calcium|Stroke",
+    "33148481|Folic acid|Stroke",
+    "33148545|Alcohol|Atrial fibrillation",
+    "33150135|Ultra-processed food intake|Cardiovascular disease",
+    "3315301|Magnesium|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33148481|Calcium|Stroke",
+  "results": [
+    {
+      "context_id": "3314446|Omega-3 fatty acids|Myocardial infarction",
+      "pmid": "3314446",
+      "pmcid": "",
+      "published_date": "1987-10-30",
+      "title": "Effects of polyunsaturated fatty acids on factors related to cardiovascular disease.",
+      "authors": [
+        "Kinsella JE"
+      ],
+      "journal": "The American journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3314446/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review summarizes prior evidence without reporting an original myocardial infarction incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33148143|Alcohol|Ischemic stroke",
+      "pmid": "33148143",
+      "pmcid": "",
+      "published_date": "2021-01-01",
+      "title": "Drinking Patterns and Risk of Ischemic Stroke in Middle-Aged Adults: Do Beneficial Drinking Habits Indeed Exist?",
+      "authors": [
+        "Yang W",
+        "Kang DW",
+        "Ha SY",
+        "Lee SH"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports incident ischemic stroke according to alcohol drinking patterns.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.71,
+        "effect_type": "HR",
+        "ci_lower": 0.59,
+        "ci_upper": 0.85,
+        "p_value": 0.00023595795714337204,
+        "ci_confidence_level": 95,
+        "total_n": 152469,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "population cohort",
+        "timing": "first 7 years from baseline",
+        "continent": null,
+        "country": "Korea",
+        "location": "Korea",
+        "ethnicity": "NA",
+        "population": "middle-aged participants",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 152 469 middle-aged participants (mean age, 50.2 years; 72 285 men [47.4%]) were eligible for the analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Compared with abstainers, those who drank <5 d/wk (drinker groups I and III) had a significantly lower risk of ischemic stroke (group I hazard ratio, 0.71 [95% CI, 0.59-0.85]; group III hazard ratio, 0.80 [95% CI, 0.68-0.93]) during the first 7 years from the baseline, while other drinker groups showed no such differences.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with abstainers, those who drank <5 d/wk (drinker groups I and III) had a significantly lower risk of ischemic stroke (group I hazard ratio, 0.71 [95% CI, 0.59-0.85]; group III hazard ratio, 0.80 [95% CI, 0.68-0.93]) during the first 7 years from the baseline, while other drinker groups showed no such differences.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with abstainers, those who drank <5 d/wk (drinker groups I and III)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "National Health Insurance Service-National Sample Cohort, which is a large-sized, standardized population cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "during the first 7 years from the baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "population cohort in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "drinker group I, ≤30 g/d and <5 d/wk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.09314299024486378,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "33148143|Alcohol|Stroke",
+      "pmid": "33148143",
+      "pmcid": "",
+      "published_date": "2021-01-01",
+      "title": "Drinking Patterns and Risk of Ischemic Stroke in Middle-Aged Adults: Do Beneficial Drinking Habits Indeed Exist?",
+      "authors": [
+        "Yang W",
+        "Kang DW",
+        "Ha SY",
+        "Lee SH"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33148143/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports ischemic stroke specifically rather than the requested overall stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33148481|Calcium|Stroke",
+      "pmid": "33148481",
+      "pmcid": "",
+      "published_date": "2021-04-01",
+      "title": "Interaction of serum calcium and folic acid treatment on first stroke in hypertensive males.",
+      "authors": [
+        "Wu H",
+        "Zhang Y",
+        "Li H",
+        "Li J",
+        "Zhang Y",
+        "Liang M",
+        "Nie J",
+        "Wang B",
+        "Wang X",
+        "Huo Y",
+        "Hou FF",
+        "Xu X",
+        "Qin X"
+      ],
+      "journal": "Clinical nutrition (Edinburgh, Scotland)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human cohort analysis reports first-stroke incidence according to baseline serum calcium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.47,
+        "effect_type": "HR",
+        "ci_lower": 1.72,
+        "ci_upper": 3.55,
+        "p_value": 1.0008787984386688e-06,
+        "ci_confidence_level": 95,
+        "total_n": 19644,
+        "cases": null,
+        "comparison_type": "baseline albumin-corrected serum calcium ≥2.43 mmol/L versus <2.43 mmol/L",
+        "design": "cohort analysis of randomized-trial participants",
+        "timing": "median 4.5 years",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "Chinese",
+        "population": "hypertensive males not receiving folic acid",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We aimed to evaluate the effect of serum calcium on first stroke risk, and on the efficacy of folic acid treatment in prevention of first stroke among hypertensive patients. Our analyses included a total of 19,644 eligible hypertensive adults from the China Stroke Primary Prevention Trial (CSPPT).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "2.3%; adjusted HR, 2.47; 95% CI: 1.72, 3.55). For those with enalapril and folic acid treatment, compared with the enalapril only group, the risk of first stroke was reduced from 6.5% to 3.0% (adjusted HR, 0.49; 95% CI: 0.35, 0.68) in hypertensive males with baseline albumin-corrected serum calcium ≥2.43 mmol/L, whereas there was no significant effect among hypertensive males with baseline albumin-corrected serum calcium <2.43 mmol/L.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "2.3%; adjusted HR, 2.47; 95% CI: 1.72, 3.55).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "baseline albumin-corrected serum calcium ≥2.43 mmol/L (median) (vs. <2.43 mmol/L",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "In the CSPPT, a total of 20,702 hypertensive patients were randomly assigned",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Over a median of 4.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "continent": {
+            "excerpt": "China Stroke Primary Prevention Trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Among Chinese hypertensive males",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, conclusion"
+          },
+          "location": {
+            "excerpt": "China Stroke Primary Prevention Trial (CSPPT)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "among those not receiving folic acid, a significantly higher risk of first stroke was found in hypertensive males",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "baseline albumin-corrected serum calcium ≥2.43 mmol/L",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.18485628266072723,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "33148481|Folic acid|Stroke",
+      "pmid": "33148481",
+      "pmcid": "",
+      "published_date": "2021-04-01",
+      "title": "Interaction of serum calcium and folic acid treatment on first stroke in hypertensive males.",
+      "authors": [
+        "Wu H",
+        "Zhang Y",
+        "Li H",
+        "Li J",
+        "Zhang Y",
+        "Liang M",
+        "Nie J",
+        "Wang B",
+        "Wang X",
+        "Huo Y",
+        "Hou FF",
+        "Xu X",
+        "Qin X"
+      ],
+      "journal": "Clinical nutrition (Edinburgh, Scotland)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+      "exposure": "Folic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports first-stroke incidence for folic acid added to otherwise common enalapril treatment.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.49,
+        "effect_type": "HR",
+        "ci_lower": 0.35,
+        "ci_upper": 0.68,
+        "p_value": 2.5508479369735046e-05,
+        "ci_confidence_level": 95,
+        "total_n": 19644,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "double-blind randomized controlled trial",
+        "timing": "daily treatment over a median of 4.5 years",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "Chinese",
+        "population": "hypertensive males with baseline albumin-corrected serum calcium ≥2.43 mmol/L",
+        "gender": "male",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We aimed to evaluate the effect of serum calcium on first stroke risk, and on the efficacy of folic acid treatment in prevention of first stroke among hypertensive patients. Our analyses included a total of 19,644 eligible hypertensive adults from the China Stroke Primary Prevention Trial (CSPPT).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "For those with enalapril and folic acid treatment, compared with the enalapril only group, the risk of first stroke was reduced from 6.5% to 3.0% (adjusted HR, 0.49; 95% CI: 0.35, 0.68) in hypertensive males with baseline albumin-corrected serum calcium ≥2.43 mmol/L, whereas there was no significant effect among hypertensive males with baseline albumin-corrected serum calcium <2.43 mmol/L.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "For those with enalapril and folic acid treatment, compared with the enalapril only group, the risk of first stroke was reduced from 6.5% to 3.0% (adjusted HR, 0.49; 95% CI: 0.35, 0.68) in hypertensive males with baseline albumin-corrected serum calcium ≥2.43 mmol/L, whereas there was no significant effect among hypertensive males with baseline albumin-corrected serum calcium <2.43 mmol/L.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "compared with the enalapril only group, the risk of first stroke was reduced from 6.5% to 3.0%",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "randomly assigned to a double-blind, daily treatment with either 10 mg enalapril and 0.8 mg folic acid or 10 mg enalapril alone",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Over a median of 4.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "continent": {
+            "excerpt": "China Stroke Primary Prevention Trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Among Chinese hypertensive males",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, conclusion"
+          },
+          "location": {
+            "excerpt": "China Stroke Primary Prevention Trial (CSPPT)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "in hypertensive males with baseline albumin-corrected serum calcium ≥2.43 mmol/L",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "daily treatment with either 10 mg enalapril and 0.8 mg folic acid or 10 mg enalapril alone",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33148481/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.16943159387761714,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 46.2,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "33148545|Alcohol|Atrial fibrillation",
+      "pmid": "33148545",
+      "pmcid": "",
+      "published_date": "2021-06-01",
+      "title": "Trends of global burden of atrial fibrillation/flutter from Global Burden of Disease Study 2017.",
+      "authors": [
+        "Wang L",
+        "Ze F",
+        "Li J",
+        "Mi L",
+        "Han B",
+        "Niu H",
+        "Zhao N"
+      ],
+      "journal": "Heart (British Cardiac Society)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33148545/",
+      "exposure": "Alcohol",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Alcohol is analyzed only as a contributor to atrial-fibrillation disability burden rather than incident atrial fibrillation.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33150135|Ultra-processed food intake|Cardiovascular disease",
+      "pmid": "33150135",
+      "pmcid": "PMC7566527",
+      "published_date": "2020-10-16",
+      "title": "World Heart Federation Policy Brief: Front-Of-Pack Labelling: Unhealthy Changes in the Global Food System.",
+      "authors": [
+        "Champagne B",
+        "Arora M",
+        "ElSayed A",
+        "Løgstrup S",
+        "Naidoo P",
+        "Shilton T",
+        "Vaca McGhie D",
+        "Armstrong-Walenczak K",
+        "Berteletti F",
+        "Ganesan S",
+        "Popkin B"
+      ],
+      "journal": "Global heart",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33150135/",
+      "exposure": "Ultra-processed food intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This policy brief provides recommendations and does not report an original cardiovascular disease incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3315301|Magnesium|Coronary heart disease",
+      "pmid": "3315301",
+      "pmcid": "",
+      "published_date": "1987-11-01",
+      "title": "Assessment of magnesium status.",
+      "authors": [
+        "Elin RJ"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3315301/",
+      "exposure": "Magnesium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative assessment summarizes magnesium status and disease links without an original coronary heart disease incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

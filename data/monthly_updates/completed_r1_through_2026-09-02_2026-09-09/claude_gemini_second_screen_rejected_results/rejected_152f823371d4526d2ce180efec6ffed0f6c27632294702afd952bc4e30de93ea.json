@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T06:44:20.057827-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "26864369|Eggs|Coronary heart disease",
+    "26864634|Alcohol|Ischemic stroke",
+    "26864634|Alcohol|Stroke",
+    "26866594|Taurine|Stroke",
+    "26869384|DASH diet|Hemorrhagic stroke",
+    "26869384|DASH diet|Ischemic stroke",
+    "26869384|DASH diet|Stroke",
+    "26869384|Dairy|Hemorrhagic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 26866594|Taurine|Stroke",
+  "results": [
+    {
+      "context_id": "26864369|Eggs|Coronary heart disease",
+      "pmid": "26864369",
+      "pmcid": "",
+      "published_date": "2016-03-01",
+      "title": "Associations of egg and cholesterol intakes with carotid intima-media thickness and risk of incident coronary artery disease according to apolipoprotein E phenotype in men: the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "authors": [
+        "Virtanen JK",
+        "Mursu J",
+        "Virtanen HE",
+        "Fogelholm M",
+        "Salonen JT",
+        "Koskinen TT",
+        "Voutilainen S",
+        "Tuomainen TP"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+      "exposure": "Eggs",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective population-based cohort of Finnish men assessing egg intake and incident coronary artery disease; abstract reports an overall null association for egg intake and CAD risk, with only genotype-stratified numerical estimates given.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1032,
+        "cases": 230,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "average follow-up of 20.8 y",
+        "continent": "Europe",
+        "country": "Finland",
+        "location": "eastern Finland",
+        "ethnicity": "NA",
+        "population": "middle-aged and older men aged 42-60 y at baseline",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 1032 men aged 42-60 y in 1984-1989 at the baseline examinations of the prospective, population-based Kuopio Ischaemic Heart Disease Risk Factor Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract methods"
+          },
+          "cases": {
+            "excerpt": "During the average follow-up of 20.8 y, 230 CAD events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "the prospective, population-based Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "During the average follow-up of 20.8 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract results"
+          },
+          "continent": {
+            "excerpt": "middle-aged and older men from eastern Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "men from eastern Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract background"
+          },
+          "gender": {
+            "excerpt": "the risk of incident CAD in middle-aged and older men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract background"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary intakes were assessed with 4-d food records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26864369/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "26864634|Alcohol|Ischemic stroke",
+      "pmid": "26864634",
+      "pmcid": "PMC4754089",
+      "published_date": "2016-02-11",
+      "title": "Risk Factors for Silent Lacunar Infarction in Patients with Transient Ischemic Attack.",
+      "authors": [
+        "Li Y",
+        "Liu N",
+        "Huang Y",
+        "Wei W",
+        "Chen F",
+        "Zhang W"
+      ],
+      "journal": "Medical science monitor : international medical journal of experimental and clinical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26864634/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Retrospective cross-sectional comparison of prevalent silent lacunar infarction in patients already presenting with transient ischemic attack, not incidence of ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26864634|Alcohol|Stroke",
+      "pmid": "26864634",
+      "pmcid": "PMC4754089",
+      "published_date": "2016-02-11",
+      "title": "Risk Factors for Silent Lacunar Infarction in Patients with Transient Ischemic Attack.",
+      "authors": [
+        "Li Y",
+        "Liu N",
+        "Huang Y",
+        "Wei W",
+        "Chen F",
+        "Zhang W"
+      ],
+      "journal": "Medical science monitor : international medical journal of experimental and clinical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26864634/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study assesses prevalence of silent lacunar infarction already present in transient ischemic attack patients rather than incident stroke, and alcohol was not an independent predictor estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26866594|Taurine|Stroke",
+      "pmid": "26866594",
+      "pmcid": "PMC4750934",
+      "published_date": "2016",
+      "title": "Serum Taurine and Stroke Risk in Women: A Prospective, Nested Case-Control Study.",
+      "authors": [
+        "Wu F",
+        "Koenig KL",
+        "Zeleniuch-Jacquotte A",
+        "Jonas S",
+        "Afanasyeva Y",
+        "Wójcik OP",
+        "Costa M",
+        "Chen Y"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+      "exposure": "Taurine",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective nested case-control study of pre-diagnostic serum taurine and incident stroke risk in women, with an overall adjusted odds ratio reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.03,
+        "effect_type": "OR",
+        "ci_lower": 0.69,
+        "ci_upper": 1.54,
+        "p_value": 0.8852461859181007,
+        "ci_confidence_level": 95,
+        "total_n": 720,
+        "cases": 241,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control",
+        "timing": "prospective, pre-diagnostic serum samples",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "women enrolled in a cohort since 1985",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a prospective case-control study nested in the New York University Women's Health Study, a cohort study involving 14,274 women enrolled since 1985. Taurine was measured in pre-diagnostic serum samples of 241 stroke cases and 479 matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract methods; total_n derived from reported group counts 241 + 479 = 720"
+          },
+          "cases": {
+            "excerpt": "Taurine was measured in pre-diagnostic serum samples of 241 stroke cases and 479 matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract methods"
+          },
+          "effect_size": {
+            "excerpt": "The adjusted ORs for stroke were 1.0 (reference), 0.87 (95% CI, 0.59-1.28), and 1.03 (95% CI, 0.69-1.54) in increasing tertiles of taurine (64.3-126.6, 126.7-152.9, and 153.0-308.5 nmol/mL, respectively). A significant inverse association between serum taurine and stroke risk was observed among never smokers, with an adjusted OR of 0.66 (95% CI, 0.37-1.18) and 0.50 (95% CI, 0.26-0.94) for the second and third tertile, respectively (p for trend = 0.01), but not among past or current smokers (p for interaction < 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "The adjusted ORs for stroke were 1.0 (reference), 0.87 (95% CI, 0.59-1.28), and 1.03 (95% CI, 0.69-1.54) in increasing tertiles of taurine (64.3-126.6, 126.7-152.9, and 153.0-308.5 nmol/mL, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "in increasing tertiles of taurine (64.3-126.6, 126.7-152.9, and 153.0-308.5 nmol/mL, respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "We conducted a prospective case-control study nested in the New York University Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "Taurine was measured in pre-diagnostic serum samples",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "nested in the New York University Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Serum Taurine and Stroke Risk in Women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "Taurine was measured in pre-diagnostic serum samples",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26866594/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.20481144147267955,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "26869384|DASH diet|Hemorrhagic stroke",
+      "pmid": "26869384",
+      "pmcid": "",
+      "published_date": "2016-04-01",
+      "title": "Dietary Approaches to Stop Hypertension Diet and Incidence of Stroke: Results From 2 Prospective Cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Wallin A",
+        "Wolk A"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+      "exposure": "DASH diet",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only separate intracerebral hemorrhage and subarachnoid hemorrhage results are reported; no combined hemorrhagic stroke incidence estimate is given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26869384|DASH diet|Ischemic stroke",
+      "pmid": "26869384",
+      "pmcid": "",
+      "published_date": "2016-04-01",
+      "title": "Dietary Approaches to Stop Hypertension Diet and Incidence of Stroke: Results From 2 Prospective Cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Wallin A",
+        "Wolk A"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+      "exposure": "DASH diet",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Two large prospective Swedish cohorts report a DASH diet score association with incident ischemic stroke with a relative risk and confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.86,
+        "effect_type": "RR",
+        "ci_lower": 0.78,
+        "ci_upper": 0.94,
+        "p_value": 0.001531789847066715,
+        "ci_confidence_level": 95,
+        "total_n": 74404,
+        "cases": 3896,
+        "comparison_type": "higher_vs_lower",
+        "design": "prospective cohort",
+        "timing": "mean 11.9 years of follow-up",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "men and women aged 45-83 years without stroke at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study population comprised 74 404 men and women (45-83 years of age), without stroke at baseline, from the Cohort of Swedish Men and the Swedish Mammography Cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract methods"
+          },
+          "cases": {
+            "excerpt": "During 882 727 person-years (mean, 11.9 years) of follow-up, 3896 ischemic strokes, 560 intracerebral hemorrhages, and 176 subarachnoid hemorrhages were ascertained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract results"
+          },
+          "effect_size": {
+            "excerpt": "The modified DASH diet score was statistically significantly inversely associated with the risk of ischemic stroke (P for trend=0.002), with a multivariable relative risk of 0.86 (95% confidence interval, 0.78-0.94) for the highest versus the lowest quartile of the score.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "The modified DASH diet score was statistically significantly inversely associated with the risk of ischemic stroke (P for trend=0.002), with a multivariable relative risk of 0.86 (95% confidence interval, 0.78-0.94) for the highest versus the lowest quartile of the score.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the highest versus the lowest quartile of the score",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "from the Cohort of Swedish Men and the Swedish Mammography Cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "During 882 727 person-years (mean, 11.9 years) of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract results"
+          },
+          "continent": {
+            "excerpt": "Stroke cases were identified through linkage to the Swedish National Patient and Cause of Death Registers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "74 404 men and women (45-83 years of age)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.047599332705136006,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.9,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "26869384|DASH diet|Stroke",
+      "pmid": "26869384",
+      "pmcid": "",
+      "published_date": "2016-04-01",
+      "title": "Dietary Approaches to Stop Hypertension Diet and Incidence of Stroke: Results From 2 Prospective Cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Wallin A",
+        "Wolk A"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+      "exposure": "DASH diet",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for stroke subtypes (ischemic stroke, intracerebral hemorrhage, subarachnoid hemorrhage) without a total stroke incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26869384|Dairy|Hemorrhagic stroke",
+      "pmid": "26869384",
+      "pmcid": "",
+      "published_date": "2016-04-01",
+      "title": "Dietary Approaches to Stop Hypertension Diet and Incidence of Stroke: Results From 2 Prospective Cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Wallin A",
+        "Wolk A"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26869384/",
+      "exposure": "Dairy",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Low-fat dairy is only one component of the composite DASH diet score, and no dairy-specific estimate for hemorrhagic stroke is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

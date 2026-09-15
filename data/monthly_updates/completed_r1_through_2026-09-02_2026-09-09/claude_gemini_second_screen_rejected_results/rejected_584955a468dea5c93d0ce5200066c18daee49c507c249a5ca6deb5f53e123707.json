@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:29:43.511036-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "8123654|Docosahexaenoic acid|Peripheral artery disease",
+    "8123654|Docosapentaenoic acid (omega-3)|Cardiovascular disease",
+    "8123654|Docosapentaenoic acid (omega-3)|Peripheral artery disease",
+    "8123654|Eicosapentaenoic acid|Cardiovascular disease",
+    "8123654|Eicosapentaenoic acid|Peripheral artery disease",
+    "8123654|Vitamin C|Cardiovascular disease",
+    "8123654|Vitamin C|Peripheral artery disease",
+    "8124837|Iron|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8123654|Docosahexaenoic acid|Peripheral artery disease",
+  "results": [
+    {
+      "context_id": "8123654|Docosahexaenoic acid|Peripheral artery disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study reporting plasma docosahexaenoic acid levels in peripheral arterial disease cases versus matched controls with a significance test for the case-control difference.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.01,
+        "ci_confidence_level": null,
+        "total_n": 235,
+        "cases": 113,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women aged 55 to 74 years from the general population (Edinburgh Artery Study)",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods; total_n derived from reported group counts 113 + 122 = 235"
+          },
+          "cases": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Arachidonic acid, eicosapentaenoic acid, docosahexaenoic acid, and docosapentaenoic acid (DPA/n-3) were significantly lower in the cases than controls (P < .01)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A population-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the Edinburgh Artery Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A random sample of 1592 men and women aged 55 to 74 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.01",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8123654|Docosapentaenoic acid (omega-3)|Cardiovascular disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Docosapentaenoic acid (omega-3)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The only endpoint is peripheral arterial disease, not a composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8123654|Docosapentaenoic acid (omega-3)|Peripheral artery disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Docosapentaenoic acid (omega-3)",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for peripheral arterial disease in relation to plasma docosapentaenoic acid (n-3).",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.19,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.01,
+        "ci_confidence_level": null,
+        "total_n": 235,
+        "cases": 113,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women aged 55 to 74 years from the general population (Edinburgh Artery Study)",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods; total_n derived from reported group counts 113 + 122 = 235"
+          },
+          "cases": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "By logistic regression adjustment for smoking and vitamin C intake, only DPA/n-3 (odds ratio, 0.19; P < .01) and arachidonic acid (odds ratio, 0.44; P < .05) remained significantly related to disease; only DPA/n-3 reduced the risk associated with smoking.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "only DPA/n-3 (odds ratio, 0.19; P < .01)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A population-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the Edinburgh Artery Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A random sample of 1592 men and women aged 55 to 74 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.01",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8123654|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study endpoint is peripheral arterial disease only, with no composite cardiovascular disease incidence result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8123654|Eicosapentaenoic acid|Peripheral artery disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study comparing plasma eicosapentaenoic acid between peripheral arterial disease cases and matched controls with a reported significance level.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.01,
+        "ci_confidence_level": null,
+        "total_n": 235,
+        "cases": 113,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women aged 55 to 74 years from the general population (Edinburgh Artery Study)",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods; total_n derived from reported group counts 113 + 122 = 235"
+          },
+          "cases": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Arachidonic acid, eicosapentaenoic acid, docosahexaenoic acid, and docosapentaenoic acid (DPA/n-3) were significantly lower in the cases than controls (P < .01)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A population-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the Edinburgh Artery Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A random sample of 1592 men and women aged 55 to 74 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.01",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "8123654|Vitamin C|Cardiovascular disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Vitamin C",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only peripheral arterial disease was assessed; no composite cardiovascular disease incidence endpoint is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8123654|Vitamin C|Peripheral artery disease",
+      "pmid": "8123654",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Plasma essential fatty acids, cigarette smoking, and dietary antioxidants in peripheral arterial disease. A population-based case-control study.",
+      "authors": [
+        "Leng GC",
+        "Horrobin DF",
+        "Fowkes FG",
+        "Smith FB",
+        "Lowe GD",
+        "Donnan PT",
+        "Ells K"
+      ],
+      "journal": "Arteriosclerosis and thrombosis : a journal of vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+      "exposure": "Vitamin C",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting lower dietary vitamin C intake in peripheral arterial disease cases than in matched controls with a significance level.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 235,
+        "cases": 113,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women aged 55 to 74 years from the general population (Edinburgh Artery Study)",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods; total_n derived from reported group counts 113 + 122 = 235"
+          },
+          "cases": {
+            "excerpt": "In 113 case and 122 control subjects, fatty acid levels were measured in three plasma fractions (triglyceride, cholesteryl ester, and phospholipid), and smoking habits and dietary antioxidant intake were determined by questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "the case subjects had lower vitamin C intake (64.8 mg versus 71.1 mg; P < .05)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A population-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the Edinburgh Artery Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A random sample of 1592 men and women aged 55 to 74 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "smoking habits and dietary antioxidant intake were determined by questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8123654/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "8124837|Iron|Cardiovascular disease",
+      "pmid": "8124837",
+      "pmcid": "",
+      "published_date": "1994-03-01",
+      "title": "Dietary iron intake and risk of coronary disease among men.",
+      "authors": [
+        "Ascherio A",
+        "Willett WC",
+        "Rimm EB",
+        "Giovannucci EL",
+        "Stampfer MJ"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8124837/",
+      "exposure": "Iron",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are for incident coronary heart disease and myocardial infarction, not a composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

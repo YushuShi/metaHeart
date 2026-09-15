@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:53:41.437103-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "16459141|Alcohol|Coronary heart disease",
+    "16461469|Alcohol|Cardiovascular disease",
+    "16461469|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 16459141|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "16459141|Alcohol|Coronary heart disease",
+      "pmid": "16459141",
+      "pmcid": "",
+      "published_date": "2006-05-01",
+      "title": "Combined effects of apoE-CI-CII cluster and LDL-R gene polymorphisms on chromosome 19 and coronary artery disease risk.",
+      "authors": [
+        "Wang C",
+        "Zhou X",
+        "Ye S",
+        "Han D",
+        "Tan X",
+        "Zheng F",
+        "Shi Q"
+      ],
+      "journal": "International journal of hygiene and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16459141/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports a population-wide association between alcohol drinking and coronary artery disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 568,
+        "cases": 203,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "Chinese Han",
+        "population": "Chinese Han patients with coronary artery disease and controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A questionnaire survey of the behaviors of smoking and drinking, dietary patterns and anamnesis was conducted among 203 patients of CAD, aged 65.0 +/- 11.1 years, and 365 controls, aged 63.6 +/- 12.0 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16459141/",
+            "location": "Methods; total_n derived from reported group counts 203 + 365 = 568"
+          },
+          "cases": {
+            "excerpt": "A questionnaire survey of the behaviors of smoking and drinking, dietary patterns and anamnesis was conducted among 203 patients of CAD, aged 65.0 +/- 11.1 years, and 365 controls, aged 63.6 +/- 12.0 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16459141/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "203 patients of CAD, aged 65.0 +/- 11.1 years, and 365 controls, aged 63.6 +/- 12.0 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16459141/",
+            "location": "Methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "Chinese Han population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16459141/",
+            "location": "Objective"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A questionnaire survey of the behaviors of smoking and drinking, dietary patterns and anamnesis was conducted",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16459141/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "16461469|Alcohol|Cardiovascular disease",
+      "pmid": "16461469",
+      "pmcid": "PMC2596698",
+      "published_date": "2006-02-01",
+      "title": "Ageing and the brain.",
+      "authors": [
+        "Peters R"
+      ],
+      "journal": "Postgraduate medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16461469/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative overview of brain ageing rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16461469|Alcohol|Stroke",
+      "pmid": "16461469",
+      "pmcid": "PMC2596698",
+      "published_date": "2006-02-01",
+      "title": "Ageing and the brain.",
+      "authors": [
+        "Peters R"
+      ],
+      "journal": "Postgraduate medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16461469/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative overview of brain ageing rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

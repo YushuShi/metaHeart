@@ -1,0 +1,817 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T04:50:04.965088-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "23961079|L-arginine|Coronary heart disease",
+    "23961079|Nitric oxide|Coronary heart disease",
+    "23961286|Dietary protein intake|Stroke",
+    "23961286|Plant protein intake|Stroke",
+    "23961287|Calcium|Stroke",
+    "23961287|Iron|Stroke",
+    "23961288|Dairy|Stroke",
+    "23961288|Monounsaturated fat (MUFA)|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 23961286|Dietary protein intake|Stroke",
+  "results": [
+    {
+      "context_id": "23961079|L-arginine|Coronary heart disease",
+      "pmid": "23961079",
+      "pmcid": "PMC3730736",
+      "published_date": "2010-07-01",
+      "title": "Correlation and Identification of Variable number of Tandem repeats of eNOS Gene in Coronary artery disease (CAD).",
+      "authors": [
+        "Syed R",
+        "Biyabani MU",
+        "Prasad S",
+        "Deeba F",
+        "Jamil K"
+      ],
+      "journal": "Saudi journal of biological sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961079/",
+      "exposure": "L-arginine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "L-arginine is mentioned only as background biochemistry for nitric oxide synthesis; the study examines an eNOS gene polymorphism, not L-arginine exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23961079|Nitric oxide|Coronary heart disease",
+      "pmid": "23961079",
+      "pmcid": "PMC3730736",
+      "published_date": "2010-07-01",
+      "title": "Correlation and Identification of Variable number of Tandem repeats of eNOS Gene in Coronary artery disease (CAD).",
+      "authors": [
+        "Syed R",
+        "Biyabani MU",
+        "Prasad S",
+        "Deeba F",
+        "Jamil K"
+      ],
+      "journal": "Saudi journal of biological sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961079/",
+      "exposure": "Nitric oxide",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Nitric oxide appears only as mechanistic background; the analysed exposure is an eNOS gene VNTR polymorphism with no nitric oxide measurement.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23961286|Dietary protein intake|Stroke",
+      "pmid": "23961286",
+      "pmcid": "PMC3743320",
+      "published_date": "2013-03-01",
+      "title": "Protein consumptions in stroke patients.",
+      "authors": [
+        "Maghsoudi Z",
+        "Ghiasvand R",
+        "Askari G",
+        "Darvishi L",
+        "Ghasemi S",
+        "Hariri M",
+        "Hajishafiei M",
+        "Khorvash F",
+        "Iraj B"
+      ],
+      "journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study comparing usual dietary protein intake assessed by FFQ between stroke cases and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 129,
+        "cases": 69,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Hospital stroke patients and controls",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract; total_n derived from reported group counts 69 + 60 = 129"
+          },
+          "cases": {
+            "excerpt": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The percent of total of daily protein intake were lower in patients with stroke in both sexes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "This hospital-based case-control study was performed in a University hospital.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "69 cases (46 men and 23 women) and 60 controls (30 men and 30 women)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "collected with a food frequency questionnaire (FFQ)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "No",
+          "q7": "No",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 10.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "23961286|Plant protein intake|Stroke",
+      "pmid": "23961286",
+      "pmcid": "PMC3743320",
+      "published_date": "2013-03-01",
+      "title": "Protein consumptions in stroke patients.",
+      "authors": [
+        "Maghsoudi Z",
+        "Ghiasvand R",
+        "Askari G",
+        "Darvishi L",
+        "Ghasemi S",
+        "Hariri M",
+        "Hajishafiei M",
+        "Khorvash F",
+        "Iraj B"
+      ],
+      "journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+      "exposure": "Plant protein intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study explicitly compared vegetable (plant) protein consumption between stroke cases and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 129,
+        "cases": 69,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Hospital stroke patients and controls",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract; total_n derived from reported group counts 69 + 60 = 129"
+          },
+          "cases": {
+            "excerpt": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The mean consumption of red and white meat and vegetable and processed proteins consumption were compared between two groups.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "This hospital-based case-control study was performed in a University hospital.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "69 cases (46 men and 23 women) and 60 controls (30 men and 30 women)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "collected with a food frequency questionnaire (FFQ)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "No",
+          "q7": "No",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 10.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "23961287|Calcium|Stroke",
+      "pmid": "23961287",
+      "pmcid": "PMC3743321",
+      "published_date": "2013-03-01",
+      "title": "Dietary intake of minerals in the patients with stroke.",
+      "authors": [
+        "Ghasemi S",
+        "Darvishi L",
+        "Maghsoudi Z",
+        "Hariri M",
+        "Hajishafiei M",
+        "Askari G",
+        "Ghiasvand R",
+        "Khorvash F",
+        "Iraj B"
+      ],
+      "journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of dietary calcium intake and stroke risk with a calcium-specific non-significant result.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Iran",
+        "ethnicity": "Iranian",
+        "population": "Stroke patients and healthy controls",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "calcium was not significant associated with risk of stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "sodium, calcium and iron intake and stroke in Iranian patient and control population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "ethnicity": {
+            "excerpt": "in Iranian patient and control population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "location": {
+            "excerpt": "stroke in Iranian patient and control population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "46 stroke men (aged 56 ± 18 years) and stroke women (aged 52 ± 7 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "we investigated the sodium, calcium and iron intake inthe patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": ">0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "23961287|Iron|Stroke",
+      "pmid": "23961287",
+      "pmcid": "PMC3743321",
+      "published_date": "2013-03-01",
+      "title": "Dietary intake of minerals in the patients with stroke.",
+      "authors": [
+        "Ghasemi S",
+        "Darvishi L",
+        "Maghsoudi Z",
+        "Hariri M",
+        "Hajishafiei M",
+        "Askari G",
+        "Ghiasvand R",
+        "Khorvash F",
+        "Iraj B"
+      ],
+      "journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+      "exposure": "Iron",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting a significant association between dietary iron intake and stroke in men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Iran",
+        "ethnicity": "Iranian",
+        "population": "Stroke patients and healthy controls",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "We saw a significant association between iron intakes in men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "stroke in Iranian patient and control population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "ethnicity": {
+            "excerpt": "in Iranian patient and control population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "location": {
+            "excerpt": "stroke in Iranian patient and control population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "significant association between iron intakes in men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "we investigated the sodium, calcium and iron intake inthe patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961287/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "23961288|Dairy|Stroke",
+      "pmid": "23961288",
+      "pmcid": "PMC3743322",
+      "published_date": "2013-03-01",
+      "title": "Comparison of fat intake between patients with stroke and normal population.",
+      "authors": [
+        "Darvishi L",
+        "Hariri M",
+        "Hajishafiei M",
+        "Ghasemi S",
+        "Maghsoudi Z",
+        "Askari G",
+        "Ghiasvand R",
+        "Khorvash F",
+        "Iraj B"
+      ],
+      "journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+      "exposure": "Dairy",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Dairy intake as an exposure is not assessed; only butter and cream appear within a list of fat items with no dairy-specific result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23961288|Monounsaturated fat (MUFA)|Stroke",
+      "pmid": "23961288",
+      "pmcid": "PMC3743322",
+      "published_date": "2013-03-01",
+      "title": "Comparison of fat intake between patients with stroke and normal population.",
+      "authors": [
+        "Darvishi L",
+        "Hariri M",
+        "Hajishafiei M",
+        "Ghasemi S",
+        "Maghsoudi Z",
+        "Askari G",
+        "Ghiasvand R",
+        "Khorvash F",
+        "Iraj B"
+      ],
+      "journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study comparing FFQ-assessed monounsaturated fatty acid intake between stroke patients and controls with sex-specific p-values.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.03,
+        "ci_confidence_level": null,
+        "total_n": 129,
+        "cases": 69,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "April 2009 to May 2010",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Alzzahra hospital, Isfahan, Iran",
+        "ethnicity": "NA",
+        "population": "Hospital stroke patients and controls",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Sixty nine patients with stroke (46 men and 23 women) as cases and 60 subjects (30 men and 30 women) as controls during April 2009 and May 2010 from Alzzahra hospital, Isfahan, Iran were evaluated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract; total_n derived from reported group counts 60 + 69 = 129"
+          },
+          "cases": {
+            "excerpt": "Sixty nine patients with stroke (46 men and 23 women) as cases and 60 subjects (30 men and 30 women) as controls during April 2009 and May 2010 from Alzzahra hospital, Isfahan, Iran were evaluated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "monounsaturated fatty acids (MUFA) both in men and women with stroke were significantly higher than controls (P = 0.04 and P = 0.03 for men and P = 0.05 and P = 0.02 for women, respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "monounsaturated fatty acids (MUFA) both in men and women with stroke were significantly higher than controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "during April 2009 and May 2010 from Alzzahra hospital, Isfahan, Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "from Alzzahra hospital, Isfahan, Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "from Alzzahra hospital, Isfahan, Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "P = 0.04 and P = 0.03 for men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary intakes were collected using a food frequency questionnaire (FFQ)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961288/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "0.03",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "No",
+          "q7": "No",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 10.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

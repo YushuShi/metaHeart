@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:47:02.947602-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15883420|Beta-carotene|Stroke",
+    "15883420|Lutein|Cardiovascular disease",
+    "15883420|Lutein|Myocardial infarction",
+    "15883420|Lutein|Stroke",
+    "15883420|Lycopene|Cardiovascular disease",
+    "15883420|Lycopene|Myocardial infarction",
+    "15883420|Lycopene|Stroke",
+    "15883420|Vitamin A|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15883420|Lycopene|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "15883420|Beta-carotene|Stroke",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Beta-carotene",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract provides no beta-carotene estimate for incident stroke separately from composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15883420|Lutein|Cardiovascular disease",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Lutein",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "The cardiovascular disease result combines lutein with zeaxanthin and provides no lutein-specific estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15883420|Lutein|Myocardial infarction",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Lutein",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract provides no lutein estimate for incident myocardial infarction separately from composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15883420|Lutein|Stroke",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Lutein",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract provides no lutein estimate for incident stroke separately from composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15883420|Lycopene|Cardiovascular disease",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Lycopene",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective nested case-control study reports incident cardiovascular disease risk according to baseline plasma lycopene.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.03,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.98,
+        "ci_confidence_level": null,
+        "total_n": 998,
+        "cases": 499,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective nested case-control",
+        "timing": "mean follow-up of 2.1 y",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "older men in the Physicians' Health Study",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During a mean follow-up of 2.1 y, we identified 499 cases of CVD (confirmed myocardial infarction, stroke, CVD death, or revascularization procedures) and an equal number of men free of CVD and matched for age (x: 69.7 y), follow-up time, and smoking status.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 499 + 499 = 998"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 2.1 y, we identified 499 cases of CVD (confirmed myocardial infarction, stroke, CVD death, or revascularization procedures) and an equal number of men free of CVD and matched for age (x: 69.7 y), follow-up time, and smoking status.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": {
+            "excerpt": "With multivariate adjustment, the RRs of total CVD were 1.00 (reference), 1.08, 0.94, and 1.03 (P for linear trend = 0.98).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, sixth sentence"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "P for linear trend = 0.98",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, sixth sentence"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, fifth sentence"
+          },
+          "design": {
+            "excerpt": "in a prospective, nested, case-control design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 2.1 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Higher plasma lycopene concentrations were not associated with the risk of CVD in this study of older men.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, final sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Baseline blood samples were collected starting in 1996.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence"
+          }
+        },
+        "p_value_reported_as": "P for linear trend = 0.98",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "15883420|Lycopene|Myocardial infarction",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Lycopene",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract provides no lycopene estimate for incident myocardial infarction separately from composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15883420|Lycopene|Stroke",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Lycopene",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract provides no lycopene estimate for incident stroke separately from composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15883420|Vitamin A|Cardiovascular disease",
+      "pmid": "15883420",
+      "pmcid": "",
+      "published_date": "2005-05-01",
+      "title": "Plasma lycopene, other carotenoids, and retinol and the risk of cardiovascular disease in men.",
+      "authors": [
+        "Sesso HD",
+        "Buring JE",
+        "Norkus EP",
+        "Gaziano JM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+      "exposure": "Vitamin A",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective nested case-control study reports incident cardiovascular disease risk in relation to plasma retinol.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 998,
+        "cases": 499,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective nested case-control",
+        "timing": "mean follow-up of 2.1 y",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "older men in the Physicians' Health Study",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During a mean follow-up of 2.1 y, we identified 499 cases of CVD (confirmed myocardial infarction, stroke, CVD death, or revascularization procedures) and an equal number of men free of CVD and matched for age (x: 69.7 y), follow-up time, and smoking status.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 499 + 499 = 998"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 2.1 y, we identified 499 cases of CVD (confirmed myocardial infarction, stroke, CVD death, or revascularization procedures) and an equal number of men free of CVD and matched for age (x: 69.7 y), follow-up time, and smoking status.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "in a prospective, nested, case-control design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 2.1 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Higher plasma lycopene concentrations were not associated with the risk of CVD in this study of older men.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, final sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15883420/",
+            "location": "Abstract, fourth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

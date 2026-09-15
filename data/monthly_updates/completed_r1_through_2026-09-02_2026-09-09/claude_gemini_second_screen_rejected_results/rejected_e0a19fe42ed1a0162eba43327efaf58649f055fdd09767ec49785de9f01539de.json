@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:56:50.102894-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "9050817|Vitamin C|Coronary heart disease",
+    "9051202|Antioxidants|Coronary heart disease",
+    "9051202|Beta-carotene|Coronary heart disease",
+    "9051202|Vitamin C|Coronary heart disease",
+    "9051202|Vitamin E|Coronary heart disease",
+    "9051205|L-arginine|Coronary heart disease",
+    "9054242|Selenium|Myocardial infarction",
+    "9054281|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 9054242|Selenium|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "9050817|Vitamin C|Coronary heart disease",
+      "pmid": "9050817",
+      "pmcid": "",
+      "published_date": "1997",
+      "title": "Endothelial dysfunction: clinical implications.",
+      "authors": [
+        "Drexler H"
+      ],
+      "journal": "Progress in cardiovascular diseases",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9050817/",
+      "exposure": "Vitamin C",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of endothelial dysfunction and its clinical implications, not an original study of vitamin C and coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9051202|Antioxidants|Coronary heart disease",
+      "pmid": "9051202",
+      "pmcid": "",
+      "published_date": "1997-01-03",
+      "title": "The influence of antioxidant nutrients on platelet function in healthy volunteers.",
+      "authors": [
+        "Calzada C",
+        "Bruckdorfer KR",
+        "Rice-Evans CA"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9051202/",
+      "exposure": "Antioxidants",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The trial reports platelet function outcomes in healthy volunteers, with no incident coronary heart disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9051202|Beta-carotene|Coronary heart disease",
+      "pmid": "9051202",
+      "pmcid": "",
+      "published_date": "1997-01-03",
+      "title": "The influence of antioxidant nutrients on platelet function in healthy volunteers.",
+      "authors": [
+        "Calzada C",
+        "Bruckdorfer KR",
+        "Rice-Evans CA"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9051202/",
+      "exposure": "Beta-carotene",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only platelet aggregation and related laboratory measures are reported; incident coronary heart disease is not assessed.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9051202|Vitamin C|Coronary heart disease",
+      "pmid": "9051202",
+      "pmcid": "",
+      "published_date": "1997-01-03",
+      "title": "The influence of antioxidant nutrients on platelet function in healthy volunteers.",
+      "authors": [
+        "Calzada C",
+        "Bruckdorfer KR",
+        "Rice-Evans CA"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9051202/",
+      "exposure": "Vitamin C",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Vitamin C supplementation was evaluated for platelet function, not for incidence of coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9051202|Vitamin E|Coronary heart disease",
+      "pmid": "9051202",
+      "pmcid": "",
+      "published_date": "1997-01-03",
+      "title": "The influence of antioxidant nutrients on platelet function in healthy volunteers.",
+      "authors": [
+        "Calzada C",
+        "Bruckdorfer KR",
+        "Rice-Evans CA"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9051202/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Vitamin E supplementation outcomes are platelet aggregation and secretion measures, not incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9051205|L-arginine|Coronary heart disease",
+      "pmid": "9051205",
+      "pmcid": "",
+      "published_date": "1997-01-03",
+      "title": "The replacement of arginine by cysteine at residue 151 in apolipoprotein A-I produces a phenotype similar to that of apolipoprotein A-IMilano.",
+      "authors": [
+        "Bruckert E",
+        "von Eckardstein A",
+        "Funke H",
+        "Beucler I",
+        "Wiebusch H",
+        "Turpin G",
+        "Assmann G"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9051205/",
+      "exposure": "L-arginine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study concerns an apolipoprotein A-I gene mutation replacing an arginine residue, not L-arginine exposure in participants.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9054242|Selenium|Myocardial infarction",
+      "pmid": "9054242",
+      "pmcid": "",
+      "published_date": "1997-02-15",
+      "title": "Association between toenail selenium and risk of acute myocardial infarction in European men. The EURAMIC Study. European Antioxidant Myocardial Infarction and Breast Cancer.",
+      "authors": [
+        "Kardinaal AF",
+        "Kok FJ",
+        "Kohlmeier L",
+        "Martin-Moreno JM",
+        "Ringstad J",
+        "Gómez-Aracena J",
+        "Mazaev VP",
+        "Thamm M",
+        "Martin BC",
+        "Aro A",
+        "Kark JD",
+        "Delgado-Rodriguez M",
+        "Riemersma RA",
+        "van 't Veer P",
+        "Huttunen JK"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+      "exposure": "Selenium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Multicenter case-control study reporting adjusted odds ratios for first acute myocardial infarction across toenail selenium quintiles.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.63,
+        "effect_type": "OR",
+        "ci_lower": 0.37,
+        "ci_upper": 1.07,
+        "p_value": 0.08809127287377765,
+        "ci_confidence_level": 95,
+        "total_n": 1412,
+        "cases": 683,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": "1991-1992",
+        "continent": "Europe",
+        "country": "Multiple European countries and Israel",
+        "location": "10 centers from Europe and Israel",
+        "ethnicity": "NA",
+        "population": "Men under 70 years with first nonfatal acute myocardial infarction and controls",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Selenium in toenails was assessed for 683 nonfatal male cases with first acute myocardial infarction and 729 controls less than 70 years of age.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract; total_n derived from reported group counts 683 + 729 = 1412"
+          },
+          "cases": {
+            "excerpt": "Selenium in toenails was assessed for 683 nonfatal male cases with first acute myocardial infarction and 729 controls less than 70 years of age.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for age, center, and smoking, the odds ratio for myocardial infarction in the highest quintile of selenium as compared with the lowest was 0.63 (95 percent confidence interval 0.37-1.07, p for trend = 0.08).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for age, center, and smoking, the odds ratio for myocardial infarction in the highest quintile of selenium as compared with the lowest was 0.63 (95 percent confidence interval 0.37-1.07, p for trend = 0.08).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "in the highest quintile of selenium as compared with the lowest",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "was examined in a multicenter case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "in 10 centers from Europe and Israel in 1991-1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "10 centers from Europe and Israel",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in 10 centers from Europe and Israel in 1991-1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "683 nonfatal male cases with first acute myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Selenium in toenails was assessed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054242/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2709006211833228,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "9054281|Alcohol|Myocardial infarction",
+      "pmid": "9054281",
+      "pmcid": "",
+      "published_date": "1997-03-01",
+      "title": "Moderate alcohol consumption and risk for angina pectoris or myocardial infarction in U.S. male physicians.",
+      "authors": [
+        "Camargo CA",
+        "Stampfer MJ",
+        "Glynn RJ",
+        "Grodstein F",
+        "Gaziano JM",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Annals of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of healthy male physicians reporting relative risk of incident myocardial infarction by alcohol intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.65,
+        "effect_type": "RR",
+        "ci_lower": 0.52,
+        "ci_upper": 0.81,
+        "p_value": 0.00013893472141846596,
+        "ci_confidence_level": 95,
+        "total_n": 22071,
+        "cases": 690,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "1981-1984 baseline with follow-up through 1994",
+        "continent": "North America",
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Apparently healthy male physicians aged 40 to 84 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "22,071 apparently healthy male physicians who were 40 to 84 years of age between 1981 and 1984.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "Through 1994, 1368 cases of new-onset angina and 690 cases of myocardial infarction had been documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Compared with men who consumed less than one drink per week, those who consumed one drink per day had relative risks of 0.69 (95% CI, 0.59 to 0.81) for angina and 0.65 (CI, 0.52 to 0.81) for myocardial infarction. These associations were seen when either nondrinkers or occasional drinkers were used as the reference group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with men who consumed less than one drink per week, those who consumed one drink per day had relative risks of 0.69 (95% CI, 0.59 to 0.81) for angina and 0.65 (CI, 0.52 to 0.81) for myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with men who consumed less than one drink per week, those who consumed one drink per day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "Prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "United States.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "22,071 apparently healthy male physicians",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Responses to annual questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9054281/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11306468883789689,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    }
+  ]
+}

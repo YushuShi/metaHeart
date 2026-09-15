@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T09:45:30.737557-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "31091295|Alcohol|Coronary heart disease",
+    "31091649|Fish oil|Cardiovascular disease",
+    "31091649|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "31091649|Vegetable and seed oil intake|Cardiovascular disease",
+    "31091691|Eicosapentaenoic acid|Cardiovascular disease",
+    "31091691|Fish oil|Cardiovascular disease",
+    "31092011|Gamma-linolenic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31091295|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "31091295|Alcohol|Coronary heart disease",
+      "pmid": "31091295",
+      "pmcid": "PMC6519900",
+      "published_date": "2019",
+      "title": "Effects of lifestyle-related factors on ischemic heart disease according to body mass index and fasting blood glucose levels in Korean adults.",
+      "authors": [
+        "Shin J",
+        "Ham D",
+        "Shin S",
+        "Choi SK",
+        "Paik HY",
+        "Joung H"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Korean cohort of adults free of circulatory disease at baseline reporting incident ischemic heart disease in relation to baseline alcohol consumption frequency, an in-scope coronary endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 209598,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Baseline examination 2003-2006 with follow-up until December 2015",
+        "continent": "Asia",
+        "country": "Republic of Korea",
+        "location": "NA",
+        "ethnicity": "Korean",
+        "population": "Adults aged >=20 years without preexisting type 2 diabetes or circulatory diseases",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 119,929 men and 89,669 women (from National Sample Cohort version 2.0, National Health Insurance Service) aged ≥20 years who were examined during 2003-2006 and had no preexisting type 2 diabetes or circulatory diseases were followed until December 2015 to confirm IHD incident cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, methods; total_n derived from reported group counts 119929 + 89669 = 209598"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Associations between these factors and IHD were examined using Cox proportional hazards regression models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "examined during 2003-2006 and had no preexisting type 2 diabetes or circulatory diseases were followed until December 2015 to confirm IHD incident cases",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "among Korean adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": {
+            "excerpt": "Korean adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, title/objective"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "A total of 119,929 men and 89,669 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Data on lifestyle-related factors (BMI, FBG, diet, smoking, alcohol consumption, and physical activity) were collected at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31091295/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31091649|Fish oil|Cardiovascular disease",
+      "pmid": "31091649",
+      "pmcid": "PMC6566834",
+      "published_date": "2019-05-14",
+      "title": "Polyunsaturated Fatty Acids and Glycemic Control in Type 2 Diabetes.",
+      "authors": [
+        "Telle-Hansen VH",
+        "Gaundal L",
+        "Myhrstad MCW"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31091649/",
+      "exposure": "Fish oil",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarizing randomized intervention studies, not an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31091649|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "31091649",
+      "pmcid": "PMC6566834",
+      "published_date": "2019-05-14",
+      "title": "Polyunsaturated Fatty Acids and Glycemic Control in Type 2 Diabetes.",
+      "authors": [
+        "Telle-Hansen VH",
+        "Gaundal L",
+        "Myhrstad MCW"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31091649/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of PUFA intervention trials on glycemic control, with no original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31091649|Vegetable and seed oil intake|Cardiovascular disease",
+      "pmid": "31091649",
+      "pmcid": "PMC6566834",
+      "published_date": "2019-05-14",
+      "title": "Polyunsaturated Fatty Acids and Glycemic Control in Type 2 Diabetes.",
+      "authors": [
+        "Telle-Hansen VH",
+        "Gaundal L",
+        "Myhrstad MCW"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31091649/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review article without original cardiovascular disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31091691|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "31091691",
+      "pmcid": "PMC6566425",
+      "published_date": "2019-05-14",
+      "title": "Preventive Effects of the Marine Microalga <i>Phaeodactylum tricornutum</i>, Used as a Food Supplement, on Risk Factors Associated with Metabolic Syndrome in Wistar Rats.",
+      "authors": [
+        "Mayer C",
+        "Côme M",
+        "Ulmann L",
+        "Chini Zittelli G",
+        "Faraloni C",
+        "Nazih H",
+        "Ouguerram K",
+        "Chénais B",
+        "Mimouni V"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31091691/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Experimental study conducted exclusively in male Wistar rats.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31091691|Fish oil|Cardiovascular disease",
+      "pmid": "31091691",
+      "pmcid": "PMC6566425",
+      "published_date": "2019-05-14",
+      "title": "Preventive Effects of the Marine Microalga <i>Phaeodactylum tricornutum</i>, Used as a Food Supplement, on Risk Factors Associated with Metabolic Syndrome in Wistar Rats.",
+      "authors": [
+        "Mayer C",
+        "Côme M",
+        "Ulmann L",
+        "Chini Zittelli G",
+        "Faraloni C",
+        "Nazih H",
+        "Ouguerram K",
+        "Chénais B",
+        "Mimouni V"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31091691/",
+      "exposure": "Fish oil",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Animal (rat) feeding experiment with metabolic risk factor outcomes, not a human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31092011|Gamma-linolenic acid|Coronary heart disease",
+      "pmid": "31092011",
+      "pmcid": "PMC6839698",
+      "published_date": "2019-07-01",
+      "title": "Metabolomic Pattern Predicts Incident Coronary Heart Disease.",
+      "authors": [
+        "Wang Z",
+        "Zhu C",
+        "Nambi V",
+        "Morrison AC",
+        "Folsom AR",
+        "Ballantyne CM",
+        "Boerwinkle E",
+        "Yu B"
+      ],
+      "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+      "exposure": "Gamma-linolenic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective ARIC cohort reporting a hazard ratio for serum gamma-linolenic acid and incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.89,
+        "effect_type": "HR",
+        "ci_lower": 0.81,
+        "ci_upper": 0.97,
+        "p_value": 0.011273177503232869,
+        "ci_confidence_level": 95,
+        "total_n": 3598,
+        "cases": 633,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "30 years of follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "ARIC study (Atherosclerosis Risk in Communities)",
+        "ethnicity": "NA",
+        "population": "Community-based adults in the ARIC cohort with serum metabolomic profiling",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "cases": {
+            "excerpt": "After 30 years of follow-up, we observed 633 incident CHD cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "effect_size": {
+            "excerpt": "Theophylline (hazard ratio [95% CI] =1.16 [1.09-1.25]) and gamma-linolenic acid (hazard ratio [95% CI] =0.89 [0.81-0.97]) showed the greatest positive and negative associations with CHD, respectively. A 1 SD greater standardized metabolite risk score was associated with a 1.37-fold higher risk of CHD (hazard ratio [95% CI] =1.37 [1.27-1.47]).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Theophylline (hazard ratio [95% CI] =1.16 [1.09-1.25]) and gamma-linolenic acid (hazard ratio [95% CI] =0.89 [0.81-0.97]) showed the greatest positive and negative associations with CHD, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "design": {
+            "excerpt": "We applied Cox regression with least absolute shrinkage and selection operator to select metabolites associated with incident CHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "timing": {
+            "excerpt": "After 30 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "continent": {
+            "excerpt": "ARIC study (Atherosclerosis Risk in Communities)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "from the ARIC study (Atherosclerosis Risk in Communities)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Metabolomic profiling (chromatography-mass spectrometry) was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31092011/",
+            "location": "abstract, Approach and Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.04598600414416446,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

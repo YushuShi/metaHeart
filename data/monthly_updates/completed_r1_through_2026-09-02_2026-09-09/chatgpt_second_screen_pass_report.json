@@ -1,0 +1,2599 @@
+{
+  "schema_version": 1,
+  "status": "retry_pass_complete_with_deferred",
+  "updated_at": "2026-09-14T01:47:39.695754-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "total_contexts": 75182,
+  "completed_contexts": 74878,
+  "deferred_contexts": 304,
+  "untouched_contexts": 0,
+  "automatic_retries": false,
+  "retry_policy": "one_retry_then_record_and_proceed",
+  "errors": [
+    {
+      "unit_key": "00df7b63721c13fc8a4e274047e7ddc8ed2d55d71055945119a2c917c63ae530",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAR'",
+      "last_deferred_at": "2026-09-14T01:39:29.188449-04:00",
+      "context_ids": [
+        "35914402|Legumes|Cardiovascular disease",
+        "35914402|Whole-grain intake|Cardiovascular disease",
+        "36061959|Vitamin D|Cardiovascular disease",
+        "36062009|Vitamin D|Stroke",
+        "36062135|Alcohol|Hemorrhagic stroke",
+        "36062135|Alcohol|Ischemic stroke",
+        "36062135|Alcohol|Stroke",
+        "36063434|Calcium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "01cbb1795a05304e88baa8c19ef0bc594df824aa616e243202f6159cf3c27c53",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:46.564334-04:00",
+      "context_ids": [
+        "23029021|Legumes|Stroke"
+      ]
+    },
+    {
+      "unit_key": "01cec7ea45968250ba4adcadf131fef3ebe42370246797c09ceb11c398916170",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:15:19.007305-04:00",
+      "context_ids": [
+        "922586|Vegetable and seed oil intake|Myocardial infarction",
+        "9226460|Calcium|Coronary heart disease",
+        "9229206|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "03426ef7003538fb6ab3208f67a1f65d5bb07a3d77c15c4662888aa82db14b8c",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 35645985|Vitamin K1|Stroke",
+      "last_deferred_at": "2026-09-09T17:10:13.592723-04:00",
+      "context_ids": [
+        "35645985|Vitamin K1|Stroke"
+      ]
+    },
+    {
+      "unit_key": "03cfa26b5f32ca1d75b509c560933722a500a4ac4f3bc358912187831c750784",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:45.035643-04:00",
+      "context_ids": [
+        "32410485|Caffeine|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "041ef393cd545a827a44ab9c9e46bd160936fb40a7ad0cc56881f173ac2f5a64",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:15:23.065429-04:00",
+      "context_ids": [
+        "9723625|Vitamin E|Coronary heart disease",
+        "9723625|Vitamin E|Myocardial infarction",
+        "9725654|Beta-carotene|Coronary heart disease",
+        "9725654|Folic acid|Coronary heart disease",
+        "9725654|Potassium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "05dec29586e4b7dc75b3d67a2ba3457f917f5dea6823b8474093ee98218de6ce",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'relative incidence'",
+      "last_deferred_at": "2026-09-09T21:45:58.446398-04:00",
+      "context_ids": [
+        "9077255|Docosahexaenoic acid|Cardiovascular disease",
+        "9077255|Fish oil|Cardiovascular disease",
+        "9077255|Vegetable and seed oil intake|Cardiovascular disease",
+        "9077369|Alcohol|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "0a6b8736f5d65185304ecd18473d76b9bd7178ef1aa4e532d2448bb5f56d6bc4",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:10.232083-04:00",
+      "context_ids": [
+        "29562428|Potassium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "0c1989db2ec2b0e34034cfe061c478bb75c6b4cdf0a48f0b3777a949462288cb",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta coefficient'",
+      "last_deferred_at": "2026-09-09T15:54:29.486975-04:00",
+      "context_ids": [
+        "33674837|Mediterranean diet|Coronary heart disease",
+        "33675340|Arachidonic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "0cce75c169a763523924335383358b1372b22a393d362602ad9edad08c39e691",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:15.047626-04:00",
+      "context_ids": [
+        "20483002|Alcohol|Ischemic stroke",
+        "20483002|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "0d732d62fb5cbe0f7e1b3331ee30be3758a2301ead59af600ed139c2c30e5dce",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-09T17:14:25.202591-04:00",
+      "context_ids": [
+        "35744826|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "35744826|Red meat|Cardiovascular disease",
+        "35745095|Ultra-processed food intake|Cardiovascular disease",
+        "35745097|Mediterranean diet|Cardiovascular disease",
+        "35745268|Calcium|Cardiovascular disease",
+        "35745268|Calcium|Ischemic stroke",
+        "35745268|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "0f57b03c5d6f78b9f50b22573da9bec112d7f5bb825e386eb757a9ca6fc5c682",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] Current cost: 2000.52344, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:07:29.118601-04:00",
+      "context_ids": [
+        "18175767|Low-glycemic diet|Cardiovascular disease",
+        "18176774|Alcohol|Hemorrhagic stroke",
+        "18179728|Vitamin B7|Stroke",
+        "18179798|Arachidonic acid|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "10c4fe0f590f845acf7a76c03874933dad92dc48be01c96945129d92e167f18e",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAR'",
+      "last_deferred_at": "2026-09-10T23:02:49.707215-04:00",
+      "context_ids": [
+        "17339565|Caffeine|Cardiovascular disease",
+        "17339565|Caffeine|Myocardial infarction",
+        "17339565|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "17339565|Polyunsaturated fat (PUFA)|Myocardial infarction",
+        "17339565|Total dietary fiber intake|Cardiovascular disease",
+        "17339565|Total dietary fiber intake|Myocardial infarction",
+        "17341713|Calorie-restricted diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "10c5059a001e5c0a95b212b882d596b3c4d5b0725a197663a2a911deede12d63",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 22802735|Omega-3 fatty acids|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T05:21:47.305241-04:00",
+      "context_ids": [
+        "22797986|Total dietary fiber intake|Cardiovascular disease",
+        "22799766|Potassium|Cardiovascular disease",
+        "22800875|Vitamin D|Cardiovascular disease",
+        "22802735|Omega-3 fatty acids|Cardiovascular disease",
+        "22802735|Omega-3 fatty acids|Coronary heart disease",
+        "22802735|Omega-6 fatty acids|Cardiovascular disease",
+        "22802735|Omega-6 fatty acids|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "1160b7ca7c141f571978ea09ecf3bd0fae164403c67a2d51395f762533f12806",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38314266|Folic acid|Stroke",
+      "last_deferred_at": "2026-09-14T01:41:27.930146-04:00",
+      "context_ids": [
+        "38279947|Dairy|Coronary heart disease",
+        "38279947|Fermented foods|Cardiovascular disease",
+        "38314266|Folic acid|Stroke",
+        "38526615|Alcohol|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "1207c64de95c4ef055ae051c2ab2b81d92296175c647a3d45eba6642af47d041",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:31.734831-04:00",
+      "context_ids": [
+        "26524201|Western pattern diet|Coronary heart disease",
+        "26526418|Sugar-sweetened beverage intake|Heart failure",
+        "26527408|Creatine|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "1371b5e42cb888900104020b19ab76353d8a4f2eecbb1bde1cb77bd4f522bfe8",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAF'",
+      "last_deferred_at": "2026-09-09T12:37:01.182033-04:00",
+      "context_ids": [
+        "28643029|Alcohol|Cardiovascular disease",
+        "28643029|Alcohol|Stroke",
+        "28645222|Fish oil|Cardiovascular disease",
+        "28645222|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "28645222|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "28645471|Calcium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "13c9396bab198eeccb104d716311a2bde68d797b6cca324cdcaf32f636149c2d",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:32.182600-04:00",
+      "context_ids": [
+        "35914402|Legumes|Cardiovascular disease",
+        "35914402|Whole-grain intake|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "179252c40103fbcbfdb64ae3b44d559a8501bfbce2861d81a8ab11a5556396e7",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:58.607965-04:00",
+      "context_ids": [
+        "37634384|Ceramides|Cardiovascular disease",
+        "37634384|Ceramides|Heart failure",
+        "37634384|Ceramides|Ischemic stroke",
+        "37634384|Ceramides|Myocardial infarction",
+        "37634384|Ceramides|Stroke"
+      ]
+    },
+    {
+      "unit_key": "18b635883318f61471d4ef4d4b3a79b45fdb9eb4699b9d2fdc52c6ae3d0d8b55",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 23027910|Alcohol|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T05:29:09.762620-04:00",
+      "context_ids": [
+        "23029021|Dairy|Myocardial infarction",
+        "23029021|Dairy|Peripheral artery disease",
+        "23029021|Dairy|Stroke",
+        "23029021|Dairy|Venous thromboembolism",
+        "23029021|Legumes|Cardiovascular disease",
+        "23029021|Legumes|Myocardial infarction",
+        "23029021|Legumes|Peripheral artery disease",
+        "23029021|Legumes|Stroke"
+      ]
+    },
+    {
+      "unit_key": "18d0fd3e5538002b108641a24d857135ba5a3b40146b8ca1db9a532f63dff169",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '35308270|Meditanean diet|Cardiovascular disease'",
+      "last_deferred_at": "2026-09-09T16:57:14.182290-04:00",
+      "context_ids": [
+        "35308270|Mediterranean diet|Cardiovascular disease",
+        "35309955|Creatine|Venous thromboembolism",
+        "35310455|Intermittent fasting|Cardiovascular disease",
+        "35311346|Potassium|Cardiovascular disease",
+        "35311346|Potassium|Stroke",
+        "3531531|Nicotinic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "19caa7210dff0cf5c35b840b26056a490e0ccf446339c83682d1434a38d6f67f",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:08.862192-04:00",
+      "context_ids": [
+        "34256879|Dietary protein intake|Cardiovascular disease",
+        "34257706|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "1b0803993c3269b9c3c0505cc5d2d37576bf2878c6ed3e6b47aa7d05e4c47c5a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29562428|Potassium|Cardiovascular disease",
+      "last_deferred_at": "2026-09-09T13:11:34.953563-04:00",
+      "context_ids": [
+        "29562428|Potassium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "1b68242f939fc51ccbeaa3afb1d2de6452683e9c48c587867d62a0a1444983b6",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'linear mixed-effect coefficient'",
+      "last_deferred_at": "2026-09-14T01:36:25.215715-04:00",
+      "context_ids": [
+        "32410485|Caffeine|Atrial fibrillation",
+        "32809893|Protease|Stroke",
+        "32909388|Phosphatidylcholine|Heart failure with reduced ejection fraction",
+        "33354018|Intermittent fasting|Coronary heart disease",
+        "33418574|Calcium|Ischemic stroke",
+        "33418574|Calcium|Myocardial infarction",
+        "33674837|Mediterranean diet|Coronary heart disease",
+        "33675340|Arachidonic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "1dad7861da500075f8b6db8f848e24e7f15764450de8abdff47ddeb85e27771d",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 22802735|Omega-6 fatty acids|Coronary heart disease",
+      "last_deferred_at": "2026-09-14T00:56:17.509790-04:00",
+      "context_ids": [
+        "22797986|Total dietary fiber intake|Cardiovascular disease",
+        "22799766|Potassium|Cardiovascular disease",
+        "22800875|Vitamin D|Cardiovascular disease",
+        "22802735|Omega-3 fatty acids|Cardiovascular disease",
+        "22802735|Omega-3 fatty acids|Coronary heart disease",
+        "22802735|Omega-6 fatty acids|Cardiovascular disease",
+        "22802735|Omega-6 fatty acids|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "1fb644cfbe4e55aa733447c77390a0780c5a17b8cd8a495946e24597bfe246e4",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 22322924|Taurine|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T05:06:01.315452-04:00",
+      "context_ids": [
+        "22321570|Omega-3 fatty acids|Atrial fibrillation",
+        "22322924|Taurine|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "21477887e65eaabfd604770a7f20a8c5888f7e10c75b9a6786bf3d64b25d1946",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 33418574|Calcium|Ischemic stroke",
+      "last_deferred_at": "2026-09-09T15:46:07.295480-04:00",
+      "context_ids": [
+        "33418574|Calcium|Ischemic stroke",
+        "33418574|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "2445911f3ed53c98aa9afc9c52d4929ba19ea81081eccce9664c9d4f24a958fb",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:15:17.517670-04:00",
+      "context_ids": [
+        "9077255|Docosahexaenoic acid|Cardiovascular disease",
+        "9077255|Fish oil|Cardiovascular disease",
+        "9077255|Vegetable and seed oil intake|Cardiovascular disease",
+        "9077369|Alcohol|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "2456ab2532e06129c4e2bce870c69e4b8c8aeb56942afd40b033116800d6876f",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'Spearman correlation coefficient'",
+      "last_deferred_at": "2026-09-14T01:43:35.925153-04:00",
+      "context_ids": [
+        "40277396|Lipase|Atherosclerotic cardiovascular disease",
+        "40277396|Lipase|Cardiovascular disease",
+        "40278156|Caffeine|Cardiovascular disease",
+        "40278156|Caffeine|Coronary heart disease",
+        "40278156|Caffeine|Heart failure",
+        "40278174|Linoleic acid|Cardiovascular disease",
+        "40278174|Omega-3 fatty acids|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "26014f8fb3ee92e4a355579df9f91dcddbf996a5fd46a4a967551ae137de44fa",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:28.819888-04:00",
+      "context_ids": [
+        "35744826|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "35744826|Red meat|Cardiovascular disease",
+        "35745095|Ultra-processed food intake|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "269ecdf5354bd7d03b7e6ee4e30b79bb79119aee80de13950acad1fb4fcd9e0c",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 18175657|Alcohol|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T03:15:33.989193-04:00",
+      "context_ids": [
+        "18175767|Low-glycemic diet|Cardiovascular disease",
+        "18176774|Alcohol|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "2755ac86117cc5056227d434cf18554bbbee46b016066f26687cee7df56b1976",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'SHR'",
+      "last_deferred_at": "2026-09-14T01:37:34.770974-04:00",
+      "context_ids": [
+        "34256879|Dietary protein intake|Cardiovascular disease",
+        "34257706|Alcohol|Stroke",
+        "34257742|Alcohol|Ischemic stroke",
+        "34257742|Alcohol|Stroke",
+        "34258098|Lithium|Venous thromboembolism",
+        "34259820|Calcium|Atherosclerotic cardiovascular disease",
+        "34259820|Calcium|Cardiovascular disease",
+        "34533314|Ceramides|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "2780b230ddfdebfe3cb975eaca541fa0424bc679e5547b68953ed757d98a0f20",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'SHR'",
+      "last_deferred_at": "2026-09-09T16:18:17.162294-04:00",
+      "context_ids": [
+        "34256879|Dietary protein intake|Cardiovascular disease",
+        "34257706|Alcohol|Stroke",
+        "34257742|Alcohol|Ischemic stroke",
+        "34257742|Alcohol|Stroke",
+        "34258098|Lithium|Venous thromboembolism",
+        "34259820|Calcium|Atherosclerotic cardiovascular disease",
+        "34259820|Calcium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "28515cd8b6f34490ca8abd19645aae7d5582312394077b8ba2977e3635182e96",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta coefficient'",
+      "last_deferred_at": "2026-09-14T01:30:03.050131-04:00",
+      "context_ids": [
+        "26522443|Mediterranean diet|Peripheral artery disease",
+        "26524201|Low-fat diet|Coronary heart disease",
+        "26524201|Western pattern diet|Coronary heart disease",
+        "26526418|Sugar-sweetened beverage intake|Heart failure",
+        "26527408|Creatine|Heart failure",
+        "27053269|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "2aa654fcafee525c7b2af20b6d576287f6e992df8c6e06b28bc57cfd4f823c9e",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Connection error.",
+      "last_deferred_at": "2026-09-09T11:37:11.406400-04:00",
+      "context_ids": [
+        "27453118|Vitamin B6|Myocardial infarction",
+        "27453118|Vitamin B6|Stroke",
+        "27453853|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "2c18a9a8b29c2a54dcd535b2a46e20209e5921ad436fe5021fc29180c588555c",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:11.146159-04:00",
+      "context_ids": [
+        "34533314|Ceramides|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "2c5386bbd53d72be6963532e11605df9fb7a1fa01281a9aefa2000a4b538cd7b",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'attributable incidence rate difference'",
+      "last_deferred_at": "2026-09-14T01:44:11.301635-04:00",
+      "context_ids": [
+        "40831942|Folic acid|Peripheral artery disease",
+        "40831942|Vitamin C|Peripheral artery disease",
+        "40831942|Vitamin E|Peripheral artery disease",
+        "40832378|Copper|Cardiovascular disease",
+        "40832378|Zinc|Cardiovascular disease",
+        "41493438|Mediterranean diet|Atrial fibrillation",
+        "41493438|Mediterranean diet|Myocardial infarction",
+        "41493438|Mediterranean diet|Peripheral artery disease"
+      ]
+    },
+    {
+      "unit_key": "2c69aa16f36b15527f05455ea4c32148bdbaf3248d1e7c987ece1b57169afb83",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:34.317386-04:00",
+      "context_ids": [
+        "22322924|Taurine|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "2ca40b40e18afde54b1bc8b4ba88921e8568699a86710800709d620ff4b3c099",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'Prevented fraction for the population'",
+      "last_deferred_at": "2026-09-09T19:28:10.338053-04:00",
+      "context_ids": [
+        "39633572|Collagen|Coronary heart disease",
+        "39633848|Antioxidants|Cardiovascular disease",
+        "39638675|Mediterranean diet|Cardiovascular disease",
+        "39639295|Omega-3 fatty acids|Cardiovascular disease",
+        "39639295|Omega-3 fatty acids|Myocardial infarction",
+        "39639295|Omega-3 fatty acids|Stroke"
+      ]
+    },
+    {
+      "unit_key": "2e9722a7b5e2a6c85c39c9d7aea1d72dae218b7a000bca9dd55035cff1599164",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.0000000000002, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:06:56.861047-04:00",
+      "context_ids": [
+        "17921368|Soy|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "2ea08379637d1a9d3205326297e5e970a698ae433b1d8cba75cfb641348786d3",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAR'",
+      "last_deferred_at": "2026-09-09T17:29:19.534088-04:00",
+      "context_ids": [
+        "36061959|Vitamin D|Cardiovascular disease",
+        "36062009|Vitamin D|Stroke",
+        "36062135|Alcohol|Hemorrhagic stroke",
+        "36062135|Alcohol|Ischemic stroke",
+        "36062135|Alcohol|Stroke",
+        "36063434|Calcium|Cardiovascular disease",
+        "36063434|Calcium|Coronary heart disease",
+        "36064684|Vitamin D|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "2f49aa2697cde83834b31e690714344c74dd386cca18d8b0b7eb477049ec1633",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:07.472354-04:00",
+      "context_ids": [
+        "29475876|Collagen type I|Heart failure with preserved ejection fraction",
+        "29475876|Collagen type I|Heart failure with reduced ejection fraction",
+        "29476748|Calcium|Atrial fibrillation",
+        "29476748|Magnesium|Atrial fibrillation",
+        "29477223|Vitamin B12|Stroke"
+      ]
+    },
+    {
+      "unit_key": "3071201069bf4b2296517c5999ca2a7d22f1c3b56eb084fdfdebbfdaaa775671",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:54.691617-04:00",
+      "context_ids": [
+        "42588171|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "309011bce8369531b20eb72ff9567b80145ce0454fdf1a70fbc132361e3e6bf1",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:53.866972-04:00",
+      "context_ids": [
+        "33354018|Intermittent fasting|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "31014952f639b76768f89965ce02b43254eafd0110a57ef4ebc78d5a96282514",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta coefficient'",
+      "last_deferred_at": "2026-09-09T18:49:50.978825-04:00",
+      "context_ids": [
+        "38573265|Plant-based diet|Heart failure",
+        "38576163|Potassium|Heart failure",
+        "38576163|Potassium|Heart failure with reduced ejection fraction"
+      ]
+    },
+    {
+      "unit_key": "31850efad4e84854eb1a37c8460fa0d948463001871b434b3ee28b8a26fbda3b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.0, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:08:08.250829-04:00",
+      "context_ids": [
+        "18202033|Calcium|Myocardial infarction",
+        "18202033|Mineral supplements|Myocardial infarction",
+        "18202903|Alpha-galactosidase|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "34261aa33a5b5b096dafd35f419b4181b6bb241b880b35c9ff38fba0e22053ad",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: ci_lower cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-09T14:25:30.912473-04:00",
+      "context_ids": [
+        "31324183|Vitamin D|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "37a9f17c386b03b8376ef423ee7cffc13d93e2ff62012fe03410b980f943d3f2",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34710343|Eicosapentaenoic acid|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T16:35:12.343381-04:00",
+      "context_ids": [
+        "34710343|Eicosapentaenoic acid|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "37d56f322aff4fa27b71c0e1efdc765741cd6eae57135b3864787229f01d01f1",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:04.386984-04:00",
+      "context_ids": [
+        "38278463|Mediterranean diet|Cardiovascular disease",
+        "38278463|Mediterranean diet|Heart failure",
+        "38278567|Mediterranean diet|Cardiovascular disease",
+        "3827984|Pyridoxal 5′-phosphate (PLP)|Coronary heart disease",
+        "3827984|Pyridoxal 5′-phosphate (PLP)|Myocardial infarction",
+        "38279947|Dairy|Cardiovascular disease",
+        "38279947|Dairy|Coronary heart disease",
+        "38279947|Fermented foods|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "38d30315cb2ab58a766b73ca0b2037f66efcb5b386d13892b6f0d32ea1b4a694",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-09T19:28:55.438125-04:00",
+      "context_ids": [
+        "39674980|Vitamin D|Stroke",
+        "39675233|Choline|Stroke"
+      ]
+    },
+    {
+      "unit_key": "39ab247688a1f64a17e0a7c3ac8a2a011550e7af94f633f287a4e0c0b8045d67",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:36.463226-04:00",
+      "context_ids": [
+        "36063434|Calcium|Cardiovascular disease",
+        "36063434|Calcium|Coronary heart disease",
+        "36064684|Vitamin D|Heart failure",
+        "36178742|Berberine|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "3a8487aafb178ce4b52169530b14c4b63968ed9c59af3e9ececca21318f9f07b",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'population-attributable fraction'",
+      "last_deferred_at": "2026-09-14T01:32:30.277046-04:00",
+      "context_ids": [
+        "28643029|Alcohol|Cardiovascular disease",
+        "28643029|Alcohol|Stroke",
+        "28645222|Fish oil|Cardiovascular disease",
+        "28645222|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "28645222|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "28645471|Calcium|Cardiovascular disease",
+        "28858890|Mediterranean diet|Cardiovascular disease",
+        "28860555|Collagen|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "3d6c14420290a796d9717a3e9c2912e5f46abdcca7a0524a277e36f384c73ad0",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29728014|Ceramides|Heart failure",
+      "last_deferred_at": "2026-09-14T01:34:05.970179-04:00",
+      "context_ids": [
+        "29562428|Potassium|Cardiovascular disease",
+        "29728014|Ceramides|Heart failure",
+        "30378449|Potassium|Atrial fibrillation",
+        "30459161|Iron|Atrial fibrillation",
+        "30459161|Iron|Heart failure",
+        "30571496|Carnitine|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "3e71c4eb66014b207999c81c775987cf7a1f893ebc4fd970985bbff3fd688797",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:34.258222-04:00",
+      "context_ids": [
+        "31324183|Vitamin D|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "3f33e38bc879f8581a15560d13636edee4861d172eb5acda659c2bb96f6acf6e",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:49.588884-04:00",
+      "context_ids": [
+        "36900459|Total dietary fiber intake|Cardiovascular disease",
+        "36901143|Eggs|Coronary heart disease",
+        "36901834|Ceramides|Cardiovascular disease",
+        "36901834|Omega-3 fatty acids|Cardiovascular disease",
+        "36901984|Paleo diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "4006432b37e623f34f8261953ea735d583fd0916ba28a3b672b32a975b25ed6a",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:54.772727-04:00",
+      "context_ids": [
+        "33418574|Calcium|Ischemic stroke",
+        "33418574|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "4088539de04485b4f972be66381934ea356182ce02fdeb5eb715ebd36e256c07",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31733345|Vitamin D|Cardiovascular disease",
+      "last_deferred_at": "2026-09-09T14:46:14.597619-04:00",
+      "context_ids": [
+        "31733345|Vitamin D|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "4101bba9720938f1a1342cdd97aa404b9714fc9152c463da8c1ba3963e6837fa",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 18180395|Vitamin D|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T23:08:07.906953-04:00",
+      "context_ids": [
+        "18198394|Calcium|Stroke"
+      ]
+    },
+    {
+      "unit_key": "416f75f970ed1387986126d456270e55f0662369eb89a66028b010759b2013e0",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'adjusted HRR'",
+      "last_deferred_at": "2026-09-09T21:49:25.057561-04:00",
+      "context_ids": [
+        "9225510|Calcium|Atrial fibrillation",
+        "922586|Vegetable and seed oil intake|Myocardial infarction",
+        "9226460|Calcium|Coronary heart disease",
+        "9229206|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "41f11e2fd80c923bec1c1fb4eb930ee343d77da6a103168dc9241f9c7769abb5",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:18.319011-04:00",
+      "context_ids": [
+        "25574146|Green tea|Coronary heart disease",
+        "25574146|Green tea|Myocardial infarction",
+        "25574146|Tea|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "4246db6ed90863d993f6cb89cfedb427e587b26845258ca57ce82b675b7422eb",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:41.798844-04:00",
+      "context_ids": [
+        "22797986|Total dietary fiber intake|Cardiovascular disease",
+        "22799766|Potassium|Cardiovascular disease",
+        "22800875|Vitamin D|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "436a87fbe25fac7a31f2e2a76cccfb1a461f4b0d14bb25cb153fe9dbf40cd66b",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'absolute risk reduction'",
+      "last_deferred_at": "2026-09-09T19:54:54.698850-04:00",
+      "context_ids": [
+        "40567497|Magnesium|Stroke",
+        "40568979|Chocolate|Cardiovascular disease",
+        "40568979|Multivitamin|Cardiovascular disease",
+        "40569483|Omega-3 fatty acids|Cardiovascular disease",
+        "40569483|Omega-3 fatty acids|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "43ad4074def412f9b2266c170734c39985fa00a0d1198fff7b55c8abb5dabd7a",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:09.328858-04:00",
+      "context_ids": [
+        "34257742|Alcohol|Ischemic stroke",
+        "34257742|Alcohol|Stroke",
+        "34258098|Lithium|Venous thromboembolism",
+        "34259820|Calcium|Atherosclerotic cardiovascular disease",
+        "34259820|Calcium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "44662ad00afc82467dc3dab4d4352e2614dd351f5db3a6870d19313d08b8a17b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:42.209762-04:00",
+      "context_ids": [
+        "22802735|Omega-3 fatty acids|Cardiovascular disease",
+        "22802735|Omega-3 fatty acids|Coronary heart disease",
+        "22802735|Omega-6 fatty acids|Cardiovascular disease",
+        "22802735|Omega-6 fatty acids|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "44f130e3df40812973fb46a74da5c9f0f0125e32d07b0fc66db0d5bb2e8b9e7e",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:00.543959-04:00",
+      "context_ids": [
+        "37836519|Omega-3 fatty acids|Cardiovascular disease",
+        "37836519|Omega-3 fatty acids|Coronary heart disease",
+        "37836519|Omega-3 fatty acids|Myocardial infarction",
+        "37836519|Omega-3 fatty acids|Stroke",
+        "37836519|Vitamin D|Cardiovascular disease",
+        "37836519|Vitamin D|Coronary heart disease",
+        "37836519|Vitamin D|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "450dd2fa0f324142bcc719c27aa8c8c32f3ccdc7f1600a56ff0be3e37d6ac1be",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'percent lower incidence'",
+      "last_deferred_at": "2026-09-14T01:47:01.334791-04:00",
+      "context_ids": [
+        "8976033|Potassium|Atrial fibrillation",
+        "9077255|Docosahexaenoic acid|Cardiovascular disease",
+        "9077255|Fish oil|Cardiovascular disease",
+        "9077255|Vegetable and seed oil intake|Cardiovascular disease",
+        "9077369|Alcohol|Myocardial infarction",
+        "9225510|Calcium|Atrial fibrillation",
+        "922586|Vegetable and seed oil intake|Myocardial infarction",
+        "9226460|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "45402a8f455fec6a150c78ad951eb924d3fc55f1e23787db2b0f6ca870c9736e",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:27.402832-04:00",
+      "context_ids": [
+        "31006335|Eggs|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "454ad782ccaf553a6c4a0eaa0e700da489ed677d5b813bf6b8c06114fb3841a6",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 33354018|Intermittent fasting|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T15:42:35.920877-04:00",
+      "context_ids": [
+        "33354018|Intermittent fasting|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "48ccb94cf55d51a1578f1d2779d0863a2ecbcdbe3b157845274d177604673698",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:45.720696-04:00",
+      "context_ids": [
+        "41496378|Cinnamon|Stroke"
+      ]
+    },
+    {
+      "unit_key": "4966466da4b23bcf42b6d77fc5999540299d38fdadb98f81ccb94e7a66475f66",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'proportion mediated'",
+      "last_deferred_at": "2026-09-14T01:40:34.560173-04:00",
+      "context_ids": [
+        "37337893|Choline|Cardiovascular disease",
+        "37338800|Selenium|Cardiovascular disease",
+        "37634384|Ceramides|Cardiovascular disease",
+        "37634384|Ceramides|Heart failure",
+        "37634384|Ceramides|Ischemic stroke",
+        "37634384|Ceramides|Myocardial infarction",
+        "37634384|Ceramides|Stroke",
+        "37634654|Calcium|Atherosclerotic cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "49c519a01d9bab91af20d67ff87e0cc813b896082498de699d0098b919f2cc2a",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-14T01:38:56.947970-04:00",
+      "context_ids": [
+        "35645985|Vitamin K1|Stroke",
+        "35744826|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "35744826|Red meat|Cardiovascular disease",
+        "35745095|Ultra-processed food intake|Cardiovascular disease",
+        "35745097|Mediterranean diet|Cardiovascular disease",
+        "35745268|Calcium|Cardiovascular disease",
+        "35745268|Calcium|Ischemic stroke",
+        "35745268|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "49cb29615619c0059696b9e92c5f63ce07b2080c27880937d2225979f4bd015d",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:59.113648-04:00",
+      "context_ids": [
+        "37634654|Calcium|Atherosclerotic cardiovascular disease",
+        "37634654|Calcium|Cardiovascular disease",
+        "37634654|Calcium|Coronary heart disease",
+        "37650788|Calcium|Coronary heart disease",
+        "37656345|Calcium|Coronary heart disease",
+        "37656345|Calcium|Myocardial infarction",
+        "37656615|DASH diet|Cardiovascular disease",
+        "37656615|DASH diet|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "4d31b5c89bd58ba51f36bf2737a89affd1d45fd92f911eb57298fe9d5d774365",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:14.333478-04:00",
+      "context_ids": [
+        "34710343|Eicosapentaenoic acid|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "4d428c26e43a409fc67267054cdc1219a26b37b6b71254a122913597fe387fdc",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:19.481547-04:00",
+      "context_ids": [
+        "35311346|Potassium|Stroke",
+        "3531531|Nicotinic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "4d63f09927479bcc1879773531c6d98ba0ba5dd01ba1d08c1632d273a12502d2",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-09T12:27:35.427092-04:00",
+      "context_ids": [
+        "2841898|Polyunsaturated fat (PUFA)|Coronary heart disease",
+        "2841898|Vegetable and seed oil intake|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "4d9155ad2eb9d040d8b5e6e247ffa164605ae3c2104be0179aba14ea24936950",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:39.296317-04:00",
+      "context_ids": [
+        "40831466|Red meat|Cardiovascular disease",
+        "40831466|Red meat|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "4e4d3b986c94f5ab968d59273c7f9df7b7c812fa772ef485127c668444cd5ad4",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '28858890|Meditanean diet|Cardiovascular disease'",
+      "last_deferred_at": "2026-09-09T12:45:47.904611-04:00",
+      "context_ids": [
+        "28858890|Mediterranean diet|Cardiovascular disease",
+        "28860555|Collagen|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "4e5ff3a3095f3555f16536774f69ed8ca6df58674cc92748a9b77d6477461019",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '37335359|Meditanean diet|Stroke'",
+      "last_deferred_at": "2026-09-09T18:07:34.101629-04:00",
+      "context_ids": [
+        "37337893|Choline|Cardiovascular disease",
+        "37338800|Selenium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "4e7d90ef626a6d1b410ef11715e860f5ddba824bbad48f44913ebb01bf24ebc2",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34706555|Eicosapentaenoic acid|Cardiovascular disease",
+      "last_deferred_at": "2026-09-09T16:35:12.164846-04:00",
+      "context_ids": [
+        "34706555|Eicosapentaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "4e89c8b608ff6a18cf548d8fba3766a69bddedaa8d0a9295c0e41652ce3eae41",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'proportion mediated'",
+      "last_deferred_at": "2026-09-09T18:19:23.608054-04:00",
+      "context_ids": [
+        "37634384|Ceramides|Cardiovascular disease",
+        "37634384|Ceramides|Heart failure",
+        "37634384|Ceramides|Ischemic stroke",
+        "37634384|Ceramides|Myocardial infarction",
+        "37634384|Ceramides|Stroke",
+        "37634654|Calcium|Atherosclerotic cardiovascular disease",
+        "37634654|Calcium|Cardiovascular disease",
+        "37634654|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "4ebbd80f58b49cbbb7d89761e7d15a7b1c2e716e043221499aee0548093c3db9",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:33.913864-04:00",
+      "context_ids": [
+        "22321570|Omega-3 fatty acids|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "51536257f287c7de1fda3fb3143412080c7f5406f53c4de42a9d560b8ad75342",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:15:22.561416-04:00",
+      "context_ids": [
+        "9719790|Alcohol|Cardiovascular disease",
+        "972020|Polyunsaturated fat (PUFA)|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "522c4e5a057ca081e7e5b20c2089553790b979df8eb81f9b81c42e3a4c41350b",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'RD'",
+      "last_deferred_at": "2026-09-14T01:45:14.205123-04:00",
+      "context_ids": [
+        "41981570|Tea|Cardiovascular disease",
+        "41981570|Tea|Coronary heart disease",
+        "42238632|Dehydroepiandrosterone|Heart failure",
+        "42238641|Alcohol|Atrial fibrillation",
+        "42238641|Alcohol|Cardiovascular disease",
+        "42238641|Alcohol|Coronary heart disease",
+        "42241655|Alcohol|Cardiovascular disease",
+        "42520313|L-lysine|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "54a3b6d7bc9cd304bfb0398017db1e3b15b8431d9953f5fb6d529f389bf86956",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38134264|Docosahexaenoic acid|Ischemic stroke",
+      "last_deferred_at": "2026-09-14T01:41:06.130271-04:00",
+      "context_ids": [
+        "38134264|Docosahexaenoic acid|Ischemic stroke",
+        "38134264|Docosahexaenoic acid|Stroke",
+        "38278463|Mediterranean diet|Cardiovascular disease",
+        "38278463|Mediterranean diet|Heart failure",
+        "38278567|Mediterranean diet|Cardiovascular disease",
+        "3827984|Pyridoxal 5′-phosphate (PLP)|Coronary heart disease",
+        "3827984|Pyridoxal 5′-phosphate (PLP)|Myocardial infarction",
+        "38279947|Dairy|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "5c90f2afffc6bc5f5e82912832902342f35f68c17903e9ed7b0fcaaf6dff372b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30459161|Iron|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T13:49:22.800671-04:00",
+      "context_ids": [
+        "30459161|Iron|Atrial fibrillation",
+        "30459161|Iron|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "5d737998442a0f39785dcb90f44c83c8bd7cbe97619ecaaff073b825efbb8ced",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'population attributable fraction'",
+      "last_deferred_at": "2026-09-09T20:37:54.576220-04:00",
+      "context_ids": [
+        "41981570|Tea|Cardiovascular disease",
+        "41981570|Tea|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "5dc2aa4648eb40415b6535bfd771b7c7023ae3654dadf7d653a9b8c1e9178786",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34587795|Red meat|Ischemic stroke",
+      "last_deferred_at": "2026-09-09T16:31:36.447619-04:00",
+      "context_ids": [
+        "34592835|Protease|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "5f0db450062f8323a7d298e2ed960dc89b7e0756c1f81f783febf7023656da44",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:31.297726-04:00",
+      "context_ids": [
+        "26522443|Mediterranean diet|Peripheral artery disease",
+        "26524201|Low-fat diet|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "5f8f95e71bc8e59f66517cf0af6167cefb746bb8deb0f987d4e92fdb94da6a9a",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:13.418046-04:00",
+      "context_ids": [
+        "34592835|Protease|Coronary heart disease",
+        "34706555|Eicosapentaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "6143255131d62a7cce72951a3aece33d14c187fef7c26f98edec935a1e7c41ee",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 22075136|Tea|Myocardial infarction",
+      "last_deferred_at": "2026-09-09T04:58:32.723828-04:00",
+      "context_ids": [
+        "22074439|Antioxidants|Cardiovascular disease",
+        "22074803|Astaxanthin|Cardiovascular disease",
+        "22074803|Astaxanthin|Stroke",
+        "22074803|Vitamin E|Cardiovascular disease",
+        "22074803|Vitamin E|Stroke",
+        "22075136|Tea|Myocardial infarction",
+        "22076059|Alcohol|Cardiovascular disease",
+        "22076826|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "622d7253c2a46227b3933b013047e5e2d55b85f265b238e3c3f7520a5058671c",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30378449|Potassium|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T13:45:59.903870-04:00",
+      "context_ids": [
+        "30378449|Potassium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "628270f95136766834494f09a802823ce4019fef4a4bc67add6be028a1cca716",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-14T01:40:34.880047-04:00",
+      "context_ids": [
+        "37634654|Calcium|Cardiovascular disease",
+        "37634654|Calcium|Coronary heart disease",
+        "37650788|Calcium|Coronary heart disease",
+        "37656345|Calcium|Coronary heart disease",
+        "37656345|Calcium|Myocardial infarction",
+        "37656615|DASH diet|Cardiovascular disease",
+        "37656615|DASH diet|Heart failure",
+        "37657524|Docosahexaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "66bdb46842a15b196a1c1a7d34213d92b42ee17202da49dc2cf971dc2cc09f40",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:15:15.983151-04:00",
+      "context_ids": [
+        "8976033|Potassium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "6734c5cecd5ef5404faee146ac01c568ccd643e3ab2861c6bc55eb63d29411ee",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:24.981063-04:00",
+      "context_ids": [
+        "39674980|Vitamin D|Stroke",
+        "39675233|Choline|Stroke"
+      ]
+    },
+    {
+      "unit_key": "690794a318bcd82ed80d982d72e73950a93542d9e142503391ed0493fb5b900c",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31001019|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-14T01:34:48.386011-04:00",
+      "context_ids": [
+        "31001019|Alcohol|Stroke",
+        "31001019|Red meat|Stroke",
+        "31003810|DASH diet|Heart failure",
+        "31005522|Calcium|Cardiovascular disease",
+        "31005522|Calcium|Coronary heart disease",
+        "31005534|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "6c983d2498c769d36d632d17d358cdfe23fb3d18bd60b9ec57f3c6074292fd4d",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:30.284135-04:00",
+      "context_ids": [
+        "31142457|Ultra-processed food intake|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "6cc642b5935f0b942ae7174c61acbda0c0ccfcd9d61a4d022163fa927d9894d9",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAR'",
+      "last_deferred_at": "2026-09-14T00:25:48.944650-04:00",
+      "context_ids": [
+        "17339565|Caffeine|Cardiovascular disease",
+        "17339565|Caffeine|Myocardial infarction",
+        "17339565|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "17339565|Polyunsaturated fat (PUFA)|Myocardial infarction",
+        "17339565|Total dietary fiber intake|Cardiovascular disease",
+        "17339565|Total dietary fiber intake|Myocardial infarction",
+        "17341713|Calorie-restricted diet|Cardiovascular disease",
+        "17921368|Soy|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "6e7e8fbfb302c2f54722bbbb4c7aad096be2651f2b15ea0de3601b44d1572158",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 28094674|Omega-3 fatty acids|Atrial fibrillation",
+      "last_deferred_at": "2026-09-14T01:32:06.413682-04:00",
+      "context_ids": [
+        "27453118|Vitamin B6|Myocardial infarction",
+        "27453118|Vitamin B6|Stroke",
+        "27453853|Alcohol|Cardiovascular disease",
+        "28094674|Omega-3 fatty acids|Atrial fibrillation",
+        "2841898|Polyunsaturated fat (PUFA)|Coronary heart disease",
+        "2841898|Vegetable and seed oil intake|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "6ea145d5188c2389b27b7b4c3625152699cc6e5fa87e3f46afbc4d138e875e4b",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'linear mixed-model coefficient'",
+      "last_deferred_at": "2026-09-09T17:54:33.231589-04:00",
+      "context_ids": [
+        "36900123|Docosahexaenoic acid|Cardiovascular disease",
+        "36900123|Eicosapentaenoic acid|Cardiovascular disease",
+        "36900459|Total dietary fiber intake|Cardiovascular disease",
+        "36901143|Eggs|Coronary heart disease",
+        "36901834|Ceramides|Cardiovascular disease",
+        "36901834|Omega-3 fatty acids|Cardiovascular disease",
+        "36901984|Paleo diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "6edd12fc8509126eaacd4ceb5d1bc475d1a6268c03ab5803c21dbb1735a8658b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 36178742|Berberine|Atrial fibrillation",
+      "last_deferred_at": "2026-09-14T01:39:29.508818-04:00",
+      "context_ids": [
+        "36063434|Calcium|Coronary heart disease",
+        "36064684|Vitamin D|Heart failure",
+        "36178742|Berberine|Atrial fibrillation",
+        "36802845|Eicosapentaenoic acid|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "6fc68209f5e009b3f65c779dd06046e17382060d196f48b97248d5b79e311773",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:07.789013-04:00",
+      "context_ids": [
+        "38526615|Alcohol|Venous thromboembolism",
+        "38526748|Plant-based diet|Cardiovascular disease",
+        "38527250|Alcohol|Hemorrhagic stroke",
+        "38527250|Alcohol|Stroke",
+        "38527325|Plant sterols and stanols|Myocardial infarction",
+        "38527325|Plant sterols and stanols|Stroke"
+      ]
+    },
+    {
+      "unit_key": "6fe1560b3e70f20394b3a029bd6af2c4d2e56a70a42ba52c914cc76ff57c9c98",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:50.219254-04:00",
+      "context_ids": [
+        "41981570|Tea|Cardiovascular disease",
+        "41981570|Tea|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "70e4ce2fd19b68bdaede07d2551c0ea9d9eabb264e6692474707cc4e201c06f9",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'relative increase'",
+      "last_deferred_at": "2026-09-09T17:23:23.680467-04:00",
+      "context_ids": [
+        "35914402|Legumes|Cardiovascular disease",
+        "35914402|Whole-grain intake|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "710661b6007c7036947e4706edb49ee361ac5aa6eb6c92a0e6cb9fb25ecae1de",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:40.615176-04:00",
+      "context_ids": [
+        "27405619|Calcium|Coronary heart disease",
+        "27405619|Calcium|Myocardial infarction",
+        "27405619|Calcium|Stroke",
+        "27406157|Selenium|Atrial fibrillation",
+        "27406491|Alcohol|Cardiovascular disease",
+        "27409811|BCAAs|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "73b3884d749eb6f927f0ce14b08b48189e0967947705c9f20dd529843997dd59",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:01.033746-04:00",
+      "context_ids": [
+        "37836519|Vitamin D|Stroke"
+      ]
+    },
+    {
+      "unit_key": "7517b010ba0043ad5261be91a84aeff879bf81d946142fd57689d78aa639ef53",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:48.652631-04:00",
+      "context_ids": [
+        "32909388|Phosphatidylcholine|Heart failure with reduced ejection fraction"
+      ]
+    },
+    {
+      "unit_key": "75acf98d03e2d0e0a57c82bd3c3c31023d8c03e1098b3d9c84412e0763fc263b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 20483002|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-09T04:12:28.807504-04:00",
+      "context_ids": [
+        "20482278|Vitamin E|Coronary heart disease",
+        "20482788|Alcohol|Hemorrhagic stroke",
+        "20482788|Alcohol|Ischemic stroke",
+        "20482788|Alcohol|Stroke",
+        "20483002|Alcohol|Ischemic stroke",
+        "20483002|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "7641b5d212e4358c448e364fbc7bec3150923bab43b72e0ee54b326c0cfe9d6f",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-09T19:13:29.971432-04:00",
+      "context_ids": [
+        "39215972|Potassium|Atrial fibrillation",
+        "39216230|Collagen|Hemorrhagic stroke",
+        "39216230|Collagen|Stroke",
+        "3921727|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "786a3f2ee0cd666b1eb7e571a752f33204d8a1942e93868a769156d9933b1ab0",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29728014|Ceramides|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T13:16:43.635540-04:00",
+      "context_ids": [
+        "29728014|Ceramides|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "7881a762b3a477a7c8a4811815cd3d425cbff3c146f190db387e0ce18580f05f",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:26.945589-04:00",
+      "context_ids": [
+        "31003810|DASH diet|Heart failure",
+        "31005522|Calcium|Cardiovascular disease",
+        "31005522|Calcium|Coronary heart disease",
+        "31005534|Calcium|Coronary heart disease",
+        "31006138|Omega-3 fatty acids|Cardiovascular disease",
+        "31006335|Dairy|Coronary heart disease",
+        "31006335|Dairy|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "797d210534f096f95dca9c7d30b52d2ccd983838a702de3710b1dbd8084124b8",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:33.365535-04:00",
+      "context_ids": [
+        "40277396|Lipase|Atherosclerotic cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "7a4409b8abf043030ed7ae8f7354c155ead4a27610b96010ff8fea3e01855c79",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:33.836741-04:00",
+      "context_ids": [
+        "40277396|Lipase|Cardiovascular disease",
+        "40278156|Caffeine|Cardiovascular disease",
+        "40278156|Caffeine|Coronary heart disease",
+        "40278156|Caffeine|Heart failure",
+        "40278174|Linoleic acid|Cardiovascular disease",
+        "40278174|Omega-3 fatty acids|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "7b04a6d3d46885f3564198de6c0e67a25cf15cd8aca4fc8823c6fb7a2e2a3ae7",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32809893|Protease|Stroke",
+      "last_deferred_at": "2026-09-09T15:22:43.887677-04:00",
+      "context_ids": [
+        "32809893|Protease|Stroke"
+      ]
+    },
+    {
+      "unit_key": "7bbf1b22bcce0fc25e4a79d02a8aedec4d6871a584b696a0403489a36a75c463",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32410485|Caffeine|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T15:10:55.616750-04:00",
+      "context_ids": [
+        "32410485|Caffeine|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "7d2c50a44d1ef68b0ffc5e5b4b12ddeacb0b867b3c88966fa7eb341538653eb1",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:49.136112-04:00",
+      "context_ids": [
+        "36900123|Docosahexaenoic acid|Cardiovascular disease",
+        "36900123|Eicosapentaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "7de157c2171bb4f53d0dae8146af9b9ea9861ce729ca36f0425a33e4e9a5dc2e",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 18198394|Calcium|Stroke",
+      "last_deferred_at": "2026-09-09T03:17:10.563002-04:00",
+      "context_ids": [
+        "18198394|Calcium|Stroke",
+        "18202033|Calcium|Myocardial infarction",
+        "18202033|Mineral supplements|Myocardial infarction",
+        "18202903|Alpha-galactosidase|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "7f274c47f9b61fd12bb17800357184bb90b75f67a5be285ce022139b506dd1d7",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:42.699906-04:00",
+      "context_ids": [
+        "27453118|Vitamin B6|Myocardial infarction",
+        "27453118|Vitamin B6|Stroke",
+        "27453853|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "80b1e2db3c03c770b6a305b12ab7764de18c396ee4cae59f4dec1abf999d799f",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 8976033|Potassium|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T21:44:06.498613-04:00",
+      "context_ids": [
+        "8976033|Potassium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "84b9b40800b0ebfd0dd4613e02d66cd4d8da93f32695376cccbf109b1b7336c7",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-09T21:59:32.418642-04:00",
+      "context_ids": [
+        "9719790|Alcohol|Cardiovascular disease",
+        "972020|Polyunsaturated fat (PUFA)|Coronary heart disease",
+        "9723625|Vitamin E|Coronary heart disease",
+        "9723625|Vitamin E|Myocardial infarction",
+        "9725654|Beta-carotene|Coronary heart disease",
+        "9725654|Folic acid|Coronary heart disease",
+        "9725654|Potassium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "84e7331a73defd90c5b11bba5c966122ea1f22ca602651e15be25bde353147ee",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: ci_lower cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-14T01:35:11.839709-04:00",
+      "context_ids": [
+        "31006138|Omega-3 fatty acids|Cardiovascular disease",
+        "31006335|Dairy|Coronary heart disease",
+        "31006335|Dairy|Myocardial infarction",
+        "31006335|Eggs|Coronary heart disease",
+        "31040684|Alcohol|Stroke",
+        "31142457|Ultra-processed food intake|Coronary heart disease",
+        "31324183|Vitamin D|Cardiovascular disease",
+        "31733345|Vitamin D|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "884f4a73717bc324db9bb02951545731fca7267895085f198e7561a5b496e50c",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:48.213325-04:00",
+      "context_ids": [
+        "32809893|Protease|Stroke"
+      ]
+    },
+    {
+      "unit_key": "889d6071dd41f470b8c2fffc8524abdcc4b6c7c69ed60b71e96fbb5ab154aafb",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 17318955|Magnesium|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T02:56:52.707852-04:00",
+      "context_ids": [
+        "17322182|Alcohol|Coronary heart disease",
+        "17322182|Alcohol|Ischemic stroke",
+        "17322182|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "8b4a324f2167cc59625ea894de6f4946fa9732c871e9a4b13cc2f55b19472164",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:22.138544-04:00",
+      "context_ids": [
+        "30571496|Carnitine|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "8b8c566cc5b4309050db5e2be668aaee591b51ba1c4ea64bc50bec9452aef23d",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'Spearman rho'",
+      "last_deferred_at": "2026-09-09T19:47:30.560683-04:00",
+      "context_ids": [
+        "40277396|Lipase|Atherosclerotic cardiovascular disease",
+        "40277396|Lipase|Cardiovascular disease",
+        "40278156|Caffeine|Cardiovascular disease",
+        "40278156|Caffeine|Coronary heart disease",
+        "40278156|Caffeine|Heart failure",
+        "40278174|Linoleic acid|Cardiovascular disease",
+        "40278174|Omega-3 fatty acids|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "8c24cd092f639bb7cada7c1efd1b99e88654fe23e9b24febd2a7a21f4733c7f1",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:55.933702-04:00",
+      "context_ids": [
+        "28860555|Collagen|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "8d27a91db2ddfe4b9471c8affe457318e07ed7b0ed2b20e0fa3c98aced94be2b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:14.649335-04:00",
+      "context_ids": [
+        "20482788|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "8e43d98a447c1865dd564274bdb61a76f8f6c286e2ffa97ed38617d1e7a2c55b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:35.948749-04:00",
+      "context_ids": [
+        "36061959|Vitamin D|Cardiovascular disease",
+        "36062009|Vitamin D|Stroke",
+        "36062135|Alcohol|Hemorrhagic stroke",
+        "36062135|Alcohol|Ischemic stroke",
+        "36062135|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "9037450771285410faf9ed5c80a75de93b5508124f8f4eabe140811504bcdb1d",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:23.024284-04:00",
+      "context_ids": [
+        "39633572|Collagen|Coronary heart disease",
+        "39633848|Antioxidants|Cardiovascular disease",
+        "39638675|Mediterranean diet|Cardiovascular disease",
+        "39639295|Omega-3 fatty acids|Cardiovascular disease",
+        "39639295|Omega-3 fatty acids|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "9216c7c5e5272e9faf2cbdf3b6ebf3fde11337c9a7fa4b061415040ec49c8284",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Request timed out.",
+      "last_deferred_at": "2026-09-14T01:08:14.056800-04:00",
+      "context_ids": [
+        "23029021|Dairy|Myocardial infarction",
+        "23029021|Dairy|Peripheral artery disease",
+        "23029021|Dairy|Stroke",
+        "23029021|Dairy|Venous thromboembolism",
+        "23029021|Legumes|Cardiovascular disease",
+        "23029021|Legumes|Myocardial infarction",
+        "23029021|Legumes|Peripheral artery disease",
+        "23029021|Legumes|Stroke"
+      ]
+    },
+    {
+      "unit_key": "9477d8667f19d569b71fb0fd4f2faa9185e7714415596fdd54a9ae627b962d33",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34592835|Protease|Coronary heart disease",
+      "last_deferred_at": "2026-09-14T01:37:35.083428-04:00",
+      "context_ids": [
+        "34592835|Protease|Coronary heart disease",
+        "34706555|Eicosapentaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "9691f2b1f3f7ebb5730fe2c99b345890a30eaa026418e3af6120490ade206c6c",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:46.391092-04:00",
+      "context_ids": [
+        "36802845|Eicosapentaenoic acid|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "9776d4f55367ddfcc94611357fdbb3b1129a1f9507fccd71550822b37d0c45d3",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 20483002|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-14T00:41:44.124439-04:00",
+      "context_ids": [
+        "20466665|Phosphorus|Stroke",
+        "20482278|Vitamin E|Coronary heart disease",
+        "20482788|Alcohol|Hemorrhagic stroke",
+        "20482788|Alcohol|Ischemic stroke",
+        "20482788|Alcohol|Stroke",
+        "20483002|Alcohol|Ischemic stroke",
+        "20483002|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "98e27ef1d888a5e159122d7507999700f18e7d89acc29de8ae848d15da88f4c7",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAR'",
+      "last_deferred_at": "2026-09-14T00:25:48.565547-04:00",
+      "context_ids": [
+        "17322182|Alcohol|Coronary heart disease",
+        "17322182|Alcohol|Ischemic stroke",
+        "17322182|Alcohol|Stroke",
+        "17336308|Alcohol|Myocardial infarction",
+        "17336893|Omega-3 fatty acids|Atrial fibrillation",
+        "17339564|Alcohol|Myocardial infarction",
+        "17339565|Alcohol|Cardiovascular disease",
+        "17339565|Alcohol|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "9b4d09c278a59e2eb95b7a319e9f667a6385db46c06c9ce87c50a5fb7251e108",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:41.452213-04:00",
+      "context_ids": [
+        "27442501|Alcohol|Cardiovascular disease",
+        "27442679|Calcium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "9c5bcaf6eae9f98d566a43a5dbebc94e4aaaed74b0dc7896adbf489d6a68a548",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 36178742|Berberine|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T17:33:38.379837-04:00",
+      "context_ids": [
+        "36178742|Berberine|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "9d28b2a23fe156692b58b916cbd24b0b9b76661dc5e2d661da9219355113d413",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:08.262856-04:00",
+      "context_ids": [
+        "38527930|Calorie-restricted diet|Cardiovascular disease",
+        "38528176|Astaxanthin|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "9df52f53d463001ed14694192e5a3dd8bd14b1823e2e87b3f9c4f112fce29174",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38628905|Glutamine|Stroke",
+      "last_deferred_at": "2026-09-09T18:52:30.596613-04:00",
+      "context_ids": [
+        "38628905|Glutamine|Stroke"
+      ]
+    },
+    {
+      "unit_key": "a072ba158ddb2c4b3dbf165acf629385ff1bc377b6c39fa1ddf36d78885209df",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:14.728126-04:00",
+      "context_ids": [
+        "39215972|Potassium|Atrial fibrillation",
+        "39216230|Collagen|Hemorrhagic stroke",
+        "39216230|Collagen|Stroke",
+        "3921727|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "a0e727eede8311bcd9e6b00d06c023c39af7ee463cf8e3e335ebb2993c97ce96",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Connection error.",
+      "last_deferred_at": "2026-09-09T11:36:41.987962-04:00",
+      "context_ids": [
+        "27442501|Alcohol|Cardiovascular disease",
+        "27442679|Calcium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "a1894f236fe3870b5f3d6d0ef6d6fa4a8e6774682abab11aae7068de40a8cb8c",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:05.845442-04:00",
+      "context_ids": [
+        "38314266|Folic acid|Stroke"
+      ]
+    },
+    {
+      "unit_key": "a198828d1e8d15c15fdfd30fa96a590901ac4d206a87e6c14a6e8e25a2da3a4e",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30571496|Carnitine|Venous thromboembolism",
+      "last_deferred_at": "2026-09-09T13:52:25.972743-04:00",
+      "context_ids": [
+        "30571496|Carnitine|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "a2e9c64612d9cd6363e30c6ef3df5d8f79a8cb897680f71d52b6d777b123c724",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:56.257008-04:00",
+      "context_ids": [
+        "37337893|Choline|Cardiovascular disease",
+        "37338800|Selenium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "a43f0a83662685f1e6e6dfe3dce432a9404112e73ff15724300fc479d2410b93",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'attributable cases per 100,000 person-years'",
+      "last_deferred_at": "2026-09-14T01:44:43.744876-04:00",
+      "context_ids": [
+        "41496133|Nitric oxide|Cardiovascular disease",
+        "41496133|Nitric oxide|Coronary heart disease",
+        "41496378|Cinnamon|Stroke",
+        "41621136|Copper|Cardiovascular disease",
+        "41621136|Copper|Coronary heart disease",
+        "41621136|Zinc|Cardiovascular disease",
+        "41621136|Zinc|Coronary heart disease",
+        "41622197|Western pattern diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "a627bf2b9aa8696e86a92f46640a1be391a9efbbe1ba9f8ed7c4c9579f8b6d4f",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:27.845258-04:00",
+      "context_ids": [
+        "31040684|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "a68e77954df5a8e954d5d974d4d115c8feaee893abaa3bf0164bafae33bb0762",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 22322924|Taurine|Coronary heart disease",
+      "last_deferred_at": "2026-09-14T00:52:56.135639-04:00",
+      "context_ids": [
+        "22321570|Omega-3 fatty acids|Atrial fibrillation",
+        "22322924|Taurine|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "a7e2be989e33189e602ec9e5f648cf21ddc88fc11b6ee290d5ce3d37db05515e",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 22075136|Tea|Myocardial infarction",
+      "last_deferred_at": "2026-09-14T00:51:55.349125-04:00",
+      "context_ids": [
+        "22074439|Antioxidants|Cardiovascular disease",
+        "22074803|Astaxanthin|Cardiovascular disease",
+        "22074803|Astaxanthin|Stroke",
+        "22074803|Vitamin E|Cardiovascular disease",
+        "22074803|Vitamin E|Stroke",
+        "22075136|Tea|Myocardial infarction",
+        "22076059|Alcohol|Cardiovascular disease",
+        "22076826|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "a8464fae6ed1ed94b92b6404cc9d5948dd9080229c8c634ea3b75cbacc6c45f1",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T01:42:38.941667-04:00",
+      "context_ids": [
+        "38576163|Potassium|Heart failure",
+        "38576163|Potassium|Heart failure with reduced ejection fraction",
+        "38628905|Glutamine|Stroke",
+        "39215972|Potassium|Atrial fibrillation",
+        "39216230|Collagen|Hemorrhagic stroke",
+        "39216230|Collagen|Stroke",
+        "3921727|Alcohol|Coronary heart disease",
+        "39243782|Planetary health diet|Stroke"
+      ]
+    },
+    {
+      "unit_key": "a85686e449192cb5830ad96bb042a6cf2eb6f676b578acdd8371def789e9240f",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:21.170449-04:00",
+      "context_ids": [
+        "30459161|Iron|Atrial fibrillation",
+        "30459161|Iron|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "a8f2ae7c9d82ffd2209315f052f5ab3a5db82ca52de4fedbb5c956d24dc19eea",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '41493438|Meditanean diet|Stroke'",
+      "last_deferred_at": "2026-09-14T01:44:14.544593-04:00",
+      "context_ids": [
+        "41493438|Mediterranean diet|Stroke",
+        "41493926|L-tyrosine|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "a9005595cc45e55728932ac3e31fbabeef00af5a282fd7f00012c531758bb434",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32909388|Phosphatidylcholine|Heart failure with reduced ejection fraction",
+      "last_deferred_at": "2026-09-09T15:26:46.714987-04:00",
+      "context_ids": [
+        "32909388|Phosphatidylcholine|Heart failure with reduced ejection fraction"
+      ]
+    },
+    {
+      "unit_key": "a932057b0c249e5cf819ecbc6a2abd1ea9607584cbe6b520b13768d3bb9419f5",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:15.700381-04:00",
+      "context_ids": [
+        "39243782|Planetary health diet|Stroke"
+      ]
+    },
+    {
+      "unit_key": "a95d256c7e4dabaa96aa785870ea2be2ace65e4e925f53e11663abc0c28731de",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'absolute risk reduction'",
+      "last_deferred_at": "2026-09-14T01:44:10.967199-04:00",
+      "context_ids": [
+        "40567497|Magnesium|Stroke",
+        "40568979|Chocolate|Cardiovascular disease",
+        "40568979|Multivitamin|Cardiovascular disease",
+        "40569483|Omega-3 fatty acids|Cardiovascular disease",
+        "40569483|Omega-3 fatty acids|Coronary heart disease",
+        "40831466|Red meat|Cardiovascular disease",
+        "40831466|Red meat|Coronary heart disease",
+        "40831942|Antioxidants|Peripheral artery disease"
+      ]
+    },
+    {
+      "unit_key": "ab9409e0cc73f8c6e1e83defece7a7081bdd02cbe569ed95fd83469df362901b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 18198394|Calcium|Stroke",
+      "last_deferred_at": "2026-09-14T00:27:12.027712-04:00",
+      "context_ids": [
+        "18175767|Low-glycemic diet|Cardiovascular disease",
+        "18176774|Alcohol|Hemorrhagic stroke",
+        "18179728|Vitamin B7|Stroke",
+        "18179798|Arachidonic acid|Myocardial infarction",
+        "18198394|Calcium|Stroke",
+        "18202033|Calcium|Myocardial infarction",
+        "18202033|Mineral supplements|Myocardial infarction",
+        "18202903|Alpha-galactosidase|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "aee19cf26aec629f57d4267a73c9553583f315ad379981313d2ce87247bae7a9",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:03.424224-04:00",
+      "context_ids": [
+        "38134264|Docosahexaenoic acid|Ischemic stroke",
+        "38134264|Docosahexaenoic acid|Stroke"
+      ]
+    },
+    {
+      "unit_key": "aef55ae1c739083056f90131d551f2e02566b3c6ae8d8a60a1a783eff7036754",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:46.182234-04:00",
+      "context_ids": [
+        "23029021|Dairy|Myocardial infarction",
+        "23029021|Dairy|Peripheral artery disease",
+        "23029021|Dairy|Stroke",
+        "23029021|Dairy|Venous thromboembolism",
+        "23029021|Legumes|Cardiovascular disease",
+        "23029021|Legumes|Myocardial infarction",
+        "23029021|Legumes|Peripheral artery disease"
+      ]
+    },
+    {
+      "unit_key": "b0db485279566ec3e15997a0bbc334c4f1584a80cba85b436c3335599b92903d",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 25573147|Docosahexaenoic acid|Cardiovascular disease",
+      "last_deferred_at": "2026-09-09T06:51:20.076142-04:00",
+      "context_ids": [
+        "25572509|Alcohol|Cardiovascular disease",
+        "25572509|Alcohol|Coronary heart disease",
+        "25573147|Docosahexaenoic acid|Cardiovascular disease",
+        "25573147|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "25573147|Omega-6 fatty acids|Cardiovascular disease",
+        "25574146|Green tea|Coronary heart disease",
+        "25574146|Green tea|Myocardial infarction",
+        "25574146|Tea|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "b139d6f15492e13d7c734a56de104da4b411e99b10cd02f10a6665a217b1eb13",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'SIR'",
+      "last_deferred_at": "2026-09-14T01:33:47.234741-04:00",
+      "context_ids": [
+        "29481578|Silica|Cardiovascular disease",
+        "29481578|Silica|Myocardial infarction",
+        "29481578|Silica|Stroke",
+        "29482046|Beta-carotene|Cardiovascular disease",
+        "29482046|Fluoride|Cardiovascular disease",
+        "29482046|L-theanine|Cardiovascular disease",
+        "29482046|Tea|Cardiovascular disease",
+        "29483085|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "b2e6ea3dbc03ee823331f9e8dccc62f20aaf2d6987f1bbfc45faa96808bfb4d5",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:51.641771-04:00",
+      "context_ids": [
+        "2841898|Polyunsaturated fat (PUFA)|Coronary heart disease",
+        "2841898|Vegetable and seed oil intake|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "b7ef55a7a98d54e6996aa91d761f591abfb0900d755aae5e4acd8a71160968b5",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 17339564|Alcohol|Myocardial infarction",
+      "last_deferred_at": "2026-09-09T02:58:30.275372-04:00",
+      "context_ids": [
+        "17336308|Alcohol|Myocardial infarction",
+        "17336893|Omega-3 fatty acids|Atrial fibrillation",
+        "17339564|Alcohol|Myocardial infarction",
+        "17339565|Alcohol|Cardiovascular disease",
+        "17339565|Alcohol|Myocardial infarction",
+        "17339565|Caffeine|Cardiovascular disease",
+        "17339565|Caffeine|Myocardial infarction",
+        "17339565|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "17339565|Polyunsaturated fat (PUFA)|Myocardial infarction",
+        "17339565|Total dietary fiber intake|Cardiovascular disease",
+        "17339565|Total dietary fiber intake|Myocardial infarction",
+        "17341713|Calorie-restricted diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "ba1780dbfa307cd8ac6781fd48565834870dae6163a80aebfd89744311546525",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'prevented fraction for the population'",
+      "last_deferred_at": "2026-09-14T01:43:18.394717-04:00",
+      "context_ids": [
+        "39633572|Collagen|Coronary heart disease",
+        "39633848|Antioxidants|Cardiovascular disease",
+        "39638675|Mediterranean diet|Cardiovascular disease",
+        "39639295|Omega-3 fatty acids|Cardiovascular disease",
+        "39639295|Omega-3 fatty acids|Myocardial infarction",
+        "39639295|Omega-3 fatty acids|Stroke",
+        "39674980|Vitamin D|Stroke",
+        "39675233|Choline|Stroke"
+      ]
+    },
+    {
+      "unit_key": "bac395843e10f1103f4aad072357f1ac83c06798b90667862e1d6348a9405918",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:08.782317-04:00",
+      "context_ids": [
+        "38573265|Plant-based diet|Heart failure",
+        "38576163|Potassium|Heart failure",
+        "38576163|Potassium|Heart failure with reduced ejection fraction"
+      ]
+    },
+    {
+      "unit_key": "bad878c666011e6caf52ac9850f3ede1387dbe160d579c612fee30efbb3f73d4",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:15:18.524320-04:00",
+      "context_ids": [
+        "9225510|Calcium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "bcdfc597308e623eedb717255f5582d6ee173c797127be7e1e6c13b12ce07514",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '42588171|Meditanean diet|Cardiovascular disease'",
+      "last_deferred_at": "2026-09-09T20:56:44.008582-04:00",
+      "context_ids": [
+        "42588171|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "bf486168a69e236e22ad8b6fec87acddbbd533e87e86e1755117a6b3d467a2af",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'attributable incidence rate difference'",
+      "last_deferred_at": "2026-09-09T20:27:06.632937-04:00",
+      "context_ids": [
+        "41621136|Copper|Cardiovascular disease",
+        "41621136|Copper|Coronary heart disease",
+        "41621136|Zinc|Cardiovascular disease",
+        "41621136|Zinc|Coronary heart disease",
+        "41622197|Western pattern diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "c03e091b9eee06c2befd5a3fbc9f84e62f61d9e1e88b70fa3daea26ce2fd09cc",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:44.733302-04:00",
+      "context_ids": [
+        "41493438|Mediterranean diet|Atrial fibrillation",
+        "41493438|Mediterranean diet|Myocardial infarction",
+        "41493438|Mediterranean diet|Peripheral artery disease",
+        "41493438|Mediterranean diet|Stroke",
+        "41493926|L-tyrosine|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "c0b6095ed131f7f51e347e00a26cea92b51aca4ab6357094c28f8d63f953872b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 36802845|Eicosapentaenoic acid|Atrial fibrillation",
+      "last_deferred_at": "2026-09-09T17:52:20.075942-04:00",
+      "context_ids": [
+        "36802845|Eicosapentaenoic acid|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "c14cb5619ff85d8816a93ab538f8f30b8fa566f38c811a008aa2be4c0a8146e9",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PAF'",
+      "last_deferred_at": "2026-09-14T01:41:44.787880-04:00",
+      "context_ids": [
+        "38526748|Plant-based diet|Cardiovascular disease",
+        "38527250|Alcohol|Hemorrhagic stroke",
+        "38527250|Alcohol|Stroke",
+        "38527325|Plant sterols and stanols|Myocardial infarction",
+        "38527325|Plant sterols and stanols|Stroke",
+        "38527930|Calorie-restricted diet|Cardiovascular disease",
+        "38528176|Astaxanthin|Cardiovascular disease",
+        "38573265|Plant-based diet|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "c1c65a159561f0e06662d2c435455538613747efac21f9773ed831754d7c8c78",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'RD'",
+      "last_deferred_at": "2026-09-09T20:45:53.051327-04:00",
+      "context_ids": [
+        "42238632|Dehydroepiandrosterone|Heart failure",
+        "42238641|Alcohol|Atrial fibrillation",
+        "42238641|Alcohol|Cardiovascular disease",
+        "42238641|Alcohol|Coronary heart disease",
+        "42241655|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "c37faed5b6ef3a421b79b5b954948bada809a77c8fb23fcc3deffca84bf7e46f",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:19.001260-04:00",
+      "context_ids": [
+        "35308270|Mediterranean diet|Cardiovascular disease",
+        "35309955|Creatine|Venous thromboembolism",
+        "35310455|Intermittent fasting|Cardiovascular disease",
+        "35311346|Potassium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "c3d4fe87d9d0b9fa5f127c704918723b3955f060e44a64e080fed87208f6bc5d",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 20463040|Conjugated linoleic acid|Myocardial infarction",
+      "last_deferred_at": "2026-09-09T04:11:44.448536-04:00",
+      "context_ids": [
+        "20466665|Phosphorus|Stroke"
+      ]
+    },
+    {
+      "unit_key": "c40a9545bf00475a31e3158f4b3486f2bedae2e69d9713bb9975a79a3d42eb60",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '26522443|Meditanean diet|Heart failure'",
+      "last_deferred_at": "2026-09-09T11:06:38.740562-04:00",
+      "context_ids": [
+        "26522443|Mediterranean diet|Peripheral artery disease",
+        "26524201|Low-fat diet|Coronary heart disease",
+        "26524201|Western pattern diet|Coronary heart disease",
+        "26526418|Sugar-sweetened beverage intake|Heart failure",
+        "26527408|Creatine|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "c4be8364534766fb1ad941aaa39f8c4f50fbfdd2ff82c50bc5d257d932274aac",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T01:45:14.544186-04:00",
+      "context_ids": [
+        "42520313|L-valine|Cardiovascular disease",
+        "42520313|Leucine|Cardiovascular disease",
+        "42520406|Docosahexaenoic acid|Atrial fibrillation",
+        "42520406|Omega-6 fatty acids|Atrial fibrillation",
+        "42522977|Docosahexaenoic acid|Cardiovascular disease",
+        "42522977|Docosahexaenoic acid|Coronary heart disease",
+        "42522977|Docosahexaenoic acid|Heart failure",
+        "42588171|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "c8745d2a7136b859c3e4aa30eb5e80079d798ba4b09a2ac42a5f34d44ede07d5",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29475876|Collagen type I|Heart failure with preserved ejection fraction",
+      "last_deferred_at": "2026-09-14T01:33:21.473416-04:00",
+      "context_ids": [
+        "29475876|Collagen type I|Heart failure with preserved ejection fraction",
+        "29475876|Collagen type I|Heart failure with reduced ejection fraction",
+        "29476748|Calcium|Atrial fibrillation",
+        "29476748|Magnesium|Atrial fibrillation",
+        "29477223|Vitamin B12|Stroke"
+      ]
+    },
+    {
+      "unit_key": "c91dd87f6459214887f54302763b8eddd5fcb568d861b20c33471a031794a79b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:46.229435-04:00",
+      "context_ids": [
+        "41621136|Copper|Cardiovascular disease",
+        "41621136|Copper|Coronary heart disease",
+        "41621136|Zinc|Cardiovascular disease",
+        "41621136|Zinc|Coronary heart disease",
+        "41622197|Western pattern diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "ca260d6081cf92412f2c5984a183e96d38353f0f9bb4fe321f1ab8b3b7a12748",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31001019|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-09T14:10:35.136564-04:00",
+      "context_ids": [
+        "31001019|Alcohol|Stroke",
+        "31001019|Red meat|Stroke"
+      ]
+    },
+    {
+      "unit_key": "cacb23b88d429dcbe65fb73da2f90b6d8b84f1891e0db44da7d5e76970c24a96",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:55.480430-04:00",
+      "context_ids": [
+        "28858890|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "cc05eb8e9eff7cf0186cbf4c80d7ad833e98d3a7b478d805c009443fd2049aa1",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:10.232747-04:00",
+      "context_ids": [
+        "38628905|Glutamine|Stroke"
+      ]
+    },
+    {
+      "unit_key": "cc243f5cad7df6bf83b8952c6df7f50f8359dd6575c4325b4d354306d8191020",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'population-attributable fraction'",
+      "last_deferred_at": "2026-09-09T18:48:20.100797-04:00",
+      "context_ids": [
+        "38526615|Alcohol|Venous thromboembolism",
+        "38526748|Plant-based diet|Cardiovascular disease",
+        "38527250|Alcohol|Hemorrhagic stroke",
+        "38527250|Alcohol|Stroke",
+        "38527325|Plant sterols and stanols|Myocardial infarction",
+        "38527325|Plant sterols and stanols|Stroke",
+        "38527930|Calorie-restricted diet|Cardiovascular disease",
+        "38528176|Astaxanthin|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "cd90cccb80f92f4b2824ba47962abc85e4324d6550a03a42204347baa26b5444",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'beta coefficient'",
+      "last_deferred_at": "2026-09-09T11:22:18.437713-04:00",
+      "context_ids": [
+        "27053269|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "d13a8f0932c49a3760f89f4212f8cf84eb48cbf41b7255f6289f12ace5f2b111",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 25573147|Docosahexaenoic acid|Cardiovascular disease",
+      "last_deferred_at": "2026-09-14T01:24:54.393937-04:00",
+      "context_ids": [
+        "25572509|Alcohol|Cardiovascular disease",
+        "25572509|Alcohol|Coronary heart disease",
+        "25573147|Docosahexaenoic acid|Cardiovascular disease",
+        "25573147|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "25573147|Omega-6 fatty acids|Cardiovascular disease",
+        "25574146|Green tea|Coronary heart disease",
+        "25574146|Green tea|Myocardial infarction",
+        "25574146|Tea|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "d1e5e8ac7ea2c5530f401101764deaac2fd64f7ba48a5afd975fcb00cf51696e",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:20.719613-04:00",
+      "context_ids": [
+        "30378449|Potassium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "d22072fd7b1fe49d7230f986dc8b7ba0da6591f87414643eb70ae771e9b58675",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:59.570813-04:00",
+      "context_ids": [
+        "37657524|Docosahexaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "d348a97724a23ca688a8c13079d3453fa9e7c2927dda867310a37869c3aa127b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:31.205706-04:00",
+      "context_ids": [
+        "22074439|Antioxidants|Cardiovascular disease",
+        "22074803|Astaxanthin|Cardiovascular disease",
+        "22074803|Astaxanthin|Stroke",
+        "22074803|Vitamin E|Cardiovascular disease",
+        "22074803|Vitamin E|Stroke",
+        "22075136|Tea|Myocardial infarction",
+        "22076059|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "d5a98f15098554eba892be26bbd37295f39c05a46d5eab0f40bf5e0ba187fcdb",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34999329|Alcohol|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T16:46:19.855802-04:00",
+      "context_ids": [
+        "34999329|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "d646402b9c96a998f986f39e9c828bdc70fda0b53b67e124dabba028d67065b2",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:15.529130-04:00",
+      "context_ids": [
+        "29728014|Ceramides|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "d6bfa4e5adc73c94e5dea80c944d403705a8585ac2053c1e62ad24cdf0b933d5",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unexpected context_id: '41493438|Meditanean diet|Atrial fibrillation'",
+      "last_deferred_at": "2026-09-09T20:24:34.691022-04:00",
+      "context_ids": [
+        "41493438|Mediterranean diet|Atrial fibrillation",
+        "41493438|Mediterranean diet|Myocardial infarction",
+        "41493438|Mediterranean diet|Peripheral artery disease",
+        "41493438|Mediterranean diet|Stroke",
+        "41493926|L-tyrosine|Venous thromboembolism",
+        "41496133|Nitric oxide|Cardiovascular disease",
+        "41496133|Nitric oxide|Coronary heart disease",
+        "41496378|Cinnamon|Stroke"
+      ]
+    },
+    {
+      "unit_key": "d7d6352e6b7e10f977e7dfd6198c3c6ccc16a0887bc852208397a58cbcfbb41a",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:58.839904-04:00",
+      "context_ids": [
+        "33674837|Mediterranean diet|Coronary heart disease",
+        "33675340|Arachidonic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "d845e66bce3aefbae99ca8d8ef3b7c989e4518871cbbcb167e3f6864a3342ce8",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31040684|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-09T14:11:29.204614-04:00",
+      "context_ids": [
+        "31040684|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "d846c27187d4f9207012a725fcc51d530cbd2d246a004dac8bb52e0028097f03",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38314266|Folic acid|Stroke",
+      "last_deferred_at": "2026-09-09T18:41:27.014687-04:00",
+      "context_ids": [
+        "38314266|Folic acid|Stroke"
+      ]
+    },
+    {
+      "unit_key": "d9c4ec19e20911bb36970cf75acfb4cfa878e8bb9f5094efca9b513b96c48266",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:45.246524-04:00",
+      "context_ids": [
+        "41496133|Nitric oxide|Cardiovascular disease",
+        "41496133|Nitric oxide|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "dc2bc205ced77f584e3159b314681314e0f0997cfb8fd4a9a6dcdb6a810758a6",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:39.771223-04:00",
+      "context_ids": [
+        "40831942|Antioxidants|Peripheral artery disease",
+        "40831942|Folic acid|Peripheral artery disease",
+        "40831942|Vitamin C|Peripheral artery disease",
+        "40831942|Vitamin E|Peripheral artery disease",
+        "40832378|Copper|Cardiovascular disease",
+        "40832378|Zinc|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "dc94d45e23d553610ba26c54a21ddd27c353e23f28f533095b4341c22bccdd39",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:51.219765-04:00",
+      "context_ids": [
+        "42238632|Dehydroepiandrosterone|Heart failure",
+        "42238641|Alcohol|Atrial fibrillation",
+        "42238641|Alcohol|Cardiovascular disease",
+        "42238641|Alcohol|Coronary heart disease",
+        "42241655|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "dcab9f41c4acb829199465ce75a9c8048a08f9b95f6fee713ce83c8e09600a10",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:54.198531-04:00",
+      "context_ids": [
+        "42520313|L-lysine|Cardiovascular disease",
+        "42520313|L-valine|Cardiovascular disease",
+        "42520313|Leucine|Cardiovascular disease",
+        "42520406|Docosahexaenoic acid|Atrial fibrillation",
+        "42520406|Omega-6 fatty acids|Atrial fibrillation",
+        "42522977|Docosahexaenoic acid|Cardiovascular disease",
+        "42522977|Docosahexaenoic acid|Coronary heart disease",
+        "42522977|Docosahexaenoic acid|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "dd2b8c77afe2b87dd81197c4249e5b78e4b6b7a2e4427b065db9d33bf30c65be",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:37.243776-04:00",
+      "context_ids": [
+        "27053269|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "dd81d837e20a7b00eb932981079b4ac4a8d7bdc7474857b34ff0b1179c074a30",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:36.805436-04:00",
+      "context_ids": [
+        "40567497|Magnesium|Stroke",
+        "40568979|Chocolate|Cardiovascular disease",
+        "40568979|Multivitamin|Cardiovascular disease",
+        "40569483|Omega-3 fatty acids|Cardiovascular disease",
+        "40569483|Omega-3 fatty acids|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "dff4a03d1fc7759effd74a425c5706a5918a50e52d0b9eceaac44816e3157d67",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:15.749560-04:00",
+      "context_ids": [
+        "34999329|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "e2ab2c275087ac2c63bd33fb9869c30e4e96215bde55f4d8c6ed96df73db0a3b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:29.264418-04:00",
+      "context_ids": [
+        "35745097|Mediterranean diet|Cardiovascular disease",
+        "35745268|Calcium|Cardiovascular disease",
+        "35745268|Calcium|Ischemic stroke",
+        "35745268|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "e4902db56ce9dffe19c5a80ec3c08c7b6043f277a0525d24fdef93538d7ef19c",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'linear mixed-model coefficient'",
+      "last_deferred_at": "2026-09-14T01:39:54.289715-04:00",
+      "context_ids": [
+        "36880390|Calcium|Heart failure",
+        "36900123|Docosahexaenoic acid|Cardiovascular disease",
+        "36900123|Eicosapentaenoic acid|Cardiovascular disease",
+        "36900459|Total dietary fiber intake|Cardiovascular disease",
+        "36901143|Eggs|Coronary heart disease",
+        "36901834|Ceramides|Cardiovascular disease",
+        "36901834|Omega-3 fatty acids|Cardiovascular disease",
+        "36901984|Paleo diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e6028ef9010b9c31f69761b32c3c4979f808cac17ebc3151948cf36427fc4c4e",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:17.888664-04:00",
+      "context_ids": [
+        "25572509|Alcohol|Cardiovascular disease",
+        "25572509|Alcohol|Coronary heart disease",
+        "25573147|Docosahexaenoic acid|Cardiovascular disease",
+        "25573147|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "25573147|Omega-6 fatty acids|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e662cf2d6de46ecacef2f2664b358e6c9df02e7ed71398147871aeb9cc6e8eda",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-09T18:19:56.119739-04:00",
+      "context_ids": [
+        "37650788|Calcium|Coronary heart disease",
+        "37656345|Calcium|Coronary heart disease",
+        "37656345|Calcium|Myocardial infarction",
+        "37656615|DASH diet|Cardiovascular disease",
+        "37656615|DASH diet|Heart failure",
+        "37657524|Docosahexaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e6918ed947c0b12a0de15cabe147e2f5fb47d18b9fcf6ef12047016ead453fd6",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:54.621822-04:00",
+      "context_ids": [
+        "28643029|Alcohol|Cardiovascular disease",
+        "28643029|Alcohol|Stroke",
+        "28645222|Fish oil|Cardiovascular disease",
+        "28645222|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "28645222|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "28645471|Calcium|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e85a19e938863db3955d0f72b95bd3ba5c0151e56f5cafb6c60de648a04a4157",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:11:47.781784-04:00",
+      "context_ids": [
+        "28094674|Omega-3 fatty acids|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "e90a6b9565303b9d547f71e163cc4c46b215c3c4adc50ddcd25570e6d0acbbd8",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:25.492873-04:00",
+      "context_ids": [
+        "35645985|Vitamin K1|Stroke"
+      ]
+    },
+    {
+      "unit_key": "e95926d229183b93275493d3c3fb4f137ca4beb945809df738b61ca4b4119e97",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'ratio estimate'",
+      "last_deferred_at": "2026-09-14T01:41:04.058943-04:00",
+      "context_ids": [
+        "37836519|Omega-3 fatty acids|Cardiovascular disease",
+        "37836519|Omega-3 fatty acids|Coronary heart disease",
+        "37836519|Omega-3 fatty acids|Myocardial infarction",
+        "37836519|Omega-3 fatty acids|Stroke",
+        "37836519|Vitamin D|Cardiovascular disease",
+        "37836519|Vitamin D|Coronary heart disease",
+        "37836519|Vitamin D|Myocardial infarction",
+        "37836519|Vitamin D|Stroke"
+      ]
+    },
+    {
+      "unit_key": "e9865d87486d5d57e1951f936a48f0cf4bad9660868420c38cc921ca22f37243",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:31.575356-04:00",
+      "context_ids": [
+        "22076826|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "ea35baa8dbbcaa78d7aedb97b78a3f81540222eae4f2963ba86bb2f153ba1162",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-09T14:10:35.287091-04:00",
+      "context_ids": [
+        "31003810|DASH diet|Heart failure",
+        "31005522|Calcium|Cardiovascular disease",
+        "31005522|Calcium|Coronary heart disease",
+        "31005534|Calcium|Coronary heart disease",
+        "31006138|Omega-3 fatty acids|Cardiovascular disease",
+        "31006335|Dairy|Coronary heart disease",
+        "31006335|Dairy|Myocardial infarction",
+        "31006335|Eggs|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "ee9624c48bb50a1e75a664830ac91571eef87bc70db3076a71f1646ea0ccc97b",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:40.083832-04:00",
+      "context_ids": [
+        "31733345|Vitamin D|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "ef16cba526fd98a6b94083d3225e92027f4780655db5f86eddc9a4aa6cf00913",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:12:26.518078-04:00",
+      "context_ids": [
+        "31001019|Alcohol|Stroke",
+        "31001019|Red meat|Stroke"
+      ]
+    },
+    {
+      "unit_key": "f6015ac3843ecb6a709117b41dabd8afff83b62cfffb28ae04d9106f85eac148",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'attributable CVD cases'",
+      "last_deferred_at": "2026-09-09T20:04:44.591281-04:00",
+      "context_ids": [
+        "40831466|Red meat|Cardiovascular disease",
+        "40831466|Red meat|Coronary heart disease",
+        "40831942|Antioxidants|Peripheral artery disease",
+        "40831942|Folic acid|Peripheral artery disease",
+        "40831942|Vitamin C|Peripheral artery disease",
+        "40831942|Vitamin E|Peripheral artery disease",
+        "40832378|Copper|Cardiovascular disease",
+        "40832378|Zinc|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "f6376a1ec1a40adc02be61fc43903a93827bd68d0743657d6e2395895d3ef507",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:13:48.649738-04:00",
+      "context_ids": [
+        "36880390|Calcium|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "f74608782b28679af99f9beaac110189a6339eff288b2e7841699f023bd2b384",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 17921367|Dairy|Coronary heart disease",
+      "last_deferred_at": "2026-09-09T03:11:27.206187-04:00",
+      "context_ids": [
+        "17921368|Soy|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "f9a81bb4342fd765b07ff8ccb4a82f5979c63813a292119c3b8f5aeb7398b91c",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.048082395011, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:14:23.534416-04:00",
+      "context_ids": [
+        "39639295|Omega-3 fatty acids|Stroke"
+      ]
+    },
+    {
+      "unit_key": "fa1d0821e9ba263d5b4a997ed49926e250d77d33511fb396ca3f7288284a87c5",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34999329|Alcohol|Coronary heart disease",
+      "last_deferred_at": "2026-09-14T01:38:06.973759-04:00",
+      "context_ids": [
+        "34710343|Eicosapentaenoic acid|Atrial fibrillation",
+        "34999329|Alcohol|Coronary heart disease",
+        "35308270|Mediterranean diet|Cardiovascular disease",
+        "35309955|Creatine|Venous thromboembolism",
+        "35310455|Intermittent fasting|Cardiovascular disease",
+        "35311346|Potassium|Cardiovascular disease",
+        "35311346|Potassium|Stroke",
+        "3531531|Nicotinic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "fb878cecc73282b37c969733847bf8a61cb17405c0bcb6c96521ad41e3d95ed6",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'PR'",
+      "last_deferred_at": "2026-09-14T01:31:01.233700-04:00",
+      "context_ids": [
+        "27405619|Calcium|Coronary heart disease",
+        "27405619|Calcium|Myocardial infarction",
+        "27405619|Calcium|Stroke",
+        "27406157|Selenium|Atrial fibrillation",
+        "27406491|Alcohol|Cardiovascular disease",
+        "27409811|BCAAs|Cardiovascular disease",
+        "27442501|Alcohol|Cardiovascular disease",
+        "27442679|Calcium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "fc12fa7f5a283cfa192e7e66e44b518983ff34ac05f4c328684ff1ad721fee49",
+      "problem_type": "strict_validation",
+      "last_error": "chatgpt second response failed strict validation: Unsupported effect_type for pooling: 'HRR'",
+      "last_deferred_at": "2026-09-14T01:47:39.326994-04:00",
+      "context_ids": [
+        "9229206|Alcohol|Coronary heart disease",
+        "9719790|Alcohol|Cardiovascular disease",
+        "972020|Polyunsaturated fat (PUFA)|Coronary heart disease",
+        "9723625|Vitamin E|Coronary heart disease",
+        "9723625|Vitamin E|Myocardial infarction",
+        "9725654|Beta-carotene|Coronary heart disease",
+        "9725654|Folic acid|Coronary heart disease",
+        "9725654|Potassium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "fe65c88c623aee992b00fb80579c866015139688de9cd67548b533cab97a21a4",
+      "problem_type": "gateway",
+      "last_error": "chatgpt second gateway call failed: Error code: 429 - {'error': {'message': 'Budget has been exceeded! Key=[REDACTED] (sk-...psWw) Current cost: 2000.043088695005, Max budget: 2000.0', 'type': 'budget_exceeded', 'param': None, 'code': '429'}}",
+      "last_deferred_at": "2026-09-10T23:10:14.296480-04:00",
+      "context_ids": [
+        "20466665|Phosphorus|Stroke",
+        "20482278|Vitamin E|Coronary heart disease",
+        "20482788|Alcohol|Hemorrhagic stroke",
+        "20482788|Alcohol|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "fe85fe8176386bd2527c4e75308fe2d961a21dd34ecd0dbb472eddd1d6b4acfb",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 18180395|Vitamin D|Cardiovascular disease",
+      "last_deferred_at": "2026-09-09T03:15:57.202638-04:00",
+      "context_ids": [
+        "18179728|Vitamin B7|Stroke",
+        "18179798|Arachidonic acid|Myocardial infarction"
+      ]
+    }
+  ]
+}

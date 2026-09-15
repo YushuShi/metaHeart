@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T17:51:47.161455-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "36785914|Iron|Heart failure",
+    "36786861|Collagen|Stroke",
+    "36787830|Nitric oxide|Coronary heart disease",
+    "36788562|Vitamin D|Cardiovascular disease",
+    "36788655|Alcohol|Ischemic stroke",
+    "36788655|Alcohol|Stroke",
+    "36789778|Mediterranean diet|Cardiovascular disease",
+    "36789934|Whole-grain intake|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 36785914|Iron|Heart failure",
+  "results": [
+    {
+      "context_id": "36785914|Iron|Heart failure",
+      "pmid": "36785914",
+      "pmcid": "PMC10106665",
+      "published_date": "2023-04-01",
+      "title": "Predictive value of serum iron on heart failure in patients with acute ST-segment elevation myocardial infarction.",
+      "authors": [
+        "Chen W",
+        "Lin G",
+        "Dai C",
+        "Xu K"
+      ],
+      "journal": "Clinical cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+      "exposure": "Iron",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Serum iron was associated with heart failure developing after STEMI in a human case-control analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.804,
+        "effect_type": "OR",
+        "ci_lower": 0.699,
+        "ci_upper": 0.924,
+        "p_value": 0.05,
+        "ci_confidence_level": 95,
+        "total_n": 72,
+        "cases": 41,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "after acute STEMI",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with acute STEMI with or without subsequent heart failure",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 41 patients with heart failure after STEMI and 31 controls were included in the study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Methods; total_n derived from reported group counts 41 + 31 = 72"
+          },
+          "cases": {
+            "excerpt": "A total of 41 patients with heart failure after STEMI and 31 controls were included in the study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Binary logistic regression analyses demonstrated that serum iron (odds ratio [OR]: 0.804, 95% confidence interval [CI]: 0.699-0.924) and Tn-I (OR: 1.072, 95% CI: 1.011-1.137) were independent predictors for heart failure (p < .05, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Binary logistic regression analyses demonstrated that serum iron (odds ratio [OR]: 0.804, 95% confidence interval [CI]: 0.699-0.924) and Tn-I (OR: 1.072, 95% CI: 1.011-1.137) were independent predictors for heart failure (p < .05, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "were independent predictors for heart failure (p < .05, respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A total of 41 patients with heart failure after STEMI and 31 controls were included in the study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "heart failure after acute ST-segment elevation myocardial infarction (STEMI)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Objective"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "the relationship between serum iron and heart failure after acute ST-segment elevation myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36785914/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "36786861|Collagen|Stroke",
+      "pmid": "36786861",
+      "pmcid": "PMC10130117",
+      "published_date": "2023-05-01",
+      "title": "Pontine autosomal dominant microangiopathy with leukoencephalopathy: Col4A1 gene variants in the original family and sporadic stroke.",
+      "authors": [
+        "Roos J",
+        "Müller S",
+        "Giese A",
+        "Appenzeller S",
+        "Ringelstein EB",
+        "Fiehler J",
+        "Berger K",
+        "Rolfs A",
+        "Hagel C",
+        "Kuhlenbäumer G"
+      ],
+      "journal": "Journal of neurology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36786861/",
+      "exposure": "Collagen",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study examined COL4A1 gene variants rather than a population-wide collagen exposure effect.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36787830|Nitric oxide|Coronary heart disease",
+      "pmid": "36787830",
+      "pmcid": "",
+      "published_date": "2023-04-01",
+      "title": "Exploring nitric oxide as a crucial prognostic biomarker of coronary artery disease.",
+      "authors": [
+        "Adam LN",
+        "Oraha AY",
+        "Shekha MS",
+        "Al-Habib OAM"
+      ],
+      "journal": "Prostaglandins & other lipid mediators",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+      "exposure": "Nitric oxide",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study compared serum nitric oxide levels between coronary artery disease cases and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 100,
+        "cases": 70,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "Duhok",
+        "ethnicity": "NA",
+        "population": "Coronary artery disease cases and control subjects in the Duhok population",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Case-control study, 70 CAD and 30 control subjects were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Methods; total_n derived from reported group counts 70 + 30 = 100"
+          },
+          "cases": {
+            "excerpt": "Case-control study, 70 CAD and 30 control subjects were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "diminished levels of serum NO in CAD groups compared to controls (P < 0.05)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "diminished levels of serum NO in CAD groups compared to controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "Case-control study, 70 CAD and 30 control subjects were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "a significantly high Odds ratio associated with CAD in the Duhok population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Results"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "the serum NO was assessed by using an ELISA plate and reader covering 540 nm",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36787830/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "36788562|Vitamin D|Cardiovascular disease",
+      "pmid": "36788562",
+      "pmcid": "PMC9930263",
+      "published_date": "2023-02-15",
+      "title": "Fok I and Bsm I gene polymorphism of vitamin D receptor and essential hypertension: a mechanistic link.",
+      "authors": [
+        "Awasthi R",
+        "Manger PT",
+        "Khare RK"
+      ],
+      "journal": "Clinical hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36788562/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of vitamin D receptor polymorphisms and hypertension.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36788655|Alcohol|Ischemic stroke",
+      "pmid": "36788655",
+      "pmcid": "PMC10013939",
+      "published_date": "2023-03-01",
+      "title": "Health behavior of young patients with ischemic stroke in Estonia: A score of five factors.",
+      "authors": [
+        "Saapar M",
+        "Vibo R",
+        "Schneider S",
+        "Kõrv L",
+        "Mallene S",
+        "Kõrv J"
+      ],
+      "journal": "Brain and behavior",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The study compared pre-stroke alcohol behavior between ischemic stroke cases and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2131,
+        "cases": 342,
+        "comparison_type": "frequent alcohol use (at least weekly) versus less frequent use",
+        "design": "case_control",
+        "timing": "before ischemic stroke",
+        "continent": null,
+        "country": "Estonia",
+        "location": "Estonia",
+        "ethnicity": "NA",
+        "population": "Patients aged 18-54 years with ischemic stroke and Estonian adult population controls",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Comparing 342 patients and 1789 controls, daily smoking (49.0% vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Results; total_n derived from reported group counts 342 + 1789 = 2131"
+          },
+          "cases": {
+            "excerpt": "Comparing 342 patients and 1789 controls, daily smoking (49.0% vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "frequent alcohol use (≥ weekly) (39.9% vs. 34.0%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "The health behavior of patients aged 18-54 years who suffered an ischemic stroke from 2013 to 2020 in Estonia was compared to the Health Behavior among Estonian Adult Population 2014 study sample.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Before stroke, young patients displayed significantly worse health behavior than the general population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Conclusion"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "patients aged 18-54 years who suffered an ischemic stroke from 2013 to 2020 in Estonia",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "excessive alcohol consumption (7 days, >8 units/females, >16 units/males)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Results"
+          },
+          "exposure_measurement": {
+            "excerpt": "alcohol intake (quantity and frequency)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "No",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "36788655|Alcohol|Stroke",
+      "pmid": "36788655",
+      "pmcid": "PMC10013939",
+      "published_date": "2023-03-01",
+      "title": "Health behavior of young patients with ischemic stroke in Estonia: A score of five factors.",
+      "authors": [
+        "Saapar M",
+        "Vibo R",
+        "Schneider S",
+        "Kõrv L",
+        "Mallene S",
+        "Kõrv J"
+      ],
+      "journal": "Brain and behavior",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36788655/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic stroke cases were reported, which cannot substitute for the broader stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36789778|Mediterranean diet|Cardiovascular disease",
+      "pmid": "36789778",
+      "pmcid": "",
+      "published_date": "2023-07-01",
+      "title": "Are serum uric acid levels predictors of cardiovascular risk? An update.",
+      "authors": [
+        "Georgoulis M",
+        "Mikhailidis DP",
+        "Panagiotakos DB"
+      ],
+      "journal": "Current opinion in cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36789778/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of serum uric acid and cardiovascular risk rather than an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36789934|Whole-grain intake|Cardiovascular disease",
+      "pmid": "36789934",
+      "pmcid": "",
+      "published_date": "2023-01-01",
+      "title": "Consumption of whole grains and refined grains and associated risk of cardiovascular disease events and all-cause mortality: a systematic review and dose-response meta-analysis of prospective cohort studies.",
+      "authors": [
+        "Hu H",
+        "Zhao Y",
+        "Feng Y",
+        "Yang X",
+        "Li Y",
+        "Wu Y",
+        "Yuan L",
+        "Zhang J",
+        "Li T",
+        "Huang H",
+        "Li X",
+        "Zhang M",
+        "Sun L",
+        "Hu D"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36789934/",
+      "exposure": "Whole-grain intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a systematic review and dose-response meta-analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

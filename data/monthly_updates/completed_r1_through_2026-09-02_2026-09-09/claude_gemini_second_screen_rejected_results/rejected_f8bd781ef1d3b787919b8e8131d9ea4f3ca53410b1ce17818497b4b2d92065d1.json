@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:44:45.243748-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "17629106|Alcohol|Coronary heart disease",
+    "17629106|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17629106|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "17629106|Alcohol|Coronary heart disease",
+      "pmid": "17629106",
+      "pmcid": "",
+      "published_date": "2007-06-01",
+      "title": "[Coronary heart disease risk factors in Croatia and worldwide: results of the Interheart study].",
+      "authors": [
+        "Carević V",
+        "Rumboldt M",
+        "Rumboldt Z",
+        "Interheart Investigators"
+      ],
+      "journal": "Acta medica Croatica : casopis Hravatske akademije medicinskih znanosti",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported alcohol result concerns risk of first acute myocardial infarction, not a separately reported coronary heart disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17629106|Alcohol|Myocardial infarction",
+      "pmid": "17629106",
+      "pmcid": "",
+      "published_date": "2007-06-01",
+      "title": "[Coronary heart disease risk factors in Croatia and worldwide: results of the Interheart study].",
+      "authors": [
+        "Carević V",
+        "Rumboldt M",
+        "Rumboldt Z",
+        "Interheart Investigators"
+      ],
+      "journal": "Acta medica Croatica : casopis Hravatske akademije medicinskih znanosti",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study in south Croatia reporting an adjusted odds ratio for regular alcohol consumption and first acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.63,
+        "effect_type": "OR",
+        "ci_lower": 0.40185894154736296,
+        "ci_upper": 0.9876599945038713,
+        "p_value": 0.044,
+        "ci_confidence_level": 95.0,
+        "total_n": 527,
+        "cases": 263,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": "1999-2002",
+        "continent": "Europe",
+        "country": "Croatia",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with first acute myocardial infarction admitted to a coronary care unit and age- and sex-matched controls without previously known coronary heart disease",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During the study period 263 cases and 264 controls were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, results; total_n derived from reported group counts 263 + 264 = 527"
+          },
+          "cases": {
+            "excerpt": "During the study period 263 cases and 264 controls were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Regular consumption of alcohol decreased coronary risk by approximately one third (OR 0.63; p=0.044).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "(OR 0.63; p=0.044)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Regular consumption of alcohol decreased coronary risk by approximately one third",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "we have conducted a case-control study to examine the relationship between several CHD risk factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "We took part in the INTERHEART study over 4 years (1999-2002).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Cases were all eligible patients with first AMI admitted to the Coronary Care Unit, Split University Hospital.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The proportion of males (74.6%) was threefold that of females.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Structured questionnaires were administered and physical examinations were undertaken in the same manner in cases and controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17629106/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.044",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "standard_error": 0.22940150307005994,
+        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+        "ci_source_p_value": 0.044,
+        "ci_source_p_value_role": "exact_two_sided_target_effect",
+        "ci_imputed": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

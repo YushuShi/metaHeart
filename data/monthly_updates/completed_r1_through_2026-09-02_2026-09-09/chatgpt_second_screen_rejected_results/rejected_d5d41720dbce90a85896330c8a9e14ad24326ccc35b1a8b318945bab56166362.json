@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:35:02.785989-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "14519183|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 14519183|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "14519183|Alcohol|Myocardial infarction",
+      "pmid": "14519183",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "Abstention, alcohol use and risk of myocardial infarction in men and women taking account of social support and working conditions: the SHEEP case-control study.",
+      "authors": [
+        "Romelsjö A",
+        "Branting M",
+        "Hallqvist J",
+        "Alfredsson L",
+        "Hammar N",
+        "Leifman A",
+        "Ahlbom A"
+      ],
+      "journal": "Addiction (Abingdon, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study evaluated alcohol use in relation to first myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3905,
+        "cases": 1566,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "1992-1994",
+        "continent": null,
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Swedish citizens aged 45-70 years with first myocardial infarction and population controls",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "There were 1095 cases of MI in men and 471 in women (928 and 372 were non-fatal), and 2339 living controls from the general population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+            "location": "Abstract, sample description; total_n derived from reported group counts 1095 + 471 + 2339 = 3905"
+          },
+          "cases": {
+            "excerpt": "There were 1095 cases of MI in men and 471 in women (928 and 372 were non-fatal), and 2339 living controls from the general population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+            "location": "Abstract, sample description; cases derived from reported group counts 1095 + 471 = 1566"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Data came from a case-control study, the Stockholm Heart Epidemiology Program (SHEEP), including first MI among Swedish citizens 45-70 years old.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Stockholm County 1992-94.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "There were 1095 cases of MI in men and 471 in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+            "location": "Abstract, sample description"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information about alcohol use at different periods in life and job strain, social anchorage and life control besides pre-existing health problems, smoking, physical activity, socio-economic status and marital status was obtained by a questionnaire from the cases and the controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14519183/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

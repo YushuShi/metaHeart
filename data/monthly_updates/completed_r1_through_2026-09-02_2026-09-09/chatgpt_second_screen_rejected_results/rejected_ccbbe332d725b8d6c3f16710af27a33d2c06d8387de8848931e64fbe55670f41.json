@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:02:49.654519-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "9888642|Polyunsaturated fat (PUFA)|Coronary heart disease",
+    "9888651|Alcohol|Coronary heart disease",
+    "9890070|Iron|Heart failure",
+    "9892451|Alcohol|Ischemic stroke",
+    "9892451|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 9892451|Alcohol|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "9888642|Polyunsaturated fat (PUFA)|Coronary heart disease",
+      "pmid": "9888642",
+      "pmcid": "",
+      "published_date": "1998-12-01",
+      "title": "Postprandial lipaemia and haemostatic factors.",
+      "authors": [
+        "Miller GJ"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9888642/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review discusses postprandial haemostatic mechanisms rather than original coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9888651|Alcohol|Coronary heart disease",
+      "pmid": "9888651",
+      "pmcid": "",
+      "published_date": "1998-12-01",
+      "title": "Changes in postprandial lipoproteins of low and high density caused by moderate alcohol consumption with dinner.",
+      "authors": [
+        "van Tol A",
+        "van der Gaag MS",
+        "Scheek LM",
+        "van Gent T",
+        "Hendriks HF"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9888651/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports postprandial lipid changes but no coronary heart disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9890070|Iron|Heart failure",
+      "pmid": "9890070",
+      "pmcid": "",
+      "published_date": "1998-06-01",
+      "title": "Juvenile haemochromatosis.",
+      "authors": [
+        "Camaschella C"
+      ],
+      "journal": "Bailliere's clinical gastroenterology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9890070/",
+      "exposure": "Iron",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative overview describes heart failure as a manifestation of juvenile haemochromatosis without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9892451|Alcohol|Ischemic stroke",
+      "pmid": "9892451",
+      "pmcid": "",
+      "published_date": "1999-01-06",
+      "title": "The protective effect of moderate alcohol consumption on ischemic stroke.",
+      "authors": [
+        "Sacco RL",
+        "Elkind M",
+        "Boden-Albala B",
+        "Lin IF",
+        "Kargman DE",
+        "Hauser WA",
+        "Shea S",
+        "Paik MC"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study reports alcohol consumption in relation to first ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.51,
+        "effect_type": "OR",
+        "ci_lower": 0.39,
+        "ci_upper": 0.67,
+        "p_value": 1.0734246642358829e-06,
+        "ci_confidence_level": 95,
+        "total_n": 1816,
+        "cases": 677,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based case-control study",
+        "timing": "July 1993 to June 1997",
+        "continent": "North America",
+        "country": "United States",
+        "location": "northern Manhattan, New York, NY",
+        "ethnicity": "NA",
+        "population": "Adults aged 40 years or older in northern Manhattan",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases (n = 677) had first ischemic stroke and were matched to community controls (n = 1139) derived through random digit dialing by age, sex, and race/ethnicity. Mean +/- SD age of cases was 70.0+/-12.7 years; 55.8% were women; 19.5% were white, 28.4% black, and 50.7% Hispanic.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Methods; total_n derived from reported group counts 677 + 1139 = 1816"
+          },
+          "cases": {
+            "excerpt": "Cases (n = 677) had first ischemic stroke and were matched to community controls (n = 1139) derived through random digit dialing by age, sex, and race/ethnicity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Moderate alcohol consumption, up to 2 drinks per day, was significantly protective for ischemic stroke after adjustment for cardiac disease, hypertension, diabetes, current smoking, body mass index, and education (odds ratio [OR], 0.51; 95% confidence interval [CI], 0.39-0.67).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Moderate alcohol consumption, up to 2 drinks per day, was significantly protective for ischemic stroke after adjustment for cardiac disease, hypertension, diabetes, current smoking, body mass index, and education (odds ratio [OR], 0.51; 95% confidence interval [CI], 0.39-0.67).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Population-based case-control study conducted between July 1993 and June 1997.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "conducted between July 1993 and June 1997",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "northern Manhattan, New York, NY",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Multiethnic population in northern Manhattan, New York, NY",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "This protective effect of alcohol consumption was detected in both younger and older groups, in men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Moderate alcohol consumption, up to 2 drinks per day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.13804615225833025,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "9892451|Alcohol|Stroke",
+      "pmid": "9892451",
+      "pmcid": "",
+      "published_date": "1999-01-06",
+      "title": "The protective effect of moderate alcohol consumption on ischemic stroke.",
+      "authors": [
+        "Sacco RL",
+        "Elkind M",
+        "Boden-Albala B",
+        "Lin IF",
+        "Kargman DE",
+        "Hauser WA",
+        "Shea S",
+        "Paik MC"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9892451/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is specifically ischemic stroke and cannot substitute for the broader stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

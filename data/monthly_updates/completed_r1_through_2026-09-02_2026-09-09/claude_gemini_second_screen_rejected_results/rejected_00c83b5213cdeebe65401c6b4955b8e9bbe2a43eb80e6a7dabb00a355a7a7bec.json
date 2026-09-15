@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:27:57.963756-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "12627184|Beta-carotene|Myocardial infarction",
+    "12627184|Insoluble dietary fiber intake|Myocardial infarction",
+    "12627184|Soluble dietary fiber intake|Myocardial infarction",
+    "12627184|Total dietary fiber intake|Myocardial infarction",
+    "12627184|Vitamin C|Myocardial infarction",
+    "12627184|Vitamin E|Myocardial infarction",
+    "12627187|Folic acid|Cardiovascular disease",
+    "12627886|Vitamin K|Hemorrhagic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12627184|Insoluble dietary fiber intake|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "12627184|Beta-carotene|Myocardial infarction",
+      "pmid": "12627184",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Fiber intake and risk of nonfatal acute myocardial infarction.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Bertuzzi M",
+        "Tavani A"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+      "exposure": "Beta-carotene",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Beta-carotene appears only as a covariate in the adjustment model, not as an assessed exposure with its own risk estimate for myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12627184|Insoluble dietary fiber intake|Myocardial infarction",
+      "pmid": "12627184",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Fiber intake and risk of nonfatal acute myocardial infarction.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Bertuzzi M",
+        "Tavani A"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+      "exposure": "Insoluble dietary fiber intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study reporting an adjusted odds ratio for total insoluble fiber intake and first nonfatal acute myocardial infarction.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.77,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "Northern Italy",
+        "ethnicity": "NA",
+        "population": "Patients hospitalized with first nonfatal acute myocardial infarction and hospital controls with acute conditions",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 507 cases of first nonfatal AMI and 478 controls in hospital for acute conditions. Subjects were interviewed with a questionnaire that included a validated food frequency section.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "A total of 507 cases of first nonfatal AMI and 478 controls in hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared with the lowest one, the OR in the highest tertile was 0.72 for total fiber, 0.64 for soluble fiber, 0.77 for total insoluble fiber, 0.71 for cellulose, 0.81 for insoluble non-cellulosic polysaccharides, 0.82 for vegetable fiber, 0.64 for fruit fiber and 1.11 for cereal fiber, and the estimates were statistically significant for soluble and fruit fiber. When further adjusted for beta-carotene, vitamin C and vitamin E intake, the fruit fiber still showed the strongest inverse relation, although the association was no longer significant.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with the lowest one, the OR in the highest tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Hospital-based case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, design"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "Northern Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Northern Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Subjects were interviewed with a questionnaire that included a validated food frequency section.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12627184|Soluble dietary fiber intake|Myocardial infarction",
+      "pmid": "12627184",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Fiber intake and risk of nonfatal acute myocardial infarction.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Bertuzzi M",
+        "Tavani A"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+      "exposure": "Soluble dietary fiber intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for soluble fiber intake and first nonfatal acute myocardial infarction.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.64,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "Northern Italy",
+        "ethnicity": "NA",
+        "population": "Patients hospitalized with first nonfatal acute myocardial infarction and hospital controls with acute conditions",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 507 cases of first nonfatal AMI and 478 controls in hospital for acute conditions. Subjects were interviewed with a questionnaire that included a validated food frequency section.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "A total of 507 cases of first nonfatal AMI and 478 controls in hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared with the lowest one, the OR in the highest tertile was 0.72 for total fiber, 0.64 for soluble fiber, 0.77 for total insoluble fiber, 0.71 for cellulose, 0.81 for insoluble non-cellulosic polysaccharides, 0.82 for vegetable fiber, 0.64 for fruit fiber and 1.11 for cereal fiber, and the estimates were statistically significant for soluble and fruit fiber. When further adjusted for beta-carotene, vitamin C and vitamin E intake, the fruit fiber still showed the strongest inverse relation, although the association was no longer significant.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Compared with the lowest one, the OR in the highest tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Hospital-based case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, design"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "Northern Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Northern Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Subjects were interviewed with a questionnaire that included a validated food frequency section.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12627184|Total dietary fiber intake|Myocardial infarction",
+      "pmid": "12627184",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Fiber intake and risk of nonfatal acute myocardial infarction.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Bertuzzi M",
+        "Tavani A"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for total fiber intake and first nonfatal acute myocardial infarction.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.72,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "Northern Italy",
+        "ethnicity": "NA",
+        "population": "Patients hospitalized with first nonfatal acute myocardial infarction and hospital controls with acute conditions",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 507 cases of first nonfatal AMI and 478 controls in hospital for acute conditions. Subjects were interviewed with a questionnaire that included a validated food frequency section.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "A total of 507 cases of first nonfatal AMI and 478 controls in hospital for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared with the lowest one, the OR in the highest tertile was 0.72 for total fiber, 0.64 for soluble fiber, 0.77 for total insoluble fiber, 0.71 for cellulose, 0.81 for insoluble non-cellulosic polysaccharides, 0.82 for vegetable fiber, 0.64 for fruit fiber and 1.11 for cereal fiber, and the estimates were statistically significant for soluble and fruit fiber. When further adjusted for beta-carotene, vitamin C and vitamin E intake, the fruit fiber still showed the strongest inverse relation, although the association was no longer significant.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with the lowest one, the OR in the highest tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Hospital-based case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, design"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "Northern Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Northern Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Subjects were interviewed with a questionnaire that included a validated food frequency section.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12627184|Vitamin C|Myocardial infarction",
+      "pmid": "12627184",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Fiber intake and risk of nonfatal acute myocardial infarction.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Bertuzzi M",
+        "Tavani A"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+      "exposure": "Vitamin C",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Vitamin C intake is only used as an adjustment covariate; no vitamin C-specific risk estimate for myocardial infarction is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12627184|Vitamin E|Myocardial infarction",
+      "pmid": "12627184",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Fiber intake and risk of nonfatal acute myocardial infarction.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Bertuzzi M",
+        "Tavani A"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627184/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Vitamin E intake appears only in the adjustment model, with no vitamin E-specific estimate for myocardial infarction risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12627187|Folic acid|Cardiovascular disease",
+      "pmid": "12627187",
+      "pmcid": "",
+      "published_date": "2003-03-01",
+      "title": "Reduction in plasma total homocysteine through increasing folate intake in healthy individuals is not associated with changes in measures of antioxidant activity or oxidant damage.",
+      "authors": [
+        "Moat SJ",
+        "Hill MH",
+        "McDowell IF",
+        "Pullin CH",
+        "Ashfield-Watt PA",
+        "Clark ZE",
+        "Whiting JM",
+        "Newcombe RG",
+        "Lewis MJ",
+        "Powers HJ"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627187/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The trial reports homocysteine, antioxidant activity and oxidant damage measures only, with no incident cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12627886|Vitamin K|Hemorrhagic stroke",
+      "pmid": "12627886",
+      "pmcid": "",
+      "published_date": "2003-02-01",
+      "title": "Surgical treatment of spontaneous intracerebral hemorrhage in a full-term infant with coagulopathy--case report.",
+      "authors": [
+        "Yokoyama S",
+        "Takayama K",
+        "Murakami T",
+        "Ishikawa Y",
+        "Fujiwara N",
+        "Ganaha H"
+      ],
+      "journal": "Neurologia medico-chirurgica",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12627886/",
+      "exposure": "Vitamin K",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a single non-comparative case report of surgical treatment in an infant, not a comparative study of vitamin K and hemorrhagic stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

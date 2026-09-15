@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:27:16.065014-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "12525799|Total dietary fiber intake|Stroke",
+    "12529493|Vitamin E|Coronary heart disease",
+    "12529869|Alcohol|Coronary heart disease",
+    "12530773|Alcohol|Myocardial infarction",
+    "12530773|Tea|Myocardial infarction",
+    "12531843|Folic acid|Cardiovascular disease",
+    "12531843|Folic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12530773|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "12525799|Total dietary fiber intake|Stroke",
+      "pmid": "12525799",
+      "pmcid": "",
+      "published_date": "2003-01-01",
+      "title": "The effect of fiber-rich carbohydrates on features of Syndrome X.",
+      "authors": [
+        "Davy BM",
+        "Melby CL"
+      ],
+      "journal": "Journal of the American Dietetic Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12525799/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This review discusses dietary fiber and Syndrome X without reporting incident stroke results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12529493|Vitamin E|Coronary heart disease",
+      "pmid": "12529493",
+      "pmcid": "",
+      "published_date": "2003-01-01",
+      "title": "Lipoprotein oxidation and plasma vitamin E in nondiabetic normotensive obese patients.",
+      "authors": [
+        "Myara I",
+        "Alamowitch C",
+        "Michel O",
+        "Heudes D",
+        "Bariety J",
+        "Guy-Grand B",
+        "Chevalier J"
+      ],
+      "journal": "Obesity research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12529493/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports plasma vitamin E and lipoprotein oxidation but not incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12529869|Alcohol|Coronary heart disease",
+      "pmid": "12529869",
+      "pmcid": "",
+      "published_date": "2003-02-15",
+      "title": "Non-linear models for the relation between cardiovascular risk factors and intake of wine, beer and spirits.",
+      "authors": [
+        "Ambler G",
+        "Royston P",
+        "Head J"
+      ],
+      "journal": "Statistics in medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12529869/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports coronary risk-factor levels rather than incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12530773|Alcohol|Myocardial infarction",
+      "pmid": "12530773",
+      "pmcid": "",
+      "published_date": "2001",
+      "title": "Alcohol, smoking, coffee and risk of non-fatal acute myocardial infarction in Italy.",
+      "authors": [
+        "Tavani A",
+        "Bertuzzi M",
+        "Negri E",
+        "Sorbara L",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports alcohol consumption in relation to a first non-fatal acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.6,
+        "effect_type": "OR",
+        "ci_lower": 0.4,
+        "ci_upper": 0.9,
+        "p_value": 0.013539182351062001,
+        "ci_confidence_level": 95,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "Higher versus lower",
+        "design": "hospital-based case-control study",
+        "timing": "1995-1999",
+        "continent": null,
+        "country": "Italy",
+        "location": "Milan, Italy",
+        "ethnicity": "NA",
+        "population": "Patients with a first non-fatal acute myocardial infarction and hospital controls admitted for acute diseases",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "507 cases with a first episode of non-fatal AMI, and 478 controls admitted to hospital for acute diseases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "507 cases with a first episode of non-fatal AMI, and 478 controls admitted to hospital for acute diseases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared to alcohol non-drinkers the OR was 0.6 (95% CI: 0.4-0.9) in drinkers, and 0.5 in drinkers of > 3 drinks/day.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to alcohol non-drinkers the OR was 0.6 (95% CI: 0.4-0.9) in drinkers, and 0.5 in drinkers of > 3 drinks/day.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared to alcohol non-drinkers the OR was 0.6 (95% CI: 0.4-0.9) in drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "Hospital-based case-control study conducted in 1995-1999 in Milan, Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Hospital-based case-control study conducted in 1995-1999 in Milan, Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Hospital-based case-control study conducted in 1995-1999 in Milan, Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected by interviewer-administered questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.20687375447019515,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "12530773|Tea|Myocardial infarction",
+      "pmid": "12530773",
+      "pmcid": "",
+      "published_date": "2001",
+      "title": "Alcohol, smoking, coffee and risk of non-fatal acute myocardial infarction in Italy.",
+      "authors": [
+        "Tavani A",
+        "Bertuzzi M",
+        "Negri E",
+        "Sorbara L",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+      "exposure": "Tea",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports tea consumption in relation to a first non-fatal acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "Higher versus lower",
+        "design": "hospital-based case-control study",
+        "timing": "1995-1999",
+        "continent": null,
+        "country": "Italy",
+        "location": "Milan, Italy",
+        "ethnicity": "NA",
+        "population": "Patients with a first non-fatal acute myocardial infarction and hospital controls admitted for acute diseases",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "507 cases with a first episode of non-fatal AMI, and 478 controls admitted to hospital for acute diseases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "507 cases with a first episode of non-fatal AMI, and 478 controls admitted to hospital for acute diseases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Hospital-based case-control study conducted in 1995-1999 in Milan, Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Hospital-based case-control study conducted in 1995-1999 in Milan, Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Hospital-based case-control study conducted in 1995-1999 in Milan, Italy.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected by interviewer-administered questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12530773/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "12531843|Folic acid|Cardiovascular disease",
+      "pmid": "12531843",
+      "pmcid": "PMC140003",
+      "published_date": "2003-01-18",
+      "title": "Folate and vitamin B-12 and risk of fatal cardiovascular disease: cohort study from Busselton, Western Australia.",
+      "authors": [
+        "Hung J",
+        "Beilby JP",
+        "Knuiman MW",
+        "Divitini M"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12531843/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study reports fatal cardiovascular disease and cardiovascular death rather than overall cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12531843|Folic acid|Coronary heart disease",
+      "pmid": "12531843",
+      "pmcid": "PMC140003",
+      "published_date": "2003-01-18",
+      "title": "Folate and vitamin B-12 and risk of fatal cardiovascular disease: cohort study from Busselton, Western Australia.",
+      "authors": [
+        "Hung J",
+        "Beilby JP",
+        "Knuiman MW",
+        "Divitini M"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12531843/",
+      "exposure": "Folic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study reports fatal coronary heart disease and coronary death rather than overall coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

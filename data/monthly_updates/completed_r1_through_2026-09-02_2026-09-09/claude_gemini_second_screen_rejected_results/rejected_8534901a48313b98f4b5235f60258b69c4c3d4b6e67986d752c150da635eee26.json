@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T11:33:45.833724-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "33604351|Dairy|Cardiovascular disease",
+    "33604351|Processed meat intake|Cardiovascular disease",
+    "33604351|Western pattern diet|Cardiovascular disease",
+    "33604809|Vitamin D|Venous thromboembolism",
+    "33605111|Western pattern diet|Coronary heart disease",
+    "33609530|Western pattern diet|Venous thromboembolism",
+    "33609583|Beta-glucans|Cardiovascular disease",
+    "33609583|Beta-glucans|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33609530|Western pattern diet|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "33604351|Dairy|Cardiovascular disease",
+      "pmid": "33604351",
+      "pmcid": "PMC7884345",
+      "published_date": "2020",
+      "title": "A Study Protocol for a Parallel-Designed Trial Evaluating the Impact of Plant-Based Diets in Comparison to Animal-Based Diets on Health Status and Prevention of Non-communicable Diseases-The Nutritional Evaluation (NuEva) Study.",
+      "authors": [
+        "Dawczynski C"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33604351/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a study protocol describing planned methods, with no original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33604351|Processed meat intake|Cardiovascular disease",
+      "pmid": "33604351",
+      "pmcid": "PMC7884345",
+      "published_date": "2020",
+      "title": "A Study Protocol for a Parallel-Designed Trial Evaluating the Impact of Plant-Based Diets in Comparison to Animal-Based Diets on Health Status and Prevention of Non-communicable Diseases-The Nutritional Evaluation (NuEva) Study.",
+      "authors": [
+        "Dawczynski C"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33604351/",
+      "exposure": "Processed meat intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a trial protocol without any original cardiovascular disease incidence findings.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33604351|Western pattern diet|Cardiovascular disease",
+      "pmid": "33604351",
+      "pmcid": "PMC7884345",
+      "published_date": "2020",
+      "title": "A Study Protocol for a Parallel-Designed Trial Evaluating the Impact of Plant-Based Diets in Comparison to Animal-Based Diets on Health Status and Prevention of Non-communicable Diseases-The Nutritional Evaluation (NuEva) Study.",
+      "authors": [
+        "Dawczynski C"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33604351/",
+      "exposure": "Western pattern diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Published protocol for a planned dietary trial; no incidence results are reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33604809|Vitamin D|Venous thromboembolism",
+      "pmid": "33604809",
+      "pmcid": "PMC7891480",
+      "published_date": "2021-06-01",
+      "title": "Role of vitamin D in treating COVID-19-associated coagulopathy: problems and perspectives.",
+      "authors": [
+        "Sengupta T",
+        "Majumder R",
+        "Majumder S"
+      ],
+      "journal": "Molecular and cellular biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33604809/",
+      "exposure": "Vitamin D",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review discussing vitamin D and coagulation in COVID-19, not an original study of venous thromboembolism incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33605111|Western pattern diet|Coronary heart disease",
+      "pmid": "33605111",
+      "pmcid": "PMC8242111",
+      "published_date": "2021-06-01",
+      "title": "Epidemiology and the Magnitude of Coronary Artery Disease and Acute Coronary Syndrome: A Narrative Review.",
+      "authors": [
+        "Ralapanawa U",
+        "Sivakanesan R"
+      ],
+      "journal": "Journal of epidemiology and global health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33605111/",
+      "exposure": "Western pattern diet",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of coronary artery disease epidemiology without original exposure-outcome analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33609530|Western pattern diet|Venous thromboembolism",
+      "pmid": "33609530",
+      "pmcid": "PMC8447962",
+      "published_date": "2021-06-01",
+      "title": "Contrasting Associations of Prudent and Western Dietary Patterns with Risk of Developing Venous Thromboembolism.",
+      "authors": [
+        "Yi SY",
+        "Steffen LM",
+        "Lutsey PL",
+        "Cushman M",
+        "Folsom AR"
+      ],
+      "journal": "The American journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+      "exposure": "Western pattern diet",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective community cohort reporting incident venous thromboembolism risk across quintiles of a Western dietary pattern score.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.58,
+        "effect_type": "HR",
+        "ci_lower": 1.13,
+        "ci_upper": 2.21,
+        "p_value": 0.007514579049031344,
+        "ci_confidence_level": 95,
+        "total_n": 14818,
+        "cases": 631,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "1987-2015, average follow-up 22 years",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Middle-aged community-dwelling adults in the Atherosclerosis Risk in Communities study",
+        "gender": "mixed",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We studied the association between dietary patterns and incident venous thromboembolism in a large US cohort. The Atherosclerosis Risk in Communities study followed 14,818 middle-aged males and females for incident venous thromboembolism over an average of 22 years between 1987 and 2015.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "With 860 total incident venous thromboembolism events, the hazard ratios (95% confidence intervals) of incident non-cancer-related venous thromboembolism (n = 631) across quintiles of the prudent dietary pattern score were 1 (reference), 1.04 (0.81-1.32), 0.84 (0.65-1.08), 0.70 (0.53-0.91), and 0.88 (0.67-1.15), P<sub>trend</sub> = .04.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Across quintiles of the Western dietary pattern score, hazard ratios of non-cancer-related venous thromboembolism were 1 (reference), 1.13 (0.87-1.45), 1.20 (0.92-1.56), 1.03 (0.77-1.39), and 1.58 (1.13-2.21), P<sub>trend</sub> = .04.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "With 860 total incident venous thromboembolism events, the hazard ratios (95% confidence intervals) of incident non-cancer-related venous thromboembolism (n = 631) across quintiles of the prudent dietary pattern score were 1 (reference), 1.04 (0.81-1.32), 0.84 (0.65-1.08), 0.70 (0.53-0.91), and 0.88 (0.67-1.15), P<sub>trend</sub> = .04. Across quintiles of the Western dietary pattern score, hazard ratios of non-cancer-related venous thromboembolism were 1 (reference), 1.13 (0.87-1.45), 1.20 (0.92-1.56), 1.03 (0.77-1.39), and 1.58 (1.13-2.21), P<sub>trend</sub> = .04.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In separate proportional hazards regression analyses, we examined associations of quintiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "over an average of 22 years between 1987 and 2015",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "a large US cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "followed 14,818 middle-aged males and females",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Trained interviewers assessed dietary intake at visits 1 and 3, using a food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33609530/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.17111918588718958,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "33609583|Beta-glucans|Cardiovascular disease",
+      "pmid": "33609583",
+      "pmcid": "",
+      "published_date": "2021-04-30",
+      "title": "β-Glucans as a panacea for a healthy heart? Their roles in preventing and treating cardiovascular diseases.",
+      "authors": [
+        "Wouk J",
+        "Dekker RFH",
+        "Queiroz EAIF",
+        "Barbosa-Dekker AM"
+      ],
+      "journal": "International journal of biological macromolecules",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33609583/",
+      "exposure": "Beta-glucans",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of beta-glucan effects on cardiovascular risk factors, not an original incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33609583|Beta-glucans|Stroke",
+      "pmid": "33609583",
+      "pmcid": "",
+      "published_date": "2021-04-30",
+      "title": "β-Glucans as a panacea for a healthy heart? Their roles in preventing and treating cardiovascular diseases.",
+      "authors": [
+        "Wouk J",
+        "Dekker RFH",
+        "Queiroz EAIF",
+        "Barbosa-Dekker AM"
+      ],
+      "journal": "International journal of biological macromolecules",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33609583/",
+      "exposure": "Beta-glucans",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Review article without original data on incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

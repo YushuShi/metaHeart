@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T23:51:49.774940-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "16126018|Vitamin B3|Myocardial infarction",
+    "16129796|Alcohol|Myocardial infarction",
+    "16130215|Vitamin E|Myocardial infarction",
+    "16130215|Vitamin E|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 16129796|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "16126018|Vitamin B3|Myocardial infarction",
+      "pmid": "16126018",
+      "pmcid": "",
+      "published_date": "2005-09-05",
+      "title": "Diet, lifestyle, and nonstatin trials: review of time to benefit.",
+      "authors": [
+        "Denke MA"
+      ],
+      "journal": "The American journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16126018/",
+      "exposure": "Vitamin B3",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of diet, lifestyle, and nonstatin trials rather than an original study of niacin and incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16129796|Alcohol|Myocardial infarction",
+      "pmid": "16129796",
+      "pmcid": "",
+      "published_date": "2005-09-06",
+      "title": "Drinking frequency, mediating biomarkers, and risk of myocardial infarction in women and men.",
+      "authors": [
+        "Mukamal KJ",
+        "Jensen MK",
+        "Grønbaek M",
+        "Stampfer MJ",
+        "Manson JE",
+        "Pischon T",
+        "Rimm EB"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original nested case-control analyses within two cohorts reporting alcohol drinking frequency and risk of incident myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1545,
+        "cases": 515,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Female nurses in the Nurses Health Study and male health professionals in the Health Professionals Follow-Up Study",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "We conducted nested case-control studies of 32,826 women enrolled in the Nurses Health Study followed up from 1990 to 1998 and 18,225 men enrolled in the Health Professionals Follow-Up Study followed up from 1994 to 2000. A total of 249 women and 266 men with incident myocardial infarction were matched on age, smoking, and date of entry to 498 female and 532 male control participants.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, methods; cases derived from reported group counts 249 + 266 = 515"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "drinking frequency tended to be associated with lower risk of myocardial infarction, with the lowest risks among those who drank 3 to 7 days per week",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We conducted nested case-control studies of 32,826 women enrolled in the Nurses Health Study followed up from 1990 to 1998 and 18,225 men enrolled in the Health Professionals Follow-Up Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Alcohol intake at least 3 to 4 days per week is associated with a lower risk of myocardial infarction among women and men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, conclusions"
+          },
+          "exposure_measurement": {
+            "excerpt": "We determined the risk of myocardial infarction related to frequency and quantity of alcohol intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129796/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "16130215|Vitamin E|Myocardial infarction",
+      "pmid": "16130215",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Bid farewell to an old but unhelpful friend. It's time to face the facts: vitamin E won't protect you from a heart attack or stroke.",
+      "authors": [],
+      "journal": "Harvard heart letter : from Harvard Medical School",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16130215/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a commentary/editorial without original comparative results on vitamin E and myocardial infarction incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16130215|Vitamin E|Stroke",
+      "pmid": "16130215",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Bid farewell to an old but unhelpful friend. It's time to face the facts: vitamin E won't protect you from a heart attack or stroke.",
+      "authors": [],
+      "journal": "Harvard heart letter : from Harvard Medical School",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16130215/",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a commentary/editorial without original comparative results on vitamin E and stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

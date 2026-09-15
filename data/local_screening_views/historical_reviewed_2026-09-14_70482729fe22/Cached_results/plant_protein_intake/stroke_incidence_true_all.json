@@ -1,0 +1,3192 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.87,
+    "ci_low": 0.75,
+    "ci_upp": 1.0,
+    "pi_low": 0.33,
+    "pi_upp": 2.27,
+    "interpretation": "Not statistically significant",
+    "i2": 1.18,
+    "tau2": 0.0,
+    "eggers_p": 0.7793508952352353,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Zheng JS et al. (2024) [PMID: 38479550]",
+        "pooled_es": 0.9284068883188061,
+        "ci_low": 0.753491218932444,
+        "ci_upp": 1.1439275317621018,
+        "is_significant": false
+      },
+      {
+        "omitted": "Preis SR et al. (2010) [PMID: 19889826]",
+        "pooled_es": 0.8910069549492232,
+        "ci_low": 0.7087599377303607,
+        "ci_upp": 1.1201160668168497,
+        "is_significant": false
+      },
+      {
+        "omitted": "Haring B et al. (2015) [PMID: 26514185]",
+        "pooled_es": 0.57013060871631,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.249,
+    "baseline_risk_percent": 24.9,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an effect size of 0.87 (95% CI: 0.75–1.0), indicating no statistically significant association between plant protein intake and stroke. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by low heterogeneity (I² = 1.18%), indicating consistent findings across the included studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Zheng JS et al. (2024) [PMID: 38479550]</th>\n      <td>-0.2183</td>\n      <td>0.1064</td>\n      <td>-0.4268</td>\n      <td>-0.0098</td>\n      <td>6423.0</td>\n      <td>31385.0</td>\n    </tr>\n    <tr>\n      <th>Preis SR et al. (2010) [PMID: 19889826]</th>\n      <td>-0.1985</td>\n      <td>0.1592</td>\n      <td>-0.5105</td>\n      <td>0.1136</td>\n      <td>1057.0</td>\n      <td>43960.0</td>\n    </tr>\n    <tr>\n      <th>Haring B et al. (2015) [PMID: 26514185]</th>\n      <td>0.0171</td>\n      <td>0.1352</td>\n      <td>-0.2479</td>\n      <td>0.2821</td>\n      <td>699.0</td>\n      <td>11601.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/plant_protein_intake/forest_stroke_incidence_primary.png?t=8983",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/plant_protein_intake/funnel_stroke_incidence_primary.png?t=4312",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/plant_protein_intake/baujat_stroke_incidence_primary.png?t=5161",
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:436614493a3a4f429d085461",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.247,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Preis SR et al. (2010) [PMID: 19889826]",
+      "PMID": "19889826",
+      "PMCID": "PMC2793104",
+      "Effect Size": 0.82,
+      "Lower CI": 0.6,
+      "Upper CI": 1.12,
+      "P Value": 0.21263671561488828,
+      "Population": "Men in the Health Professionals Follow-Up Study who were free of cardiovascular disease and cancer at baseline",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Lack of association between dietary protein intake and risk of stroke among middle-aged men.",
+      "Authors": "Preis SR, Stampfer MJ, Spiegelman D, Willett WC, Rimm EB",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2010",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/19889826/",
+      "Effect Type": "RR",
+      "SE": 0.1592259638432756,
+      "Sample Size": 43960,
+      "Cases": 1057,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "18 years of follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "top quintile versus bottom quintile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary protein (total, animal, and vegetable) was assessed with the use of a food-frequency questionnaire at 5 time points",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During 18 y of follow-up there were 1057 incident stroke events (638 ischemic, 171 hemorrhagic, and 248 of unknown type).",
+          "location": "Results, first sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "comparison": {
+          "excerpt": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom",
+          "location": "Results, comparison description",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "confidence_interval": {
+          "excerpt": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom was 1.14 (95% CI: 0.90, 1.43; P for linear trend: 0.43) for total protein, 1.11 (95% CI: 0.87, 1.41; P for linear trend: 0.52) for animal protein, and 0.82 (95% CI: 0.60, 1.12; P for linear trend: 0.17) for vegetable protein.",
+          "location": "Results, total stroke estimates",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "continent": {
+          "excerpt": "this association has not been examined among any study populations of US men",
+          "location": "Background, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "design": {
+          "excerpt": "Dietary protein (total, animal, and vegetable) was assessed with the use of a food-frequency questionnaire at 5 time points during the follow-up period of 1986-2004.",
+          "location": "Methods, exposure assessment",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "effect_size": {
+          "excerpt": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom was 1.14 (95% CI: 0.90, 1.43; P for linear trend: 0.43) for total protein, 1.11 (95% CI: 0.87, 1.41; P for linear trend: 0.52) for animal protein, and 0.82 (95% CI: 0.60, 1.12; P for linear trend: 0.17) for vegetable protein.",
+          "location": "Results, total stroke estimates",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary protein (total, animal, and vegetable) was assessed with the use of a food-frequency questionnaire at 5 time points",
+          "location": "Methods, exposure assessment",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "gender": {
+          "excerpt": "risk of stroke in men who participated in the Health Professionals Follow-Up Study",
+          "location": "Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 43,960 men who were free of cardiovascular disease and cancer at baseline were included in the analysis.",
+          "location": "Methods, sample description",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        },
+        "timing": {
+          "excerpt": "During 18 y of follow-up there were 1057 incident stroke events",
+          "location": "Results, first sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/19889826/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 43,960 men who were free of cardiovascular disease and cancer at baseline were included in the analysis.",
+        "cases": "During 18 y of follow-up there were 1057 incident stroke events (638 ischemic, 171 hemorrhagic, and 248 of unknown type).",
+        "effect_size": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom was 1.14 (95% CI: 0.90, 1.43; P for linear trend: 0.43) for total protein, 1.11 (95% CI: 0.87, 1.41; P for linear trend: 0.52) for animal protein, and 0.82 (95% CI: 0.60, 1.12; P for linear trend: 0.17) for vegetable protein.",
+        "effect_direction": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom was 1.14 (95% CI: 0.90, 1.43; P for linear trend: 0.43) for total protein, 1.11 (95% CI: 0.87, 1.41; P for linear trend: 0.52) for animal protein, and 0.82 (95% CI: 0.60, 1.12; P for linear trend: 0.17) for vegetable protein.",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom",
+        "design": "Dietary protein (total, animal, and vegetable) was assessed with the use of a food-frequency questionnaire at 5 time points during the follow-up period of 1986-2004.",
+        "timing": "During 18 y of follow-up there were 1057 incident stroke events",
+        "continent": "this association has not been examined among any study populations of US men",
+        "gender": "risk of stroke in men who participated in the Health Professionals Follow-Up Study",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "19889826|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1057,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.6,
+        "ci_scale": "ratio",
+        "ci_upper": 1.12,
+        "comparison_type": "top quintile versus bottom quintile",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.82,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During 18 y of follow-up there were 1057 incident stroke events (638 ischemic, 171 hemorrhagic, and 248 of unknown type).",
+            "location": "Results, first sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "comparison": {
+            "excerpt": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom",
+            "location": "Results, comparison description",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "confidence_interval": {
+            "excerpt": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom was 1.14 (95% CI: 0.90, 1.43; P for linear trend: 0.43) for total protein, 1.11 (95% CI: 0.87, 1.41; P for linear trend: 0.52) for animal protein, and 0.82 (95% CI: 0.60, 1.12; P for linear trend: 0.17) for vegetable protein.",
+            "location": "Results, total stroke estimates",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "continent": {
+            "excerpt": "this association has not been examined among any study populations of US men",
+            "location": "Background, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "design": {
+            "excerpt": "Dietary protein (total, animal, and vegetable) was assessed with the use of a food-frequency questionnaire at 5 time points during the follow-up period of 1986-2004.",
+            "location": "Methods, exposure assessment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "effect_size": {
+            "excerpt": "For total stroke, the relative risk for the top quintile of percentage energy from protein compared with the bottom was 1.14 (95% CI: 0.90, 1.43; P for linear trend: 0.43) for total protein, 1.11 (95% CI: 0.87, 1.41; P for linear trend: 0.52) for animal protein, and 0.82 (95% CI: 0.60, 1.12; P for linear trend: 0.17) for vegetable protein.",
+            "location": "Results, total stroke estimates",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary protein (total, animal, and vegetable) was assessed with the use of a food-frequency questionnaire at 5 time points",
+            "location": "Methods, exposure assessment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "gender": {
+            "excerpt": "risk of stroke in men who participated in the Health Professionals Follow-Up Study",
+            "location": "Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 43,960 men who were free of cardiovascular disease and cancer at baseline were included in the analysis.",
+            "location": "Methods, sample description",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          },
+          "timing": {
+            "excerpt": "During 18 y of follow-up there were 1057 incident stroke events",
+            "location": "Results, first sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19889826/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.21263671561488828,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Men in the Health Professionals Follow-Up Study who were free of cardiovascular disease and cancer at baseline",
+        "reported_effect_type": "RR",
+        "standard_error": 0.15922596384327564,
+        "timing": "18 years of follow-up",
+        "total_n": 43960,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "b8c6bca7e7b9c6fb1b12868e777d5c178b81f2b97566c577108c3521f4e28633",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "be54f68d7f75e834f4ad19f369a4fb81cd3c5bca69716e61466226ecdfef836a"
+      },
+      "Screening Record ID": "19889826|Plant protein intake|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "66e271fdd5473063a8203db5bb00b20e576f67bed5affb46d545c61977fe4760",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:162fdbfc1f9602ba83c3d933",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": true,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": false,
+      "pool_in_parent_meta_analysis": false,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Larsson SC et al. (2012) [PMID: 22854187]",
+      "PMID": "22854187",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Swedish women free of cardiovascular disease and cancer in 1997",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary protein intake and risk of stroke in women.",
+      "Authors": "Larsson SC, Virtamo J, Wolk A",
+      "Journal": "Atherosclerosis",
+      "Year": "2012",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/22854187/",
+      "Effect Type": "RR",
+      "SE": null,
+      "Sample Size": 34670,
+      "Cases": 1310,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Diet was assessed with a food-frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During 10.4 years of follow-up, 1680 stroke events were identified, including 1310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+          "location": "abstract results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "34,670 Swedish women",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "design": {
+          "excerpt": "We conducted a population-based prospective cohort study",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "effect_size": {
+          "excerpt": "Intake of total and animal protein, but not vegetable protein, was statistically significantly inversely associated with risk of total stroke and cerebral infarction",
+          "location": "abstract results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Diet was assessed with a food-frequency questionnaire.",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "gender": {
+          "excerpt": "34,670 Swedish women",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We conducted a population-based prospective cohort study consisting of 34,670 Swedish women who were free of cardiovascular disease and cancer in 1997.",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "timing": {
+          "excerpt": "During 10.4 years of follow-up",
+          "location": "abstract results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/22854187/",
+      "extraction_supporting_text": {
+        "sample_size": "We conducted a population-based prospective cohort study consisting of 34,670 Swedish women who were free of cardiovascular disease and cancer in 1997.",
+        "cases": "During 10.4 years of follow-up, 1680 stroke events were identified, including 1310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+        "effect_size": "Intake of total and animal protein, but not vegetable protein, was statistically significantly inversely associated with risk of total stroke and cerebral infarction",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "We conducted a population-based prospective cohort study",
+        "timing": "During 10.4 years of follow-up",
+        "continent": "34,670 Swedish women",
+        "gender": "34,670 Swedish women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "22854187|Plant protein intake|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1310,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Sweden",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During 10.4 years of follow-up, 1680 stroke events were identified, including 1310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+            "location": "abstract results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "34,670 Swedish women",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "design": {
+            "excerpt": "We conducted a population-based prospective cohort study",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "effect_size": {
+            "excerpt": "Intake of total and animal protein, but not vegetable protein, was statistically significantly inversely associated with risk of total stroke and cerebral infarction",
+            "location": "abstract results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a food-frequency questionnaire.",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "gender": {
+            "excerpt": "34,670 Swedish women",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We conducted a population-based prospective cohort study consisting of 34,670 Swedish women who were free of cardiovascular disease and cancer in 1997.",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "timing": {
+            "excerpt": "During 10.4 years of follow-up",
+            "location": "abstract results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Swedish women free of cardiovascular disease and cancer in 1997",
+        "reported_effect_type": "RR",
+        "timing": "prospective",
+        "total_n": 34670,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 16,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "6180a0c73e70008d1a3516f229621e1d76f0eca71c425e240fe19bae63bd2805",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "02a5920f645e7bbe757a7f6b7ff0e5de3decc8ce95931596c48010a34d3006b1"
+      },
+      "Screening Record ID": "22854187|Plant protein intake|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "162a1ed24349e6b9c52f647ad58bf6da7caf655fd3d8efb0a4cc02c4c50bc578"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:5bc440d93fd678ad93a0d64e",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.251,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Larsson SC et al. (2012) [PMID: 22854187]",
+      "PMID": "22854187",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Swedish women free of cardiovascular disease and cancer in 1997",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary protein intake and risk of stroke in women.",
+      "Authors": "Larsson SC, Virtamo J, Wolk A",
+      "Journal": "Atherosclerosis",
+      "Year": "2012",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/22854187/",
+      "Effect Type": "RR",
+      "SE": null,
+      "Sample Size": 34670,
+      "Cases": 1680,
+      "Estimated Cases": null,
+      "Design": "population-based prospective cohort study",
+      "Timing": "10.4 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Diet was assessed with a food-frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During 10.4 years of follow-up, 1680 stroke events were identified, including 1310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "We conducted a population-based prospective cohort study",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Diet was assessed with a food-frequency questionnaire.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "gender": {
+          "excerpt": "34,670 Swedish women",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We conducted a population-based prospective cohort study consisting of 34,670 Swedish women who were free of cardiovascular disease and cancer in 1997.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        },
+        "timing": {
+          "excerpt": "During 10.4 years of follow-up",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/22854187/",
+      "extraction_supporting_text": {
+        "sample_size": "We conducted a population-based prospective cohort study consisting of 34,670 Swedish women who were free of cardiovascular disease and cancer in 1997.",
+        "cases": "During 10.4 years of follow-up, 1680 stroke events were identified, including 1310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "We conducted a population-based prospective cohort study",
+        "timing": "During 10.4 years of follow-up",
+        "continent": "",
+        "gender": "34,670 Swedish women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "22854187|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1680,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Sweden",
+        "design": "population-based prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During 10.4 years of follow-up, 1680 stroke events were identified, including 1310 cerebral infarctions, 154 intracerebral hemorrhages, 79 subarachnoid hemorrhages, and 137 unspecified strokes.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "We conducted a population-based prospective cohort study",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a food-frequency questionnaire.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "gender": {
+            "excerpt": "34,670 Swedish women",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We conducted a population-based prospective cohort study consisting of 34,670 Swedish women who were free of cardiovascular disease and cancer in 1997.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          },
+          "timing": {
+            "excerpt": "During 10.4 years of follow-up",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22854187/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Swedish women free of cardiovascular disease and cancer in 1997",
+        "reported_effect_type": "RR",
+        "timing": "10.4 years of follow-up",
+        "total_n": 34670,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "600c731c758c0f78f11bd73a32b9edd81eb5d1c89837ee9f48ea9263aaa87093",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "200c97c1eb3690cc53a74e89974ca4ef224100189e3aea8869f9881b5a25b489"
+      },
+      "Screening Record ID": "22854187|Plant protein intake|Stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "12aa26867b485d319aa75954361c21105968b8348c9afadfff4ebbd76a138924"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:ced33ed03dfe9a8df72f6323",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Maghsoudi Z et al. (2013) [PMID: 23961286]",
+      "PMID": "23961286",
+      "PMCID": "PMC3743320",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Stroke patients and hospital controls",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Protein consumptions in stroke patients.",
+      "Authors": "Maghsoudi Z, Ghiasvand R, Askari G, Darvishi L, Ghasemi S, Hariri M, Hajishafiei M, Khorvash F, Iraj B",
+      "Journal": "Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences",
+      "Year": "2013",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/23961286/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 129,
+      "Cases": 69,
+      "Estimated Cases": null,
+      "Design": "case_control",
+      "Timing": "retrospective",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 50.0,
+      "Quality Score": "Fair",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Unclear",
+        "q10": "No",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "No",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "No",
+        "q7": "No",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "A 168-item semi-quantitative FFQ was used to assess the usual dietary intake.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+          "location": "Materials and Methods, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+        },
+        "comparison": {
+          "excerpt": "The mean consumption of red and white meat and vegetable and processed proteins consumption were compared between two groups.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "This hospital-based case-control survey was conducted in Alzahra Hospital, Iran, between May 2010 and March 2010.",
+          "location": "MATERIALS AND METHODS, Participants, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+        },
+        "design": {
+          "excerpt": "This hospital-based case-control survey was conducted in Alzahra Hospital, Iran, between May 2010 and March 2010.",
+          "location": "MATERIALS AND METHODS, Participants, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "A 168-item semi-quantitative FFQ was used to assess the usual dietary intake.",
+          "location": "MATERIALS AND METHODS, Assessments of dietary intake, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+        },
+        "gender": {
+          "excerpt": "69 cases (46 men and 23 women) and 60 controls (30 men and 30 women)",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 129 patients (76 men, 53 women) agreed to participate in the current study.",
+          "location": "MATERIALS AND METHODS, Participants, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+        },
+        "timing": {
+          "excerpt": "The last year frequency of food consumption was reported based on daily use.",
+          "location": "MATERIALS AND METHODS, Assessments of dietary intake, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 129 patients (76 men, 53 women) agreed to participate in the current study.",
+        "cases": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+        "effect_size": "",
+        "effect_direction": "The mean consumption of red and white meat and vegetable and processed proteins consumption were compared between two groups.",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "The mean consumption of red and white meat and vegetable and processed proteins consumption were compared between two groups.",
+        "design": "This hospital-based case-control survey was conducted in Alzahra Hospital, Iran, between May 2010 and March 2010.",
+        "timing": "The last year frequency of food consumption was reported based on daily use.",
+        "continent": "This hospital-based case-control survey was conducted in Alzahra Hospital, Iran, between May 2010 and March 2010.",
+        "gender": "69 cases (46 men and 23 women) and 60 controls (30 men and 30 women)",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "23961286|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 69,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Asia",
+        "country": "Iran",
+        "design": "case_control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "The data regarding consumption of usual food intake of 69 cases (46 men and 23 women) and 60 controls (30 men and 30 women) was collected with a food frequency questionnaire (FFQ).",
+            "location": "Materials and Methods, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+          },
+          "comparison": {
+            "excerpt": "The mean consumption of red and white meat and vegetable and processed proteins consumption were compared between two groups.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "This hospital-based case-control survey was conducted in Alzahra Hospital, Iran, between May 2010 and March 2010.",
+            "location": "MATERIALS AND METHODS, Participants, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+          },
+          "design": {
+            "excerpt": "This hospital-based case-control survey was conducted in Alzahra Hospital, Iran, between May 2010 and March 2010.",
+            "location": "MATERIALS AND METHODS, Participants, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "A 168-item semi-quantitative FFQ was used to assess the usual dietary intake.",
+            "location": "MATERIALS AND METHODS, Assessments of dietary intake, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+          },
+          "gender": {
+            "excerpt": "69 cases (46 men and 23 women) and 60 controls (30 men and 30 women)",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23961286/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 129 patients (76 men, 53 women) agreed to participate in the current study.",
+            "location": "MATERIALS AND METHODS, Participants, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+          },
+          "timing": {
+            "excerpt": "The last year frequency of food consumption was reported based on daily use.",
+            "location": "MATERIALS AND METHODS, Assessments of dietary intake, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743320/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Stroke patients and hospital controls",
+        "timing": "retrospective",
+        "total_n": 129,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "0ab8710aad066f9096340d42a2aff24829e0d1e6f92e2a81449fbf81551363b4",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "0c95b15563f6f78a0beb4a10694ffe77af99a60443b22ec3bab858444e75bf56"
+      },
+      "Screening Record ID": "23961286|Plant protein intake|Stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "aa388d078c5212166ada4d2a281f42fd3da2584b7cd5d1406f5101706d8f25d0"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:c4f5b72285a36c95ff93a792",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Haring B et al. (2015) [PMID: 26514185]",
+      "PMID": "26514185",
+      "PMCID": "PMC4659717",
+      "Effect Size": 1.02,
+      "Lower CI": 0.75,
+      "Upper CI": 1.39,
+      "P Value": 0.899879905258965,
+      "Population": "Adults aged 45–64 years at baseline, free of diabetes mellitus and cardiovascular disease",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association of Dietary Protein Consumption With Incident Silent Cerebral Infarcts and Stroke: The Atherosclerosis Risk in Communities (ARIC) Study.",
+      "Authors": "Haring B, Misialek JR, Rebholz CM, Petruski-Ivleva N, Gottesman RF, Mosley TH, Alonso A",
+      "Journal": "Stroke",
+      "Year": "2015",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26514185/",
+      "Effect Type": "HR",
+      "SE": 0.1573972339443701,
+      "Sample Size": 11601,
+      "Cases": 699,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Baseline dietary assessment with follow-up through December 31, 2011; median follow-up 22.7 years",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Protein intake using an interviewer-administered, 66-item food frequency questionnaire",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a median follow-up of 22.7 years, there were 699 stroke events.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "comparison": {
+          "excerpt": "using the lowest quintile as the reference",
+          "location": "Statistical Analysis, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+        },
+        "confidence_interval": {
+          "excerpt": "1.02 (0.75, 1.39)",
+          "location": "Table 2, Vegetable Protein Intake, fully adjusted model",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "",
+          "location": "Methods, Study Population, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+        },
+        "effect_size": {
+          "excerpt": "In food-group analyses ( Supplemental Table V ), nuts and low-fat dairy consumption were significantly associated with decreased risk for SCIs after minimal adjustment, but none of these associations remained significant after fully accounting for confounding factors. Poultry intake was not associated with incident SCIs after minimally adjusting, but became significant after fully adjusting for confounding factors (OR Q4 : 1.93, 95% CI, 1.02, 3.67; p trend =0.05).",
+          "location": "Table 2, Vegetable Protein Intake, fully adjusted model",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Protein intake using an interviewer-administered, 66-item food frequency questionnaire",
+          "location": "Methods, Assessment of dietary protein intake, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort. We studied 11601 adults (age, 45-64 years at baseline in 1987-1989) enrolled in the Atherosclerosis Risk in Communities (ARIC) Study, free of diabetes mellitus and cardiovascular disease.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "timing": {
+          "excerpt": "During a median follow-up of 22.7 years, there were 699 total stroke events",
+          "location": "Results, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/",
+      "extraction_supporting_text": {
+        "sample_size": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort. We studied 11601 adults (age, 45-64 years at baseline in 1987-1989) enrolled in the Atherosclerosis Risk in Communities (ARIC) Study, free of diabetes mellitus and cardiovascular disease.",
+        "cases": "During a median follow-up of 22.7 years, there were 699 stroke events.",
+        "effect_size": "In food-group analyses ( Supplemental Table V ), nuts and low-fat dairy consumption were significantly associated with decreased risk for SCIs after minimal adjustment, but none of these associations remained significant after fully accounting for confounding factors. Poultry intake was not associated with incident SCIs after minimally adjusting, but became significant after fully adjusting for confounding factors (OR Q4 : 1.93, 95% CI, 1.02, 3.67; p trend =0.05).",
+        "effect_direction": "using the lowest quintile as the reference",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "1.02 (0.75, 1.39)",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "using the lowest quintile as the reference",
+        "design": "",
+        "timing": "During a median follow-up of 22.7 years, there were 699 total stroke events",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "26514185|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 699,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.75,
+        "ci_scale": null,
+        "ci_upper": 1.39,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 1.02,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a median follow-up of 22.7 years, there were 699 stroke events.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "comparison": {
+            "excerpt": "using the lowest quintile as the reference",
+            "location": "Statistical Analysis, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+          },
+          "confidence_interval": {
+            "excerpt": "1.02 (0.75, 1.39)",
+            "location": "Table 2, Vegetable Protein Intake, fully adjusted model",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "",
+            "location": "Methods, Study Population, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+          },
+          "effect_size": {
+            "excerpt": "In food-group analyses ( Supplemental Table V ), nuts and low-fat dairy consumption were significantly associated with decreased risk for SCIs after minimal adjustment, but none of these associations remained significant after fully accounting for confounding factors. Poultry intake was not associated with incident SCIs after minimally adjusting, but became significant after fully adjusting for confounding factors (OR Q4 : 1.93, 95% CI, 1.02, 3.67; p trend =0.05).",
+            "location": "Table 2, Vegetable Protein Intake, fully adjusted model",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Protein intake using an interviewer-administered, 66-item food frequency questionnaire",
+            "location": "Methods, Assessment of dietary protein intake, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort. We studied 11601 adults (age, 45-64 years at baseline in 1987-1989) enrolled in the Atherosclerosis Risk in Communities (ARIC) Study, free of diabetes mellitus and cardiovascular disease.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 22.7 years, there were 699 total stroke events",
+            "location": "Results, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4659717/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.899879905258965,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged 45–64 years at baseline, free of diabetes mellitus and cardiovascular disease",
+        "reported_effect_type": "HR",
+        "timing": "Baseline dietary assessment with follow-up through December 31, 2011; median follow-up 22.7 years",
+        "total_n": 11601,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "0003ecd9a7c185de5a1f01d6abeb29dfaf3e87b089666616341d7fdb44daafd9",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "a2c2411162c26c085b9b1e69e14322025d6a7253775380b91b568f35523eb495"
+      },
+      "Screening Record ID": "26514185|Plant protein intake|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "ac514356f1c83f3cc7405053eebd8577bd98dab618854b7a19c2c6d2d4cc8291",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:a375ae6f7b426813aab77a0f",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": true,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": false,
+      "pool_in_parent_meta_analysis": false,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Ozawa M et al. (2017) [PMID: 28487340]",
+      "PMID": "28487340",
+      "PMCID": "",
+      "Effect Size": 0.6,
+      "Lower CI": 0.38,
+      "Upper CI": 0.95,
+      "P Value": 0.028864497367065638,
+      "Population": "General population aged 40 to 79 years",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "Japanese",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary Protein Intake and Stroke Risk in a General Japanese Population: The Hisayama Study.",
+      "Authors": "Ozawa M, Yoshida D, Hata J, Ohara T, Mukai N, Shibata M, Uchida K, Nagata M, Kitazono T, Kiyohara Y, Ninomiya T",
+      "Journal": "Stroke",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28487340/",
+      "Effect Type": "HR",
+      "SE": 0.233751930928767,
+      "Sample Size": 2400,
+      "Cases": 172,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "19 years of follow-up",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "higher_vs_lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary protein intake was estimated using a 70-item semiquantitative food frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model. During the follow-up, 254 participants experienced stroke events; of these, 172 had ischemic stroke, and 58 had intracerebral hemorrhage.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "comparison": {
+          "excerpt": "highest quartile of vegetable protein intake compared with those with the lowest one",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "confidence_interval": {
+          "excerpt": "",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "MeSH terms",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "design": {
+          "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "effect_size": {
+          "excerpt": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one. In contrast, subjects with the highest quartile of animal protein intake had a 53% (4%-77%) lower risk of intracerebral hemorrhage.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "ethnicity": {
+          "excerpt": "Dietary Protein Intake and Stroke Risk in a General Japanese Population",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "exposure_measurement": {
+          "excerpt": "Dietary protein intake was estimated using a 70-item semiquantitative food frequency questionnaire.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 2400 subjects aged 40 to 79 years were followed up for 19 years.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "timing": {
+          "excerpt": "followed up for 19 years",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28487340/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 2400 subjects aged 40 to 79 years were followed up for 19 years.",
+        "cases": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model. During the follow-up, 254 participants experienced stroke events; of these, 172 had ischemic stroke, and 58 had intracerebral hemorrhage.",
+        "effect_size": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one. In contrast, subjects with the highest quartile of animal protein intake had a 53% (4%-77%) lower risk of intracerebral hemorrhage.",
+        "effect_direction": "highest quartile of vegetable protein intake compared with those with the lowest one",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "highest quartile of vegetable protein intake compared with those with the lowest one",
+        "design": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+        "timing": "followed up for 19 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "Dietary Protein Intake and Stroke Risk in a General Japanese Population",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28487340|Plant protein intake|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 172,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.38,
+        "ci_scale": "ratio",
+        "ci_upper": 0.95,
+        "comparison_type": "higher_vs_lower",
+        "continent": "Asia",
+        "country": "Japan",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.6,
+        "effect_type": "HR",
+        "ethnicity": "Japanese",
+        "evidence": {
+          "cases": {
+            "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model. During the follow-up, 254 participants experienced stroke events; of these, 172 had ischemic stroke, and 58 had intracerebral hemorrhage.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "comparison": {
+            "excerpt": "highest quartile of vegetable protein intake compared with those with the lowest one",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "MeSH terms",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "design": {
+            "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "effect_size": {
+            "excerpt": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one. In contrast, subjects with the highest quartile of animal protein intake had a 53% (4%-77%) lower risk of intracerebral hemorrhage.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "ethnicity": {
+            "excerpt": "Dietary Protein Intake and Stroke Risk in a General Japanese Population",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary protein intake was estimated using a 70-item semiquantitative food frequency questionnaire.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 2400 subjects aged 40 to 79 years were followed up for 19 years.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "timing": {
+            "excerpt": "followed up for 19 years",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.028864497367065638,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "General population aged 40 to 79 years",
+        "reported_effect_type": "HR",
+        "standard_error": 0.233751930928767,
+        "timing": "19 years of follow-up",
+        "total_n": 2400,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "28487340|Plant protein intake|Ischemic stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "poolability",
+            "quote": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one.",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The abstract supplies a poolable Cox-model estimate for vegetable protein and incident ischemic stroke, with an explicit highest-versus-lowest quartile contrast. The 40% reduction and 5%–62% confidence limits correspond to HR 0.60 (95% CI 0.38–0.95), supporting INCLUDE_META rather than nonpoolability.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "dfb1d1ec4b0022f8d5fb6901ba9eeb8701f655e2d974479118d57e6ca3c789d2",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "e3e73873b1cb592b9de818ba24806558aadb3b77bb07b6fd103b0e12386e7f92",
+        "selected_source_sha256": "dd19d29435e98d285375fa9242d710a1181bc524fdc195877b61f737f1ee3f62",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "3c0400d72f0cd16659de763d868e465c77e7ed56b00ae47d012d8cbb26247d50",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "28487340|Plant protein intake|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "fcf4351ca1f247c86cf8246402cd90116e128aef584b7ac5699d7c060fbc6c3a",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:f7363e1176edaaac55a87b60",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Ozawa M et al. (2017) [PMID: 28487340]",
+      "PMID": "28487340",
+      "PMCID": "",
+      "Effect Size": 0.6,
+      "Lower CI": 0.41,
+      "Upper CI": 0.88,
+      "P Value": 0.008747976971752213,
+      "Population": "General population aged 40 to 79 years",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "Japanese",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary Protein Intake and Stroke Risk in a General Japanese Population: The Hisayama Study.",
+      "Authors": "Ozawa M, Yoshida D, Hata J, Ohara T, Mukai N, Shibata M, Uchida K, Nagata M, Kitazono T, Kiyohara Y, Ninomiya T",
+      "Journal": "Stroke",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28487340/",
+      "Effect Type": "HR",
+      "SE": 0.1948415261194537,
+      "Sample Size": 2400,
+      "Cases": 254,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "19 years of follow-up",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "higher_vs_lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary protein intake was estimated using a 70-item semiquantitative food frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model. During the follow-up, 254 participants experienced stroke events; of these, 172 had ischemic stroke, and 58 had intracerebral hemorrhage.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "comparison": {
+          "excerpt": "highest quartile of vegetable protein intake compared with those with the lowest one",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "confidence_interval": {
+          "excerpt": "",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "MeSH terms",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "design": {
+          "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "effect_size": {
+          "excerpt": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one. In contrast, subjects with the highest quartile of animal protein intake had a 53% (4%-77%) lower risk of intracerebral hemorrhage.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "ethnicity": {
+          "excerpt": "Dietary Protein Intake and Stroke Risk in a General Japanese Population",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "exposure_measurement": {
+          "excerpt": "Dietary protein intake was estimated using a 70-item semiquantitative food frequency questionnaire.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 2400 subjects aged 40 to 79 years were followed up for 19 years.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        },
+        "timing": {
+          "excerpt": "followed up for 19 years",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28487340/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 2400 subjects aged 40 to 79 years were followed up for 19 years.",
+        "cases": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model. During the follow-up, 254 participants experienced stroke events; of these, 172 had ischemic stroke, and 58 had intracerebral hemorrhage.",
+        "effect_size": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one. In contrast, subjects with the highest quartile of animal protein intake had a 53% (4%-77%) lower risk of intracerebral hemorrhage.",
+        "effect_direction": "highest quartile of vegetable protein intake compared with those with the lowest one",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "highest quartile of vegetable protein intake compared with those with the lowest one",
+        "design": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+        "timing": "followed up for 19 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "Dietary Protein Intake and Stroke Risk in a General Japanese Population",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28487340|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 254,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.41,
+        "ci_scale": "ratio",
+        "ci_upper": 0.88,
+        "comparison_type": "higher_vs_lower",
+        "continent": "Asia",
+        "country": "Japan",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.6,
+        "effect_type": "HR",
+        "ethnicity": "Japanese",
+        "evidence": {
+          "cases": {
+            "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model. During the follow-up, 254 participants experienced stroke events; of these, 172 had ischemic stroke, and 58 had intracerebral hemorrhage.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "comparison": {
+            "excerpt": "highest quartile of vegetable protein intake compared with those with the lowest one",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "MeSH terms",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "design": {
+            "excerpt": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "effect_size": {
+            "excerpt": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one. In contrast, subjects with the highest quartile of animal protein intake had a 53% (4%-77%) lower risk of intracerebral hemorrhage.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "ethnicity": {
+            "excerpt": "Dietary Protein Intake and Stroke Risk in a General Japanese Population",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary protein intake was estimated using a 70-item semiquantitative food frequency questionnaire.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 2400 subjects aged 40 to 79 years were followed up for 19 years.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          },
+          "timing": {
+            "excerpt": "followed up for 19 years",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28487340/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.008747976971752213,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "General population aged 40 to 79 years",
+        "reported_effect_type": "HR",
+        "standard_error": 0.19484152611945368,
+        "timing": "19 years of follow-up",
+        "total_n": 2400,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "28487340|Plant protein intake|Stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "poolability",
+            "quote": "The risk estimates for incident stroke and its subtypes were calculated using a Cox proportional hazards model.",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "With regard to sources of protein, the risks of total stroke and ischemic stroke significantly decreased by 40% (95% confidence interval, 12%-59%) and 40% (5%-62%), respectively, in subjects with the highest quartile of vegetable protein intake compared with those with the lowest one.",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The abstract supplies a poolable Cox-model estimate for vegetable protein and incident total stroke, with an explicit highest-versus-lowest quartile contrast. The 40% reduction and 12%–59% confidence limits correspond to HR 0.60 (95% CI 0.41–0.88), supporting INCLUDE_META rather than nonpoolability.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "c7cbc118ac429e5c3b613a929734788c3240be49969adeaae2ac9d7eaca8349a",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "e3e73873b1cb592b9de818ba24806558aadb3b77bb07b6fd103b0e12386e7f92",
+        "selected_source_sha256": "2a29c4c47d8cdf130e2fedcafab29e0e66fe9ca96450a9f63e0422ac99d696f5",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "ba27493f324dd597809e11ea88aa381794c37d635f8be7d7058ba7ee32dc9ca5",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "28487340|Plant protein intake|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "d89221eb4eb2d65e9873a85c20b274193c279530a16078a6ad6b27948deb0c89",
+      "subexposure_pooling_selected": false,
+      "subexposure_pooling_reason": "Another exposure estimate from this study is selected to avoid counting the same population twice."
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:0d322b305bec61eb25727561",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.251,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Van Horn L et al. (2020) [PMID: 32159070]",
+      "PMID": "32159070",
+      "PMCID": "PMC7056819",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Postmenopausal normotensive women without cardiovascular disease at baseline and with baseline total-fat intake at or above the median",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Eating Pattern Response to a Low-Fat Diet Intervention and Cardiovascular Outcomes in Normotensive Women: The Women's Health Initiative.",
+      "Authors": "Van Horn L, Aragaki AK, Howard BV, Allison MA, Isasi CR, Manson JE, Neuhouser ML, Mossavar-Rahmani Y, Thomson CA, Vitolin MZ, Wallace RB, Prentice RL, WHI Investigators",
+      "Journal": "Current developments in nutrition",
+      "Year": "2020",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/32159070/",
+      "Effect Type": "HR",
+      "SE": null,
+      "Sample Size": 10371,
+      "Cases": null,
+      "Estimated Cases": 2603,
+      "Design": "Randomized controlled trial",
+      "Timing": "Post-randomization dietary change assessed at year 1 with subsequent follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 53.8,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Intervention versus comparison group",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "Yes",
+        "q13": "Yes",
+        "q2": "Unclear",
+        "q3": "Yes",
+        "q4": "No",
+        "q5": "No",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary change was assessed by comparing baseline with year 1 FFQ data",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "assigned to intervention in the Women's Health Initiative Dietary Modification (DM) trial",
+          "location": "Abstract, opening sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        },
+        "effect_size": {
+          "excerpt": "",
+          "location": "Results, paragraph beginning “Similar analyses were performed for stroke and total CVD”",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        },
+        "gender": {
+          "excerpt": "normotensive women without CVD",
+          "location": "Abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data in women (<i>n</i> = 10,371) without hypertension or CVD at baseline with intake of total fat above the median to minimize biases due to use of the FFQ in trial eligibility screening.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        },
+        "timing": {
+          "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/",
+      "extraction_supporting_text": {
+        "sample_size": "Dietary change was assessed by comparing baseline with year 1 FFQ data in women (<i>n</i> = 10,371) without hypertension or CVD at baseline with intake of total fat above the median to minimize biases due to use of the FFQ in trial eligibility screening.",
+        "cases": "",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Intervention versus comparison group",
+        "design": "assigned to intervention in the Women's Health Initiative Dietary Modification (DM) trial",
+        "timing": "Dietary change was assessed by comparing baseline with year 1 FFQ data",
+        "continent": "",
+        "gender": "normotensive women without CVD",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": 2603,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 10371,
+        "risk": 0.251,
+        "risk_percent": 25.1,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 10371,
+        "risk": 0.251,
+        "risk_percent": 25.1,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "32159070|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Intervention versus comparison group",
+        "continent": "North America",
+        "country": "United States",
+        "design": "Randomized controlled trial",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "assigned to intervention in the Women's Health Initiative Dietary Modification (DM) trial",
+            "location": "Abstract, opening sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          },
+          "effect_size": {
+            "excerpt": "",
+            "location": "Results, paragraph beginning “Similar analyses were performed for stroke and total CVD”",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          },
+          "gender": {
+            "excerpt": "normotensive women without CVD",
+            "location": "Abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data in women (<i>n</i> = 10,371) without hypertension or CVD at baseline with intake of total fat above the median to minimize biases due to use of the FFQ in trial eligibility screening.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          },
+          "timing": {
+            "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal normotensive women without cardiovascular disease at baseline and with baseline total-fat intake at or above the median",
+        "reported_effect_type": "HR",
+        "timing": "Post-randomization dietary change assessed at year 1 with subsequent follow-up",
+        "total_n": 10371,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 16,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "23197f3b7c66bcff47208b4aa85693332410b4749e741bbe56b348a7ed0d074f",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "1c4f05b792b6b6254b188b34f9bdcecc706a3aeb81d8f686fd1bad21155f4fdc"
+      },
+      "Screening Record ID": "32159070|Plant protein intake|Stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "f48fcb57a5f21fb25f220c8f86b2a2a4eb209d7374a3eb4d6fb06382eb348e61"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:e793b2389e1b227827c8387f",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Qian S et al. (2024) [PMID: 38325604]",
+      "PMID": "38325604",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "participants from the UK",
+      "Location": "UK",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary protein sources, genetics, and cardiovascular disease incidence.",
+      "Authors": "Qian S, Fu M, Han L, Sun W, Sun H",
+      "Journal": "Journal of affective disorders",
+      "Year": "2024",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/38325604/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 98224,
+      "Cases": 1126,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": null,
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 27.3,
+      "Quality Score": "Fair",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "We measured dietary protein intake using two 24-hour dietary recall interviews.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "A total of 8818 new cases of CVD were documented, which included 4076 cases of coronary artery disease (CAD) and 1126 cases of stroke.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+        },
+        "comparison": {
+          "excerpt": "Additionally, increased intake of plant protein was also linked to a lower incidence of stroke.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+        },
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "We performed a prospective analysis of 98,224 participants from the UK.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "We measured dietary protein intake using two 24-hour dietary recall interviews.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "We performed a prospective analysis of 98,224 participants from the UK.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We performed a prospective analysis of 98,224 participants from the UK.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+        },
+        "timing": null
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/38325604/",
+      "extraction_supporting_text": {
+        "sample_size": "We performed a prospective analysis of 98,224 participants from the UK.",
+        "cases": "A total of 8818 new cases of CVD were documented, which included 4076 cases of coronary artery disease (CAD) and 1126 cases of stroke.",
+        "effect_size": "",
+        "effect_direction": "Additionally, increased intake of plant protein was also linked to a lower incidence of stroke.",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Additionally, increased intake of plant protein was also linked to a lower incidence of stroke.",
+        "design": "We performed a prospective analysis of 98,224 participants from the UK.",
+        "timing": "",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "We performed a prospective analysis of 98,224 participants from the UK."
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "38325604|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1126,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "United Kingdom",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "A total of 8818 new cases of CVD were documented, which included 4076 cases of coronary artery disease (CAD) and 1126 cases of stroke.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+          },
+          "comparison": {
+            "excerpt": "Additionally, increased intake of plant protein was also linked to a lower incidence of stroke.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+          },
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "We performed a prospective analysis of 98,224 participants from the UK.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "We measured dietary protein intake using two 24-hour dietary recall interviews.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "We performed a prospective analysis of 98,224 participants from the UK.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We performed a prospective analysis of 98,224 participants from the UK.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38325604/"
+          },
+          "timing": null
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "UK",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "participants from the UK",
+        "timing": null,
+        "total_n": 98224,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "location",
+                "population",
+                "total_n"
+              ]
+            ],
+            "score": 13,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "population",
+                "total_n"
+              ]
+            ],
+            "score": 13,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "0447e4155980f8fe4bf28e4830bc622734a27dc4039925c78490edea4f696875",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "990c361aafaa7d4f27848edb861c4b0cd28d19cb12ca41b7439417a12fa2dc61"
+      },
+      "Screening Record ID": "38325604|Plant protein intake|Stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "08ef3bb249a4ff5dc900aed7a0a2b2e277448382a32f94221e96da49b5857389"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Plant protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:b2ecdfdc3b1f41f6bf15fab1",
+      "Direct Exposure": "Plant protein intake",
+      "Displayed Exposure": "Plant protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Zheng JS et al. (2024) [PMID: 38479550]",
+      "PMID": "38479550",
+      "PMCID": "PMC11130694",
+      "Effect Size": 0.78,
+      "Lower CI": 0.62,
+      "Upper CI": 0.99,
+      "P Value": 0.03741965429551636,
+      "Population": "Never-smoking participants of the EPIC-CVD case-cohort study",
+      "Location": "7 European countries",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary intake of plant- and animal-derived protein and incident cardiovascular diseases: the pan-European EPIC-CVD case-cohort study.",
+      "Authors": "Zheng JS, Steur M, Imamura F, Freisling H, Johnson L, van der Schouw YT, Tong TY, Weiderpass E, Bajracharya R, Crous-Bou M, Dahm CC, Heath AK, Ibsen DB, Jannasch F, Katzke V, Masala G, Moreno-Iribas C, Sacerdote C, Schulze MB, Sieri S, Wareham NJ, Danesh J, Butterworth AS, Forouhi NG",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2024",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/38479550/",
+      "Effect Type": "HR",
+      "SE": 0.1193862409669025,
+      "Sample Size": 31385,
+      "Cases": 6423,
+      "Estimated Cases": null,
+      "Design": "case-cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "We investigated the association of estimated dietary protein intake with CVD, IHD, and stroke",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "This analysis in the European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study included 16,244 incident CVD cases (10,784 IHD and 6423 stroke cases) and 15,141 subcohort members from 7 European countries.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "comparison": {
+          "excerpt": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "confidence_interval": {
+          "excerpt": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "continent": {
+          "excerpt": "from 7 European countries",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "design": {
+          "excerpt": "the pan-European EPIC-CVD case-cohort study",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "effect_size": {
+          "excerpt": "Neither plant- nor animal-derived protein intake was associated with incident CVD, IHD, or stroke in adjusted analyses without or with macronutrient-specified substitution analyses. Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "We investigated the association of estimated dietary protein intake with CVD, IHD, and stroke",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "from 7 European countries",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "This analysis in the European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study included 16,244 incident CVD cases (10,784 IHD and 6423 stroke cases) and 15,141 subcohort members from 7 European countries.",
+          "location": "abstract, methods; total_n derived from reported group counts 16244 + 15141 = 31385",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        },
+        "timing": {
+          "excerpt": "European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/38479550/",
+      "extraction_supporting_text": {
+        "sample_size": "This analysis in the European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study included 16,244 incident CVD cases (10,784 IHD and 6423 stroke cases) and 15,141 subcohort members from 7 European countries.",
+        "cases": "This analysis in the European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study included 16,244 incident CVD cases (10,784 IHD and 6423 stroke cases) and 15,141 subcohort members from 7 European countries.",
+        "effect_size": "Neither plant- nor animal-derived protein intake was associated with incident CVD, IHD, or stroke in adjusted analyses without or with macronutrient-specified substitution analyses. Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+        "effect_direction": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers",
+        "design": "the pan-European EPIC-CVD case-cohort study",
+        "timing": "European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study",
+        "continent": "from 7 European countries",
+        "gender": "",
+        "ethnicity": "",
+        "location": "from 7 European countries"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "38479550|Plant protein intake|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 6423,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.62,
+        "ci_scale": "ratio",
+        "ci_upper": 0.99,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": null,
+        "design": "case-cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.78,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "This analysis in the European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study included 16,244 incident CVD cases (10,784 IHD and 6423 stroke cases) and 15,141 subcohort members from 7 European countries.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "comparison": {
+            "excerpt": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "confidence_interval": {
+            "excerpt": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "continent": {
+            "excerpt": "from 7 European countries",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "design": {
+            "excerpt": "the pan-European EPIC-CVD case-cohort study",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "effect_size": {
+            "excerpt": "Neither plant- nor animal-derived protein intake was associated with incident CVD, IHD, or stroke in adjusted analyses without or with macronutrient-specified substitution analyses. Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "We investigated the association of estimated dietary protein intake with CVD, IHD, and stroke",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "from 7 European countries",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "This analysis in the European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study included 16,244 incident CVD cases (10,784 IHD and 6423 stroke cases) and 15,141 subcohort members from 7 European countries.",
+            "location": "abstract, methods; total_n derived from reported group counts 16244 + 15141 = 31385",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          },
+          "timing": {
+            "excerpt": "European Prospective Investigation into Cancer and Nutrition (EPIC)-CVD case-cohort study",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38479550/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "7 European countries",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.03741965429551636,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Never-smoking participants of the EPIC-CVD case-cohort study",
+        "reported_effect_type": "HR",
+        "standard_error": 0.1193862409669025,
+        "timing": "prospective",
+        "total_n": 31385,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "38479550|Plant protein intake|Stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "effect_size",
+            "quote": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+            "source_field": "abstract"
+          },
+          {
+            "field": "ci_or_p_value",
+            "quote": "Higher plant-derived protein intake was associated with 22% lower total stroke incidence among never smokers [HR 0.78, 95% confidence intervals (CI): 0.62, 0.99], but not among current smokers (HR 1.08, 95% CI: 0.83, 1.40, P-interaction = 0.004).",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The disputed HR and confidence interval are explicitly reported as 0.78 and 0.62–0.99. This estimate is specifically for higher plant-protein intake and total incident stroke among never smokers, not the overall population or fatal-stroke substitution analyses. The selected P value is compatible with the permitted same-estimate Wald calculation from the reported HR and CI; it is not the reported interaction P value. The undisputed total N is not independently verified here and must not be interpreted as a verified never-smoker subgroup count.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "5eb703894c66fcfe931889da371992a38dcb9a6e6999652c4750004119738021",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "b2a51062b6cd7c1dffc7e184de9784debc15982fc9c211c5dc89bbff4d653c7a",
+        "selected_source_sha256": "aeedd34efa4e83a2216f629f24a105745beb96d61ad8e6acd3c0e27dc5a42e37",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "e5c3f3b85f8c127b12e11c0c855d8a88d34cb5c682844890a5ad509e5f4a96f8",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "38479550|Plant protein intake|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Plant protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "81977de77602939c3b5dbb1a08ddafd5fd900581e6bc2cfa5d391e013fa52642",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Plant protein intake",
+  "cancer": "Stroke",
+  "disease": "Stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 10,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "1a9a533f391fa7946fe319fc83e58df7f5c7d6f152a7b3239d03e247539a153d",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

@@ -1,0 +1,756 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T16:12:06.377625-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "34049926|Alcohol|Cardiovascular disease",
+    "34049926|Alcohol|Coronary heart disease",
+    "34050206|Calcium|Stroke",
+    "34050206|Magnesium|Stroke",
+    "34050206|Phosphorus|Stroke",
+    "34051084|Calcium|Atrial fibrillation",
+    "34051793|Alcohol|Cardiovascular disease",
+    "34051793|Alcohol|Hemorrhagic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 34049926|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "34049926|Alcohol|Cardiovascular disease",
+      "pmid": "34049926",
+      "pmcid": "PMC8588289",
+      "published_date": "2021-12-01",
+      "title": "Roles of allostatic load, lifestyle and clinical risk factors in mediating the association between education and coronary heart disease risk in Europe.",
+      "authors": [
+        "Hicks B",
+        "Veronesi G",
+        "Ferrario MM",
+        "Forrest H",
+        "Whitehead M",
+        "Diderichsen F",
+        "Tunstall-Pedoe H",
+        "Kuulasmaa K",
+        "Sans S",
+        "Salomaa V",
+        "Thorand B",
+        "Peters A",
+        "Soderberg S",
+        "Cesana G",
+        "Bobak M",
+        "Iacoviello L",
+        "Palmieri L",
+        "Zeller T",
+        "Blankenberg S",
+        "Kee F",
+        "MORGAM/BiomarCaRE consortium"
+      ],
+      "journal": "Journal of epidemiology and community health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports coronary heart disease incidence rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34049926|Alcohol|Coronary heart disease",
+      "pmid": "34049926",
+      "pmcid": "PMC8588289",
+      "published_date": "2021-12-01",
+      "title": "Roles of allostatic load, lifestyle and clinical risk factors in mediating the association between education and coronary heart disease risk in Europe.",
+      "authors": [
+        "Hicks B",
+        "Veronesi G",
+        "Ferrario MM",
+        "Forrest H",
+        "Whitehead M",
+        "Diderichsen F",
+        "Tunstall-Pedoe H",
+        "Kuulasmaa K",
+        "Sans S",
+        "Salomaa V",
+        "Thorand B",
+        "Peters A",
+        "Soderberg S",
+        "Cesana G",
+        "Bobak M",
+        "Iacoviello L",
+        "Palmieri L",
+        "Zeller T",
+        "Blankenberg S",
+        "Kee F",
+        "MORGAM/BiomarCaRE consortium"
+      ],
+      "journal": "Journal of epidemiology and community health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This European cohort study evaluated alcohol use in relation to incident coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 51328,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Median follow-up of 10 years",
+        "continent": "Europe",
+        "country": null,
+        "location": "Europe",
+        "ethnicity": "NA",
+        "population": "Men and women aged 35-74 years who were free of coronary heart disease at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "25 310 men and 26 018 women aged 35-74 and CHD free at baseline were identified from 21 European cohorts and followed for a median of 10 years, to investigate the mediating role of AL, as well as of smoking, alcohol use and body mass index (BMI), on educational differences in CHD incidence, applying marginal structural models and three-way decomposition.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods; total_n derived from reported group counts 25310 + 26018 = 51328"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "identified from 21 European cohorts and followed for a median of 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed for a median of 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "identified from 21 European cohorts",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "identified from 21 European cohorts",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "25 310 men and 26 018 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "smoking, alcohol use and body mass index (BMI)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34049926/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34050206|Calcium|Stroke",
+      "pmid": "34050206",
+      "pmcid": "PMC8163833",
+      "published_date": "2021-05-28",
+      "title": "Dietary calcium, magnesium, and phosphorus intakes and risk of stroke in Chinese adults.",
+      "authors": [
+        "Zhu HL",
+        "Liu Y",
+        "Zhang J",
+        "Wang MX",
+        "Jiang H",
+        "Guo F",
+        "Li M",
+        "Qi FF",
+        "Liu XH",
+        "Ma L"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports an adjusted association between dietary calcium intake and incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.53,
+        "effect_type": "HR",
+        "ci_lower": 0.29,
+        "ci_upper": 0.96,
+        "p_value": null,
+        "ci_confidence_level": 95,
+        "total_n": 6411,
+        "cases": 179,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "2004 to 2011",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "Chinese",
+        "population": "Chinese adults aged 45-79 years who were free of stroke at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To investigate the association between dietary calcium, magnesium, phosphorus, and stroke incidence in Chinese adults, we collected data from the China Health and Nutrition Survey (CHNS) from 2004 to 2011, including 6411 participants aged 45-79 years and free of stroke at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "For 32,024 person-years of follow-up, 179 stroke cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for major lifestyle and dietary risk factors, calcium intake was positively associated with reduced stroke risk, and the HR of stroke comparing extreme quartiles was 0.53 (95% CI 0.29-0.96, P<sub>trend</sub> = 0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for major lifestyle and dietary risk factors, calcium intake was positively associated with reduced stroke risk, and the HR of stroke comparing extreme quartiles was 0.53 (95% CI 0.29-0.96, P<sub>trend</sub> = 0.03).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P<sub>trend</sub> = 0.03",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "comparing extreme quartiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "we collected data from the China Health and Nutrition Survey (CHNS) from 2004 to 2011, including 6411 participants aged 45-79 years and free of stroke at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "from 2004 to 2011",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, background"
+          },
+          "ethnicity": {
+            "excerpt": "in Chinese adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, objective"
+          },
+          "location": {
+            "excerpt": "China Health and Nutrition Survey (CHNS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "Dietary calcium intake among men was more inversely related to stroke, with HRs being 0.33 (95% CI 0.15-0.76, P <sub>trend</sub> = 0.02), compared to 1.24 (95% CI 0.46-3.35, P<sub>trend</sub> = 0.89) among women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed by interviews combining 3-d 24-h food recalls and household food inventory weighing at each survey round.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "P_trend = 0.03",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34050206|Magnesium|Stroke",
+      "pmid": "34050206",
+      "pmcid": "PMC8163833",
+      "published_date": "2021-05-28",
+      "title": "Dietary calcium, magnesium, and phosphorus intakes and risk of stroke in Chinese adults.",
+      "authors": [
+        "Zhu HL",
+        "Liu Y",
+        "Zhang J",
+        "Wang MX",
+        "Jiang H",
+        "Guo F",
+        "Li M",
+        "Qi FF",
+        "Liu XH",
+        "Ma L"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+      "exposure": "Magnesium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study evaluated dietary magnesium intake and reported no significant association with incident stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 6411,
+        "cases": 179,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "2004 to 2011",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "Chinese",
+        "population": "Chinese adults aged 45-79 years who were free of stroke at baseline",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To investigate the association between dietary calcium, magnesium, phosphorus, and stroke incidence in Chinese adults, we collected data from the China Health and Nutrition Survey (CHNS) from 2004 to 2011, including 6411 participants aged 45-79 years and free of stroke at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "For 32,024 person-years of follow-up, 179 stroke cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "we collected data from the China Health and Nutrition Survey (CHNS) from 2004 to 2011, including 6411 participants aged 45-79 years and free of stroke at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "from 2004 to 2011",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, background"
+          },
+          "ethnicity": {
+            "excerpt": "in Chinese adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, objective"
+          },
+          "location": {
+            "excerpt": "China Health and Nutrition Survey (CHNS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed by interviews combining 3-d 24-h food recalls and household food inventory weighing at each survey round.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34050206|Phosphorus|Stroke",
+      "pmid": "34050206",
+      "pmcid": "PMC8163833",
+      "published_date": "2021-05-28",
+      "title": "Dietary calcium, magnesium, and phosphorus intakes and risk of stroke in Chinese adults.",
+      "authors": [
+        "Zhu HL",
+        "Liu Y",
+        "Zhang J",
+        "Wang MX",
+        "Jiang H",
+        "Guo F",
+        "Li M",
+        "Qi FF",
+        "Liu XH",
+        "Ma L"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+      "exposure": "Phosphorus",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study evaluated dietary phosphorus intake and reported no significant association with incident stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 6411,
+        "cases": 179,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "2004 to 2011",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "Chinese",
+        "population": "Chinese adults aged 45-79 years who were free of stroke at baseline",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To investigate the association between dietary calcium, magnesium, phosphorus, and stroke incidence in Chinese adults, we collected data from the China Health and Nutrition Survey (CHNS) from 2004 to 2011, including 6411 participants aged 45-79 years and free of stroke at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "For 32,024 person-years of follow-up, 179 stroke cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "we collected data from the China Health and Nutrition Survey (CHNS) from 2004 to 2011, including 6411 participants aged 45-79 years and free of stroke at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "from 2004 to 2011",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, background"
+          },
+          "ethnicity": {
+            "excerpt": "in Chinese adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, objective"
+          },
+          "location": {
+            "excerpt": "China Health and Nutrition Survey (CHNS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed by interviews combining 3-d 24-h food recalls and household food inventory weighing at each survey round.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34050206/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34051084|Calcium|Atrial fibrillation",
+      "pmid": "34051084",
+      "pmcid": "PMC8208736",
+      "published_date": "2021-06-16",
+      "title": "Calcium and postoperative atrial fibrillation: round up the usual suspects!",
+      "authors": [
+        "Casadei B",
+        "Sipido KR"
+      ],
+      "journal": "Cardiovascular research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34051084/",
+      "exposure": "Calcium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "The commentary-style publication provides no original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34051793|Alcohol|Cardiovascular disease",
+      "pmid": "34051793",
+      "pmcid": "PMC8164791",
+      "published_date": "2021-05-29",
+      "title": "Association of ADH1B polymorphism and alcohol consumption with increased risk of intracerebral hemorrhagic stroke.",
+      "authors": [
+        "Lin CH",
+        "Nfor ON",
+        "Ho CC",
+        "Hsu SY",
+        "Tantoh DM",
+        "Liaw YC",
+        "Daria MR",
+        "Chen CH",
+        "Liaw YP"
+      ],
+      "journal": "Journal of translational medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34051793/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34051793|Alcohol|Hemorrhagic stroke",
+      "pmid": "34051793",
+      "pmcid": "PMC8164791",
+      "published_date": "2021-05-29",
+      "title": "Association of ADH1B polymorphism and alcohol consumption with increased risk of intracerebral hemorrhagic stroke.",
+      "authors": [
+        "Lin CH",
+        "Nfor ON",
+        "Ho CC",
+        "Hsu SY",
+        "Tantoh DM",
+        "Liaw YC",
+        "Daria MR",
+        "Chen CH",
+        "Liaw YP"
+      ],
+      "journal": "Journal of translational medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34051793/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

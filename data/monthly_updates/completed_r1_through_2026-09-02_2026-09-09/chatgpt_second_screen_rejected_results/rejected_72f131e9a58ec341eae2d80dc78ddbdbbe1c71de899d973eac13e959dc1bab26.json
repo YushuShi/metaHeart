@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:48:47.182899-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15956291|Dairy|Coronary heart disease",
+    "15956807|Alcohol|Ischemic stroke",
+    "15956807|Alcohol|Stroke",
+    "1595683|Copper|Myocardial infarction",
+    "15959416|Folic acid|Coronary heart disease",
+    "15959416|Vitamin B12|Coronary heart disease",
+    "15961789|Lipase|Atherosclerotic cardiovascular disease",
+    "15961789|Lipase|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15956807|Alcohol|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "15956291|Dairy|Coronary heart disease",
+      "pmid": "15956291",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Invited review: Bovine milk fat globule membrane as a potential nutraceutical.",
+      "authors": [
+        "Spitsberg VL"
+      ],
+      "journal": "Journal of dairy science",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15956291/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This invited review does not report an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15956807|Alcohol|Ischemic stroke",
+      "pmid": "15956807",
+      "pmcid": "",
+      "published_date": "2005",
+      "title": "Is the effect of alcohol on risk of stroke confined to highly stressed persons?",
+      "authors": [
+        "Nielsen NR",
+        "Truelsen T",
+        "Barefoot JC",
+        "Johnsen SP",
+        "Overvad K",
+        "Boysen G",
+        "Schnohr P",
+        "Grønbaek M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort examined alcohol intake and incident ischemic stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 12096,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "Baseline in 1981-1983 with follow-up through 31 December 1997",
+        "continent": null,
+        "country": null,
+        "location": "Copenhagen",
+        "ethnicity": "NA",
+        "population": null,
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The 5,373 men and 6,723 women participating in the second examination of the Copenhagen City Heart Study in 1981-1983 were asked at baseline about their self-reported level of stress and their weekly alcohol consumption. The participants were followed-up until 31st of December 1997 during which 880 first ever stroke events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods; total_n derived from reported group counts 5373 + 6723 = 12096"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We aimed to examine whether the association between alcohol and stroke depends on level of self-reported stress in a large prospective cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, objective"
+          },
+          "timing": {
+            "excerpt": "in 1981-1983 were asked at baseline about their self-reported level of stress and their weekly alcohol consumption. The participants were followed-up until 31st of December 1997",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Copenhagen City Heart Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "The 5,373 men and 6,723 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "were asked at baseline about their self-reported level of stress and their weekly alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15956807|Alcohol|Stroke",
+      "pmid": "15956807",
+      "pmcid": "",
+      "published_date": "2005",
+      "title": "Is the effect of alcohol on risk of stroke confined to highly stressed persons?",
+      "authors": [
+        "Nielsen NR",
+        "Truelsen T",
+        "Barefoot JC",
+        "Johnsen SP",
+        "Overvad K",
+        "Boysen G",
+        "Schnohr P",
+        "Grønbaek M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort reports alcohol intake in relation to first-ever stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.57,
+        "effect_type": "RR",
+        "ci_lower": 0.31,
+        "ci_upper": 1.07,
+        "p_value": 0.07529716075337782,
+        "ci_confidence_level": 95,
+        "total_n": 12096,
+        "cases": 880,
+        "comparison_type": "Yes versus no",
+        "design": "prospective cohort",
+        "timing": "Baseline in 1981-1983 with follow-up through 31 December 1997",
+        "continent": null,
+        "country": null,
+        "location": "Copenhagen",
+        "ethnicity": "NA",
+        "population": null,
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The 5,373 men and 6,723 women participating in the second examination of the Copenhagen City Heart Study in 1981-1983 were asked at baseline about their self-reported level of stress and their weekly alcohol consumption. The participants were followed-up until 31st of December 1997 during which 880 first ever stroke events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods; total_n derived from reported group counts 5373 + 6723 = 12096"
+          },
+          "cases": {
+            "excerpt": "The participants were followed-up until 31st of December 1997 during which 880 first ever stroke events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "At a high stress level, weekly total consumption of 1-14 units of alcohol compared with no consumption seemed associated with a lower risk of stroke (adjusted RR: 0.57, 95% CI: 0.31-1.07).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "At a high stress level, weekly total consumption of 1-14 units of alcohol compared with no consumption seemed associated with a lower risk of stroke (adjusted RR: 0.57, 95% CI: 0.31-1.07).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "At a high stress level, weekly total consumption of 1-14 units of alcohol compared with no consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "a large prospective cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, objective"
+          },
+          "timing": {
+            "excerpt": "in 1981-1983 were asked at baseline about their self-reported level of stress and their weekly alcohol consumption. The participants were followed-up until 31st of December 1997",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Copenhagen City Heart Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "The 5,373 men and 6,723 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "were asked at baseline about their self-reported level of stress and their weekly alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted RR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.31603683530630794,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "1595683|Copper|Myocardial infarction",
+      "pmid": "1595683",
+      "pmcid": "",
+      "published_date": "1992-04-01",
+      "title": "Re: \"Serum copper and the risk of acute myocardial infarction: a prospective population study in men in eastern Finland\".",
+      "authors": [
+        "Klevay LM"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1595683/",
+      "exposure": "Copper",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This reply has no abstract reporting original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15959416|Folic acid|Coronary heart disease",
+      "pmid": "15959416",
+      "pmcid": "",
+      "published_date": "2005-04-01",
+      "title": "Homocysteine concentrations and vascular complications in patients with type 2 diabetes.",
+      "authors": [
+        "Rudy A",
+        "Kowalska I",
+        "Straczkowski M",
+        "Kinalska I"
+      ],
+      "journal": "Diabetes & metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15959416/",
+      "exposure": "Folic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Folic acid was measured alongside a history of coronary artery disease rather than incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15959416|Vitamin B12|Coronary heart disease",
+      "pmid": "15959416",
+      "pmcid": "",
+      "published_date": "2005-04-01",
+      "title": "Homocysteine concentrations and vascular complications in patients with type 2 diabetes.",
+      "authors": [
+        "Rudy A",
+        "Kowalska I",
+        "Straczkowski M",
+        "Kinalska I"
+      ],
+      "journal": "Diabetes & metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15959416/",
+      "exposure": "Vitamin B12",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Vitamin B12 was measured alongside a history of coronary artery disease rather than incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15961789|Lipase|Atherosclerotic cardiovascular disease",
+      "pmid": "15961789",
+      "pmcid": "",
+      "published_date": "2005-09-01",
+      "title": "Higher order lipase gene association with plasma triglycerides.",
+      "authors": [
+        "Reilly MP",
+        "Foulkes AS",
+        "Wolfe ML",
+        "Rader DJ"
+      ],
+      "journal": "Journal of lipid research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15961789/",
+      "exposure": "Lipase",
+      "cancer": "Atherosclerotic cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study focuses on lipase-gene polymorphisms and plasma triglycerides without an ASCVD incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15961789|Lipase|Cardiovascular disease",
+      "pmid": "15961789",
+      "pmcid": "",
+      "published_date": "2005-09-01",
+      "title": "Higher order lipase gene association with plasma triglycerides.",
+      "authors": [
+        "Reilly MP",
+        "Foulkes AS",
+        "Wolfe ML",
+        "Rader DJ"
+      ],
+      "journal": "Journal of lipid research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15961789/",
+      "exposure": "Lipase",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study focuses on lipase-gene polymorphisms and plasma triglycerides without a cardiovascular disease incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:40:56.034670-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15107010|Dietary protein intake|Coronary heart disease",
+    "15107896|Alcohol|Coronary heart disease",
+    "15107896|Alcohol|Myocardial infarction",
+    "15108283|Vitamin K|Myocardial infarction",
+    "15108283|Vitamin K|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15107896|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "15107010|Dietary protein intake|Coronary heart disease",
+      "pmid": "15107010",
+      "pmcid": "",
+      "published_date": "2004",
+      "title": "Macronutrient considerations for the sport of bodybuilding.",
+      "authors": [
+        "Lambert CP",
+        "Frank LL",
+        "Evans WJ"
+      ],
+      "journal": "Sports medicine (Auckland, N.Z.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15107010/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review providing macronutrient recommendations rather than an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15107896|Alcohol|Coronary heart disease",
+      "pmid": "15107896",
+      "pmcid": "",
+      "published_date": "2004-03-12",
+      "title": "Alcohol consumption and its contribution to the burden of coronary heart disease in middle-aged and older New Zealanders: a population-based case-control study.",
+      "authors": [
+        "Wells S",
+        "Broad J",
+        "Jackson R"
+      ],
+      "journal": "The New Zealand medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This population-based case-control study reports alcohol consumption in relation to incident fatal and non-fatal coronary heart disease events.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3273,
+        "cases": 1381,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based case-control study",
+        "timing": "Cases were identified between 1 January and 31 December 1992.",
+        "continent": null,
+        "country": "New Zealand",
+        "location": "NA",
+        "ethnicity": "non-Maori, non-Pacific-Island",
+        "population": "Auckland residents aged 35-74 years",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 1381 cases of acute fatal or non-fatal hospitalised myocardial infarction or coronary heart disease death, and 1892 controls. Compared to non-drinking men, the coronary heart disease risk in men reporting that they regularly drank alcohol more than once per month, was approximately halved.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, results; total_n derived from reported group counts 1381 + 1892 = 3273"
+          },
+          "cases": {
+            "excerpt": "The study included 1381 cases of acute fatal or non-fatal hospitalised myocardial infarction or coronary heart disease death, and 1892 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared to non-drinking men, the coronary heart disease risk in men reporting that they regularly drank alcohol more than once per month, was approximately halved.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "A population-based case-control study was conducted.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Cases were all fatal and major non-fatal coronary events in non-Maori, non-Pacific-Island Auckland residents aged 35-74 years who were identified between 1 January and 31 December 1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "non-Maori, non-Pacific-Island Auckland residents aged 35-74 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, methods"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "Compared to non-drinking men, the coronary heart disease risk in men reporting that they regularly drank alcohol more than once per month, was approximately halved. For women, the coronary risk in regular drinkers was approximately one-third lower than in non-drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Trained nurse interviewers administered a standard questionnaire to cases (or their next-of-kin) and controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "No",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 30.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15107896|Alcohol|Myocardial infarction",
+      "pmid": "15107896",
+      "pmcid": "",
+      "published_date": "2004-03-12",
+      "title": "Alcohol consumption and its contribution to the burden of coronary heart disease in middle-aged and older New Zealanders: a population-based case-control study.",
+      "authors": [
+        "Wells S",
+        "Broad J",
+        "Jackson R"
+      ],
+      "journal": "The New Zealand medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15107896/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is inseparable from coronary heart disease death in the reported endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15108283|Vitamin K|Myocardial infarction",
+      "pmid": "15108283",
+      "pmcid": "",
+      "published_date": "2004-05-01",
+      "title": "Human vitamin K-dependent GAS6: gene structure, allelic variation, and association with stroke.",
+      "authors": [
+        "Muñoz X",
+        "Sumoy L",
+        "Ramírez-Lorca R",
+        "Villar J",
+        "de Frutos PG",
+        "Sala N"
+      ],
+      "journal": "Human mutation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15108283/",
+      "exposure": "Vitamin K",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study evaluates GAS6 genetic variants rather than vitamin K exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15108283|Vitamin K|Stroke",
+      "pmid": "15108283",
+      "pmcid": "",
+      "published_date": "2004-05-01",
+      "title": "Human vitamin K-dependent GAS6: gene structure, allelic variation, and association with stroke.",
+      "authors": [
+        "Muñoz X",
+        "Sumoy L",
+        "Ramírez-Lorca R",
+        "Villar J",
+        "de Frutos PG",
+        "Sala N"
+      ],
+      "journal": "Human mutation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15108283/",
+      "exposure": "Vitamin K",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study evaluates GAS6 genetic variants rather than vitamin K exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

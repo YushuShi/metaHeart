@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T01:44:16.932716-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "19285316|Alpha-galactosidase|Stroke",
+    "19285599|Selenium|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 19285599|Selenium|Stroke",
+  "results": [
+    {
+      "context_id": "19285316|Alpha-galactosidase|Stroke",
+      "pmid": "19285316",
+      "pmcid": "",
+      "published_date": "2009-08-15",
+      "title": "Thrombosis in Japanese patients with Fabry disease.",
+      "authors": [
+        "Utsumi K",
+        "Ueda K",
+        "Watanabe M",
+        "Sakamaki M",
+        "Arii K",
+        "Yamazaki M",
+        "Komaba Y",
+        "Katsura K",
+        "Iino Y",
+        "Katayama Y"
+      ],
+      "journal": "Journal of the neurological sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19285316/",
+      "exposure": "Alpha-galactosidase",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "This is a descriptive screening of patients with genetically confirmed Fabry disease (alpha-galactosidase A gene mutations), reporting thrombotic events without any population-wide exposure-outcome estimate for stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19285599|Selenium|Stroke",
+      "pmid": "19285599",
+      "pmcid": "",
+      "published_date": "2009-02-01",
+      "title": "Depressed serum selenoprotein P: possible new predicator of increased risk for cerebrovascular events.",
+      "authors": [
+        "Koyama H",
+        "Abdulah R",
+        "Ohkubo T",
+        "Imai Y",
+        "Satoh H",
+        "Nagai K"
+      ],
+      "journal": "Nutrition research (New York, N.Y.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+      "exposure": "Selenium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based nested case-control study of serum selenium status (selenoprotein P) measured before first-ever stroke, reporting an adjusted odds ratio with confidence interval for incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.28,
+        "effect_type": "OR",
+        "ci_lower": 0.1,
+        "ci_upper": 0.85,
+        "p_value": 0.01971791834564876,
+        "ci_confidence_level": 95,
+        "total_n": 60,
+        "cases": 30,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Residents older than 40 years who completed health examinations in 1992; 30 controls and 30 initial stroke cases",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The subjects were recruited from 1632 residents older than 40 years who had completed health examinations in 1992. Blood samples collected from 30 controls and 30 initial stroke victims between 1992 and 1994 were analyzed for total serum selenium and selenium-containing protein distribution.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, methods; total_n derived from reported group counts 30 + 30 = 60"
+          },
+          "cases": {
+            "excerpt": "Blood samples collected from 30 controls and 30 initial stroke victims between 1992 and 1994 were analyzed for total serum selenium and selenium-containing protein distribution.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Results from multivariate logistic regression analysis showed that reduced serum level of selenoprotein P was associated with a higher risk of stroke (odds ratio = 0.28; 95% confidence interval, 0.10-0.85).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Results from multivariate logistic regression analysis showed that reduced serum level of selenoprotein P was associated with a higher risk of stroke (odds ratio = 0.28; 95% confidence interval, 0.10-0.85).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "reduced serum level of selenoprotein P was associated with a higher risk of stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a population-based, nested case-control study was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "The subjects were recruited from 1632 residents older than 40 years who had completed health examinations in 1992.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "total serum selenium and selenium-containing protein distribution",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19285599/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.545945277662457,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

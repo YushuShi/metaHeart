@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T03:49:07.787059-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "22695493|Vitamin D|Cardiovascular disease",
+    "22695899|Folic acid|Myocardial infarction",
+    "22695899|Folic acid|Stroke",
+    "22696184|Docosahexaenoic acid|Atrial fibrillation",
+    "22696184|Eicosapentaenoic acid|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 22696184|Docosahexaenoic acid|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "22695493|Vitamin D|Cardiovascular disease",
+      "pmid": "22695493",
+      "pmcid": "",
+      "published_date": "2012-08-01",
+      "title": "Vitamin D insufficiency and chronic diseases: hype and reality.",
+      "authors": [
+        "Peterlik M"
+      ],
+      "journal": "Food & function",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22695493/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarizing evidence on vitamin D insufficiency and chronic diseases, not an original study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22695899|Folic acid|Myocardial infarction",
+      "pmid": "22695899",
+      "pmcid": "PMC3374481",
+      "published_date": "2012-06-13",
+      "title": "The effect of folic acid based homocysteine lowering on cardiovascular events in people with kidney disease: systematic review and meta-analysis.",
+      "authors": [
+        "Jardine MJ",
+        "Kang A",
+        "Zoungas S",
+        "Navaneethan SD",
+        "Ninomiya T",
+        "Nigwekar SU",
+        "Gallagher MP",
+        "Cass A",
+        "Strippoli G",
+        "Perkovic V"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22695899/",
+      "exposure": "Folic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a systematic review and meta-analysis of randomised trials, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22695899|Folic acid|Stroke",
+      "pmid": "22695899",
+      "pmcid": "PMC3374481",
+      "published_date": "2012-06-13",
+      "title": "The effect of folic acid based homocysteine lowering on cardiovascular events in people with kidney disease: systematic review and meta-analysis.",
+      "authors": [
+        "Jardine MJ",
+        "Kang A",
+        "Zoungas S",
+        "Navaneethan SD",
+        "Ninomiya T",
+        "Nigwekar SU",
+        "Gallagher MP",
+        "Cass A",
+        "Strippoli G",
+        "Perkovic V"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22695899/",
+      "exposure": "Folic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a systematic review and meta-analysis of randomised trials, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22696184|Docosahexaenoic acid|Atrial fibrillation",
+      "pmid": "22696184",
+      "pmcid": "",
+      "published_date": "2013-07-01",
+      "title": "High concentrations of omega-3 fatty acids are associated with the development of atrial fibrillation in the Japanese population.",
+      "authors": [
+        "Tomita T",
+        "Hata T",
+        "Takeuchi T",
+        "Oguchi Y",
+        "Okada A",
+        "Aizawa K",
+        "Koshikawa M",
+        "Otagiri K",
+        "Motoki H",
+        "Kasai H",
+        "Izawa A",
+        "Koyama J",
+        "Hongo M",
+        "Ikeda U"
+      ],
+      "journal": "Heart and vessels",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original human case-control study relating serum docosahexaenoic acid concentrations to atrial fibrillation, with a reported multivariate result for DHA and the named endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 192,
+        "cases": 110,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "Japan",
+        "ethnicity": "Japanese",
+        "population": "Patients with atrial fibrillation, patients with ischemic heart disease without AF, and healthy volunteers",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the serum concentrations of n-3 PUFAs in 110 patients with AF, 46 patients with ischemic heart disease (IHD) and no AF, and 36 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, methods; total_n derived from reported group counts 110 + 46 + 36 = 192"
+          },
+          "cases": {
+            "excerpt": "We evaluated the serum concentrations of n-3 PUFAs in 110 patients with AF, 46 patients with ischemic heart disease (IHD) and no AF, and 36 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We evaluated the serum concentrations of n-3 PUFAs in 110 patients with AF, 46 patients with ischemic heart disease (IHD) and no AF, and 36 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "In this Japanese population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, conclusions"
+          },
+          "ethnicity": {
+            "excerpt": "In this Japanese population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, conclusions"
+          },
+          "location": {
+            "excerpt": "In this Japanese population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, conclusions"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "the docosahexaenoic acid (DHA) levels showed the same pattern (170 ± 50, 127 ± 27, and 126 ± 35 μg/ml, respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "22696184|Eicosapentaenoic acid|Atrial fibrillation",
+      "pmid": "22696184",
+      "pmcid": "",
+      "published_date": "2013-07-01",
+      "title": "High concentrations of omega-3 fatty acids are associated with the development of atrial fibrillation in the Japanese population.",
+      "authors": [
+        "Tomita T",
+        "Hata T",
+        "Takeuchi T",
+        "Oguchi Y",
+        "Okada A",
+        "Aizawa K",
+        "Koshikawa M",
+        "Otagiri K",
+        "Motoki H",
+        "Kasai H",
+        "Izawa A",
+        "Koyama J",
+        "Hongo M",
+        "Ikeda U"
+      ],
+      "journal": "Heart and vessels",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original human case-control study reporting that serum eicosapentaenoic acid levels were associated with atrial fibrillation, the requested endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 192,
+        "cases": 110,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "Japan",
+        "ethnicity": "Japanese",
+        "population": "Patients with atrial fibrillation, patients with ischemic heart disease without AF, and healthy volunteers",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We evaluated the serum concentrations of n-3 PUFAs in 110 patients with AF, 46 patients with ischemic heart disease (IHD) and no AF, and 36 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, methods; total_n derived from reported group counts 110 + 46 + 36 = 192"
+          },
+          "cases": {
+            "excerpt": "We evaluated the serum concentrations of n-3 PUFAs in 110 patients with AF, 46 patients with ischemic heart disease (IHD) and no AF, and 36 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Multivariate analysis showed that cases of AF were associated with higher levels of EPA but not DHA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We evaluated the serum concentrations of n-3 PUFAs in 110 patients with AF, 46 patients with ischemic heart disease (IHD) and no AF, and 36 healthy volunteers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "In this Japanese population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, conclusions"
+          },
+          "ethnicity": {
+            "excerpt": "In this Japanese population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, conclusions"
+          },
+          "location": {
+            "excerpt": "In this Japanese population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, conclusions"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The eicosapentaenoic acid (EPA) levels in the L-AF group were higher than those in the IHD-AF and control groups (117 ± 64, 76 ± 30, and 68 ± 23 μg/ml, respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22696184/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

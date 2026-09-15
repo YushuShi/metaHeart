@@ -1,0 +1,632 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.86,
+    "ci_low": 0.77,
+    "ci_upp": 0.97,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Statistically significant (decreased risk/odds)",
+    "i2": 89.08,
+    "tau2": 0.01,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.281,
+    "baseline_risk_percent": 28.1,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an overall effect size of 0.86 (95% CI: 0.77–0.97), suggesting that Vitamin K1 is associated with a lower risk of atherosclerotic cardiovascular disease. However, this association should be interpreted with caution, as there was very high between-study heterogeneity (I² = 89.08%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Bellinge JW et al. (2021) [PMID: 34369182]</th>\n      <td>-0.2028</td>\n      <td>0.0283</td>\n      <td>-0.2583</td>\n      <td>-0.1473</td>\n      <td>8726.0</td>\n      <td>53372.0</td>\n    </tr>\n    <tr>\n      <th>Dupuy M et al. (2026) [PMID: 42485745]</th>\n      <td>-0.0897</td>\n      <td>0.0244</td>\n      <td>-0.1375</td>\n      <td>-0.0420</td>\n      <td>8696.0</td>\n      <td>112111.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/vitamin_k1/forest_atherosclerotic_cardiovascular_disease_incidence_primary.png?t=2540",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/vitamin_k1/funnel_atherosclerotic_cardiovascular_disease_incidence_primary.png?t=7599",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:efed17c58cf4f2909fc937d0",
+      "Direct Exposure": "Vitamin K1",
+      "Displayed Exposure": "Vitamin K1",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atherosclerotic cardiovascular disease",
+      "Displayed Disease": "Atherosclerotic cardiovascular disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.281,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Bellinge JW et al. (2021) [PMID: 34369182]",
+      "PMID": "34369182",
+      "PMCID": "PMC8475061",
+      "Effect Size": 0.79,
+      "Lower CI": 0.74,
+      "Upper CI": 0.84,
+      "P Value": 3.1005243594294e-13,
+      "Population": "Danish citizens with no prior ASCVD",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Vitamin K Intake and Atherosclerotic Cardiovascular Disease in the Danish Diet Cancer and Health Study.",
+      "Authors": "Bellinge JW, Dalgaard F, Murray K, Connolly E, Blekkenhorst LC, Bondonno CP, Lewis JR, Sim M, Croft KD, Gislason G, Torp-Pedersen C, Tjønneland A, Overvad K, Hodgson JM, Schultz C, Bondonno NP",
+      "Journal": "Journal of the American Heart Association",
+      "Year": "2021",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/34369182/",
+      "Effect Type": "HR",
+      "SE": 0.0323352129526219,
+      "Sample Size": 53372,
+      "Cases": 8726,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": "median 21 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Among 53 372 Danish citizens with a median (interquartile range) age of 56 (52-60) years, 8726 individuals were hospitalized for any ASCVD during 21 (17-22) years of follow-up.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "confidence_interval": {
+          "excerpt": "Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "In this prospective cohort study",
+          "location": "Methods and Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "effect_size": {
+          "excerpt": "Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods and Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Among 53 372 Danish citizens with a median (interquartile range) age of 56 (52-60) years, 8726 individuals were hospitalized for any ASCVD during 21 (17-22) years of follow-up. Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        },
+        "timing": {
+          "excerpt": "during 21 (17-22) years of follow-up",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/34369182/",
+      "extraction_supporting_text": {
+        "sample_size": "Among 53 372 Danish citizens with a median (interquartile range) age of 56 (52-60) years, 8726 individuals were hospitalized for any ASCVD during 21 (17-22) years of follow-up. Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+        "cases": "Among 53 372 Danish citizens with a median (interquartile range) age of 56 (52-60) years, 8726 individuals were hospitalized for any ASCVD during 21 (17-22) years of follow-up.",
+        "effect_size": "Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+        "outcome_definition": "Incident Atherosclerotic cardiovascular disease",
+        "exposure_definition": "Higher versus lower",
+        "design": "In this prospective cohort study",
+        "timing": "during 21 (17-22) years of follow-up",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9038688/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "34369182|Vitamin K1|Atherosclerotic cardiovascular disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 8726,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.74,
+        "ci_scale": "ratio",
+        "ci_upper": 0.84,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Denmark",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.79,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Among 53 372 Danish citizens with a median (interquartile range) age of 56 (52-60) years, 8726 individuals were hospitalized for any ASCVD during 21 (17-22) years of follow-up.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "In this prospective cohort study",
+            "location": "Methods and Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "effect_size": {
+            "excerpt": "Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods and Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Among 53 372 Danish citizens with a median (interquartile range) age of 56 (52-60) years, 8726 individuals were hospitalized for any ASCVD during 21 (17-22) years of follow-up. Compared with participants with the lowest vitamin K<sub>1</sub> intakes, participants with the highest intakes had a 21% lower risk of an ASCVD-related hospitalization (hazard ratio, 0.79; 95% CI: 0.74-0.84), after multivariable adjustments for relevant demographic covariates.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          },
+          "timing": {
+            "excerpt": "during 21 (17-22) years of follow-up",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34369182/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 3.1005243594294e-13,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Danish citizens with no prior ASCVD",
+        "reported_effect_type": "HR",
+        "standard_error": 0.03233521295262187,
+        "timing": "median 21 years of follow-up",
+        "total_n": 53372,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "531fef3a4466286eaf9526e667185cceda6b7cbc63188e0486b9c4bd5b3bcd1f",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "eda6802729534be2bc27526d6c0a8237e6448363d58e11f5185c08aca6dfe0d4"
+      },
+      "Screening Record ID": "34369182|Vitamin K1|Atherosclerotic cardiovascular disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Vitamin K1",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "610df5fc767f67ea0cd3cc201e843fcf0495310e5d2a7b9a9c57d80e07f6e7ef",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:896aaecda37c6688af2f8077",
+      "Direct Exposure": "Vitamin K1",
+      "Displayed Exposure": "Vitamin K1",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atherosclerotic cardiovascular disease",
+      "Displayed Disease": "Atherosclerotic cardiovascular disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.281,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Dupuy M et al. (2026) [PMID: 42485745]",
+      "PMID": "42485745",
+      "PMCID": "",
+      "Effect Size": 0.9,
+      "Lower CI": 0.85,
+      "Upper CI": 0.95,
+      "P Value": 0.0002046360898043017,
+      "Population": "UK Biobank participants without ASCVD or aortic stenosis",
+      "Location": "UK Biobank",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary vitamin K intakes and atherosclerotic cardiovascular disease incidence: Findings from the UK biobank.",
+      "Authors": "Dupuy M, Li C, Pokharel P, Zhong L, Parmenter BH, Radavelli-Bagatini S, Dalla Via J, Linneberg A, Jakobsen J, Kühn T, Cassidy A, Hodgson JM, Lewis JR, Sim M, Bondonno NP",
+      "Journal": "Atherosclerosis",
+      "Year": "2026",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/42485745/",
+      "Effect Type": "HR",
+      "SE": 0.0283744078941139,
+      "Sample Size": 112111,
+      "Cases": 8696,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "median follow-up of 10.5 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "dietary vitamin K1 (μg/day) and K2 (μgPKeq/day) intakes were calculated from Oxford WebQ 24-h dietary questionnaires, using vitamin K food composition databases",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Associations with incident ASCVD, ASCVD subtypes and AS, obtained from self-reports, primary care data, hospital records and death registries, were examined using restricted cubic splines within multivariable-adjusted Cox proportional hazards models. Over a median follow-up of 10.5 years, 8696 ASCVD cases were recorded.",
+          "location": "Abstract, sentence 5",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Abstract, sentence 7",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "confidence_interval": {
+          "excerpt": "Higher vitamin K1 intakes were associated with a 7-10% lower risk of ASCVD, with no advantage observed beyond moderate intakes (HR<sub>Q3vsQ1</sub> 0.90 [0.85-0.95]).",
+          "location": "Abstract, sentence 7",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Associations with incident ASCVD, ASCVD subtypes and AS, obtained from self-reports, primary care data, hospital records and death registries, were examined using restricted cubic splines within multivariable-adjusted Cox proportional hazards models.",
+          "location": "Abstract, sentence 4",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "effect_size": {
+          "excerpt": "Higher vitamin K1 intakes were associated with a 7-10% lower risk of ASCVD, with no advantage observed beyond moderate intakes (HR<sub>Q3vsQ1</sub> 0.90 [0.85-0.95]).",
+          "location": "Abstract, sentence 7",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "dietary vitamin K1 (μg/day) and K2 (μgPKeq/day) intakes were calculated from Oxford WebQ 24-h dietary questionnaires, using vitamin K food composition databases",
+          "location": "Abstract, sentence 3",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "participants from the UK Biobank",
+          "location": "Abstract, sentence 3",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In 112,111 participants from the UK Biobank without ASCVD or AS (median age 59.7 years, 57.3% female), dietary vitamin K1 (μg/day) and K2 (μgPKeq/day) intakes were calculated from Oxford WebQ 24-h dietary questionnaires, using vitamin K food composition databases.",
+          "location": "Abstract, sentence 3",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        },
+        "timing": {
+          "excerpt": "Over a median follow-up of 10.5 years",
+          "location": "Abstract, sentence 5",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/42485745/",
+      "extraction_supporting_text": {
+        "sample_size": "In 112,111 participants from the UK Biobank without ASCVD or AS (median age 59.7 years, 57.3% female), dietary vitamin K1 (μg/day) and K2 (μgPKeq/day) intakes were calculated from Oxford WebQ 24-h dietary questionnaires, using vitamin K food composition databases.",
+        "cases": "Associations with incident ASCVD, ASCVD subtypes and AS, obtained from self-reports, primary care data, hospital records and death registries, were examined using restricted cubic splines within multivariable-adjusted Cox proportional hazards models. Over a median follow-up of 10.5 years, 8696 ASCVD cases were recorded.",
+        "effect_size": "Higher vitamin K1 intakes were associated with a 7-10% lower risk of ASCVD, with no advantage observed beyond moderate intakes (HR<sub>Q3vsQ1</sub> 0.90 [0.85-0.95]).",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Higher vitamin K1 intakes were associated with a 7-10% lower risk of ASCVD, with no advantage observed beyond moderate intakes (HR<sub>Q3vsQ1</sub> 0.90 [0.85-0.95]).",
+        "outcome_definition": "Incident Atherosclerotic cardiovascular disease",
+        "exposure_definition": "Higher versus lower",
+        "design": "Associations with incident ASCVD, ASCVD subtypes and AS, obtained from self-reports, primary care data, hospital records and death registries, were examined using restricted cubic splines within multivariable-adjusted Cox proportional hazards models.",
+        "timing": "Over a median follow-up of 10.5 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "participants from the UK Biobank"
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9038688/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "42485745|Vitamin K1|Atherosclerotic cardiovascular disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 8696,
+        "ci_confidence_level": 95.0,
+        "ci_level_assumed": true,
+        "ci_lower": 0.85,
+        "ci_scale": "ratio",
+        "ci_upper": 0.95,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "United Kingdom",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.9,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Associations with incident ASCVD, ASCVD subtypes and AS, obtained from self-reports, primary care data, hospital records and death registries, were examined using restricted cubic splines within multivariable-adjusted Cox proportional hazards models. Over a median follow-up of 10.5 years, 8696 ASCVD cases were recorded.",
+            "location": "Abstract, sentence 5",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Abstract, sentence 7",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "confidence_interval": {
+            "excerpt": "Higher vitamin K1 intakes were associated with a 7-10% lower risk of ASCVD, with no advantage observed beyond moderate intakes (HR<sub>Q3vsQ1</sub> 0.90 [0.85-0.95]).",
+            "location": "Abstract, sentence 7",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Associations with incident ASCVD, ASCVD subtypes and AS, obtained from self-reports, primary care data, hospital records and death registries, were examined using restricted cubic splines within multivariable-adjusted Cox proportional hazards models.",
+            "location": "Abstract, sentence 4",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "effect_size": {
+            "excerpt": "Higher vitamin K1 intakes were associated with a 7-10% lower risk of ASCVD, with no advantage observed beyond moderate intakes (HR<sub>Q3vsQ1</sub> 0.90 [0.85-0.95]).",
+            "location": "Abstract, sentence 7",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "dietary vitamin K1 (μg/day) and K2 (μgPKeq/day) intakes were calculated from Oxford WebQ 24-h dietary questionnaires, using vitamin K food composition databases",
+            "location": "Abstract, sentence 3",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "participants from the UK Biobank",
+            "location": "Abstract, sentence 3",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In 112,111 participants from the UK Biobank without ASCVD or AS (median age 59.7 years, 57.3% female), dietary vitamin K1 (μg/day) and K2 (μgPKeq/day) intakes were calculated from Oxford WebQ 24-h dietary questionnaires, using vitamin K food composition databases.",
+            "location": "Abstract, sentence 3",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 10.5 years",
+            "location": "Abstract, sentence 5",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42485745/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "UK Biobank",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0002046360898043017,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "UK Biobank participants without ASCVD or aortic stenosis",
+        "reported_effect_type": "HR",
+        "standard_error": 0.028374407894113877,
+        "timing": "median follow-up of 10.5 years",
+        "total_n": 112111,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "bff419060b2c1bf86001cccbb5c07cac7928e3d76b87c5a0861c7f5816de8497",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "7c43949a486193872b1135b8fb2e702c57fda0090834efd8c500f173b3ddfb80"
+      },
+      "Screening Record ID": "42485745|Vitamin K1|Atherosclerotic cardiovascular disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Vitamin K1",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "cfb37b2567751d567708c5d3114aad67c5740ecdd1fcf3be75d15b4aca4ab7ab",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Vitamin K1",
+  "cancer": "Atherosclerotic cardiovascular disease",
+  "disease": "Atherosclerotic cardiovascular disease",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 2,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "b5e6f5f0c30b83e3ea53eb68053e5926d7fda691acb5e4112d3fb708766abaae",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

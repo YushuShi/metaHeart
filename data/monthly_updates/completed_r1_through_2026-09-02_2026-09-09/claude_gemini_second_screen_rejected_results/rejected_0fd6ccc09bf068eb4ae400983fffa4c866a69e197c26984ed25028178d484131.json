@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T12:54:42.934490-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "35249559|Soy|Cardiovascular disease",
+    "35249765|Calcium|Coronary heart disease",
+    "35250644|Antioxidants|Cardiovascular disease",
+    "35252737|Alcohol|Venous thromboembolism",
+    "35252940|Dehydroepiandrosterone|Cardiovascular disease",
+    "35253912|Oleic acid|Cardiovascular disease",
+    "35253912|Plant sterols and stanols|Cardiovascular disease",
+    "35253912|Resveratrol|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35252737|Alcohol|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "35249559|Soy|Cardiovascular disease",
+      "pmid": "35249559",
+      "pmcid": "",
+      "published_date": "2023-01-14",
+      "title": "The associations of soya intakes with non-communicable diseases: a scoping review of meta-analyses.",
+      "authors": [
+        "Yip CSC",
+        "Yip YC",
+        "Chan W"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35249559/",
+      "exposure": "Soy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a scoping review of published meta-analyses, not an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35249765|Calcium|Coronary heart disease",
+      "pmid": "35249765",
+      "pmcid": "",
+      "published_date": "2022-04-01",
+      "title": "Carotid ultrasound and coronary calcium for the prediction of incident cardiac disease in asymptomatic individuals: A further step towards precision medicine especially in women?",
+      "authors": [
+        "Katsiki N",
+        "Raggi P",
+        "Korosoglou G"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35249765/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is an editorial commentary without original comparative results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35250644|Antioxidants|Cardiovascular disease",
+      "pmid": "35250644",
+      "pmcid": "PMC8889139",
+      "published_date": "2022",
+      "title": "Editorial: Natural Plant Antioxidants and Cardiovascular Disease.",
+      "authors": [
+        "Castro C"
+      ],
+      "journal": "Frontiers in physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35250644/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is an editorial with no original study data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35252737|Alcohol|Venous thromboembolism",
+      "pmid": "35252737",
+      "pmcid": "PMC8886533",
+      "published_date": "2022-02-01",
+      "title": "Association between cardiovascular risk factors and venous thromboembolism in the elderly.",
+      "authors": [
+        "Wang H",
+        "Rosendaal FR",
+        "Cushman M",
+        "van Hylckama Vlieg A"
+      ],
+      "journal": "Research and practice in thrombosis and haemostasis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+      "exposure": "Alcohol",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original case-control study of first venous thromboembolism that reports alcohol intake as an examined risk factor.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 832,
+        "cases": 401,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "North America; Europe",
+        "country": "United States; Netherlands",
+        "location": "Vermont, USA and Leiden, the Netherlands",
+        "ethnicity": "NA",
+        "population": "Elderly individuals aged 70 years and older with first venous thromboembolism and controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Age and Thrombosis, Acquired and Genetic risk factors in the Elderly study is a multicenter case-control study performed in Vermont, USA and Leiden, the Netherlands, comprising 401 cases with first VTE and 431 control subjects, all aged ≥70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+            "location": "abstract, methods; total_n derived from reported group counts 401 + 431 = 832"
+          },
+          "cases": {
+            "excerpt": "The Age and Thrombosis, Acquired and Genetic risk factors in the Elderly study is a multicenter case-control study performed in Vermont, USA and Leiden, the Netherlands, comprising 401 cases with first VTE and 431 control subjects, all aged ≥70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "is a multicenter case-control study performed in Vermont, USA and Leiden, the Netherlands",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "performed in Vermont, USA and Leiden, the Netherlands",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "performed in Vermont, USA and Leiden, the Netherlands",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "whether cardiovascular risk factors (body mass index, smoking, alcohol intake, hypertension, and diabetes) are associated with the risk of VTE in elderly",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252737/",
+            "location": "abstract, objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "35252940|Dehydroepiandrosterone|Cardiovascular disease",
+      "pmid": "35252940",
+      "pmcid": "PMC8896500",
+      "published_date": "2022-02-01",
+      "title": "Associations between blood sex steroid concentrations and risk of major adverse cardiovascular events in healthy older women in Australia: a prospective cohort substudy of the ASPREE trial.",
+      "authors": [
+        "Islam RM",
+        "Bell RJ",
+        "Handelsman DJ",
+        "McNeil JJ",
+        "Nelson MR",
+        "Reid CM",
+        "Tonkin AM",
+        "Wolfe RS",
+        "Woods RL",
+        "Davis SR"
+      ],
+      "journal": "The lancet. Healthy longevity",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting incident major adverse cardiovascular events by blood DHEA quartiles in older women.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.61,
+        "effect_type": "HR",
+        "ci_lower": 0.38,
+        "ci_upper": 0.97,
+        "p_value": 0.04,
+        "ci_confidence_level": 95,
+        "total_n": 5535,
+        "cases": 144,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "median 4.4 years of follow-up",
+        "continent": "Oceania",
+        "country": "Australia",
+        "location": "Australia",
+        "ethnicity": "NA",
+        "population": "Healthy community-dwelling women aged at least 70 years without previous major adverse cardiovascular events",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Of the 9180 women recruited to the ASPREE trial between March 10, 2010, and Dec 31 2014, 6358 participants provided sufficient biobank samples at baseline and 5535 were included in the final analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, results"
+          },
+          "cases": {
+            "excerpt": "During a median 4·4 years of follow-up (24 553 person-years), 144 (2·6%) women had a first MACE (incidence 5·9 per 1000 person-years).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "In the fully adjusted models, higher concentrations of testosterone were associated with a lower incidence of MACE (quartile 4 <i>vs</i> quartile 1: hazard ratio 0·57 [95% CI 0·36-0·91]; p=0·02), as were higher concentrations of DHEA (quartile 4 <i>vs</i> quartile 1: 0·61 [0·38-0·97]; p=0·04). For oestrone, a lower risk of MACE was seen for concentrations in quartile 2 only, compared with quartile 1 (0·55 [0·33-0·92]; p=0·02).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In the fully adjusted models, higher concentrations of testosterone were associated with a lower incidence of MACE (quartile 4 <i>vs</i> quartile 1: hazard ratio 0·57 [95% CI 0·36-0·91]; p=0·02), as were higher concentrations of DHEA (quartile 4 <i>vs</i> quartile 1: 0·61 [0·38-0·97]; p=0·04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "In the fully adjusted models, higher concentrations of testosterone were associated with a lower incidence of MACE (quartile 4 <i>vs</i> quartile 1: hazard ratio 0·57 [95% CI 0·36-0·91]; p=0·02), as were higher concentrations of DHEA (quartile 4 <i>vs</i> quartile 1: 0·61 [0·38-0·97]; p=0·04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "We compared lower concentrations of sex hormones with higher concentrations using four quartiles.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "SHOW was a prospective cohort substudy of the longitudinal randomised ASPREE trial.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median 4·4 years of follow-up (24 553 person-years), 144 (2·6%) women had a first MACE",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Eligible participants were women aged at least 70 years from Australia",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "women aged at least 70 years from Australia",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "risk of major adverse cardiovascular events (MACE) and all-cause mortality in healthy older women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "We measured serum concentrations of sex steroids with liquid chromatography-tandem mass spectrometry",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35252940/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.04",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "35253912|Oleic acid|Cardiovascular disease",
+      "pmid": "35253912",
+      "pmcid": "",
+      "published_date": "2022-07-01",
+      "title": "Review on chemical compositions and biological activities of peanut (Arachis hypogeae L.).",
+      "authors": [
+        "Mingrou L",
+        "Guo S",
+        "Ho CT",
+        "Bai N"
+      ],
+      "journal": "Journal of food biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35253912/",
+      "exposure": "Oleic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of peanut composition and bioactivities with no original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35253912|Plant sterols and stanols|Cardiovascular disease",
+      "pmid": "35253912",
+      "pmcid": "",
+      "published_date": "2022-07-01",
+      "title": "Review on chemical compositions and biological activities of peanut (Arachis hypogeae L.).",
+      "authors": [
+        "Mingrou L",
+        "Guo S",
+        "Ho CT",
+        "Bai N"
+      ],
+      "journal": "Journal of food biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35253912/",
+      "exposure": "Plant sterols and stanols",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of peanut components without original human incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35253912|Resveratrol|Cardiovascular disease",
+      "pmid": "35253912",
+      "pmcid": "",
+      "published_date": "2022-07-01",
+      "title": "Review on chemical compositions and biological activities of peanut (Arachis hypogeae L.).",
+      "authors": [
+        "Mingrou L",
+        "Guo S",
+        "Ho CT",
+        "Bai N"
+      ],
+      "journal": "Journal of food biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35253912/",
+      "exposure": "Resveratrol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review summarising in vitro and animal bioactivity rather than original human incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

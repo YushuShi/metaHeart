@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:49:51.696492-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "14232339|Vitamin D|Coronary heart disease",
+    "14232339|Vitamin D|Myocardial infarction",
+    "1423966|Dehydroepiandrosterone|Coronary heart disease",
+    "1423966|Dehydroepiandrosterone|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 1423966|Dehydroepiandrosterone|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "14232339|Vitamin D|Coronary heart disease",
+      "pmid": "14232339",
+      "pmcid": "",
+      "published_date": "1964",
+      "title": "ACUTE CORONARY THROMBOSIS AND CARDIAC INFARCTION IN ALBINO RATS.",
+      "authors": [
+        "CHAKRAVARTI RN",
+        "ZAIDI SH"
+      ],
+      "journal": "Journal of atherosclerosis research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14232339/",
+      "exposure": "Vitamin D",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This is an experimental study of coronary thrombosis and cardiac infarction induced in albino rats, not a human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14232339|Vitamin D|Myocardial infarction",
+      "pmid": "14232339",
+      "pmcid": "",
+      "published_date": "1964",
+      "title": "ACUTE CORONARY THROMBOSIS AND CARDIAC INFARCTION IN ALBINO RATS.",
+      "authors": [
+        "CHAKRAVARTI RN",
+        "ZAIDI SH"
+      ],
+      "journal": "Journal of atherosclerosis research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14232339/",
+      "exposure": "Vitamin D",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "The report concerns myocardial infarction produced experimentally in rats, so no human incidence evidence is available.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1423966|Dehydroepiandrosterone|Coronary heart disease",
+      "pmid": "1423966",
+      "pmcid": "",
+      "published_date": "1992-11-01",
+      "title": "Dehydroepiandrosterone sulfate, incidence of myocardial infarction, and extent of atherosclerosis in men.",
+      "authors": [
+        "LaCroix AZ",
+        "Yano K",
+        "Reed DM"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a cohort of men free of coronary heart disease reporting an adjusted odds ratio for incident (fatal) coronary heart disease per 100 microgram/dl of serum DHEAS.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.46,
+        "effect_type": "OR",
+        "ci_lower": 0.19,
+        "ci_upper": 1.07,
+        "p_value": 0.07821467005449652,
+        "ci_confidence_level": 95,
+        "total_n": 714,
+        "cases": 238,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Sera collected 1968-1971 with 18 years of follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men initially free of clinically detectable coronary heart disease, stroke, and cancer",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The present study used a cohort of men initially free of clinically detectable coronary heart disease, stroke, and cancer to compare DHEAS levels measured in sera obtained in 1968-1971 between 238 cases who had definite coronary heart disease during the subsequent 18 years and 476 age-matched controls who survived the follow-up period and remained free of clinically detectable coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods; total_n derived from reported group counts 238 + 476 = 714"
+          },
+          "cases": {
+            "excerpt": "The present study used a cohort of men initially free of clinically detectable coronary heart disease, stroke, and cancer to compare DHEAS levels measured in sera obtained in 1968-1971 between 238 cases who had definite coronary heart disease during the subsequent 18 years and 476 age-matched controls who survived the follow-up period and remained free of clinically detectable coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for eight coronary risk factors, the odds ratio for fatal coronary heart disease comparing a 100-micrograms/dl difference in DHEAS level was 0.46 (95% confidence intervals, 0.19-1.07).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for eight coronary risk factors, the odds ratio for fatal coronary heart disease comparing a 100-micrograms/dl difference in DHEAS level was 0.46 (95% confidence intervals, 0.19-1.07).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "comparing a 100-micrograms/dl difference in DHEAS level",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "a cohort of men initially free of clinically detectable coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "DHEAS levels measured in sera obtained in 1968-1971",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.44092388149190115,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "1423966|Dehydroepiandrosterone|Myocardial infarction",
+      "pmid": "1423966",
+      "pmcid": "",
+      "published_date": "1992-11-01",
+      "title": "Dehydroepiandrosterone sulfate, incidence of myocardial infarction, and extent of atherosclerosis in men.",
+      "authors": [
+        "LaCroix AZ",
+        "Yano K",
+        "Reed DM"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The same nested case-control analysis reports a separate endpoint-specific comparison of serum DHEAS levels for incident nonfatal myocardial infarction cases versus controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 714,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Sera collected 1968-1971 with 18 years of follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men initially free of clinically detectable coronary heart disease, stroke, and cancer",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The present study used a cohort of men initially free of clinically detectable coronary heart disease, stroke, and cancer to compare DHEAS levels measured in sera obtained in 1968-1971 between 238 cases who had definite coronary heart disease during the subsequent 18 years and 476 age-matched controls who survived the follow-up period and remained free of clinically detectable coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods; total_n derived from reported group counts 238 + 476 = 714"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "age-adjusted DHEAS levels did not significantly differ between nonfatal cases of myocardial infarction and controls (107.2 versus 106.9 micrograms/dl, respectively)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "The present study used a cohort of men initially free of clinically detectable coronary heart disease, stroke, and cancer to compare DHEAS levels",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "a cohort of men initially free of clinically detectable coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "DHEAS levels measured in sera obtained in 1968-1971",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1423966/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

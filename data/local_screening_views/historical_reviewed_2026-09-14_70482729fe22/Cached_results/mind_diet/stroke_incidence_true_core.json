@@ -1,0 +1,925 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.89,
+    "ci_low": 0.84,
+    "ci_upp": 0.96,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Statistically significant (decreased risk/odds)",
+    "i2": 0.0,
+    "tau2": 0.0,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.249,
+    "baseline_risk_percent": 24.9,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an overall effect size of 0.89 (95% CI: 0.84–0.96), suggesting that mind diet is associated with a lower risk of stroke. These findings were supported by low between-study heterogeneity (I² = 0.00%), indicating consistent findings across the included studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Qin P et al. (2025) [PMID: 41331826]</th>\n      <td>-0.1317</td>\n      <td>0.0579</td>\n      <td>-0.2452</td>\n      <td>-0.0182</td>\n      <td>2973.0</td>\n      <td>193983.0</td>\n    </tr>\n    <tr>\n      <th>Shi Y et al. (2025) [PMID: 41245532]</th>\n      <td>-0.1015</td>\n      <td>0.0427</td>\n      <td>-0.1851</td>\n      <td>-0.0179</td>\n      <td>3121.0</td>\n      <td>166916.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/mind_diet/forest_stroke_incidence_primary.png?t=602",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/mind_diet/funnel_stroke_incidence_primary.png?t=5570",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "MIND diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:9a6c6848bd1e3d98c1dc700b",
+      "Direct Exposure": "MIND diet",
+      "Displayed Exposure": "MIND diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Salari-Moghaddam A et al. (2022) [PMID: 33926371]",
+      "PMID": "33926371",
+      "PMCID": "",
+      "Effect Size": 0.41,
+      "Lower CI": 0.18,
+      "Upper CI": 0.94,
+      "P Value": 0.0344780220227861,
+      "Population": "Iranian adults",
+      "Location": "Al-Zahra hospital, Isfahan, Iran",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "The association between adherence to the MIND diet and stroke: a case-control study.",
+      "Authors": "Salari-Moghaddam A, Nouri-Majd S, Shakeri F, Keshteli AH, Benisi-Kohansal S, Saadatnia M, Esmaillzadeh A",
+      "Journal": "Nutritional neuroscience",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/33926371/",
+      "Effect Type": "OR",
+      "SE": 0.4216717851480654,
+      "Sample Size": 388,
+      "Cases": 193,
+      "Estimated Cases": null,
+      "Design": "case-control study",
+      "Timing": null,
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 60.0,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "The title, abstract, and MeSH extraction contains complete Moderate-or-Good evidence for pooling.",
+      "comparison_type": "greatest adherence versus lowest adherence",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "mixed_or_unclear",
+      "pooling_stratum": "mixed_or_unclear",
+      "JBI": {
+        "q1": "Unclear",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Unclear",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary intakes of study participants were assessed using a validated 168-item food frequency questionnaire (FFQ).",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls in Al-Zahra hospital, Isfahan, Iran.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "comparison": {
+          "excerpt": "those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "confidence_interval": {
+          "excerpt": "However, after further adjustment for BMI, we found that those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence; such that greater adherence to the MIND diet was associated with a 59% reduced odds of stroke (OR: 0.41; 95% CI: 0.18-0.94).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "effect_size": {
+          "excerpt": "After controlling for age, sex, energy intake, physical activity, smoking, hypertension, diabetes, dyslipidemia, and heart disease, there was no significant association between adherence to the MIND diet and stroke (OR: 0.54; 95% CI: 0.26, 1.12). However, after further adjustment for BMI, we found that those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence; such that greater adherence to the MIND diet was associated with a 59% reduced odds of stroke (OR: 0.41; 95% CI: 0.18-0.94).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary intakes of study participants were assessed using a validated 168-item food frequency questionnaire (FFQ).",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "Al-Zahra hospital, Isfahan, Iran",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls in Al-Zahra hospital, Isfahan, Iran. Dietary intakes of study participants were assessed using a validated 168-item food frequency questionnaire (FFQ).",
+          "location": "Abstract, methods; total_n derived from reported group counts 193 + 195 = 388",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+        },
+        "timing": null
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/33926371/",
+      "extraction_supporting_text": {
+        "sample_size": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls in Al-Zahra hospital, Isfahan, Iran. Dietary intakes of study participants were assessed using a validated 168-item food frequency questionnaire (FFQ).",
+        "cases": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls in Al-Zahra hospital, Isfahan, Iran.",
+        "effect_size": "After controlling for age, sex, energy intake, physical activity, smoking, hypertension, diabetes, dyslipidemia, and heart disease, there was no significant association between adherence to the MIND diet and stroke (OR: 0.54; 95% CI: 0.26, 1.12). However, after further adjustment for BMI, we found that those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence; such that greater adherence to the MIND diet was associated with a 59% reduced odds of stroke (OR: 0.41; 95% CI: 0.18-0.94).",
+        "effect_direction": "those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "However, after further adjustment for BMI, we found that those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence; such that greater adherence to the MIND diet was associated with a 59% reduced odds of stroke (OR: 0.41; 95% CI: 0.18-0.94).",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence",
+        "design": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls",
+        "timing": "",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "Al-Zahra hospital, Isfahan, Iran"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "33926371|MIND diet|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 193,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.18,
+        "ci_scale": "ratio",
+        "ci_upper": 0.94,
+        "comparison_type": "greatest adherence versus lowest adherence",
+        "continent": null,
+        "country": "Iran",
+        "design": "case-control study",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.41,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls in Al-Zahra hospital, Isfahan, Iran.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "comparison": {
+            "excerpt": "those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "confidence_interval": {
+            "excerpt": "However, after further adjustment for BMI, we found that those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence; such that greater adherence to the MIND diet was associated with a 59% reduced odds of stroke (OR: 0.41; 95% CI: 0.18-0.94).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "effect_size": {
+            "excerpt": "After controlling for age, sex, energy intake, physical activity, smoking, hypertension, diabetes, dyslipidemia, and heart disease, there was no significant association between adherence to the MIND diet and stroke (OR: 0.54; 95% CI: 0.26, 1.12). However, after further adjustment for BMI, we found that those with the greatest adherence to the MIND diet were less likely to have stroke compared with those with the lowest adherence; such that greater adherence to the MIND diet was associated with a 59% reduced odds of stroke (OR: 0.41; 95% CI: 0.18-0.94).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary intakes of study participants were assessed using a validated 168-item food frequency questionnaire (FFQ).",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "Al-Zahra hospital, Isfahan, Iran",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "This case-control study was done on 193 hospitalized stroke cases and 195 hospital-based controls in Al-Zahra hospital, Isfahan, Iran. Dietary intakes of study participants were assessed using a validated 168-item food frequency questionnaire (FFQ).",
+            "location": "Abstract, methods; total_n derived from reported group counts 193 + 195 = 388",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33926371/"
+          },
+          "timing": null
+        },
+        "exposure_classification_ambiguous": true,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "mixed_or_unclear",
+        "gender": "NA",
+        "location": "Al-Zahra hospital, Isfahan, Iran",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0344780220227861,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Iranian adults",
+        "reported_effect_type": "OR",
+        "standard_error": 0.4216717851480654,
+        "timing": null,
+        "total_n": 388,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": true,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "4f52cf47077bde189fd303d1600f3fa7fdbe9dbb7f142beb46f0fd0cc3c05fa0",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "1a89e14beb3d131cd65f72e3a9bb8ecffac643c607dccb74b93975df36542e1e"
+      },
+      "Screening Record ID": "33926371|MIND diet|Stroke#combined-estimate=1",
+      "scientific_pooling_eligible": false,
+      "policy_poolable": false,
+      "manual_poolable": false,
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "The title, abstract, and MeSH extraction contains complete Moderate-or-Good evidence for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "MIND diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "1d72bbce30ec994549db279e29a08451b480ce3a880d8361599212f46a05b880"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "MIND diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:18251731d766ffd30c6d4dc3",
+      "Direct Exposure": "MIND diet",
+      "Displayed Exposure": "MIND diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Shi Y et al. (2025) [PMID: 41245532]",
+      "PMID": "41245532",
+      "PMCID": "PMC12615346",
+      "Effect Size": 0.89,
+      "Lower CI": 0.81,
+      "Upper CI": 0.98,
+      "P Value": 0.016498754344312923,
+      "Population": "UK Biobank participants free of major brain disorders at baseline",
+      "Location": "UK Biobank",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association between different dietary patterns and the risk of major brain disorders: a prospective multi-cohort study.",
+      "Authors": "Shi Y, Lin Y, Zheng Y, Yu X, Ou B, Yang K, Lin F, Zou X, Zheng J, Zeng R, Lin X, Ye Q, Chen L, Zeng Y, Cai G",
+      "Journal": "EClinicalMedicine",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/41245532/",
+      "Effect Type": "HR",
+      "SE": 0.0486025063472894,
+      "Sample Size": 166916,
+      "Cases": 3121,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort",
+      "Timing": "Baseline dietary assessment during April 2009-June 2012; median follow-up 10.5 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower MIND diet adherence, standardized from the 10th to the 90th percentile",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "participants with available dietary data",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Over a median follow-up of 10·5 years, 1870 participants were diagnosed with dementia, 980 with PD, 3121 with stroke, 5113 with depression, and 5697 with anxiety.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "comparison": null,
+        "confidence_interval": {
+          "excerpt": "Adherence to the MIND diet was significantly associated with a reduced risk of dementia (hazard ratio [HR] = 0·87, 95% confidence interval [CI] = 0·77-0·98), stroke (HR = 0·89, 95% CI = 0·81-0·98), depression (HR = 0·77, 95% CI = 0·71-0·82), and anxiety (HR = 0·82, 95% CI = 0·76-0·88), but not PD (HR = 0·94, 95% CI = 0·80-1·11).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "a prospective multi-cohort study",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "effect_size": {
+          "excerpt": "Adherence to the MIND diet was significantly associated with a reduced risk of dementia (hazard ratio [HR] = 0·87, 95% confidence interval [CI] = 0·77-0·98), stroke (HR = 0·89, 95% CI = 0·81-0·98), depression (HR = 0·77, 95% CI = 0·71-0·82), and anxiety (HR = 0·82, 95% CI = 0·76-0·88), but not PD (HR = 0·94, 95% CI = 0·80-1·11). In the HRS (n = 4496) and CLHLS (n = 9099) validation cohorts, the MIND diet remained significantly associated with lower risks of depression and anxiety, as well as better cognitive performance (in HRS: better cognitive function (β = 0·78, 95% CI = 0·47-1·10), fewer depressive symptoms (β = -0·22, 95% CI = -0·39 to -0·06), and fewer anxiety symptoms (β = -0·40, 95% CI = -0·78 to -0·02); in CLHLS: lower odds of cognitive impairment (odds ratio [OR] = 0·45, 95% CI = 0·37-0·55), depression (OR = 0·44, 95% CI = 0·38-0·52), and anxiety (OR = 0·49, 95% CI = 0·41-0·60)).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "participants with available dietary data",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "Using data from the UK Biobank",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In the UK Biobank cohort (N = 166,916), MIND diet demonstrated the broadest neuroprotective effects. Over a median follow-up of 10·5 years, 1870 participants were diagnosed with dementia, 980 with PD, 3121 with stroke, 5113 with depression, and 5697 with anxiety.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        },
+        "timing": {
+          "excerpt": "Over a median follow-up of 10·5 years",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/41245532/",
+      "extraction_supporting_text": {
+        "sample_size": "In the UK Biobank cohort (N = 166,916), MIND diet demonstrated the broadest neuroprotective effects. Over a median follow-up of 10·5 years, 1870 participants were diagnosed with dementia, 980 with PD, 3121 with stroke, 5113 with depression, and 5697 with anxiety.",
+        "cases": "Over a median follow-up of 10·5 years, 1870 participants were diagnosed with dementia, 980 with PD, 3121 with stroke, 5113 with depression, and 5697 with anxiety.",
+        "effect_size": "Adherence to the MIND diet was significantly associated with a reduced risk of dementia (hazard ratio [HR] = 0·87, 95% confidence interval [CI] = 0·77-0·98), stroke (HR = 0·89, 95% CI = 0·81-0·98), depression (HR = 0·77, 95% CI = 0·71-0·82), and anxiety (HR = 0·82, 95% CI = 0·76-0·88), but not PD (HR = 0·94, 95% CI = 0·80-1·11). In the HRS (n = 4496) and CLHLS (n = 9099) validation cohorts, the MIND diet remained significantly associated with lower risks of depression and anxiety, as well as better cognitive performance (in HRS: better cognitive function (β = 0·78, 95% CI = 0·47-1·10), fewer depressive symptoms (β = -0·22, 95% CI = -0·39 to -0·06), and fewer anxiety symptoms (β = -0·40, 95% CI = -0·78 to -0·02); in CLHLS: lower odds of cognitive impairment (odds ratio [OR] = 0·45, 95% CI = 0·37-0·55), depression (OR = 0·44, 95% CI = 0·38-0·52), and anxiety (OR = 0·49, 95% CI = 0·41-0·60)).",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Adherence to the MIND diet was significantly associated with a reduced risk of dementia (hazard ratio [HR] = 0·87, 95% confidence interval [CI] = 0·77-0·98), stroke (HR = 0·89, 95% CI = 0·81-0·98), depression (HR = 0·77, 95% CI = 0·71-0·82), and anxiety (HR = 0·82, 95% CI = 0·76-0·88), but not PD (HR = 0·94, 95% CI = 0·80-1·11).",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Higher versus lower MIND diet adherence, standardized from the 10th to the 90th percentile",
+        "design": "a prospective multi-cohort study",
+        "timing": "Over a median follow-up of 10·5 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "Using data from the UK Biobank"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "41245532|MIND diet|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 3121,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.81,
+        "ci_scale": "ratio",
+        "ci_upper": 0.98,
+        "comparison_type": "Higher versus lower MIND diet adherence, standardized from the 10th to the 90th percentile",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "design": "Prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.89,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Over a median follow-up of 10·5 years, 1870 participants were diagnosed with dementia, 980 with PD, 3121 with stroke, 5113 with depression, and 5697 with anxiety.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "comparison": null,
+          "confidence_interval": {
+            "excerpt": "Adherence to the MIND diet was significantly associated with a reduced risk of dementia (hazard ratio [HR] = 0·87, 95% confidence interval [CI] = 0·77-0·98), stroke (HR = 0·89, 95% CI = 0·81-0·98), depression (HR = 0·77, 95% CI = 0·71-0·82), and anxiety (HR = 0·82, 95% CI = 0·76-0·88), but not PD (HR = 0·94, 95% CI = 0·80-1·11).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "a prospective multi-cohort study",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "effect_size": {
+            "excerpt": "Adherence to the MIND diet was significantly associated with a reduced risk of dementia (hazard ratio [HR] = 0·87, 95% confidence interval [CI] = 0·77-0·98), stroke (HR = 0·89, 95% CI = 0·81-0·98), depression (HR = 0·77, 95% CI = 0·71-0·82), and anxiety (HR = 0·82, 95% CI = 0·76-0·88), but not PD (HR = 0·94, 95% CI = 0·80-1·11). In the HRS (n = 4496) and CLHLS (n = 9099) validation cohorts, the MIND diet remained significantly associated with lower risks of depression and anxiety, as well as better cognitive performance (in HRS: better cognitive function (β = 0·78, 95% CI = 0·47-1·10), fewer depressive symptoms (β = -0·22, 95% CI = -0·39 to -0·06), and fewer anxiety symptoms (β = -0·40, 95% CI = -0·78 to -0·02); in CLHLS: lower odds of cognitive impairment (odds ratio [OR] = 0·45, 95% CI = 0·37-0·55), depression (OR = 0·44, 95% CI = 0·38-0·52), and anxiety (OR = 0·49, 95% CI = 0·41-0·60)).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "participants with available dietary data",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "Using data from the UK Biobank",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In the UK Biobank cohort (N = 166,916), MIND diet demonstrated the broadest neuroprotective effects. Over a median follow-up of 10·5 years, 1870 participants were diagnosed with dementia, 980 with PD, 3121 with stroke, 5113 with depression, and 5697 with anxiety.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 10·5 years",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41245532/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "UK Biobank",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.016498754344312923,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "UK Biobank participants free of major brain disorders at baseline",
+        "reported_effect_type": "HR",
+        "standard_error": 0.04860250634728938,
+        "timing": "Baseline dietary assessment during April 2009-June 2012; median follow-up 10.5 years",
+        "total_n": 166916,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "a0f15c47da914d2a136cc53bb4f0a745853f77e5a0335f6b54c526d043ad4ce7",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "e6b086f3023990d80252ac69bfa244b1d07c8f5b08443708f999c7682ad184de"
+      },
+      "Screening Record ID": "41245532|MIND diet|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "MIND diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "8e2f629b4e9a806358de245a70240c600ebeb26d2d0c64b800200ac57bf5f0c4",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "MIND diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:c7f1f49d2fa161a1420b7a9e",
+      "Direct Exposure": "MIND diet",
+      "Displayed Exposure": "MIND diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Qin P et al. (2025) [PMID: 41331826]",
+      "PMID": "41331826",
+      "PMCID": "PMC12781738",
+      "Effect Size": 0.86,
+      "Lower CI": 0.75,
+      "Upper CI": 0.97,
+      "P Value": 0.021535976162237958,
+      "Population": "UK Biobank adults aged 37–73 years without baseline cardiovascular disease or arrhythmia and without incident disease during the first 2 years",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Mediterranean-Dietary Approaches to Stop Hypertension Intervention for Neurodegenerative Delay (MIND) diet and cardiovascular disease and arrhythmias.",
+      "Authors": "Qin P, Ho FK, Celis-Morales CA, Pell JP",
+      "Journal": "BMC medicine",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/41331826/",
+      "Effect Type": "HR",
+      "SE": 0.0656192835674567,
+      "Sample Size": 193983,
+      "Cases": 2973,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "incident outcome; median follow-up 11.2 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "MIND diet score, Mediterranean Diet Adherence Screener (MEDAS), Recommended Food Score (RFS), and Healthy Diet Indicator (HDI) were computed using the Oxford WebQ.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Over a median follow-up period of 11.2 (IQR 11.0–11.6) years, 14,259 participants developed incident CVD (9919 IHD, 2973 stroke, and 3525 heart failure), and 13,374 developed incident cardiac arrhythmias (8466 AF and 7021 other arrhythmias; 2102 bradyarrhythmias and 687 ventricular arrhythmias).",
+          "location": "Results, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781738/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Abstract, Results",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781738/"
+        },
+        "confidence_interval": {
+          "excerpt": "Compared with participants in the lowest quartile of MIND diet score, participants in the highest quartile had a lower risk of CVD (HR 0.86; 95% CI 0.81-0.91), ischemic heart disease (0.92; 0.85-0.98), stroke (0.86; 0.75-0.97), heart failure (0.79; 0.71-0.88), and total arrhythmias (0.93; 0.88-0.99), after adjusting for demographics, lifestyle, and chronic conditions.",
+          "location": "Abstract, fifth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "A prospective analysis was conducted using the UK Biobank.",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+        },
+        "effect_size": {
+          "excerpt": "Compared with participants in the lowest quartile of MIND diet score, participants in the highest quartile had a lower risk of CVD (HR 0.86; 95% CI 0.81-0.91), ischemic heart disease (0.92; 0.85-0.98), stroke (0.86; 0.75-0.97), heart failure (0.79; 0.71-0.88), and total arrhythmias (0.93; 0.88-0.99), after adjusting for demographics, lifestyle, and chronic conditions.",
+          "location": "Abstract, fifth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "MIND diet score, Mediterranean Diet Adherence Screener (MEDAS), Recommended Food Score (RFS), and Healthy Diet Indicator (HDI) were computed using the Oxford WebQ.",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "193,983 participants were included in the CVD analyses, and 190,529 for arrhythmias.",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+        },
+        "timing": {
+          "excerpt": "risk of incident cardiovascular disease (CVD) and arrhythmias",
+          "location": "Abstract, first sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/41331826/",
+      "extraction_supporting_text": {
+        "sample_size": "193,983 participants were included in the CVD analyses, and 190,529 for arrhythmias.",
+        "cases": "Over a median follow-up period of 11.2 (IQR 11.0–11.6) years, 14,259 participants developed incident CVD (9919 IHD, 2973 stroke, and 3525 heart failure), and 13,374 developed incident cardiac arrhythmias (8466 AF and 7021 other arrhythmias; 2102 bradyarrhythmias and 687 ventricular arrhythmias).",
+        "effect_size": "Compared with participants in the lowest quartile of MIND diet score, participants in the highest quartile had a lower risk of CVD (HR 0.86; 95% CI 0.81-0.91), ischemic heart disease (0.92; 0.85-0.98), stroke (0.86; 0.75-0.97), heart failure (0.79; 0.71-0.88), and total arrhythmias (0.93; 0.88-0.99), after adjusting for demographics, lifestyle, and chronic conditions.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Compared with participants in the lowest quartile of MIND diet score, participants in the highest quartile had a lower risk of CVD (HR 0.86; 95% CI 0.81-0.91), ischemic heart disease (0.92; 0.85-0.98), stroke (0.86; 0.75-0.97), heart failure (0.79; 0.71-0.88), and total arrhythmias (0.93; 0.88-0.99), after adjusting for demographics, lifestyle, and chronic conditions.",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "A prospective analysis was conducted using the UK Biobank.",
+        "timing": "risk of incident cardiovascular disease (CVD) and arrhythmias",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "41331826|MIND diet|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2973,
+        "ci_confidence_level": 95.0,
+        "ci_lower": 0.75,
+        "ci_scale": "ratio",
+        "ci_upper": 0.97,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.86,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Over a median follow-up period of 11.2 (IQR 11.0–11.6) years, 14,259 participants developed incident CVD (9919 IHD, 2973 stroke, and 3525 heart failure), and 13,374 developed incident cardiac arrhythmias (8466 AF and 7021 other arrhythmias; 2102 bradyarrhythmias and 687 ventricular arrhythmias).",
+            "location": "Results, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781738/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Abstract, Results",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781738/"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with participants in the lowest quartile of MIND diet score, participants in the highest quartile had a lower risk of CVD (HR 0.86; 95% CI 0.81-0.91), ischemic heart disease (0.92; 0.85-0.98), stroke (0.86; 0.75-0.97), heart failure (0.79; 0.71-0.88), and total arrhythmias (0.93; 0.88-0.99), after adjusting for demographics, lifestyle, and chronic conditions.",
+            "location": "Abstract, fifth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "A prospective analysis was conducted using the UK Biobank.",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+          },
+          "effect_size": {
+            "excerpt": "Compared with participants in the lowest quartile of MIND diet score, participants in the highest quartile had a lower risk of CVD (HR 0.86; 95% CI 0.81-0.91), ischemic heart disease (0.92; 0.85-0.98), stroke (0.86; 0.75-0.97), heart failure (0.79; 0.71-0.88), and total arrhythmias (0.93; 0.88-0.99), after adjusting for demographics, lifestyle, and chronic conditions.",
+            "location": "Abstract, fifth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "MIND diet score, Mediterranean Diet Adherence Screener (MEDAS), Recommended Food Score (RFS), and Healthy Diet Indicator (HDI) were computed using the Oxford WebQ.",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "193,983 participants were included in the CVD analyses, and 190,529 for arrhythmias.",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+          },
+          "timing": {
+            "excerpt": "risk of incident cardiovascular disease (CVD) and arrhythmias",
+            "location": "Abstract, first sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41331826/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.021535976162237958,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "UK Biobank adults aged 37–73 years without baseline cardiovascular disease or arrhythmia and without incident disease during the first 2 years",
+        "reported_effect_type": "HR",
+        "standard_error": 0.06561928356745673,
+        "timing": "incident outcome; median follow-up 11.2 years",
+        "total_n": 193983,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "a95865cd0321af2cf077e8e97af758e280e8f436a7bb00626c01f2c60682357b",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "8bb85b0ce9dc9c76339ec2e8e037ffd56a511cfbec7bdf06d9fae5106d8c6a93"
+      },
+      "Screening Record ID": "41331826|MIND diet|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "MIND diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "7ea55990e0d619a1f54bee1a71b53d26cd8e32b0a95964b497b1ed06990256a6",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "MIND diet",
+  "cancer": "Stroke",
+  "disease": "Stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "0b36aebf8616cf01f64143802dc9e09aa3e131abe43eb8da50f6ccdd96fb092e",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

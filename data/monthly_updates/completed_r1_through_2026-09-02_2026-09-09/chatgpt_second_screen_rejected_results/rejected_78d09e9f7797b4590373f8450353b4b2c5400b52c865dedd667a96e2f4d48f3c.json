@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T15:29:48.614069-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "33083294|Calcium|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33083294|Calcium|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "33083294|Calcium|Myocardial infarction",
+      "pmid": "33083294",
+      "pmcid": "PMC7548486",
+      "published_date": "2020-07-01",
+      "title": "Association between Serum Calcium and First Incident Acute Myocardial Infarction: A Cross-Sectional Study.",
+      "authors": [
+        "Zhang C",
+        "Cao B",
+        "Huang X",
+        "Gu J",
+        "Xia M",
+        "Yang X",
+        "Li H"
+      ],
+      "journal": "Iranian journal of public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human cross-sectional study reports serum calcium in relation to first incident acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.32,
+        "effect_type": "OR",
+        "ci_lower": 1.22,
+        "ci_upper": 1.42,
+        "p_value": 7.55508167513746e-13,
+        "ci_confidence_level": 95,
+        "total_n": 4861,
+        "cases": 1609,
+        "comparison_type": "Higher versus lower",
+        "design": "cross-sectional",
+        "timing": "Jan 2014 to Dec 2016",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "CAD patients",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "All the participants were from our database, described in detail elsewhere including 1609 cases and 3252 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Methods; total_n derived from reported group counts 1609 + 3252 = 4861"
+          },
+          "cases": {
+            "excerpt": "All the participants were from our database, described in detail elsewhere including 1609 cases and 3252 controls. Multiple logistic regression was carried out to explore the effect of serum calcium on first incident acute myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Further adjusted for potential confounders, serum calcium was associated with first incident acute myocardial infarction (OR: 1.32, 95% CI: 1.22-1.42). Moreover, the association still existed when patients were divided into subgroups according to gender and age.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Further adjusted for potential confounders, serum calcium was associated with first incident acute myocardial infarction (OR: 1.32, 95% CI: 1.22-1.42).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This cross-sectional study was conducted from Jan 2014 to Dec 2016.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "This cross-sectional study was conducted from Jan 2014 to Dec 2016.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Serum calcium was associated with first incident acute myocardial infarction among CAD patients in both sexes and in age categories.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Conclusion"
+          },
+          "exposure_measurement": {
+            "excerpt": "Patients with first incident acute myocardial infarction have significantly lower serum calcium concentrations than those without acute myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33083294/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.038726735303666465,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cross_sectional",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "NA",
+          "q10": "NA",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 37.5,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

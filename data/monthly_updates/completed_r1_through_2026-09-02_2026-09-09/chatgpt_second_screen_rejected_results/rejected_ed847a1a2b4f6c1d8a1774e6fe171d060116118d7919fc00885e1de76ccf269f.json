@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-14T00:52:54.155816-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "22321570|Omega-3 fatty acids|Atrial fibrillation",
+    "22322924|Taurine|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 22322924|Taurine|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "22321570|Omega-3 fatty acids|Atrial fibrillation",
+      "pmid": "22321570",
+      "pmcid": "",
+      "published_date": "2012-04-01",
+      "title": "Therapeutic potential of marine n-3 fatty acids in CABG patients.",
+      "authors": [
+        "Andreasen JJ",
+        "Schmidt EB"
+      ],
+      "journal": "Current opinion in pharmacology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22321570/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review summarizes randomized studies without reporting a new original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22322924|Taurine|Coronary heart disease",
+      "pmid": "22322924",
+      "pmcid": "PMC3920833",
+      "published_date": "2013-02-01",
+      "title": "Serum taurine and risk of coronary heart disease: a prospective, nested case-control study.",
+      "authors": [
+        "Wójcik OP",
+        "Koenig KL",
+        "Zeleniuch-Jacquotte A",
+        "Pearte C",
+        "Costa M",
+        "Chen Y"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+      "exposure": "Taurine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective nested case-control study reports prediagnostic serum taurine and incident coronary heart disease risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.66,
+        "effect_type": "OR",
+        "ci_lower": 0.39,
+        "ci_upper": 1.13,
+        "p_value": 0.1257524946173001,
+        "ci_confidence_level": 95.0,
+        "total_n": 446,
+        "cases": 223,
+        "comparison_type": "third versus first serum taurine tertile",
+        "design": "prospective nested case-control study",
+        "timing": "two yearly pre-diagnostic serum samples",
+        "continent": null,
+        "country": null,
+        "location": "New York",
+        "ethnicity": "NA",
+        "population": "Participants in the New York University Women's Health Study",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a case-control study nested in the New York University Women's Health Study to evaluate the association between circulating taurine levels and risk of coronary heart disease (CHD). Taurine was measured in two yearly pre-diagnostic serum samples of 223 CHD cases and 223 matched controls and averaged for a more reliable measurement of long-term taurine levels.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods; total_n derived from reported group counts 223 + 223 = 446"
+          },
+          "cases": {
+            "excerpt": "Taurine was measured in two yearly pre-diagnostic serum samples of 223 CHD cases and 223 matched controls and averaged for a more reliable measurement of long-term taurine levels.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The adjusted ORs for CHD in increasing taurine tertiles were 1.0 (reference), 0.85 (95% CI, 0.51-1.40) and 0.66 (0.39-1.13; p for trend = 0.14). There was a significant inverse association between serum taurine and CHD risk among women with high total serum cholesterol (>250 mg/dL) (adjusted OR = 0.39 (0.19-0.83) for the third versus first tertile; p for trend = 0.02) but not among those with low total serum cholesterol (p for interaction = 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The adjusted ORs for CHD in increasing taurine tertiles were 1.0 (reference), 0.85 (95% CI, 0.51-1.40) and 0.66 (0.39-1.13; p for trend = 0.14).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The adjusted ORs for CHD in increasing taurine tertiles were 1.0 (reference), 0.85 (95% CI, 0.51-1.40) and 0.66 (0.39-1.13; p for trend = 0.14).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We conducted a case-control study nested in the New York University Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Taurine was measured in two yearly pre-diagnostic serum samples",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "New York University Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "New York University Women's Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Taurine was measured in two yearly pre-diagnostic serum samples of 223 CHD cases and 223 matched controls and averaged",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22322924/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted OR",
+        "effect_is_adjusted": true,
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.27138921454017,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

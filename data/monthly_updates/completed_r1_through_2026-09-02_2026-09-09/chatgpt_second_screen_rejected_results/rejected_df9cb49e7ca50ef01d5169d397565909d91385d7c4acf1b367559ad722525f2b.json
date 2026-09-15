@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-14T00:56:17.508585-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "22797986|Total dietary fiber intake|Cardiovascular disease",
+    "22799766|Potassium|Cardiovascular disease",
+    "22800875|Vitamin D|Cardiovascular disease",
+    "22802735|Omega-3 fatty acids|Cardiovascular disease",
+    "22802735|Omega-3 fatty acids|Coronary heart disease",
+    "22802735|Omega-6 fatty acids|Cardiovascular disease",
+    "22802735|Omega-6 fatty acids|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 22802735|Omega-6 fatty acids|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "22797986|Total dietary fiber intake|Cardiovascular disease",
+      "pmid": "22797986",
+      "pmcid": "PMC3649719",
+      "published_date": "2012-07-01",
+      "title": "Health benefits of fruits and vegetables.",
+      "authors": [
+        "Slavin JL",
+        "Lloyd B"
+      ],
+      "journal": "Advances in nutrition (Bethesda, Md.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22797986/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of dietary guidance and prior studies rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22799766|Potassium|Cardiovascular disease",
+      "pmid": "22799766",
+      "pmcid": "",
+      "published_date": "2013",
+      "title": "Dietary intervention with cooking instructions and self-monitoring of the diet in free-living hypertensive men.",
+      "authors": [
+        "Kitaoka K",
+        "Nagaoka J",
+        "Matsuoka T",
+        "Shigemura C",
+        "Harada K",
+        "Aoi W",
+        "Wada S",
+        "Asano H",
+        "Sakane N",
+        "Higashi A"
+      ],
+      "journal": "Clinical and experimental hypertension (New York, N.Y. : 1993)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22799766/",
+      "exposure": "Potassium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports blood-pressure and urinary-excretion changes but not incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22800875|Vitamin D|Cardiovascular disease",
+      "pmid": "22800875",
+      "pmcid": "",
+      "published_date": "2012-10-01",
+      "title": "Vitamin D, metabolic dyslipidemia, and metabolic syndrome in rheumatoid arthritis.",
+      "authors": [
+        "Baker JF",
+        "Mehta NN",
+        "Baker DG",
+        "Toedter G",
+        "Shults J",
+        "Von Feldt JM",
+        "Leonard MB"
+      ],
+      "journal": "The American journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22800875/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports dyslipidemia and metabolic syndrome rather than incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22802735|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "22802735",
+      "pmcid": "PMC3389034",
+      "published_date": "2012",
+      "title": "Plasma phospholipid fatty acid concentration and incident coronary heart disease in men and women: the EPIC-Norfolk prospective study.",
+      "authors": [
+        "Khaw KT",
+        "Friesen MD",
+        "Riboli E",
+        "Luben R",
+        "Wareham N"
+      ],
+      "journal": "PLoS medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported incident endpoint is coronary heart disease rather than the cardiovascular-disease composite.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22802735|Omega-3 fatty acids|Coronary heart disease",
+      "pmid": "22802735",
+      "pmcid": "PMC3389034",
+      "published_date": "2012",
+      "title": "Plasma phospholipid fatty acid concentration and incident coronary heart disease in men and women: the EPIC-Norfolk prospective study.",
+      "authors": [
+        "Khaw KT",
+        "Friesen MD",
+        "Riboli E",
+        "Luben R",
+        "Wareham N"
+      ],
+      "journal": "PLoS medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study assessed baseline plasma omega-3 fatty acids in relation to incident coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7354,
+        "cases": 2424,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study within a prospective study",
+        "timing": "mean follow-up 13 years",
+        "continent": null,
+        "country": null,
+        "location": "Norfolk",
+        "ethnicity": "NA",
+        "population": "individuals aged 40-79 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 2,424 men and women with incident CHD compared with 4,930 controls alive and free of cardiovascular disease, mean follow-up 13 years, saturated PFA (14:0, 16:0,18:0) plasma concentrations were significantly associated with increased CHD risk (odds ratio [OR] 1.75, 95% CI 1.27-2.41, p<0.0001), in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05) after adjusting for age, sex, body mass index, blood pressure, smoking, alcohol intake, plasma vitamin C, social class, education, and other PFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results; total_n derived from reported group counts 2424 + 4930 = 7354"
+          },
+          "cases": {
+            "excerpt": "In 2,424 men and women with incident CHD compared with 4,930 controls alive and free of cardiovascular disease, mean follow-up 13 years, saturated PFA (14:0, 16:0,18:0) plasma concentrations were significantly associated with increased CHD risk (odds ratio [OR] 1.75, 95% CI 1.27-2.41, p<0.0001), in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05) after adjusting for age, sex, body mass index, blood pressure, smoking, alcohol intake, plasma vitamin C, social class, education, and other PFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "using a nested case control design within a prospective study (EPIC-Norfolk)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "mean follow-up 13 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "EPIC-Norfolk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "2,424 men and women with incident CHD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma PFA concentrations were measured by gas chromatography in baseline samples retrieved from frozen storage.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "22802735|Omega-6 fatty acids|Cardiovascular disease",
+      "pmid": "22802735",
+      "pmcid": "PMC3389034",
+      "published_date": "2012",
+      "title": "Plasma phospholipid fatty acid concentration and incident coronary heart disease in men and women: the EPIC-Norfolk prospective study.",
+      "authors": [
+        "Khaw KT",
+        "Friesen MD",
+        "Riboli E",
+        "Luben R",
+        "Wareham N"
+      ],
+      "journal": "PLoS medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+      "exposure": "Omega-6 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported incident endpoint is coronary heart disease rather than the cardiovascular-disease composite.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22802735|Omega-6 fatty acids|Coronary heart disease",
+      "pmid": "22802735",
+      "pmcid": "PMC3389034",
+      "published_date": "2012",
+      "title": "Plasma phospholipid fatty acid concentration and incident coronary heart disease in men and women: the EPIC-Norfolk prospective study.",
+      "authors": [
+        "Khaw KT",
+        "Friesen MD",
+        "Riboli E",
+        "Luben R",
+        "Wareham N"
+      ],
+      "journal": "PLoS medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+      "exposure": "Omega-6 fatty acids",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study reports an adjusted association between plasma omega-6 fatty acids and incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.77,
+        "effect_type": "OR",
+        "ci_lower": 0.6,
+        "ci_upper": 0.99,
+        "p_value": 0.05,
+        "ci_confidence_level": 95.0,
+        "total_n": 7354,
+        "cases": 2424,
+        "comparison_type": "top versus bottom quartiles",
+        "design": "nested case-control study within a prospective study",
+        "timing": "mean follow-up 13 years",
+        "continent": null,
+        "country": null,
+        "location": "Norfolk",
+        "ethnicity": "NA",
+        "population": "individuals aged 40-79 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 2,424 men and women with incident CHD compared with 4,930 controls alive and free of cardiovascular disease, mean follow-up 13 years, saturated PFA (14:0, 16:0,18:0) plasma concentrations were significantly associated with increased CHD risk (odds ratio [OR] 1.75, 95% CI 1.27-2.41, p<0.0001), in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05) after adjusting for age, sex, body mass index, blood pressure, smoking, alcohol intake, plasma vitamin C, social class, education, and other PFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results; total_n derived from reported group counts 2424 + 4930 = 7354"
+          },
+          "cases": {
+            "excerpt": "In 2,424 men and women with incident CHD compared with 4,930 controls alive and free of cardiovascular disease, mean follow-up 13 years, saturated PFA (14:0, 16:0,18:0) plasma concentrations were significantly associated with increased CHD risk (odds ratio [OR] 1.75, 95% CI 1.27-2.41, p<0.0001), in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05) after adjusting for age, sex, body mass index, blood pressure, smoking, alcohol intake, plasma vitamin C, social class, education, and other PFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "In 2,424 men and women with incident CHD compared with 4,930 controls alive and free of cardiovascular disease, mean follow-up 13 years, saturated PFA (14:0, 16:0,18:0) plasma concentrations were significantly associated with increased CHD risk (odds ratio [OR] 1.75, 95% CI 1.27-2.41, p<0.0001), in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05) after adjusting for age, sex, body mass index, blood pressure, smoking, alcohol intake, plasma vitamin C, social class, education, and other PFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In 2,424 men and women with incident CHD compared with 4,930 controls alive and free of cardiovascular disease, mean follow-up 13 years, saturated PFA (14:0, 16:0,18:0) plasma concentrations were significantly associated with increased CHD risk (odds ratio [OR] 1.75, 95% CI 1.27-2.41, p<0.0001), in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05) after adjusting for age, sex, body mass index, blood pressure, smoking, alcohol intake, plasma vitamin C, social class, education, and other PFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "omega-6 polyunsaturated PFA concentrations were inversely related (OR 0.77, 0.60-0.99, p<0.05)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "in top compared to bottom quartiles (Q), and omega-6 polyunsaturated PFA concentrations were inversely related",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "using a nested case control design within a prospective study (EPIC-Norfolk)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "mean follow-up 13 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "EPIC-Norfolk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "2,424 men and women with incident CHD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma PFA concentrations were measured by gas chromatography in baseline samples retrieved from frozen storage.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22802735/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_level_assumed": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

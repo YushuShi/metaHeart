@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:13:05.800623-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "10951510|Docosahexaenoic acid|Coronary heart disease",
+    "10951510|Docosahexaenoic acid|Myocardial infarction",
+    "10951510|Eicosapentaenoic acid|Coronary heart disease",
+    "10951510|Eicosapentaenoic acid|Myocardial infarction",
+    "10951510|Linoleic acid|Coronary heart disease",
+    "10951510|Linoleic acid|Myocardial infarction",
+    "11021271|Calcium|Heart failure",
+    "11021368|Magnesium|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 10951510|Docosahexaenoic acid|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "10951510|Docosahexaenoic acid|Coronary heart disease",
+      "pmid": "10951510",
+      "pmcid": "",
+      "published_date": "2000-08-01",
+      "title": "Adipose tissue fatty acids and risk of myocardial infarction--a case-control study.",
+      "authors": [
+        "Pedersen JI",
+        "Ringstad J",
+        "Almendingen K",
+        "Haugen TS",
+        "Stensvold I",
+        "Thelle DS"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports first myocardial infarction rather than coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10951510|Docosahexaenoic acid|Myocardial infarction",
+      "pmid": "10951510",
+      "pmcid": "",
+      "published_date": "2000-08-01",
+      "title": "Adipose tissue fatty acids and risk of myocardial infarction--a case-control study.",
+      "authors": [
+        "Pedersen JI",
+        "Ringstad J",
+        "Almendingen K",
+        "Haugen TS",
+        "Stensvold I",
+        "Thelle DS"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study compares adipose-tissue docosahexaenoic acid in first myocardial infarction cases and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 198,
+        "cases": 100,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "first myocardial infarction",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients and population controls, men and postmenopausal women aged 45-75 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls both men and postmenopausal women, age 45-75 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence; total_n derived from reported group counts 100 + 98 = 198"
+          },
+          "cases": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls both men and postmenopausal women, age 45-75 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "risk of a first myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "both men and postmenopausal women, age 45-75 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Adipose tissue fatty acids were determined by gas-liquid chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, third sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "10951510|Eicosapentaenoic acid|Coronary heart disease",
+      "pmid": "10951510",
+      "pmcid": "",
+      "published_date": "2000-08-01",
+      "title": "Adipose tissue fatty acids and risk of myocardial infarction--a case-control study.",
+      "authors": [
+        "Pedersen JI",
+        "Ringstad J",
+        "Almendingen K",
+        "Haugen TS",
+        "Stensvold I",
+        "Thelle DS"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports first myocardial infarction rather than coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10951510|Eicosapentaenoic acid|Myocardial infarction",
+      "pmid": "10951510",
+      "pmcid": "",
+      "published_date": "2000-08-01",
+      "title": "Adipose tissue fatty acids and risk of myocardial infarction--a case-control study.",
+      "authors": [
+        "Pedersen JI",
+        "Ringstad J",
+        "Almendingen K",
+        "Haugen TS",
+        "Stensvold I",
+        "Thelle DS"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study compares adipose-tissue eicosapentaenoic acid in first myocardial infarction cases and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 198,
+        "cases": 100,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "first myocardial infarction",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients and population controls, men and postmenopausal women aged 45-75 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls both men and postmenopausal women, age 45-75 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence; total_n derived from reported group counts 100 + 98 = 198"
+          },
+          "cases": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls both men and postmenopausal women, age 45-75 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "risk of a first myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "both men and postmenopausal women, age 45-75 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Adipose tissue fatty acids were determined by gas-liquid chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, third sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "10951510|Linoleic acid|Coronary heart disease",
+      "pmid": "10951510",
+      "pmcid": "",
+      "published_date": "2000-08-01",
+      "title": "Adipose tissue fatty acids and risk of myocardial infarction--a case-control study.",
+      "authors": [
+        "Pedersen JI",
+        "Ringstad J",
+        "Almendingen K",
+        "Haugen TS",
+        "Stensvold I",
+        "Thelle DS"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+      "exposure": "Linoleic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports first myocardial infarction rather than coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10951510|Linoleic acid|Myocardial infarction",
+      "pmid": "10951510",
+      "pmcid": "",
+      "published_date": "2000-08-01",
+      "title": "Adipose tissue fatty acids and risk of myocardial infarction--a case-control study.",
+      "authors": [
+        "Pedersen JI",
+        "Ringstad J",
+        "Almendingen K",
+        "Haugen TS",
+        "Stensvold I",
+        "Thelle DS"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+      "exposure": "Linoleic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports a linoleic-acid estimate for first myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.1,
+        "effect_type": "OR",
+        "ci_lower": 0.87,
+        "ci_upper": 5.07,
+        "p_value": 0.005,
+        "ci_confidence_level": 95,
+        "total_n": 198,
+        "cases": 100,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "first myocardial infarction",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients and population controls, men and postmenopausal women aged 45-75 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls both men and postmenopausal women, age 45-75 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence; total_n derived from reported group counts 100 + 98 = 198"
+          },
+          "cases": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls both men and postmenopausal women, age 45-75 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "effect_size": {
+            "excerpt": "Age and sex adjusted OR was increased in the fifth compared to the first quintile of trans fatty acids (OR 2.81, 95% CI 1.16-6.84), linoleic acid (OR 2.10, 95% CI 0.87-5.07) and alpha-linolenic acid (OR 1.96, 95% CI 0.83-4.61), and P for trend was 0.002, 0.005 and 0.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Age and sex adjusted OR was increased in the fifth compared to the first quintile of trans fatty acids (OR 2.81, 95% CI 1.16-6.84), linoleic acid (OR 2.10, 95% CI 0.87-5.07) and alpha-linolenic acid (OR 1.96, 95% CI 0.83-4.61), and P for trend was 0.002, 0.005 and 0.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P for trend was 0.002, 0.005 and 0. 020, respectively",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "in the fifth compared to the first quintile of trans fatty acids (OR 2.81, 95% CI 1.16-6.84), linoleic acid (OR 2.10, 95% CI 0.87-5.07)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control design among 100 patients and 98 population controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "risk of a first myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, first sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "both men and postmenopausal women, age 45-75 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, second sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Adipose tissue fatty acids were determined by gas-liquid chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10951510/",
+            "location": "Abstract, third sentence"
+          }
+        },
+        "p_value_reported_as": "P for trend = 0.005",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "11021271|Calcium|Heart failure",
+      "pmid": "11021271",
+      "pmcid": "",
+      "published_date": "1999-01-01",
+      "title": "[Hypocalcemia-induced heart failure as the initial symptom of hypoparathyroidism].",
+      "authors": [
+        "Koch A",
+        "Hofbeck M",
+        "Dörr HG",
+        "Singer H"
+      ],
+      "journal": "Zeitschrift fur Kardiologie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11021271/",
+      "exposure": "Calcium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative case report of heart failure in one child.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11021368|Magnesium|Atrial fibrillation",
+      "pmid": "11021368",
+      "pmcid": "",
+      "published_date": "1999",
+      "title": "Reduced postoperative atrial fibrillation using multidrug prophylaxis.",
+      "authors": [
+        "Ott RA",
+        "Gutfinger DE",
+        "Alimadadian H",
+        "Miller M",
+        "Selvan A",
+        "Weinberg D",
+        "Hlapcich WL",
+        "Tanner TM"
+      ],
+      "journal": "Journal of cardiac surgery",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11021368/",
+      "exposure": "Magnesium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Magnesium was administered within a multidrug prophylaxis with no magnesium-specific atrial fibrillation estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

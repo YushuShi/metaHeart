@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:05:25.954771-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "665576|Plant protein intake|Myocardial infarction",
+    "6658951|Alcohol|Ischemic stroke",
+    "6658951|Alcohol|Stroke",
+    "6662036|Magnesium|Heart failure",
+    "6669090|Alcohol|Coronary heart disease",
+    "6673941|Copper|Myocardial infarction",
+    "6673941|Magnesium|Myocardial infarction",
+    "6673941|Zinc|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 6658951|Alcohol|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "665576|Plant protein intake|Myocardial infarction",
+      "pmid": "665576",
+      "pmcid": "",
+      "published_date": "1978-07-01",
+      "title": "Dietary intake and the risk of coronary heart disease in Japanese men living in Hawaii.",
+      "authors": [
+        "Yano K",
+        "Rhoads GG",
+        "Kagan A",
+        "Tillotson J"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+      "exposure": "Plant protein intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction was inseparable from fatal coronary heart disease in the reported endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6658951|Alcohol|Ischemic stroke",
+      "pmid": "6658951",
+      "pmcid": "",
+      "published_date": "1983",
+      "title": "Ethanol intoxication: a risk factor for ischemic brain infarction.",
+      "authors": [
+        "Hillbom M",
+        "Kaste M"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This comparative human study evaluated alcohol exposure in patients with acute ischemic brain infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 100,
+        "cases": 100,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "Ethanol intoxication within 24 hours before symptom onset",
+        "continent": null,
+        "country": "Finland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients aged 15–55 with acute ischemic brain infarction",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women) aged from 15-55 with acute ischemic brain infarction verified by computed tomography and/or angiography and/or brain scanning were studied. In 40 cases the onset of symptoms was preceded within 24 hours by ethanol intoxication.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 1; total_n derived from reported group counts 67 + 33 = 100"
+          },
+          "cases": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women) aged from 15-55 with acute ischemic brain infarction verified by computed tomography and/or angiography and/or brain scanning were studied. In 40 cases the onset of symptoms was preceded within 24 hours by ethanol intoxication.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 1; cases derived from reported group counts 67 + 33 = 100"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Ethanol intoxication preceding brain infarction was 4-7 times as common in men and 6-15 times as common in women as ethanol intoxication in the general Finnish population of the same age and sex.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 3"
+          },
+          "design": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women) aged from 15-55 with acute ischemic brain infarction verified by computed tomography and/or angiography and/or brain scanning were studied.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 1"
+          },
+          "timing": {
+            "excerpt": "In 40 cases the onset of symptoms was preceded within 24 hours by ethanol intoxication.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 2"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Both occasional ethanol intoxication and regular heavy drinking seem to carry an increased risk of ischemic brain infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "Abstract, sentence 6"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "6658951|Alcohol|Stroke",
+      "pmid": "6658951",
+      "pmcid": "",
+      "published_date": "1983",
+      "title": "Ethanol intoxication: a risk factor for ischemic brain infarction.",
+      "authors": [
+        "Hillbom M",
+        "Kaste M"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reported ischemic brain infarction rather than the broader stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6662036|Magnesium|Heart failure",
+      "pmid": "6662036",
+      "pmcid": "",
+      "published_date": "1983-09-01",
+      "title": "[Magnesium deficiency and congestive heart failure].",
+      "authors": [
+        "Zhu SC",
+        "Xiong LL"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6662036/",
+      "exposure": "Magnesium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The supplied record does not report incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6669090|Alcohol|Coronary heart disease",
+      "pmid": "6669090",
+      "pmcid": "",
+      "published_date": "1983-11-01",
+      "title": "Is coronary heart disease caused by an environmentally-induced chronic metabolic imbalance?",
+      "authors": [
+        "StGeorge DP"
+      ],
+      "journal": "Medical hypotheses",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6669090/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This hypothesis article does not report original human study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6673941|Copper|Myocardial infarction",
+      "pmid": "6673941",
+      "pmcid": "",
+      "published_date": "1983-12-01",
+      "title": "[Clinical significance of blood zinc, copper, cadmium and magnesium determinations in acute myocardial infarction].",
+      "authors": [
+        "Rong YZ"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6673941/",
+      "exposure": "Copper",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "Blood copper was determined in patients after acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6673941|Magnesium|Myocardial infarction",
+      "pmid": "6673941",
+      "pmcid": "",
+      "published_date": "1983-12-01",
+      "title": "[Clinical significance of blood zinc, copper, cadmium and magnesium determinations in acute myocardial infarction].",
+      "authors": [
+        "Rong YZ"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6673941/",
+      "exposure": "Magnesium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "Blood magnesium was determined in patients after acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6673941|Zinc|Myocardial infarction",
+      "pmid": "6673941",
+      "pmcid": "",
+      "published_date": "1983-12-01",
+      "title": "[Clinical significance of blood zinc, copper, cadmium and magnesium determinations in acute myocardial infarction].",
+      "authors": [
+        "Rong YZ"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6673941/",
+      "exposure": "Zinc",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "Blood zinc was determined in patients after acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

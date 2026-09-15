@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:26:31.714619-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "8023058|Antioxidants|Myocardial infarction",
+    "8023058|Beta-carotene|Cardiovascular disease",
+    "8023058|Beta-carotene|Myocardial infarction",
+    "8023058|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "8023058|Polyunsaturated fat (PUFA)|Myocardial infarction",
+    "8023058|Vitamin C|Cardiovascular disease",
+    "8023058|Vitamin C|Myocardial infarction",
+    "8023058|Vitamin E|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8023058|Beta-carotene|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "8023058|Antioxidants|Myocardial infarction",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Antioxidants",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Antioxidants are treated only as a broad group; results are given separately for beta-carotene, alpha-tocopherol and vitamin C supplements, with no estimate for a combined antioxidant exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023058|Beta-carotene|Cardiovascular disease",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Beta-carotene",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study endpoint is first myocardial infarction, not incidence of a composite cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023058|Beta-carotene|Myocardial infarction",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Beta-carotene",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study comparing adipose tissue beta-carotene levels between men with first myocardial infarction and population controls, with a significance test reported.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.02,
+        "ci_confidence_level": null,
+        "total_n": 131,
+        "cases": 57,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Switzerland",
+        "location": "Zurich",
+        "ethnicity": "NA",
+        "population": "Men with first myocardial infarction (cases) and randomly selected male population controls",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 74 + 57 = 131"
+          },
+          "cases": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods/results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Levels for beta-carotene were significantly lower in the patient group (0.36 microgram/g biopsy versus 0.52 microgram/g biopsy in controls, p < or = 0.02).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Levels for beta-carotene were significantly lower in the patient group (0.36 microgram/g biopsy versus 0.52 microgram/g biopsy in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study was conducted using first occurrence of myocardial infarction in men as disease endpoint.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "In the swiss part of EURAMIC, cases were recruited in collaboration with the hospitals of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Controls were chosen randomly from the population register of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "Fifty-seven male cases and 74 male controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "measurements of the concentrations of lipophilic antioxidants alpha-tocopherol (vitamin E) and beta-carotene (provitamin A) in fat-tissue",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, background/methods"
+          }
+        },
+        "p_value_reported_as": "<=0.02",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "8023058|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Polyunsaturated fatty acids are mentioned only as background mechanism and were not measured or analysed as an exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023058|Polyunsaturated fat (PUFA)|Myocardial infarction",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Polyunsaturated fat appears only in the introductory mechanism discussion, with no PUFA exposure results reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023058|Vitamin C|Cardiovascular disease",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Vitamin C",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The only endpoint studied is first myocardial infarction, not incidence of composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023058|Vitamin C|Myocardial infarction",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Vitamin C",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting a significant difference in vitamin C supplement consumption between men with first myocardial infarction and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 131,
+        "cases": 57,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Switzerland",
+        "location": "Zurich",
+        "ethnicity": "NA",
+        "population": "Men with first myocardial infarction (cases) and randomly selected male population controls",
+        "gender": "male",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 74 + 57 = 131"
+          },
+          "cases": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods/results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Analyses of the questionnaires showed significantly higher consumption of vitamin C supplements in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study was conducted using first occurrence of myocardial infarction in men as disease endpoint.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "In the swiss part of EURAMIC, cases were recruited in collaboration with the hospitals of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Controls were chosen randomly from the population register of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "Fifty-seven male cases and 74 male controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Analyses of the questionnaires showed significantly higher consumption of vitamin C supplements in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8023058|Vitamin E|Cardiovascular disease",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is first myocardial infarction only; no composite cardiovascular disease incidence result is given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

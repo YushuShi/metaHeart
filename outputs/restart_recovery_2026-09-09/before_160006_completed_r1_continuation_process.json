@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "launched_at": "2026-09-09T14:56:03.654115+00:00",
+  "pid": 53906,
+  "command": [
+    "/private/tmp/seer-settings-test-venv/bin/python",
+    "-u",
+    "scripts/run_completed_r1.py",
+    "--defer-r2-errors"
+  ],
+  "log_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/completed_r1_continuation_2026-09-09.log",
+  "runtime_status_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/runtime_status.json",
+  "snapshot_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09",
+  "original_r1_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/all_history_through_2026-09-02",
+  "scheduled_stages": [
+    "r2",
+    "validation-r2",
+    "r3",
+    "validation-r3"
+  ],
+  "r2_error_policy": "record_and_skip_until_after_both_r2_passes",
+  "automatic_r2_retries": false,
+  "r3_requires": "Complete R2 packet for its track",
+  "starting_completed_contexts": {
+    "chatgpt": 28518,
+    "claude_gemini": 3701
+  }
+}

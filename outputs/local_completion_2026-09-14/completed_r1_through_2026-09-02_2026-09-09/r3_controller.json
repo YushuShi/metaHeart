@@ -1,0 +1,49 @@
+{
+  "pid": 85744,
+  "status": "covered_r3_tracks_finished",
+  "tracks": {
+    "chatgpt": {
+      "status": "finished",
+      "pid": 88122,
+      "log": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_chatgpt.log",
+      "source_r2_stage": {
+        "schema_version": 1,
+        "status": "retry_pass_complete_with_deferred",
+        "updated_at": "2026-09-14T01:47:39.695754-04:00",
+        "track": "chatgpt",
+        "stage": "second",
+        "model": "gpt-5.6-sol",
+        "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+        "total_contexts": 75182,
+        "completed_contexts": 74878,
+        "deferred_contexts": 304,
+        "untouched_contexts": 0,
+        "automatic_retries": false,
+        "retry_policy": "one_retry_then_record_and_proceed"
+      },
+      "exit_code": 0
+    },
+    "claude_gemini": {
+      "status": "finished",
+      "pid": 95710,
+      "log": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/r3_groups_claude_gemini.log",
+      "source_r2_stage": {
+        "schema_version": 1,
+        "status": "retry_pass_complete_with_deferred",
+        "updated_at": "2026-09-14T02:55:13.682068-04:00",
+        "track": "claude_gemini",
+        "stage": "second",
+        "model": "claude-opus-5",
+        "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+        "total_contexts": 75182,
+        "completed_contexts": 74873,
+        "deferred_contexts": 309,
+        "untouched_contexts": 0,
+        "automatic_retries": false,
+        "retry_policy": "one_retry_then_record_and_proceed"
+      },
+      "exit_code": 0
+    }
+  },
+  "policy": "No extra R2 retry passes; one initial and one retry per new R3 context"
+}

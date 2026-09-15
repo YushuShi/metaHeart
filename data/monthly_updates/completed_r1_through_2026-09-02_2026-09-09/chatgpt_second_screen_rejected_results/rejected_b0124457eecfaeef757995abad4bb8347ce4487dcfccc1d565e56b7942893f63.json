@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T19:26:50.419702-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "3959320|Alcohol|Stroke",
+    "39594454|Alcohol|Cardiovascular disease",
+    "39594530|Calcium|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 3959320|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "3959320|Alcohol|Stroke",
+      "pmid": "3959320",
+      "pmcid": "",
+      "published_date": "1986-05-02",
+      "title": "Alcohol and hemorrhagic stroke. The Honolulu Heart Program.",
+      "authors": [
+        "Donahue RP",
+        "Abbott RD",
+        "Reed DM",
+        "Yano K"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective human cohort reports incident stroke counts among alcohol drinkers and nondrinkers.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7878,
+        "cases": 290,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "12 years of follow-up",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Honolulu Heart Program participants free of stroke at study entry",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Since 1965, the Honolulu Heart Program has followed up 8,006 men in a prospective study of cardiovascular disease. Of those subjects free of stroke at the time of study entry, 2,916 were classified as nondrinkers of alcohol and 4,962 as drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, second sentence; total_n derived from reported group counts 2916 + 4962 = 7878"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, third sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "197 drinkers and 93 nondrinkers experienced a stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, third sentence"
+          },
+          "design": {
+            "excerpt": "the Honolulu Heart Program has followed up 8,006 men in a prospective study of cardiovascular disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "In 12 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "8,006 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, first sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "classified as nondrinkers of alcohol and 4,962 as drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3959320/",
+            "location": "abstract, second sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Unclear",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "39594454|Alcohol|Cardiovascular disease",
+      "pmid": "39594454",
+      "pmcid": "PMC11591289",
+      "published_date": "2024-10-28",
+      "title": "Wine Phenolic Compounds: Chemistry, Functionality and Health Benefits.",
+      "authors": [
+        "El Rayess Y",
+        "Nehme N",
+        "Azzi-Achkouty S",
+        "Julien SG"
+      ],
+      "journal": "Antioxidants (Basel, Switzerland)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39594454/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of wine phenolic compounds and their health effects.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39594530|Calcium|Atrial fibrillation",
+      "pmid": "39594530",
+      "pmcid": "PMC11591087",
+      "published_date": "2024-11-14",
+      "title": "Role of NLRP3 Inflammasome in Heart Failure Patients Undergoing Cardiac Surgery as a Potential Determinant of Postoperative Atrial Fibrillation and Remodeling: Is SGLT2 Cotransporter Inhibition an Alternative for Cardioprotection?",
+      "authors": [
+        "Castillo RL",
+        "Farías J",
+        "Sandoval C",
+        "González-Candia A",
+        "Figueroa E",
+        "Quezada M",
+        "Cruz G",
+        "Llanos P",
+        "Jorquera G",
+        "Kostin S",
+        "Carrasco R"
+      ],
+      "journal": "Antioxidants (Basel, Switzerland)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39594530/",
+      "exposure": "Calcium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Calcium is discussed as intracellular calcium handling rather than a population-level calcium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

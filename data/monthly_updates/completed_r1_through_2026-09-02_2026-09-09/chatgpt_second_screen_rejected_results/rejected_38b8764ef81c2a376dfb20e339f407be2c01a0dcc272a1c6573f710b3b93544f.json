@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:22:38.571162-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "8023058|Vitamin E|Cardiovascular disease",
+    "8023058|Vitamin E|Myocardial infarction",
+    "8023069|Alcohol|Ischemic stroke",
+    "8023069|Alcohol|Stroke",
+    "8023803|Iron|Coronary heart disease",
+    "8023803|Iron|Myocardial infarction",
+    "8024656|Omega-3 fatty acids|Cardiovascular disease",
+    "8024656|Omega-3 fatty acids|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8023058|Vitamin E|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "8023058|Vitamin E|Cardiovascular disease",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports first myocardial infarction rather than incidence of the cardiovascular disease composite.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023058|Vitamin E|Myocardial infarction",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study compares adipose-tissue vitamin E levels in men with a first myocardial infarction and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 131,
+        "cases": 57,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "first occurrence of myocardial infarction",
+        "continent": null,
+        "country": "Switzerland",
+        "location": "Zurich",
+        "ethnicity": "NA",
+        "population": "Male myocardial infarction cases and population controls in Zurich",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract; total_n derived from reported group counts 74 + 57 = 131"
+          },
+          "cases": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "levels for alpha-tocopherol were similar in both groups (237.5 micrograms/g biopsy in patients and 233.4 micrograms/g biopsy in controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          },
+          "design": {
+            "excerpt": "A case-control study was conducted using first occurrence of myocardial infarction in men as disease endpoint.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          },
+          "timing": {
+            "excerpt": "first occurrence of myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In the swiss part of EURAMIC, cases were recruited in collaboration with the hospitals of Zurich. Controls were chosen randomly from the population register of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          },
+          "gender": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "measurements of the concentrations of lipophilic antioxidants alpha-tocopherol (vitamin E) and beta-carotene (provitamin A) in fat-tissue have been used as an approach.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "Abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8023069|Alcohol|Ischemic stroke",
+      "pmid": "8023069",
+      "pmcid": "",
+      "published_date": "1993",
+      "title": "[Cerebral ischemic arterial accidents in young adults. 40 cases].",
+      "authors": [
+        "Rouhart F",
+        "Zagnoli F",
+        "Goas JY",
+        "Mocquard Y"
+      ],
+      "journal": "Revue neurologique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023069/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Acute alcohol intoxication is mentioned only as a possible predisposing factor without an alcohol-specific incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023069|Alcohol|Stroke",
+      "pmid": "8023069",
+      "pmcid": "",
+      "published_date": "1993",
+      "title": "[Cerebral ischemic arterial accidents in young adults. 40 cases].",
+      "authors": [
+        "Rouhart F",
+        "Zagnoli F",
+        "Goas JY",
+        "Mocquard Y"
+      ],
+      "journal": "Revue neurologique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023069/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Acute alcohol intoxication is mentioned only as a possible predisposing factor without an alcohol-specific incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023803|Iron|Coronary heart disease",
+      "pmid": "8023803",
+      "pmcid": "",
+      "published_date": "1994-07-15",
+      "title": "Higher levels of conditioning leisure time physical activity are associated with reduced levels of stored iron in Finnish men.",
+      "authors": [
+        "Lakka TA",
+        "Nyyssönen K",
+        "Salonen JT"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023803/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study assesses physical activity in relation to iron biomarkers and does not report incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023803|Iron|Myocardial infarction",
+      "pmid": "8023803",
+      "pmcid": "",
+      "published_date": "1994-07-15",
+      "title": "Higher levels of conditioning leisure time physical activity are associated with reduced levels of stored iron in Finnish men.",
+      "authors": [
+        "Lakka TA",
+        "Nyyssönen K",
+        "Salonen JT"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023803/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study assesses physical activity in relation to iron biomarkers and does not report incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8024656|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "8024656",
+      "pmcid": "",
+      "published_date": "1994-04-01",
+      "title": "Vascular effects of omega-3 fatty acids: possible therapeutic mechanisms in cardiovascular disease.",
+      "authors": [
+        "Engler MB"
+      ],
+      "journal": "The Journal of cardiovascular nursing",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8024656/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of the vascular effects and therapeutic mechanisms of omega-3 fatty acids.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8024656|Omega-3 fatty acids|Coronary heart disease",
+      "pmid": "8024656",
+      "pmcid": "",
+      "published_date": "1994-04-01",
+      "title": "Vascular effects of omega-3 fatty acids: possible therapeutic mechanisms in cardiovascular disease.",
+      "authors": [
+        "Engler MB"
+      ],
+      "journal": "The Journal of cardiovascular nursing",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8024656/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of the vascular effects and therapeutic mechanisms of omega-3 fatty acids.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

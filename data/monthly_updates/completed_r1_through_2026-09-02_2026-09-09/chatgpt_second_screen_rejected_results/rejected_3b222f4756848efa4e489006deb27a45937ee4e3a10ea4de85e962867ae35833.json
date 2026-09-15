@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T14:43:48.245095-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "31691679|Vegetable and seed oil intake|Cardiovascular disease",
+    "31691679|Vegetable and seed oil intake|Myocardial infarction",
+    "31693943|Arachidonic acid|Cardiovascular disease",
+    "31693943|Eicosapentaenoic acid|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31691679|Vegetable and seed oil intake|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "31691679|Vegetable and seed oil intake|Cardiovascular disease",
+      "pmid": "31691679",
+      "pmcid": "",
+      "published_date": "2019-11-15",
+      "title": "Dietary habits and myocardial infarction in occupationally active men.",
+      "authors": [
+        "Bortkiewicz A",
+        "Gadzicka E",
+        "Siedlecka J",
+        "Szyjkowska A",
+        "Viebig P",
+        "Wranicz JK",
+        "Kurpesa M",
+        "Trzos E",
+        "Makowiec-Dąbrowska T"
+      ],
+      "journal": "International journal of occupational medicine and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports first myocardial infarction rather than incidence of the cardiovascular disease composite.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31691679|Vegetable and seed oil intake|Myocardial infarction",
+      "pmid": "31691679",
+      "pmcid": "",
+      "published_date": "2019-11-15",
+      "title": "Dietary habits and myocardial infarction in occupationally active men.",
+      "authors": [
+        "Bortkiewicz A",
+        "Gadzicka E",
+        "Siedlecka J",
+        "Szyjkowska A",
+        "Viebig P",
+        "Wranicz JK",
+        "Kurpesa M",
+        "Trzos E",
+        "Makowiec-Dąbrowska T"
+      ],
+      "journal": "International journal of occupational medicine and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study evaluates dietary vegetable oil consumption in men with a first myocardial infarction and a reference group.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 646,
+        "cases": 243,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "January-December 2009",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Professionally active working men",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "It comprised 243 men aged 26-70 years. The reference group consisted of 403 men, blue- and white-collar workers, aged 35-65 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "Abstract, study population description; total_n derived from reported group counts 243 + 403 = 646"
+          },
+          "cases": {
+            "excerpt": "It comprised 243 men aged 26-70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "Abstract, study population description"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "The study was conducted in 2 groups. The first group included all the men hospitalized during 1 year (January-December 2009) in 2 clinics of cardiology, who were professionally active until the first myocardial infarction (MI). It comprised 243 men aged 26-70 years. The reference group consisted of 403 men, blue- and white-collar workers, aged 35-65 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "Abstract, study design and population description"
+          },
+          "timing": {
+            "excerpt": "during 1 year (January-December 2009)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "Abstract, study population description"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The first group included all the men hospitalized during 1 year (January-December 2009) in 2 clinics of cardiology",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "Abstract, study population description"
+          },
+          "exposure_measurement": {
+            "excerpt": "the daily consumption of fish, salads and cooked vegetables, as well as fruit and vegetable oils, significantly reduced the risk of myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "Abstract, adjusted dietary findings"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "No",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 30.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "31693943|Arachidonic acid|Cardiovascular disease",
+      "pmid": "31693943",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Macrophage fatty acid metabolism and atherosclerosis: The rise of PUFAs.",
+      "authors": [
+        "Ménégaut L",
+        "Jalil A",
+        "Thomas C",
+        "Masson D"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31693943/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of macrophage PUFA metabolism rather than an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31693943|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "31693943",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Macrophage fatty acid metabolism and atherosclerosis: The rise of PUFAs.",
+      "authors": [
+        "Ménégaut L",
+        "Jalil A",
+        "Thomas C",
+        "Masson D"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31693943/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of macrophage PUFA metabolism rather than an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

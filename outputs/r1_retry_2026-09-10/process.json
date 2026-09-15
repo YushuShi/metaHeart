@@ -1,0 +1,19 @@
+{
+  "pid": 83560,
+  "started_at": "2026-09-10T22:10:58.361196-04:00",
+  "command": [
+    "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/.venv/bin/python",
+    "-u",
+    "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/scripts/retry_r1_then_delta.py",
+    "--concurrency",
+    "2"
+  ],
+  "log": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/r1_retry_2026-09-10/recovery.log",
+  "source_contexts": 430709,
+  "completed_before": 427874,
+  "retry_contexts": 2835,
+  "retry_policy": "one_retry_then_record_and_proceed",
+  "next_step": "New R1 PASS contexts only, then both R2 tracks and conditional R3; original completed snapshot preserved",
+  "full_campaign_complete": false,
+  "prelaunch_validation": "passed; 17 focused tests passed"
+}

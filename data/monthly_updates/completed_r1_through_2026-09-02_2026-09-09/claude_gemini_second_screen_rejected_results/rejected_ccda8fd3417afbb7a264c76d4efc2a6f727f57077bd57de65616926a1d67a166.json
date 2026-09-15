@@ -1,0 +1,701 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:13:34.935141-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "12153384|Copper|Coronary heart disease",
+    "12153384|Legumes|Coronary heart disease",
+    "12154245|Folic acid|Ischemic stroke",
+    "12154245|Folic acid|Stroke",
+    "12154245|Vitamin B12|Ischemic stroke",
+    "12154245|Vitamin B12|Stroke",
+    "12154268|Linoleic acid|Hemorrhagic stroke",
+    "12154268|Linoleic acid|Ischemic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12154245|Folic acid|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "12153384|Copper|Coronary heart disease",
+      "pmid": "12153384",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Copper in legumes may lower heart disease risk.",
+      "authors": [
+        "Klevay LM"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12153384/",
+      "exposure": "Copper",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a short news/commentary item with no abstract or original study results reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12153384|Legumes|Coronary heart disease",
+      "pmid": "12153384",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Copper in legumes may lower heart disease risk.",
+      "authors": [
+        "Klevay LM"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12153384/",
+      "exposure": "Legumes",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a short news/commentary item with no abstract or original study results reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12154245|Folic acid|Ischemic stroke",
+      "pmid": "12154245",
+      "pmcid": "",
+      "published_date": "2002-08-01",
+      "title": "Hyperhomocyst(e)inemia and risk of ischemic stroke among young Asian adults.",
+      "authors": [
+        "Tan NC",
+        "Venketasubramanian N",
+        "Saw SM",
+        "Tjia HT"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+      "exposure": "Folic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever ischemic stroke comparing serum folate levels between cases and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 197,
+        "cases": 109,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "18 months of consecutive recruitment",
+        "continent": "Asia",
+        "country": null,
+        "location": "NA",
+        "ethnicity": "Asian",
+        "population": "Young (<50 years) first-ever hospitalized ischemic stroke patients and hospital-based controls",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively recruited 109 consecutive young (<50 years) first-ever hospitalized ischemic stroke patients and 88 age/gender-matched hospital-based controls during a period of 18 months.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods; total_n derived from reported group counts 109 + 88 = 197"
+          },
+          "cases": {
+            "excerpt": "We conducted a case-control study examining homocyst(e)ine, vitamin B12, and folate levels in young, first-ever Asian ischemic stroke patients. We prospectively recruited 109 consecutive young (<50 years) first-ever hospitalized ischemic stroke patients and 88 age/gender-matched hospital-based controls during a period of 18 months.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We conducted a case-control study examining homocyst(e)ine, vitamin B12, and folate levels in young, first-ever Asian ischemic stroke patients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "during a period of 18 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Hyperhomocyst(e)inemia is an independent risk factor for ischemic strokes in young Asian adults.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": {
+            "excerpt": "young, first-ever Asian ischemic stroke patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "fasting homocyst(e)ine, vitamin B12, and folate were assayed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "12154245|Folic acid|Stroke",
+      "pmid": "12154245",
+      "pmcid": "",
+      "published_date": "2002-08-01",
+      "title": "Hyperhomocyst(e)inemia and risk of ischemic stroke among young Asian adults.",
+      "authors": [
+        "Tan NC",
+        "Venketasubramanian N",
+        "Saw SM",
+        "Tjia HT"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+      "exposure": "Folic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic stroke incidence is reported, so no result for the broader stroke endpoint is available.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12154245|Vitamin B12|Ischemic stroke",
+      "pmid": "12154245",
+      "pmcid": "",
+      "published_date": "2002-08-01",
+      "title": "Hyperhomocyst(e)inemia and risk of ischemic stroke among young Asian adults.",
+      "authors": [
+        "Tan NC",
+        "Venketasubramanian N",
+        "Saw SM",
+        "Tjia HT"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+      "exposure": "Vitamin B12",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever ischemic stroke comparing serum vitamin B12 levels between cases and controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001,
+        "ci_confidence_level": null,
+        "total_n": 197,
+        "cases": 109,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "18 months of consecutive recruitment",
+        "continent": "Asia",
+        "country": null,
+        "location": "NA",
+        "ethnicity": "Asian",
+        "population": "Young (<50 years) first-ever hospitalized ischemic stroke patients and hospital-based controls",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively recruited 109 consecutive young (<50 years) first-ever hospitalized ischemic stroke patients and 88 age/gender-matched hospital-based controls during a period of 18 months.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods; total_n derived from reported group counts 109 + 88 = 197"
+          },
+          "cases": {
+            "excerpt": "We conducted a case-control study examining homocyst(e)ine, vitamin B12, and folate levels in young, first-ever Asian ischemic stroke patients. We prospectively recruited 109 consecutive young (<50 years) first-ever hospitalized ischemic stroke patients and 88 age/gender-matched hospital-based controls during a period of 18 months.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Mean vitamin B12 levels were significantly lower in cases (299.5 pmol/L, 95% CI: 266.7 to 332.3) than controls (394.5 pmol/L, 95% CI: 357.9 to 431.0, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "We conducted a case-control study examining homocyst(e)ine, vitamin B12, and folate levels in young, first-ever Asian ischemic stroke patients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "during a period of 18 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Hyperhomocyst(e)inemia is an independent risk factor for ischemic strokes in young Asian adults.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": {
+            "excerpt": "young, first-ever Asian ischemic stroke patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "fasting homocyst(e)ine, vitamin B12, and folate were assayed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "12154245|Vitamin B12|Stroke",
+      "pmid": "12154245",
+      "pmcid": "",
+      "published_date": "2002-08-01",
+      "title": "Hyperhomocyst(e)inemia and risk of ischemic stroke among young Asian adults.",
+      "authors": [
+        "Tan NC",
+        "Venketasubramanian N",
+        "Saw SM",
+        "Tjia HT"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12154245/",
+      "exposure": "Vitamin B12",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic stroke incidence is reported, so no result for the broader stroke endpoint is available.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12154268|Linoleic acid|Hemorrhagic stroke",
+      "pmid": "12154268",
+      "pmcid": "",
+      "published_date": "2002-08-01",
+      "title": "Linoleic acid, other fatty acids, and the risk of stroke.",
+      "authors": [
+        "Iso H",
+        "Sato S",
+        "Umemura U",
+        "Kudo M",
+        "Koike K",
+        "Kitamura A",
+        "Imano H",
+        "Okamura T",
+        "Naito Y",
+        "Shimamoto T"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+      "exposure": "Linoleic acid",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a Japanese cohort reporting an adjusted odds ratio for serum linoleic acid and incident hemorrhagic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.81,
+        "effect_type": "OR",
+        "ci_lower": 0.59,
+        "ci_upper": 1.12,
+        "p_value": 0.19750008404885583,
+        "ci_confidence_level": 95,
+        "total_n": 7450,
+        "cases": 75,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control",
+        "timing": "Serum collected 1984-1989 and 1989-1992, follow-up to end of 1998",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Japanese 40 to 85 years of age participating in cardiovascular risk surveys",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A prospective nested case-control study of Japanese 40 to 85 years of age was conducted through the use of frozen serum samples from 7450 participants in cardiovascular risk surveys collected from 1984 to 1989 for 1 community and 1989 to 1992 for the other 2 communities.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Three controls per case were selected by matching for sex, age, community, year of serum storage, and fasting status. Compared with controls, total (n=197), hemorrhagic (n=75), and ischemic (n=122) strokes had similar proportions of n3 polyunsaturated fatty acids, lower proportions of linoleic and arachidonic acids, and higher proportions of saturated and monosaturated acids, determined by gas chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The multivariate odds ratios associated with a 1-SD increase in linoleic acid (5%) after adjustment for hypertension, diabetes, serum total cholesterol, and other cardiovascular risk factors were 0.72 [95% confidence interval (CI), 0.59 to 0.89] for total stroke, 0.66 (95% CI, 0.49 to 0.88) for ischemic stroke, 0.63 (95% CI, 0.46 to 0.88) for lacunar infarction, and 0.81 (95% CI, 0.59 to 1.12) for hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The multivariate odds ratios associated with a 1-SD increase in linoleic acid (5%) after adjustment for hypertension, diabetes, serum total cholesterol, and other cardiovascular risk factors were 0.72 [95% confidence interval (CI), 0.59 to 0.89] for total stroke, 0.66 (95% CI, 0.49 to 0.88) for ischemic stroke, 0.63 (95% CI, 0.46 to 0.88) for lacunar infarction, and 0.81 (95% CI, 0.59 to 1.12) for hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The multivariate odds ratios associated with a 1-SD increase in linoleic acid (5%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A prospective nested case-control study of Japanese 40 to 85 years of age was conducted",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "collected from 1984 to 1989 for 1 community and 1989 to 1992 for the other 2 communities. By the end of 1998, we identified 197 incident strokes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "A prospective nested case-control study of Japanese 40 to 85 years of age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Japanese 40 to 85 years of age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "determined by gas chromatography",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.16351357281184692,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "12154268|Linoleic acid|Ischemic stroke",
+      "pmid": "12154268",
+      "pmcid": "",
+      "published_date": "2002-08-01",
+      "title": "Linoleic acid, other fatty acids, and the risk of stroke.",
+      "authors": [
+        "Iso H",
+        "Sato S",
+        "Umemura U",
+        "Kudo M",
+        "Koike K",
+        "Kitamura A",
+        "Imano H",
+        "Okamura T",
+        "Naito Y",
+        "Shimamoto T"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+      "exposure": "Linoleic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a Japanese cohort reporting an adjusted odds ratio for serum linoleic acid and incident ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.66,
+        "effect_type": "OR",
+        "ci_lower": 0.49,
+        "ci_upper": 0.88,
+        "p_value": 0.005405812477180186,
+        "ci_confidence_level": 95,
+        "total_n": 7450,
+        "cases": 122,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control",
+        "timing": "Serum collected 1984-1989 and 1989-1992, follow-up to end of 1998",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Japanese 40 to 85 years of age participating in cardiovascular risk surveys",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A prospective nested case-control study of Japanese 40 to 85 years of age was conducted through the use of frozen serum samples from 7450 participants in cardiovascular risk surveys collected from 1984 to 1989 for 1 community and 1989 to 1992 for the other 2 communities.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Three controls per case were selected by matching for sex, age, community, year of serum storage, and fasting status. Compared with controls, total (n=197), hemorrhagic (n=75), and ischemic (n=122) strokes had similar proportions of n3 polyunsaturated fatty acids, lower proportions of linoleic and arachidonic acids, and higher proportions of saturated and monosaturated acids, determined by gas chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The multivariate odds ratios associated with a 1-SD increase in linoleic acid (5%) after adjustment for hypertension, diabetes, serum total cholesterol, and other cardiovascular risk factors were 0.72 [95% confidence interval (CI), 0.59 to 0.89] for total stroke, 0.66 (95% CI, 0.49 to 0.88) for ischemic stroke, 0.63 (95% CI, 0.46 to 0.88) for lacunar infarction, and 0.81 (95% CI, 0.59 to 1.12) for hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The multivariate odds ratios associated with a 1-SD increase in linoleic acid (5%) after adjustment for hypertension, diabetes, serum total cholesterol, and other cardiovascular risk factors were 0.72 [95% confidence interval (CI), 0.59 to 0.89] for total stroke, 0.66 (95% CI, 0.49 to 0.88) for ischemic stroke, 0.63 (95% CI, 0.46 to 0.88) for lacunar infarction, and 0.81 (95% CI, 0.59 to 1.12) for hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The multivariate odds ratios associated with a 1-SD increase in linoleic acid (5%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A prospective nested case-control study of Japanese 40 to 85 years of age was conducted",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "collected from 1984 to 1989 for 1 community and 1989 to 1992 for the other 2 communities. By the end of 1998, we identified 197 incident strokes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "A prospective nested case-control study of Japanese 40 to 85 years of age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Japanese 40 to 85 years of age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, methods"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "determined by gas chromatography",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12154268/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1493692029511919,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.7,
+    "ci_low": 1.12,
+    "ci_upp": 2.31,
+    "interpretation": "statistically significant (increased risk/odds)",
+    "baseline_risk": 0.277,
+    "baseline_risk_percent": 27.7
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>44</td>\n      <td>288</td>\n      <td>1.702706</td>\n      <td>1.123959</td>\n      <td>2.30684</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/dietary_protein_intake/forest_atrial_fibrillation_incidence_primary.png?t=5341",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/dietary_protein_intake/funnel_atrial_fibrillation_incidence_primary.png?t=3381",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dietary protein intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:b6c90b10cae5ee112d05996e",
+      "Direct Exposure": "Dietary protein intake",
+      "Displayed Exposure": "Dietary protein intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Alissa A et al. (2025) [PMID: 40008079]",
+      "PMID": "40008079",
+      "PMCID": "PMC11853109",
+      "Effect Size": 2.33,
+      "Lower CI": 1.18,
+      "Upper CI": 4.62,
+      "P Value": 0.02,
+      "Population": "Adult critically ill patients with confirmed COVID-19 admitted to ICUs and receiving enteral nutrition",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "The Impact of Early Protein Advancement in Critically Ill Patients with COVID-19: A Multicenter Cardinality Matching Study.",
+      "Authors": "Alissa A, Korayem GB, Aljuhani O, AlFaifi M, Alnajjar LI, Souaan NAL, Albassam M, Alrayes A, Albishi S, Alqahtani RA, Alharthi AF, Alkhushaym N, Alhammad MA, Vishwakarma R, Alharbi A, Alsohimi S, Ababtain A, Al-Dorzi HM, Alqahtani R, Almuaither G, Alarifi LA, Almutairi A, Alharbi MB, Alghamdi AA, Alhmoud MF, Al Sulaiman K",
+      "Journal": "Therapeutics and clinical risk management",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/40008079/",
+      "Effect Type": "OR",
+      "SE": 0.3481901395592154,
+      "Sample Size": 288,
+      "Cases": 44,
+      "Estimated Cases": null,
+      "Design": "multicenter retrospective cohort",
+      "Timing": "New-onset atrial fibrillation during the ICU stay after day 3 of enteral-nutrition initiation",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher protein intake (>0.8 g/kg/day) versus lower protein intake (≤0.8 g/kg/day) on day 3 of feeding initiation",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "6 Thishas been seen more in elderly patients with chronic diseases, such as type 2 diabetes, cancer, organ failure, or obesity (body mass index (BMI) ≥ 40 kg/m 2 ).",
+          "location": "Table 3, Complications During ICU Stay After Matching; cases derived from reported group counts 2 + 40 + 2 = 44",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "comparison": {
+          "excerpt": "Patients in the high protein group on day 3 experienced a higher incidence of Afib compared to those in the low protein group.",
+          "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "confidence_interval": {
+          "excerpt": "This finding was also supported by the regression analysis, which showed an odds ratio of 2.33 (95% CI: 1.18 to 4.62; p = 0.02).",
+          "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Methods, Study Setting",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Methods, Study Design and Study Participants",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "effect_size": {
+          "excerpt": "Table 3 Complications During ICU Stay After Matching Outcomes Protein on Day Three of Feeding Initiation P-value Adjusted Odds Ratio (95% CI) P-value $ ≤0.8 mg/kg/day ˃0.8 mg/kg/day Acute kidney injury post day#3 of nutrition initiation, n (%)β 26/105 (19.9) 9/62 (12.7) 0.19^^ 0.59 (0.26,1.33) 0.20 New onset A fib., n (%)∆ 22 (11.5) 22 (22.9) 0.01^^ 2.33 (1.18,4.62) 0.02 Liver injury, n (%)∆ 23 (12.0) 9 (9.4) 0.51^^ 0.82 (0.35,1.91) 0.65 Refeeding syndrome risk at day#7, n (%)∆ 89 (59.7) 51 (68.9) 0.18^^ 1.41 (0.764,2.583) 0.27 Aspiration at day#7, n (%)∆ 1 (0.7) 0 (0.0) 0.47** NC NC Bowel movement at day#7, n (%)∆ 103 (68.7) 52 (68.4) 0.97^^ 1.06 (0.57,1.96) 0.86 Hazard Ratio (95% CI) P-value $* 30-day mortality, n (%)∆ 77 (49.0) 45 (59.2) 0.15^^ 1.33 (0.91, 1.96) 0.14 In-hospital mortality, n (%)∆ 90 (55.6) 53 (64.6) 0.17^^ 1.21 (0.85, 1.72) 0.29 Beta coefficient (Estimates) (95% CI) P-value $** MV duration (Days), Mean (SD)∆ 18.4 (13.91) 20.5 (32.16) 0.32^ 0.16 (−0.04,0.37) 0.12 ICU Length of Stay (Days), Median (Q1,Q3)∆ 17.0 (11.00, 28.00) 15.0 (8.50, 23.00) 0.07^ −0.06 (−0.23,0.11) 0.31 Hospital Length of Stay (Days), Median (Q1,Q3)∆ 25.0 (15.00, 36.50) 21.5 (14.00, 35.00) 0.45^ −0.04 (−0.23,0.16) 0.73 Notes : β Denominator of the percentage is non-AKI within 24 hours of ICU admission.",
+          "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Data Collection",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "This finding was also supported by the regression analysis, which showed an odds ratio of 2.33 (95% CI: 1.18 to 4.62; p = 0.02).",
+          "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "sample_size": {
+          "excerpt": "Table 2 Clinical Outcomes of Critically Ill Patients with COVID-19 After Matching Variable (s) Before Matching After Matching Overall (N=466) ≤0.8 g/kg/day (N=353) ˃0.8 g/kg/day (N=113) P-value Overall (N=288) ≤0.8 g/kg/day (N=192) ˃0.8 g/kg/day (N=96) P-value Total calorie at day 1 (kcal/kg/day), Mean (SD) 6.7 (4.86) 5.8 (3.90) 9.5 (6.29) <0.0001* 7.4 (5.08) 6.5 (4.27) 9.0 (6.08) 0.0016^ Protein at day 1 of starting nutrition (g), Median (Q1,Q3) 19.4 (11.70, 28.40) 17.9 (10.00, 26.00) 24.5 (13.60, 37.50) 0.0001^ 20.0 (11.70, 29.60) 18.6 (10.50, 26.80) 22.6 (13.37, 34.60) 0.0094^ Carbohydrates at day 1 of starting nutrition (g), Median (Q1,Q3) 40.8 (22.82, 63.00) 39.1 (22.80, 56.20) 49.9 (27.70, 73.65) 0.0002^ 41.6 (23.60, 64.60) 38.9 (22.82, 61.00) 48.0 (26.08, 68.40) 0.0399^ Lipids at day 1 of starting nutrition (g), Median (Q1,Q3) 23.9 (13.10, 34.33) 22.3 (12.10, 31.90) 29.2 (16.50, 43.66) 0.0003^ 25.0 (14.60, 36.80) 22.9 (12.50, 34.88) 28.9 (15.90, 39.24) 0.0497^ Total calorie at day 3 (kcal/kg/day), Mean (SD) 14.1 (6.75) 11.5 (5.13) 22.2 (4.36) <0.0001* 15.8 (7.04) 12.4 (5.54) 22.5 (4.34) <0.0001* Protein at day 3 of starting nutrition (g/day), Median (Q1,Q3) 46.9 (30.10, 62.90) 39.7 (26.30, 55.00) 66.1 (60.19, 72.20) <0.0001* 50.3 (32.15, 63.85) 37.6 (25.50, 52.98) 67.3 (60.20, 72.45) <0.0001* Lipids at day 3 of starting nutrition (g/day), Median (Q1,Q3) 54.8 (36.00, 78.00) 49.1 (33.80, 69.00) 80.0 (66.85, 91.28) <0.0001* 59.8 (37.60, 79.80) 49.2 (31.44, 71.60) 81.8 (69.00, 91.56) <0.0001* Carbohydrates at day 3 of starting nutrition (g/day), Median (Q1,Q3) 99.8 (59.28, 131.20) 83.8 (52.95, 119.60) 130.4 (113.40, 144.70) <0.0001* 104.8 (65.20, 136.90) 82.5 (51.30, 117.00) 132.1 (111.60, 145.15) <0.0001* Notes : * t -test/^ Wilcoxon rank sum test is used to calculate the P-value.",
+          "location": "Results, first paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        },
+        "timing": {
+          "excerpt": "",
+          "location": "Methods, Study Outcomes; Methods, Study Participants",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/",
+      "extraction_supporting_text": {
+        "sample_size": "Table 2 Clinical Outcomes of Critically Ill Patients with COVID-19 After Matching Variable (s) Before Matching After Matching Overall (N=466) ≤0.8 g/kg/day (N=353) ˃0.8 g/kg/day (N=113) P-value Overall (N=288) ≤0.8 g/kg/day (N=192) ˃0.8 g/kg/day (N=96) P-value Total calorie at day 1 (kcal/kg/day), Mean (SD) 6.7 (4.86) 5.8 (3.90) 9.5 (6.29) <0.0001* 7.4 (5.08) 6.5 (4.27) 9.0 (6.08) 0.0016^ Protein at day 1 of starting nutrition (g), Median (Q1,Q3) 19.4 (11.70, 28.40) 17.9 (10.00, 26.00) 24.5 (13.60, 37.50) 0.0001^ 20.0 (11.70, 29.60) 18.6 (10.50, 26.80) 22.6 (13.37, 34.60) 0.0094^ Carbohydrates at day 1 of starting nutrition (g), Median (Q1,Q3) 40.8 (22.82, 63.00) 39.1 (22.80, 56.20) 49.9 (27.70, 73.65) 0.0002^ 41.6 (23.60, 64.60) 38.9 (22.82, 61.00) 48.0 (26.08, 68.40) 0.0399^ Lipids at day 1 of starting nutrition (g), Median (Q1,Q3) 23.9 (13.10, 34.33) 22.3 (12.10, 31.90) 29.2 (16.50, 43.66) 0.0003^ 25.0 (14.60, 36.80) 22.9 (12.50, 34.88) 28.9 (15.90, 39.24) 0.0497^ Total calorie at day 3 (kcal/kg/day), Mean (SD) 14.1 (6.75) 11.5 (5.13) 22.2 (4.36) <0.0001* 15.8 (7.04) 12.4 (5.54) 22.5 (4.34) <0.0001* Protein at day 3 of starting nutrition (g/day), Median (Q1,Q3) 46.9 (30.10, 62.90) 39.7 (26.30, 55.00) 66.1 (60.19, 72.20) <0.0001* 50.3 (32.15, 63.85) 37.6 (25.50, 52.98) 67.3 (60.20, 72.45) <0.0001* Lipids at day 3 of starting nutrition (g/day), Median (Q1,Q3) 54.8 (36.00, 78.00) 49.1 (33.80, 69.00) 80.0 (66.85, 91.28) <0.0001* 59.8 (37.60, 79.80) 49.2 (31.44, 71.60) 81.8 (69.00, 91.56) <0.0001* Carbohydrates at day 3 of starting nutrition (g/day), Median (Q1,Q3) 99.8 (59.28, 131.20) 83.8 (52.95, 119.60) 130.4 (113.40, 144.70) <0.0001* 104.8 (65.20, 136.90) 82.5 (51.30, 117.00) 132.1 (111.60, 145.15) <0.0001* Notes : * t -test/^ Wilcoxon rank sum test is used to calculate the P-value.",
+        "cases": "6 Thishas been seen more in elderly patients with chronic diseases, such as type 2 diabetes, cancer, organ failure, or obesity (body mass index (BMI) ≥ 40 kg/m 2 ).",
+        "effect_size": "Table 3 Complications During ICU Stay After Matching Outcomes Protein on Day Three of Feeding Initiation P-value Adjusted Odds Ratio (95% CI) P-value $ ≤0.8 mg/kg/day ˃0.8 mg/kg/day Acute kidney injury post day#3 of nutrition initiation, n (%)β 26/105 (19.9) 9/62 (12.7) 0.19^^ 0.59 (0.26,1.33) 0.20 New onset A fib., n (%)∆ 22 (11.5) 22 (22.9) 0.01^^ 2.33 (1.18,4.62) 0.02 Liver injury, n (%)∆ 23 (12.0) 9 (9.4) 0.51^^ 0.82 (0.35,1.91) 0.65 Refeeding syndrome risk at day#7, n (%)∆ 89 (59.7) 51 (68.9) 0.18^^ 1.41 (0.764,2.583) 0.27 Aspiration at day#7, n (%)∆ 1 (0.7) 0 (0.0) 0.47** NC NC Bowel movement at day#7, n (%)∆ 103 (68.7) 52 (68.4) 0.97^^ 1.06 (0.57,1.96) 0.86 Hazard Ratio (95% CI) P-value $* 30-day mortality, n (%)∆ 77 (49.0) 45 (59.2) 0.15^^ 1.33 (0.91, 1.96) 0.14 In-hospital mortality, n (%)∆ 90 (55.6) 53 (64.6) 0.17^^ 1.21 (0.85, 1.72) 0.29 Beta coefficient (Estimates) (95% CI) P-value $** MV duration (Days), Mean (SD)∆ 18.4 (13.91) 20.5 (32.16) 0.32^ 0.16 (−0.04,0.37) 0.12 ICU Length of Stay (Days), Median (Q1,Q3)∆ 17.0 (11.00, 28.00) 15.0 (8.50, 23.00) 0.07^ −0.06 (−0.23,0.11) 0.31 Hospital Length of Stay (Days), Median (Q1,Q3)∆ 25.0 (15.00, 36.50) 21.5 (14.00, 35.00) 0.45^ −0.04 (−0.23,0.16) 0.73 Notes : β Denominator of the percentage is non-AKI within 24 hours of ICU admission.",
+        "effect_direction": "Patients in the high protein group on day 3 experienced a higher incidence of Afib compared to those in the low protein group.",
+        "p_value": "This finding was also supported by the regression analysis, which showed an odds ratio of 2.33 (95% CI: 1.18 to 4.62; p = 0.02).",
+        "confidence_interval": "This finding was also supported by the regression analysis, which showed an odds ratio of 2.33 (95% CI: 1.18 to 4.62; p = 0.02).",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "Patients in the high protein group on day 3 experienced a higher incidence of Afib compared to those in the low protein group.",
+        "design": "",
+        "timing": "",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "40008079|Dietary protein intake|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 44,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.18,
+        "ci_scale": "ratio",
+        "ci_upper": 4.62,
+        "comparison_type": "Higher protein intake (>0.8 g/kg/day) versus lower protein intake (≤0.8 g/kg/day) on day 3 of feeding initiation",
+        "continent": "Asia",
+        "country": "Saudi Arabia",
+        "design": "multicenter retrospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 2.33,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "6 Thishas been seen more in elderly patients with chronic diseases, such as type 2 diabetes, cancer, organ failure, or obesity (body mass index (BMI) ≥ 40 kg/m 2 ).",
+            "location": "Table 3, Complications During ICU Stay After Matching; cases derived from reported group counts 2 + 40 + 2 = 44",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "comparison": {
+            "excerpt": "Patients in the high protein group on day 3 experienced a higher incidence of Afib compared to those in the low protein group.",
+            "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "confidence_interval": {
+            "excerpt": "This finding was also supported by the regression analysis, which showed an odds ratio of 2.33 (95% CI: 1.18 to 4.62; p = 0.02).",
+            "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Methods, Study Setting",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Methods, Study Design and Study Participants",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "effect_size": {
+            "excerpt": "Table 3 Complications During ICU Stay After Matching Outcomes Protein on Day Three of Feeding Initiation P-value Adjusted Odds Ratio (95% CI) P-value $ ≤0.8 mg/kg/day ˃0.8 mg/kg/day Acute kidney injury post day#3 of nutrition initiation, n (%)β 26/105 (19.9) 9/62 (12.7) 0.19^^ 0.59 (0.26,1.33) 0.20 New onset A fib., n (%)∆ 22 (11.5) 22 (22.9) 0.01^^ 2.33 (1.18,4.62) 0.02 Liver injury, n (%)∆ 23 (12.0) 9 (9.4) 0.51^^ 0.82 (0.35,1.91) 0.65 Refeeding syndrome risk at day#7, n (%)∆ 89 (59.7) 51 (68.9) 0.18^^ 1.41 (0.764,2.583) 0.27 Aspiration at day#7, n (%)∆ 1 (0.7) 0 (0.0) 0.47** NC NC Bowel movement at day#7, n (%)∆ 103 (68.7) 52 (68.4) 0.97^^ 1.06 (0.57,1.96) 0.86 Hazard Ratio (95% CI) P-value $* 30-day mortality, n (%)∆ 77 (49.0) 45 (59.2) 0.15^^ 1.33 (0.91, 1.96) 0.14 In-hospital mortality, n (%)∆ 90 (55.6) 53 (64.6) 0.17^^ 1.21 (0.85, 1.72) 0.29 Beta coefficient (Estimates) (95% CI) P-value $** MV duration (Days), Mean (SD)∆ 18.4 (13.91) 20.5 (32.16) 0.32^ 0.16 (−0.04,0.37) 0.12 ICU Length of Stay (Days), Median (Q1,Q3)∆ 17.0 (11.00, 28.00) 15.0 (8.50, 23.00) 0.07^ −0.06 (−0.23,0.11) 0.31 Hospital Length of Stay (Days), Median (Q1,Q3)∆ 25.0 (15.00, 36.50) 21.5 (14.00, 35.00) 0.45^ −0.04 (−0.23,0.16) 0.73 Notes : β Denominator of the percentage is non-AKI within 24 hours of ICU admission.",
+            "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Data Collection",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "This finding was also supported by the regression analysis, which showed an odds ratio of 2.33 (95% CI: 1.18 to 4.62; p = 0.02).",
+            "location": "AKI and Other Complications During ICU Stay, paragraph 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "sample_size": {
+            "excerpt": "Table 2 Clinical Outcomes of Critically Ill Patients with COVID-19 After Matching Variable (s) Before Matching After Matching Overall (N=466) ≤0.8 g/kg/day (N=353) ˃0.8 g/kg/day (N=113) P-value Overall (N=288) ≤0.8 g/kg/day (N=192) ˃0.8 g/kg/day (N=96) P-value Total calorie at day 1 (kcal/kg/day), Mean (SD) 6.7 (4.86) 5.8 (3.90) 9.5 (6.29) <0.0001* 7.4 (5.08) 6.5 (4.27) 9.0 (6.08) 0.0016^ Protein at day 1 of starting nutrition (g), Median (Q1,Q3) 19.4 (11.70, 28.40) 17.9 (10.00, 26.00) 24.5 (13.60, 37.50) 0.0001^ 20.0 (11.70, 29.60) 18.6 (10.50, 26.80) 22.6 (13.37, 34.60) 0.0094^ Carbohydrates at day 1 of starting nutrition (g), Median (Q1,Q3) 40.8 (22.82, 63.00) 39.1 (22.80, 56.20) 49.9 (27.70, 73.65) 0.0002^ 41.6 (23.60, 64.60) 38.9 (22.82, 61.00) 48.0 (26.08, 68.40) 0.0399^ Lipids at day 1 of starting nutrition (g), Median (Q1,Q3) 23.9 (13.10, 34.33) 22.3 (12.10, 31.90) 29.2 (16.50, 43.66) 0.0003^ 25.0 (14.60, 36.80) 22.9 (12.50, 34.88) 28.9 (15.90, 39.24) 0.0497^ Total calorie at day 3 (kcal/kg/day), Mean (SD) 14.1 (6.75) 11.5 (5.13) 22.2 (4.36) <0.0001* 15.8 (7.04) 12.4 (5.54) 22.5 (4.34) <0.0001* Protein at day 3 of starting nutrition (g/day), Median (Q1,Q3) 46.9 (30.10, 62.90) 39.7 (26.30, 55.00) 66.1 (60.19, 72.20) <0.0001* 50.3 (32.15, 63.85) 37.6 (25.50, 52.98) 67.3 (60.20, 72.45) <0.0001* Lipids at day 3 of starting nutrition (g/day), Median (Q1,Q3) 54.8 (36.00, 78.00) 49.1 (33.80, 69.00) 80.0 (66.85, 91.28) <0.0001* 59.8 (37.60, 79.80) 49.2 (31.44, 71.60) 81.8 (69.00, 91.56) <0.0001* Carbohydrates at day 3 of starting nutrition (g/day), Median (Q1,Q3) 99.8 (59.28, 131.20) 83.8 (52.95, 119.60) 130.4 (113.40, 144.70) <0.0001* 104.8 (65.20, 136.90) 82.5 (51.30, 117.00) 132.1 (111.60, 145.15) <0.0001* Notes : * t -test/^ Wilcoxon rank sum test is used to calculate the P-value.",
+            "location": "Results, first paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          },
+          "timing": {
+            "excerpt": "",
+            "location": "Methods, Study Outcomes; Methods, Study Participants",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853109/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.02,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.02",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adult critically ill patients with confirmed COVID-19 admitted to ICUs and receiving enteral nutrition",
+        "reported_effect_type": "OR",
+        "timing": "New-onset atrial fibrillation during the ICU stay after day 3 of enteral-nutrition initiation",
+        "total_n": 288,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "1927616b2ffaf716b94e00e020f6ddbe4676366b53d2aa79d0a2b567e36d4057",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "9a762cceca02af6249c9cddb15662256bdd3effcb2bf028f3729cc08fa0d2993"
+      },
+      "Screening Record ID": "40008079|Dietary protein intake|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Dietary protein intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "76621838e51d90a9bbe5137dae76b9a18a0915356e65bb625f6337eb513b8c49",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Dietary protein intake",
+  "cancer": "Atrial fibrillation",
+  "disease": "Atrial fibrillation",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 1,
+    "canonical_track": "combined",
+    "pooling_records": 1
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "28072ed1345cadc2ebd54ef10c8c77480bcf3a3b32eb936297179352d5c67220",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

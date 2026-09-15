@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T12:05:21.661689-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "34250048|Western pattern diet|Aortic stenosis",
+    "34252115|Chondroitin|Myocardial infarction",
+    "34252115|Glucosamine|Myocardial infarction",
+    "34253137|Docosahexaenoic acid|Cardiovascular disease",
+    "34253137|Eicosapentaenoic acid|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 34252115|Chondroitin|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "34250048|Western pattern diet|Aortic stenosis",
+      "pmid": "34250048",
+      "pmcid": "PMC8263922",
+      "published_date": "2021",
+      "title": "Effects of Altering Mitochondrial Antioxidant Capacity on Molecular and Phenotypic Drivers of Fibrocalcific Aortic Valve Stenosis.",
+      "authors": [
+        "Roos CM",
+        "Zhang B",
+        "Hagler MA",
+        "Verzosa GC",
+        "Huang R",
+        "Oehler EA",
+        "Arghami A",
+        "Miller JD"
+      ],
+      "journal": "Frontiers in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34250048/",
+      "exposure": "Western pattern diet",
+      "cancer": "Aortic stenosis",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This is an experimental mouse study of Western diet feeding and valve disease drivers, not a human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34252115|Chondroitin|Myocardial infarction",
+      "pmid": "34252115",
+      "pmcid": "PMC8274913",
+      "published_date": "2021",
+      "title": "Risk of acute myocardial infarction among new users of chondroitin sulfate: A nested case-control study.",
+      "authors": [
+        "Mazzucchelli R",
+        "Rodríguez-Martín S",
+        "García-Vadillo A",
+        "Gil M",
+        "Rodríguez-Miguel A",
+        "Barreira-Hernández D",
+        "García-Lledó A",
+        "de Abajo FJ"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+      "exposure": "Chondroitin",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study in humans reporting incident acute myocardial infarction risk with current chondroitin sulfate use, with adjusted odds ratio and confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.57,
+        "effect_type": "OR",
+        "ci_lower": 0.46,
+        "ci_upper": 0.72,
+        "p_value": 8.735312932674717e-07,
+        "ci_confidence_level": 95,
+        "total_n": 140990,
+        "cases": 23585,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": "2002-2015 study period",
+        "continent": "Europe",
+        "country": "Spain",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Primary care cohort of patients aged 40 to 99 years",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 23,585 incident cases of AMI and 117,405 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results; total_n derived from reported group counts 23585 + 117405 = 140990"
+          },
+          "cases": {
+            "excerpt": "A total of 23,585 incident cases of AMI and 117,405 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Of them, 89 cases (0.38%) and 757 controls (0.64%) were current users of CS at index date, yielding an AOR of 0.57 (95%CI: 0.46-0.72). The reduced risk among current users was observed in both short-term (<365 days, AOR = 0.58; 95%CI: 0.45-0.75) and long-term users (>364 days AOR = 0.56; 95%CI:0.36-0.87), in both sexes (men, AOR = 0.52; 95%CI:0.38-0.70; women, AOR = 0.65; 95%CI:0.46-0.91), in individuals over or under 70 years of age (AOR = 0.54; 95%CI:0.38-0.77, and AOR = 0.61; 95%CI:0.45-0.82, respectively) and in individuals at intermediate (AOR = 0.65; 95%CI:0.48-0.91) and high cardiovascular risk (AOR = 0.48; 95%CI:0.27-0.83), but not in those at low risk (AOR = 1.11; 95%CI:0.48-2.56).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Of them, 89 cases (0.38%) and 757 controls (0.64%) were current users of CS at index date, yielding an AOR of 0.57 (95%CI: 0.46-0.72).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "89 cases (0.38%) and 757 controls (0.64%) were current users of CS at index date",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Case-control study nested in a primary cohort of patients aged 40 to 99 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "using the database BIFAP during the 2002-2015 study period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "in both sexes (men, AOR = 0.52; 95%CI:0.38-0.70; women, AOR = 0.65; 95%CI:0.46-0.91)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Only new users of CS or glucosamine were considered.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11429412123409466,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "34252115|Glucosamine|Myocardial infarction",
+      "pmid": "34252115",
+      "pmcid": "PMC8274913",
+      "published_date": "2021",
+      "title": "Risk of acute myocardial infarction among new users of chondroitin sulfate: A nested case-control study.",
+      "authors": [
+        "Mazzucchelli R",
+        "Rodríguez-Martín S",
+        "García-Vadillo A",
+        "Gil M",
+        "Rodríguez-Miguel A",
+        "Barreira-Hernández D",
+        "García-Lledó A",
+        "de Abajo FJ"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+      "exposure": "Glucosamine",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same nested case-control study reports a glucosamine-specific adjusted odds ratio for incident acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.86,
+        "effect_type": "OR",
+        "ci_lower": 0.66,
+        "ci_upper": 1.08,
+        "p_value": 0.22994770041509746,
+        "ci_confidence_level": 95,
+        "total_n": 140990,
+        "cases": 23585,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": "2002-2015 study period",
+        "continent": "Europe",
+        "country": "Spain",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Primary care cohort of patients aged 40 to 99 years",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 23,585 incident cases of AMI and 117,405 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results; total_n derived from reported group counts 23585 + 117405 = 140990"
+          },
+          "cases": {
+            "excerpt": "A total of 23,585 incident cases of AMI and 117,405 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "In contrast, the current use of glucosamine was not associated with either increased or decreased risk of AMI (AOR = 0.86; 95%CI:0.66-1.08).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In contrast, the current use of glucosamine was not associated with either increased or decreased risk of AMI (AOR = 0.86; 95%CI:0.66-1.08).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the current use of glucosamine was not associated with either increased or decreased risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Case-control study nested in a primary cohort of patients aged 40 to 99 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "using the database BIFAP during the 2002-2015 study period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Only new users of CS or glucosamine were considered.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34252115/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12563406495792423,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "34253137|Docosahexaenoic acid|Cardiovascular disease",
+      "pmid": "34253137",
+      "pmcid": "",
+      "published_date": "2022-01-01",
+      "title": "Icosapent ethyl: safely reducing cardiovascular risk in adults with elevated triglycerides.",
+      "authors": [
+        "Pareek M",
+        "Mason RP",
+        "Bhatt DL"
+      ],
+      "journal": "Expert opinion on drug safety",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34253137/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of triglyceride-lowering therapy and guidelines, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34253137|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "34253137",
+      "pmcid": "",
+      "published_date": "2022-01-01",
+      "title": "Icosapent ethyl: safely reducing cardiovascular risk in adults with elevated triglycerides.",
+      "authors": [
+        "Pareek M",
+        "Mason RP",
+        "Bhatt DL"
+      ],
+      "journal": "Expert opinion on drug safety",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34253137/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarizing prior trials and guidelines rather than original human data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

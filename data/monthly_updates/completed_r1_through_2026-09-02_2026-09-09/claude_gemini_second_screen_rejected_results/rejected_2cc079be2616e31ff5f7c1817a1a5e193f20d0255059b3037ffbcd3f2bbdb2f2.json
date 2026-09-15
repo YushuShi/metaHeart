@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T07:37:09.536771-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "28207514|L-arginine|Myocardial infarction",
+    "28208842|Protease|Coronary heart disease",
+    "28210468|Vitamin D|Atrial fibrillation",
+    "28210913|Western pattern diet|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 28210468|Vitamin D|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "28207514|L-arginine|Myocardial infarction",
+      "pmid": "28207514",
+      "pmcid": "PMC5319503",
+      "published_date": "2017-02-01",
+      "title": "Arginine methylation dysfunction increased risk of acute coronary syndrome in coronary artery disease population: A case-control study.",
+      "authors": [
+        "Zhang S",
+        "Zhang S",
+        "Wang H",
+        "Wu W",
+        "Ye Y"
+      ],
+      "journal": "Medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28207514/",
+      "exposure": "L-arginine",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The endpoint is acute coronary syndrome events within a coronary artery disease population, with no separable incident myocardial infarction result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28208842|Protease|Coronary heart disease",
+      "pmid": "28208842",
+      "pmcid": "PMC5296415",
+      "published_date": "2016-12-01",
+      "title": "Assessment of Serum VASPIN Levels among Type 2 Diabetes Mellitus Patients with or without Acute Coronary Syndrome.",
+      "authors": [
+        "Sathyaseelan AJ",
+        "Adole PS",
+        "Wyawahare M",
+        "Saya RP"
+      ],
+      "journal": "Journal of clinical and diagnostic research : JCDR",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28208842/",
+      "exposure": "Protease",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The measured exposure is the adipokine VASPIN, a serine protease inhibitor biomarker, not the requested protease exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28210468|Vitamin D|Atrial fibrillation",
+      "pmid": "28210468",
+      "pmcid": "PMC5304095",
+      "published_date": "2016",
+      "title": "Effect of vitamin D deficiency on the development of postoperative atrial fibrillation in coronary artery bypass patients.",
+      "authors": [
+        "Gode S",
+        "Aksu T",
+        "Demirel A",
+        "Sunbul M",
+        "Gul M",
+        "Bakır I",
+        "Yeniterzi M"
+      ],
+      "journal": "Journal of cardiovascular and thoracic research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+      "exposure": "Vitamin D",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective case-control study comparing serum vitamin D levels between patients who newly developed postoperative atrial fibrillation and those who did not.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.007,
+        "ci_confidence_level": null,
+        "total_n": 90,
+        "cases": 15,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients undergoing elective, isolated coronary artery bypass graft surgery",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 15 patients (16.6%) who developed POAF during the first five days after surgery made up the POAF group. Seventy-five patients that had a sinus rhythm in the same period were the non-POAF group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Results/Methods; total_n derived from reported group counts 15 + 75 = 90"
+          },
+          "cases": {
+            "excerpt": "<i><b>Methods:</b></i> In this prospective case control study, patients undergoing elective, isolated CABG were considered. A total of 15 patients (16.6%) who developed POAF during the first five days after surgery made up the POAF group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "The POAF group had a lower vitamin D level than the non-POAF group (9.0 ± 5.0 and 15.0 ± 8.4 ng/mL, respectively; <i>P</i>=0.007).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "Incidence of POAF was significantly higher in patients with vitamin D deficiency or insufficiency than the patients with vitamin D level in normal range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Conclusion"
+          },
+          "design": {
+            "excerpt": "In this prospective case control study, patients undergoing elective, isolated CABG were considered.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "In this prospective case control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The POAF group had a lower vitamin D level than the non-POAF group (9.0 ± 5.0 and 15.0 ± 8.4 ng/mL",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28210468/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "0.007",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "No",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "28210913|Western pattern diet|Cardiovascular disease",
+      "pmid": "28210913",
+      "pmcid": "",
+      "published_date": "2017-09-01",
+      "title": "Dietary and commercialized fructose: Sweet or sour?",
+      "authors": [
+        "Yerlikaya A",
+        "Dagel T",
+        "King C",
+        "Kuwabara M",
+        "Lanaspa MA",
+        "Andres-Hernando A",
+        "Covic A",
+        "Manitius J",
+        "Sag AA",
+        "Kanbay M"
+      ],
+      "journal": "International urology and nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28210913/",
+      "exposure": "Western pattern diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of fructose hypotheses and mechanisms, not an original study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

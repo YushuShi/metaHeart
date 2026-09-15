@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:23:17.132657-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "11983840|Legumes|Coronary heart disease",
+    "11984901|Vitamin K|Hemorrhagic stroke",
+    "12006733|Folic acid|Cardiovascular disease",
+    "12006733|Folic acid|Stroke",
+    "12006773|Omega-3 fatty acids|Hemorrhagic stroke",
+    "12006773|Omega-3 fatty acids|Ischemic stroke",
+    "12006773|Omega-3 fatty acids|Stroke",
+    "12006774|Alcohol|Hemorrhagic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12006773|Omega-3 fatty acids|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "11983840|Legumes|Coronary heart disease",
+      "pmid": "11983840",
+      "pmcid": "",
+      "published_date": "2002-05-01",
+      "title": "The scientific evidence for a beneficial health relationship between walnuts and coronary heart disease.",
+      "authors": [
+        "Feldman EB"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11983840/",
+      "exposure": "Legumes",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This evidence review does not report an original legume-specific coronary heart disease incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11984901|Vitamin K|Hemorrhagic stroke",
+      "pmid": "11984901",
+      "pmcid": "",
+      "published_date": "2000",
+      "title": "Vitamin K: a flaw in the blueprint?",
+      "authors": [
+        "Wickham S"
+      ],
+      "journal": "Midwifery today with international midwife",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11984901/",
+      "exposure": "Vitamin K",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This publication provides no abstract indicating an original comparative human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12006733|Folic acid|Cardiovascular disease",
+      "pmid": "12006733",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Serum folate levels and subsequent adverse cerebrovascular outcomes in elderly persons.",
+      "authors": [
+        "Maxwell CJ",
+        "Hogan DB",
+        "Ebly EM"
+      ],
+      "journal": "Dementia and geriatric cognitive disorders",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12006733/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported outcome is an adverse cerebrovascular composite rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12006733|Folic acid|Stroke",
+      "pmid": "12006733",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Serum folate levels and subsequent adverse cerebrovascular outcomes in elderly persons.",
+      "authors": [
+        "Maxwell CJ",
+        "Hogan DB",
+        "Ebly EM"
+      ],
+      "journal": "Dementia and geriatric cognitive disorders",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12006733/",
+      "exposure": "Folic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Stroke incidence is not separable from the composite of vascular dementia, cognitive impairment, and fatal stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12006773|Omega-3 fatty acids|Hemorrhagic stroke",
+      "pmid": "12006773",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Fish consumption and stroke: a community case-control study in Asturias, Spain.",
+      "authors": [
+        "Caicoya M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No omega-3 estimate is reported specifically for incident hemorrhagic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12006773|Omega-3 fatty acids|Ischemic stroke",
+      "pmid": "12006773",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Fish consumption and stroke: a community case-control study in Asturias, Spain.",
+      "authors": [
+        "Caicoya M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports a dietary omega-3 estimate for incident cerebral infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.89,
+        "effect_type": "OR",
+        "ci_lower": 0.95,
+        "ci_upper": 3.75,
+        "p_value": 0.06916081118589798,
+        "ci_confidence_level": 95,
+        "total_n": 913,
+        "cases": null,
+        "comparison_type": "highest versus lower quintile of omega-3 fatty acid consumption",
+        "design": "population-based case-control study",
+        "timing": "September 1990 to December 1991",
+        "continent": null,
+        "country": "Spain",
+        "location": "Asturias, Spain",
+        "ethnicity": "NA",
+        "population": "People aged 40 to 85 from the study base population",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study comprised 440 incident cases of stroke and 473 controls between the ages of 40 and 85.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract; total_n derived from reported group counts 440 + 473 = 913"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day) were at borderline higher risk of stroke, with an OR of 1.76 (95% CI: 0.95-3.26), and also of cerebral infarction (OR: 1.89, 95% CI: 0.95-3.75), as compared to those in the lower quintile of n-3 fatty acids consumption (115 mg/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day) were at borderline higher risk of stroke, with an OR of 1.76 (95% CI: 0.95-3.26), and also of cerebral infarction (OR: 1.89, 95% CI: 0.95-3.75), as compared to those in the lower quintile of n-3 fatty acids consumption (115 mg/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day) were at borderline higher risk of stroke, with an OR of 1.76 (95% CI: 0.95-3.26), and also of cerebral infarction (OR: 1.89, 95% CI: 0.95-3.75), as compared to those in the lower quintile of n-3 fatty acids consumption (115 mg/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A population-based case-control study was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "lasting from September 1990 to December 1991",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Fish consumption and stroke: a community case-control study in Asturias, Spain.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3502740726871277,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12006773|Omega-3 fatty acids|Stroke",
+      "pmid": "12006773",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Fish consumption and stroke: a community case-control study in Asturias, Spain.",
+      "authors": [
+        "Caicoya M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports a dietary omega-3 estimate for incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.76,
+        "effect_type": "OR",
+        "ci_lower": 0.95,
+        "ci_upper": 3.26,
+        "p_value": 0.0723032326700825,
+        "ci_confidence_level": 95,
+        "total_n": 913,
+        "cases": 440,
+        "comparison_type": "highest versus lower quintile of omega-3 fatty acid consumption",
+        "design": "population-based case-control study",
+        "timing": "September 1990 to December 1991",
+        "continent": null,
+        "country": "Spain",
+        "location": "Asturias, Spain",
+        "ethnicity": "NA",
+        "population": "People aged 40 to 85 from the study base population",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study comprised 440 incident cases of stroke and 473 controls between the ages of 40 and 85.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract; total_n derived from reported group counts 440 + 473 = 913"
+          },
+          "cases": {
+            "excerpt": "The study comprised 440 incident cases of stroke and 473 controls between the ages of 40 and 85.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day) were at borderline higher risk of stroke, with an OR of 1.76 (95% CI: 0.95-3.26), and also of cerebral infarction (OR: 1.89, 95% CI: 0.95-3.75), as compared to those in the lower quintile of n-3 fatty acids consumption (115 mg/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day) were at borderline higher risk of stroke, with an OR of 1.76 (95% CI: 0.95-3.26), and also of cerebral infarction (OR: 1.89, 95% CI: 0.95-3.75), as compared to those in the lower quintile of n-3 fatty acids consumption (115 mg/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day) were at borderline higher risk of stroke, with an OR of 1.76 (95% CI: 0.95-3.26), and also of cerebral infarction (OR: 1.89, 95% CI: 0.95-3.75), as compared to those in the lower quintile of n-3 fatty acids consumption (115 mg/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A population-based case-control study was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "lasting from September 1990 to December 1991",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Fish consumption and stroke: a community case-control study in Asturias, Spain.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Those in the highest quintile of n-3 fatty acid consumption (660 mg/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006773/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.314551823271263,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12006774|Alcohol|Hemorrhagic stroke",
+      "pmid": "12006774",
+      "pmcid": "",
+      "published_date": "2002",
+      "title": "Alcohol drinking and risk of hemorrhagic stroke.",
+      "authors": [
+        "Klatsky AL",
+        "Armstrong MA",
+        "Friedman GD",
+        "Sidney S"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study reports hemorrhagic stroke incidence according to alcohol consumption.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.9,
+        "effect_type": "RR",
+        "ci_lower": 1,
+        "ci_upper": 3.5,
+        "p_value": 0.044603188460037836,
+        "ci_confidence_level": 95,
+        "total_n": 128934,
+        "cases": 431,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "Alcohol use assessed at examinations in 1978-1984",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Members of a prepaid health plan",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In view of conflicting prior reports, we prospectively studied associations between alcohol consumption and subsequent hospitalization for hemorrhagic stroke (HS) in 431 persons. Alcohol use was determined at examinations in 1978-1984 among 128,934 members of a prepaid health plan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "In view of conflicting prior reports, we prospectively studied associations between alcohol consumption and subsequent hospitalization for hemorrhagic stroke (HS) in 431 persons.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Cox proportional hazards models, with 6 covariates, yielded the following multivariate relative risks (95% CI's) for HS: lifelong abstainers (ref) = 1.0, exdrinkers = 0.9 (0.5-1.5), persons drinking <1/month = 1.1 (0.8-1.4), >1/month; <1 drink/day = 0.7 (0.5-0.9), 1-2/day = 0.8 (0.6-1.1), 3-5/day = 1.0 (0.6-1.5), 6+/day = 1.9 (1.0-3.5). Relationships to alcohol were similar for subarachnoid (31% of HS) or intracerebral hemorrhage (69% of HS) and in men or women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Cox proportional hazards models, with 6 covariates, yielded the following multivariate relative risks (95% CI's) for HS: lifelong abstainers (ref) = 1.0, exdrinkers = 0.9 (0.5-1.5), persons drinking <1/month = 1.1 (0.8-1.4), >1/month; <1 drink/day = 0.7 (0.5-0.9), 1-2/day = 0.8 (0.6-1.1), 3-5/day = 1.0 (0.6-1.5), 6+/day = 1.9 (1.0-3.5).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "lifelong abstainers (ref) = 1.0, exdrinkers = 0.9 (0.5-1.5), persons drinking <1/month = 1.1 (0.8-1.4), >1/month; <1 drink/day = 0.7 (0.5-0.9), 1-2/day = 0.8 (0.6-1.1), 3-5/day = 1.0 (0.6-1.5), 6+/day = 1.9 (1.0-3.5).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "we prospectively studied associations between alcohol consumption and subsequent hospitalization for hemorrhagic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "Alcohol use was determined at examinations in 1978-1984",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Relationships to alcohol were similar for subarachnoid (31% of HS) or intracerebral hemorrhage (69% of HS) and in men or women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol use was determined at examinations in 1978-1984",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12006774/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.31958826243160665,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

@@ -1,0 +1,917 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.83,
+    "ci_low": 0.76,
+    "ci_upp": 0.92,
+    "pi_low": 0.34,
+    "pi_upp": 2.03,
+    "interpretation": "Statistically significant (decreased risk/odds)",
+    "i2": 29.74,
+    "tau2": 0.0,
+    "eggers_p": 0.8643372437328412,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Venø SK et al. (2019) [PMID: 30602356]",
+        "pooled_es": 0.8611204689119298,
+        "ci_low": 0.7744894908668382,
+        "ci_upp": 0.9574416060173458,
+        "is_significant": true
+      },
+      {
+        "omitted": "O'Keefe JH et al. (2024) [PMID: 38134264]",
+        "pooled_es": 0.8409463292231638,
+        "ci_low": 0.6784604651367357,
+        "ci_upp": 1.0423462603548872,
+        "is_significant": false
+      },
+      {
+        "omitted": "Saber H et al. (2017) [PMID: 28830976]",
+        "pooled_es": 0.8151003574589228,
+        "ci_low": 0.7521602294479993,
+        "ci_upp": 0.8833072618280416,
+        "is_significant": true
+      }
+    ],
+    "baseline_risk": 0.183,
+    "baseline_risk_percent": 18.3,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an overall effect size of 0.83 (95% CI: 0.76–0.92), suggesting that eicosapentaenoic acid is associated with a lower risk of ischemic stroke. These findings were supported by moderate between-study heterogeneity (I² = 29.74%), suggesting some variability in the results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Venø SK et al. (2019) [PMID: 30602356]</th>\n      <td>-0.2756</td>\n      <td>0.0828</td>\n      <td>-0.4379</td>\n      <td>-0.1133</td>\n      <td>1879.0</td>\n      <td>57053.0</td>\n    </tr>\n    <tr>\n      <th>O'Keefe JH et al. (2024) [PMID: 38134264]</th>\n      <td>-0.1808</td>\n      <td>0.0485</td>\n      <td>-0.2759</td>\n      <td>-0.0858</td>\n      <td>8220.0</td>\n      <td>183291.0</td>\n    </tr>\n    <tr>\n      <th>Saber H et al. (2017) [PMID: 28830976]</th>\n      <td>-0.0560</td>\n      <td>0.1006</td>\n      <td>-0.2531</td>\n      <td>0.1411</td>\n      <td>953.0</td>\n      <td>4549.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/eicosapentaenoic_acid/forest_ischemic_stroke_incidence_primary.png?t=4686",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/eicosapentaenoic_acid/funnel_ischemic_stroke_incidence_primary.png?t=3855",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/eicosapentaenoic_acid/baujat_ischemic_stroke_incidence_primary.png?t=8130",
+  "studies": [
+    {
+      "Effect ID": "combined:94dce1bb5684bbd48ae8cf10",
+      "Direct Exposure": "Eicosapentaenoic acid",
+      "Displayed Exposure": "Eicosapentaenoic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Saber H et al. (2017) [PMID: 28830976]",
+      "PMID": "28830976",
+      "PMCID": "PMC5769157",
+      "Effect Size": 0.94,
+      "Lower CI": 0.77,
+      "Upper CI": 1.19,
+      "P Value": 0.68,
+      "Population": "US adults from three prospective cohorts",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Omega-3 Fatty Acids and Incident Ischemic Stroke and Its Atherothrombotic and Cardioembolic Subtypes in 3 US Cohorts.",
+      "Authors": "Saber H, Yakoob MY, Shi P, Longstreth WT, Lemaitre RN, Siscovick D, Rexrode KM, Willett WC, Mozaffarian D",
+      "Journal": "Stroke",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28830976/",
+      "Effect Type": "HR",
+      "SE": 0.1110525689991191,
+      "Sample Size": 4549,
+      "Cases": 953,
+      "Estimated Cases": null,
+      "Design": "prospective cohort and nested case-control study pooled across three US cohorts",
+      "Timing": "baseline biomarker measurement with prospective follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest versus lowest quartile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "We measured circulating phospholipid fatty-acids at baseline in 3 separate US cohorts: The Cardiovascular Health Study (CHS), Nurses' Health Study (NHS), and Health Professionals Follow-Up Study (HPFS).",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "A total of 953 incident ischemic strokes were identified (408 atherothrombotic, 256 cardioembolic, and 289 undetermined subtypes) during median follow-up of 11.2 years (CHS) and 8.3 years (pooled, NHS and HPFS).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+        },
+        "comparison": {
+          "excerpt": "highest versus lowest quartiles",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+        },
+        "confidence_interval": {
+          "excerpt": "After multivariable adjustment, lower risk of total ischemic stroke was seen with higher DPA (highest versus lowest quartiles; pooled hazard ratio [HR], 0.74; 95% confidence interval [CI], 0.58-0.92) and DHA (HR, 0.80; 95% CI, 0.64-1.00) but not eicosapentaenoic acid (HR, 0.94; 95% CI, 0.77-1.19).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We aimed to investigate prospectively the relationship of circulating eicosapentaenoic acid, docosapentaenoic acid (DPA), and docosahexaenoic acid (DHA) with risk of total ischemic, atherothrombotic, and cardioembolic stroke.",
+          "location": "Abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+        },
+        "effect_size": {
+          "excerpt": "After multivariable adjustment, lower risk of total ischemic stroke was seen with higher DPA (highest versus lowest quartiles; pooled hazard ratio [HR], 0.74; 95% confidence interval [CI], 0.58-0.92) and DHA (HR, 0.80; 95% CI, 0.64-1.00) but not eicosapentaenoic acid (HR, 0.94; 95% CI, 0.77-1.19).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "We measured circulating phospholipid fatty-acids at baseline in 3 separate US cohorts: The Cardiovascular Health Study (CHS), Nurses' Health Study (NHS), and Health Professionals Follow-Up Study (HPFS).",
+          "location": "Abstract, Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5769157/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "",
+          "location": "Methods, Population and design, paragraphs 2-3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5769157/"
+        },
+        "timing": {
+          "excerpt": "during median follow-up of 11.2 years (CHS) and 8.3 years (pooled, NHS and HPFS)",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28830976/",
+      "extraction_supporting_text": {
+        "sample_size": "",
+        "cases": "A total of 953 incident ischemic strokes were identified (408 atherothrombotic, 256 cardioembolic, and 289 undetermined subtypes) during median follow-up of 11.2 years (CHS) and 8.3 years (pooled, NHS and HPFS).",
+        "effect_size": "After multivariable adjustment, lower risk of total ischemic stroke was seen with higher DPA (highest versus lowest quartiles; pooled hazard ratio [HR], 0.74; 95% confidence interval [CI], 0.58-0.92) and DHA (HR, 0.80; 95% CI, 0.64-1.00) but not eicosapentaenoic acid (HR, 0.94; 95% CI, 0.77-1.19).",
+        "effect_direction": "highest versus lowest quartiles",
+        "p_value": "0.68",
+        "confidence_interval": "After multivariable adjustment, lower risk of total ischemic stroke was seen with higher DPA (highest versus lowest quartiles; pooled hazard ratio [HR], 0.74; 95% confidence interval [CI], 0.58-0.92) and DHA (HR, 0.80; 95% CI, 0.64-1.00) but not eicosapentaenoic acid (HR, 0.94; 95% CI, 0.77-1.19).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "highest versus lowest quartiles",
+        "design": "We aimed to investigate prospectively the relationship of circulating eicosapentaenoic acid, docosapentaenoic acid (DPA), and docosahexaenoic acid (DHA) with risk of total ischemic, atherothrombotic, and cardioembolic stroke.",
+        "timing": "during median follow-up of 11.2 years (CHS) and 8.3 years (pooled, NHS and HPFS)",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28830976|Eicosapentaenoic acid|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 953,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.77,
+        "ci_scale": "ratio",
+        "ci_upper": 1.19,
+        "comparison_type": "highest versus lowest quartile",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort and nested case-control study pooled across three US cohorts",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.94,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "A total of 953 incident ischemic strokes were identified (408 atherothrombotic, 256 cardioembolic, and 289 undetermined subtypes) during median follow-up of 11.2 years (CHS) and 8.3 years (pooled, NHS and HPFS).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+          },
+          "comparison": {
+            "excerpt": "highest versus lowest quartiles",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+          },
+          "confidence_interval": {
+            "excerpt": "After multivariable adjustment, lower risk of total ischemic stroke was seen with higher DPA (highest versus lowest quartiles; pooled hazard ratio [HR], 0.74; 95% confidence interval [CI], 0.58-0.92) and DHA (HR, 0.80; 95% CI, 0.64-1.00) but not eicosapentaenoic acid (HR, 0.94; 95% CI, 0.77-1.19).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We aimed to investigate prospectively the relationship of circulating eicosapentaenoic acid, docosapentaenoic acid (DPA), and docosahexaenoic acid (DHA) with risk of total ischemic, atherothrombotic, and cardioembolic stroke.",
+            "location": "Abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+          },
+          "effect_size": {
+            "excerpt": "After multivariable adjustment, lower risk of total ischemic stroke was seen with higher DPA (highest versus lowest quartiles; pooled hazard ratio [HR], 0.74; 95% confidence interval [CI], 0.58-0.92) and DHA (HR, 0.80; 95% CI, 0.64-1.00) but not eicosapentaenoic acid (HR, 0.94; 95% CI, 0.77-1.19).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "We measured circulating phospholipid fatty-acids at baseline in 3 separate US cohorts: The Cardiovascular Health Study (CHS), Nurses' Health Study (NHS), and Health Professionals Follow-Up Study (HPFS).",
+            "location": "Abstract, Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5769157/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "",
+            "location": "Methods, Population and design, paragraphs 2-3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5769157/"
+          },
+          "timing": {
+            "excerpt": "during median follow-up of 11.2 years (CHS) and 8.3 years (pooled, NHS and HPFS)",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28830976/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.68,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_relation": null,
+        "p_value_reported_as": "0.68",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "US adults from three prospective cohorts",
+        "reported_effect_type": "HR",
+        "standard_error": 0.11105256899911914,
+        "timing": "baseline biomarker measurement with prospective follow-up",
+        "total_n": 4549,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "17f653b1dc97ed4406de650afdd25955087438a86822e2ed2b6117c439071a6a",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "8b882f573be6a2e2869dc585e98cc80c08635a3a703daf20f7b676c45913e371"
+      },
+      "Screening Record ID": "28830976|Eicosapentaenoic acid|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eicosapentaenoic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "4b88588e4a958359a72da93c0b25fc05d0d6192528bd84441ad91dfd7df0da77",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:feb1821883d5f90c6d92ca56",
+      "Direct Exposure": "Eicosapentaenoic acid",
+      "Displayed Exposure": "Eicosapentaenoic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Venø SK et al. (2019) [PMID: 30602356]",
+      "PMID": "30602356",
+      "PMCID": "",
+      "Effect Size": 0.74,
+      "Lower CI": 0.62,
+      "Upper CI": 0.88,
+      "P Value": 0.0007506847315178737,
+      "Population": "participants aged 50 to 65 years in the Diet, Cancer and Health cohort",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Marine n-3 Polyunsaturated Fatty Acids and the Risk of Ischemic Stroke.",
+      "Authors": "Venø SK, Bork CS, Jakobsen MU, Lundbye-Christensen S, McLennan PL, Bach FW, Overvad K, Schmidt EB",
+      "Journal": "Stroke",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/30602356/",
+      "Effect Type": "HR",
+      "SE": 0.0893389960722409,
+      "Sample Size": 57053,
+      "Cases": 1879,
+      "Estimated Cases": null,
+      "Design": "prospective cohort with case-cohort biomarker analysis",
+      "Timing": "13.5 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography. Results- During 13.5 years of follow-up 1879 participants developed an ischemic stroke.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "comparison": {
+          "excerpt": "when comparing the highest with the lowest quartile",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "confidence_interval": {
+          "excerpt": "Adipose tissue content of EPA was inversely associated with total ischemic stroke (hazard ratio [HR], 0.74; 95% CI, 0.62-0.88) when comparing the highest with the lowest quartile.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "effect_size": {
+          "excerpt": "Adipose tissue content of EPA was inversely associated with total ischemic stroke (hazard ratio [HR], 0.74; 95% CI, 0.62-0.88) when comparing the highest with the lowest quartile.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Methods- The Diet, Cancer and Health cohort consisted of 57 053 participants aged 50 to 65 years at enrolment.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        },
+        "timing": {
+          "excerpt": "During 13.5 years of follow-up 1879 participants developed an ischemic stroke.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/30602356/",
+      "extraction_supporting_text": {
+        "sample_size": "Methods- The Diet, Cancer and Health cohort consisted of 57 053 participants aged 50 to 65 years at enrolment.",
+        "cases": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography. Results- During 13.5 years of follow-up 1879 participants developed an ischemic stroke.",
+        "effect_size": "Adipose tissue content of EPA was inversely associated with total ischemic stroke (hazard ratio [HR], 0.74; 95% CI, 0.62-0.88) when comparing the highest with the lowest quartile.",
+        "effect_direction": "when comparing the highest with the lowest quartile",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Adipose tissue content of EPA was inversely associated with total ischemic stroke (hazard ratio [HR], 0.74; 95% CI, 0.62-0.88) when comparing the highest with the lowest quartile.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "when comparing the highest with the lowest quartile",
+        "design": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography.",
+        "timing": "During 13.5 years of follow-up 1879 participants developed an ischemic stroke.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "30602356|Eicosapentaenoic acid|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1879,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.62,
+        "ci_scale": "ratio",
+        "ci_upper": 0.88,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Denmark",
+        "design": "prospective cohort with case-cohort biomarker analysis",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.74,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography. Results- During 13.5 years of follow-up 1879 participants developed an ischemic stroke.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "comparison": {
+            "excerpt": "when comparing the highest with the lowest quartile",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "confidence_interval": {
+            "excerpt": "Adipose tissue content of EPA was inversely associated with total ischemic stroke (hazard ratio [HR], 0.74; 95% CI, 0.62-0.88) when comparing the highest with the lowest quartile.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "effect_size": {
+            "excerpt": "Adipose tissue content of EPA was inversely associated with total ischemic stroke (hazard ratio [HR], 0.74; 95% CI, 0.62-0.88) when comparing the highest with the lowest quartile.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Cases and a random sample of 3203 subjects from the whole cohort had their fatty acid composition of adipose tissue determined by gas chromatography.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Methods- The Diet, Cancer and Health cohort consisted of 57 053 participants aged 50 to 65 years at enrolment.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          },
+          "timing": {
+            "excerpt": "During 13.5 years of follow-up 1879 participants developed an ischemic stroke.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30602356/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0007506847315178737,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "participants aged 50 to 65 years in the Diet, Cancer and Health cohort",
+        "reported_effect_type": "HR",
+        "standard_error": 0.0893389960722409,
+        "timing": "13.5 years of follow-up",
+        "total_n": 57053,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "de17b3f8c96b240ccbd06a1106fbb04823ccbb6b708154be8300f01ebca1810a",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "f114c16447f28a1ca3b7aece402a632fea72b7bbfae254df44c501b1646897aa"
+      },
+      "Screening Record ID": "30602356|Eicosapentaenoic acid|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eicosapentaenoic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "d8cb2ec6d1e25dd2d7b25c5b42c94cfc488b2cd22b97a465141d1b9a3a7280c0",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:cdd33ec1702bdbfc62bcc00d",
+      "Direct Exposure": "Eicosapentaenoic acid",
+      "Displayed Exposure": "Eicosapentaenoic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "O'Keefe JH et al. (2024) [PMID: 38134264]",
+      "PMID": "38134264",
+      "PMCID": "PMC10840378",
+      "Effect Size": 0.82,
+      "Lower CI": 0.74,
+      "Upper CI": 0.91,
+      "P Value": 0.0001,
+      "Population": "study participants",
+      "Location": "international",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Omega-3 Blood Levels and Stroke Risk: A Pooled and Harmonized Analysis of 183 291 Participants From 29 Prospective Studies.",
+      "Authors": "O'Keefe JH, Tintle NL, Harris WS, O'Keefe EL, Sala-Vila A, Attia J, Garg GM, Hure A, Bork CS, Schmidt EB, Venø SK, Chien KL, Chen YA, Egert S, Feldreich TR, Ärnlöv J, Lind L, Forouhi NG, Geleijnse JM, Pertiwi K, Imamura F, de Mello Laaksonen V, Uusitupa WM, Tuomilehto J, Laakso M, Lankinen MA, Laurin D, Carmichael PH, Lindsay J, Leander K, Laguzzi F, Swenson BR, Longstreth WT, Manson JE, Mora S, Cook NR, Marklund M, Melo van Lent D, Murphy R, Gudnason V, Ninomiya T, Hirakawa Y, Qian F, Sun Q, Hu F, Ardisson Korat AV, Risérus U, Lázaro I, Samieri C, Le Goff M, Helmer C, Steur M, Voortman T, Ikram MK, Tanaka T, Das JK, Ferrucci L, Bandinelli S, Tsai M, Guan W, Garg P, Verschuren WMM, Boer JMA, Biokstra A, Virtanen J, Wagner M, Westra J, Albuisson L, Yamagishi K, Siscovick DS, Lemaitre RN, Mozaffarian D",
+      "Journal": "Stroke",
+      "Year": "2024",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/38134264/",
+      "Effect Type": "HR",
+      "SE": 0.0527546462444842,
+      "Sample Size": 183291,
+      "Cases": 8220,
+      "Estimated Cases": null,
+      "Design": "Pooled analysis of 29 prospective cohorts",
+      "Timing": "Median 14.3 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Unclear",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "circulating and tissue omega-3 PUFA levels",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Among 183 291 study participants, there were 10 561 total strokes, 8220 ischemic strokes, and 1142 hemorrhagic strokes recorded over a median of 14.3 years follow-up.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "comparison": {
+          "excerpt": "comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest)",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "confidence_interval": {
+          "excerpt": "For eicosapentaenoic acid, comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest), total stroke incidence was 17% lower (HR, 0.83 [CI, 0.76-0.91]; <i>P</i><0.0001), and ischemic stroke was 18% lower (HR, 0.82 [CI, 0.74-0.91]; <i>P</i><0.0001).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "29 international prospective cohorts",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "effect_size": {
+          "excerpt": "For eicosapentaenoic acid, comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest), total stroke incidence was 17% lower (HR, 0.83 [CI, 0.76-0.91]; <i>P</i><0.0001), and ischemic stroke was 18% lower (HR, 0.82 [CI, 0.74-0.91]; <i>P</i><0.0001).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "circulating and tissue omega-3 PUFA levels",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "29 international prospective cohorts",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "p_value": {
+          "excerpt": "For docosahexaenoic acid, comparing Q5 with Q1, there was a 12% lower incidence of total stroke (HR, 0.88 [CI, 0.81-0.96]; <i>P</i>=0.0001) and a 14% lower incidence of ischemic stroke (HR, 0.86 [CI, 0.78-0.95]; <i>P</i>=0.0001).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "sample_size": {
+          "excerpt": "Among 183 291 study participants, there were 10 561 total strokes, 8220 ischemic strokes, and 1142 hemorrhagic strokes recorded over a median of 14.3 years follow-up.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        },
+        "timing": {
+          "excerpt": "over a median of 14.3 years follow-up",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/38134264/",
+      "extraction_supporting_text": {
+        "sample_size": "Among 183 291 study participants, there were 10 561 total strokes, 8220 ischemic strokes, and 1142 hemorrhagic strokes recorded over a median of 14.3 years follow-up.",
+        "cases": "Among 183 291 study participants, there were 10 561 total strokes, 8220 ischemic strokes, and 1142 hemorrhagic strokes recorded over a median of 14.3 years follow-up.",
+        "effect_size": "For eicosapentaenoic acid, comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest), total stroke incidence was 17% lower (HR, 0.83 [CI, 0.76-0.91]; <i>P</i><0.0001), and ischemic stroke was 18% lower (HR, 0.82 [CI, 0.74-0.91]; <i>P</i><0.0001).",
+        "effect_direction": "comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest)",
+        "p_value": "For docosahexaenoic acid, comparing Q5 with Q1, there was a 12% lower incidence of total stroke (HR, 0.88 [CI, 0.81-0.96]; <i>P</i>=0.0001) and a 14% lower incidence of ischemic stroke (HR, 0.86 [CI, 0.78-0.95]; <i>P</i>=0.0001).",
+        "confidence_interval": "For eicosapentaenoic acid, comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest), total stroke incidence was 17% lower (HR, 0.83 [CI, 0.76-0.91]; <i>P</i><0.0001), and ischemic stroke was 18% lower (HR, 0.82 [CI, 0.74-0.91]; <i>P</i><0.0001).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest)",
+        "design": "29 international prospective cohorts",
+        "timing": "over a median of 14.3 years follow-up",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "29 international prospective cohorts"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "38134264|Eicosapentaenoic acid|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 8220,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.74,
+        "ci_scale": "ratio",
+        "ci_upper": 0.91,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "Pooled analysis of 29 prospective cohorts",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.82,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Among 183 291 study participants, there were 10 561 total strokes, 8220 ischemic strokes, and 1142 hemorrhagic strokes recorded over a median of 14.3 years follow-up.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "comparison": {
+            "excerpt": "comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest)",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "confidence_interval": {
+            "excerpt": "For eicosapentaenoic acid, comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest), total stroke incidence was 17% lower (HR, 0.83 [CI, 0.76-0.91]; <i>P</i><0.0001), and ischemic stroke was 18% lower (HR, 0.82 [CI, 0.74-0.91]; <i>P</i><0.0001).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "29 international prospective cohorts",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "effect_size": {
+            "excerpt": "For eicosapentaenoic acid, comparing quintile 5 (Q5, highest) with quintile 1 (Q1, lowest), total stroke incidence was 17% lower (HR, 0.83 [CI, 0.76-0.91]; <i>P</i><0.0001), and ischemic stroke was 18% lower (HR, 0.82 [CI, 0.74-0.91]; <i>P</i><0.0001).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "circulating and tissue omega-3 PUFA levels",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "29 international prospective cohorts",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "p_value": {
+            "excerpt": "For docosahexaenoic acid, comparing Q5 with Q1, there was a 12% lower incidence of total stroke (HR, 0.88 [CI, 0.81-0.96]; <i>P</i>=0.0001) and a 14% lower incidence of ischemic stroke (HR, 0.86 [CI, 0.78-0.95]; <i>P</i>=0.0001).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "sample_size": {
+            "excerpt": "Among 183 291 study participants, there were 10 561 total strokes, 8220 ischemic strokes, and 1142 hemorrhagic strokes recorded over a median of 14.3 years follow-up.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          },
+          "timing": {
+            "excerpt": "over a median of 14.3 years follow-up",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38134264/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "international",
+        "needs_inversion": false,
+        "p_value": 0.0001,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "<0.0001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "study participants",
+        "reported_effect_type": "HR",
+        "timing": "Median 14.3 years of follow-up",
+        "total_n": 183291,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "ce0726d2a44b022b2e8ae040defd0936dcfd7eb84f5cfa5282afacccfa2855e8",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "059a26989d09618d7601eda9f2d8fc1c26048246d967de395f5f6f4418551806"
+      },
+      "Screening Record ID": "38134264|Eicosapentaenoic acid|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eicosapentaenoic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "ee8dda5dc7a050a5ce74791f7e21849721658b262f766f7bfb5e07d9d079c426",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Eicosapentaenoic acid",
+  "cancer": "Ischemic stroke",
+  "disease": "Ischemic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "ee1fe1b6bf3d9838a937e4a2074794bdbbb002043feb556ad60a48cd28fd87c0",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

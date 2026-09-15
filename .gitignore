@@ -52,3 +52,23 @@ data/monthly_reports/**/problematic_articles*.md
 # The raw discovery candidates are 718 MB; saved status and UI data are tracked.
 data/quantitative_policy_2026-09-05/original_code/
 data/monthly_updates/all_history_through_2026-09-02/candidates.json
+
+# Local pass-only continuation retains raw source material privately.
+data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09/candidates.json
+data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09/source_pass_context_digests.json
+outputs/r1_deferral_2026-09-09/original_code/
+
+# Publish reviewed datasets and final audit reports; keep execution archives local.
+data/monthly_updates/**/candidates.json
+outputs/**/candidates.json
+outputs/**/full_text/
+outputs/**/efetch_progress/
+outputs/**/*_progress.json
+outputs/**/*_progress/
+outputs/local_completion_2026-09-14/source_backup/
+outputs/local_completion_2026-09-14/orchestration_archive/
+outputs/local_completion_2026-09-14/paid_response_recovery/
+# Per-article requests, retry workers and duplicate screening checkpoints.
+# Reviewed decisions are sealed in data/local_screening_views and combined_reviewed.
+outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/*/
+outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/*/

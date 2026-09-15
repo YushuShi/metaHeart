@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:44:56.295352-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15563444|Soy|Coronary heart disease",
+    "15563444|Tea|Cardiovascular disease",
+    "15563444|Tea|Coronary heart disease",
+    "15563875|Nitric oxide|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15563444|Soy|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "15563444|Soy|Coronary heart disease",
+      "pmid": "15563444",
+      "pmcid": "",
+      "published_date": "2004",
+      "title": "Dietary intake and the risk of coronary heart disease among the coconut-consuming Minangkabau in West Sumatra, Indonesia.",
+      "authors": [
+        "Lipoeto NI",
+        "Agus Z",
+        "Oenzil F",
+        "Wahlqvist M",
+        "Wattanapenpaiboon N"
+      ],
+      "journal": "Asia Pacific journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+      "exposure": "Soy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports soy-product intake in coronary heart disease cases and matched controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 282,
+        "cases": 93,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "preceding 12 months",
+        "continent": null,
+        "country": "Indonesia",
+        "location": "NA",
+        "ethnicity": "Minangkabau",
+        "population": "Minangkabau high coconut consumers",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 93 eligible cases (62 men and 31 women) in the Case group and 189 subjects (113 men and 76 women) in the Control group were recruited.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 5; total_n derived from reported group counts 93 + 189 = 282"
+          },
+          "cases": {
+            "excerpt": "A total of 93 eligible cases (62 men and 31 women) in the Case group and 189 subjects (113 men and 76 women) in the Control group were recruited.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 5"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A case-control study was conducted among the Minangkabau",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 3"
+          },
+          "timing": {
+            "excerpt": "over the preceding 12 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 6"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "among the Minangkabau",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 3"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "93 eligible cases (62 men and 31 women) in the Case group and 189 subjects (113 men and 76 women) in the Control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 5"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on the intakes of individual foods and dishes over the preceding 12 months was obtained using a semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 6"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15563444|Tea|Cardiovascular disease",
+      "pmid": "15563444",
+      "pmcid": "",
+      "published_date": "2004",
+      "title": "Dietary intake and the risk of coronary heart disease among the coconut-consuming Minangkabau in West Sumatra, Indonesia.",
+      "authors": [
+        "Lipoeto NI",
+        "Agus Z",
+        "Oenzil F",
+        "Wahlqvist M",
+        "Wattanapenpaiboon N"
+      ],
+      "journal": "Asia Pacific journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+      "exposure": "Tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports coronary heart disease rather than the requested cardiovascular disease composite endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15563444|Tea|Coronary heart disease",
+      "pmid": "15563444",
+      "pmcid": "",
+      "published_date": "2004",
+      "title": "Dietary intake and the risk of coronary heart disease among the coconut-consuming Minangkabau in West Sumatra, Indonesia.",
+      "authors": [
+        "Lipoeto NI",
+        "Agus Z",
+        "Oenzil F",
+        "Wahlqvist M",
+        "Wattanapenpaiboon N"
+      ],
+      "journal": "Asia Pacific journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+      "exposure": "Tea",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports tea intake in coronary heart disease cases and matched controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 282,
+        "cases": 93,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "preceding 12 months",
+        "continent": null,
+        "country": "Indonesia",
+        "location": "NA",
+        "ethnicity": "Minangkabau",
+        "population": "Minangkabau high coconut consumers",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 93 eligible cases (62 men and 31 women) in the Case group and 189 subjects (113 men and 76 women) in the Control group were recruited.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 5; total_n derived from reported group counts 93 + 189 = 282"
+          },
+          "cases": {
+            "excerpt": "A total of 93 eligible cases (62 men and 31 women) in the Case group and 189 subjects (113 men and 76 women) in the Control group were recruited.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 5"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A case-control study was conducted among the Minangkabau",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 3"
+          },
+          "timing": {
+            "excerpt": "over the preceding 12 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 6"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "among the Minangkabau",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 3"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "93 eligible cases (62 men and 31 women) in the Case group and 189 subjects (113 men and 76 women) in the Control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 5"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on the intakes of individual foods and dishes over the preceding 12 months was obtained using a semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15563444/",
+            "location": "Abstract, sentence 6"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15563875|Nitric oxide|Coronary heart disease",
+      "pmid": "15563875",
+      "pmcid": "",
+      "published_date": "2005-01-01",
+      "title": "Association between the eNOS (Glu298Asp) and the RAS genes polymorphisms and premature coronary artery disease in a Turkish population.",
+      "authors": [
+        "Berdeli A",
+        "Sekuri C",
+        "Sirri Cam F",
+        "Ercan E",
+        "Sagcan A",
+        "Tengiz I",
+        "Eser E",
+        "Akin M"
+      ],
+      "journal": "Clinica chimica acta; international journal of clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15563875/",
+      "exposure": "Nitric oxide",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study evaluates eNOS and renin-angiotensin gene polymorphisms without a population-wide nitric oxide exposure estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:28:58.699426-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "20561675|Alcohol|Hemorrhagic stroke",
+    "20561675|Alcohol|Ischemic stroke",
+    "20561675|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 20561675|Alcohol|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "20561675|Alcohol|Hemorrhagic stroke",
+      "pmid": "20561675",
+      "pmcid": "",
+      "published_date": "2010-07-10",
+      "title": "Risk factors for ischaemic and intracerebral haemorrhagic stroke in 22 countries (the INTERSTROKE study): a case-control study.",
+      "authors": [
+        "O'Donnell MJ",
+        "Xavier D",
+        "Liu L",
+        "Zhang H",
+        "Chin SL",
+        "Rao-Melacini P",
+        "Rangarajan S",
+        "Islam S",
+        "Pais P",
+        "McQueen MJ",
+        "Mondo C",
+        "Damasceno A",
+        "Lopez-Jaramillo P",
+        "Hankey GJ",
+        "Dans AL",
+        "Yusoff K",
+        "Truelsen T",
+        "Diener HC",
+        "Sacco RL",
+        "Ryglewicz D",
+        "Czlonkowska A",
+        "Weimar C",
+        "Wang X",
+        "Yusuf S",
+        "INTERSTROKE investigators"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever stroke reporting alcohol intake as a significant risk factor specifically for intracerebral haemorrhagic stroke, an in-scope endpoint; the abstract states the subtype-specific significance but not the subtype-specific numeric estimate.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 6000,
+        "cases": 663,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Cases enrolled within 5 days of symptom onset between March 1, 2007, and April 23, 2010",
+        "continent": "Multiple continents",
+        "country": "22 countries",
+        "location": "22 countries worldwide",
+        "ethnicity": "NA",
+        "population": "Patients with acute first stroke and age- and sex-matched controls with no history of stroke",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results; total_n derived from reported group counts 3000 + 3000 = 6000"
+          },
+          "cases": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "hypertension, smoking, waist-to-hip ratio, diet, and alcohol intake were significant risk factors for intracerebral haemorrhagic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We undertook a standardised case-control study in 22 countries worldwide",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Cases were patients with acute first stroke (within 5 days of symptoms onset and 72 h of hospital admission)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "case-control study in 22 countries worldwide",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in 22 countries worldwide between March 1, 2007, and April 23, 2010",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "All participants completed a structured questionnaire and a physical examination",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "20561675|Alcohol|Ischemic stroke",
+      "pmid": "20561675",
+      "pmcid": "",
+      "published_date": "2010-07-10",
+      "title": "Risk factors for ischaemic and intracerebral haemorrhagic stroke in 22 countries (the INTERSTROKE study): a case-control study.",
+      "authors": [
+        "O'Donnell MJ",
+        "Xavier D",
+        "Liu L",
+        "Zhang H",
+        "Chin SL",
+        "Rao-Melacini P",
+        "Rangarajan S",
+        "Islam S",
+        "Pais P",
+        "McQueen MJ",
+        "Mondo C",
+        "Damasceno A",
+        "Lopez-Jaramillo P",
+        "Hankey GJ",
+        "Dans AL",
+        "Yusoff K",
+        "Truelsen T",
+        "Diener HC",
+        "Sacco RL",
+        "Ryglewicz D",
+        "Czlonkowska A",
+        "Weimar C",
+        "Wang X",
+        "Yusuf S",
+        "INTERSTROKE investigators"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting that alcohol intake was a significant risk factor for ischaemic stroke, an in-scope endpoint, though the subtype-specific odds ratio is not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 6000,
+        "cases": 2337,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Cases enrolled within 5 days of symptom onset between March 1, 2007, and April 23, 2010",
+        "continent": "Multiple continents",
+        "country": "22 countries",
+        "location": "22 countries worldwide",
+        "ethnicity": "NA",
+        "population": "Patients with acute first stroke and age- and sex-matched controls with no history of stroke",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results; total_n derived from reported group counts 3000 + 3000 = 6000"
+          },
+          "cases": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "These risk factors were all significant for ischaemic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We undertook a standardised case-control study in 22 countries worldwide",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Cases were patients with acute first stroke (within 5 days of symptoms onset and 72 h of hospital admission)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "case-control study in 22 countries worldwide",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in 22 countries worldwide between March 1, 2007, and April 23, 2010",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "All participants completed a structured questionnaire and a physical examination",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "20561675|Alcohol|Stroke",
+      "pmid": "20561675",
+      "pmcid": "",
+      "published_date": "2010-07-10",
+      "title": "Risk factors for ischaemic and intracerebral haemorrhagic stroke in 22 countries (the INTERSTROKE study): a case-control study.",
+      "authors": [
+        "O'Donnell MJ",
+        "Xavier D",
+        "Liu L",
+        "Zhang H",
+        "Chin SL",
+        "Rao-Melacini P",
+        "Rangarajan S",
+        "Islam S",
+        "Pais P",
+        "McQueen MJ",
+        "Mondo C",
+        "Damasceno A",
+        "Lopez-Jaramillo P",
+        "Hankey GJ",
+        "Dans AL",
+        "Yusoff K",
+        "Truelsen T",
+        "Diener HC",
+        "Sacco RL",
+        "Ryglewicz D",
+        "Czlonkowska A",
+        "Weimar C",
+        "Wang X",
+        "Yusuf S",
+        "INTERSTROKE investigators"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever stroke reporting an odds ratio with 99% CI for alcohol intake and all stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.51,
+        "effect_type": "OR",
+        "ci_lower": 1.2547056965020547,
+        "ci_upper": 1.8172389002111031,
+        "p_value": 1.293884783690815e-05,
+        "ci_confidence_level": 95.0,
+        "total_n": 6000,
+        "cases": 3000,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Cases enrolled within 5 days of symptom onset between March 1, 2007, and April 23, 2010",
+        "continent": "Multiple continents",
+        "country": "22 countries",
+        "location": "22 countries worldwide",
+        "ethnicity": "NA",
+        "population": "Patients with acute first stroke and age- and sex-matched controls with no history of stroke",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results; total_n derived from reported group counts 3000 + 3000 = 6000"
+          },
+          "cases": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "In the first 3000 cases (n=2337, 78%, with ischaemic stroke; n=663, 22%, with intracerebral haemorrhagic stroke) and 3000 controls, significant risk factors for all stroke were: history of hypertension (OR 2.64, 99% CI 2.26-3.08; PAR 34.6%, 99% CI 30.4-39.1); current smoking (2.09, 1.75-2.51; 18.9%, 15.3-23.1); waist-to-hip ratio (1.65, 1.36-1.99 for highest vs lowest tertile; 26.5%, 18.8-36.0); diet risk score (1.35, 1.11-1.64 for highest vs lowest tertile; 18.8%, 11.2-29.7); regular physical activity (0.69, 0.53-0.90; 28.5%, 14.5-48.5); diabetes mellitus (1.36, 1.10-1.68; 5.0%, 2.6-9.5); alcohol intake (1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking; 3.8%, 0.9-14.4); psychosocial stress (1.30, 1.06-1.60; 4.6%, 2.1-9.6) and depression (1.35, 1.10-1.66; 5.2%, 2.7-9.8); cardiac causes (2.38, 1.77-3.20; 6.7%, 4.8-9.1); and ratio of apolipoproteins B to A1 (1.89, 1.49-2.40 for highest vs lowest tertile; 24.9%, 15.7-37.1).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "1.51, 1.18-1.92 for more than 30 drinks per month or binge drinking",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We undertook a standardised case-control study in 22 countries worldwide",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Cases were patients with acute first stroke (within 5 days of symptoms onset and 72 h of hospital admission)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "case-control study in 22 countries worldwide",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in 22 countries worldwide between March 1, 2007, and April 23, 2010",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "All participants completed a structured questionnaire and a physical examination",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20561675/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_original_reported_bounds": [
+          1.18,
+          1.92
+        ],
+        "ci_original_confidence_level": 99.0,
+        "ci_level_conversion": "Two-sided Wald conversion of reported confidence level to 95% on log scale",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.0944959254270855,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

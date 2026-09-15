@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T23:47:38.715099-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "15997908|Green tea|Cardiovascular disease",
+    "15997908|Tea|Cardiovascular disease",
+    "15998891|Vitamin E|Cardiovascular disease",
+    "15998891|Vitamin E|Hemorrhagic stroke",
+    "15998891|Vitamin E|Myocardial infarction",
+    "15998891|Vitamin E|Stroke",
+    "16001255|Astaxanthin|Cardiovascular disease",
+    "16001255|Lutein|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15998891|Vitamin E|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "15997908|Green tea|Cardiovascular disease",
+      "pmid": "15997908",
+      "pmcid": "",
+      "published_date": "2004-12-01",
+      "title": "Nutritional interventions to counteract oxidative stress in cardiac cells.",
+      "authors": [
+        "Hrelia S",
+        "Bordoni A",
+        "Angeloni C",
+        "Leoncini E",
+        "Biagi P"
+      ],
+      "journal": "The Italian journal of biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15997908/",
+      "exposure": "Green tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a minireview of nutritional antioxidant effects in cultured cardiac cells, not an original human study of green tea and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15997908|Tea|Cardiovascular disease",
+      "pmid": "15997908",
+      "pmcid": "",
+      "published_date": "2004-12-01",
+      "title": "Nutritional interventions to counteract oxidative stress in cardiac cells.",
+      "authors": [
+        "Hrelia S",
+        "Bordoni A",
+        "Angeloni C",
+        "Leoncini E",
+        "Biagi P"
+      ],
+      "journal": "The Italian journal of biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15997908/",
+      "exposure": "Tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a narrative minireview on preclinical antioxidant protection of cardiac cells, with no original human incidence data for tea.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15998891|Vitamin E|Cardiovascular disease",
+      "pmid": "15998891",
+      "pmcid": "",
+      "published_date": "2005-07-06",
+      "title": "Vitamin E in the primary prevention of cardiovascular disease and cancer: the Women's Health Study: a randomized controlled trial.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Gaziano JM",
+        "Gordon D",
+        "Ridker PM",
+        "Manson JE",
+        "Hennekens CH",
+        "Buring JE"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized trial in initially healthy women reporting incidence of first major cardiovascular events with vitamin E supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.93,
+        "effect_type": "RR",
+        "ci_lower": 0.82,
+        "ci_upper": 1.05,
+        "p_value": 0.26,
+        "ci_confidence_level": 95,
+        "total_n": 39876,
+        "cases": 999,
+        "comparison_type": "Higher versus lower",
+        "design": "rct",
+        "timing": "Conducted 1992-2004, average follow-up 10.1 years",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Apparently healthy US women aged at least 45 years",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the Women's Health Study conducted between 1992 and 2004, 39 876 apparently healthy US women aged at least 45 years were randomly assigned to receive vitamin E or placebo and aspirin or placebo, using a 2 x 2 factorial design, and were followed up for an average of 10.1 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During follow-up, there were 482 major cardiovascular events in the vitamin E group and 517 in the placebo group, a nonsignificant 7% risk reduction (relative risk [RR], 0.93; 95% confidence interval [CI], 0.82-1.05; P = .26).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results; cases derived from reported group counts 482 + 517 = 999"
+          },
+          "effect_size": {
+            "excerpt": "Primary outcomes were a composite end point of first major cardiovascular event (nonfatal myocardial infarction, nonfatal stroke, or cardiovascular death) and total invasive cancer. During follow-up, there were 482 major cardiovascular events in the vitamin E group and 517 in the placebo group, a nonsignificant 7% risk reduction (relative risk [RR], 0.93; 95% confidence interval [CI], 0.82-1.05; P = .26).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "During follow-up, there were 482 major cardiovascular events in the vitamin E group and 517 in the placebo group, a nonsignificant 7% risk reduction (relative risk [RR], 0.93; 95% confidence interval [CI], 0.82-1.05; P = .26).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = .26",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "randomly assigned to receive vitamin E or placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "title and abstract"
+          },
+          "timing": {
+            "excerpt": "were followed up for an average of 10.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "apparently healthy US women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "among healthy women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Administration of 600 IU of natural-source vitamin E on alternate days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, intervention"
+          }
+        },
+        "p_value_reported_as": "0.26",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 69.2,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15998891|Vitamin E|Hemorrhagic stroke",
+      "pmid": "15998891",
+      "pmcid": "",
+      "published_date": "2005-07-06",
+      "title": "Vitamin E in the primary prevention of cardiovascular disease and cancer: the Women's Health Study: a randomized controlled trial.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Gaziano JM",
+        "Gordon D",
+        "Ridker PM",
+        "Manson JE",
+        "Hennekens CH",
+        "Buring JE"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+      "exposure": "Vitamin E",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The trial reports endpoint-specific findings for hemorrhagic stroke incidence with vitamin E supplementation, although no numerical estimate is given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 39876,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "rct",
+        "timing": "Conducted 1992-2004, average follow-up 10.1 years",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Apparently healthy US women aged at least 45 years",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the Women's Health Study conducted between 1992 and 2004, 39 876 apparently healthy US women aged at least 45 years were randomly assigned to receive vitamin E or placebo and aspirin or placebo, using a 2 x 2 factorial design, and were followed up for an average of 10.1 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "randomly assigned to receive vitamin E or placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "the Women's Health Study: a randomized controlled trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were followed up for an average of 10.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "apparently healthy US women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "among healthy women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Administration of 600 IU of natural-source vitamin E on alternate days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, intervention"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 69.2,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15998891|Vitamin E|Myocardial infarction",
+      "pmid": "15998891",
+      "pmcid": "",
+      "published_date": "2005-07-06",
+      "title": "Vitamin E in the primary prevention of cardiovascular disease and cancer: the Women's Health Study: a randomized controlled trial.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Gaziano JM",
+        "Gordon D",
+        "Ridker PM",
+        "Manson JE",
+        "Hennekens CH",
+        "Buring JE"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The trial reports a separate relative risk for incident myocardial infarction with vitamin E versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.01,
+        "effect_type": "RR",
+        "ci_lower": 0.82,
+        "ci_upper": 1.23,
+        "p_value": 0.96,
+        "ci_confidence_level": 95,
+        "total_n": 39876,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "rct",
+        "timing": "Conducted 1992-2004, average follow-up 10.1 years",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Apparently healthy US women aged at least 45 years",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the Women's Health Study conducted between 1992 and 2004, 39 876 apparently healthy US women aged at least 45 years were randomly assigned to receive vitamin E or placebo and aspirin or placebo, using a 2 x 2 factorial design, and were followed up for an average of 10.1 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "During follow-up, there were 482 major cardiovascular events in the vitamin E group and 517 in the placebo group, a nonsignificant 7% risk reduction (relative risk [RR], 0.93; 95% confidence interval [CI], 0.82-1.05; P = .26). There were no significant effects on the incidences of myocardial infarction (RR, 1.01; 95% CI, 0.82-1.23; P = .96) or stroke (RR, 0.98; 95% CI, 0.82-1.17; P = .82), as well as ischemic or hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "There were no significant effects on the incidences of myocardial infarction (RR, 1.01; 95% CI, 0.82-1.23; P = .96) or stroke (RR, 0.98; 95% CI, 0.82-1.17; P = .82), as well as ischemic or hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = .96",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "randomly assigned to receive vitamin E or placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "the Women's Health Study: a randomized controlled trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were followed up for an average of 10.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "apparently healthy US women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "among healthy women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Administration of 600 IU of natural-source vitamin E on alternate days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, intervention"
+          }
+        },
+        "p_value_reported_as": "0.96",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 69.2,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15998891|Vitamin E|Stroke",
+      "pmid": "15998891",
+      "pmcid": "",
+      "published_date": "2005-07-06",
+      "title": "Vitamin E in the primary prevention of cardiovascular disease and cancer: the Women's Health Study: a randomized controlled trial.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Gaziano JM",
+        "Gordon D",
+        "Ridker PM",
+        "Manson JE",
+        "Hennekens CH",
+        "Buring JE"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The trial reports a separate relative risk for incident stroke with vitamin E versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.98,
+        "effect_type": "RR",
+        "ci_lower": 0.82,
+        "ci_upper": 1.17,
+        "p_value": 0.82,
+        "ci_confidence_level": 95,
+        "total_n": 39876,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "rct",
+        "timing": "Conducted 1992-2004, average follow-up 10.1 years",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Apparently healthy US women aged at least 45 years",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In the Women's Health Study conducted between 1992 and 2004, 39 876 apparently healthy US women aged at least 45 years were randomly assigned to receive vitamin E or placebo and aspirin or placebo, using a 2 x 2 factorial design, and were followed up for an average of 10.1 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "During follow-up, there were 482 major cardiovascular events in the vitamin E group and 517 in the placebo group, a nonsignificant 7% risk reduction (relative risk [RR], 0.93; 95% confidence interval [CI], 0.82-1.05; P = .26). There were no significant effects on the incidences of myocardial infarction (RR, 1.01; 95% CI, 0.82-1.23; P = .96) or stroke (RR, 0.98; 95% CI, 0.82-1.17; P = .82), as well as ischemic or hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "There were no significant effects on the incidences of myocardial infarction (RR, 1.01; 95% CI, 0.82-1.23; P = .96) or stroke (RR, 0.98; 95% CI, 0.82-1.17; P = .82), as well as ischemic or hemorrhagic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = .82",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "randomly assigned to receive vitamin E or placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "the Women's Health Study: a randomized controlled trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were followed up for an average of 10.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "apparently healthy US women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "among healthy women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Administration of 600 IU of natural-source vitamin E on alternate days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+            "location": "abstract, intervention"
+          }
+        },
+        "p_value_reported_as": "0.82",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 69.2,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "16001255|Astaxanthin|Cardiovascular disease",
+      "pmid": "16001255",
+      "pmcid": "",
+      "published_date": "2005-09-01",
+      "title": "Microbial xanthophylls.",
+      "authors": [
+        "Bhosale P",
+        "Bernstein PS"
+      ],
+      "journal": "Applied microbiology and biotechnology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16001255/",
+      "exposure": "Astaxanthin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of microbial xanthophyll biosynthesis and production, with no original human data on astaxanthin and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16001255|Lutein|Cardiovascular disease",
+      "pmid": "16001255",
+      "pmcid": "",
+      "published_date": "2005-09-01",
+      "title": "Microbial xanthophylls.",
+      "authors": [
+        "Bhosale P",
+        "Bernstein PS"
+      ],
+      "journal": "Applied microbiology and biotechnology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16001255/",
+      "exposure": "Lutein",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a review of microbial xanthophylls and offers no original human study of lutein and incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

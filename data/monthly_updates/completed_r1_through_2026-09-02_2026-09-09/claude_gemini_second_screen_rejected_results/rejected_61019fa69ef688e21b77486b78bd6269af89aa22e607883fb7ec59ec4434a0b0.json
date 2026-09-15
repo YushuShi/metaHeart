@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T13:07:22.326929-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "35471164|Total dietary fiber intake|Cardiovascular disease",
+    "35472447|Alcohol|Peripheral artery disease",
+    "35472447|Mediterranean diet|Peripheral artery disease",
+    "35475468|Plant-based diet|Cardiovascular disease",
+    "35475880|Ultra-processed food intake|Cardiovascular disease",
+    "35478145|Vitamin D|Coronary heart disease",
+    "35479734|Ultra-processed food intake|Cardiovascular disease",
+    "35486477|Western pattern diet|Aortic stenosis"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35472447|Alcohol|Peripheral artery disease",
+  "results": [
+    {
+      "context_id": "35471164|Total dietary fiber intake|Cardiovascular disease",
+      "pmid": "35471164",
+      "pmcid": "",
+      "published_date": "2023",
+      "title": "Dietary fiber in the prevention of obesity and obesity-related chronic diseases: From epidemiological evidence to potential molecular mechanisms.",
+      "authors": [
+        "Waddell IS",
+        "Orfila C"
+      ],
+      "journal": "Critical reviews in food science and nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35471164/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of epidemiological evidence and mechanisms, not an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35472447|Alcohol|Peripheral artery disease",
+      "pmid": "35472447",
+      "pmcid": "",
+      "published_date": "2022-07-01",
+      "title": "A Prospective Evaluation of Modifiable Lifestyle Factors in Relation to Peripheral Artery Disease Risk.",
+      "authors": [
+        "Yuan S",
+        "Damrauer SM",
+        "Håkansson N",
+        "Åkesson A",
+        "Larsson SC"
+      ],
+      "journal": "European journal of vascular and endovascular surgery : the official journal of the European Society for Vascular Surgery",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+      "exposure": "Alcohol",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Swedish cohort reporting incident symptomatic peripheral artery disease in relation to individual healthy lifestyle factors including alcohol consumption.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 69449,
+        "cases": 2795,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Mean 18.1 years of follow-up from 1 January 1998 to 31 December 2019",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Community-based men and women aged 45-83 years free of clinically diagnosed peripheral artery disease at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A prospective cohort study was conducted including 37 633 men from the Cohort of Swedish Men and 31 816 women from the Swedish Mammography Cohort who were free of clinically diagnosed PAD and 45 - 83 years of age at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods; total_n derived from reported group counts 37633 + 31816 = 69449"
+          },
+          "cases": {
+            "excerpt": "During a mean of 18.1 years of follow up (from 1 January 1998 to 31 December 2019), 2 795 incident symptomatic PAD cases were ascertained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Healthy lifestyle factors were defined as avoidance of excessive alcohol consumption (≤ 2 drinks/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "A prospective cohort study was conducted",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a mean of 18.1 years of follow up (from 1 January 1998 to 31 December 2019)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "37 633 men from the Cohort of Swedish Men and 31 816 women from the Swedish Mammography Cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "avoidance of excessive alcohol consumption (≤ 2 drinks/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "35472447|Mediterranean diet|Peripheral artery disease",
+      "pmid": "35472447",
+      "pmcid": "",
+      "published_date": "2022-07-01",
+      "title": "A Prospective Evaluation of Modifiable Lifestyle Factors in Relation to Peripheral Artery Disease Risk.",
+      "authors": [
+        "Yuan S",
+        "Damrauer SM",
+        "Håkansson N",
+        "Åkesson A",
+        "Larsson SC"
+      ],
+      "journal": "European journal of vascular and endovascular surgery : the official journal of the European Society for Vascular Surgery",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same prospective cohort reports incident peripheral artery disease in relation to adherence to a modified Mediterranean diet as one of the lifestyle factors.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 69449,
+        "cases": 2795,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Mean 18.1 years of follow-up from 1 January 1998 to 31 December 2019",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Community-based men and women aged 45-83 years free of clinically diagnosed peripheral artery disease at baseline",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A prospective cohort study was conducted including 37 633 men from the Cohort of Swedish Men and 31 816 women from the Swedish Mammography Cohort who were free of clinically diagnosed PAD and 45 - 83 years of age at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods; total_n derived from reported group counts 37633 + 31816 = 69449"
+          },
+          "cases": {
+            "excerpt": "During a mean of 18.1 years of follow up (from 1 January 1998 to 31 December 2019), 2 795 incident symptomatic PAD cases were ascertained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "high adherence to a healthy diet (modified Mediterranean diet score ≥ 4)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "A prospective cohort study was conducted",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a mean of 18.1 years of follow up (from 1 January 1998 to 31 December 2019)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "high adherence to a healthy diet (modified Mediterranean diet score ≥ 4)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35472447/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "35475468|Plant-based diet|Cardiovascular disease",
+      "pmid": "35475468",
+      "pmcid": "",
+      "published_date": "2022-08-08",
+      "title": "The effect of plant-based diets on meta-inflammation and associated cardiometabolic disorders: a review.",
+      "authors": [
+        "Escalante-Araiza F",
+        "Rivera-Monroy G",
+        "Loza-López CE",
+        "Gutiérrez-Salmeán G"
+      ],
+      "journal": "Nutrition reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35475468/",
+      "exposure": "Plant-based diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of plant-based diets and meta-inflammation without original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35475880|Ultra-processed food intake|Cardiovascular disease",
+      "pmid": "35475880",
+      "pmcid": "",
+      "published_date": "2022",
+      "title": "Impact of the consumption of ultra-processed foods on children, adolescents and adults' health: scope review.",
+      "authors": [
+        "Louzada MLDC",
+        "Costa CDS",
+        "Souza TN",
+        "Cruz GLD",
+        "Levy RB",
+        "Monteiro CA"
+      ],
+      "journal": "Cadernos de saude publica",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35475880/",
+      "exposure": "Ultra-processed food intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a scoping literature review summarizing other studies rather than original research.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35478145|Vitamin D|Coronary heart disease",
+      "pmid": "35478145",
+      "pmcid": "PMC9087110",
+      "published_date": "2022",
+      "title": "Association of Vitamin D Deficiency and Vitamin D Receptor Genetic Variants With Coronary Artery Disease in Type 2 Diabetic Saudi Patients.",
+      "authors": [
+        "Shafie A",
+        "Askary AE",
+        "Almehmadi M",
+        "Allam HH",
+        "Elsayyad LK",
+        "Hassan AF",
+        "Althobaiti BB",
+        "Nadheef A",
+        "Alharthi AH",
+        "Gharib AF"
+      ],
+      "journal": "In vivo (Athens, Greece)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35478145/",
+      "exposure": "Vitamin D",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Groups were compared on already-existing coronary artery disease, so the study reports prevalence and genetic markers rather than incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35479734|Ultra-processed food intake|Cardiovascular disease",
+      "pmid": "35479734",
+      "pmcid": "PMC9036106",
+      "published_date": "2022",
+      "title": "The AHA Recommendations for a Healthy Diet and Ultra-Processed Foods: Building a New Diet Quality Index.",
+      "authors": [
+        "Cacau LT",
+        "Marcadenti A",
+        "Bersch-Ferreira AC",
+        "Weber B",
+        "de Almeida JC",
+        "Rodrigues CCR",
+        "Lotufo PA",
+        "Bensenor IM",
+        "Marchioni DM"
+      ],
+      "journal": "Frontiers in nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35479734/",
+      "exposure": "Ultra-processed food intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The paper only develops and validates a diet quality index and reports no incident cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35486477|Western pattern diet|Aortic stenosis",
+      "pmid": "35486477",
+      "pmcid": "PMC9142153",
+      "published_date": "2022-06-01",
+      "title": "Evaluation of early bilateral ovariectomy in mice as a model of left heart disease.",
+      "authors": [
+        "Joll JE",
+        "Bersi MR",
+        "Nyman JS",
+        "Merryman WD"
+      ],
+      "journal": "American journal of physiology. Heart and circulatory physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35486477/",
+      "exposure": "Western pattern diet",
+      "cancer": "Aortic stenosis",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "The study is an experimental mouse ovariectomy model, not a human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

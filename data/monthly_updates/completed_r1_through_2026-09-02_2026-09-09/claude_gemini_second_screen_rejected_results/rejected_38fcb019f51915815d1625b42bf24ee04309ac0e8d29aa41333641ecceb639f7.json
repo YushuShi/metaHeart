@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:26:29.837755-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "8023058|Vitamin E|Myocardial infarction",
+    "8023069|Alcohol|Ischemic stroke",
+    "8023069|Alcohol|Stroke",
+    "8023803|Iron|Coronary heart disease",
+    "8023803|Iron|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8023058|Vitamin E|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "8023058|Vitamin E|Myocardial infarction",
+      "pmid": "8023058",
+      "pmcid": "",
+      "published_date": "1994-06-14",
+      "title": "[Do antioxidants protect against myocardial infarct? Swiss contribution to the EURAMIC Study].",
+      "authors": [
+        "Gyurech D",
+        "Martin B",
+        "Schilling J",
+        "Bumbacher B",
+        "Gutzwiller F"
+      ],
+      "journal": "Schweizerische Rundschau fur Medizin Praxis = Revue suisse de medecine Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original human case-control study comparing adipose-tissue alpha-tocopherol (vitamin E) levels between men with first myocardial infarction and population controls, giving an exposure-specific comparison for incident first MI.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 131,
+        "cases": 57,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Switzerland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men with first myocardial infarction and population-register controls (Swiss part of EURAMIC)",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 74 + 57 = 131"
+          },
+          "cases": {
+            "excerpt": "Fifty-seven male cases and 74 male controls were enrolled in the protocol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods/results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "levels for alpha-tocopherol were similar in both groups (237.5 micrograms/g biopsy in patients and 233.4 micrograms/g biopsy in controls)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study was conducted using first occurrence of myocardial infarction in men as disease endpoint.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "cases were recruited in collaboration with the hospitals of Zurich. Controls were chosen randomly from the population register of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "In the swiss part of EURAMIC, cases were recruited in collaboration with the hospitals of Zurich.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Fifty-seven male cases and 74 male controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "measurements of the concentrations of lipophilic antioxidants alpha-tocopherol (vitamin E) and beta-carotene (provitamin A) in fat-tissue",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8023058/",
+            "location": "abstract, background/methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "8023069|Alcohol|Ischemic stroke",
+      "pmid": "8023069",
+      "pmcid": "",
+      "published_date": "1993",
+      "title": "[Cerebral ischemic arterial accidents in young adults. 40 cases].",
+      "authors": [
+        "Rouhart F",
+        "Zagnoli F",
+        "Goas JY",
+        "Mocquard Y"
+      ],
+      "journal": "Revue neurologique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023069/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative retrospective case series of 40 young patients with cerebral ischemia, with no comparison group or incidence estimate for alcohol exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023069|Alcohol|Stroke",
+      "pmid": "8023069",
+      "pmcid": "",
+      "published_date": "1993",
+      "title": "[Cerebral ischemic arterial accidents in young adults. 40 cases].",
+      "authors": [
+        "Rouhart F",
+        "Zagnoli F",
+        "Goas JY",
+        "Mocquard Y"
+      ],
+      "journal": "Revue neurologique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023069/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative retrospective case series of 40 young patients with cerebral ischemia, with no comparison group or incidence estimate for alcohol exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023803|Iron|Coronary heart disease",
+      "pmid": "8023803",
+      "pmcid": "",
+      "published_date": "1994-07-15",
+      "title": "Higher levels of conditioning leisure time physical activity are associated with reduced levels of stored iron in Finnish men.",
+      "authors": [
+        "Lakka TA",
+        "Nyyssönen K",
+        "Salonen JT"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023803/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports associations of leisure-time physical activity with serum ferritin and hemoglobin, not incidence of coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8023803|Iron|Myocardial infarction",
+      "pmid": "8023803",
+      "pmcid": "",
+      "published_date": "1994-07-15",
+      "title": "Higher levels of conditioning leisure time physical activity are associated with reduced levels of stored iron in Finnish men.",
+      "authors": [
+        "Lakka TA",
+        "Nyyssönen K",
+        "Salonen JT"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8023803/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No incident myocardial infarction endpoint is analyzed; the outcomes are stored iron and hemoglobin concentrations.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

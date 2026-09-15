@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T03:46:57.513189-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "22633188|Linoleic acid|Stroke",
+    "22633189|Calcium|Heart failure",
+    "22633189|Vitamin D|Heart failure",
+    "22633567|Vitamin D|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 22633188|Linoleic acid|Stroke",
+  "results": [
+    {
+      "context_id": "22633188|Linoleic acid|Stroke",
+      "pmid": "22633188",
+      "pmcid": "",
+      "published_date": "2013-08-01",
+      "title": "N-6 and n-3 fatty acid cholesteryl esters in relation to incident stroke in a Dutch adult population: a nested case-control study.",
+      "authors": [
+        "De Goede J",
+        "Verschuren WM",
+        "Boer JM",
+        "Kromhout D",
+        "Geleijnse JM"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+      "exposure": "Linoleic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a Dutch population cohort reporting an adjusted odds ratio for incident total stroke per SD increase in plasma cholesteryl ester linoleic acid.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.95,
+        "effect_type": "OR",
+        "ci_lower": 0.74,
+        "ci_upper": 1.23,
+        "p_value": 0.6923216694540366,
+        "ci_confidence_level": 95,
+        "total_n": 358,
+        "cases": 179,
+        "comparison_type": "per 1 SD increase in linoleic acid",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Dutch adults aged 20-65 years from a population-based cohort",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Blood sampling and data collection took place during 1993-1997 and subjects were followed for 8-13 years. We identified 179 incident cases of stroke and 179 randomly selected controls, matched on age, gender, and enrollment date.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, methods; total_n derived from reported group counts 179 + 179 = 358"
+          },
+          "cases": {
+            "excerpt": "We identified 179 incident cases of stroke and 179 randomly selected controls, matched on age, gender, and enrollment date.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The OR (95% CI) for total stroke was 0.95 (0.74-1.23) per SD increase in linoleic acid and 1.02 (0.80-1.30) per SD increase in arachidonic acid.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The OR (95% CI) for total stroke was 0.95 (0.74-1.23) per SD increase in linoleic acid and 1.02 (0.80-1.30) per SD increase in arachidonic acid.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "per standard deviation (SD) increase of PUFA in cholesteryl esters",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "We conducted a nested case-control study using data from a population-based cohort study in adults aged 20-65 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Blood sampling and data collection took place during 1993-1997 and subjects were followed for 8-13 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in a Dutch adult population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "plasma n-6 and n-3 PUFA in cholesteryl esters",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22633188/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12962464264043316,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "22633189|Calcium|Heart failure",
+      "pmid": "22633189",
+      "pmcid": "",
+      "published_date": "2012-07-01",
+      "title": "Vitamin D receptor activation and prevention of arterial ageing.",
+      "authors": [
+        "Cozzolino M",
+        "Stucchi A",
+        "Rizzo MA",
+        "Soldati L",
+        "Cusi D",
+        "Ciceri P",
+        "Brenna I",
+        "Elli F",
+        "Gallieni M"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22633189/",
+      "exposure": "Calcium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of vitamin D receptor activation in chronic kidney disease, not an original study with incident heart failure results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22633189|Vitamin D|Heart failure",
+      "pmid": "22633189",
+      "pmcid": "",
+      "published_date": "2012-07-01",
+      "title": "Vitamin D receptor activation and prevention of arterial ageing.",
+      "authors": [
+        "Cozzolino M",
+        "Stucchi A",
+        "Rizzo MA",
+        "Soldati L",
+        "Cusi D",
+        "Ciceri P",
+        "Brenna I",
+        "Elli F",
+        "Gallieni M"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22633189/",
+      "exposure": "Vitamin D",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review discussing vitamin D receptor activators and cardiovascular risk without original incident heart failure data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22633567|Vitamin D|Cardiovascular disease",
+      "pmid": "22633567",
+      "pmcid": "",
+      "published_date": "2012-07-01",
+      "title": "Future directions in vitamin D and cardiovascular research.",
+      "authors": [
+        "Zittermann A",
+        "Börgermann J",
+        "Gummert JF",
+        "Pilz S"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22633567/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a viewpoint article outlining future research directions, not an original study reporting cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

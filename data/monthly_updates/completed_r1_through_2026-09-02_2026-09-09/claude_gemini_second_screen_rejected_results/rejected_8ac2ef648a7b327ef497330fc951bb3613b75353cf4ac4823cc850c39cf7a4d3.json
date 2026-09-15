@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T09:48:40.319607-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "31142457|Ultra-processed food intake|Cardiovascular disease",
+    "31142457|Ultra-processed food intake|Coronary heart disease",
+    "31142774|Magnesium|Cardiovascular disease",
+    "31142774|Magnesium|Coronary heart disease",
+    "31143226|Vitamin D|Cardiovascular disease",
+    "31143397|Alcohol|Hemorrhagic stroke",
+    "31143397|Alcohol|Ischemic stroke",
+    "31143397|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31143226|Vitamin D|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "31142457|Ultra-processed food intake|Cardiovascular disease",
+      "pmid": "31142457",
+      "pmcid": "PMC6538975",
+      "published_date": "2019-05-29",
+      "title": "Ultra-processed food intake and risk of cardiovascular disease: prospective cohort study (NutriNet-Santé).",
+      "authors": [
+        "Srour B",
+        "Fezeu LK",
+        "Kesse-Guyot E",
+        "Allès B",
+        "Méjean C",
+        "Andrianasolo RM",
+        "Chazelas E",
+        "Deschasaux M",
+        "Hercberg S",
+        "Galan P",
+        "Monteiro CA",
+        "Julia C",
+        "Touvier M"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+      "exposure": "Ultra-processed food intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting incident overall cardiovascular disease risk per increment in ultra-processed food intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.12,
+        "effect_type": "HR",
+        "ci_lower": 1.05,
+        "ci_upper": 1.2,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 105159,
+        "cases": 1409,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective, median follow-up 5.2 years",
+        "continent": "Europe",
+        "country": "France",
+        "location": "NutriNet-Santé cohort, France",
+        "ethnicity": "NA",
+        "population": "Adults aged at least 18 years in the NutriNet-Santé cohort",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "NutriNet-Santé cohort, France 2009-18. 105 159 participants aged at least 18 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 5.2 years, intake of ultra-processed food was associated with a higher risk of overall cardiovascular disease (1409 cases; hazard ratio for an absolute increment of 10 in the percentage of ultra-processed foods in the diet 1.12 (95% confidence interval 1.05 to 1.20); P<0.001, 518 208 person years, incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years), coronary heart disease risk (665 cases; hazard ratio 1.13 (1.02 to 1.24); P=0.02, 520 319 person years, incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively), and cerebrovascular disease risk (829 cases; hazard ratio 1.11 (1.01 to 1.21); P=0.02, 520 023 person years, incidence rates 163 and 144 per 100 000 person years, in high and low consumers, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "During a median follow-up of 5.2 years, intake of ultra-processed food was associated with a higher risk of overall cardiovascular disease (1409 cases; hazard ratio for an absolute increment of 10 in the percentage of ultra-processed foods in the diet 1.12 (95% confidence interval 1.05 to 1.20); P<0.001, 518 208 person years, incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years), coronary heart disease risk (665 cases; hazard ratio 1.13 (1.02 to 1.24); P=0.02, 520 319 person years, incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively), and cerebrovascular disease risk (829 cases; hazard ratio 1.11 (1.01 to 1.21); P=0.02, 520 023 person years, incidence rates 163 and 144 per 100 000 person years, in high and low consumers, respectively). These results remained statistically significant after adjustment for several markers of the nutritional quality of the diet (saturated fatty acids, sodium and sugar intakes, dietary fibre, or a healthy dietary pattern derived by principal component analysis) and after a large range of sensitivity analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "During a median follow-up of 5.2 years, intake of ultra-processed food was associated with a higher risk of overall cardiovascular disease (1409 cases; hazard ratio for an absolute increment of 10 in the percentage of ultra-processed foods in the diet 1.12 (95% confidence interval 1.05 to 1.20); P<0.001, 518 208 person years, incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years), coronary heart disease risk (665 cases; hazard ratio 1.13 (1.02 to 1.24); P=0.02, 520 319 person years, incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively), and cerebrovascular disease risk (829 cases; hazard ratio 1.11 (1.01 to 1.21); P=0.02, 520 023 person years, incidence rates 163 and 144 per 100 000 person years, in high and low consumers, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P<0.001, 518 208 person years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "prospective associations between consumption of ultra-processed foods and risk of cardiovascular diseases. Population based cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, design"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "NutriNet-Santé cohort, France 2009-18.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "NutriNet-Santé cohort, France 2009-18.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary intakes were collected using repeated 24 hour dietary records",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "31142457|Ultra-processed food intake|Coronary heart disease",
+      "pmid": "31142457",
+      "pmcid": "PMC6538975",
+      "published_date": "2019-05-29",
+      "title": "Ultra-processed food intake and risk of cardiovascular disease: prospective cohort study (NutriNet-Santé).",
+      "authors": [
+        "Srour B",
+        "Fezeu LK",
+        "Kesse-Guyot E",
+        "Allès B",
+        "Méjean C",
+        "Andrianasolo RM",
+        "Chazelas E",
+        "Deschasaux M",
+        "Hercberg S",
+        "Galan P",
+        "Monteiro CA",
+        "Julia C",
+        "Touvier M"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+      "exposure": "Ultra-processed food intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same cohort reports a separate hazard ratio for incident coronary heart disease with ultra-processed food intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.13,
+        "effect_type": "HR",
+        "ci_lower": 1.02,
+        "ci_upper": 1.24,
+        "p_value": 0.02,
+        "ci_confidence_level": 95,
+        "total_n": 105159,
+        "cases": 665,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective, median follow-up 5.2 years",
+        "continent": "Europe",
+        "country": "France",
+        "location": "NutriNet-Santé cohort, France",
+        "ethnicity": "NA",
+        "population": "Adults aged at least 18 years in the NutriNet-Santé cohort",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "NutriNet-Santé cohort, France 2009-18. 105 159 participants aged at least 18 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 5.2 years, intake of ultra-processed food was associated with a higher risk of overall cardiovascular disease (1409 cases; hazard ratio for an absolute increment of 10 in the percentage of ultra-processed foods in the diet 1.12 (95% confidence interval 1.05 to 1.20); P<0.001, 518 208 person years, incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years), coronary heart disease risk (665 cases; hazard ratio 1.13 (1.02 to 1.24); P=0.02, 520 319 person years, incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively), and cerebrovascular disease risk (829 cases; hazard ratio 1.11 (1.01 to 1.21); P=0.02, 520 023 person years, incidence rates 163 and 144 per 100 000 person years, in high and low consumers, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "During a median follow-up of 5.2 years, intake of ultra-processed food was associated with a higher risk of overall cardiovascular disease (1409 cases; hazard ratio for an absolute increment of 10 in the percentage of ultra-processed foods in the diet 1.12 (95% confidence interval 1.05 to 1.20); P<0.001, 518 208 person years, incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years), coronary heart disease risk (665 cases; hazard ratio 1.13 (1.02 to 1.24); P=0.02, 520 319 person years, incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively), and cerebrovascular disease risk (829 cases; hazard ratio 1.11 (1.01 to 1.21); P=0.02, 520 023 person years, incidence rates 163 and 144 per 100 000 person years, in high and low consumers, respectively). These results remained statistically significant after adjustment for several markers of the nutritional quality of the diet (saturated fatty acids, sodium and sugar intakes, dietary fibre, or a healthy dietary pattern derived by principal component analysis) and after a large range of sensitivity analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "During a median follow-up of 5.2 years, intake of ultra-processed food was associated with a higher risk of overall cardiovascular disease (1409 cases; hazard ratio for an absolute increment of 10 in the percentage of ultra-processed foods in the diet 1.12 (95% confidence interval 1.05 to 1.20); P<0.001, 518 208 person years, incidence rates in high consumers of ultra-processed foods (fourth quarter) 277 per 100 000 person years, and in low consumers (first quarter) 242 per 100 000 person years), coronary heart disease risk (665 cases; hazard ratio 1.13 (1.02 to 1.24); P=0.02, 520 319 person years, incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively), and cerebrovascular disease risk (829 cases; hazard ratio 1.11 (1.01 to 1.21); P=0.02, 520 023 person years, incidence rates 163 and 144 per 100 000 person years, in high and low consumers, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P=0.02, 520 319 person years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "incidence rates 124 and 109 per 100 000 person years, in the high and low consumers, respectively",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Population based cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, design"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "NutriNet-Santé cohort, France 2009-18.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "NutriNet-Santé cohort, France 2009-18.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary intakes were collected using repeated 24 hour dietary records",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31142457/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.02",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "31142774|Magnesium|Cardiovascular disease",
+      "pmid": "31142774",
+      "pmcid": "PMC6541600",
+      "published_date": "2019-05-29",
+      "title": "Serum Magnesium is associated with Carotid Atherosclerosis in patients with high cardiovascular risk (CORDIOPREV Study).",
+      "authors": [
+        "Rodríguez-Ortiz ME",
+        "Gómez-Delgado F",
+        "Arenas de Larriva AP",
+        "Canalejo A",
+        "Gómez-Luna P",
+        "Herencia C",
+        "López-Moreno J",
+        "Rodríguez M",
+        "López-Miranda J",
+        "Almadén Y"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31142774/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The outcome is carotid intima-media thickness, an imaging surrogate, not incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31142774|Magnesium|Coronary heart disease",
+      "pmid": "31142774",
+      "pmcid": "PMC6541600",
+      "published_date": "2019-05-29",
+      "title": "Serum Magnesium is associated with Carotid Atherosclerosis in patients with high cardiovascular risk (CORDIOPREV Study).",
+      "authors": [
+        "Rodríguez-Ortiz ME",
+        "Gómez-Delgado F",
+        "Arenas de Larriva AP",
+        "Canalejo A",
+        "Gómez-Luna P",
+        "Herencia C",
+        "López-Moreno J",
+        "Rodríguez M",
+        "López-Miranda J",
+        "Almadén Y"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31142774/",
+      "exposure": "Magnesium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Participants already had coronary heart disease and only carotid intima-media thickness was assessed, so no incident coronary heart disease endpoint is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143226|Vitamin D|Cardiovascular disease",
+      "pmid": "31143226",
+      "pmcid": "PMC6527149",
+      "published_date": "2018-11-01",
+      "title": "The association between the serum 25-hydroxyvitamin D level and cardiovascular events in individuals with and without metabolic syndrome.",
+      "authors": [
+        "Kiani K",
+        "Roohafza H",
+        "Gharipour M",
+        "Dianatkhah M",
+        "Talaei M",
+        "Oveisgharan S",
+        "Sarrafzadegan N",
+        "Sadeghi M"
+      ],
+      "journal": "ARYA atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a cohort reporting serum 25(OH)D and risk of incident cardiovascular disease events.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.19,
+        "effect_type": "OR",
+        "ci_lower": 0.05,
+        "ci_upper": 0.73,
+        "p_value": 0.016,
+        "ci_confidence_level": 95.0,
+        "total_n": 110,
+        "cases": 55,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "nested case-control within prospective cohort with follow-up",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Iranian adults with and without metabolic syndrome from the Isfahan Cohort Study",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC), 55 patients with CVD events were selected as case group, and 55 sex- and age-matched individuals without CVD events as control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, methods; total_n derived from reported group counts 55 + 55 = 110"
+          },
+          "cases": {
+            "excerpt": "In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC), 55 patients with CVD events were selected as case group, and 55 sex- and age-matched individuals without CVD events as control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The level of 25(OH)D significantly decreased risk of incidence of CVD events in individuals without MetS after adjusting for age, sex, nutrition, and exposure to sunlight [0.19 (0.05-0.73); P = 0.016].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The level of 25(OH)D significantly decreased risk of incidence of CVD events in individuals without MetS after adjusting for age, sex, nutrition, and exposure to sunlight [0.19 (0.05-0.73); P = 0.016].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = 0.016",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "The level of 25(OH)D significantly decreased risk of incidence of CVD events",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "at the baseline of study and after the follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "in an Iranian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The level of 25(OH)D in individuals with and without MetS",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "0.016",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_level_assumed": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31143397|Alcohol|Hemorrhagic stroke",
+      "pmid": "31143397",
+      "pmcid": "PMC6526339",
+      "published_date": "2019-03-01",
+      "title": "Pattern of stroke in a rural Kenyan hospital.",
+      "authors": [
+        "Ominde BS",
+        "Ogeng'o JA",
+        "Misiani MK",
+        "Kariuki BN"
+      ],
+      "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143397/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Descriptive hospital series reporting stroke subtype frequencies and risk-factor prevalence, with no incidence estimate for alcohol and hemorrhagic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143397|Alcohol|Ischemic stroke",
+      "pmid": "31143397",
+      "pmcid": "PMC6526339",
+      "published_date": "2019-03-01",
+      "title": "Pattern of stroke in a rural Kenyan hospital.",
+      "authors": [
+        "Ominde BS",
+        "Ogeng'o JA",
+        "Misiani MK",
+        "Kariuki BN"
+      ],
+      "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143397/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Only prevalence of alcohol abuse among admitted stroke patients is described, without any incidence analysis for ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143397|Alcohol|Stroke",
+      "pmid": "31143397",
+      "pmcid": "PMC6526339",
+      "published_date": "2019-03-01",
+      "title": "Pattern of stroke in a rural Kenyan hospital.",
+      "authors": [
+        "Ominde BS",
+        "Ogeng'o JA",
+        "Misiani MK",
+        "Kariuki BN"
+      ],
+      "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143397/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study describes stroke patterns and comorbidity prevalence in admitted patients rather than incident stroke risk by alcohol exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

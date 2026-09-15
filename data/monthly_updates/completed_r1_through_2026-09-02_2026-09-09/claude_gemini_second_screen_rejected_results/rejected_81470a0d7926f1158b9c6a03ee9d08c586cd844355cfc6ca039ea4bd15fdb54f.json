@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T01:43:10.039325-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "19240313|Dairy|Cardiovascular disease",
+    "19240313|Dairy|Coronary heart disease",
+    "19243668|Docosahexaenoic acid|Cardiovascular disease",
+    "19243668|Docosahexaenoic acid|Coronary heart disease",
+    "19243668|Eicosapentaenoic acid|Cardiovascular disease",
+    "19243668|Eicosapentaenoic acid|Coronary heart disease",
+    "19243668|Linoleic acid|Cardiovascular disease",
+    "19243668|Linoleic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 19240313|Dairy|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "19240313|Dairy|Cardiovascular disease",
+      "pmid": "19240313",
+      "pmcid": "",
+      "published_date": "2008",
+      "title": "A case-control study of risk factors for coronary heart disease in urban Indian middle-aged males.",
+      "authors": [
+        "Jain P",
+        "Jain P",
+        "Bhandari S",
+        "Siddhu A"
+      ],
+      "journal": "Indian heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports angiographically proven coronary heart disease as the endpoint, not incidence of the composite cardiovascular disease endpoint (CVD appears only as family history).",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19240313|Dairy|Coronary heart disease",
+      "pmid": "19240313",
+      "pmcid": "",
+      "published_date": "2008",
+      "title": "A case-control study of risk factors for coronary heart disease in urban Indian middle-aged males.",
+      "authors": [
+        "Jain P",
+        "Jain P",
+        "Bhandari S",
+        "Siddhu A"
+      ],
+      "journal": "Indian heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of urban Indian middle-aged males reporting an adjusted odds ratio for full cream milk (dairy) consumption and angiographically proven coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.113,
+        "effect_type": "OR",
+        "ci_lower": 1.176,
+        "ci_upper": 3.798,
+        "p_value": 0.012370287656473807,
+        "ci_confidence_level": 95,
+        "total_n": 394,
+        "cases": 197,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "India",
+        "location": "New Delhi",
+        "ethnicity": "native Indians",
+        "population": "Middle-aged urban males with angiographically proven CHD and age- and gender-matched healthy controls",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A hospital-based case-control study was performed on 197 middle-aged urban males (age 40-64 years) with angiographically proven CHD and 197 age (32 years) and gender-matched healthy controls in a tertiary cardiac care center of New Delhi.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods; total_n derived from reported group counts 197 + 197 = 394"
+          },
+          "cases": {
+            "excerpt": "A hospital-based case-control study was performed on 197 middle-aged urban males (age 40-64 years) with angiographically proven CHD and 197 age (32 years) and gender-matched healthy controls in a tertiary cardiac care center of New Delhi.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Logistic regression analysis showed that history of diabetes mellitus (OR 4.934, 95% CI 2.320-10.494), low education (OR 2.410, 95% CI 1.261-4.608), full cream milk consumption (OR 2.113 95% CI 1.176-3.798), and family history of premature cardiovascular disease (CVD) (OR 1.810, 95% CI 1.064-3.079) were independent risk factors for CHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Logistic regression analysis showed that history of diabetes mellitus (OR 4.934, 95% CI 2.320-10.494), low education (OR 2.410, 95% CI 1.261-4.608), full cream milk consumption (OR 2.113 95% CI 1.176-3.798), and family history of premature cardiovascular disease (CVD) (OR 1.810, 95% CI 1.064-3.079) were independent risk factors for CHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A hospital-based case-control study was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "a tertiary cardiac care center of New Delhi",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "There are few case-control studies on native Indians",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, background"
+          },
+          "location": {
+            "excerpt": "a tertiary cardiac care center of New Delhi",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "197 middle-aged urban males (age 40-64 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Prevalence of coronary risk factors with special emphasis on diet was determined by administration of a pre-tested questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19240313/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.29907584327085907,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "19243668|Docosahexaenoic acid|Cardiovascular disease",
+      "pmid": "19243668",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Dietary saturated and unsaturated fats as determinants of blood pressure and vascular function.",
+      "authors": [
+        "Hall WL"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19243668/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary fats and vascular function, not an original human study of disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19243668|Docosahexaenoic acid|Coronary heart disease",
+      "pmid": "19243668",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Dietary saturated and unsaturated fats as determinants of blood pressure and vascular function.",
+      "authors": [
+        "Hall WL"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19243668/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary fats and vascular function, not an original human study of disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19243668|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "19243668",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Dietary saturated and unsaturated fats as determinants of blood pressure and vascular function.",
+      "authors": [
+        "Hall WL"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19243668/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary fats and vascular function, not an original human study of disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19243668|Eicosapentaenoic acid|Coronary heart disease",
+      "pmid": "19243668",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Dietary saturated and unsaturated fats as determinants of blood pressure and vascular function.",
+      "authors": [
+        "Hall WL"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19243668/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary fats and vascular function, not an original human study of disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19243668|Linoleic acid|Cardiovascular disease",
+      "pmid": "19243668",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Dietary saturated and unsaturated fats as determinants of blood pressure and vascular function.",
+      "authors": [
+        "Hall WL"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19243668/",
+      "exposure": "Linoleic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary fats and vascular function, not an original human study of disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19243668|Linoleic acid|Coronary heart disease",
+      "pmid": "19243668",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Dietary saturated and unsaturated fats as determinants of blood pressure and vascular function.",
+      "authors": [
+        "Hall WL"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19243668/",
+      "exposure": "Linoleic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary fats and vascular function, not an original human study of disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

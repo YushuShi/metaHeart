@@ -1,0 +1,1051 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.17,
+    "ci_low": 1.04,
+    "ci_upp": 1.3,
+    "pi_low": 0.36,
+    "pi_upp": 3.79,
+    "interpretation": "Statistically significant (increased risk/odds)",
+    "i2": 56.99,
+    "tau2": 0.01,
+    "eggers_p": 0.9405247203377638,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Bigornia SJ et al. (2023) [PMID: 35733368]",
+        "pooled_es": 1.2107303944813819,
+        "ci_low": 1.1504517960186762,
+        "ci_upp": 1.274167325561936,
+        "is_significant": true
+      },
+      {
+        "omitted": "Kaluza J et al. (2015) [PMID: 26005173]",
+        "pooled_es": 1.151456452097564,
+        "ci_low": 0.942452109508786,
+        "ci_upp": 1.4068109643981328,
+        "is_significant": false
+      },
+      {
+        "omitted": "Kaluza J et al. (2014) [PMID: 24926039]",
+        "pooled_es": 1.1231223183838475,
+        "ci_low": 0.982747319739376,
+        "ci_upp": 1.283548392059143,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.2368,
+    "baseline_risk_percent": 23.68,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an overall effect size of 1.17 (95% CI: 1.04–1.3), suggesting that processed meat intake is associated with a higher risk of heart failure. However, this association should be interpreted with caution, as there was substantial between-study heterogeneity (I² = 56.99%), reflecting considerable variability across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Bigornia SJ et al. (2023) [PMID: 35733368]</th>\n      <td>0.0423</td>\n      <td>0.0653</td>\n      <td>-0.0857</td>\n      <td>0.1704</td>\n      <td>-</td>\n      <td>3242.0</td>\n    </tr>\n    <tr>\n      <th>Kaluza J et al. (2015) [PMID: 26005173]</th>\n      <td>0.1790</td>\n      <td>0.0528</td>\n      <td>0.0756</td>\n      <td>0.2824</td>\n      <td>2806.0</td>\n      <td>34057.0</td>\n    </tr>\n    <tr>\n      <th>Kaluza J et al. (2014) [PMID: 24926039]</th>\n      <td>0.2469</td>\n      <td>0.0757</td>\n      <td>0.0985</td>\n      <td>0.3952</td>\n      <td>2891.0</td>\n      <td>37035.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/processed_meat_intake/forest_heart_failure_incidence_primary.png?t=7119",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/processed_meat_intake/funnel_heart_failure_incidence_primary.png?t=2445",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/processed_meat_intake/baujat_heart_failure_incidence_primary.png?t=7855",
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Processed meat intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:72b3a0117ad741973982319e",
+      "Direct Exposure": "Processed meat intake",
+      "Displayed Exposure": "Processed meat intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2525,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Kaluza J et al. (2014) [PMID: 24926039]",
+      "PMID": "24926039",
+      "PMCID": "",
+      "Effect Size": 1.28,
+      "Lower CI": 1.1,
+      "Upper CI": 1.48,
+      "P Value": 0.01,
+      "Population": "Men aged 45 to 79 years with no history of heart failure, ischemic heart disease, or cancer at baseline",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Processed and unprocessed red meat consumption and risk of heart failure: prospective study of men.",
+      "Authors": "Kaluza J, Akesson A, Wolk A",
+      "Journal": "Circulation. Heart failure",
+      "Year": "2014",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/24926039/",
+      "Effect Type": "RR",
+      "SE": 0.0756983062730444,
+      "Sample Size": 37035,
+      "Cases": 2891,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Mean follow-up of 11.8 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "≥75 g/d versus <25 g/d",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Meat consumption was assessed with a self-administered questionnaire in 1997.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 11.8 years, 2891 incidences and 266 deaths from HF were ascertained.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "comparison": {
+          "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "confidence_interval": {
+          "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence and 2.43 (95% confidence interval, 1.52-3.88, P trend<0.001) higher risk of HF mortality.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "continent": {
+          "excerpt": "The population-based prospective Cohort of Swedish Men",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "design": {
+          "excerpt": "The population-based prospective Cohort of Swedish Men included 37 035 men",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "effect_size": {
+          "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence and 2.43 (95% confidence interval, 1.52-3.88, P trend<0.001) higher risk of HF mortality. The consumption of unprocessed meat was not associated with increased risk of incidence of HF or mortality from HF.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Meat consumption was assessed with a self-administered questionnaire in 1997.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "gender": {
+          "excerpt": "The population-based prospective Cohort of Swedish Men included 37 035 men, aged 45 to 79 years",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "location": null,
+        "p_value": {
+          "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "sample_size": {
+          "excerpt": "The population-based prospective Cohort of Swedish Men included 37 035 men, aged 45 to 79 years, with no history of HF, ischemic heart disease, or cancer at baseline.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 11.8 years",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/24926039/",
+      "extraction_supporting_text": {
+        "sample_size": "The population-based prospective Cohort of Swedish Men included 37 035 men, aged 45 to 79 years, with no history of HF, ischemic heart disease, or cancer at baseline.",
+        "cases": "During a mean follow-up of 11.8 years, 2891 incidences and 266 deaths from HF were ascertained.",
+        "effect_size": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence and 2.43 (95% confidence interval, 1.52-3.88, P trend<0.001) higher risk of HF mortality. The consumption of unprocessed meat was not associated with increased risk of incidence of HF or mortality from HF.",
+        "effect_direction": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d",
+        "p_value": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence",
+        "confidence_interval": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence and 2.43 (95% confidence interval, 1.52-3.88, P trend<0.001) higher risk of HF mortality.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d",
+        "design": "The population-based prospective Cohort of Swedish Men included 37 035 men",
+        "timing": "During a mean follow-up of 11.8 years",
+        "continent": "The population-based prospective Cohort of Swedish Men",
+        "gender": "The population-based prospective Cohort of Swedish Men included 37 035 men, aged 45 to 79 years",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "24926039|Processed meat intake|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2891,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.1,
+        "ci_scale": "ratio",
+        "ci_upper": 1.48,
+        "comparison_type": "≥75 g/d versus <25 g/d",
+        "continent": "Europe",
+        "country": "Sweden",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.28,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 11.8 years, 2891 incidences and 266 deaths from HF were ascertained.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "comparison": {
+            "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "confidence_interval": {
+            "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence and 2.43 (95% confidence interval, 1.52-3.88, P trend<0.001) higher risk of HF mortality.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "continent": {
+            "excerpt": "The population-based prospective Cohort of Swedish Men",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "design": {
+            "excerpt": "The population-based prospective Cohort of Swedish Men included 37 035 men",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "effect_size": {
+            "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence and 2.43 (95% confidence interval, 1.52-3.88, P trend<0.001) higher risk of HF mortality. The consumption of unprocessed meat was not associated with increased risk of incidence of HF or mortality from HF.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Meat consumption was assessed with a self-administered questionnaire in 1997.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "gender": {
+            "excerpt": "The population-based prospective Cohort of Swedish Men included 37 035 men, aged 45 to 79 years",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "location": null,
+          "p_value": {
+            "excerpt": "Men who consumed ≥75 g/d processed meat compared with those who consumed <25 g/d had a 1.28 (95% confidence interval, 1.10-1.48, P trend=0.01) higher risk of HF incidence",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "sample_size": {
+            "excerpt": "The population-based prospective Cohort of Swedish Men included 37 035 men, aged 45 to 79 years, with no history of HF, ischemic heart disease, or cancer at baseline.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 11.8 years",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24926039/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.01,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "P trend=0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Men aged 45 to 79 years with no history of heart failure, ischemic heart disease, or cancer at baseline",
+        "reported_effect_type": "RR",
+        "timing": "Mean follow-up of 11.8 years",
+        "total_n": 37035,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "ec6dd60c7b44591cb1f20b8fd136ec310565e059e5a6d55d152a6afb15be0679",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "257349e9727007401430ec2b35ad7c6de84d2999867b4494b66ff65c6fb35f76"
+      },
+      "Screening Record ID": "24926039|Processed meat intake|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Processed meat intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "75a7cb60e4711f34b1c0dbab0a734035399cfe986c413ad634acab794b36d96a",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Processed meat intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:72e26f4741fc1ad31d1f6c72",
+      "Direct Exposure": "Processed meat intake",
+      "Displayed Exposure": "Processed meat intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2255,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Kaluza J et al. (2015) [PMID: 26005173]",
+      "PMID": "26005173",
+      "PMCID": "",
+      "Effect Size": 1.23,
+      "Lower CI": 1.09,
+      "Upper CI": 1.39,
+      "P Value": 0.0008447638729262006,
+      "Population": "Women aged 48-83 years with no history of heart failure or ischemic heart disease at baseline",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Long-term processed and unprocessed red meat consumption and risk of heart failure: A prospective cohort study of women.",
+      "Authors": "Kaluza J, Åkesson A, Wolk A",
+      "Journal": "International journal of cardiology",
+      "Year": "2015",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26005173/",
+      "Effect Type": "HR",
+      "SE": 0.0620230914494591,
+      "Sample Size": 34057,
+      "Cases": 2806,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "higher_vs_lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Meat consumption was assessed using a self-administered food-frequency questionnaire (FFQ)",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 13.2 years, 2806 women were diagnosed with HF.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "comparison": {
+          "excerpt": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "confidence_interval": {
+          "excerpt": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "continent": {
+          "excerpt": "Swedish Mammography Cohort",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "design": {
+          "excerpt": "The population-based prospective Swedish Mammography Cohort",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "effect_size": {
+          "excerpt": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF. Long-term high consumption of processed red meat (average from 1987 to 1997) ≥ 50 g/day in comparison to < 25 g/day was associated with HR: 1.30 (95% CI: 1.05-1.60, P-trend=0.002).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Meat consumption was assessed using a self-administered food-frequency questionnaire (FFQ)",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "gender": {
+          "excerpt": "included 34,057 women, aged 48-83 years",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The population-based prospective Swedish Mammography Cohort included 34,057 women, aged 48-83 years, with no history of HF or ischemic heart disease at baseline (in 1997).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        },
+        "timing": {
+          "excerpt": "prospective cohort study of women",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/26005173/",
+      "extraction_supporting_text": {
+        "sample_size": "The population-based prospective Swedish Mammography Cohort included 34,057 women, aged 48-83 years, with no history of HF or ischemic heart disease at baseline (in 1997).",
+        "cases": "During a mean follow-up of 13.2 years, 2806 women were diagnosed with HF.",
+        "effect_size": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF. Long-term high consumption of processed red meat (average from 1987 to 1997) ≥ 50 g/day in comparison to < 25 g/day was associated with HR: 1.30 (95% CI: 1.05-1.60, P-trend=0.002).",
+        "effect_direction": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day",
+        "design": "The population-based prospective Swedish Mammography Cohort",
+        "timing": "prospective cohort study of women",
+        "continent": "Swedish Mammography Cohort",
+        "gender": "included 34,057 women, aged 48-83 years",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "26005173|Processed meat intake|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2806,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.09,
+        "ci_scale": "ratio",
+        "ci_upper": 1.39,
+        "comparison_type": "higher_vs_lower",
+        "continent": "Europe",
+        "country": "Sweden",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.23,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 13.2 years, 2806 women were diagnosed with HF.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "comparison": {
+            "excerpt": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "confidence_interval": {
+            "excerpt": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "continent": {
+            "excerpt": "Swedish Mammography Cohort",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "design": {
+            "excerpt": "The population-based prospective Swedish Mammography Cohort",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "effect_size": {
+            "excerpt": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF. Long-term high consumption of processed red meat (average from 1987 to 1997) ≥ 50 g/day in comparison to < 25 g/day was associated with HR: 1.30 (95% CI: 1.05-1.60, P-trend=0.002).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Meat consumption was assessed using a self-administered food-frequency questionnaire (FFQ)",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "gender": {
+            "excerpt": "included 34,057 women, aged 48-83 years",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The population-based prospective Swedish Mammography Cohort included 34,057 women, aged 48-83 years, with no history of HF or ischemic heart disease at baseline (in 1997).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          },
+          "timing": {
+            "excerpt": "prospective cohort study of women",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26005173/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0008447638729262006,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Women aged 48-83 years with no history of heart failure or ischemic heart disease at baseline",
+        "reported_effect_type": "HR",
+        "standard_error": 0.062023091449459083,
+        "timing": "prospective",
+        "total_n": 34057,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "26005173|Processed meat intake|Heart failure",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "The population-based prospective Swedish Mammography Cohort included 34,057 women, aged 48-83 years, with no history of HF or ischemic heart disease at baseline (in 1997).",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "Cox proportional hazard regression models were used to estimate hazard ratios (HRs) with 95% confidence intervals (CIs).",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "Women who consumed ≥ 50 g/day processed red meat compared to those who consumed < 25 g/day had a 1.23 (95% CI: 1.09-1.39, P-trend=0.003) higher risk of HF.",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The abstract supports pooling: this prospective cohort assessed incident heart failure in women without baseline heart failure or ischemic heart disease and reports an HR with a 95% CI for a defined processed-meat contrast. The only disputed field is poolability; no source-supported reason for nonpoolability is present.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "43ea86740ee95aba5a45608d8402514832055746c33b1ac967417ef3b79765ce",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "dbcf5db4288a0a0d9377ea2461a45a1386f295df5d0b5942cd20b276ac3eed8e",
+        "selected_source_sha256": "6ab5cb2c181335a4dd3cefa90d8948718a3fe757b8b4be49d1eca9f2a5e29844",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "905920f00948d0f4bf02ec4211a25bb6deda1c39b298104be8c50f2c483b47d1",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "26005173|Processed meat intake|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Processed meat intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "fa0736b75d679bf46de5e2254d2ac40fc89c4f204b8760a0d09af750ee299e82",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Processed meat intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:0c0450dd3f6179b61fa424a4",
+      "Direct Exposure": "Processed meat intake",
+      "Displayed Exposure": "Processed meat intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Bigornia SJ et al. (2023) [PMID: 35733368]",
+      "PMID": "35733368",
+      "PMCID": "PMC9989707",
+      "Effect Size": 1.05,
+      "Lower CI": 0.9,
+      "Upper CI": 1.21,
+      "P Value": 0.5181693381133408,
+      "Population": "African American adults without baseline CVD in the Jackson Heart Study",
+      "Location": "Jackson, MS, USA",
+      "Gender": "NA",
+      "Ethnicity": "African American",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Red meat consumption, incident CVD and the influence of dietary quality in the Jackson Heart Study.",
+      "Authors": "Bigornia SJ, Noel SE, Porter C, Zhang X, Talegawker SA, Carithers T, Correa A, Tucker KL",
+      "Journal": "Public health nutrition",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+      "Effect Type": "HR",
+      "SE": 0.0755067127766468,
+      "Sample Size": 3242,
+      "Cases": null,
+      "Estimated Cases": 768,
+      "Design": "Prospective cohort",
+      "Timing": "9.8 years of follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "Values are HR (95 % CI) and can be interpreted as the increase in risk associated with each three serving/week increase in the meat exposure of interest.",
+          "location": "Table 3 footnote",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+        },
+        "confidence_interval": {
+          "excerpt": "Table 3 Associations between meat consumption and incidence of CVD † Meat, three servings/week ‡ Full sample n 3242 HR 95 % CI All CVD (cases/1000 P-Y) 10·2 Total meat 1·00 0·91, 1·11 Unprocessed red meat 1·06 0·86, 1·29 Processed meat 0·98 0·86, 1·12 CHD (cases/1000 P-Y) 3·8 Total meat 1·02 0·87, 1·19 Unprocessed red meat 1·11 0·82, 1·50 Processed meat 0·95 0·77, 1·18 Stroke (cases/1000 P-Y) 2·6 Total meat 0·94 0·77, 1·16 Unprocessed red meat 1·43 1·07, 1·90 * Processed meat 0·71 0·50, 1·00 Heart failure (cases/1000 P-Y) 5·9 Total meat 1·04 0·92, 1·17 Unprocessed red meat 0·99 0·76, 1·3 Processed meat 1·05 0·90, 1·21 HR, hazard ratio; P-Y, person-years.",
+          "location": "Table 3, Heart failure row",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+        },
+        "continent": {
+          "excerpt": "Jackson, MS, USA.",
+          "location": "Abstract, setting",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+        },
+        "design": {
+          "excerpt": "We investigated the prospective associations between meat consumption and CVD",
+          "location": "Abstract, opening sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+        },
+        "effect_size": {
+          "excerpt": "Table 3 Associations between meat consumption and incidence of CVD † Meat, three servings/week ‡ Full sample n 3242 HR 95 % CI All CVD (cases/1000 P-Y) 10·2 Total meat 1·00 0·91, 1·11 Unprocessed red meat 1·06 0·86, 1·29 Processed meat 0·98 0·86, 1·12 CHD (cases/1000 P-Y) 3·8 Total meat 1·02 0·87, 1·19 Unprocessed red meat 1·11 0·82, 1·50 Processed meat 0·95 0·77, 1·18 Stroke (cases/1000 P-Y) 2·6 Total meat 0·94 0·77, 1·16 Unprocessed red meat 1·43 1·07, 1·90 * Processed meat 0·71 0·50, 1·00 Heart failure (cases/1000 P-Y) 5·9 Total meat 1·04 0·92, 1·17 Unprocessed red meat 0·99 0·76, 1·3 Processed meat 1·05 0·90, 1·21 HR, hazard ratio; P-Y, person-years.",
+          "location": "Table 3, Heart failure row",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+        },
+        "ethnicity": {
+          "excerpt": "among African American (AA) adults",
+          "location": "Abstract, opening sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Unprocessed red and processed meat intake ascertainment",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "Jackson, MS, USA.",
+          "location": "Abstract, setting",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+          "location": "Abstract, study population",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+        },
+        "timing": {
+          "excerpt": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/",
+      "extraction_supporting_text": {
+        "sample_size": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+        "cases": "",
+        "effect_size": "Table 3 Associations between meat consumption and incidence of CVD † Meat, three servings/week ‡ Full sample n 3242 HR 95 % CI All CVD (cases/1000 P-Y) 10·2 Total meat 1·00 0·91, 1·11 Unprocessed red meat 1·06 0·86, 1·29 Processed meat 0·98 0·86, 1·12 CHD (cases/1000 P-Y) 3·8 Total meat 1·02 0·87, 1·19 Unprocessed red meat 1·11 0·82, 1·50 Processed meat 0·95 0·77, 1·18 Stroke (cases/1000 P-Y) 2·6 Total meat 0·94 0·77, 1·16 Unprocessed red meat 1·43 1·07, 1·90 * Processed meat 0·71 0·50, 1·00 Heart failure (cases/1000 P-Y) 5·9 Total meat 1·04 0·92, 1·17 Unprocessed red meat 0·99 0·76, 1·3 Processed meat 1·05 0·90, 1·21 HR, hazard ratio; P-Y, person-years.",
+        "effect_direction": "Values are HR (95 % CI) and can be interpreted as the increase in risk associated with each three serving/week increase in the meat exposure of interest.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Table 3 Associations between meat consumption and incidence of CVD † Meat, three servings/week ‡ Full sample n 3242 HR 95 % CI All CVD (cases/1000 P-Y) 10·2 Total meat 1·00 0·91, 1·11 Unprocessed red meat 1·06 0·86, 1·29 Processed meat 0·98 0·86, 1·12 CHD (cases/1000 P-Y) 3·8 Total meat 1·02 0·87, 1·19 Unprocessed red meat 1·11 0·82, 1·50 Processed meat 0·95 0·77, 1·18 Stroke (cases/1000 P-Y) 2·6 Total meat 0·94 0·77, 1·16 Unprocessed red meat 1·43 1·07, 1·90 * Processed meat 0·71 0·50, 1·00 Heart failure (cases/1000 P-Y) 5·9 Total meat 1·04 0·92, 1·17 Unprocessed red meat 0·99 0·76, 1·3 Processed meat 1·05 0·90, 1·21 HR, hazard ratio; P-Y, person-years.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Values are HR (95 % CI) and can be interpreted as the increase in risk associated with each three serving/week increase in the meat exposure of interest.",
+        "design": "We investigated the prospective associations between meat consumption and CVD",
+        "timing": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+        "continent": "Jackson, MS, USA.",
+        "gender": "",
+        "ethnicity": "among African American (AA) adults",
+        "location": "Jackson, MS, USA."
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": 768,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 3242,
+        "risk": 0.2368,
+        "risk_percent": 23.68,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 3242,
+        "risk": 0.2368,
+        "risk_percent": 23.68,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "35733368|Processed meat intake|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.9,
+        "ci_scale": null,
+        "ci_upper": 1.21,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "USA",
+        "design": "Prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 1.05,
+        "effect_type": "HR",
+        "ethnicity": "African American",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "Values are HR (95 % CI) and can be interpreted as the increase in risk associated with each three serving/week increase in the meat exposure of interest.",
+            "location": "Table 3 footnote",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+          },
+          "confidence_interval": {
+            "excerpt": "Table 3 Associations between meat consumption and incidence of CVD † Meat, three servings/week ‡ Full sample n 3242 HR 95 % CI All CVD (cases/1000 P-Y) 10·2 Total meat 1·00 0·91, 1·11 Unprocessed red meat 1·06 0·86, 1·29 Processed meat 0·98 0·86, 1·12 CHD (cases/1000 P-Y) 3·8 Total meat 1·02 0·87, 1·19 Unprocessed red meat 1·11 0·82, 1·50 Processed meat 0·95 0·77, 1·18 Stroke (cases/1000 P-Y) 2·6 Total meat 0·94 0·77, 1·16 Unprocessed red meat 1·43 1·07, 1·90 * Processed meat 0·71 0·50, 1·00 Heart failure (cases/1000 P-Y) 5·9 Total meat 1·04 0·92, 1·17 Unprocessed red meat 0·99 0·76, 1·3 Processed meat 1·05 0·90, 1·21 HR, hazard ratio; P-Y, person-years.",
+            "location": "Table 3, Heart failure row",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+          },
+          "continent": {
+            "excerpt": "Jackson, MS, USA.",
+            "location": "Abstract, setting",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+          },
+          "design": {
+            "excerpt": "We investigated the prospective associations between meat consumption and CVD",
+            "location": "Abstract, opening sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+          },
+          "effect_size": {
+            "excerpt": "Table 3 Associations between meat consumption and incidence of CVD † Meat, three servings/week ‡ Full sample n 3242 HR 95 % CI All CVD (cases/1000 P-Y) 10·2 Total meat 1·00 0·91, 1·11 Unprocessed red meat 1·06 0·86, 1·29 Processed meat 0·98 0·86, 1·12 CHD (cases/1000 P-Y) 3·8 Total meat 1·02 0·87, 1·19 Unprocessed red meat 1·11 0·82, 1·50 Processed meat 0·95 0·77, 1·18 Stroke (cases/1000 P-Y) 2·6 Total meat 0·94 0·77, 1·16 Unprocessed red meat 1·43 1·07, 1·90 * Processed meat 0·71 0·50, 1·00 Heart failure (cases/1000 P-Y) 5·9 Total meat 1·04 0·92, 1·17 Unprocessed red meat 0·99 0·76, 1·3 Processed meat 1·05 0·90, 1·21 HR, hazard ratio; P-Y, person-years.",
+            "location": "Table 3, Heart failure row",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+          },
+          "ethnicity": {
+            "excerpt": "among African American (AA) adults",
+            "location": "Abstract, opening sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Unprocessed red and processed meat intake ascertainment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9989707/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "Jackson, MS, USA.",
+            "location": "Abstract, setting",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+            "location": "Abstract, study population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+          },
+          "timing": {
+            "excerpt": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "Jackson, MS, USA",
+        "needs_inversion": false,
+        "p_value": 0.5181693381133408,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "African American adults without baseline CVD in the Jackson Heart Study",
+        "reported_effect_type": "HR",
+        "timing": "9.8 years of follow-up",
+        "total_n": 3242,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "6b5481d78f59090ead4b5e303a43cd808bf84e0c1163ba7628089668d0ddfa48",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "1f3dcce0539610d4f916e848077053b71dcc0a312c918bdf363f48761c156366"
+      },
+      "Screening Record ID": "35733368|Processed meat intake|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Processed meat intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "63258e9d8d362c577522bfb0b7e771a6d15b75bc4a1c066e1dc27a21c9aa7b45",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Processed meat intake",
+  "cancer": "Heart failure",
+  "disease": "Heart failure",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "a27dd10b7c24da80864883f49621393dacd331b680efaea467dd1a770398b5cf",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

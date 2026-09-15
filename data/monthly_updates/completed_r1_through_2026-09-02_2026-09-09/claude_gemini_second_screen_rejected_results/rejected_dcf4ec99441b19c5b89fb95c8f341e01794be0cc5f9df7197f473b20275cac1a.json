@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T13:21:54.922418-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "35776839|Alcohol|Myocardial infarction",
+    "35776839|Alcohol|ST-elevation myocardial infarction",
+    "35776988|Astragalus|Cardiovascular disease",
+    "35776988|Quercetin|Cardiovascular disease",
+    "35777002|Nitric oxide|Coronary heart disease",
+    "35779172|Glycine|Heart failure",
+    "35779172|Glycine|Heart failure with preserved ejection fraction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35776839|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "35776839|Alcohol|Myocardial infarction",
+      "pmid": "35776839",
+      "pmcid": "",
+      "published_date": "2022-11-15",
+      "title": "Lifestyle and metabolic risk factors in patients with early-onset myocardial infarction: a case-control study.",
+      "authors": [
+        "Wienbergen H",
+        "Boakye D",
+        "Günther K",
+        "Schmucker J",
+        "Mata Marín LA",
+        "Kerniss H",
+        "Nagrani R",
+        "Struß L",
+        "Rühle S",
+        "Retzlaff T",
+        "Fach A",
+        "Osteresch R",
+        "Hambrecht R",
+        "Ahrens W"
+      ],
+      "journal": "European journal of preventive cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an association between frequency of alcohol consumption and occurrence of early-onset myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1713,
+        "cases": 522,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Germany",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Myocardial infarction patients aged 45 years or younger and matched population controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 522 cases and 1191 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results; total_n derived from reported group counts 522 + 1191 = 1713"
+          },
+          "cases": {
+            "excerpt": "A total of 522 cases and 1191 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "higher frequency of alcohol consumption was associated with decreased EOMI risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This case-control study included myocardial infarction (MI) patients aged ≤45 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "matched controls randomly selected from the general population (German National Cohort)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "higher frequency of alcohol consumption was associated with decreased EOMI risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "35776839|Alcohol|ST-elevation myocardial infarction",
+      "pmid": "35776839",
+      "pmcid": "",
+      "published_date": "2022-11-15",
+      "title": "Lifestyle and metabolic risk factors in patients with early-onset myocardial infarction: a case-control study.",
+      "authors": [
+        "Wienbergen H",
+        "Boakye D",
+        "Günther K",
+        "Schmucker J",
+        "Mata Marín LA",
+        "Kerniss H",
+        "Nagrani R",
+        "Struß L",
+        "Rühle S",
+        "Retzlaff T",
+        "Fach A",
+        "Osteresch R",
+        "Hambrecht R",
+        "Ahrens W"
+      ],
+      "journal": "European journal of preventive cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+      "exposure": "Alcohol",
+      "cancer": "ST-elevation myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cases were drawn from an ST-elevation myocardial infarction registry, and alcohol consumption was related to occurrence of this early-onset ST-elevation myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1713,
+        "cases": 522,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Germany",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "ST-elevation myocardial infarction patients aged 45 years or younger and matched population controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 522 cases and 1191 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results; total_n derived from reported group counts 522 + 1191 = 1713"
+          },
+          "cases": {
+            "excerpt": "A total of 522 cases and 1191 controls were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "higher frequency of alcohol consumption was associated with decreased EOMI risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This case-control study included myocardial infarction (MI) patients aged ≤45 years from the Bremen ST-elevation MI Registry",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "matched controls randomly selected from the general population (German National Cohort)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "higher frequency of alcohol consumption was associated with decreased EOMI risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35776839/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "35776988|Astragalus|Cardiovascular disease",
+      "pmid": "35776988",
+      "pmcid": "PMC9239660",
+      "published_date": "2022-07-01",
+      "title": "Prediction and validation of potential molecular targets for the combination of Astragalus membranaceus and Angelica sinensis in the treatment of atherosclerosis based on network pharmacology.",
+      "authors": [
+        "Wang T",
+        "Zhou Y",
+        "Wang K",
+        "Jiang X",
+        "Wang J",
+        "Chen J"
+      ],
+      "journal": "Medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35776988/",
+      "exposure": "Astragalus",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35776988|Quercetin|Cardiovascular disease",
+      "pmid": "35776988",
+      "pmcid": "PMC9239660",
+      "published_date": "2022-07-01",
+      "title": "Prediction and validation of potential molecular targets for the combination of Astragalus membranaceus and Angelica sinensis in the treatment of atherosclerosis based on network pharmacology.",
+      "authors": [
+        "Wang T",
+        "Zhou Y",
+        "Wang K",
+        "Jiang X",
+        "Wang J",
+        "Chen J"
+      ],
+      "journal": "Medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35776988/",
+      "exposure": "Quercetin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35777002|Nitric oxide|Coronary heart disease",
+      "pmid": "35777002",
+      "pmcid": "PMC9239656",
+      "published_date": "2022-07-01",
+      "title": "Association analysis of single nucleotide polymorphisms in autophagy related 7 (ATG7) gene in patients with coronary artery disease.",
+      "authors": [
+        "Sarosh M",
+        "Nurulain SM",
+        "Shah STA",
+        "Jadoon Khan M",
+        "Muneer Z",
+        "Bibi N",
+        "Shah SFA",
+        "Hussain S"
+      ],
+      "journal": "Medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35777002/",
+      "exposure": "Nitric oxide",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study reports ATG7 gene polymorphism associations, with nitric oxide metabolites related only to genotypes rather than a population-wide estimate for coronary artery disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35779172|Glycine|Heart failure",
+      "pmid": "35779172",
+      "pmcid": "",
+      "published_date": "2022-09-01",
+      "title": "Sex-related differences in plasma amino acids of patients with ST-elevation myocardial infarction and glycine as risk marker of acute heart failure with preserved ejection fraction.",
+      "authors": [
+        "Iaremenko OB",
+        "Iordanova NK",
+        "Dudka PF",
+        "Kuchmerovska TM"
+      ],
+      "journal": "Amino acids",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+      "exposure": "Glycine",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The glycine estimate is reported only for acute heart failure with preserved ejection fraction, with no separate result for overall heart failure incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35779172|Glycine|Heart failure with preserved ejection fraction",
+      "pmid": "35779172",
+      "pmcid": "",
+      "published_date": "2022-09-01",
+      "title": "Sex-related differences in plasma amino acids of patients with ST-elevation myocardial infarction and glycine as risk marker of acute heart failure with preserved ejection fraction.",
+      "authors": [
+        "Iaremenko OB",
+        "Iordanova NK",
+        "Dudka PF",
+        "Kuchmerovska TM"
+      ],
+      "journal": "Amino acids",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+      "exposure": "Glycine",
+      "cancer": "Heart failure with preserved ejection fraction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of STEMI patients with preserved ejection fraction reporting plasma glycine as a predictor of subsequently developing acute heart failure with preserved ejection fraction.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.5,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0001,
+        "ci_confidence_level": null,
+        "total_n": 69,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "STEMI patients not receiving reperfusion therapy with preserved left-ventricular ejection fraction",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The women had significantly higher PAA levels than men in general cohort and cohort with pLVEF (n = 69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The association between pAHF and glycine level [OR 2.5, p < 0.0001; AUC 0.84, p < 0.0001; 86.7% sensitivity and 77.8% specificity for > 2.6 mg/dL] was revealed in cohort with pLVEF (including female and male).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "[OR 2.5, p < 0.0001; AUC 0.84, p < 0.0001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "The plasma glycine > 2.6 mg/dL is a predictor of pAHF in STEMI with pLVEF",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, conclusion"
+          },
+          "design": {
+            "excerpt": "This prospective cohort study included 92 STEMI patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "development of late/persistent AHF more than 48 h after admission (pAHF)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, purpose"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "92 STEMI patients (33 women and 59 men)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "The free PAA were investigated by ion-exchange liquid-column chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35779172/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.0001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

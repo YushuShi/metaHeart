@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T23:04:42.327580-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "121a953f45afe37e52c2a9053dc2277ab888e1b87b9694c952b898d6adaa9d5a",
+  "context_ids": [
+    "12720587|Zinc|Myocardial infarction",
+    "14176256|Fluoride|Cardiovascular disease",
+    "14176256|Fluoride|Coronary heart disease",
+    "14178091|Dairy|Hemorrhagic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12720587|Zinc|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "12720587|Zinc|Myocardial infarction",
+      "pmid": "12720587",
+      "pmcid": "",
+      "published_date": "2003-05-01",
+      "title": "Myocardial infarction risk in relation to zinc concentration in toenails.",
+      "authors": [
+        "Martin-Moreno JM",
+        "Gorgojo L",
+        "Riemersma RA",
+        "Gomez-Aracena J",
+        "Kark JD",
+        "Guillen J",
+        "Jimenez J",
+        "Ringstad JJ",
+        "Fernandez-Crehuet J",
+        "Bode P",
+        "Kok FJ",
+        "Heavy Metals and Myocardial Infarction Study Group"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+      "exposure": "Zinc",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Multi-centre case-control study reporting adjusted odds ratios for first myocardial infarction by toenail zinc quintiles.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.85,
+        "effect_type": "OR",
+        "ci_lower": 0.52,
+        "ci_upper": 1.39,
+        "p_value": 0.5170314469098922,
+        "ci_confidence_level": 95,
+        "total_n": 1408,
+        "cases": 684,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "eight European countries and Israel",
+        "location": "eight European countries and Israel",
+        "ethnicity": "NA",
+        "population": "Participants in a European multi-centre case-control study on antioxidants, myocardial infarction and breast cancer",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This multi-centre case-control study included 684 cases and 724 controls from eight European countries and Israel.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, methods; total_n derived from reported group counts 684 + 724 = 1408"
+          },
+          "cases": {
+            "excerpt": "This multi-centre case-control study included 684 cases and 724 controls from eight European countries and Israel.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After controlling for cardiovascular risk factors and for centre, the adjusted odds ratios of myocardial infarction for quintiles 2-5 of toenail Zn with respect to the first quintile were 0.97 (95 % CI 0.59, 1.58), 1.15 (95 % CI 0.72, 1.85), 0.91 (95 % CI 0.56, 1.50), and 0.85 (95 % CI 0.52, 1.39).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After controlling for cardiovascular risk factors and for centre, the adjusted odds ratios of myocardial infarction for quintiles 2-5 of toenail Zn with respect to the first quintile were 0.97 (95 % CI 0.59, 1.58), 1.15 (95 % CI 0.72, 1.85), 0.91 (95 % CI 0.56, 1.50), and 0.85 (95 % CI 0.52, 1.39).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for quintiles 2-5 of toenail Zn with respect to the first quintile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the European multi-centre case-control study on antioxidants, myocardial infarction and breast cancer",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "from eight European countries and Israel",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "from eight European countries and Israel",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Toenail Zn concentrations were determined by neutron activation analysis",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12720587/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2508286433589747,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14176256|Fluoride|Cardiovascular disease",
+      "pmid": "14176256",
+      "pmcid": "",
+      "published_date": "1964-08-01",
+      "title": "FLUORIDE, GOOD OR BAD?",
+      "authors": [
+        "LOSEE FL"
+      ],
+      "journal": "Journal of the American Dental Association (1939)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14176256/",
+      "exposure": "Fluoride",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Title-only commentary-style piece with no abstract, methods, or original comparative results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14176256|Fluoride|Coronary heart disease",
+      "pmid": "14176256",
+      "pmcid": "",
+      "published_date": "1964-08-01",
+      "title": "FLUORIDE, GOOD OR BAD?",
+      "authors": [
+        "LOSEE FL"
+      ],
+      "journal": "Journal of the American Dental Association (1939)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14176256/",
+      "exposure": "Fluoride",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Title-only commentary-style piece with no abstract, methods, or original comparative results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14178091|Dairy|Hemorrhagic stroke",
+      "pmid": "14178091",
+      "pmcid": "",
+      "published_date": "1964-07-09",
+      "title": "[SIDE-REACTIONS AFTER EATING CHEESE].",
+      "authors": [
+        "SCHUURMANS R"
+      ],
+      "journal": "Geneeskundige gids",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14178091/",
+      "exposure": "Dairy",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Brief non-comparative report on side-reactions after eating cheese with no abstract or original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

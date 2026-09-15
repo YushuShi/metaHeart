@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:12:32.777917-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "7495234|Antioxidants|Cardiovascular disease",
+    "7495235|Vitamin E|Hemorrhagic stroke",
+    "7495235|Vitamin E|Ischemic stroke",
+    "7495235|Vitamin E|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 7495235|Vitamin E|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "7495234|Antioxidants|Cardiovascular disease",
+      "pmid": "7495234",
+      "pmcid": "",
+      "published_date": "1995-12-01",
+      "title": "Antioxidant vitamin-cardiovascular disease hypothesis is still promising, but still unproven: the need for randomized trials.",
+      "authors": [
+        "Hennekens CH",
+        "Gaziano JM",
+        "Manson JE",
+        "Buring JE"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7495234/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative article summarizes existing evidence and calls for randomized trials without reporting original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "7495235|Vitamin E|Hemorrhagic stroke",
+      "pmid": "7495235",
+      "pmcid": "",
+      "published_date": "1995-12-01",
+      "title": "Vitamin E plus aspirin compared with aspirin alone in patients with transient ischemic attacks.",
+      "authors": [
+        "Steiner M",
+        "Glantz M",
+        "Lekos A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+      "exposure": "Vitamin E",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized human trial reports incident hemorrhagic stroke during vitamin E supplementation versus aspirin alone.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 100,
+        "cases": 2,
+        "comparison_type": "Higher versus lower",
+        "design": "double-blind randomized trial",
+        "timing": "2 years or until a termination point",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "patients with transient ischemic attacks, minor strokes, or residual ischemic neurologic deficits",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "One hundred patients with transient ischemic attacks, minor strokes, or residual ischemic neurologic deficits were enrolled in a double-blind, randomized study comparing the effects of aspirin plus vitamin E [0.4 g (400 IU)/d; n = 52] with aspirin alone (325 mg; n = 48). The patients received study medication for 2 y or until they reached a termination point.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+            "location": "Abstract, sentence 1; total_n derived from reported group counts 52 + 48 = 100"
+          },
+          "cases": {
+            "excerpt": "The patients received study medication for 2 y or until they reached a termination point. Preliminary results show a significant reduction in the incidence of ischemic events in patients in the vitamin E plus aspirin group compared with patients taking only aspirin.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+            "location": "Abstract, sentence 4"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "comparing the effects of aspirin plus vitamin E [0.4 g (400 IU)/d; n = 52] with aspirin alone (325 mg; n = 48)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+            "location": "Abstract, sentence 1"
+          },
+          "design": {
+            "excerpt": "enrolled in a double-blind, randomized study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+            "location": "Abstract, sentence 1"
+          },
+          "timing": {
+            "excerpt": "The patients received study medication for 2 y or until they reached a termination point.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+            "location": "Abstract, sentence 2"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "aspirin plus vitamin E [0.4 g (400 IU)/d; n = 52]",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+            "location": "Abstract, sentence 1"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Unclear",
+          "q13": "Yes"
+        },
+        "score_percent": 46.2,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "7495235|Vitamin E|Ischemic stroke",
+      "pmid": "7495235",
+      "pmcid": "",
+      "published_date": "1995-12-01",
+      "title": "Vitamin E plus aspirin compared with aspirin alone in patients with transient ischemic attacks.",
+      "authors": [
+        "Steiner M",
+        "Glantz M",
+        "Lekos A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+      "exposure": "Vitamin E",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract reports a broader category of ischemic events rather than incident ischemic stroke specifically.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "7495235|Vitamin E|Stroke",
+      "pmid": "7495235",
+      "pmcid": "",
+      "published_date": "1995-12-01",
+      "title": "Vitamin E plus aspirin compared with aspirin alone in patients with transient ischemic attacks.",
+      "authors": [
+        "Steiner M",
+        "Glantz M",
+        "Lekos A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7495235/",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract does not report an incidence result for the exact overall stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

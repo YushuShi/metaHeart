@@ -77,7 +77,7 @@ class FairVisibilityTests(unittest.TestCase):
                     self.assertEqual(rejected.status_code, 400)
                     pool.assert_not_called()
         html = client.get('/').get_data(as_text=True)
-        self.assertIn('<option value="Fair+" selected>', html)
+        self.assertIn('<option value="Moderate+" selected>', html)
         self.assertIn('id="no-pooling-note"', html)
 
 
@@ -114,7 +114,7 @@ class FairVisibilityTests(unittest.TestCase):
         code += source[start:end]
         js = """const assert=require('assert');
 let allStudies=[{'Quality Score':'Fair'}, {'Quality Score':'Good'}], currentStudies=[];
-const elements={filterQuality:{value:'Fair+'}};
+const elements={filterQuality:{value:'Moderate+'}};
 function meetsDefaultJbiThreshold(s){return ['Moderate','Good'].includes(s['Quality Score']);}
 function sortCurrentStudies(){};function renderStudiesTable(){};
 const document={querySelectorAll(){return [{checked:true,disabled:true,dataset:{index:'0'}},{checked:true,disabled:false,dataset:{index:'1'}}]}};

@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T01:37:50.281309-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "19098333|Selenium|Coronary heart disease",
+    "19098333|Zinc|Coronary heart disease",
+    "19099529|Vitamin D|Cardiovascular disease",
+    "19099922|Lipase|Coronary heart disease",
+    "19100081|Legumes|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 19100081|Legumes|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "19098333|Selenium|Coronary heart disease",
+      "pmid": "19098333",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Serum levels of selenium, zinc and copper in patients with coronary artery ectasia.",
+      "authors": [
+        "Kosar F",
+        "Taskapan C",
+        "Kucukbay Z"
+      ],
+      "journal": "Indian heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19098333/",
+      "exposure": "Selenium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Serum selenium was compared between existing coronary artery ectasia/disease patients and controls, giving no incidence result for coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19098333|Zinc|Coronary heart disease",
+      "pmid": "19098333",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Serum levels of selenium, zinc and copper in patients with coronary artery ectasia.",
+      "authors": [
+        "Kosar F",
+        "Taskapan C",
+        "Kucukbay Z"
+      ],
+      "journal": "Indian heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19098333/",
+      "exposure": "Zinc",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Serum zinc levels were measured in already diagnosed patients versus controls, so no incident coronary heart disease outcome is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19099529|Vitamin D|Cardiovascular disease",
+      "pmid": "19099529",
+      "pmcid": "",
+      "published_date": "2009",
+      "title": "Vitamin D: current status and perspectives.",
+      "authors": [
+        "Cavalier E",
+        "Delanaye P",
+        "Chapelle JP",
+        "Souberbielle JC"
+      ],
+      "journal": "Clinical chemistry and laboratory medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19099529/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of vitamin D status and health effects, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19099922|Lipase|Coronary heart disease",
+      "pmid": "19099922",
+      "pmcid": "",
+      "published_date": "2008-01-01",
+      "title": "[Geographical characteristics of single nucleotide polymorphism of candidate genes associated with coronary artery disease in Chinese Han population].",
+      "authors": [
+        "Wang SH",
+        "Cui HB",
+        "Wang DQ",
+        "Chen XM",
+        "Zhang HK",
+        "Cui CC",
+        "Chen XY",
+        "Liu XH",
+        "Zhang Z",
+        "Bai F",
+        "Jb M"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19099922/",
+      "exposure": "Lipase",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The exposure studied is lipoprotein lipase gene polymorphisms rather than a population-wide lipase exposure estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19100081|Legumes|Myocardial infarction",
+      "pmid": "19100081",
+      "pmcid": "",
+      "published_date": "2008-07-01",
+      "title": "[Primary risk factors in Chinese patients with first acute myocardial infarction].",
+      "authors": [
+        "Wu D",
+        "Hua Q",
+        "Jia SQ",
+        "Li ZQ",
+        "Zhao XL",
+        "Sun YX",
+        "Hu DY",
+        "China First Acute Myocardial Infarction Research Collaboration Group"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+      "exposure": "Legumes",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an odds ratio for lack of soybean intake and first ST-elevation acute myocardial infarction.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.243,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 852,
+        "cases": 426,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "Beijing and Shenyang",
+        "ethnicity": "Chinese",
+        "population": "Patients with first ST elevation acute myocardial infarction and matched healthy controls",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 426 consecutive FSTEMI patients and 426 gender and age matched healthy controls were included in this 1:1 matched case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, methods; total_n derived from reported group counts 426 + 426 = 852"
+          },
+          "cases": {
+            "excerpt": "A total of 426 consecutive FSTEMI patients and 426 gender and age matched healthy controls were included in this 1:1 matched case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Multivariate logistic regression analysis showed that following 8 primary risk factors were associated with FSTEMI: heavy smoking (OR = 3.170), diabetes (OR = 2.835), positive family history (OR = 2.243), lack of soybeans intake (OR = 2.243), higher psychological stress (OR = 2.138), lack of fish intake (OR = 1.740), lower education level (OR = 1.572) and recent adverse life events (< 6 months before FSTEMI, OR = 1.515).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "lack of soybeans intake (OR = 2.243)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "included in this 1:1 matched case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "patients with first ST elevation acute myocardial infarction (FSTEMI) in Beijing and Shenyang area between 2004--2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, objective"
+          },
+          "continent": {
+            "excerpt": "in Beijing and Shenyang area",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": {
+            "excerpt": "[Primary risk factors in Chinese patients with first acute myocardial infarction]",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "title"
+          },
+          "location": {
+            "excerpt": "in Beijing and Shenyang area between 2004--2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, objective"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "lack of soybeans intake (OR = 2.243)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19100081/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

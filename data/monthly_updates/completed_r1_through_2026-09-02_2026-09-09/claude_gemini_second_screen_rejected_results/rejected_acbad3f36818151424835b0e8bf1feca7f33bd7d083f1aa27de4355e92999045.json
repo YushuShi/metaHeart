@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T08:30:53.035295-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "29351744|Alcohol|Coronary heart disease",
+    "29351744|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29351744|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "29351744|Alcohol|Coronary heart disease",
+      "pmid": "29351744",
+      "pmcid": "PMC5775614",
+      "published_date": "2018-01-19",
+      "title": "Risk factors for first-time acute myocardial infarction patients in Trinidad.",
+      "authors": [
+        "Bahall M",
+        "Seemungal T",
+        "Legall G"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports acute myocardial infarction as the endpoint, with no separate coronary heart disease incidence result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29351744|Alcohol|Myocardial infarction",
+      "pmid": "29351744",
+      "pmcid": "PMC5775614",
+      "published_date": "2018-01-19",
+      "title": "Risk factors for first-time acute myocardial infarction patients in Trinidad.",
+      "authors": [
+        "Bahall M",
+        "Seemungal T",
+        "Legall G"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study in Trinidad reporting an association between alcohol consumption and first-time acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.013,
+        "ci_confidence_level": null,
+        "total_n": 715,
+        "cases": 251,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Cases hospitalized between March 1, 2011 and April 30, 2012",
+        "continent": "North America",
+        "country": "Trinidad and Tobago",
+        "location": "Public health care institutions in Trinidad",
+        "ethnicity": "NA",
+        "population": "Patients in public health care institutions; AMI patients and age- and sex-matched non-AMI patients",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The sample comprised 251 AMI patients hospitalized between March 1, 2011 and April 30, 2012 and 464 age- and sex-matched non-AMI patients with no terminal or life-threatening illness and who did not undergo treatment for CAD. SPSS version 19 was used for data analysis that included chi-square tests, unadjusted and adjusted odds ratios (OR) and conditional multiple binary logistic regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, methods; total_n derived from reported group counts 251 + 464 = 715"
+          },
+          "cases": {
+            "excerpt": "The aim of this study was to determine CAD risk factors for acute myocardial infarction (AMI) among patients in public health care institutions in Trinidad using a case-control type study design. The sample comprised 251 AMI patients hospitalized between March 1, 2011 and April 30, 2012 and 464 age- and sex-matched non-AMI patients with no terminal or life-threatening illness and who did not undergo treatment for CAD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "smoking (p = 0.007) and alcohol consumption (p = 0.013) were associated with AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "using a case-control type study design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, aim"
+          },
+          "timing": {
+            "excerpt": "hospitalized between March 1, 2011 and April 30, 2012",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "among patients in public health care institutions in Trinidad",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, aim"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "public health care institutions in Trinidad",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, aim"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29351744/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "0.013",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

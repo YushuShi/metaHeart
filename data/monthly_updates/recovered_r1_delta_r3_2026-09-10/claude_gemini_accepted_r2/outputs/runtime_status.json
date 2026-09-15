@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "canonical_track": "combined",
+  "primary_track": "chatgpt",
+  "validation_track": "claude_gemini",
+  "input_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/recovered_r1_delta_r3_2026-09-10/claude_gemini_accepted_r2",
+  "requested_models": {
+    "r1": "gpt-5.6-luna",
+    "r2": "gpt-5.6-sol",
+    "r3": "gpt-5.6-luna",
+    "validation-r2": "claude-opus-5",
+    "validation-r3": "gemini-3.7-flash",
+    "adjudicate": "gpt-6-astra"
+  },
+  "astra_source_scope": [
+    "title",
+    "abstract",
+    "mesh",
+    "available_full_text_if_unresolved"
+  ],
+  "reconciliation_policy": "nonpoolable-retain-richer-then-astra-abstract-fulltext-v1",
+  "excluded_outcomes": [
+    "hypertension",
+    "blood pressure"
+  ],
+  "stages": {
+    "validation-r3": {
+      "status": "blocked",
+      "started_at": "2026-09-10T23:07:26.180371-04:00",
+      "error": {
+        "error_type": "RateLimitError",
+        "http_status": 429,
+        "reason": "The Cornell gateway key budget is exhausted.",
+        "error_code": "budget_exceeded",
+        "current_cost_usd": 2000.0,
+        "max_budget_usd": 2000.0
+      },
+      "updated_at": "2026-09-10T23:07:26.266041-04:00"
+    }
+  },
+  "status": "blocked",
+  "current_stage": "validation-r3",
+  "updated_at": "2026-09-10T23:07:26.266054-04:00",
+  "r1_checkpoint": {
+    "checkpoint_present": false
+  },
+  "error": {
+    "error_type": "RateLimitError",
+    "http_status": 429,
+    "reason": "The Cornell gateway key budget is exhausted.",
+    "error_code": "budget_exceeded",
+    "current_cost_usd": 2000.0,
+    "max_budget_usd": 2000.0
+  }
+}

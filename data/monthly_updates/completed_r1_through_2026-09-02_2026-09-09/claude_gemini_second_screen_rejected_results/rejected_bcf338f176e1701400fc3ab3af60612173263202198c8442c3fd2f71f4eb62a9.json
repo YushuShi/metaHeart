@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:00:42.967212-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "6637979|Alcohol|Ischemic stroke",
+    "6637979|Alcohol|Stroke",
+    "6650449|Monounsaturated fat (MUFA)|Coronary heart disease",
+    "6650449|Polyunsaturated fat (PUFA)|Coronary heart disease",
+    "6654436|Magnesium|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 6637979|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "6637979|Alcohol|Ischemic stroke",
+      "pmid": "6637979",
+      "pmcid": "",
+      "published_date": "1983-10-01",
+      "title": "Multivariate logistic analysis of risk factors for stroke in Tilburg, The Netherlands.",
+      "authors": [
+        "Herman B",
+        "Schmitz PI",
+        "Leyten AC",
+        "Van Luijk JH",
+        "Frenken CW",
+        "Op De Coul AA",
+        "Schulte BP"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports risk factors for stroke overall, with no separate result for ischemic stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6637979|Alcohol|Stroke",
+      "pmid": "6637979",
+      "pmcid": "",
+      "published_date": "1983-10-01",
+      "title": "Multivariate logistic analysis of risk factors for stroke in Tilburg, The Netherlands.",
+      "authors": [
+        "Herman B",
+        "Schmitz PI",
+        "Leyten AC",
+        "Van Luijk JH",
+        "Frenken CW",
+        "Op De Coul AA",
+        "Schulte BP"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of stroke that evaluated alcohol use as a risk factor and reports a stroke-specific finding for alcohol.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 371,
+        "cases": 132,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Cases and controls interviewed between October 1, 1978 and July 31, 1981",
+        "continent": "Europe",
+        "country": "The Netherlands",
+        "location": "Tilburg, The Netherlands",
+        "ethnicity": "NA",
+        "population": "Stroke patients and age- and sex-matched control patients at two city hospitals",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study subjects included 132 stroke patients and 239 age- and sex-matched control patients interviewed at the two city hospitals.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, methods; total_n derived from reported group counts 132 + 239 = 371"
+          },
+          "cases": {
+            "excerpt": "By means of a case-control study conducted between October 1, 1978, and July 31, 1981, in Tilburg, The Netherlands, various characteristics and events, including personal data, health-related behavior, and medical history, were evaluated as risk factors for stroke. The study subjects included 132 stroke patients and 239 age- and sex-matched control patients interviewed at the two city hospitals.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "By means of a case-control study conducted between October 1, 1978, and July 31, 1981, in Tilburg, The Netherlands",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "conducted between October 1, 1978, and July 31, 1981",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, first sentence"
+          },
+          "continent": {
+            "excerpt": "in Tilburg, The Netherlands",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, first sentence"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in Tilburg, The Netherlands",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, first sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "various characteristics and events, including personal data, health-related behavior, and medical history, were evaluated as risk factors for stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6637979/",
+            "location": "abstract, first sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "6650449|Monounsaturated fat (MUFA)|Coronary heart disease",
+      "pmid": "6650449",
+      "pmcid": "",
+      "published_date": "1983-12-01",
+      "title": "Acyl pattern of adipose tissue triglycerides, plasma free fatty acids, and diet of a group of men participating in a primary coronary prevention program (the Oslo Study).",
+      "authors": [
+        "Jacobsen BK",
+        "Trygg K",
+        "Hjermann I",
+        "Thomassen MS",
+        "Real C",
+        "Norum KR"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6650449/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The report describes adipose tissue and plasma fatty acid patterns after diet intervention and gives no coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6650449|Polyunsaturated fat (PUFA)|Coronary heart disease",
+      "pmid": "6650449",
+      "pmcid": "",
+      "published_date": "1983-12-01",
+      "title": "Acyl pattern of adipose tissue triglycerides, plasma free fatty acids, and diet of a group of men participating in a primary coronary prevention program (the Oslo Study).",
+      "authors": [
+        "Jacobsen BK",
+        "Trygg K",
+        "Hjermann I",
+        "Thomassen MS",
+        "Real C",
+        "Norum KR"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6650449/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only fatty acid composition and dietary correlations are reported, without any coronary heart disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6654436|Magnesium|Myocardial infarction",
+      "pmid": "6654436",
+      "pmcid": "",
+      "published_date": "1983-05-01",
+      "title": "Serum magnesium and consumed water magnesium levels in cases of acute myocardial infarction and in controls.",
+      "authors": [
+        "Singh A",
+        "Uppal AK",
+        "Singh K"
+      ],
+      "journal": "Indian journal of medical sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6654436/",
+      "exposure": "Magnesium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control comparison of serum and drinking-water magnesium levels between acute myocardial infarction cases and controls addresses the requested exposure and endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Cases of acute myocardial infarction and controls",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Serum magnesium and consumed water magnesium levels in cases of acute myocardial infarction and in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6654436/",
+            "location": "title"
+          },
+          "design": {
+            "excerpt": "in cases of acute myocardial infarction and in controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6654436/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Serum magnesium and consumed water magnesium levels",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6654436/",
+            "location": "title"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 0.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

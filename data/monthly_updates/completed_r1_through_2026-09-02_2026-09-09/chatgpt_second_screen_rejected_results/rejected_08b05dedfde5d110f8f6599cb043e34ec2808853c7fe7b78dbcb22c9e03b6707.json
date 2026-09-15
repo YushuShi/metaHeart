@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T16:30:02.421664-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "34551141|Western pattern diet|Cardiovascular disease",
+    "34553876|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "34553876|Vegetable and seed oil intake|Cardiovascular disease",
+    "34553876|Vitamin C|Cardiovascular disease",
+    "3455427|Selenium|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 3455427|Selenium|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "34551141|Western pattern diet|Cardiovascular disease",
+      "pmid": "34551141",
+      "pmcid": "",
+      "published_date": "2021-10-01",
+      "title": "Inhibition of NFAT suppresses foam cell formation and the development of diet-induced atherosclerosis.",
+      "authors": [
+        "Du M",
+        "Yang L",
+        "Liu B",
+        "Yang L",
+        "Mao X",
+        "Liang M",
+        "Huang K"
+      ],
+      "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34551141/",
+      "exposure": "Western pattern diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This is a preclinical macrophage and mouse study without human cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34553876|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "34553876",
+      "pmcid": "",
+      "published_date": "2021",
+      "title": "Health-promoting effects of bioactive compounds in blackcurrant (Ribes nigrum L.) Berries.",
+      "authors": [
+        "Oczkowski M"
+      ],
+      "journal": "Roczniki Panstwowego Zakladu Higieny",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34553876/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article summarizes findings from other studies and does not report an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34553876|Vegetable and seed oil intake|Cardiovascular disease",
+      "pmid": "34553876",
+      "pmcid": "",
+      "published_date": "2021",
+      "title": "Health-promoting effects of bioactive compounds in blackcurrant (Ribes nigrum L.) Berries.",
+      "authors": [
+        "Oczkowski M"
+      ],
+      "journal": "Roczniki Panstwowego Zakladu Higieny",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34553876/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article summarizes findings from other studies and does not report an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34553876|Vitamin C|Cardiovascular disease",
+      "pmid": "34553876",
+      "pmcid": "",
+      "published_date": "2021",
+      "title": "Health-promoting effects of bioactive compounds in blackcurrant (Ribes nigrum L.) Berries.",
+      "authors": [
+        "Oczkowski M"
+      ],
+      "journal": "Roczniki Panstwowego Zakladu Higieny",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34553876/",
+      "exposure": "Vitamin C",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article summarizes findings from other studies and does not report an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3455427|Selenium|Myocardial infarction",
+      "pmid": "3455427",
+      "pmcid": "PMC1052655",
+      "published_date": "1987-12-01",
+      "title": "The Tromsø Heart Study: serum selenium and risk of myocardial infarction a nested case-control study.",
+      "authors": [
+        "Ringstad J",
+        "Jacobsen BK",
+        "Thomassen Y",
+        "Thelle DS"
+      ],
+      "journal": "Journal of epidemiology and community health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+      "exposure": "Selenium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study examined baseline serum selenium in relation to incident fatal or non-fatal myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.34,
+        "ci_confidence_level": null,
+        "total_n": 118,
+        "cases": 59,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study",
+        "timing": "six year follow-up period",
+        "continent": null,
+        "country": "Norway",
+        "location": "Tromsø",
+        "ethnicity": "NA",
+        "population": "Men aged 28-54 who were initially free of disease",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Altogether 59 men, initially free of disease, aged 28-54 at the time of blood sampling, died suddenly or experienced a fatal or non-fatal myocardial infarction during a six year follow-up period. Case-control pairs came from a population of 9364 persons examined in 1979-80 in the second Tromsø Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentences 2-3; total_n derived from reported group counts 59 + 59 = 118"
+          },
+          "cases": {
+            "excerpt": "Altogether 59 men, initially free of disease, aged 28-54 at the time of blood sampling, died suddenly or experienced a fatal or non-fatal myocardial infarction during a six year follow-up period. Case-control pairs came from a population of 9364 persons examined in 1979-80 in the second Tromsø Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 2"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "No significant difference was observed between serum selenium in cases and controls (p = 0.34).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 4"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "The association between serum selenium concentration and the risk of myocardial infarction was studied in a nested case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 1"
+          },
+          "timing": {
+            "excerpt": "during a six year follow-up period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 2"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "the second Tromsø Heart Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 3"
+          },
+          "gender": {
+            "excerpt": "Altogether 59 men, initially free of disease, aged 28-54 at the time of blood sampling",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "serum selenium concentration",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "Abstract, sentence 1"
+          }
+        },
+        "p_value_reported_as": "0.34",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

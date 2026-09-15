@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:41:50.274104-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "12911588|Mediterranean diet|Cardiovascular disease",
+    "12911588|Mediterranean diet|Peripheral artery disease",
+    "12912807|Antioxidants|Coronary heart disease",
+    "12913023|Tea|Cardiovascular disease",
+    "12913023|Tea|Coronary heart disease",
+    "12913023|Tea|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12911588|Mediterranean diet|Peripheral artery disease",
+  "results": [
+    {
+      "context_id": "12911588|Mediterranean diet|Cardiovascular disease",
+      "pmid": "12911588",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "A high-score Mediterranean dietary pattern is associated with a reduced risk of peripheral arterial disease in Italian patients with Type 2 diabetes.",
+      "authors": [
+        "Ciccarone E",
+        "Di Castelnuovo A",
+        "Salcuni M",
+        "Siani A",
+        "Giacco A",
+        "Donati MB",
+        "De Gaetano G",
+        "Capani F",
+        "Iacoviello L",
+        "Gendiabe Investigators"
+      ],
+      "journal": "Journal of thrombosis and haemostasis : JTH",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports only peripheral arterial disease, not a composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12911588|Mediterranean diet|Peripheral artery disease",
+      "pmid": "12911588",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "A high-score Mediterranean dietary pattern is associated with a reduced risk of peripheral arterial disease in Italian patients with Type 2 diabetes.",
+      "authors": [
+        "Ciccarone E",
+        "Di Castelnuovo A",
+        "Salcuni M",
+        "Siani A",
+        "Giacco A",
+        "Donati MB",
+        "De Gaetano G",
+        "Capani F",
+        "Iacoviello L",
+        "Gendiabe Investigators"
+      ],
+      "journal": "Journal of thrombosis and haemostasis : JTH",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control analysis within an Italian type 2 diabetes cohort reports an adjusted odds ratio for peripheral arterial disease by Mediterranean dietary score.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.44,
+        "effect_type": "OR",
+        "ci_lower": 0.24,
+        "ci_upper": 0.83,
+        "p_value": 0.009495909768967957,
+        "ci_confidence_level": 95,
+        "total_n": 432,
+        "cases": 144,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with Type 2 diabetes",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "From a cohort of 944 patients with Type 2 diabetes, 144 patients with PAD were selected, and matched for age and sex with 288 Type 2 diabetic control patients without macrovascular complications.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, methods; total_n derived from reported group counts 144 + 288 = 432"
+          },
+          "cases": {
+            "excerpt": "From a cohort of 944 patients with Type 2 diabetes, 144 patients with PAD were selected, and matched for age and sex with 288 Type 2 diabetic control patients without macrovascular complications.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "In multivariate analysis, a higher score was independently associated with a significant reduction in PAD risk [odds ratio (OR) = 0.44; 95% confidence interval (CI) 0.24, 0.83].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In multivariate analysis, a higher score was independently associated with a significant reduction in PAD risk [odds ratio (OR) = 0.44; 95% confidence interval (CI) 0.24, 0.83].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, methods/results"
+          },
+          "design": {
+            "excerpt": "From a cohort of 944 patients with Type 2 diabetes, 144 patients with PAD were selected, and matched for age and sex with 288 Type 2 diabetic control patients without macrovascular complications",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "Italian Type 2 diabetes patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A dietary score was elaborated from a semiquantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12911588/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.31653305551423916,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12912807|Antioxidants|Coronary heart disease",
+      "pmid": "12912807",
+      "pmcid": "",
+      "published_date": "2003-09-02",
+      "title": "Antioxidant vitamins C and E improve endothelial function in children with hyperlipidemia: Endothelial Assessment of Risk from Lipids in Youth (EARLY) Trial.",
+      "authors": [
+        "Engler MM",
+        "Engler MB",
+        "Malloy MJ",
+        "Chiu EY",
+        "Schloetter MC",
+        "Paul SM",
+        "Stuehlinger M",
+        "Lin KY",
+        "Cooke JP",
+        "Morrow JD",
+        "Ridker PM",
+        "Rifai N",
+        "Miller E",
+        "Witztum JL",
+        "Mietus-Snyder M"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12912807/",
+      "exposure": "Antioxidants",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The trial reports brachial artery endothelial function and biomarkers, with no incident coronary heart disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12913023|Tea|Cardiovascular disease",
+      "pmid": "12913023",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Lack of association between tea and cardiovascular disease in college alumni.",
+      "authors": [
+        "Sesso HD",
+        "Paffenbarger RS",
+        "Oguma Y",
+        "Lee IM"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+      "exposure": "Tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting multivariate relative risks of incident cardiovascular disease by tea consumption.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.95,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 17228,
+        "cases": 3372,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "US college alumni initially free of CVD and cancer",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively followed 17 228 subjects (mean age, 59.5 years) initially free of CVD and cancer from the College Alumni Health Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 15 years, there were 3372, 2615, and 757 cases of CVD, coronary heart disease (CHD), and stroke, respectively, ascertained from either self-reports or death certificates.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Compared with participants consuming no tea, the multivariate relative risks (RR) of CVD for those drinking <1, 1, 2, 3, and >/=4 cups/day were 0.99, 0.96, 0.95, 0.91, and 0.95, respectively (P, trend = 0.19).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with participants consuming no tea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "this population of US college alumni",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Participants provided baseline self-reports of tea consumption (cups/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12913023|Tea|Coronary heart disease",
+      "pmid": "12913023",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Lack of association between tea and cardiovascular disease in college alumni.",
+      "authors": [
+        "Sesso HD",
+        "Paffenbarger RS",
+        "Oguma Y",
+        "Lee IM"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+      "exposure": "Tea",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports separate multivariate relative risks for incident coronary heart disease by tea intake.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.98,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 17228,
+        "cases": 2615,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "US college alumni initially free of CVD and cancer",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively followed 17 228 subjects (mean age, 59.5 years) initially free of CVD and cancer from the College Alumni Health Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 15 years, there were 3372, 2615, and 757 cases of CVD, coronary heart disease (CHD), and stroke, respectively, ascertained from either self-reports or death certificates.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The multivariate RR were 0.97, 0.98, 0.93, 0.85, and 0.98 for CHD (P, trend = 0.25), and 1.05, 0.89, 1.00, 1.09, and 0.83 for stroke (P, trend = 0.53).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with participants consuming no tea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "this population of US college alumni",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Participants provided baseline self-reports of tea consumption (cups/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12913023|Tea|Stroke",
+      "pmid": "12913023",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Lack of association between tea and cardiovascular disease in college alumni.",
+      "authors": [
+        "Sesso HD",
+        "Paffenbarger RS",
+        "Oguma Y",
+        "Lee IM"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+      "exposure": "Tea",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports separate multivariate relative risks for incident stroke by tea intake.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.83,
+        "effect_type": "RR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 17228,
+        "cases": 757,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "US college alumni initially free of CVD and cancer",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively followed 17 228 subjects (mean age, 59.5 years) initially free of CVD and cancer from the College Alumni Health Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 15 years, there were 3372, 2615, and 757 cases of CVD, coronary heart disease (CHD), and stroke, respectively, ascertained from either self-reports or death certificates.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The multivariate RR were 0.97, 0.98, 0.93, 0.85, and 0.98 for CHD (P, trend = 0.25), and 1.05, 0.89, 1.00, 1.09, and 0.83 for stroke (P, trend = 0.53).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with participants consuming no tea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 15 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "this population of US college alumni",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Participants provided baseline self-reports of tea consumption (cups/day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12913023/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

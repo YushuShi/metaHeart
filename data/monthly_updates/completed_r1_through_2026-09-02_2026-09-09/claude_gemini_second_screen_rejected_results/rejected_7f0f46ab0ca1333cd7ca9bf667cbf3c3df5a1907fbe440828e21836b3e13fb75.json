@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T01:47:00.462426-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "19298497|Vitamin B6|Myocardial infarction",
+    "19298964|Dehydroepiandrosterone|Cardiovascular disease",
+    "19299895|Potassium|Atrial fibrillation",
+    "19302085|Alcohol|Cardiovascular disease",
+    "19302085|Alcohol|Coronary heart disease",
+    "19302085|Alcohol|Hemorrhagic stroke",
+    "19302085|Alcohol|Stroke",
+    "19302940|Vitamin K|Hemorrhagic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 19298497|Vitamin B6|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "19298497|Vitamin B6|Myocardial infarction",
+      "pmid": "19298497",
+      "pmcid": "",
+      "published_date": "2009-08-01",
+      "title": "Plasma folate and total homocysteine levels are associated with the risk of myocardial infarction, independently of each other and of renal function.",
+      "authors": [
+        "Van Guelpen B",
+        "Hultdin J",
+        "Johansson I",
+        "Witthöft C",
+        "Weinehall L",
+        "Eliasson M",
+        "Hallmans G",
+        "Palmqvist R",
+        "Jansson JH",
+        "Winkvist A"
+      ],
+      "journal": "Journal of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+      "exposure": "Vitamin B6",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-referent study within a population cohort examining vitamin B6 intake and first acute myocardial infarction incidence; the B6 result is reported only qualitatively, but a missing effect estimate is not a ground for exclusion.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2140,
+        "cases": 571,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Up to 13 years of follow-up",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "Northern Sweden",
+        "ethnicity": "NA",
+        "population": "Population-based Northern Sweden Health and Disease Study participants",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 571 MI cases (406 men) and 1569 matched referents.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, participants; total_n derived from reported group counts 571 + 1569 = 2140"
+          },
+          "cases": {
+            "excerpt": "A total of 571 MI cases (406 men) and 1569 matched referents.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, participants"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Nested case-referent study with up to 13 years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, design"
+          },
+          "timing": {
+            "excerpt": "with up to 13 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, design"
+          },
+          "continent": {
+            "excerpt": "The population-based Northern Sweden Health and Disease Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "The population-based Northern Sweden Health and Disease Study, with 73 879 participants",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "247 had dietary B-vitamin intake data",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19298497/",
+            "location": "abstract, participants"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "19298964|Dehydroepiandrosterone|Cardiovascular disease",
+      "pmid": "19298964",
+      "pmcid": "PMC2735614",
+      "published_date": "2009-09-01",
+      "title": "Adrenal androgen dehydroepiandrosterone sulfate inhibits vascular remodeling following arterial injury.",
+      "authors": [
+        "Ii M",
+        "Hoshiga M",
+        "Negoro N",
+        "Fukui R",
+        "Nakakoji T",
+        "Kohbayashi E",
+        "Shibata N",
+        "Furutama D",
+        "Ishihara T",
+        "Hanafusa T",
+        "Losordo DW",
+        "Ohsawa N"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19298964/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This is a rabbit arterial injury model with in vitro vascular smooth muscle cell experiments, not a human study of incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19299895|Potassium|Atrial fibrillation",
+      "pmid": "19299895",
+      "pmcid": "",
+      "published_date": "2009",
+      "title": "Atrial Na,K-ATPase increase and potassium dysregulation accentuate the risk of postoperative atrial fibrillation.",
+      "authors": [
+        "Tran CT",
+        "Schmidt TA",
+        "Christensen JB",
+        "Kjeldsen K"
+      ],
+      "journal": "Cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+      "exposure": "Potassium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Human observational study of cardiac surgery patients in sinus rhythm relating perioperative plasma potassium concentrations to new-onset postoperative atrial fibrillation.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 67,
+        "cases": 20,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Perioperative and postoperative period following open chest cardiac surgery",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients undergoing open chest cardiac surgery",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Atrial myocardial biopsies were obtained from 67 patients undergoing open chest cardiac surgery.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "In patients with preoperative sinus rhythm, 3H-ouabain-binding site concentration was 16% higher in patients developing postoperative atrial fibrillation compared to patients maintaining sinus rhythm [302 +/- 15 pmol/g wet weight (n = 20) vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "High increase in plasma potassium concentration during the perioperative period and surgery was associated with postoperative atrial fibrillation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Atrial myocardial biopsies were obtained from 67 patients undergoing open chest cardiac surgery.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "during the perioperative period and surgery",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma potassium concentration was measured with ion-selective electrode.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19299895/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "19302085|Alcohol|Cardiovascular disease",
+      "pmid": "19302085",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Alcohol consumption, social support, and risk of stroke and coronary heart disease among Japanese men: the JPHC Study.",
+      "authors": [
+        "Ikehara S",
+        "Iso H",
+        "Yamagishi K",
+        "Yamamoto S",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Alcoholism, clinical and experimental research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Japanese men reporting hazard ratios for total cardiovascular disease incidence by alcohol consumption, presented within social-support strata.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.99,
+        "effect_type": "HR",
+        "ci_lower": 0.72,
+        "ci_upper": 1.37,
+        "p_value": 0.9511680817274465,
+        "ci_confidence_level": 95.0,
+        "total_n": 19356,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Average follow-up of 9.9 years",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Japanese men aged 40 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The prospective data for 19,356 men aged 40 to 69 years who participated in the Japan Public Health Center-Based Prospective Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "When stratified by social support score, the multivariable hazard ratios of total cardiovascular disease associated with light-to-moderate alcohol consumption (1 to 299 g/wk) were 0.99 (0.72 to 1.37) in the low social support group and 0.56 (0.44 to 0.70) in the high social support group (p for interaction = 0.002), while the multivariable hazard ratios of hemorrhagic stroke associated with heavy alcohol consumption (> or =300 g/wk) were 2.09 (1.03 to 4.27) in the low social support group and 1.25 (0.72 to 2.15) in the high social support group (p for interaction = 0.44). There was no interaction between alcohol consumption and social support in relation to risk of coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "When stratified by social support score, the multivariable hazard ratios of total cardiovascular disease associated with light-to-moderate alcohol consumption (1 to 299 g/wk) were 0.99 (0.72 to 1.37) in the low social support group and 0.56 (0.44 to 0.70) in the high social support group (p for interaction = 0.002), while the multivariable hazard ratios of hemorrhagic stroke associated with heavy alcohol consumption (> or =300 g/wk) were 2.09 (1.03 to 4.27) in the low social support group and 1.25 (0.72 to 2.15) in the high social support group (p for interaction = 0.44).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "light-to-moderate alcohol consumption (1 to 299 g/wk)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During an average follow-up of 9.9 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "among Japanese men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "title"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "19,356 men aged 40 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol consumption was classified into 7 categories: never, past, occasional, 1 to 149, 150 to 299, 300 to 449, or > or =450 g ethanol/wk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.16411393573720107,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "19302085|Alcohol|Coronary heart disease",
+      "pmid": "19302085",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Alcohol consumption, social support, and risk of stroke and coronary heart disease among Japanese men: the JPHC Study.",
+      "authors": [
+        "Ikehara S",
+        "Iso H",
+        "Yamagishi K",
+        "Yamamoto S",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Alcoholism, clinical and experimental research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting incident coronary heart disease events in relation to alcohol consumption among Japanese men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 19356,
+        "cases": 207,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Average follow-up of 9.9 years",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Japanese men aged 40 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The prospective data for 19,356 men aged 40 to 69 years who participated in the Japan Public Health Center-Based Prospective Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During an average follow-up of 9.9 years, 629 total strokes and 207 coronary heart diseases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Light-to-moderate alcohol consumption was associated with reduced risks of coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During an average follow-up of 9.9 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "among Japanese men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "title"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "19,356 men aged 40 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol consumption was classified into 7 categories: never, past, occasional, 1 to 149, 150 to 299, 300 to 449, or > or =450 g ethanol/wk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "19302085|Alcohol|Hemorrhagic stroke",
+      "pmid": "19302085",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Alcohol consumption, social support, and risk of stroke and coronary heart disease among Japanese men: the JPHC Study.",
+      "authors": [
+        "Ikehara S",
+        "Iso H",
+        "Yamagishi K",
+        "Yamamoto S",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Alcoholism, clinical and experimental research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting hazard ratios for incident hemorrhagic stroke with heavy alcohol consumption among Japanese men.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.09,
+        "effect_type": "HR",
+        "ci_lower": 1.03,
+        "ci_upper": 4.27,
+        "p_value": 0.04215264298190068,
+        "ci_confidence_level": 95.0,
+        "total_n": 19356,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Average follow-up of 9.9 years",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Japanese men aged 40 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The prospective data for 19,356 men aged 40 to 69 years who participated in the Japan Public Health Center-Based Prospective Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "When stratified by social support score, the multivariable hazard ratios of total cardiovascular disease associated with light-to-moderate alcohol consumption (1 to 299 g/wk) were 0.99 (0.72 to 1.37) in the low social support group and 0.56 (0.44 to 0.70) in the high social support group (p for interaction = 0.002), while the multivariable hazard ratios of hemorrhagic stroke associated with heavy alcohol consumption (> or =300 g/wk) were 2.09 (1.03 to 4.27) in the low social support group and 1.25 (0.72 to 2.15) in the high social support group (p for interaction = 0.44). There was no interaction between alcohol consumption and social support in relation to risk of coronary heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "When stratified by social support score, the multivariable hazard ratios of total cardiovascular disease associated with light-to-moderate alcohol consumption (1 to 299 g/wk) were 0.99 (0.72 to 1.37) in the low social support group and 0.56 (0.44 to 0.70) in the high social support group (p for interaction = 0.002), while the multivariable hazard ratios of hemorrhagic stroke associated with heavy alcohol consumption (> or =300 g/wk) were 2.09 (1.03 to 4.27) in the low social support group and 1.25 (0.72 to 2.15) in the high social support group (p for interaction = 0.44).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "heavy alcohol consumption (> or =300 g/wk)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During an average follow-up of 9.9 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "among Japanese men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "title"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "19,356 men aged 40 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol consumption was classified into 7 categories: never, past, occasional, 1 to 149, 150 to 299, 300 to 449, or > or =450 g ethanol/wk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3627758051209047,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "19302085|Alcohol|Stroke",
+      "pmid": "19302085",
+      "pmcid": "",
+      "published_date": "2009-06-01",
+      "title": "Alcohol consumption, social support, and risk of stroke and coronary heart disease among Japanese men: the JPHC Study.",
+      "authors": [
+        "Ikehara S",
+        "Iso H",
+        "Yamagishi K",
+        "Yamamoto S",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Alcoholism, clinical and experimental research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort documenting incident total stroke events in relation to alcohol consumption among Japanese men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 19356,
+        "cases": 629,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Average follow-up of 9.9 years",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Japanese men aged 40 to 69 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The prospective data for 19,356 men aged 40 to 69 years who participated in the Japan Public Health Center-Based Prospective Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During an average follow-up of 9.9 years, 629 total strokes and 207 coronary heart diseases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "heavy alcohol consumption was associated with increased risk of total stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During an average follow-up of 9.9 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Japan Public Health Center-Based Prospective Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "among Japanese men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "title"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "19,356 men aged 40 to 69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol consumption was classified into 7 categories: never, past, occasional, 1 to 149, 150 to 299, 300 to 449, or > or =450 g ethanol/wk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19302085/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "19302940|Vitamin K|Hemorrhagic stroke",
+      "pmid": "19302940",
+      "pmcid": "",
+      "published_date": "2009-04-01",
+      "title": "Risk factors for arterial ischemic and hemorrhagic stroke in childhood.",
+      "authors": [
+        "Wang JJ",
+        "Shi KL",
+        "Li JW",
+        "Jiang LQ",
+        "Caspi O",
+        "Fang F",
+        "Xiao J",
+        "Jing H",
+        "Zou LP"
+      ],
+      "journal": "Pediatric neurology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19302940/",
+      "exposure": "Vitamin K",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "This retrospective hospital series only describes the proportion of vitamin K deficiency among children already admitted with stroke, giving no comparative estimate of hemorrhagic stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

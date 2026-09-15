@@ -1,0 +1,1111 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T05:51:33.468577-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "25469464|Insoluble dietary fiber intake|Hemorrhagic stroke",
+    "25469464|Insoluble dietary fiber intake|Ischemic stroke",
+    "25469464|Insoluble dietary fiber intake|Stroke",
+    "25469464|Soluble dietary fiber intake|Hemorrhagic stroke",
+    "25469464|Soluble dietary fiber intake|Ischemic stroke",
+    "25469464|Soluble dietary fiber intake|Stroke",
+    "25469464|Total dietary fiber intake|Hemorrhagic stroke",
+    "25469464|Total dietary fiber intake|Ischemic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 25469464|Insoluble dietary fiber intake|Stroke",
+  "results": [
+    {
+      "context_id": "25469464|Insoluble dietary fiber intake|Hemorrhagic stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Insoluble dietary fiber intake",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort assessing insoluble fibre intake and incident haemorrhagic stroke; an inverse association is reported qualitatively for overweight/obese women without numeric estimates.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 135,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Total fibre, insoluble fibre and cereal fibre were inversely associated with haemorrhagic stroke risk in overweight/obese participants",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Insoluble dietary fiber intake|Ischemic stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Insoluble dietary fiber intake",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort explicitly assessed risk of ischaemic stroke in relation to fibre intake including insoluble fibre, so the pair is eligible although no numeric estimate is given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 184,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Insoluble dietary fiber intake|Stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Insoluble dietary fiber intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports that greater insoluble fibre intake was associated with significantly lower total stroke risk, though the abstract gives no insoluble-fibre-specific numbers.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 457,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results; cases derived from reported group counts 135 + 184 + 138 = 457"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Greater intake of total fibre, higher fibre density and greater soluble fibre, insoluble fibre and fibre from cereals were associated with a significantly lower risk for total stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Soluble dietary fiber intake|Hemorrhagic stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Soluble dietary fiber intake",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort assessed haemorrhagic stroke risk in relation to fibre intake including soluble fibre; no numeric soluble-fibre estimate appears in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 135,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Soluble dietary fiber intake|Ischemic stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Soluble dietary fiber intake",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort assessed ischaemic stroke risk in relation to fibre intake including soluble fibre; the abstract reports no numeric estimate for this pair.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 184,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Soluble dietary fiber intake|Stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Soluble dietary fiber intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports greater soluble fibre intake was associated with significantly lower total stroke risk, though without a numeric soluble-fibre estimate in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 457,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results; cases derived from reported group counts 135 + 184 + 138 = 457"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Greater intake of total fibre, higher fibre density and greater soluble fibre, insoluble fibre and fibre from cereals were associated with a significantly lower risk for total stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Total dietary fiber intake|Hemorrhagic stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports total fibre inversely associated with incident haemorrhagic stroke in overweight/obese women, with no numeric estimate given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 135,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Total fibre, insoluble fibre and cereal fibre were inversely associated with haemorrhagic stroke risk in overweight/obese participants",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25469464|Total dietary fiber intake|Ischemic stroke",
+      "pmid": "25469464",
+      "pmcid": "",
+      "published_date": "2015-04-01",
+      "title": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "authors": [
+        "Threapleton DE",
+        "Burley VJ",
+        "Greenwood DC",
+        "Cade JE"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort assessed total fibre intake and incident ischaemic stroke, reporting associations qualitatively without an ischaemic-specific numeric estimate in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 27373,
+        "cases": 184,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "14.4 years follow-up",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Greater total fibre and fibre from cereals are associated with a lower stroke risk, and associations were more consistent with ischaemic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, conclusions"
+          },
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

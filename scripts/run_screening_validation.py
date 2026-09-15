@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Resume canonical GPT screening, then a separately saved Claude/Gemini audit.
+"""Resume two independent screening pipelines, compare, and adjudicate with Astra.
 
-This runner never substitutes models, repeats validation R1, applies validation
-results to the app, or sends full text to Fable. Each paid stage checks the exact
-gateway model ID before handing work to the existing digest-bound checkpoints.
+Saved R1 is shared; R2 uses Sol/Opus 5 and R3 uses Luna/Gemini 3.7. Remaining
+discrepancies go to Astra abstract first and available full text only if needed.
+Only the reconciled records are applied to the app; unresolved cases are held
+out of pooling and exported for human review. Checkpoints remain resumable.
 """
 
 from __future__ import annotations
@@ -26,8 +27,8 @@ from scripts import monthly_evidence_update as monthly  # noqa: E402
 
 VALIDATION_TRACK = "claude_gemini"
 STAGES = (
-    "r1", "r2", "r3", "gpt-finalize", "gpt-apply", "shared-r1",
-    "validation-r2", "validation-r3", "validation-finalize", "compare", "adjudicate",
+    "r1", "r2", "r3", "gpt-finalize", "shared-r1",
+    "validation-r2", "validation-r3", "validation-finalize", "compare", "adjudicate", "reconciled-apply",
 )
 PREFLIGHT_FILE = "gateway_preflight.json"
 STATUS_FILE = "runtime_status.json"
@@ -73,14 +74,14 @@ def _json_object(path: Path) -> dict[str, Any]:
     return value
 
 
-def _model_ids(runtime: screening.TrackRuntime, validation: screening.TrackRuntime, fable_model: str) -> dict[str, str]:
+def _model_ids(runtime: screening.TrackRuntime, validation: screening.TrackRuntime, astra_model: str) -> dict[str, str]:
     return {
         "r1": runtime.first_model,
         "r2": runtime.second_model,
         "r3": runtime.full_text_model,
         "validation-r2": validation.second_model,
         "validation-r3": validation.full_text_model,
-        "adjudicate": fable_model,
+        "adjudicate": astra_model,
     }
 
 
@@ -88,8 +89,8 @@ def require_requested_model(stage: str, model: str) -> None:
     """Allow provider/date aliases of the requested version, never substitutes."""
     contracts = {
         "validation-r2": (r"claude-opus-5(?:\.0)?", "Claude Opus 5"),
-        "validation-r3": (r"gemini-3[.-]7", "Gemini 3.7"),
-        "adjudicate": (r"claude-fable-5[.-]1", "Claude Fable 5.1"),
+        "validation-r3": (r"gemini-3[.-]7(?:-flash)?", "Gemini 3.7"),
+        "adjudicate": (r"gpt-6-astra", "GPT-6 Astra"),
     }
     if stage not in contracts:
         return
@@ -246,7 +247,7 @@ def validation_full_text(output_dir: Path, runtime: screening.TrackRuntime) -> d
     return packet
 
 
-def finalize_validation(output_dir: Path, runtime: screening.TrackRuntime, candidates: dict[str, Any] | None = None) -> dict[str, Any]:
+def finalize_validation(output_dir: Path, runtime: screening.TrackRuntime, candidates: dict[str, Any] | None = None, *, refresh: bool = False) -> dict[str, Any]:
     if candidates is None:
         candidates = _json_object(output_dir / "candidates.json")
     source_first = _json_object(output_dir / "chatgpt_first_screen.json")
@@ -265,33 +266,38 @@ def finalize_validation(output_dir: Path, runtime: screening.TrackRuntime, candi
     packet = monthly.apply_reclassification_wording_boundaries(candidates, packet)
     packet.update(lineage)
     packet.update(role="validation_only", canonical_track="chatgpt", source_r1_track="chatgpt", applies_to_app=False)
-    screening.save_json(output_dir / f"{VALIDATION_TRACK}_final_screening.json", packet)
+    path = output_dir / f"{VALIDATION_TRACK}_final_screening.json"
+    if path.exists():
+        existing = _json_object(path)
+        expected_content = {k: v for k, v in packet.items() if k != "created_at"}
+        saved_content = {k: v for k, v in existing.items() if k != "created_at"}
+        if saved_content == expected_content:
+            return existing  # Keep the exact source packet hash stable across validation reads.
+        if not refresh:
+            raise screening.ScreeningValidationError("Validation final packet is stale; rerun validation-finalize before comparison")
+    screening.save_json(path, packet)
     return packet
 
 
-def fable_transport(client: Any, request: dict[str, Any]) -> dict[str, Any]:
-    """Call only the allowlisted abstract request and retain raw billed usage."""
+def astra_transport(client: Any, request: dict[str, Any]) -> dict[str, Any]:
+    """Retain billed usage before validating the Astra decision; no tool access."""
     require_requested_model("adjudicate", request["model"])
-    raw = client.chat.completions.with_raw_response.create(
-        model=request["model"],
-        messages=[
-            {"role": "system", "content": request["system"]},
-            {"role": "user", "content": json.dumps(request["input"], ensure_ascii=False, allow_nan=False)},
-        ],
-        response_format={"type": "json_schema", "json_schema": {
-            "name": "fable_adjudication", "strict": True, "schema": request["response_schema"],
-        }},
-        max_tokens=8192,
+    raw = client.responses.with_raw_response.create(
+        model=request["model"], instructions=request["system"],
+        input=json.dumps(request["input"], ensure_ascii=False, allow_nan=False),
+        text={"format": {"type": "json_schema", "name": "astra_adjudication",
+                         "strict": True, "schema": request["response_schema"]}},
+        max_output_tokens=16384, store=False,
     )
     response = raw.parse()
     usage = response.usage
-    prompt_details = getattr(usage, "prompt_tokens_details", None)
+    details = getattr(usage, "input_tokens_details", None)
     receipt: dict[str, Any] = {
-        "result": response.choices[0].message.content if response.choices else "",
+        "result": response.output_text,
         "usage": {
-            "input_tokens": getattr(usage, "prompt_tokens", None),
-            "output_tokens": getattr(usage, "completion_tokens", None),
-            "cached_input_tokens": getattr(prompt_details, "cached_tokens", None),
+            "input_tokens": getattr(usage, "input_tokens", None),
+            "output_tokens": getattr(usage, "output_tokens", None),
+            "cached_input_tokens": getattr(details, "cached_tokens", None),
         },
         "response_id": response.id,
     }
@@ -307,20 +313,19 @@ def fable_transport(client: Any, request: dict[str, Any]) -> dict[str, Any]:
 
 
 class ValidationRunner:
-    def __init__(self, output_dir: Path, outputs_dir: Path, report_dir: Path, *, batch_size: int = 8, fable_model: str | None = None, fable_prices: Any = None, retry_failed_fable: bool = False):
+    def __init__(self, output_dir: Path, outputs_dir: Path, report_dir: Path, *, batch_size: int = 8, retry_failed_astra: bool = False):
         self.output_dir = output_dir
         self.outputs_dir = outputs_dir
         self.report_dir = report_dir
         self.batch_size = batch_size
         self.gpt = screening.configure_runtime("chatgpt", REPO_ROOT)
         self.validation = screening.configure_runtime(VALIDATION_TRACK, REPO_ROOT)
-        self.fable_model = fable_model or os.getenv("FABLE_MODEL", "claude-fable-5.1")
-        self.fable_prices = fable_prices
-        self.retry_failed_fable = retry_failed_fable
-        self.models = _model_ids(self.gpt, self.validation, self.fable_model)
+        self.astra_model = "gpt-6-astra"
+        self.retry_failed_astra = retry_failed_astra
+        self.models = _model_ids(self.gpt, self.validation, self.astra_model)
         self.state_path = outputs_dir / STATUS_FILE
         self.state = _json_object(self.state_path) if self.state_path.exists() else {}
-        self.state.update(schema_version=1, canonical_track="chatgpt", validation_track=VALIDATION_TRACK, input_directory=str(output_dir.resolve()), requested_models=self.models, fable_source_scope=["title", "abstract", "mesh"])
+        self.state.update(schema_version=1, canonical_track="combined", primary_track="chatgpt", validation_track=VALIDATION_TRACK, input_directory=str(output_dir.resolve()), requested_models=self.models, astra_source_scope=["title", "abstract", "mesh", "available_full_text_if_unresolved"], reconciliation_policy="nonpoolable-retain-richer-then-astra-abstract-fulltext-v1", excluded_outcomes=["hypertension", "blood pressure"])
         self.state.setdefault("stages", {})
 
     def persist(self) -> None:
@@ -345,6 +350,7 @@ class ValidationRunner:
                 "validation-finalize": ("validation-r2", "validation-r3"),
                 "compare": ("validation-r2", "validation-r3"),
                 "adjudicate": ("validation-r2", "validation-r3", "adjudicate"),
+                "reconciled-apply": ("validation-r2", "validation-r3", "adjudicate"),
             }
             for checked_stage in checks.get(stage, ()):
                 require_requested_model(checked_stage, self.models[checked_stage])
@@ -376,8 +382,6 @@ class ValidationRunner:
             return monthly.full_text_review(self.output_dir, runtimes=runtimes)
         if stage == "gpt-finalize":
             return monthly.finalize_evidence(self.output_dir, self.report_dir)
-        if stage == "gpt-apply":
-            return monthly.apply_screened_results(self.output_dir)
         if stage == "shared-r1":
             return share_first_screen(self.output_dir, _json_object(self.output_dir / "candidates.json"), self.gpt.first_model)
         if stage == "validation-r2":
@@ -387,54 +391,82 @@ class ValidationRunner:
         if stage == "validation-r3":
             return validation_full_text(self.output_dir, self.validation)
         if stage == "validation-finalize":
-            return finalize_validation(self.output_dir, self.validation)
-        # Imports are lazy so a blocked gateway probe does not need adjudication
-        # dependencies, and the comparison code never receives a full-text path.
+            return finalize_validation(self.output_dir, self.validation, refresh=True)
+        # Comparison is source-independent; only unresolved Astra contexts request
+        # available full text through the lazy verified source loader.
         from scripts import screening_comparison
         if stage == "compare":
             packet = self._compare_current()
             screening_comparison.write_discrepancy_csv(self.outputs_dir / "chatgpt_claude_gemini_discrepancies.csv", packet)
             screening.save_json(self.outputs_dir / "chatgpt_claude_gemini_discrepancies.json", packet)
             return packet
+        from scripts import astra_screening_adjudication as astra
+        from scripts import reconciled_screening_apply as reconciled
+        if stage == "reconciled-apply":
+            from scripts.astra_reconciliation_protocol import digest
+            ledger_digest = digest(_json_object(self.outputs_dir / "astra_adjudications.json"))
+            return reconciled.apply_reconciled_results(
+                self.output_dir,
+                packet_path=self.outputs_dir / "combined_final_screening.json",
+                validate_sources=self._validated_source_packets,
+                expected_adjudication_digest=ledger_digest, generate_plots=True,
+            )
         packet = _json_object(self.outputs_dir / "chatgpt_claude_gemini_discrepancies.json")
         current = self._compare_current()
         if packet["records"] != current["records"] or packet["compared_contexts"] != current["compared_contexts"]:
-            raise screening.ScreeningValidationError("Comparison report is stale; rerun the compare stage before Fable adjudication")
+            raise screening.ScreeningValidationError("Comparison report is stale; rerun the compare stage before Astra adjudication")
         if packet["records"]:
-            catalog = preflight(self.gpt.client, [self.fable_model], self.outputs_dir)
-            if self.fable_prices is None:
-                for item in catalog["available_required_models"]:
-                    if item["id"] == self.fable_model and all(key in item for key in ("input_cost_per_token", "output_cost_per_token")):
-                        self.fable_prices = screening_comparison.FablePrices(
-                            input_usd_per_million=item["input_cost_per_token"] * 1_000_000,
-                            output_usd_per_million=item["output_cost_per_token"] * 1_000_000,
-                            cached_input_usd_per_million=item["cache_read_input_token_cost"] * 1_000_000 if "cache_read_input_token_cost" in item else None,
-                            provenance="Cornell gateway exact-model catalog token-price metadata",
-                        )
-        return screening_comparison.adjudicate_discrepancies(
-            packet, _json_object(self.output_dir / "candidates.json"), self.outputs_dir,
-            model=self.fable_model, call_model=lambda request: fable_transport(self.gpt.client, request),
-            prices=self.fable_prices, retry_failed=self.retry_failed_fable,
+            preflight(self.gpt.client, [self.astra_model], self.outputs_dir)
+        from scripts.astra_screening_sources import build_full_text_loader
+        sources = self._validated_source_packets()
+        previous_path = self.outputs_dir / "combined_final_screening.json"
+        previous = _json_object(previous_path) if previous_path.exists() else None
+        result = astra.reconcile(
+            sources["chatgpt"], sources[VALIDATION_TRACK],
+            _json_object(self.output_dir / "candidates.json"), self.outputs_dir,
+            call_model=lambda request: astra_transport(self.gpt.client, request),
+            full_text_sources=build_full_text_loader(self.output_dir / "astra_full_text"),
+            previous_packet=previous, execute=True, retry_failed=self.retry_failed_astra, workers=2,
         )
+        combined_path = self.outputs_dir / "combined_final_screening.json"
+        combined = _json_object(combined_path)
+        sealed = reconciled.seal_reconciled_packet(combined, sources, combined["adjudication_digest"])
+        screening.save_json(combined_path, sealed)
+        return result
 
-    def _compare_current(self) -> dict[str, Any]:
-        """Validate complete current lineage before any discrepancy or Fable work."""
-        from scripts import screening_comparison
+    def _validated_source_packets(self) -> dict[str, dict[str, Any]]:
         candidates = _json_object(self.output_dir / "candidates.json")
         primary = _json_object(self.output_dir / "final_screening.json")
         monthly._validate_current_chatgpt_lineage(self.output_dir, candidates, primary)
         validation = finalize_validation(self.output_dir, self.validation, candidates)
-        return screening_comparison.compare_final_packets(primary, validation, candidates)
+        return {"chatgpt": primary, VALIDATION_TRACK: validation}
 
-    def run(self, stage: str) -> None:
-        selected = STAGES if stage == "all" else (stage,)
-        # An additional whole-run lock also protects compare/Fable and prevents
+    def _compare_current(self) -> dict[str, Any]:
+        """Validate both complete current source lineages before comparison."""
+        from scripts import screening_comparison
+        candidates = _json_object(self.output_dir / "candidates.json")
+        sources = self._validated_source_packets()
+        return screening_comparison.compare_final_packets(sources["chatgpt"], sources[VALIDATION_TRACK], candidates)
+
+    def run(self, stage: str, *, wait_for_r1: bool = False) -> None:
+        selected = STAGES if stage == "all" else STAGES[1:] if stage == "after-r1" else (stage,)
+        # An additional whole-run lock also protects compare/Astra and prevents
         # two orchestrators racing on the shared R1/status files.
-        with screening._exclusive_screening_stage_lock(self.output_dir, "validation_pipeline", "orchestrator"):
+        with screening._exclusive_screening_stage_lock(self.output_dir, "validation_pipeline", "orchestrator", wait=wait_for_r1):
+            if stage == "after-r1":
+                if self.state_path.exists():
+                    latest = _json_object(self.state_path)
+                    self.state["stages"] = latest.get("stages", {})
+                    self.state["r1_checkpoint"] = latest.get("r1_checkpoint", {})
+                if not (self.output_dir / "chatgpt_first_screen.json").exists():
+                    error = {"error_code": "r1_incomplete", "reason": "R1 stopped before completion; saved checkpoints are preserved. Resume R1 before later stages."}
+                    self.state.update(status="blocked", error=error, current_stage="waiting-for-r1")
+                    self.persist()
+                    raise PipelineBlocked(error)
             for item in selected:
                 print(f"MetaHeart validation pipeline: {item}", flush=True)
                 self.run_stage(item)
-            if stage == "all":
+            if stage in {"all", "after-r1"}:
                 self.state.update(status="complete", completed_at=screening.utc_now())
                 self.persist()
 
@@ -445,28 +477,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--outputs-dir", type=Path, default=REPO_ROOT / "outputs")
     parser.add_argument("--report-dir", type=Path, default=REPO_ROOT / "data/monthly_reports")
-    parser.add_argument("--stage", choices=("all", "preflight", *STAGES), default="all")
+    parser.add_argument("--stage", choices=("all", "after-r1", "preflight", *STAGES), default="all")
     parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--fable-model", help="Exact gateway model ID; no fallback is attempted")
-    parser.add_argument("--fable-input-usd-per-million", type=float)
-    parser.add_argument("--fable-output-usd-per-million", type=float)
-    parser.add_argument("--fable-cached-input-usd-per-million", type=float)
-    parser.add_argument("--fable-price-provenance", help="Source of verified configured Fable token rates")
-    parser.add_argument("--retry-failed-fable", action="store_true", help="Explicitly retry incomplete Fable receipts, retaining all attempt costs")
+    parser.add_argument("--wait-for-r1", action="store_true", help="Wait for the active R1 orchestrator, then continue only if R1 completed")
+    parser.add_argument("--retry-failed-astra", action="store_true", help="Explicitly retry incomplete Astra receipts, retaining all attempt costs")
     args = parser.parse_args(argv)
+    if args.wait_for_r1 and args.stage != "after-r1":
+        parser.error("--wait-for-r1 requires --stage after-r1")
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.all_history_through):
         parser.error("--all-history-through must be YYYY-MM-DD")
     if args.output_dir is None:
         args.output_dir = REPO_ROOT / "data/monthly_updates" / f"all_history_through_{args.all_history_through}"
-    args.fable_prices = None
-    supplied = (args.fable_input_usd_per_million, args.fable_output_usd_per_million, args.fable_cached_input_usd_per_million, args.fable_price_provenance)
-    if any(value is not None for value in supplied):
-        if args.fable_input_usd_per_million is None or args.fable_output_usd_per_million is None or not args.fable_price_provenance:
-            parser.error("Configured Fable pricing needs input/output rates and --fable-price-provenance")
-        from scripts.screening_comparison import FablePrices
-        args.fable_prices = FablePrices(args.fable_input_usd_per_million, args.fable_output_usd_per_million, args.fable_price_provenance, args.fable_cached_input_usd_per_million)
     return args
 
 
@@ -474,8 +497,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     os.environ.setdefault("MPLCONFIGDIR", "/tmp/metaheart-mpl")
     try:
-        runner = ValidationRunner(args.output_dir, args.outputs_dir, args.report_dir, batch_size=args.batch_size, fable_model=args.fable_model, fable_prices=args.fable_prices, retry_failed_fable=args.retry_failed_fable)
-        runner.run(args.stage)
+        runner = ValidationRunner(args.output_dir, args.outputs_dir, args.report_dir, batch_size=args.batch_size, retry_failed_astra=args.retry_failed_astra)
+        runner.run(args.stage, wait_for_r1=args.wait_for_r1)
     except Exception as exc:
         error = safe_error(exc)
         print(json.dumps({"status": "blocked", "error": error}), file=sys.stderr)

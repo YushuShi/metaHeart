@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T09:04:50.618237-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "30168082|Lipase|Coronary heart disease",
+    "30170177|Potassium|Atrial fibrillation",
+    "30170177|Potassium|Heart failure",
+    "30170177|Potassium|Myocardial infarction",
+    "30171765|Calcium|Hemorrhagic stroke",
+    "30171765|Magnesium|Hemorrhagic stroke",
+    "30176569|Green tea|Cardiovascular disease",
+    "30176569|Green tea|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 30176569|Green tea|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "30168082|Lipase|Coronary heart disease",
+      "pmid": "30168082",
+      "pmcid": "",
+      "published_date": "2019-04-01",
+      "title": "Lipoprotein-associated phospholipase A2 predicts cardiovascular events in dialyzed patients.",
+      "authors": [
+        "De Mauri A",
+        "Vidali M",
+        "Chiarinotti D",
+        "Bellomo G",
+        "Rolla R"
+      ],
+      "journal": "Journal of nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30168082/",
+      "exposure": "Lipase",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports acute composite cardiovascular events and mortality in dialysis patients, with no separate estimate for incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30170177|Potassium|Atrial fibrillation",
+      "pmid": "30170177",
+      "pmcid": "",
+      "published_date": "2018-11-01",
+      "title": "Dyskalemias and adverse events associated with discharge potassium in acute myocardial infarction.",
+      "authors": [
+        "Xu H",
+        "Faxén J",
+        "Szummer K",
+        "Trevisan M",
+        "Kovesdy CP",
+        "Jernberg T",
+        "Carrero JJ"
+      ],
+      "journal": "American heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+      "exposure": "Potassium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Registry cohort of AMI survivors relating discharge plasma potassium to 1-year risk of de novo atrial fibrillation, reported as a null association without numbers.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 4861,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "1-year follow-up after discharge",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Survivors of acute myocardial infarction with plasma potassium measured at discharge",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We included 4,861 patients (65% male, age 71.4 ± 12.6 years) with mean discharge potassium of 4.0 ± 0.4 mmol/L.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "No association was found between discharge potassium and the risk of new myocardial infarction, heart failure, or de novo atrial fibrillation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We examined consecutive survivors of an AMI during 2006-2011 in SWEDEHEART registry and with plasma potassium at discharge (exposure).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "plasma potassium at discharge (exposure)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "30170177|Potassium|Heart failure",
+      "pmid": "30170177",
+      "pmcid": "",
+      "published_date": "2018-11-01",
+      "title": "Dyskalemias and adverse events associated with discharge potassium in acute myocardial infarction.",
+      "authors": [
+        "Xu H",
+        "Faxén J",
+        "Szummer K",
+        "Trevisan M",
+        "Kovesdy CP",
+        "Jernberg T",
+        "Carrero JJ"
+      ],
+      "journal": "American heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+      "exposure": "Potassium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Registry cohort of AMI survivors relating discharge plasma potassium to 1-year risk of heart failure, reported as a null association without numbers.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 4861,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "1-year follow-up after discharge",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Survivors of acute myocardial infarction with plasma potassium measured at discharge",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We included 4,861 patients (65% male, age 71.4 ± 12.6 years) with mean discharge potassium of 4.0 ± 0.4 mmol/L.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "No association was found between discharge potassium and the risk of new myocardial infarction, heart failure, or de novo atrial fibrillation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We examined consecutive survivors of an AMI during 2006-2011 in SWEDEHEART registry and with plasma potassium at discharge (exposure).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "1-year risk of death, new myocardial infarction, heart failure, and de novo atrial fibrillation",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "plasma potassium at discharge (exposure)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "30170177|Potassium|Myocardial infarction",
+      "pmid": "30170177",
+      "pmcid": "",
+      "published_date": "2018-11-01",
+      "title": "Dyskalemias and adverse events associated with discharge potassium in acute myocardial infarction.",
+      "authors": [
+        "Xu H",
+        "Faxén J",
+        "Szummer K",
+        "Trevisan M",
+        "Kovesdy CP",
+        "Jernberg T",
+        "Carrero JJ"
+      ],
+      "journal": "American heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30170177/",
+      "exposure": "Potassium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "In survivors of acute myocardial infarction the reported new myocardial infarction outcome is recurrence rather than incident disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30171765|Calcium|Hemorrhagic stroke",
+      "pmid": "30171765",
+      "pmcid": "PMC6188496",
+      "published_date": "2018-08-31",
+      "title": "Calcium, magnesium, and subarachnoid hemorrhage.",
+      "authors": [
+        "Can A",
+        "Du R"
+      ],
+      "journal": "Aging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30171765/",
+      "exposure": "Calcium",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a brief non-primary commentary-type item with no abstract or original results on calcium and subarachnoid hemorrhage incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30171765|Magnesium|Hemorrhagic stroke",
+      "pmid": "30171765",
+      "pmcid": "PMC6188496",
+      "published_date": "2018-08-31",
+      "title": "Calcium, magnesium, and subarachnoid hemorrhage.",
+      "authors": [
+        "Can A",
+        "Du R"
+      ],
+      "journal": "Aging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30171765/",
+      "exposure": "Magnesium",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a brief non-primary commentary-type item with no abstract or original results on magnesium and subarachnoid hemorrhage incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30176569|Green tea|Cardiovascular disease",
+      "pmid": "30176569",
+      "pmcid": "",
+      "published_date": "2018-10-01",
+      "title": "Plasma tea catechins and risk of cardiovascular disease in middle-aged Japanese subjects: The JPHC study.",
+      "authors": [
+        "Ikeda A",
+        "Iso H",
+        "Yamagishi K",
+        "Iwasaki M",
+        "Yamaji T",
+        "Miura T",
+        "Sawada N",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+      "exposure": "Green tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for stroke and coronary heart disease separately, with no estimate for a combined cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30176569|Green tea|Coronary heart disease",
+      "pmid": "30176569",
+      "pmcid": "",
+      "published_date": "2018-10-01",
+      "title": "Plasma tea catechins and risk of cardiovascular disease in middle-aged Japanese subjects: The JPHC study.",
+      "authors": [
+        "Ikeda A",
+        "Iso H",
+        "Yamagishi K",
+        "Iwasaki M",
+        "Yamaji T",
+        "Miura T",
+        "Sawada N",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+      "exposure": "Green tea",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a Japanese cohort examining plasma tea catechin levels and incidence of coronary heart disease, reported as no significant association.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 627,
+        "cases": 209,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control within prospective cohort",
+        "timing": "blood collected 1990-1994 with follow-up through 2008",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "NA",
+        "ethnicity": "Japanese",
+        "population": "Middle-aged Japanese men and women aged 40-69 years without history of heart disease, stroke or cancer",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Participants completed a survey and donated blood samples between 1990 and 1994, and were followed-up through 2008. A total of 1132 stroke cases and 209 CHD cases, matched 1:1 to controls (n = 1132) for stroke and 1:2 to controls (n = 418) for CHD, were included in the analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract; total_n derived from reported group counts 209 + 418 = 627"
+          },
+          "cases": {
+            "excerpt": "A total of 1132 stroke cases and 209 CHD cases, matched 1:1 to controls (n = 1132) for stroke and 1:2 to controls (n = 418) for CHD, were included in the analysis.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "We found no significant association between plasma tea catechin and the incidence of stroke or CHD in either men or women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A prospective, nested case-control study was conducted to examine the association between plasma tea catechin and risk of stroke and coronary heart disease (CHD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "Participants completed a survey and donated blood samples between 1990 and 1994, and were followed-up through 2008.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "middle-aged Japanese subjects: The JPHC study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "title"
+          },
+          "ethnicity": {
+            "excerpt": "middle-aged Japanese subjects",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "title"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "a cohort of 29,876 men and women aged 40-69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "plasma tea catechin",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30176569/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

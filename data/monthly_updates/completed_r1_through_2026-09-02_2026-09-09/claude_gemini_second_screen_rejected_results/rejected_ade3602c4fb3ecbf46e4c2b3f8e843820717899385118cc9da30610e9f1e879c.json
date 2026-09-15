@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T05:41:19.843283-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "25256234|Monounsaturated fat (MUFA)|Coronary heart disease",
+    "25256234|Polyunsaturated fat (PUFA)|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 25256234|Monounsaturated fat (MUFA)|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "25256234|Monounsaturated fat (MUFA)|Coronary heart disease",
+      "pmid": "25256234",
+      "pmcid": "",
+      "published_date": "2014-12-01",
+      "title": "Dietary fatty acids and risk of coronary heart disease in men: the Kuopio Ischemic Heart Disease Risk Factor Study.",
+      "authors": [
+        "Virtanen JK",
+        "Mursu J",
+        "Tuomainen TP",
+        "Voutilainen S"
+      ],
+      "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+      "exposure": "Monounsaturated fat (MUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based prospective cohort of men reporting dietary monounsaturated fat intake and risk of incident coronary heart disease events ascertained from registries.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1981,
+        "cases": 565,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Finland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Middle-aged men aged 42 to 60 years free of CHD at baseline",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In total, 1981 men from the population-based Kuopio Ischemic Heart Disease Risk Factor Study (KIHD), aged 42 to 60 years and free of CHD at baseline in 1984 to 1989, were investigated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During the average follow-up of 21.4 years, 183 fatal and 382 nonfatal CHD events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, results; cases derived from reported group counts 183 + 382 = 565"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "1981 men from the population-based Kuopio Ischemic Heart Disease Risk Factor Study (KIHD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During the average follow-up of 21.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "risk of CHD and carotid atherosclerosis in men with high SFA intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Food consumption was assessed with 4-day food recording.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "25256234|Polyunsaturated fat (PUFA)|Coronary heart disease",
+      "pmid": "25256234",
+      "pmcid": "",
+      "published_date": "2014-12-01",
+      "title": "Dietary fatty acids and risk of coronary heart disease in men: the Kuopio Ischemic Heart Disease Risk Factor Study.",
+      "authors": [
+        "Virtanen JK",
+        "Mursu J",
+        "Tuomainen TP",
+        "Voutilainen S"
+      ],
+      "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same prospective cohort reports dietary polyunsaturated fat intake and risk of incident (fatal and nonfatal) coronary heart disease events.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1981,
+        "cases": 565,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Finland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Middle-aged men aged 42 to 60 years free of CHD at baseline",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In total, 1981 men from the population-based Kuopio Ischemic Heart Disease Risk Factor Study (KIHD), aged 42 to 60 years and free of CHD at baseline in 1984 to 1989, were investigated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During the average follow-up of 21.4 years, 183 fatal and 382 nonfatal CHD events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, results; cases derived from reported group counts 183 + 382 = 565"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "polyunsaturated fat intake was associated with lower risk of fatal CHD, whether replacing SFA, trans fat, or carbohydrates",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, conclusion"
+          },
+          "design": {
+            "excerpt": "1981 men from the population-based Kuopio Ischemic Heart Disease Risk Factor Study (KIHD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During the average follow-up of 21.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "risk of CHD and carotid atherosclerosis in men with high SFA intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Food consumption was assessed with 4-day food recording.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25256234/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    }
+  ]
+}

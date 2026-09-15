@@ -1,0 +1,999 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.03,
+    "ci_low": 0.87,
+    "ci_upp": 1.21,
+    "interpretation": "not statistically significant",
+    "baseline_risk": 0.183,
+    "baseline_risk_percent": 18.3
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>2702</td>\n      <td>26556</td>\n      <td>1.03</td>\n      <td>0.87</td>\n      <td>1.21</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/insoluble_dietary_fiber_intake/forest_ischemic_stroke_incidence_primary.png?t=2440",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/insoluble_dietary_fiber_intake/funnel_ischemic_stroke_incidence_primary.png?t=5363",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Insoluble dietary fiber intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:df481a80cee117ffdff18c88",
+      "Direct Exposure": "Insoluble dietary fiber intake",
+      "Displayed Exposure": "Insoluble dietary fiber intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Larsson SC et al. (2009) [PMID: 19319150]",
+      "PMID": "19319150",
+      "PMCID": "PMC3505606",
+      "Effect Size": 1.03,
+      "Lower CI": 0.87,
+      "Upper CI": 1.21,
+      "P Value": 0.7254072304066401,
+      "Population": "Finnish male smokers aged 50–69 years without a history of stroke at baseline",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary fiber and fiber-rich food intake in relation to risk of stroke in male smokers.",
+      "Authors": "Larsson SC, Männistö S, Virtanen MJ, Kontto J, Albanes D, Virtamo J",
+      "Journal": "European journal of clinical nutrition",
+      "Year": "2009",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/19319150/",
+      "Effect Type": "RR",
+      "SE": 0.0841552267144264,
+      "Sample Size": 26556,
+      "Cases": 2702,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Baseline dietary assessment with follow-up through December 31, 2004; mean follow-up 13.6 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 13.6 years, 2702 cerebral infarctions, 383 intracerebral hemorrhages, and 196 subarachnoid hemorrhages were ascertained.",
+          "location": "Results, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "comparison": {
+          "excerpt": "Participants were categorized into quintiles of energy-adjusted dietary fiber intake.",
+          "location": "Statistical analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "confidence_interval": {
+          "excerpt": "1.03 (0.87–1.21)",
+          "location": "Table 3, Water-insoluble fiber, Cerebral infarction, Multivariate RR 2, quintile 5",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Study population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Statistical analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "effect_size": {
+          "excerpt": "After adjustment for cardiovascular risk factors and folate and magnesium intakes, there was no significant association between intake of total fiber, water-soluble fiber, water-insoluble fiber, or fiber derived from fruit or cereal sources and risk of any stroke subtype. Vegetable fiber intake as well as consumption of fruit, vegetables, and cereals were inversely associated with risk of cerebral infarction; the multivariate relative risks (RR) for the highest quintile of intake compared with the lowest were 0.86 (95% confidence interval (CI): 0.76–0.99) for vegetable fiber, 0.82 (95% CI: 0.73–0.93) for fruit, 0.75 (95% CI: 0.66–0.85) for vegetables, and 0.87 (95% CI: 0.74–1.03) for cereals.",
+          "location": "Table 3, Water-insoluble fiber, Cerebral infarction, Multivariate RR 2, quintile 5",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Dietary assessment",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "gender": {
+          "excerpt": "26,556 Finnish male smokers",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19319150/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Age-standardized baseline characteristics by quintiles of total dietary fiber intake among 26 556 men in the ATBC Study a",
+          "location": "Subjects and Methods, Study population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        },
+        "timing": {
+          "excerpt": "The endpoint was first-ever stroke that occurred between the date of randomization and December 31, 2004.",
+          "location": "Ascertainment of end points",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/",
+      "extraction_supporting_text": {
+        "sample_size": "Age-standardized baseline characteristics by quintiles of total dietary fiber intake among 26 556 men in the ATBC Study a",
+        "cases": "During a mean follow-up of 13.6 years, 2702 cerebral infarctions, 383 intracerebral hemorrhages, and 196 subarachnoid hemorrhages were ascertained.",
+        "effect_size": "After adjustment for cardiovascular risk factors and folate and magnesium intakes, there was no significant association between intake of total fiber, water-soluble fiber, water-insoluble fiber, or fiber derived from fruit or cereal sources and risk of any stroke subtype. Vegetable fiber intake as well as consumption of fruit, vegetables, and cereals were inversely associated with risk of cerebral infarction; the multivariate relative risks (RR) for the highest quintile of intake compared with the lowest were 0.86 (95% confidence interval (CI): 0.76–0.99) for vegetable fiber, 0.82 (95% CI: 0.73–0.93) for fruit, 0.75 (95% CI: 0.66–0.85) for vegetables, and 0.87 (95% CI: 0.74–1.03) for cereals.",
+        "effect_direction": "Participants were categorized into quintiles of energy-adjusted dietary fiber intake.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "1.03 (0.87–1.21)",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Participants were categorized into quintiles of energy-adjusted dietary fiber intake.",
+        "design": "",
+        "timing": "The endpoint was first-ever stroke that occurred between the date of randomization and December 31, 2004.",
+        "continent": "",
+        "gender": "26,556 Finnish male smokers",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "19319150|Insoluble dietary fiber intake|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2702,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.87,
+        "ci_scale": null,
+        "ci_upper": 1.21,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Finland",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 1.03,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 13.6 years, 2702 cerebral infarctions, 383 intracerebral hemorrhages, and 196 subarachnoid hemorrhages were ascertained.",
+            "location": "Results, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "comparison": {
+            "excerpt": "Participants were categorized into quintiles of energy-adjusted dietary fiber intake.",
+            "location": "Statistical analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "confidence_interval": {
+            "excerpt": "1.03 (0.87–1.21)",
+            "location": "Table 3, Water-insoluble fiber, Cerebral infarction, Multivariate RR 2, quintile 5",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Study population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Statistical analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for cardiovascular risk factors and folate and magnesium intakes, there was no significant association between intake of total fiber, water-soluble fiber, water-insoluble fiber, or fiber derived from fruit or cereal sources and risk of any stroke subtype. Vegetable fiber intake as well as consumption of fruit, vegetables, and cereals were inversely associated with risk of cerebral infarction; the multivariate relative risks (RR) for the highest quintile of intake compared with the lowest were 0.86 (95% confidence interval (CI): 0.76–0.99) for vegetable fiber, 0.82 (95% CI: 0.73–0.93) for fruit, 0.75 (95% CI: 0.66–0.85) for vegetables, and 0.87 (95% CI: 0.74–1.03) for cereals.",
+            "location": "Table 3, Water-insoluble fiber, Cerebral infarction, Multivariate RR 2, quintile 5",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Dietary assessment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "gender": {
+            "excerpt": "26,556 Finnish male smokers",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19319150/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Age-standardized baseline characteristics by quintiles of total dietary fiber intake among 26 556 men in the ATBC Study a",
+            "location": "Subjects and Methods, Study population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          },
+          "timing": {
+            "excerpt": "The endpoint was first-ever stroke that occurred between the date of randomization and December 31, 2004.",
+            "location": "Ascertainment of end points",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505606/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.7254072304066401,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Finnish male smokers aged 50–69 years without a history of stroke at baseline",
+        "reported_effect_type": "RR",
+        "timing": "Baseline dietary assessment with follow-up through December 31, 2004; mean follow-up 13.6 years",
+        "total_n": 26556,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "a33a701c8ca1824e3d2507779812280f30724119d1dd319863b36c060b8594cf",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "a48e690acffa59e960b196e5beb4c8020a2b25aac9eb7e681cf6628e2a9998c6"
+      },
+      "Screening Record ID": "19319150|Insoluble dietary fiber intake|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Insoluble dietary fiber intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "76b68f0f529819437101211b6b6c3e9a4b3722d4fa30955bd45aca21c7973ee9",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Insoluble dietary fiber intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:423fbea271c3ae4cf7d6f92c",
+      "Direct Exposure": "Insoluble dietary fiber intake",
+      "Displayed Exposure": "Insoluble dietary fiber intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Kokubo Y et al. (2011) [PMID: 21654702]",
+      "PMID": "21654702",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Japanese adults aged 45-65 years without cardiovascular disease or cancer at baseline",
+      "Location": "Japan",
+      "Gender": "female",
+      "Ethnicity": "Japanese",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary fiber intake and risk of cardiovascular disease in the Japanese population: the Japan Public Health Center-based study cohort.",
+      "Authors": "Kokubo Y, Iso H, Saito I, Yamagishi K, Ishihara J, Inoue M, Tsugane S, JPHC Study Group",
+      "Journal": "European journal of clinical nutrition",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21654702/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 86387,
+      "Cases": null,
+      "Estimated Cases": 15809,
+      "Design": "prospective cohort",
+      "Timing": "Baseline in 1995 or 1998 with follow-up through the end of 2004",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary fiber intake was estimated from food-frequency questionnaires comprising 138 food items.",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "in Asia",
+          "location": "Background",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "design": {
+          "excerpt": "used a self-administered questionnaire to follow-up the participants until the end of 2004",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "effect_size": null,
+        "ethnicity": {
+          "excerpt": "86 387 Japanese subjects",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "exposure_measurement": {
+          "excerpt": "Dietary fiber intake was estimated from food-frequency questionnaires comprising 138 food items.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "gender": {
+          "excerpt": "The results for insoluble fiber in women were similar to those for total fiber",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "location": {
+          "excerpt": "in a Japanese population",
+          "location": "Background",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We studied 86 387 Japanese subjects (age 45-65 years, without CVD or cancer in 1995 as Cohort I and in 1998 as Cohort II) and used a self-administered questionnaire to follow-up the participants until the end of 2004.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        },
+        "timing": {
+          "excerpt": "without CVD or cancer in 1995 as Cohort I and in 1998 as Cohort II) and used a self-administered questionnaire to follow-up the participants until the end of 2004",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/21654702/",
+      "extraction_supporting_text": {
+        "sample_size": "We studied 86 387 Japanese subjects (age 45-65 years, without CVD or cancer in 1995 as Cohort I and in 1998 as Cohort II) and used a self-administered questionnaire to follow-up the participants until the end of 2004.",
+        "cases": "",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "used a self-administered questionnaire to follow-up the participants until the end of 2004",
+        "timing": "without CVD or cancer in 1995 as Cohort I and in 1998 as Cohort II) and used a self-administered questionnaire to follow-up the participants until the end of 2004",
+        "continent": "in Asia",
+        "gender": "The results for insoluble fiber in women were similar to those for total fiber",
+        "ethnicity": "86 387 Japanese subjects",
+        "location": "in a Japanese population"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 15809,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 86387,
+        "risk": 0.183,
+        "risk_percent": 18.3,
+        "basis": "reported_overall",
+        "gender": "female",
+        "disease": "Ischemic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 86387,
+        "risk": 0.183,
+        "risk_percent": 18.3,
+        "basis": "reported_overall",
+        "gender": "female",
+        "disease": "Ischemic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "21654702|Insoluble dietary fiber intake|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Asia",
+        "country": "Japan",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "Japanese",
+        "evidence": {
+          "cases": null,
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "in Asia",
+            "location": "Background",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "design": {
+            "excerpt": "used a self-administered questionnaire to follow-up the participants until the end of 2004",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "effect_size": null,
+          "ethnicity": {
+            "excerpt": "86 387 Japanese subjects",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary fiber intake was estimated from food-frequency questionnaires comprising 138 food items.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "gender": {
+            "excerpt": "The results for insoluble fiber in women were similar to those for total fiber",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "location": {
+            "excerpt": "in a Japanese population",
+            "location": "Background",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We studied 86 387 Japanese subjects (age 45-65 years, without CVD or cancer in 1995 as Cohort I and in 1998 as Cohort II) and used a self-administered questionnaire to follow-up the participants until the end of 2004.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          },
+          "timing": {
+            "excerpt": "without CVD or cancer in 1995 as Cohort I and in 1998 as Cohort II) and used a self-administered questionnaire to follow-up the participants until the end of 2004",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21654702/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "Japan",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Japanese adults aged 45-65 years without cardiovascular disease or cancer at baseline",
+        "timing": "Baseline in 1995 or 1998 with follow-up through the end of 2004",
+        "total_n": 86387,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "6ac0e0c66e80662ee5e2d7029f8c9bcde0968e2344013eaa8c481b1e480371f5",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "4329ab90c3fb326d45cb06e5459fe52058d45962b875c340afd4236793d896dc"
+      },
+      "Screening Record ID": "21654702|Insoluble dietary fiber intake|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Insoluble dietary fiber intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "99c84fbafe11782cac4760380a6fbbd3c76f907d9b15ea94559343f51170a697"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Insoluble dietary fiber intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:07d9afed9f372078e594e74e",
+      "Direct Exposure": "Insoluble dietary fiber intake",
+      "Displayed Exposure": "Insoluble dietary fiber intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Threapleton DE et al. (2015) [PMID: 25469464]",
+      "PMID": "25469464",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Disease-free women in the UK Women's Cohort Study",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary fibre intake and risk of ischaemic and haemorrhagic stroke in the UK Women's Cohort Study.",
+      "Authors": "Threapleton DE, Burley VJ, Greenwood DC, Cade JE",
+      "Journal": "European journal of clinical nutrition",
+      "Year": "2015",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 27373,
+      "Cases": 184,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "14.4 years follow-up",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Diet was assessed with a 217-item food frequency questionnaire",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "UK Women's Cohort Study",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        },
+        "design": {
+          "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        },
+        "gender": {
+          "excerpt": "27,373 disease-free women",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        },
+        "timing": {
+          "excerpt": "followed up for 14.4 years",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/25469464/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+        "cases": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+        "timing": "followed up for 14.4 years",
+        "continent": "UK Women's Cohort Study",
+        "gender": "27,373 disease-free women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "25469464|Insoluble dietary fiber intake|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 184,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "A total of 135 haemorrhagic and 184 ischaemic stroke cases were identified in addition to 138 cases where the stroke type was unknown or not recorded.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "UK Women's Cohort Study",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          },
+          "design": {
+            "excerpt": "Survival analysis was applied to assess the risk of total, ischaemic or haemorrhagic stroke in relation to fibre intake.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed with a 217-item food frequency questionnaire",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          },
+          "gender": {
+            "excerpt": "27,373 disease-free women",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 27,373 disease-free women were followed up for 14.4 years. Diet was assessed with a 217-item food frequency questionnaire and stroke cases were identified using English Hospital Episode Statistics and mortality records.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          },
+          "timing": {
+            "excerpt": "followed up for 14.4 years",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25469464/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Disease-free women in the UK Women's Cohort Study",
+        "timing": "14.4 years follow-up",
+        "total_n": 27373,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "328bba0dc0b7b4caa4d549593450eb2c8b657a725999fb7c2dfd10e8ea6eeeb4",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "0558a00449e26c55a297b0624129dcbecb68df5844f1c718b812a7652d0a31d7"
+      },
+      "Screening Record ID": "25469464|Insoluble dietary fiber intake|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Insoluble dietary fiber intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "a8a1c6782361411c2332ecdd3f4443182fa97a820ab65ffad641b54f1afe58f7"
+    }
+  ],
+  "exposure": "Insoluble dietary fiber intake",
+  "cancer": "Ischemic stroke",
+  "disease": "Ischemic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 1
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "6784ff448e3e22a8d0dc0909e854aaa591986fa6d3c2d3efd7e4abb6a2229749",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

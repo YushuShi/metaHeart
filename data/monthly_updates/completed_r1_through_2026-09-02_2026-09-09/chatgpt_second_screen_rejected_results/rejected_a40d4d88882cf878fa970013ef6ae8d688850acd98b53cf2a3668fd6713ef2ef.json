@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:46:19.789465-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15811432|Vitamin D|Coronary heart disease",
+    "15813617|Iron|Coronary heart disease",
+    "15814832|Calcium|Cardiovascular disease",
+    "15814832|Phosphorus|Cardiovascular disease",
+    "15815158|Alcohol|Cardiovascular disease",
+    "15850871|Alcohol|Myocardial infarction",
+    "15851627|Calcium|Coronary heart disease",
+    "15851627|Calcium|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15850871|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "15811432|Vitamin D|Coronary heart disease",
+      "pmid": "15811432",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Gene variants for osteoporosis and their pleiotropic effects in aging.",
+      "authors": [
+        "Ferrari SL",
+        "Rizzoli R"
+      ],
+      "journal": "Molecular aspects of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15811432/",
+      "exposure": "Vitamin D",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review does not report an original vitamin D estimate for incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15813617|Iron|Coronary heart disease",
+      "pmid": "15813617",
+      "pmcid": "",
+      "published_date": "2005-03-01",
+      "title": "Iron and atherosclerosis.",
+      "authors": [
+        "Qayyum R",
+        "Schulman P"
+      ],
+      "journal": "Clinical cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15813617/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review discusses iron and atherosclerosis without original coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15814832|Calcium|Cardiovascular disease",
+      "pmid": "15814832",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Calcium, phosphorus, parathyroid hormone, and cardiovascular disease in hemodialysis patients: the USRDS waves 1, 3, and 4 study.",
+      "authors": [
+        "Slinin Y",
+        "Foley RN",
+        "Collins AJ"
+      ],
+      "journal": "Journal of the American Society of Nephrology : JASN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort reports cardiovascular events by measured calcium level in hemodialysis patients.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.08,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 14829,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "Patients on hemodialysis on December 31, 1993",
+        "continent": "North America",
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Patients receiving hemodialysis",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Associations in the retrospective United States Renal Data System Waves 1, 3, and 4 Study of 14,829 patients who were on hemodialysis on December 31, 1993, were examined.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Higher calcium levels were associated with fatal or nonfatal cardiovascular events (adjusted hazards ratio, 1.08 for Q(5), versus Q(1)) and all-cause mortality (Q(2), 1.07; Q(4), 1.11; Q(5), 1.14).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Quintiles (Q(1) to Q(5)) of (albumin-adjusted) calcium were </=8.7, 8.8 to 9.2, 9.3 to 9.6, 9.7 to 10.2, and >10.2 mg/dl",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "Associations in the retrospective United States Renal Data System Waves 1, 3, and 4 Study of 14,829 patients who were on hemodialysis on December 31, 1993, were examined.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "patients who were on hemodialysis on December 31, 1993",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "United States Renal Data System",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "United States Renal Data System",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Quintiles (Q(1) to Q(5)) of (albumin-adjusted) calcium were </=8.7, 8.8 to 9.2, 9.3 to 9.6, 9.7 to 10.2, and >10.2 mg/dl",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15814832|Phosphorus|Cardiovascular disease",
+      "pmid": "15814832",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Calcium, phosphorus, parathyroid hormone, and cardiovascular disease in hemodialysis patients: the USRDS waves 1, 3, and 4 study.",
+      "authors": [
+        "Slinin Y",
+        "Foley RN",
+        "Collins AJ"
+      ],
+      "journal": "Journal of the American Society of Nephrology : JASN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+      "exposure": "Phosphorus",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort reports cardiovascular events by measured phosphorus level in hemodialysis patients.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.25,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 14829,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "Patients on hemodialysis on December 31, 1993",
+        "continent": "North America",
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Patients receiving hemodialysis",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Associations in the retrospective United States Renal Data System Waves 1, 3, and 4 Study of 14,829 patients who were on hemodialysis on December 31, 1993, were examined.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Higher calcium levels were associated with fatal or nonfatal cardiovascular events (adjusted hazards ratio, 1.08 for Q(5), versus Q(1)) and all-cause mortality (Q(2), 1.07; Q(4), 1.11; Q(5), 1.14). Phosphorus levels were associated with cardiovascular events (Q(2), 1.06; Q(3), 1.13; Q(4), 1.14; Q(5), 1.25) and mortality (Q(4), 1.10; Q(5), 1.19), calcium-phosphorus product was associated with cardiovascular events (Q(3), 1.09; Q(4), 1.14; Q(5), 1.24) and mortality (Q(4), 1.09; Q(5), 1.19), and PTH levels were associated with cardiovascular events (Q(5), 1.12) and mortality (Q(5), 1.17).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "phosphorus, </=4.4, 4.5 to 5.3, 5.4 to 6.3, 6.4 to 7.5, and >7.5 mg/dl",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "Associations in the retrospective United States Renal Data System Waves 1, 3, and 4 Study of 14,829 patients who were on hemodialysis on December 31, 1993, were examined.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "patients who were on hemodialysis on December 31, 1993",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "United States Renal Data System",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "United States Renal Data System",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "phosphorus, </=4.4, 4.5 to 5.3, 5.4 to 6.3, 6.4 to 7.5, and >7.5 mg/dl",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15814832/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15815158|Alcohol|Cardiovascular disease",
+      "pmid": "15815158",
+      "pmcid": "",
+      "published_date": "2005-04-01",
+      "title": "Physician attitudes regarding cardiovascular risk reduction: the gaps between clinical importance, knowledge, and effectiveness.",
+      "authors": [
+        "Castaldo J",
+        "Nester J",
+        "Wasser T",
+        "Masiado T",
+        "Rossi M",
+        "Young M",
+        "Napolitano JJ",
+        "Schwartz JS"
+      ],
+      "journal": "Disease management : DM",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15815158/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Alcohol reduction is only a physician-counseling topic and no alcohol exposure estimate is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15850871|Alcohol|Myocardial infarction",
+      "pmid": "15850871",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "The risk of acute myocardial infarction after stopping drinking.",
+      "authors": [
+        "Negri E",
+        "La Vecchia C",
+        "Pelucchi C",
+        "Tavani A"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports alcohol drinking in relation to a first nonfatal acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.56,
+        "effect_type": "OR",
+        "ci_lower": 0.41,
+        "ci_upper": 0.84,
+        "p_value": 0.0015303912384124286,
+        "ci_confidence_level": 95,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": "1995 to 1999",
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "Greater Milan area",
+        "ethnicity": "NA",
+        "population": "Hospital patients with first nonfatal acute myocardial infarction and controls admitted for acute conditions",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Between 1995 and 1999, we administered a structured questionnaire to 507 cases (378 men, 129 women) with a first episode of nonfatal AMI and 478 control patients (297 men, 181 women) admitted to the same network of hospitals in the greater Milan area for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "Between 1995 and 1999, we administered a structured questionnaire to 507 cases (378 men, 129 women) with a first episode of nonfatal AMI and 478 control patients (297 men, 181 women) admitted to the same network of hospitals in the greater Milan area for acute conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared to lifelong abstainers, the odds ratio (OR) adjusted for age, sex, and several AMI risk factors was 0.56 (95% confidence interval [CI] 0.41-0.84) for current and 0.65 (95% CI 0.37-1.15) for former drinkers (48 cases and 44 controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to lifelong abstainers, the odds ratio (OR) adjusted for age, sex, and several AMI risk factors was 0.56 (95% confidence interval [CI] 0.41-0.84) for current and 0.65 (95% CI 0.37-1.15) for former drinkers (48 cases and 44 controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared to lifelong abstainers, the odds ratio (OR) adjusted for age, sex, and several AMI risk factors was 0.56 (95% confidence interval [CI] 0.41-0.84) for current",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "507 cases (378 men, 129 women) with a first episode of nonfatal AMI and 478 control patients (297 men, 181 women) admitted to the same network of hospitals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Between 1995 and 1999",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in the greater Milan area",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "admitted to the same network of hospitals in the greater Milan area",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "507 cases (378 men, 129 women) with a first episode of nonfatal AMI and 478 control patients (297 men, 181 women)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "we administered a structured questionnaire to 507 cases",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15850871/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.18297395712281989,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15851627|Calcium|Coronary heart disease",
+      "pmid": "15851627",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Progression of coronary artery calcium and occurrence of myocardial infarction in patients with and without diabetes mellitus.",
+      "authors": [
+        "Raggi P",
+        "Cooil B",
+        "Ratti C",
+        "Callister TQ",
+        "Budoff M"
+      ],
+      "journal": "Hypertension (Dallas, Tex. : 1979)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15851627/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Coronary artery calcium is an imaging marker of atherosclerosis rather than the requested calcium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15851627|Calcium|Myocardial infarction",
+      "pmid": "15851627",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Progression of coronary artery calcium and occurrence of myocardial infarction in patients with and without diabetes mellitus.",
+      "authors": [
+        "Raggi P",
+        "Cooil B",
+        "Ratti C",
+        "Callister TQ",
+        "Budoff M"
+      ],
+      "journal": "Hypertension (Dallas, Tex. : 1979)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15851627/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Coronary artery calcium is an imaging marker of atherosclerosis rather than the requested calcium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

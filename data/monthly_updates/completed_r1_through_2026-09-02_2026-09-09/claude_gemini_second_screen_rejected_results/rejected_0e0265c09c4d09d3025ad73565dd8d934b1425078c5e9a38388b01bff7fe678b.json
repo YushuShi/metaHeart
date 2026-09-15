@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:35:46.308210-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "17332784|Whole-grain intake|Atherosclerotic cardiovascular disease",
+    "17332784|Whole-grain intake|Cardiovascular disease",
+    "17334519|Protease|Venous thromboembolism",
+    "17336308|Alcohol|Myocardial infarction",
+    "17336893|Omega-3 fatty acids|Atrial fibrillation",
+    "17339564|Alcohol|Myocardial infarction",
+    "17339565|Alcohol|Cardiovascular disease",
+    "17339565|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17339564|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "17332784|Whole-grain intake|Atherosclerotic cardiovascular disease",
+      "pmid": "17332784",
+      "pmcid": "",
+      "published_date": "2007-02-01",
+      "title": "Nutritional strategies in the prevention and treatment of metabolic syndrome.",
+      "authors": [
+        "Feldeisen SE",
+        "Tucker KL"
+      ],
+      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17332784/",
+      "exposure": "Whole-grain intake",
+      "cancer": "Atherosclerotic cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary recommendations for metabolic syndrome, not an original study of whole-grain intake and ASCVD incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17332784|Whole-grain intake|Cardiovascular disease",
+      "pmid": "17332784",
+      "pmcid": "",
+      "published_date": "2007-02-01",
+      "title": "Nutritional strategies in the prevention and treatment of metabolic syndrome.",
+      "authors": [
+        "Feldeisen SE",
+        "Tucker KL"
+      ],
+      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17332784/",
+      "exposure": "Whole-grain intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review discussing diet and metabolic syndrome with no original data on whole-grain intake and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17334519|Protease|Venous thromboembolism",
+      "pmid": "17334519",
+      "pmcid": "",
+      "published_date": "2007-03-01",
+      "title": "Prospective study of polymorphisms of the protein Z-dependent protease inhibitor and risk of venous thromboembolism.",
+      "authors": [
+        "Folsom AR",
+        "Cushman M",
+        "Rasmussen-Torvik LJ",
+        "Heckbert SR",
+        "Tsai MY"
+      ],
+      "journal": "Thrombosis and haemostasis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17334519/",
+      "exposure": "Protease",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study examines genetic polymorphisms of the protein Z-dependent protease inhibitor, not a population-wide dietary or biomarker protease exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17336308|Alcohol|Myocardial infarction",
+      "pmid": "17336308",
+      "pmcid": "",
+      "published_date": "2007-10-01",
+      "title": "Alcohol consumption, alcohol-induced flushing and incidence of acute myocardial infarction among middle-aged men in Japan--Japan Public Health Center-based prospective study.",
+      "authors": [
+        "Nakamura Y",
+        "Kita Y",
+        "Iso H",
+        "Ueshima H",
+        "Okada K",
+        "Konishi M",
+        "Inoue M",
+        "Tsugane S",
+        "JPHC Study Group"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of middle-aged Japanese men reporting alcohol consumption and incidence of acute myocardial infarction, matching the requested exposure and endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "Japan",
+        "location": "Japan",
+        "ethnicity": "NA",
+        "population": "middle-aged men",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Japan Public Health Center-based prospective study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "prospective study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+            "location": "title"
+          },
+          "continent": {
+            "excerpt": "among middle-aged men in Japan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in Japan",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+            "location": "title"
+          },
+          "gender": {
+            "excerpt": "middle-aged men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol consumption, alcohol-induced flushing and incidence of acute myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17336308/",
+            "location": "title"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Unclear",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 0.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "17336893|Omega-3 fatty acids|Atrial fibrillation",
+      "pmid": "17336893",
+      "pmcid": "",
+      "published_date": "2007-03-01",
+      "title": "Nonantiarrhythmic drug therapy for atrial fibrillation.",
+      "authors": [
+        "Murray KT",
+        "Mace LC",
+        "Yang Z"
+      ],
+      "journal": "Heart rhythm",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17336893/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of nonantiarrhythmic drug therapies, including omega-3 fatty acids, without original incidence data for atrial fibrillation.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17339564|Alcohol|Myocardial infarction",
+      "pmid": "17339564",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Risk factors for acute myocardial infarction in Latin America: the INTERHEART Latin American study.",
+      "authors": [
+        "Lanas F",
+        "Avezum A",
+        "Bautista LE",
+        "Diaz R",
+        "Luna M",
+        "Islam S",
+        "Yusuf S",
+        "INTERHEART Investigators in Latin America"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first acute myocardial infarction in Latin America in which alcohol consumption was recorded as a risk factor exposure.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3125,
+        "cases": 1237,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "South America",
+        "country": "Argentina, Brazil, Colombia, Chile, Guatemala, Mexico",
+        "location": "Argentina, Brazil, Colombia, Chile, Guatemala, and Mexico",
+        "ethnicity": "NA",
+        "population": "cases of first acute myocardial infarction and age-, sex-, and center-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "As part of the INTERHEART study, 1237 cases of first acute myocardial infarction and 1888 age-, sex-, and center-matched controls were enrolled from Argentina, Brazil, Colombia, Chile, Guatemala, and Mexico.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "abstract; total_n derived from reported group counts 1237 + 1888 = 3125"
+          },
+          "cases": {
+            "excerpt": "As part of the INTERHEART study, 1237 cases of first acute myocardial infarction and 1888 age-, sex-, and center-matched controls were enrolled from Argentina, Brazil, Colombia, Chile, Guatemala, and Mexico.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "As part of the INTERHEART study, 1237 cases of first acute myocardial infarction and 1888 age-, sex-, and center-matched controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "age-, sex-, and center-matched controls were enrolled",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "Risk factors for acute myocardial infarction in Latin America",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "enrolled from Argentina, Brazil, Colombia, Chile, Guatemala, and Mexico",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "abstract"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "History of smoking, hypertension, diabetes mellitus, diet, physical activity, alcohol consumption, psychosocial factors, anthropometry, and blood pressure were recorded",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339564/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "17339565|Alcohol|Cardiovascular disease",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for nonfatal myocardial infarction, not for a composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17339565|Alcohol|Myocardial infarction",
+      "pmid": "17339565",
+      "pmcid": "",
+      "published_date": "2007-03-06",
+      "title": "Nonfatal acute myocardial infarction in Costa Rica: modifiable risk factors, population-attributable risks, and adherence to dietary guidelines.",
+      "authors": [
+        "Kabagambe EK",
+        "Baylin A",
+        "Campos H"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study in Costa Rica reporting nonuse of alcohol as a risk factor for nonfatal myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2056,
+        "cases": 889,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "North America",
+        "country": "Costa Rica",
+        "location": "Costa Rica",
+        "ethnicity": "NA",
+        "population": "Costa Ricans without a history of diabetes, hypertension, or regular use of medication",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We estimated the population-attributable risk (PAR) for major MI risk factors among Costa Ricans without a history of diabetes, hypertension, or regular use of medication (889 MI cases, 1167 population-based controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract; total_n derived from reported group counts 889 + 1167 = 2056"
+          },
+          "cases": {
+            "excerpt": "We estimated the population-attributable risk (PAR) for major MI risk factors among Costa Ricans without a history of diabetes, hypertension, or regular use of medication (889 MI cases, 1167 population-based controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "nonuse of alcohol (PAR, 14.8%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "among Costa Ricans without a history of diabetes, hypertension, or regular use of medication (889 MI cases, 1167 population-based controls)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "population-based controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "Nonfatal acute myocardial infarction in Costa Rica",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in Costa Rica",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "title"
+          },
+          "gender": {
+            "excerpt": "Compared with women, men were more likely to smoke (31% versus 10%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Lifestyle and dietary variables were measured with validated questionnaires",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17339565/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

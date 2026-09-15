@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T09:45:17.537691-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "31089469|Eggs|Cardiovascular disease",
+    "31089469|Eggs|Myocardial infarction",
+    "31089469|Legumes|Cardiovascular disease",
+    "31089469|Legumes|Myocardial infarction",
+    "31089469|Processed meat intake|Cardiovascular disease",
+    "31089469|Processed meat intake|Myocardial infarction",
+    "31089469|Red meat|Cardiovascular disease",
+    "31089469|Red meat|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31089469|Eggs|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "31089469|Eggs|Cardiovascular disease",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Eggs",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports only acute myocardial infarction risk, not incidence of a composite cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31089469|Eggs|Myocardial infarction",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Eggs",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of egg intake, assessed by validated food frequency questionnaire, and risk of first acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 400,
+        "cases": 200,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Iran",
+        "ethnicity": "NA",
+        "population": "Adult Iranian first acute myocardial infarction cases and matched healthy individuals",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods; total_n derived from reported group counts 200 + 200 = 400"
+          },
+          "cases": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "There were no associations seen between poultry, fish, eggs and beans intake levels, and the odds of AMI.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "an adult Iranian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31089469|Legumes|Cardiovascular disease",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Legumes",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only acute myocardial infarction risk is reported; no composite cardiovascular disease incidence endpoint is presented.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31089469|Legumes|Myocardial infarction",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Legumes",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting legume (bean) intake in relation to risk of first acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 400,
+        "cases": 200,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Iran",
+        "ethnicity": "NA",
+        "population": "Adult Iranian first acute myocardial infarction cases and matched healthy individuals",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods; total_n derived from reported group counts 200 + 200 = 400"
+          },
+          "cases": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "There were no associations seen between poultry, fish, eggs and beans intake levels, and the odds of AMI.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "used to assess usual dietary intake levels over the previous year",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "an adult Iranian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Acute Myocardial Infarction Risks in an Iranian Population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31089469|Processed meat intake|Cardiovascular disease",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Processed meat intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is acute myocardial infarction only, not incidence of composite cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31089469|Processed meat intake|Myocardial infarction",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Processed meat intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for processed meat consumption and risk of first acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.71,
+        "effect_type": "OR",
+        "ci_lower": 1.31,
+        "ci_upper": 2.23,
+        "p_value": 7.71044576201604e-05,
+        "ci_confidence_level": 95,
+        "total_n": 400,
+        "cases": 200,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Iran",
+        "ethnicity": "NA",
+        "population": "Adult Iranian first acute myocardial infarction cases and matched healthy individuals",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods; total_n derived from reported group counts 200 + 200 = 400"
+          },
+          "cases": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "assess usual dietary intake levels over the previous year",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "an adult Iranian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Acute Myocardial Infarction Risks in an Iranian Population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1357102611208966,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31089469|Red meat|Cardiovascular disease",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Red meat",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only acute myocardial infarction risk is reported; composite cardiovascular disease incidence is not an endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31089469|Red meat|Myocardial infarction",
+      "pmid": "31089469",
+      "pmcid": "PMC6494747",
+      "published_date": "2019-04-01",
+      "title": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "authors": [
+        "Poursafar Z",
+        "Joukar F",
+        "Hasavari F",
+        "Atrkar Roushan Z"
+      ],
+      "journal": "Clinical nutrition research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "exposure": "Red meat",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for red meat consumption and risk of first acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.51,
+        "effect_type": "OR",
+        "ci_lower": 1.84,
+        "ci_upper": 5.11,
+        "p_value": 0.0004128298818351871,
+        "ci_confidence_level": 95,
+        "total_n": 400,
+        "cases": 200,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Iran",
+        "ethnicity": "NA",
+        "population": "Adult Iranian first acute myocardial infarction cases and matched healthy individuals",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods; total_n derived from reported group counts 200 + 200 = 400"
+          },
+          "cases": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "assess usual dietary intake levels over the previous year",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "an adult Iranian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Acute Myocardial Infarction Risks in an Iranian Population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.26057464337397496,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

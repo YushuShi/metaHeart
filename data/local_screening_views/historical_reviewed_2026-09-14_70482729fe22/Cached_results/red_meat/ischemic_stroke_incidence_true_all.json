@@ -1,0 +1,2261 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.22,
+    "ci_low": 1.0,
+    "ci_upp": 1.49,
+    "pi_low": 0.6,
+    "pi_upp": 2.48,
+    "interpretation": "Not statistically significant",
+    "i2": 80.33,
+    "tau2": 0.04,
+    "eggers_p": 0.6577456505822796,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Amiano P et al. (2016) [PMID: 26419196]",
+        "pooled_es": 1.2955697319223012,
+        "ci_low": 1.0766993844978863,
+        "ci_upp": 1.5589318192616823,
+        "is_significant": true
+      },
+      {
+        "omitted": "Tong TYN et al. (2020) [PMID: 32090257]",
+        "pooled_es": 1.2821014613336652,
+        "ci_low": 0.9852061748811521,
+        "ci_upp": 1.668467168663669,
+        "is_significant": false
+      },
+      {
+        "omitted": "Larsson SC et al. (2011) [PMID: 21164139]",
+        "pooled_es": 1.2158078140286168,
+        "ci_low": 0.9152467320732869,
+        "ci_upp": 1.6150712030454757,
+        "is_significant": false
+      },
+      {
+        "omitted": "Haring B et al. (2015) [PMID: 26514185]",
+        "pooled_es": 1.1840783355228008,
+        "ci_low": 0.9127110611364909,
+        "ci_upp": 1.5361285343782844,
+        "is_significant": false
+      },
+      {
+        "omitted": "Sarfo FS et al. (2022) [PMID: 34587795]",
+        "pooled_es": 1.1322608119501403,
+        "ci_low": 0.950835566464923,
+        "ci_upp": 1.3483031046517815,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.183,
+    "baseline_risk_percent": 18.3,
+    "results_interpretation": "The pooled analysis of 5 studies yielded an effect size of 1.22 (95% CI: 1.0–1.49), indicating no statistically significant association between red meat and ischemic stroke. Although the point estimate suggests a potential positive relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 80.33%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Amiano P et al. (2016) [PMID: 26419196]</th>\n      <td>-0.2035</td>\n      <td>0.2102</td>\n      <td>-0.6155</td>\n      <td>0.2084</td>\n      <td>531.0</td>\n      <td>41020.0</td>\n    </tr>\n    <tr>\n      <th>Tong TYN et al. (2020) [PMID: 32090257]</th>\n      <td>0.0608</td>\n      <td>0.0510</td>\n      <td>-0.0391</td>\n      <td>0.1607</td>\n      <td>4281.0</td>\n      <td>418329.0</td>\n    </tr>\n    <tr>\n      <th>Larsson SC et al. (2011) [PMID: 21164139]</th>\n      <td>0.1989</td>\n      <td>0.0940</td>\n      <td>0.0146</td>\n      <td>0.3831</td>\n      <td>1310.0</td>\n      <td>34670.0</td>\n    </tr>\n    <tr>\n      <th>Haring B et al. (2015) [PMID: 26514185]</th>\n      <td>0.3397</td>\n      <td>0.1441</td>\n      <td>0.0574</td>\n      <td>0.6221</td>\n      <td>-</td>\n      <td>11601.0</td>\n    </tr>\n    <tr>\n      <th>Sarfo FS et al. (2022) [PMID: 34587795]</th>\n      <td>0.4857</td>\n      <td>0.0946</td>\n      <td>0.3002</td>\n      <td>0.6712</td>\n      <td>2431.0</td>\n      <td>4862.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/red_meat/forest_ischemic_stroke_incidence_primary.png?t=4204",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/red_meat/funnel_ischemic_stroke_incidence_primary.png?t=5224",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/red_meat/baujat_ischemic_stroke_incidence_primary.png?t=3514",
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:48e6858654f30467b5ba5e3b",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Larsson SC et al. (2011) [PMID: 21164139]",
+      "PMID": "21164139",
+      "PMCID": "",
+      "Effect Size": 1.22,
+      "Lower CI": 1.01,
+      "Upper CI": 1.46,
+      "P Value": 0.03439921244896097,
+      "Population": "Women without cardiovascular disease and cancer at baseline",
+      "Location": "Swedish Mammography Cohort",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Red meat consumption and risk of stroke in Swedish women.",
+      "Authors": "Larsson SC, Virtamo J, Wolk A",
+      "Journal": "Stroke",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21164139/",
+      "Effect Type": "RR",
+      "SE": 0.094003284696466,
+      "Sample Size": 34670,
+      "Cases": 1310,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "mean follow-up of 10.4 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest versus lowest quintile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Participants completed a self-administered questionnaire on diet and other risk factors for cardiovascular diseases in 1997.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 10.4 years, we ascertained 1680 incident cases of stroke, comprising 1310 cerebral infarction, 154 intracerebral hemorrhage, 79 subarachnoid hemorrhage, and 137 unspecified stroke.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "comparison": {
+          "excerpt": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "confidence_interval": {
+          "excerpt": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were 1.22 (95% CI, 1.01-1.46) for red meat and 1.24 (95% CI, 1.04-1.49) for processed meat.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We prospectively followed 34 670 women",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "effect_size": {
+          "excerpt": "Total red meat and processed meat consumption was associated with a statistically significant increased risk of cerebral infarction, but not of total stroke, intracerebral hemorrhage, or subarachnoid hemorrhage. The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were 1.22 (95% CI, 1.01-1.46) for red meat and 1.24 (95% CI, 1.04-1.49) for processed meat.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Participants completed a self-administered questionnaire on diet and other risk factors for cardiovascular diseases in 1997.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "gender": {
+          "excerpt": "We prospectively followed 34 670 women",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "location": {
+          "excerpt": "stroke incidence in the Swedish Mammography Cohort",
+          "location": "Abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Our objective was to examine the association between red meat consumption and stroke incidence in the Swedish Mammography Cohort. We prospectively followed 34 670 women without cardiovascular disease and cancer at baseline.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 10.4 years",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/21164139/",
+      "extraction_supporting_text": {
+        "sample_size": "Our objective was to examine the association between red meat consumption and stroke incidence in the Swedish Mammography Cohort. We prospectively followed 34 670 women without cardiovascular disease and cancer at baseline.",
+        "cases": "During a mean follow-up of 10.4 years, we ascertained 1680 incident cases of stroke, comprising 1310 cerebral infarction, 154 intracerebral hemorrhage, 79 subarachnoid hemorrhage, and 137 unspecified stroke.",
+        "effect_size": "Total red meat and processed meat consumption was associated with a statistically significant increased risk of cerebral infarction, but not of total stroke, intracerebral hemorrhage, or subarachnoid hemorrhage. The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were 1.22 (95% CI, 1.01-1.46) for red meat and 1.24 (95% CI, 1.04-1.49) for processed meat.",
+        "effect_direction": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were 1.22 (95% CI, 1.01-1.46) for red meat and 1.24 (95% CI, 1.04-1.49) for processed meat.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were",
+        "design": "We prospectively followed 34 670 women",
+        "timing": "During a mean follow-up of 10.4 years",
+        "continent": "",
+        "gender": "We prospectively followed 34 670 women",
+        "ethnicity": "",
+        "location": "stroke incidence in the Swedish Mammography Cohort"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "21164139|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1310,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.01,
+        "ci_scale": "ratio",
+        "ci_upper": 1.46,
+        "comparison_type": "highest versus lowest quintile",
+        "continent": null,
+        "country": "Sweden",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.22,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 10.4 years, we ascertained 1680 incident cases of stroke, comprising 1310 cerebral infarction, 154 intracerebral hemorrhage, 79 subarachnoid hemorrhage, and 137 unspecified stroke.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "comparison": {
+            "excerpt": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "confidence_interval": {
+            "excerpt": "The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were 1.22 (95% CI, 1.01-1.46) for red meat and 1.24 (95% CI, 1.04-1.49) for processed meat.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We prospectively followed 34 670 women",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "effect_size": {
+            "excerpt": "Total red meat and processed meat consumption was associated with a statistically significant increased risk of cerebral infarction, but not of total stroke, intracerebral hemorrhage, or subarachnoid hemorrhage. The multivariable RR of cerebral infarction for the highest versus the lowest quintile of consumption were 1.22 (95% CI, 1.01-1.46) for red meat and 1.24 (95% CI, 1.04-1.49) for processed meat.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Participants completed a self-administered questionnaire on diet and other risk factors for cardiovascular diseases in 1997.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "gender": {
+            "excerpt": "We prospectively followed 34 670 women",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "location": {
+            "excerpt": "stroke incidence in the Swedish Mammography Cohort",
+            "location": "Abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Our objective was to examine the association between red meat consumption and stroke incidence in the Swedish Mammography Cohort. We prospectively followed 34 670 women without cardiovascular disease and cancer at baseline.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 10.4 years",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21164139/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "female",
+        "location": "Swedish Mammography Cohort",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.03439921244896097,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Women without cardiovascular disease and cancer at baseline",
+        "reported_effect_type": "RR",
+        "standard_error": 0.09400328469646597,
+        "timing": "mean follow-up of 10.4 years",
+        "total_n": 34670,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "7352c6f569f3acd464bdb55d512e0896f58dd6ffaca683a2df457b7f628f491b",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "183fbbd074080e9e7f6e333dffe589374348fc0b720a2cbf692a184d47a6db3b"
+      },
+      "Screening Record ID": "21164139|Red meat|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "5efc9e84650f61290b3a278ec38aec95d738080a91e009a269c9e7aa45cf897c",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:9bdfff967ef2515abf403c87",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Amiano P et al. (2016) [PMID: 26419196]",
+      "PMID": "26419196",
+      "PMCID": "",
+      "Effect Size": 0.8,
+      "Lower CI": 0.51,
+      "Upper CI": 1.25,
+      "P Value": 0.3292113804858833,
+      "Population": "men and women aged 29-69 years at baseline in the Spanish EPIC cohort",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Unprocessed red meat and processed meat consumption and risk of stroke in the Spanish cohort of the European Prospective Investigation into Cancer and Nutrition (EPIC).",
+      "Authors": "Amiano P, Chamosa S, Etxezarreta N, Arriola L, Sánchez MJ, Ardanaz E, Molina-Montes E, Chirlaque MD, Moreno-Iribas C, Huerta JM, Egües N, Navarro C, Requena M, Quirós JR, Fonseca-Nunes A, Jakszyn P, González CA, Dorronsoro M",
+      "Journal": "European journal of clinical nutrition",
+      "Year": "2016",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26419196/",
+      "Effect Type": "HR",
+      "SE": 0.2287001474642798,
+      "Sample Size": 41020,
+      "Cases": 531,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "mean follow-up of 13.8 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "unprocessed red meat, processed meat and total red meat consumption",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+          "location": "abstract, results sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "comparison": {
+          "excerpt": "comparing the highest with the lowest quintiles",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "confidence_interval": {
+          "excerpt": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "continent": {
+          "excerpt": "the Spanish cohort of the European Prospective Investigation into Cancer and Nutrition (EPIC)",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "design": {
+          "excerpt": "Cox proportional hazards regression analyses were conducted",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "effect_size": {
+          "excerpt": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women. In the Spanish European Prospective Investigation into Cancer and Nutrition (EPIC) cohort, unprocessed red meat and processed meat consumption were not associated with risk of stroke in men or women.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "unprocessed red meat, processed meat and total red meat consumption",
+          "location": "abstract, aims",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Cox proportional hazards regression analyses were conducted based on the data for 41,020 men and women aged 29-69 years at baseline. During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 13.8 years",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/26419196/",
+      "extraction_supporting_text": {
+        "sample_size": "Cox proportional hazards regression analyses were conducted based on the data for 41,020 men and women aged 29-69 years at baseline. During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+        "cases": "During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+        "effect_size": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women. In the Spanish European Prospective Investigation into Cancer and Nutrition (EPIC) cohort, unprocessed red meat and processed meat consumption were not associated with risk of stroke in men or women.",
+        "effect_direction": "comparing the highest with the lowest quintiles",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "comparing the highest with the lowest quintiles",
+        "design": "Cox proportional hazards regression analyses were conducted",
+        "timing": "During a mean follow-up of 13.8 years",
+        "continent": "the Spanish cohort of the European Prospective Investigation into Cancer and Nutrition (EPIC)",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "26419196|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 531,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.51,
+        "ci_scale": "ratio",
+        "ci_upper": 1.25,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Spain",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.8,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+            "location": "abstract, results sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "comparison": {
+            "excerpt": "comparing the highest with the lowest quintiles",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "confidence_interval": {
+            "excerpt": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "continent": {
+            "excerpt": "the Spanish cohort of the European Prospective Investigation into Cancer and Nutrition (EPIC)",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "design": {
+            "excerpt": "Cox proportional hazards regression analyses were conducted",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "effect_size": {
+            "excerpt": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women. In the Spanish European Prospective Investigation into Cancer and Nutrition (EPIC) cohort, unprocessed red meat and processed meat consumption were not associated with risk of stroke in men or women.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "unprocessed red meat, processed meat and total red meat consumption",
+            "location": "abstract, aims",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Cox proportional hazards regression analyses were conducted based on the data for 41,020 men and women aged 29-69 years at baseline. During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 13.8 years",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26419196/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.3292113804858833,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "men and women aged 29-69 years at baseline in the Spanish EPIC cohort",
+        "reported_effect_type": "HR",
+        "standard_error": 0.22870014746427983,
+        "timing": "mean follow-up of 13.8 years",
+        "total_n": 41020,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "26419196|Red meat|Ischemic stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "During a mean follow-up of 13.8 years, 674 incident cases of stroke (531 ischaemic strokes, 79 haemorrhagic strokes, 42 subarachnoid haemorrhages and 22 mixed or unspecified events) were identified.",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "The HRs for unprocessed red meat and processed meat and risk of ischaemic stroke were, respectively, 0.80 (95% CI 0.51-1.25; P-trend=0.51) and 0.86 (95% CI 0.57-1.29; P-trend=0.77) in men and 1.24 (95% CI 0.74-2.05; P-trend=0.13) and 0.82 (95% CI 0.47-1.42; P-trend=0.31) in women.",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The abstract provides an adjusted HR and 95% CI for unprocessed red meat and incident ischaemic stroke, supporting poolability. The selected estimate is specifically for unprocessed red meat in men, not total red meat or both sexes combined.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "133edcc199094f8c6c8deaf9f475a09b728dea08814ed855fbdeb319b0cdf30c",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "397cafabc63187870495115b893e19b4e12c56855fae53f4e604944957927926",
+        "selected_source_sha256": "959e45a8dada2f88b627df784e530717ced8f872f02843239cf9e049fa70b00f",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "95d82c1625f78bb622d7385764c37168090cec11febd251a40a40db6962acb23",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "26419196|Red meat|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "c579b5520b86a310a5effd16a9d46a896dc67889514bfe02718733bc6a987c78",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:c1b7a5a199f04732c12f4690",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Haring B et al. (2015) [PMID: 26514185]",
+      "PMID": "26514185",
+      "PMCID": "PMC4659717",
+      "Effect Size": 1.47,
+      "Lower CI": 1.06,
+      "Upper CI": 2.05,
+      "P Value": 0.02204034891344332,
+      "Population": "Adults aged 45–64 years enrolled in the ARIC Study and free of diabetes mellitus and cardiovascular disease at baseline",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association of Dietary Protein Consumption With Incident Silent Cerebral Infarcts and Stroke: The Atherosclerosis Risk in Communities (ARIC) Study.",
+      "Authors": "Haring B, Misialek JR, Rebholz CM, Petruski-Ivleva N, Gottesman RF, Mosley TH, Alonso A",
+      "Journal": "Stroke",
+      "Year": "2015",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26514185/",
+      "Effect Type": "HR",
+      "SE": 0.1682609706680715,
+      "Sample Size": 11601,
+      "Cases": null,
+      "Estimated Cases": 2123,
+      "Design": "prospective cohort",
+      "Timing": "median follow-up of 22.7 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary protein intake was assessed with validated food frequency questionnaires at baseline and after 6 years of follow-up.",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05)",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "confidence_interval": {
+          "excerpt": "The hazard ratios (95% confidence interval) for risk of ischemic stroke across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05); Ptrend=0.01.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort.",
+          "location": "Abstract, background and methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "effect_size": {
+          "excerpt": "The hazard ratios (95% confidence interval) for risk of ischemic stroke across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05); Ptrend=0.01.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary protein intake was assessed with validated food frequency questionnaires at baseline and after 6 years of follow-up.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort. We studied 11601 adults (age, 45-64 years at baseline in 1987-1989) enrolled in the Atherosclerosis Risk in Communities (ARIC) Study, free of diabetes mellitus and cardiovascular disease.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        },
+        "timing": {
+          "excerpt": "During a median follow-up of 22.7 years",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/26514185/",
+      "extraction_supporting_text": {
+        "sample_size": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort. We studied 11601 adults (age, 45-64 years at baseline in 1987-1989) enrolled in the Atherosclerosis Risk in Communities (ARIC) Study, free of diabetes mellitus and cardiovascular disease.",
+        "cases": "",
+        "effect_size": "The hazard ratios (95% confidence interval) for risk of ischemic stroke across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05); Ptrend=0.01.",
+        "effect_direction": "across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05)",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The hazard ratios (95% confidence interval) for risk of ischemic stroke across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05); Ptrend=0.01.",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05)",
+        "design": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort.",
+        "timing": "During a median follow-up of 22.7 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 2123,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 11601,
+        "risk": 0.183,
+        "risk_percent": 18.3,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Ischemic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 11601,
+        "risk": 0.183,
+        "risk_percent": 18.3,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Ischemic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "26514185|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.06,
+        "ci_scale": "ratio",
+        "ci_upper": 2.05,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.47,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05)",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "confidence_interval": {
+            "excerpt": "The hazard ratios (95% confidence interval) for risk of ischemic stroke across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05); Ptrend=0.01.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort.",
+            "location": "Abstract, background and methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "effect_size": {
+            "excerpt": "The hazard ratios (95% confidence interval) for risk of ischemic stroke across ascending quintiles of red meat consumption were 1 (ref), 1.13 (0.85-1.49), 1.44 (1.09-1.90), 1.33 (0.99-1.79), and 1.47 (1.06-2.05); Ptrend=0.01.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary protein intake was assessed with validated food frequency questionnaires at baseline and after 6 years of follow-up.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We aimed to evaluate the relationship of dietary protein sources with the risk of stroke and silent cerebral infarcts in a large community-based cohort. We studied 11601 adults (age, 45-64 years at baseline in 1987-1989) enrolled in the Atherosclerosis Risk in Communities (ARIC) Study, free of diabetes mellitus and cardiovascular disease.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 22.7 years",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26514185/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.02204034891344332,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged 45–64 years enrolled in the ARIC Study and free of diabetes mellitus and cardiovascular disease at baseline",
+        "reported_effect_type": "HR",
+        "standard_error": 0.16826097066807152,
+        "timing": "median follow-up of 22.7 years",
+        "total_n": 11601,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "652046b349f2d22f21d091e86dc19ddc13b4c0cdabee18097259d4e574d0727c",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "35f7871b7a8a4add814a4c0b99343a7398d04822036f8b36ba6c554c5d4362d2"
+      },
+      "Screening Record ID": "26514185|Red meat|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "53fe50aab20a9911c2bc90f22bff3f60278ed325544968b1f72df9f7d549c5db",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:601f01bccddffeac377a4f2f",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Venø SK et al. (2018) [PMID: 30400285]",
+      "PMID": "30400285",
+      "PMCID": "PMC6266775",
+      "Effect Size": 0.97,
+      "Lower CI": 0.93,
+      "Upper CI": 1.02,
+      "P Value": 0.1961638785188911,
+      "Population": "Danish Diet, Cancer and Health study cohort",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Substitution of Fish for Red Meat or Poultry and Risk of Ischemic Stroke.",
+      "Authors": "Venø SK, Bork CS, Jakobsen MU, Lundbye-Christensen S, Bach FW, McLennan PL, Tjønneland A, Schmidt EB, Overvad K",
+      "Journal": "Nutrients",
+      "Year": "2018",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/30400285/",
+      "Effect Type": "HR",
+      "SE": 0.0235650554958265,
+      "Sample Size": 55338,
+      "Cases": 1879,
+      "Estimated Cases": null,
+      "Design": "prospective_cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "The intake of foods and alcohol was assessed from the food frequency questionnaire and was reported as the average intake during the previous year.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Ischemic Stroke Cases ( n = 1879)",
+          "location": "Section 3.1, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "comparison": {
+          "excerpt": "Substitutions were investigated as 150 g/week of fish for 150 g/week of red meat or of poultry using multivariable Cox proportional hazard regression models.",
+          "location": "Abstract",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "confidence_interval": {
+          "excerpt": "Similar patterns of associations were found when fish was divided into lean and fatty fish, although the association was only statistically significant when lean fish replaced poultry (HR: 1.45; 95% CI: 1.02; 2.06) ( Table 2 and Figure 1 ).",
+          "location": "Table 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "continent": {
+          "excerpt": "living in and around Copenhagen and Aarhus in Denmark",
+          "location": "Section 2.1, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "design": {
+          "excerpt": "The Diet, Cancer and Health cohort study was initiated between 1993 and 1997, when 160,725 persons were invited to participate",
+          "location": "Section 2.1, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "effect_size": {
+          "excerpt": "0.97 (0.93; 1.02)",
+          "location": "Table 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "The intake of foods and alcohol was assessed from the food frequency questionnaire and was reported as the average intake during the previous year.",
+          "location": "Section 2.2, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Due to missing information on exposure or covariates a further 564 participants were excluded leaving 55,338 for analyses. During a median follow-up of 13.5 years, 1879 ischemic strokes occurred.",
+          "location": "Section 3.1, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        },
+        "timing": {
+          "excerpt": "Participants were followed from the date of enrolment until occurrence of ischemic stroke, death from another cause, emigration, or end of follow-up (December 2009).",
+          "location": "Section 2.4, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/",
+      "extraction_supporting_text": {
+        "sample_size": "Due to missing information on exposure or covariates a further 564 participants were excluded leaving 55,338 for analyses. During a median follow-up of 13.5 years, 1879 ischemic strokes occurred.",
+        "cases": "Ischemic Stroke Cases ( n = 1879)",
+        "effect_size": "0.97 (0.93; 1.02)",
+        "effect_direction": "Substitutions were investigated as 150 g/week of fish for 150 g/week of red meat or of poultry using multivariable Cox proportional hazard regression models.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Similar patterns of associations were found when fish was divided into lean and fatty fish, although the association was only statistically significant when lean fish replaced poultry (HR: 1.45; 95% CI: 1.02; 2.06) ( Table 2 and Figure 1 ).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Substitutions were investigated as 150 g/week of fish for 150 g/week of red meat or of poultry using multivariable Cox proportional hazard regression models.",
+        "design": "The Diet, Cancer and Health cohort study was initiated between 1993 and 1997, when 160,725 persons were invited to participate",
+        "timing": "Participants were followed from the date of enrolment until occurrence of ischemic stroke, death from another cause, emigration, or end of follow-up (December 2009).",
+        "continent": "living in and around Copenhagen and Aarhus in Denmark",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "30400285|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1879,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.93,
+        "ci_scale": null,
+        "ci_upper": 1.02,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Denmark",
+        "design": "prospective_cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 0.97,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Ischemic Stroke Cases ( n = 1879)",
+            "location": "Section 3.1, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "comparison": {
+            "excerpt": "Substitutions were investigated as 150 g/week of fish for 150 g/week of red meat or of poultry using multivariable Cox proportional hazard regression models.",
+            "location": "Abstract",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "confidence_interval": {
+            "excerpt": "Similar patterns of associations were found when fish was divided into lean and fatty fish, although the association was only statistically significant when lean fish replaced poultry (HR: 1.45; 95% CI: 1.02; 2.06) ( Table 2 and Figure 1 ).",
+            "location": "Table 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "continent": {
+            "excerpt": "living in and around Copenhagen and Aarhus in Denmark",
+            "location": "Section 2.1, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "design": {
+            "excerpt": "The Diet, Cancer and Health cohort study was initiated between 1993 and 1997, when 160,725 persons were invited to participate",
+            "location": "Section 2.1, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "effect_size": {
+            "excerpt": "0.97 (0.93; 1.02)",
+            "location": "Table 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "The intake of foods and alcohol was assessed from the food frequency questionnaire and was reported as the average intake during the previous year.",
+            "location": "Section 2.2, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Due to missing information on exposure or covariates a further 564 participants were excluded leaving 55,338 for analyses. During a median follow-up of 13.5 years, 1879 ischemic strokes occurred.",
+            "location": "Section 3.1, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          },
+          "timing": {
+            "excerpt": "Participants were followed from the date of enrolment until occurrence of ischemic stroke, death from another cause, emigration, or end of follow-up (December 2009).",
+            "location": "Section 2.4, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266775/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.1961638785188911,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Danish Diet, Cancer and Health study cohort",
+        "reported_effect_type": "HR",
+        "timing": "prospective",
+        "total_n": 55338,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "30400285|Red meat|Ischemic stroke",
+        "corrected_status": "ELIGIBLE_NOT_POOLABLE",
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "Participants were excluded if they had cancer or stroke before recruitment.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "inclusion",
+            "quote": "The outcome measure was incident ischemic stroke as well as subtypes of ischemic stroke.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "By using statistical food substitution models, we investigated the rate of ischemic stroke and its subtypes when intake of 150 g/week of total, lean or fatty fish replaced processed or unprocessed red meat or poultry.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "For total ischemic stroke no statistically significant associations were found when substituting total fish, lean fish or fatty fish for processed red meat, unprocessed red meat, or poultry ( Table 2 and Figure 1 ) .",
+            "source_field": "full_text"
+          }
+        ],
+        "explanation": "This original prospective cohort examines baseline red-meat substitutions and incident ischemic stroke after excluding prior stroke, supporting eligibility rather than exclusion. However, the supplied text reports no numerical estimate or confidence interval for total ischemic stroke; those results are referred to an unavailable table and figure. The numerical results in the narrative concern stroke subtypes, and all contrasts are fish-for-meat substitutions, not independent red-meat effects. Retain the claude_gemini record for display only with its numbers unverified; the supplied evidence does not support pooling that bundle.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "145557c97197611ad9c6f56e73de6f605f2dfea60ea468f4627a398c2f263b57",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "kind": "astra",
+        "original_status": "INCLUDE_META",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "25ceb09c6f9f8294fc9dfb111b201a2b2447c293a6531280db6d0a6eef849b24",
+        "selected_source_sha256": "5be74f2adfc4a71a7416afdb6a50629512a0a59691e667f9f2177c7da0871ee1",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "e933ee4a4f804773be4e47b59f99b10d999c35dacd380a25b8e507cd37e69dd4",
+        "stage": "full_text",
+        "status_corrected": true
+      },
+      "Screening Record ID": "30400285|Red meat|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "52c098ab6b5dfb171feca170d9ed7dd918611845e7aff4762eed7458094fddc8"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:e9fc6a7940c786bf776997ed",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Tong TYN et al. (2020) [PMID: 32090257]",
+      "PMID": "32090257",
+      "PMCID": "PMC7377582",
+      "Effect Size": 1.07,
+      "Lower CI": 0.96,
+      "Upper CI": 1.2,
+      "P Value": 0.2,
+      "Population": "EPIC cohort participants",
+      "Location": "nine European countries",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+      "Authors": "Tong TYN, Appleby PN, Key TJ, Dahm CC, Overvad K, Olsen A, Tjønneland A, Katzke V, Kühn T, Boeing H, Karakatsani A, Peppa E, Trichopoulou A, Weiderpass E, Masala G, Grioni S, Panico S, Tumino R, Boer JMA, Verschuren WMM, Quirós JR, Agudo A, Rodríguez-Barranco M, Imaz L, Chirlaque MD, Moreno-Iribas C, Engström G, Sonestedt E, Lind M, Otten J, Khaw KT, Aune D, Riboli E, Wareham NJ, Imamura F, Forouhi NG, di Angelantonio E, Wood AM, Butterworth AS, Perez-Cornago A",
+      "Journal": "European heart journal",
+      "Year": "2020",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/32090257/",
+      "Effect Type": "HR",
+      "SE": 0.0569254213532335,
+      "Sample Size": 418329,
+      "Cases": 4281,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "average follow-up of 12.7 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "per 50 g/day higher red meat intake",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Diet was assessed using validated country-specific questionnaires which asked about habitual intake over the past year, calibrated using 24-h recalls.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "comparison": {
+          "excerpt": "higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20)",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "confidence_interval": {
+          "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "continent": {
+          "excerpt": "from nine European countries",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "design": {
+          "excerpt": "To investigate the associations between major foods and dietary fibre with subtypes of stroke in a large prospective cohort.",
+          "location": "Background",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "effect_size": {
+          "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Diet was assessed using validated country-specific questionnaires which asked about habitual intake over the past year, calibrated using 24-h recalls.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "gender": {
+          "excerpt": "418 329 men and women",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "location": {
+          "excerpt": "from nine European countries",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "p_value": {
+          "excerpt": "P-trend = 0.20",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "sample_size": {
+          "excerpt": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "timing": {
+          "excerpt": "with an average of 12.7 years of follow-up",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/32090257/",
+      "extraction_supporting_text": {
+        "sample_size": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+        "cases": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+        "effect_size": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+        "effect_direction": "higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20)",
+        "p_value": "P-trend = 0.20",
+        "confidence_interval": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20)",
+        "design": "To investigate the associations between major foods and dietary fibre with subtypes of stroke in a large prospective cohort.",
+        "timing": "with an average of 12.7 years of follow-up",
+        "continent": "from nine European countries",
+        "gender": "418 329 men and women",
+        "ethnicity": "",
+        "location": "from nine European countries"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "32090257|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 4281,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.96,
+        "ci_scale": "ratio",
+        "ci_upper": 1.2,
+        "comparison_type": "per 50 g/day higher red meat intake",
+        "continent": "Europe",
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.07,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "comparison": {
+            "excerpt": "higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20)",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "confidence_interval": {
+            "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "continent": {
+            "excerpt": "from nine European countries",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "design": {
+            "excerpt": "To investigate the associations between major foods and dietary fibre with subtypes of stroke in a large prospective cohort.",
+            "location": "Background",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "effect_size": {
+            "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed using validated country-specific questionnaires which asked about habitual intake over the past year, calibrated using 24-h recalls.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "gender": {
+            "excerpt": "418 329 men and women",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "location": {
+            "excerpt": "from nine European countries",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "p_value": {
+            "excerpt": "P-trend = 0.20",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "sample_size": {
+            "excerpt": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "timing": {
+            "excerpt": "with an average of 12.7 years of follow-up",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "nine European countries",
+        "needs_inversion": false,
+        "p_value": 0.2,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "0.2",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "EPIC cohort participants",
+        "reported_effect_type": "HR",
+        "timing": "average follow-up of 12.7 years",
+        "total_n": 418329,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "42fcc57f1e43b3476a1dd9d83ac85167622616a534f5c3c9640beb1bbcb6efdb",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "bdc211a50bb37474a9a92c7bedaed085f1fbd852294ca58e7dffd49457c16d8d"
+      },
+      "Screening Record ID": "32090257|Red meat|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "845dd91a4a5cbfdbd3dc794982507156956e0cf16a83caa5d92a11b22f584b7f",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:e58b79cd0bab131a299c4e74",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Jain P et al. (2020) [PMID: 32268852]",
+      "PMID": "32268852",
+      "PMCID": "PMC7185054",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Middle-aged women in the Nurses' Health Study who were free of cardiovascular disease and cancer at baseline",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Hypothetical Lifestyle Strategies in Middle-Aged Women and the Long-Term Risk of Stroke.",
+      "Authors": "Jain P, Suemoto CK, Rexrode K, Manson JE, Robins JM, Hernán MA, Danaei G",
+      "Journal": "Stroke",
+      "Year": "2020",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/32268852/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 59727,
+      "Cases": 1251,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort study with parametric g-formula intervention analysis",
+      "Timing": "26-year risk from 1986 to 2012",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Diet was measured using a validated 131-item semiquantitative food frequency questionnaire in 1984, 1986, and every 4 years thereafter.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "We observed 2349 first strokes, of which 1251 were ischemic, 351 were hemorrhagic, and 747 were of unknown subtype.",
+          "location": "Results, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+        },
+        "comparison": {
+          "excerpt": "These hypothetical strategies were compared with making no lifestyle changes, also referred to as the natural course (0).",
+          "location": "Methods, Hypothetical Strategies",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "",
+          "location": "Discussion",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+        },
+        "design": {
+          "excerpt": "We used observational data to estimate the incidence of stroke under hypothetical lifestyle strategies in the NHS (Nurses’ Health Study).",
+          "location": "Abstract, Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Diet was measured using a validated 131-item semiquantitative food frequency questionnaire in 1984, 1986, and every 4 years thereafter.",
+          "location": "Methods, Lifestyle Risk Factors",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+        },
+        "gender": {
+          "excerpt": "In 59 727 women, mean age 52 years at baseline in 1986",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32268852/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Results- In 59 727 women, mean age 52 years at baseline in 1986, the estimated 26-year risks under no lifestyle interventions were 4.7% for total stroke, 2.4% for ischemic stroke, and 0.7% for hemorrhagic stroke.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32268852/"
+        },
+        "timing": {
+          "excerpt": "We followed eligible participants from 1986 until diagnosis of stroke, death, or June 2012, whichever occurred first.",
+          "location": "Methods, Study Population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/32268852/",
+      "extraction_supporting_text": {
+        "sample_size": "Results- In 59 727 women, mean age 52 years at baseline in 1986, the estimated 26-year risks under no lifestyle interventions were 4.7% for total stroke, 2.4% for ischemic stroke, and 0.7% for hemorrhagic stroke.",
+        "cases": "We observed 2349 first strokes, of which 1251 were ischemic, 351 were hemorrhagic, and 747 were of unknown subtype.",
+        "effect_size": "",
+        "effect_direction": "These hypothetical strategies were compared with making no lifestyle changes, also referred to as the natural course (0).",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "These hypothetical strategies were compared with making no lifestyle changes, also referred to as the natural course (0).",
+        "design": "We used observational data to estimate the incidence of stroke under hypothetical lifestyle strategies in the NHS (Nurses’ Health Study).",
+        "timing": "We followed eligible participants from 1986 until diagnosis of stroke, death, or June 2012, whichever occurred first.",
+        "continent": "",
+        "gender": "In 59 727 women, mean age 52 years at baseline in 1986",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "32268852|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1251,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "Prospective cohort study with parametric g-formula intervention analysis",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "We observed 2349 first strokes, of which 1251 were ischemic, 351 were hemorrhagic, and 747 were of unknown subtype.",
+            "location": "Results, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+          },
+          "comparison": {
+            "excerpt": "These hypothetical strategies were compared with making no lifestyle changes, also referred to as the natural course (0).",
+            "location": "Methods, Hypothetical Strategies",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "",
+            "location": "Discussion",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+          },
+          "design": {
+            "excerpt": "We used observational data to estimate the incidence of stroke under hypothetical lifestyle strategies in the NHS (Nurses’ Health Study).",
+            "location": "Abstract, Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was measured using a validated 131-item semiquantitative food frequency questionnaire in 1984, 1986, and every 4 years thereafter.",
+            "location": "Methods, Lifestyle Risk Factors",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+          },
+          "gender": {
+            "excerpt": "In 59 727 women, mean age 52 years at baseline in 1986",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32268852/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Results- In 59 727 women, mean age 52 years at baseline in 1986, the estimated 26-year risks under no lifestyle interventions were 4.7% for total stroke, 2.4% for ischemic stroke, and 0.7% for hemorrhagic stroke.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32268852/"
+          },
+          "timing": {
+            "excerpt": "We followed eligible participants from 1986 until diagnosis of stroke, death, or June 2012, whichever occurred first.",
+            "location": "Methods, Study Population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7185054/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Middle-aged women in the Nurses' Health Study who were free of cardiovascular disease and cancer at baseline",
+        "timing": "26-year risk from 1986 to 2012",
+        "total_n": 59727,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "7b563e5ace1ed050803eb1c924de4e52ad668130e2683dd367338bc6d596760f",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "17955a52e0b797dc9d561da890bc6c5532d232f7946a19f933711b10556fb12b"
+      },
+      "Screening Record ID": "32268852|Red meat|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "fbc875c62f96baedc0dca00f83ab68ad00cce604167424dc8deb4cff1cedac0d"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Red meat",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:18971a7768954cd50844d84d",
+      "Direct Exposure": "Red meat",
+      "Displayed Exposure": "Red meat",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Sarfo FS et al. (2022) [PMID: 34587795]",
+      "PMID": "34587795",
+      "PMCID": "PMC8712357",
+      "Effect Size": 1.89,
+      "Lower CI": 1.45,
+      "Upper CI": 2.46,
+      "P Value": 2.350699862616611e-06,
+      "Population": "Adults aged ≥18 years with ischemic stroke and age- and gender-matched stroke-free controls",
+      "Location": "15 sites in Ghana and Nigeria",
+      "Gender": "NA",
+      "Ethnicity": "indigenous West Africans",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Risk Factor Characterization of Ischemic Stroke Subtypes Among West Africans.",
+      "Authors": "Sarfo FS, Ovbiagele B, Akpa O, Akpalu A, Wahab K, Obiako R, Komolafe M, Owolabi L, Ogbole G, Calys-Tagoe B, Fakunle A, Sanni T, Mulugeta G, Abdul S, Akintunde AA, Olowookere S, Uvere EO, Ibinaiye P, Akinyemi J, Uwanuruochi K, Olayemi B, Odunlami OA, Abunimye E, Arulogun O, Isah SY, Abubakar SA, Oladimeji A, Adebayo P, Shidali V, Chukwuonye II, Akpalu J, Tito-Ilori MM, Asowata OJ, Sanya EO, Amusa G, Onyeonoro U, Ogunmodede JA, Sule AG, Akisanya C, Mensah Y, Oyinloye OI, Appiah L, Agunloye AM, Osaigbovo GO, Olabinri E, Kolo PM, Okeke O, Adeoye AM, Ajose O, Jenkins C, Lackland DT, Egberongbe AA, Adeniji O, Ohifemen Adeleye O, Tiwari HK, Arnett D, Laryea RY, Olunuga T, Akinwande KS, Imoh L, Ogah OS, Melikam ES, Adebolaji A, Oguike W, Ogunronbi O, Adeniyi W, Olugbo OY, Bello AH, Ohagwu KA, Ogunjimi L, Agyekum F, Iheonye H, Adesina J, Diala S, Dambatta HA, Ikubor J, Singh A, Adamu S, Obese V, Adusei N, Owusu D, Ampofo M, Tagge R, Efidi R, Fawale B, Yaria J, Akinyemi R, Owolabi M, SIREN",
+      "Journal": "Stroke",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/34587795/",
+      "Effect Type": "OR",
+      "SE": 0.1348488537751971,
+      "Sample Size": 4862,
+      "Cases": 2431,
+      "Estimated Cases": null,
+      "Design": "multicenter case-control study",
+      "Timing": null,
+      "Continent": "Africa",
+      "Stage": null,
+      "Quality %": 80.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Detailed evaluations for vascular, lifestyle, and psychosocial factors were performed.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "There were 2431 ischemic stroke case and stroke-free control pairs with respective mean ages of 62.2±14.0 versus 60.9±13.7 years.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "comparison": null,
+        "confidence_interval": {
+          "excerpt": "The adjusted odds ratio (95% CI) for the 8 dominant risk factors for ischemic stroke were hypertension, 10.34 (6.91-15.45); dyslipidemia, 5.16 (3.78-7.03); diabetes, 3.44 (2.60-4.56); low green vegetable consumption, 1.89 (1.45-2.46); red meat consumption, 1.89 (1.45-2.46); cardiac disease, 1.88 (1.22-2.90); monthly income $100 or more, 1.72 (1.24-2.39); and psychosocial stress, 1.62 (1.18-2.21).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "continent": {
+          "excerpt": "among West Africans",
+          "location": "Abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "design": {
+          "excerpt": "The SIREN (Stroke Investigative Research and Educational Network) is a multicenter, case-control study involving 15 sites in Ghana and Nigeria.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "effect_size": {
+          "excerpt": "The adjusted odds ratio (95% CI) for the 8 dominant risk factors for ischemic stroke were hypertension, 10.34 (6.91-15.45); dyslipidemia, 5.16 (3.78-7.03); diabetes, 3.44 (2.60-4.56); low green vegetable consumption, 1.89 (1.45-2.46); red meat consumption, 1.89 (1.45-2.46); cardiac disease, 1.88 (1.22-2.90); monthly income $100 or more, 1.72 (1.24-2.39); and psychosocial stress, 1.62 (1.18-2.21).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "ethnicity": {
+          "excerpt": "among indigenous West Africans",
+          "location": "Abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "exposure_measurement": {
+          "excerpt": "Detailed evaluations for vascular, lifestyle, and psychosocial factors were performed.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "involving 15 sites in Ghana and Nigeria",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "There were 2431 ischemic stroke case and stroke-free control pairs with respective mean ages of 62.2±14.0 versus 60.9±13.7 years.",
+          "location": "Abstract, results; total_n derived from reported group counts 2431 + 2431 = 4862",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+        },
+        "timing": null
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/34587795/",
+      "extraction_supporting_text": {
+        "sample_size": "There were 2431 ischemic stroke case and stroke-free control pairs with respective mean ages of 62.2±14.0 versus 60.9±13.7 years.",
+        "cases": "There were 2431 ischemic stroke case and stroke-free control pairs with respective mean ages of 62.2±14.0 versus 60.9±13.7 years.",
+        "effect_size": "The adjusted odds ratio (95% CI) for the 8 dominant risk factors for ischemic stroke were hypertension, 10.34 (6.91-15.45); dyslipidemia, 5.16 (3.78-7.03); diabetes, 3.44 (2.60-4.56); low green vegetable consumption, 1.89 (1.45-2.46); red meat consumption, 1.89 (1.45-2.46); cardiac disease, 1.88 (1.22-2.90); monthly income $100 or more, 1.72 (1.24-2.39); and psychosocial stress, 1.62 (1.18-2.21).",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The adjusted odds ratio (95% CI) for the 8 dominant risk factors for ischemic stroke were hypertension, 10.34 (6.91-15.45); dyslipidemia, 5.16 (3.78-7.03); diabetes, 3.44 (2.60-4.56); low green vegetable consumption, 1.89 (1.45-2.46); red meat consumption, 1.89 (1.45-2.46); cardiac disease, 1.88 (1.22-2.90); monthly income $100 or more, 1.72 (1.24-2.39); and psychosocial stress, 1.62 (1.18-2.21).",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "The SIREN (Stroke Investigative Research and Educational Network) is a multicenter, case-control study involving 15 sites in Ghana and Nigeria.",
+        "timing": "",
+        "continent": "among West Africans",
+        "gender": "",
+        "ethnicity": "among indigenous West Africans",
+        "location": "involving 15 sites in Ghana and Nigeria"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "34587795|Red meat|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2431,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.45,
+        "ci_scale": "ratio",
+        "ci_upper": 2.46,
+        "comparison_type": "Higher versus lower",
+        "continent": "Africa",
+        "country": "Ghana and Nigeria",
+        "design": "multicenter case-control study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_is_adjusted": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.89,
+        "effect_type": "OR",
+        "ethnicity": "indigenous West Africans",
+        "evidence": {
+          "cases": {
+            "excerpt": "There were 2431 ischemic stroke case and stroke-free control pairs with respective mean ages of 62.2±14.0 versus 60.9±13.7 years.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "comparison": null,
+          "confidence_interval": {
+            "excerpt": "The adjusted odds ratio (95% CI) for the 8 dominant risk factors for ischemic stroke were hypertension, 10.34 (6.91-15.45); dyslipidemia, 5.16 (3.78-7.03); diabetes, 3.44 (2.60-4.56); low green vegetable consumption, 1.89 (1.45-2.46); red meat consumption, 1.89 (1.45-2.46); cardiac disease, 1.88 (1.22-2.90); monthly income $100 or more, 1.72 (1.24-2.39); and psychosocial stress, 1.62 (1.18-2.21).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "continent": {
+            "excerpt": "among West Africans",
+            "location": "Abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "design": {
+            "excerpt": "The SIREN (Stroke Investigative Research and Educational Network) is a multicenter, case-control study involving 15 sites in Ghana and Nigeria.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "effect_size": {
+            "excerpt": "The adjusted odds ratio (95% CI) for the 8 dominant risk factors for ischemic stroke were hypertension, 10.34 (6.91-15.45); dyslipidemia, 5.16 (3.78-7.03); diabetes, 3.44 (2.60-4.56); low green vegetable consumption, 1.89 (1.45-2.46); red meat consumption, 1.89 (1.45-2.46); cardiac disease, 1.88 (1.22-2.90); monthly income $100 or more, 1.72 (1.24-2.39); and psychosocial stress, 1.62 (1.18-2.21).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "ethnicity": {
+            "excerpt": "among indigenous West Africans",
+            "location": "Abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "exposure_measurement": {
+            "excerpt": "Detailed evaluations for vascular, lifestyle, and psychosocial factors were performed.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "involving 15 sites in Ghana and Nigeria",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "There were 2431 ischemic stroke case and stroke-free control pairs with respective mean ages of 62.2±14.0 versus 60.9±13.7 years.",
+            "location": "Abstract, results; total_n derived from reported group counts 2431 + 2431 = 4862",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34587795/"
+          },
+          "timing": null
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "15 sites in Ghana and Nigeria",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 2.350699862616611e-06,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged ≥18 years with ischemic stroke and age- and gender-matched stroke-free controls",
+        "reported_effect_type": "adjusted odds ratio",
+        "standard_error": 0.13484885377519706,
+        "timing": null,
+        "total_n": 4862,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "4f72421000dbf22910c2e2149d1e783cd7a6f3a20e63814a3549397c9ca288a1",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "6bedc2d0c64b68e475d85e3e00c6809e1d979c2e73bb32e270bdb7770658d931"
+      },
+      "Screening Record ID": "34587795|Red meat|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Red meat",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "0b7f893f8d3d158237c48b54a5b726384d0cd7962db1cfba1f1f306314cf205e",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Red meat",
+  "cancer": "Ischemic stroke",
+  "disease": "Ischemic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 7,
+    "canonical_track": "combined",
+    "pooling_records": 5
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "015da961163afa547a791821c358ddcd2c3e0d10f327d25f5287ce2e73969f8c",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

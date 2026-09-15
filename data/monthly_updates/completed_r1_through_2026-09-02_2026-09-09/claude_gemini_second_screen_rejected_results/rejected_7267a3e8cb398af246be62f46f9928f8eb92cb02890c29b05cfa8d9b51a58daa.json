@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T06:06:46.923242-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "25826615|DASH diet|Stroke",
+    "25827454|Calcium|Cardiovascular disease",
+    "25828044|L-arginine|Cardiovascular disease",
+    "25828852|Calcium|Cardiovascular disease",
+    "25828852|Calcium|Stroke",
+    "25830335|Calorie-restricted diet|Cardiovascular disease",
+    "25831057|Capsaicin|Cardiovascular disease",
+    "25831057|Pepper (Capsicum)|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 25826615|DASH diet|Stroke",
+  "results": [
+    {
+      "context_id": "25826615|DASH diet|Stroke",
+      "pmid": "25826615",
+      "pmcid": "",
+      "published_date": "2015",
+      "title": "Adherence to a DASH-Style Diet in Relation to Stroke: A Case-Control Study.",
+      "authors": [
+        "Niknam M",
+        "Saadatnia M",
+        "Shakeri F",
+        "Keshteli AH",
+        "Saneei P",
+        "Esmaillzadeh A"
+      ],
+      "journal": "Journal of the American College of Nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+      "exposure": "DASH diet",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study reporting adjusted odds ratios for stroke by adherence to the DASH diet score, giving a stroke-specific estimate for the requested dietary pattern exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.48,
+        "effect_type": "OR",
+        "ci_lower": 0.24,
+        "ci_upper": 0.96,
+        "p_value": 0.03795008067917869,
+        "ci_confidence_level": 95,
+        "total_n": 388,
+        "cases": 194,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "Iran",
+        "location": "Alzahra University Hospital, Isfahan, Iran",
+        "ethnicity": "Iranian",
+        "population": "Hospitalized stroke patients and hospitalized orthopedic/surgical controls",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This hospital-based case-control study included 194 stroke patients and 194 controls and was conducted at the Alzahra University Hospital, Isfahan, Iran.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods; total_n derived from reported group counts 194 + 194 = 388"
+          },
+          "cases": {
+            "excerpt": "This hospital-based case-control study included 194 stroke patients and 194 controls and was conducted at the Alzahra University Hospital, Isfahan, Iran.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "These associations remained significant even after additionally controlling for physical activity, smoking, hypertension, and diabetes, such that individuals in the highest quartile of the DASH diet score had a 58% lower risk of stroke than those in the lowest category (OR: 0.48; 95% CI: 0.24, 0.96).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "These associations remained significant even after additionally controlling for physical activity, smoking, hypertension, and diabetes, such that individuals in the highest quartile of the DASH diet score had a 58% lower risk of stroke than those in the lowest category (OR: 0.48; 95% CI: 0.24, 0.96).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "individuals in the highest quartile of the DASH diet score had a 58% lower risk of stroke than those in the lowest category",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "This hospital-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A validated food frequency questionnaire (FFQ) was used to assess the patients' usual dietary intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Alzahra University Hospital, Isfahan, Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "risk of stroke among the Iranian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, background"
+          },
+          "location": {
+            "excerpt": "was conducted at the Alzahra University Hospital, Isfahan, Iran",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A validated food frequency questionnaire (FFQ) was used to assess the patients' usual dietary intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25826615/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3536530191510671,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25827454|Calcium|Cardiovascular disease",
+      "pmid": "25827454",
+      "pmcid": "PMC4384676",
+      "published_date": "2015-03-27",
+      "title": "The risks and benefits of calcium supplementation.",
+      "authors": [
+        "Shin CS",
+        "Kim KM"
+      ],
+      "journal": "Endocrinology and metabolism (Seoul, Korea)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25827454/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review discussing published epidemiological studies and meta-analyses of calcium supplementation, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25828044|L-arginine|Cardiovascular disease",
+      "pmid": "25828044",
+      "pmcid": "",
+      "published_date": "2015-07-01",
+      "title": "Arginine, dimethylated arginine and homoarginine in relation to cardiovascular risk in patients with moderate chronic kidney disease.",
+      "authors": [
+        "Hov GG",
+        "Aasarød KI",
+        "Sagen E",
+        "Åsberg A"
+      ],
+      "journal": "Clinical biochemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25828044/",
+      "exposure": "L-arginine",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Risk estimates are reported for the combined arginine/ADMA ratio and homoarginine, with no separate estimate for plasma arginine itself.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25828852|Calcium|Cardiovascular disease",
+      "pmid": "25828852",
+      "pmcid": "",
+      "published_date": "2015-10-01",
+      "title": "Higher Dietary Calcium Intakes Are Associated With Reduced Risks of Fractures, Cardiovascular Events, and Mortality: A Prospective Cohort Study of Older Men and Women.",
+      "authors": [
+        "Khan B",
+        "Nowson CA",
+        "Daly RM",
+        "English DR",
+        "Hodge AM",
+        "Giles GG",
+        "Ebeling PR"
+      ],
+      "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting a dietary calcium intake estimate for incident non-fatal cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.84,
+        "effect_type": "OR",
+        "ci_lower": 0.7,
+        "ci_upper": 0.99,
+        "p_value": 0.04863958680142235,
+        "ci_confidence_level": 95,
+        "total_n": 34468,
+        "cases": 1827,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Oceania",
+        "country": "Australia",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Older men and women aged about 40-69 years at baseline in the Melbourne Collaborative Cohort Study",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Primary outcome measures were time to death from all causes (n = 2855), CVD-related deaths (n = 557), cerebrovascular disease-related deaths (n = 139), incident non-fatal CVD (n = 1827), incident stroke events (n = 537), and incident fractures (n = 788). A total of 12,097 participants (aged ≥50 years) were eligible for fracture analysis and 34,468 for non-fatal CVD and mortality analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Primary outcome measures were time to death from all causes (n = 2855), CVD-related deaths (n = 557), cerebrovascular disease-related deaths (n = 139), incident non-fatal CVD (n = 1827), incident stroke events (n = 537), and incident fractures (n = 788).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Comparing the highest with the lowest quartile of calcium intake, for all-cause mortality, the HR was 0.86 (95% confidence interval [CI] 0.76-0.98, p(trend) = 0.01); for non-fatal CVD and stroke, the OR was 0.84 (95% CI 0.70-0.99, p(trend) = 0.04) and 0.69 (95% CI 0.51-0.93, p(trend) = 0.02), respectively; and the OR for fracture was 0.70 (95% CI 0.54-0.92, p(trend) = 0.004).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Comparing the highest with the lowest quartile of calcium intake, for all-cause mortality, the HR was 0.86 (95% confidence interval [CI] 0.76-0.98, p(trend) = 0.01); for non-fatal CVD and stroke, the OR was 0.84 (95% CI 0.70-0.99, p(trend) = 0.04) and 0.69 (95% CI 0.51-0.93, p(trend) = 0.02), respectively; and the OR for fracture was 0.70 (95% CI 0.54-0.92, p(trend) = 0.004).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Comparing the highest with the lowest quartile of calcium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, aim"
+          },
+          "timing": {
+            "excerpt": "followed up for a mean (SD) of 12 (1.5) years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Participants were from the Melbourne Collaborative Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A total of 41,514 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Quartiles of baseline energy-adjusted calcium intake from food were estimated using a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.08842626977315957,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25828852|Calcium|Stroke",
+      "pmid": "25828852",
+      "pmcid": "",
+      "published_date": "2015-10-01",
+      "title": "Higher Dietary Calcium Intakes Are Associated With Reduced Risks of Fractures, Cardiovascular Events, and Mortality: A Prospective Cohort Study of Older Men and Women.",
+      "authors": [
+        "Khan B",
+        "Nowson CA",
+        "Daly RM",
+        "English DR",
+        "Hodge AM",
+        "Giles GG",
+        "Ebeling PR"
+      ],
+      "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting a separate dietary calcium intake estimate for incident stroke events.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.69,
+        "effect_type": "OR",
+        "ci_lower": 0.51,
+        "ci_upper": 0.93,
+        "p_value": 0.015472960357708301,
+        "ci_confidence_level": 95,
+        "total_n": 34468,
+        "cases": 537,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Oceania",
+        "country": "Australia",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Older men and women aged about 40-69 years at baseline in the Melbourne Collaborative Cohort Study",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Primary outcome measures were time to death from all causes (n = 2855), CVD-related deaths (n = 557), cerebrovascular disease-related deaths (n = 139), incident non-fatal CVD (n = 1827), incident stroke events (n = 537), and incident fractures (n = 788). A total of 12,097 participants (aged ≥50 years) were eligible for fracture analysis and 34,468 for non-fatal CVD and mortality analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Primary outcome measures were time to death from all causes (n = 2855), CVD-related deaths (n = 557), cerebrovascular disease-related deaths (n = 139), incident non-fatal CVD (n = 1827), incident stroke events (n = 537), and incident fractures (n = 788).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Comparing the highest with the lowest quartile of calcium intake, for all-cause mortality, the HR was 0.86 (95% confidence interval [CI] 0.76-0.98, p(trend) = 0.01); for non-fatal CVD and stroke, the OR was 0.84 (95% CI 0.70-0.99, p(trend) = 0.04) and 0.69 (95% CI 0.51-0.93, p(trend) = 0.02), respectively; and the OR for fracture was 0.70 (95% CI 0.54-0.92, p(trend) = 0.004).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Comparing the highest with the lowest quartile of calcium intake, for all-cause mortality, the HR was 0.86 (95% confidence interval [CI] 0.76-0.98, p(trend) = 0.01); for non-fatal CVD and stroke, the OR was 0.84 (95% CI 0.70-0.99, p(trend) = 0.04) and 0.69 (95% CI 0.51-0.93, p(trend) = 0.02), respectively; and the OR for fracture was 0.70 (95% CI 0.54-0.92, p(trend) = 0.004).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Comparing the highest with the lowest quartile of calcium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "population-based, prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, aim"
+          },
+          "timing": {
+            "excerpt": "followed up for a mean (SD) of 12 (1.5) years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Participants were from the Melbourne Collaborative Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "A total of 41,514 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Quartiles of baseline energy-adjusted calcium intake from food were estimated using a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25828852/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1532614540797071,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25830335|Calorie-restricted diet|Cardiovascular disease",
+      "pmid": "25830335",
+      "pmcid": "PMC4382298",
+      "published_date": "2015",
+      "title": "A conserved transcriptional signature of delayed aging and reduced disease vulnerability is partially mediated by SIRT3.",
+      "authors": [
+        "Barger JL",
+        "Anderson RM",
+        "Newton MA",
+        "da Silva C",
+        "Vann JA",
+        "Pugh TD",
+        "Someya S",
+        "Prolla TA",
+        "Weindruch R"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25830335/",
+      "exposure": "Calorie-restricted diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Gene-expression study of caloric restriction in mice, flies, rats and monkeys with no human cardiovascular incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25831057|Capsaicin|Cardiovascular disease",
+      "pmid": "25831057",
+      "pmcid": "",
+      "published_date": "2017-04-13",
+      "title": "Representative literature on the phytonutrients category: Phenolic acids.",
+      "authors": [
+        "Roche A",
+        "Ross E",
+        "Walsh N",
+        "O'Donnell K",
+        "Williams A",
+        "Klapp M",
+        "Fullard N",
+        "Edelstein S"
+      ],
+      "journal": "Critical reviews in food science and nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25831057/",
+      "exposure": "Capsaicin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of phenolic acid phytonutrients without original human cardiovascular incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25831057|Pepper (Capsicum)|Cardiovascular disease",
+      "pmid": "25831057",
+      "pmcid": "",
+      "published_date": "2017-04-13",
+      "title": "Representative literature on the phytonutrients category: Phenolic acids.",
+      "authors": [
+        "Roche A",
+        "Ross E",
+        "Walsh N",
+        "O'Donnell K",
+        "Williams A",
+        "Klapp M",
+        "Fullard N",
+        "Edelstein S"
+      ],
+      "journal": "Critical reviews in food science and nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25831057/",
+      "exposure": "Pepper (Capsicum)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of phenolic acids; no original study of pepper intake and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

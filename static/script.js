@@ -568,8 +568,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const corePills = coreTerms.map((t, i) => `<span style="
                 display:inline-block; padding: 3px 10px; border-radius: 20px;
                 font-size: 0.8rem; font-weight: ${i === 0 ? 700 : 400};
-                background: rgba(37,99,235,${i === 0 ? '0.15' : '0.06'});
-                border: 1px solid rgba(37,99,235,${i === 0 ? '0.45' : '0.2'});
+                background: rgba(var(--primary-rgb),${i === 0 ? '0.15' : '0.06'});
+                border: 1px solid rgba(var(--primary-rgb),${i === 0 ? '0.45' : '0.2'});
                 color: #333;
             ">${t}</span>`).join('');
 
@@ -925,9 +925,30 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Quality chooses inclusion; all grades remain visible for review.
+    function selectedQualityFilter() {
+        return elements.filterQuality ? elements.filterQuality.value : 'Moderate+';
+    }
+
+    function fairQualityRequested() {
+        return selectedQualityFilter() === 'All';
+    }
+
+    function qualitySelectionRow(study) {
+        if (!fairQualityRequested() || study.fair_quality_opt_in_available !== true) return study;
+        // The server supplies only the fields its quality-only review permits.
+        return { ...study, ...(study.fair_quality_selection_overrides || {}) };
+    }
+
+    function matchesQualitySelection(study) {
+        const grade = String(study['Quality Score'] || '').trim().toLowerCase();
+        if (grade === 'fair') return fairQualityRequested() && study.fair_quality_opt_in_available === true;
+        if (selectedQualityFilter() === 'Good') return grade === 'good';
+        return grade === 'good' || grade === 'moderate';
+    }
+
     function applyFilters() {
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
-        const quality = elements.filterQuality ? elements.filterQuality.value : 'Fair+';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
         const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
 
@@ -939,9 +960,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     return false;
                 }
             }
-            if (quality === 'Moderate+') {
-                if (!meetsDefaultJbiThreshold(study)) return false;
-            } else if (quality !== 'All' && quality !== 'Fair+' && (study['Quality Score'] || 'Fair') !== quality) return false;
+            // Quality affects selection, not whether an extracted row is visible.
             if (measure !== 'All' && canonicalEffectMeasure(study['Effect Type']) !== measure) return false;
 
             const studyExpType = study.exposure_measurement_type || 'unclear';
@@ -1041,7 +1060,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 exposure: context.exposure,
                 outcome: elements.outcome ? elements.outcome.value : 'Incidence',
                 exclude_meta: true,
-                quality_filter: 'Moderate+' // Display filters never relax the pooling quality gate.
+                quality_filter: selectedQualityFilter(),
+                allow_fair_quality: fairQualityRequested()
             })
         });
         const data = await response.json();
@@ -1083,6 +1103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
                 include_subexposures: window.metaIncludeSubexposures ? window.metaIncludeSubexposures() : true,
                     disease,
                     exposure,
@@ -1183,6 +1204,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.studiesTbody.innerHTML = '';
 
         currentStudies.forEach((study, index) => {
+            const sourceStudy = study;
+            study = qualitySelectionRow(study);
             refreshEstimatedCaseMetadata(study);
             const tr = document.createElement('tr');
             const outcomeTerm = 'Cases';
@@ -1199,9 +1222,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const eligibleEffectMeasurement = hasEligibleEffectMeasurement(study);
             const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
             const qualityScore = String(study['Quality Score'] || 'Fair');
-            const qualityIsEligible = meetsDefaultJbiThreshold(study);
+            const qualityIsEligible = matchesQualitySelection(study);
             const isFair = qualityScore.trim().toLowerCase() === 'fair';
             const hierarchyNotSelected = study.subexposure_pooling_selected === false;
+            const reviewHoldReason = study.manual_review_pending ? (study.display_only_reason || study.pooling_exclusion_reason || "Manual review is pending; this study is not pooled.") : "";
             const parentProjectionIsPoolable = !(
                 study.pool_in_parent_meta_analysis === false
                 || String(study.pool_in_parent_meta_analysis).toLowerCase() === 'false'
@@ -1209,12 +1233,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 || study.pool_in_disease_parent_meta_analysis === false
             );
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (!hierarchyNotSelected && parentProjectionIsPoolable && qualityIsEligible && eligibleEffectMeasurement && Number(study['Sample Size'] || study.Participants) > 0 && (minCases <= 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
+            const isChecked = (!reviewHoldReason && !hierarchyNotSelected && parentProjectionIsPoolable && qualityIsEligible && eligibleEffectMeasurement && Number(study['Sample Size'] || study.Participants) > 0 && (minCases <= 0 || (!isNaN(finalCasesVal) && finalCasesVal >= minCases))) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (!parentProjectionIsPoolable) unselectedReason = uiText('Counted as inherited evidence but not pooled as a parent-endpoint estimate');
+                if (reviewHoldReason) unselectedReason = reviewHoldReason;
+                else if (!parentProjectionIsPoolable) unselectedReason = uiText('Counted as inherited evidence but not pooled as a parent-endpoint estimate');
                 else if (hierarchyNotSelected && !isFair) unselectedReason = study.subexposure_pooling_reason || 'Not selected for pooling in this hierarchy view';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
                 else if (!eligibleEffectMeasurement) unselectedReason = uiText('Excluded from meta-analysis: effect measurement must be RR, IRR, OR, or HR');
@@ -1239,9 +1264,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${(isFair || hierarchyNotSelected) ? 'disabled title="Displayed for review; not selected for pooling in this view."' : ''}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${isChecked} ${(reviewHoldReason || (isFair && !study.fair_quality_opted_in) || hierarchyNotSelected) ? 'disabled title="Displayed for review; not selected for pooling in this view."' : ''}></td>
                 <td>${index + 1}</td>
-                <td title="${unselectedReason}">
+                <td title="${escapeStudyHtml(unselectedReason)}">
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
                         ${(() => {
                             let parts = study.Study.split(' ');
@@ -1317,9 +1342,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                          style="font-size: 0.7rem; padding: 2px 6px; border-radius: 12px; color: white;">
                          ${uiText(qualityScore)}
                     </div>
-                    ${isFair ? '<small class="pooling-exclusion-note">Not pooled (Fair JBI)</small>' : ''}
+                    ${reviewHoldReason ? `<small class="pooling-exclusion-note">${escapeStudyHtml(reviewHoldReason)}</small>` : ''}
+                    ${!reviewHoldReason && isFair && !study.fair_quality_opted_in ? '<small class="pooling-exclusion-note">Not pooled (Fair JBI)</small>' : ''}
                     ${study.subexposure_inherited ? `<small>From: ${study.subexposure_source}</small>` : ''}
-                    ${hierarchyNotSelected && !isFair ? '<small class="pooling-exclusion-note">Not pooled in this view</small>' : ''}
+                    ${!reviewHoldReason && hierarchyNotSelected && !isFair ? '<small class="pooling-exclusion-note">Not pooled in this view</small>' : ''}
                 </td>
                 <td>
                     <button onclick="window.verifyStudy('${study.PMID}', this)" style="cursor: pointer;">✓ ${study.verifications || 0}</button>

@@ -1,0 +1,1555 @@
+{
+  "schema_version": 1,
+  "status": "retry_pass_complete_with_deferred",
+  "updated_at": "2026-09-14T02:55:13.682068-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "total_contexts": 75182,
+  "completed_contexts": 74873,
+  "deferred_contexts": 309,
+  "untouched_contexts": 0,
+  "automatic_retries": false,
+  "retry_policy": "one_retry_then_record_and_proceed",
+  "errors": [
+    {
+      "unit_key": "0158f8ad74a393308840249159db43b9bf60c899e693d784c129e77f1eef831f",
+      "problem_type": "malformed_response",
+      "last_error": "claude_gemini second call failed after retries: Expecting ',' delimiter: line 1 column 676 (char 675)",
+      "last_deferred_at": "2026-09-10T05:40:41.776503-04:00",
+      "context_ids": [
+        "25236430|Calcium|Coronary heart disease",
+        "25236430|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "0189072121e037b561b2fb0ecccac68966d315d525571f67cecd2b44c0ed4994",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 33609530|Western pattern diet|Venous thromboembolism",
+      "last_deferred_at": "2026-09-10T11:33:50.735264-04:00",
+      "context_ids": [
+        "33609530|Western pattern diet|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "080340d950608fb7703ca7c6283d5f5e35dbae719011070d60586918f6f6433e",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T02:26:05.671862-04:00",
+      "context_ids": [
+        "23920084|Vitamin E|Coronary heart disease",
+        "24787471|Low-fat diet|Stroke",
+        "24787471|Mediterranean diet|Atrial fibrillation",
+        "24787471|Mediterranean diet|Myocardial infarction",
+        "24787471|Mediterranean diet|Stroke",
+        "24787471|Olive oil intake|Atrial fibrillation",
+        "24787471|Olive oil intake|Myocardial infarction",
+        "24787471|Olive oil intake|Stroke"
+      ]
+    },
+    {
+      "unit_key": "09bee08535eb45893c77e2759ce85d14b316bd74fa40811c11a8f0185b923ca3",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'SMR'",
+      "last_deferred_at": "2026-09-14T02:47:02.037850-04:00",
+      "context_ids": [
+        "37680562|Eicosapentaenoic acid|Cardiovascular disease",
+        "37680562|Eicosapentaenoic acid|Coronary heart disease",
+        "37680562|Eicosapentaenoic acid|Heart failure",
+        "37680562|Eicosapentaenoic acid|Myocardial infarction",
+        "37680562|Eicosapentaenoic acid|Stroke",
+        "37680709|Calcium|Myocardial infarction",
+        "3768098|Alcohol|Coronary heart disease",
+        "3768098|Alcohol|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "0a5da68238524ac34697775d52c406bde383a5cb4fe265403b172fdd67eb8ec1",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31001019|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-14T02:36:26.938216-04:00",
+      "context_ids": [
+        "30916121|Omega-3 fatty acids|Atrial fibrillation",
+        "30918578|Antioxidants|Cardiovascular disease",
+        "31001019|Alcohol|Stroke",
+        "31001019|Red meat|Stroke",
+        "31040684|Alcohol|Stroke",
+        "31192363|Dairy|Cardiovascular disease",
+        "31192363|Fermented foods|Cardiovascular disease",
+        "31192363|Yogurt|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "0cea7cabb812f6f3bbd7297aabf437158c987f68baf48b191b4fea998a84dd69",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'PR'",
+      "last_deferred_at": "2026-09-10T07:06:52.223256-04:00",
+      "context_ids": [
+        "27403186|Omega-3 fatty acids|Cardiovascular disease",
+        "27403186|Omega-3 fatty acids|Coronary heart disease",
+        "27405619|Calcium|Coronary heart disease",
+        "27405619|Calcium|Myocardial infarction",
+        "27405619|Calcium|Stroke",
+        "27406157|Selenium|Atrial fibrillation",
+        "27406491|Alcohol|Cardiovascular disease",
+        "27409811|BCAAs|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "0f6a1d25fedd516c71f67fd82fb737bf78e05596528a2b02a2a88202d63577dd",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 41210560|Alcohol|Hemorrhagic stroke",
+      "last_deferred_at": "2026-09-10T17:43:55.200023-04:00",
+      "context_ids": [
+        "41210560|Alcohol|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "11b218715a6670d3d32c98c88fbc315a3334d0ef9dae678382dd414dac42744a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 10397696|Vitamin B12|Venous thromboembolism",
+      "last_deferred_at": "2026-09-14T01:57:31.514163-04:00",
+      "context_ids": [
+        "10397694|Alcohol|Ischemic stroke",
+        "10397694|Alcohol|Stroke",
+        "10397694|Alcohol|Venous thromboembolism",
+        "10397696|Folic acid|Venous thromboembolism",
+        "10397696|Vitamin B12|Venous thromboembolism",
+        "10516985|Vitamin E|Cardiovascular disease",
+        "10516985|Vitamin E|Coronary heart disease",
+        "10517124|Folic acid|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "11d62bdb2ccf11324e1a756b06e4c71d29272ea62f13451fe289ed20f2c5be82",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Model omitted contexts: ['32201100|Calcium|Myocardial infarction']",
+      "last_deferred_at": "2026-09-10T10:38:57.434346-04:00",
+      "context_ids": [
+        "32200651|Leucine|Cardiovascular disease",
+        "32200662|Soy|Cardiovascular disease",
+        "32200662|Soy|Coronary heart disease",
+        "32200662|Soy|Myocardial infarction",
+        "32200717|Alcohol|Cardiovascular disease",
+        "32201100|Calcium|Myocardial infarction",
+        "32203447|Alcohol|Cardiovascular disease",
+        "32203447|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "15a62c02dc6a779b3f86d811f7d29449e57612f5f45872559f5ccd0814d17e3e",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34710343|Eicosapentaenoic acid|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T12:27:25.973239-04:00",
+      "context_ids": [
+        "34710343|Eicosapentaenoic acid|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "16b36281524a69741193a89549621024c6c335976ab4b2adec214e4be598a260",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 42416372|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-10T18:38:15.714128-04:00",
+      "context_ids": [
+        "42416372|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "17b606ea3590d1cebe15b507234ec56f5cbecb5ad6fed31390ccfc2ff506e01e",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-14T02:42:50.142492-04:00",
+      "context_ids": [
+        "34997783|Potassium|Heart failure",
+        "35265975|Plant-based diet|Cardiovascular disease",
+        "3564091|Alcohol|Ischemic stroke",
+        "35645985|Vitamin K1|Stroke",
+        "35745095|Ultra-processed food intake|Cardiovascular disease",
+        "35745097|Mediterranean diet|Cardiovascular disease",
+        "35745268|Calcium|Cardiovascular disease",
+        "35745268|Calcium|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "17d102338026f135cf04349f40f4ed7b87b429f8eea3ecea463c3bbcfe1cd42c",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29151027|Nitric oxide|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T08:21:48.911312-04:00",
+      "context_ids": [
+        "29151027|Nitric oxide|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "1a27dcc6b23d9497871d5bde15d8a0e64af2c9bf25740b67a74a2267f0db014c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Reason contains multiple sentences: 'This paper only presents the design of a planned randomized trial (\"We present the design of the OMEMI ... study\") and reports no original results for myocardial infarction incidence.'",
+      "last_deferred_at": "2026-09-10T05:30:57.242820-04:00",
+      "context_ids": [
+        "24928284|Eicosapentaenoic acid|Myocardial infarction",
+        "24928284|Eicosapentaenoic acid|Stroke"
+      ]
+    },
+    {
+      "unit_key": "1add51907867c7ae4ca6fd5a69ce3ad8999a8d4200d8db256e589d668794a3c1",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T02:27:18.805122-04:00",
+      "context_ids": [
+        "26833146|Vitamin K|Venous thromboembolism",
+        "26834530|Arachidonic acid|Cardiovascular disease",
+        "27053269|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "1adf45c646b4a32f67bd152bb22a6a52948d822b097b163af3fe882644ced7d1",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unexpected context_id: '28288977|Mediterranean infarction|Myocardial infarction'",
+      "last_deferred_at": "2026-09-10T07:39:56.908932-04:00",
+      "context_ids": [
+        "28286773|Vitamin D|Cardiovascular disease",
+        "28286906|Probiotics|Coronary heart disease",
+        "28288974|Folic acid|Stroke",
+        "28288977|Mediterranean diet|Cardiovascular disease",
+        "28288977|Mediterranean diet|Myocardial infarction",
+        "28288977|Mediterranean diet|Stroke"
+      ]
+    },
+    {
+      "unit_key": "1c5eb4613fbb4425ba4f4232343c0067e229b382c93f879a04fbd35948ae8838",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-10T15:34:23.440954-04:00",
+      "context_ids": [
+        "38576163|Potassium|Heart failure with reduced ejection fraction",
+        "38581036|Total dietary fiber intake|Cardiovascular disease",
+        "38581547|Iron|Heart failure",
+        "38581738|Taurine|Cardiovascular disease",
+        "38581738|Taurine|Coronary heart disease",
+        "38581738|Vitamin B7|Cardiovascular disease",
+        "38581738|Vitamin B7|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "1d575ad791fed886eb25d134a6e8f4c1389e2be0f6d3c57d616b6425be0e122d",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'SIR'",
+      "last_deferred_at": "2026-09-10T08:35:45.229706-04:00",
+      "context_ids": [
+        "29480368|Whole-grain intake|Stroke",
+        "29480918|Magnesium|Cardiovascular disease",
+        "29480918|Vitamin D|Cardiovascular disease",
+        "29481578|Silica|Cardiovascular disease",
+        "29481578|Silica|Myocardial infarction",
+        "29481578|Silica|Stroke",
+        "29482046|Beta-carotene|Cardiovascular disease",
+        "29482046|Fluoride|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "1e1c14b336b3b3ef3cece61d2f1d649f213c3b40215746f130f6217cd702f883",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31646291|Vitamin D|Myocardial infarction",
+      "last_deferred_at": "2026-09-10T10:10:54.731047-04:00",
+      "context_ids": [
+        "31646291|Vitamin D|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "1fab5fb3ebb829e1fc2b59167e9f6e88d873739c6d1315065cbc5535d014a756",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29728014|Ceramides|Coronary heart disease",
+      "last_deferred_at": "2026-09-10T08:45:37.575197-04:00",
+      "context_ids": [
+        "29728014|Ceramides|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "222b6d6057bfdd4c1170d09de946334725271321c8fff03f2981dd5d3204c7d1",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38628905|Glutamine|Stroke",
+      "last_deferred_at": "2026-09-10T15:38:01.602590-04:00",
+      "context_ids": [
+        "38628905|Glutamine|Stroke"
+      ]
+    },
+    {
+      "unit_key": "23169dec133e16b1fb21af78e1641e844f6ca97084d76c88916cf51708c671da",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T02:45:08.737558-04:00",
+      "context_ids": [
+        "36900123|Eicosapentaenoic acid|Cardiovascular disease",
+        "36900459|Total dietary fiber intake|Cardiovascular disease",
+        "36901143|Eggs|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "238752d9ec97286ae1f17694c3a03585ae828f66a8902e0e1ce766a4a74cc19f",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32200662|Soy|Coronary heart disease",
+      "last_deferred_at": "2026-09-14T02:37:51.556387-04:00",
+      "context_ids": [
+        "32200651|Leucine|Cardiovascular disease",
+        "32200662|Soy|Cardiovascular disease",
+        "32200662|Soy|Coronary heart disease",
+        "32200662|Soy|Myocardial infarction",
+        "32200717|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "25dedfb3f1ed5248ee67aee27317c146f850d40f4f3898a9457494eef98d6d8b",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 31192363|Yogurt|Cardiovascular disease has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T09:52:37.030085-04:00",
+      "context_ids": [
+        "31192363|Dairy|Cardiovascular disease",
+        "31192363|Fermented foods|Cardiovascular disease",
+        "31192363|Yogurt|Cardiovascular disease",
+        "31193187|Lactobacillus rhamnosus|Heart failure",
+        "31193187|Lactobacillus|Heart failure",
+        "31193187|Probiotics|Heart failure",
+        "31193242|Energy drinks|Cardiovascular disease",
+        "31193242|Sugar-sweetened beverage intake|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "2b8a1ac6e5274aa682e319c7249f547dbc5ce88ec6bfbc4912c1fdcb9f4b1018",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 40375481|Quercetin|Atrial fibrillation has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T17:07:38.747939-04:00",
+      "context_ids": [
+        "40370536|Collagen|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "2c61bdeeed9d7519bca87874e20236d87e36087842c6ee4c0a120b8a30074ada",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30459161|Iron|Atrial fibrillation",
+      "last_deferred_at": "2026-09-14T02:34:19.870197-04:00",
+      "context_ids": [
+        "30378449|Potassium|Atrial fibrillation",
+        "30459161|Iron|Atrial fibrillation",
+        "30459161|Iron|Heart failure",
+        "30646282|Mediterranean diet|Cardiovascular disease",
+        "30915444|Beta-carotene|Cardiovascular disease",
+        "30915444|Lutein|Cardiovascular disease",
+        "30915444|Vitamin E|Cardiovascular disease",
+        "30915444|Zeaxanthin|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "2d408a0e5bb0ccbcc72b604208f9a33654dd8656f53531b83bd217619b623657",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-10T16:07:15.770692-04:00",
+      "context_ids": [
+        "39211209|Protease|Cardiovascular disease",
+        "39211209|Western pattern diet|Cardiovascular disease",
+        "39211638|Alcohol|Stroke",
+        "39215972|Potassium|Atrial fibrillation",
+        "39216230|Collagen|Hemorrhagic stroke",
+        "39216230|Collagen|Stroke",
+        "3921727|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "2edf980a05daebb271fa630491b737c48f10928663a75ab7f7a1c534eed5957d",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'regression coefficient'",
+      "last_deferred_at": "2026-09-10T14:09:50.489558-04:00",
+      "context_ids": [
+        "36900123|Docosahexaenoic acid|Cardiovascular disease",
+        "36900123|Eicosapentaenoic acid|Cardiovascular disease",
+        "36900459|Total dietary fiber intake|Cardiovascular disease",
+        "36901143|Eggs|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "2f342c7bae3d5b767622df9a6016f173eb34405437f2bba481939de636261059",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32809893|Protease|Stroke",
+      "last_deferred_at": "2026-09-10T10:59:39.878780-04:00",
+      "context_ids": [
+        "32809893|Protease|Stroke"
+      ]
+    },
+    {
+      "unit_key": "2feec801881cb8605d819b94f60beb6faaf5c1f812b66012285c77b81b45a92d",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34165394|Caffeine|Stroke",
+      "last_deferred_at": "2026-09-10T12:00:54.601730-04:00",
+      "context_ids": [
+        "34165394|Caffeine|Stroke"
+      ]
+    },
+    {
+      "unit_key": "31f01fc52fb2f534925bc6aa0edc3c794e112beb93584539a3de6faf920a386c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 19057387|Dairy|Ischemic stroke has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T01:35:54.065249-04:00",
+      "context_ids": [
+        "19057184|Folic acid|Cardiovascular disease",
+        "19057186|Caffeine|Cardiovascular disease",
+        "19057186|L-theanine|Cardiovascular disease",
+        "19057186|Tea|Cardiovascular disease",
+        "19057387|Dairy|Hemorrhagic stroke",
+        "19057387|Dairy|Ischemic stroke",
+        "19057387|Dairy|Stroke",
+        "19057387|Fermented foods|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "34dc0fdbab4148fbb29ff4626586c09a30b010280acd876bd762f32ef2dcbaa5",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34202164|Vitamin D|Venous thromboembolism",
+      "last_deferred_at": "2026-09-10T12:03:14.353946-04:00",
+      "context_ids": [
+        "34202164|Vitamin D|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "3681605daf221dd3d3ea31ea39a5b0483843455eab48b84064f0aa74ddd86e9c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'relative incidence density'",
+      "last_deferred_at": "2026-09-14T02:32:36.677402-04:00",
+      "context_ids": [
+        "3035353|Dihomo-gamma-linolenic acid|Coronary heart disease",
+        "3035353|Eicosapentaenoic acid|Coronary heart disease",
+        "3035353|Western pattern diet|Coronary heart disease",
+        "30354407|Collagen type I|Atrial fibrillation",
+        "30354407|Collagen type I|Cardiovascular disease",
+        "30354651|Calcium|Atherosclerotic cardiovascular disease",
+        "30354651|Calcium|Cardiovascular disease",
+        "30354651|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "371103cec7df38303834e2537531bb9d52b7c827f391bd46808b6bd510086c0c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-10T02:12:52.102503-04:00",
+      "context_ids": [
+        "20041814|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "20041814|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "20042769|Omega-3 fatty acids|Atrial fibrillation",
+        "20043715|Nitric oxide|Hemorrhagic stroke",
+        "20044525|Alcohol|Cardiovascular disease",
+        "20044525|Alcohol|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "3746784336ff60ea037d17a625bf693e0b4530073b8678948eeb1b4da442c64c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'RD'",
+      "last_deferred_at": "2026-09-10T14:47:16.377377-04:00",
+      "context_ids": [
+        "37650788|Calcium|Coronary heart disease",
+        "37656345|Calcium|Coronary heart disease",
+        "37656345|Calcium|Myocardial infarction",
+        "37656615|DASH diet|Cardiovascular disease",
+        "37656615|DASH diet|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "37826d43a390b1df6b18cea811222432d5cc738310f02b328e19ebc525c172bb",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-10T11:38:22.687481-04:00",
+      "context_ids": [
+        "33674204|Vitamin D|Cardiovascular disease",
+        "33674837|Mediterranean diet|Coronary heart disease",
+        "33675340|Arachidonic acid|Coronary heart disease",
+        "33675340|Docosahexaenoic acid|Coronary heart disease",
+        "33675340|Eicosapentaenoic acid|Coronary heart disease",
+        "33677556|Taurine|Heart failure",
+        "33677556|Taurine|Heart failure with reduced ejection fraction"
+      ]
+    },
+    {
+      "unit_key": "37dadda7c327bb57b26fbd81477c488bb41ac154e1f98488858230117dd2ebba",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 10391661|Alcohol|Hemorrhagic stroke",
+      "last_deferred_at": "2026-09-09T07:18:39.573560-04:00",
+      "context_ids": [
+        "10397694|Alcohol|Ischemic stroke",
+        "10397694|Alcohol|Stroke",
+        "10397694|Alcohol|Venous thromboembolism",
+        "10397696|Folic acid|Venous thromboembolism",
+        "10397696|Vitamin B12|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "39b0d79828c588af99c236ee283ef2bf988284b12323150d330e528af3150898",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unexpected context_id: '1766420|Linoleic acid|Cardiusvascular disease'",
+      "last_deferred_at": "2026-09-10T00:46:14.704808-04:00",
+      "context_ids": [
+        "17664396|Carnitine|Heart failure",
+        "17664851|Casein protein|Cardiovascular disease",
+        "17664851|Dairy|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "39dd72a916eb276af60dafbc5e361af87ec60b60cf326f697e383606064b8603",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-14T02:20:42.316609-04:00",
+      "context_ids": [
+        "19906799|Vitamin D|Heart failure",
+        "19906799|Vitamin D|Myocardial infarction",
+        "20041814|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "20041814|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "20042769|Omega-3 fatty acids|Atrial fibrillation",
+        "20043715|Nitric oxide|Hemorrhagic stroke",
+        "20044525|Alcohol|Cardiovascular disease",
+        "20044525|Alcohol|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "3dc967b71eac9464a4c065a81393fb95ac5862f19a2257ac788b75f6eb7abd20",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 34996115|Polyunsaturated fat (PUFA)|Cardiovascular disease has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T12:43:46.038999-04:00",
+      "context_ids": [
+        "34991735|Total dietary fiber intake|Cardiovascular disease",
+        "34997783|Potassium|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "3df5bdc32a5f29785a2843164fde224eb20b284260628b3cafc3d22d01064959",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38134264|Docosahexaenoic acid|Ischemic stroke",
+      "last_deferred_at": "2026-09-14T02:47:57.812210-04:00",
+      "context_ids": [
+        "38132141|Calcium|Coronary heart disease",
+        "38132141|Calcium|Myocardial infarction",
+        "38133672|Calcium|Cardiovascular disease",
+        "38133672|Calcium|Coronary heart disease",
+        "38134264|Docosahexaenoic acid|Hemorrhagic stroke",
+        "38134264|Docosahexaenoic acid|Ischemic stroke",
+        "38134264|Docosahexaenoic acid|Stroke",
+        "38134264|Eicosapentaenoic acid|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "3e1d39ffd10089b3a6d993582ff6a4d251b96891a02e451214f7c3af114ac937",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'SIR'",
+      "last_deferred_at": "2026-09-10T01:22:46.260266-04:00",
+      "context_ids": [
+        "18714059|Vitamin B6|Stroke",
+        "18714793|Low-sodium diet|Stroke",
+        "18715276|Alcohol|Cardiovascular disease",
+        "18715276|Alcohol|Hemorrhagic stroke",
+        "18715276|Alcohol|Stroke",
+        "18716157|Alcohol|Cardiovascular disease",
+        "18716157|Grape|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "426d303af9a456323902bd421218e000b0ddf1620ce8f39c6874d14ed6cc95f4",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Model omitted contexts: ['2169702|Oats|Cardiovascular disease', '2169702|Total dietary fiber intake|Cardiovascular disease']",
+      "last_deferred_at": "2026-09-10T03:08:08.970262-04:00",
+      "context_ids": [
+        "21696736|Iron|Coronary heart disease",
+        "2169702|Oats|Cardiovascular disease",
+        "2169702|Total dietary fiber intake|Cardiovascular disease",
+        "21697077|Cis-vaccenic acid|Cardiovascular disease",
+        "21697077|Cis-vaccenic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "43844c8bee41b9bc2bac0486c931ef9c3c0513c642a335df9e68981ae9dfa18f",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34587795|Red meat|Stroke",
+      "last_deferred_at": "2026-09-10T12:23:39.988186-04:00",
+      "context_ids": [
+        "34592835|Protease|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "44e05f6051dd02c71d4f16a897b34aa9de0a3ce2f5d81546e840dccfdb56d77c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 32433046|Dairy|Stroke has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T10:47:19.438805-04:00",
+      "context_ids": [
+        "32431176|Docosahexaenoic acid|Cardiovascular disease",
+        "32431176|Eicosapentaenoic acid|Cardiovascular disease",
+        "32431176|Stearidonic acid|Cardiovascular disease",
+        "32431176|Vegetable and seed oil intake|Cardiovascular disease",
+        "32433046|Dairy|Cardiovascular disease",
+        "32433046|Dairy|Stroke",
+        "32433733|Beta-carotene|Atherosclerotic cardiovascular disease",
+        "32433733|Beta-carotene|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "44e4ed1f760a4f35bcc583ac44adedf2dd13346c0dac60d0f63b7b1bbb454bf6",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'win ratio'",
+      "last_deferred_at": "2026-09-14T02:47:43.394410-04:00",
+      "context_ids": [
+        "37836519|Omega-3 fatty acids|Stroke",
+        "37836519|Vitamin D|Cardiovascular disease",
+        "37836519|Vitamin D|Coronary heart disease",
+        "37836519|Vitamin D|Myocardial infarction",
+        "37836519|Vitamin D|Stroke",
+        "37836572|Prebiotics|Cardiovascular disease",
+        "37836572|Probiotics|Cardiovascular disease",
+        "37838255|Omega-3 fatty acids|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "45278b57ee9b384496d3197268a581e0100bdb462852edaa4504ad582deba939",
+      "problem_type": "malformed_response",
+      "last_error": "claude_gemini second call failed after retries: Expecting ',' delimiter: line 1 column 361 (char 360)",
+      "last_deferred_at": "2026-09-10T14:18:34.525752-04:00",
+      "context_ids": [
+        "37093741|Vitamin K|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "4918ee1b82345df92468f23103c698b6d8e6c4d942f70a5be7b60be27a3cb57d",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-10T07:12:53.135859-04:00",
+      "context_ids": [
+        "27550622|Choline|Coronary heart disease",
+        "27550622|Choline|Ischemic stroke",
+        "27550622|Choline|Stroke",
+        "27551321|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "27551321|Polyunsaturated fat (PUFA)|Ischemic stroke",
+        "27551321|Polyunsaturated fat (PUFA)|Stroke"
+      ]
+    },
+    {
+      "unit_key": "4c9764998bd28aee8e7b283cafbf534bef06e05325b649d531ea230890848d72",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 34533314|Ceramides|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T12:20:14.486654-04:00",
+      "context_ids": [
+        "34533314|Ceramides|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "4e2b1de949b2e74c4927e500e7663144237f68760fbe8b6af79f782cfe35e3e1",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30459161|Iron|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T09:19:22.105221-04:00",
+      "context_ids": [
+        "30459161|Iron|Atrial fibrillation",
+        "30459161|Iron|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "4fbf4cc0e6fe9c622cc609f786e9f7923816fcbaf439e7a0fc56cea97c2f560e",
+      "problem_type": "malformed_response",
+      "last_error": "claude_gemini second call failed after retries: Expecting ':' delimiter: line 1 column 2920 (char 2919)",
+      "last_deferred_at": "2026-09-10T17:03:26.286073-04:00",
+      "context_ids": [
+        "40315789|Calcium|Atrial fibrillation",
+        "40315789|Calcium|Cardiovascular disease",
+        "40316193|Protease|Atrial fibrillation",
+        "40316193|Protease|Cardiovascular disease",
+        "40316193|Protease|Heart failure",
+        "40316193|Protease|Stroke",
+        "40317329|Vitamin K1|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "54927d39d071fbe552e5cde0b3551130df0f5b1917e16baefc6b21a7c379676a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31646291|Vitamin D|Myocardial infarction",
+      "last_deferred_at": "2026-09-14T02:36:27.258476-04:00",
+      "context_ids": [
+        "31193187|Lactobacillus rhamnosus|Heart failure",
+        "31193187|Lactobacillus|Heart failure",
+        "31193187|Probiotics|Heart failure",
+        "31193242|Energy drinks|Cardiovascular disease",
+        "31193242|Sugar-sweetened beverage intake|Cardiovascular disease",
+        "31646291|Vitamin D|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "55a8acd207d0994047a35cf812e9ddd4d15c646d9f7630f9f3c0d4b427361d84",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Excluded context 29566648|Alcohol|Peripheral artery disease must have null extraction",
+      "last_deferred_at": "2026-09-10T08:38:26.698659-04:00",
+      "context_ids": [
+        "29566648|Alcohol|Peripheral artery disease",
+        "29566776|Vitamin D|Cardiovascular disease",
+        "29566776|Vitamin D|Heart failure",
+        "29568162|Sugar-sweetened beverage intake|Cardiovascular disease",
+        "29570613|BCAAs|Cardiovascular disease",
+        "29570613|Isoleucine|Cardiovascular disease",
+        "29570613|L-valine|Cardiovascular disease",
+        "29570613|Leucine|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "565ad184f6b569318d8507a955b20dc61a5c9ed3f68255fcccacfeed6494a651",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'RD'",
+      "last_deferred_at": "2026-09-10T18:29:34.597552-04:00",
+      "context_ids": [
+        "42241655|Alcohol|Cardiovascular disease",
+        "42243103|Vitamin A|Stroke",
+        "42243802|Vegetarian diet|Stroke",
+        "42245558|Antioxidants|Cardiovascular disease",
+        "42245558|Antioxidants|Coronary heart disease",
+        "42245558|Antioxidants|Stroke"
+      ]
+    },
+    {
+      "unit_key": "58e379ed7f325aff4df1cbfa7440122b812c064570019b3cd60ffeccff005c85",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 42416372|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-14T02:52:44.532274-04:00",
+      "context_ids": [
+        "42245558|Antioxidants|Stroke",
+        "42416372|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "59ce86e7d66d008150f65d39268bc8e86279572759e9609d8d2efdbce8902f63",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T02:53:25.006824-04:00",
+      "context_ids": [
+        "42520313|Glycine|Cardiovascular disease",
+        "42520313|Isoleucine|Cardiovascular disease",
+        "42520313|L-arginine|Cardiovascular disease",
+        "42520313|L-lysine|Cardiovascular disease",
+        "42520313|L-valine|Cardiovascular disease",
+        "42520313|Leucine|Cardiovascular disease",
+        "42520406|Docosahexaenoic acid|Atrial fibrillation",
+        "42520406|Omega-6 fatty acids|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "5db3dd2cfcc9b9938797b9954dc0f7ea29eb69a90c7c2fc92d7ce7c0b52e55e2",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31040684|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-10T09:43:03.655086-04:00",
+      "context_ids": [
+        "31040684|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "60c5be3bbd055ee1e30ac21b867e6de5136d8870b5a0147a10ab159bffcfef18",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 41721990|Total dietary fiber intake|Coronary heart disease",
+      "last_deferred_at": "2026-09-10T18:06:14.272444-04:00",
+      "context_ids": [
+        "41721990|Total dietary fiber intake|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "62b01ce529c9e3f90f08d2b4cc7ec6b834d2648cec463b8d02509760b7b247f9",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-14T02:52:44.178484-04:00",
+      "context_ids": [
+        "41721990|Total dietary fiber intake|Coronary heart disease",
+        "42019963|Iron|Cardiovascular disease",
+        "42028140|Phosphorus|Atrial fibrillation",
+        "42241655|Alcohol|Cardiovascular disease",
+        "42243103|Vitamin A|Stroke",
+        "42243802|Vegetarian diet|Stroke",
+        "42245558|Antioxidants|Cardiovascular disease",
+        "42245558|Antioxidants|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "63b8378ad13ca99cfa617a33fe8a138695cea09d0f957de3969671fdfb932484",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 25932246|Mediterranean diet|Cardiovascular disease",
+      "last_deferred_at": "2026-09-14T02:26:05.993617-04:00",
+      "context_ids": [
+        "24787471|Olive|Atrial fibrillation",
+        "24928284|Eicosapentaenoic acid|Myocardial infarction",
+        "24928284|Eicosapentaenoic acid|Stroke",
+        "25236430|Calcium|Coronary heart disease",
+        "25236430|Calcium|Myocardial infarction",
+        "25932246|Mediterranean diet|Cardiovascular disease",
+        "26160366|Alcohol|Cardiovascular disease",
+        "26160366|Alcohol|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "63c086bfbb27395988f61c77803093ce93f7ac2241ef6656117a5a412477d0ef",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-14T02:45:50.430382-04:00",
+      "context_ids": [
+        "37093741|Vitamin K|Venous thromboembolism",
+        "37650788|Calcium|Coronary heart disease",
+        "37656345|Calcium|Coronary heart disease",
+        "37656345|Calcium|Myocardial infarction",
+        "37656615|DASH diet|Cardiovascular disease",
+        "37656615|DASH diet|Heart failure",
+        "37657524|Docosahexaenoic acid|Cardiovascular disease",
+        "37657524|Eicosapentaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "6560a5c3c8ff66b27e084ba78f4363588084a20f2ad38b2ed92e2ee6da21b250",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'regression coefficient (linear mixed-effect model)'",
+      "last_deferred_at": "2026-09-14T02:39:52.425456-04:00",
+      "context_ids": [
+        "33418574|Calcium|Cardiovascular disease",
+        "33418574|Calcium|Ischemic stroke",
+        "33418574|Calcium|Myocardial infarction",
+        "33609530|Western pattern diet|Venous thromboembolism",
+        "33674204|Vitamin D|Cardiovascular disease",
+        "33674837|Mediterranean diet|Coronary heart disease",
+        "33675340|Arachidonic acid|Coronary heart disease",
+        "33675340|Docosahexaenoic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "73b06cbf5303ab4a3e254c2c1b310504ffcc9a2b578447a2f06c4de944a88332",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: effect_size cannot be below ci_lower",
+      "last_deferred_at": "2026-09-14T02:23:13.321944-04:00",
+      "context_ids": [
+        "21696736|Iron|Coronary heart disease",
+        "2169702|Oats|Cardiovascular disease",
+        "2169702|Total dietary fiber intake|Cardiovascular disease",
+        "21697077|Cis-vaccenic acid|Cardiovascular disease",
+        "21697077|Cis-vaccenic acid|Coronary heart disease",
+        "21996272|Alcohol|Hemorrhagic stroke",
+        "21996272|Dairy|Hemorrhagic stroke",
+        "21996399|Chocolate|Stroke"
+      ]
+    },
+    {
+      "unit_key": "743b5c79fbf7cc76d6432f20f81519e536ca3e046ba67ce3070fcf581ab14d2e",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unexpected context_id: '37660602|Olive|Cardiusvascular disease'",
+      "last_deferred_at": "2026-09-10T14:47:16.646886-04:00",
+      "context_ids": [
+        "37657524|Docosahexaenoic acid|Cardiovascular disease",
+        "37657524|Eicosapentaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "74ee3b4e2c9cf39b5a23243312782bb82e7f637634e0c5ce2fd8bde589637806",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 42028140|Phosphorus|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T18:18:27.786915-04:00",
+      "context_ids": [
+        "42028140|Phosphorus|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "7542d8d6dfa5ba9c37cf1203d6def0d231ce6b5531ec7158db0d3ce660174194",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Model omitted contexts: ['26832213|Alcohol|Stroke']",
+      "last_deferred_at": "2026-09-10T06:41:57.241610-04:00",
+      "context_ids": [
+        "26833146|Vitamin K|Venous thromboembolism",
+        "26834530|Arachidonic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "784161c18625ad1083653fb3b29c827ef694d6cb17e62396d128e14ac5de1906",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 2927640|Alcohol|Ischemic stroke",
+      "last_deferred_at": "2026-09-10T08:26:39.155208-04:00",
+      "context_ids": [
+        "2927640|Alcohol|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "786f0c7a99b0167ef7c4ef40a4a0b72928eb958afa664cc636201e75006cff0a",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Reason contains multiple sentences: 'This is a comprehensive narrative review of Opuntia spp. properties without original incidence data.'",
+      "last_deferred_at": "2026-09-14T02:45:08.411516-04:00",
+      "context_ids": [
+        "36145069|Glucosamine|Cardiovascular disease",
+        "36145069|Glucosamine|Coronary heart disease",
+        "36145069|Glucosamine|Stroke",
+        "36145186|Vitamin D|Cardiovascular disease",
+        "36145735|Quercetin|Atherosclerotic cardiovascular disease",
+        "36178742|Berberine|Atrial fibrillation",
+        "36788655|Alcohol|Ischemic stroke",
+        "36900123|Docosahexaenoic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "78feca473ca709936515d902481b56faec9894d9f4583b746f08ff32441bb18f",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 35265975|Plant-based diet|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T12:55:26.633113-04:00",
+      "context_ids": [
+        "35265975|Plant-based diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "79b1e34005a01b5f15e36237791b6f89a50a687c63d710aeb76d213b6fe60534",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Reason contains multiple sentences: 'This is a comprehensive review of Opuntia spp. compiling published in vitro, animal and clinical data rather than an original study.'",
+      "last_deferred_at": "2026-09-10T13:41:01.698371-04:00",
+      "context_ids": [
+        "36145069|Glucosamine|Cardiovascular disease",
+        "36145069|Glucosamine|Coronary heart disease",
+        "36145069|Glucosamine|Stroke",
+        "36145186|Vitamin D|Cardiovascular disease",
+        "36145735|Quercetin|Atherosclerotic cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "7a4f49dc40cd84255a99bb63b66b1e91568f2d2d291d4203504a7477719a0dcc",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 24787471|Olive oil intake|Atrial fibrillation has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T05:24:27.845200-04:00",
+      "context_ids": [
+        "24787471|Low-fat diet|Stroke",
+        "24787471|Mediterranean diet|Atrial fibrillation",
+        "24787471|Mediterranean diet|Myocardial infarction",
+        "24787471|Mediterranean diet|Stroke",
+        "24787471|Olive oil intake|Atrial fibrillation",
+        "24787471|Olive oil intake|Myocardial infarction",
+        "24787471|Olive oil intake|Stroke",
+        "24787471|Olive|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "7f7f08c69935c67649542b4661b097e98935de198f7de22f36168ce80a309e3a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 31001019|Alcohol|Stroke",
+      "last_deferred_at": "2026-09-10T09:41:22.014120-04:00",
+      "context_ids": [
+        "31001019|Alcohol|Stroke",
+        "31001019|Red meat|Stroke"
+      ]
+    },
+    {
+      "unit_key": "8064a0b38b12175b8b0a40c36a5d477b01738165cbad78692791eeb0ee6813c3",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32410485|Caffeine|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T10:45:26.938241-04:00",
+      "context_ids": [
+        "32410485|Caffeine|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "82233dded1fb730d88358a0d65fce870fd0f7ea76fa6d2cc72e39cd6ace8f2fe",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-10T04:45:44.694220-04:00",
+      "context_ids": [
+        "23920084|Vitamin E|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "84d86d5db687c512d0fc4fec1cae190dbcfaf6cd7567df64dd2aaf99b0ea8e2d",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 36178742|Berberine|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T13:42:05.721818-04:00",
+      "context_ids": [
+        "36178742|Berberine|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "8879a9c8861831d17f56efd50a87125f79e80dae07bb90f5a5ed8323f716a4b7",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'SIR'",
+      "last_deferred_at": "2026-09-14T02:31:59.389784-04:00",
+      "context_ids": [
+        "29480918|Magnesium|Cardiovascular disease",
+        "29480918|Vitamin D|Cardiovascular disease",
+        "29481578|Silica|Cardiovascular disease",
+        "29481578|Silica|Myocardial infarction",
+        "29481578|Silica|Stroke",
+        "29482046|Beta-carotene|Cardiovascular disease",
+        "29482046|Fluoride|Cardiovascular disease",
+        "29566648|Alcohol|Peripheral artery disease"
+      ]
+    },
+    {
+      "unit_key": "8c7aebc34e90d1a082e852a70bb879b1b1df876c1ca4e7d9a01b7ff93bc827ed",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 36788655|Alcohol|Ischemic stroke",
+      "last_deferred_at": "2026-09-10T14:05:53.501404-04:00",
+      "context_ids": [
+        "36788655|Alcohol|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "8eb1025c48fb2c94757e59f0b9fde674007e99a33e44bbe5fdddaf4627a4054a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 42019963|Iron|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T18:18:02.481777-04:00",
+      "context_ids": [
+        "42019963|Iron|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "906b4b15e283127161669d9b3028ea694eaa68ddf3c72a04d86f45ff3067397b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29475876|Collagen type I|Heart failure with preserved ejection fraction",
+      "last_deferred_at": "2026-09-10T08:35:44.989487-04:00",
+      "context_ids": [
+        "29475876|Collagen type I|Heart failure with preserved ejection fraction"
+      ]
+    },
+    {
+      "unit_key": "9388d7962bd48842771ac3b3dd2e567bd89c9a00c03757d672ce4ebe4c026647",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-10T06:52:26.220088-04:00",
+      "context_ids": [
+        "27053269|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "96837684a1cf5d66f2dcc3b26264f185807fa8c841965e2ca5d41fe1e48446f5",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 35645985|Vitamin K1|Ischemic stroke",
+      "last_deferred_at": "2026-09-10T13:12:45.608045-04:00",
+      "context_ids": [
+        "35645985|Vitamin K1|Stroke"
+      ]
+    },
+    {
+      "unit_key": "991c7b313ffa577221fc66548468d2d7f459405faf107c3b72ede43d6c862efb",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-10T13:18:18.783525-04:00",
+      "context_ids": [
+        "35745095|Ultra-processed food intake|Cardiovascular disease",
+        "35745097|Mediterranean diet|Cardiovascular disease",
+        "35745268|Calcium|Cardiovascular disease",
+        "35745268|Calcium|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "a23871d95274bdb8667fe0e1f24504cfb60d00e12a9335b98dfdb53f47077f95",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'reciprocal win ratio'",
+      "last_deferred_at": "2026-09-14T02:47:02.364605-04:00",
+      "context_ids": [
+        "37836422|Legumes|Cardiovascular disease",
+        "37836422|Total dietary fiber intake|Cardiovascular disease",
+        "37836422|Whole-grain intake|Cardiovascular disease",
+        "37836498|Monounsaturated fat (MUFA)|Cardiovascular disease",
+        "37836498|Vegetable and seed oil intake|Cardiovascular disease",
+        "37836519|Omega-3 fatty acids|Cardiovascular disease",
+        "37836519|Omega-3 fatty acids|Coronary heart disease",
+        "37836519|Omega-3 fatty acids|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "a84cd6985a08f0683c7ce95955b8de05b3ede15b3a22d9dcde636dc609263d29",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'absolute risk reduction'",
+      "last_deferred_at": "2026-09-14T02:50:16.497059-04:00",
+      "context_ids": [
+        "40569483|Omega-3 fatty acids|Coronary heart disease",
+        "40571100|Beta-glucans|Cardiovascular disease",
+        "40571100|Oats|Cardiovascular disease",
+        "40571100|Soluble dietary fiber intake|Cardiovascular disease",
+        "40571100|Whole-grain intake|Cardiovascular disease",
+        "40573077|Potassium|Cardiovascular disease",
+        "40573077|Vitamin B3|Cardiovascular disease",
+        "40573077|Zinc|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "a9a4af32cdbddba72f4b502ebacfd81c49902ac4fcfde4f0878fc392aba0c965",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32410485|Caffeine|Atrial fibrillation",
+      "last_deferred_at": "2026-09-14T02:38:11.130908-04:00",
+      "context_ids": [
+        "32201100|Calcium|Myocardial infarction",
+        "32203447|Alcohol|Cardiovascular disease",
+        "32203447|Alcohol|Coronary heart disease",
+        "32410485|Caffeine|Atrial fibrillation",
+        "32431176|Docosahexaenoic acid|Cardiovascular disease",
+        "32431176|Eicosapentaenoic acid|Cardiovascular disease",
+        "32431176|Stearidonic acid|Cardiovascular disease",
+        "32431176|Vegetable and seed oil intake|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "aa107b14305457252da7b96d58d16744bfc81251868f2e7397970ba1c7ebb6db",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 33183526|Caffeine|Heart failure",
+      "last_deferred_at": "2026-09-10T11:11:53.416152-04:00",
+      "context_ids": [
+        "33183526|Caffeine|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "ad5fa7220320e8b159f519df4bcc745b968cfe43a42ae04ba824a9efd8b17cea",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 29728014|Ceramides|Heart failure",
+      "last_deferred_at": "2026-09-14T02:32:35.317595-04:00",
+      "context_ids": [
+        "29566776|Vitamin D|Cardiovascular disease",
+        "29566776|Vitamin D|Heart failure",
+        "29568162|Sugar-sweetened beverage intake|Cardiovascular disease",
+        "29570613|BCAAs|Cardiovascular disease",
+        "29570613|Isoleucine|Cardiovascular disease",
+        "29570613|L-valine|Cardiovascular disease",
+        "29570613|Leucine|Cardiovascular disease",
+        "29728014|Ceramides|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "b15242db99ee76b5d2e6c934bc0727e2c6409387da98cafa4b44aa58d6a5d15d",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Model omitted contexts: ['34592835|Protease|Coronary heart disease']",
+      "last_deferred_at": "2026-09-14T02:41:04.131329-04:00",
+      "context_ids": [
+        "34066314|Linoleic acid|Coronary heart disease",
+        "34066314|Oleic acid|Coronary heart disease",
+        "34165394|Caffeine|Stroke",
+        "34202164|Vitamin D|Venous thromboembolism",
+        "34533314|Ceramides|Atrial fibrillation",
+        "34592835|Protease|Coronary heart disease",
+        "34710343|Eicosapentaenoic acid|Atrial fibrillation",
+        "34991735|Total dietary fiber intake|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "b22742a9137e4edcf61ba97b05957fb3b7661fd23f9dbfe2cf1809933ebad6b8",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 19906799|Vitamin D|Heart failure has exclusion code '$null'",
+      "last_deferred_at": "2026-09-10T02:07:58.301064-04:00",
+      "context_ids": [
+        "19906799|Vitamin D|Heart failure",
+        "19906799|Vitamin D|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "b2e8fd6927f9ddcce1bd89b6b9efe1dcca93344fb91501d58976bfe81a39b202",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 19057387|Dairy|Ischemic stroke has exclusion code 'null'",
+      "last_deferred_at": "2026-09-14T02:19:32.155137-04:00",
+      "context_ids": [
+        "19057186|Caffeine|Cardiovascular disease",
+        "19057186|L-theanine|Cardiovascular disease",
+        "19057186|Tea|Cardiovascular disease",
+        "19057387|Dairy|Hemorrhagic stroke",
+        "19057387|Dairy|Ischemic stroke",
+        "19057387|Dairy|Stroke",
+        "19057387|Fermented foods|Hemorrhagic stroke",
+        "19372211|Magnesium|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "b79fd214a6930f27deca5824eb74f7ae09e713591b314d7fbb24995fafd8b93f",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32809893|Protease|Stroke",
+      "last_deferred_at": "2026-09-14T02:39:06.236812-04:00",
+      "context_ids": [
+        "32433046|Dairy|Cardiovascular disease",
+        "32433046|Dairy|Stroke",
+        "32433733|Beta-carotene|Atherosclerotic cardiovascular disease",
+        "32433733|Beta-carotene|Cardiovascular disease",
+        "32809893|Protease|Stroke",
+        "33183526|Caffeine|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "b7c3ff400b271ab8dc1fbced6824efd18becae25522729a8de988dd063f747c3",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 28446657|Alcohol|Hemorrhagic stroke",
+      "last_deferred_at": "2026-09-10T07:48:47.115563-04:00",
+      "context_ids": [
+        "28446657|Alcohol|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "b82a6e58cdc07c6b14daf9b2ba4f8e99ab969a614f018f2177175ad025edc933",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unexpected context_id: '27273599|Olive|Cardiusvascular disease'",
+      "last_deferred_at": "2026-09-10T06:59:34.876911-04:00",
+      "context_ids": [
+        "27275930|Arachidonic acid|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "b9448f8d23162055386b58829477458f12a7b204d2dff2231cd6ff77d15694bf",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T02:29:05.975095-04:00",
+      "context_ids": [
+        "27409811|BCAAs|Cardiovascular disease",
+        "27550622|Choline|Coronary heart disease",
+        "27550622|Choline|Ischemic stroke",
+        "27550622|Choline|Stroke",
+        "27551321|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+        "27551321|Polyunsaturated fat (PUFA)|Ischemic stroke",
+        "27551321|Polyunsaturated fat (PUFA)|Stroke"
+      ]
+    },
+    {
+      "unit_key": "beb0df5fbd0cb02c595b5c420f1f74e3d606bbec2a07c0be459a036ffb85bd59",
+      "problem_type": "malformed_response",
+      "last_error": "claude_gemini second call failed after retries: Expecting ',' delimiter: line 1 column 256 (char 255)",
+      "last_deferred_at": "2026-09-10T01:19:19.097493-04:00",
+      "context_ids": [
+        "18618949|Calcium|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "c2d941a5b3f62ff7441a1d33c842cd3feca76da3ca1cb71c575ad8974b4b2b42",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 19372211|Magnesium|Ischemic stroke",
+      "last_deferred_at": "2026-09-10T01:50:38.304509-04:00",
+      "context_ids": [
+        "19372211|Magnesium|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "c543665c57cafea2da02ed740f7fa95b58be1d6d0788ef99db6489304c3dcad9",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference (CVD cases per 100,000 person-years attributable to an IQR increase)'",
+      "last_deferred_at": "2026-09-14T02:51:09.654115-04:00",
+      "context_ids": [
+        "41210560|Alcohol|Hemorrhagic stroke",
+        "41618143|Alcohol|Hemorrhagic stroke",
+        "41618143|Alcohol|Stroke",
+        "41620039|Alcohol|Cardiovascular disease",
+        "41621136|Copper|Cardiovascular disease",
+        "41621136|Copper|Coronary heart disease",
+        "41621136|Zinc|Cardiovascular disease",
+        "41621136|Zinc|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "c5e348ac12dbac3c6451c14608bf38ed019b9ba907cbf40fa4bd77406e0b588e",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 33418574|Calcium|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T11:24:39.334886-04:00",
+      "context_ids": [
+        "33418574|Calcium|Cardiovascular disease",
+        "33418574|Calcium|Ischemic stroke",
+        "33418574|Calcium|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "c660eff399ea724c672fb2d708f860af4c2bf8548875265ea5292e4880de696f",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'population attributable risk'",
+      "last_deferred_at": "2026-09-10T03:19:39.390614-04:00",
+      "context_ids": [
+        "21996272|Alcohol|Hemorrhagic stroke",
+        "21996272|Dairy|Hemorrhagic stroke",
+        "21996399|Chocolate|Stroke"
+      ]
+    },
+    {
+      "unit_key": "c742fa16b451e4ed038132998892a0a6ba1988c49d16a16149fd60c5725e703a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 25932246|Mediterranean diet|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T06:10:46.287795-04:00",
+      "context_ids": [
+        "25932246|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "c9aa6543da70c2514e031a5937c5c1cf9048a82c76b323e62273434807018b29",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'PAF'",
+      "last_deferred_at": "2026-09-14T02:31:59.048798-04:00",
+      "context_ids": [
+        "28643029|Alcohol|Stroke",
+        "29151027|Nitric oxide|Cardiovascular disease",
+        "2927640|Alcohol|Ischemic stroke",
+        "29475876|Collagen type I|Heart failure with preserved ejection fraction",
+        "29480368|Whole-grain intake|Stroke"
+      ]
+    },
+    {
+      "unit_key": "cc41dda35db63c5410b837ff6f896cd76a3c2902dd600bc94b2cf14b0b623e1d",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'SIR'",
+      "last_deferred_at": "2026-09-14T02:18:23.507329-04:00",
+      "context_ids": [
+        "17664396|Carnitine|Heart failure",
+        "17664851|Casein protein|Cardiovascular disease",
+        "17664851|Dairy|Cardiovascular disease",
+        "18618949|Calcium|Coronary heart disease",
+        "18714059|Vitamin B6|Stroke",
+        "18714793|Low-sodium diet|Stroke",
+        "18715276|Alcohol|Cardiovascular disease",
+        "18715276|Alcohol|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "d7fa804431039ac25df37f6152e295c87f46de520e6915bab8e02003cfde25c5",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 28446657|Alcohol|Hemorrhagic stroke",
+      "last_deferred_at": "2026-09-14T02:30:48.844555-04:00",
+      "context_ids": [
+        "28446657|Alcohol|Hemorrhagic stroke",
+        "28641532|Animal protein intake|Atherosclerotic cardiovascular disease",
+        "28641532|Animal protein intake|Cardiovascular disease",
+        "28641532|Carnitine|Atherosclerotic cardiovascular disease",
+        "28641532|Carnitine|Cardiovascular disease",
+        "28641532|Choline|Atherosclerotic cardiovascular disease",
+        "28641532|Choline|Cardiovascular disease",
+        "28643029|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "d9bb6c87d3f19cfffef51f86cbd2325bf4936f447bd8613608c0ead26f637b5a",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-10T18:00:57.877741-04:00",
+      "context_ids": [
+        "41618143|Alcohol|Hemorrhagic stroke",
+        "41618143|Alcohol|Stroke",
+        "41620039|Alcohol|Cardiovascular disease",
+        "41621136|Copper|Cardiovascular disease",
+        "41621136|Copper|Coronary heart disease",
+        "41621136|Zinc|Cardiovascular disease",
+        "41621136|Zinc|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "d9e5c41a17c2a478873858c43fc92f1744c1737b8cbe760e0f77d3b56da1c909",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'population-attributable fraction'",
+      "last_deferred_at": "2026-09-10T07:58:56.632312-04:00",
+      "context_ids": [
+        "28641532|Animal protein intake|Atherosclerotic cardiovascular disease",
+        "28641532|Animal protein intake|Cardiovascular disease",
+        "28641532|Carnitine|Atherosclerotic cardiovascular disease",
+        "28641532|Carnitine|Cardiovascular disease",
+        "28641532|Choline|Atherosclerotic cardiovascular disease",
+        "28641532|Choline|Cardiovascular disease",
+        "28643029|Alcohol|Cardiovascular disease",
+        "28643029|Alcohol|Stroke"
+      ]
+    },
+    {
+      "unit_key": "da14b47ed046657a236e5228c39482339f06a40940eeac51c695ebebcb16c6f7",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 27596917|Potassium|Atrial fibrillation",
+      "last_deferred_at": "2026-09-14T02:29:45.498965-04:00",
+      "context_ids": [
+        "27596284|Olive|Cardiovascular disease",
+        "27596284|Olive|Coronary heart disease",
+        "27596917|Magnesium|Atrial fibrillation",
+        "27596917|Potassium|Atrial fibrillation",
+        "27597529|Processed meat intake|Cardiovascular disease",
+        "27597529|Processed meat intake|Coronary heart disease",
+        "27597529|Processed meat intake|Heart failure",
+        "27597529|Processed meat intake|Stroke"
+      ]
+    },
+    {
+      "unit_key": "db68b453a69b8394dc9c1ffbf747dd8eefda989f2bd9570a701b1197d2bfbf05",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 28210468|Vitamin D|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T07:37:09.537547-04:00",
+      "context_ids": [
+        "28210468|Vitamin D|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "dd5752ccb66c94dafc9e91332fe3fb1f3cbaee3710c2168d2052ad92d15f703f",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'beta'",
+      "last_deferred_at": "2026-09-14T02:49:01.416620-04:00",
+      "context_ids": [
+        "38314266|Folic acid|Stroke",
+        "38576163|Potassium|Heart failure with reduced ejection fraction",
+        "38581036|Total dietary fiber intake|Cardiovascular disease",
+        "38581547|Iron|Heart failure",
+        "38581738|Taurine|Cardiovascular disease",
+        "38581738|Taurine|Coronary heart disease",
+        "38581738|Vitamin B7|Cardiovascular disease",
+        "38581738|Vitamin B7|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "e03b37af9bf395999054d28b5266ced402af462c766134c9f7be110da27f7b1e",
+      "problem_type": "malformed_response",
+      "last_error": "claude_gemini second call failed after retries: Expecting ':' delimiter: line 1 column 2658 (char 2657)",
+      "last_deferred_at": "2026-09-14T02:49:36.273433-04:00",
+      "context_ids": [
+        "40315789|Calcium|Atrial fibrillation",
+        "40315789|Calcium|Cardiovascular disease",
+        "40316193|Protease|Atrial fibrillation",
+        "40316193|Protease|Cardiovascular disease",
+        "40316193|Protease|Heart failure",
+        "40316193|Protease|Stroke",
+        "40317329|Vitamin K1|Coronary heart disease",
+        "40370536|Collagen|Venous thromboembolism"
+      ]
+    },
+    {
+      "unit_key": "e068d1fa758591424a081c9ef1a0b330ceb844145f8bfff76a14b96337ebc287",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'SIR'",
+      "last_deferred_at": "2026-09-14T02:18:23.822747-04:00",
+      "context_ids": [
+        "18715276|Alcohol|Stroke",
+        "18716157|Alcohol|Cardiovascular disease",
+        "18716157|Grape|Cardiovascular disease",
+        "19057184|Folic acid|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e06907c1b929b95ce81778708d7f623f510b9a2be4541e70f76741cc57cd386f",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-14T02:39:52.769795-04:00",
+      "context_ids": [
+        "33675340|Eicosapentaenoic acid|Coronary heart disease",
+        "33677556|Taurine|Heart failure",
+        "33677556|Taurine|Heart failure with reduced ejection fraction",
+        "33728151|Coenzyme Q10|Myocardial infarction",
+        "33729307|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e0ba85baf5b46d481536e308ce0889a09b6d3bdac8304709007a7afde1ae2c3c",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Model omitted contexts: ['34066075|Plant sterols and stanols|Cardiovascular disease']",
+      "last_deferred_at": "2026-09-10T11:56:46.000636-04:00",
+      "context_ids": [
+        "34066314|Linoleic acid|Coronary heart disease",
+        "34066314|Oleic acid|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "e28e3ca4fda2f2a94797ad48c181b1415f4ed17d9520a3437ebba9b45db88605",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'PR'",
+      "last_deferred_at": "2026-09-14T02:28:54.293596-04:00",
+      "context_ids": [
+        "27275930|Arachidonic acid|Venous thromboembolism",
+        "27403186|Omega-3 fatty acids|Cardiovascular disease",
+        "27403186|Omega-3 fatty acids|Coronary heart disease",
+        "27405619|Calcium|Coronary heart disease",
+        "27405619|Calcium|Myocardial infarction",
+        "27405619|Calcium|Stroke",
+        "27406157|Selenium|Atrial fibrillation",
+        "27406491|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e5c6a13e1ce0b5ffc4e68c5cf01e3577df7ac9b96d56908c398111b69c97d7d7",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 3564091|Alcohol|Ischemic stroke",
+      "last_deferred_at": "2026-09-10T13:12:16.004710-04:00",
+      "context_ids": [
+        "3564091|Alcohol|Ischemic stroke"
+      ]
+    },
+    {
+      "unit_key": "e666ed616f75bbdd19a43223e39412480722a72da546b6cd1ac6320dfe7ddf26",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30646282|Mediterranean diet|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T09:25:34.128444-04:00",
+      "context_ids": [
+        "30646282|Mediterranean diet|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "e93fb9d9c07cd9f99a0437dbe1ffe0a38b02782deace9567f72ca7dabfcc5c6b",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Included context 30916121|Omega-3 fatty acids|Atrial fibrillation has exclusion code 'null'",
+      "last_deferred_at": "2026-09-10T09:37:17.457620-04:00",
+      "context_ids": [
+        "30915444|Beta-carotene|Cardiovascular disease",
+        "30915444|Lutein|Cardiovascular disease",
+        "30915444|Vitamin E|Cardiovascular disease",
+        "30915444|Zeaxanthin|Cardiovascular disease",
+        "30916121|Omega-3 fatty acids|Atrial fibrillation",
+        "30918578|Antioxidants|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "ecd7b1256e23bcddfa5168dd89a5fcbc5d2b9e6c27c4f0a195d26049ab634b5c",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 38314266|Folic acid|Stroke",
+      "last_deferred_at": "2026-09-10T15:21:47.292771-04:00",
+      "context_ids": [
+        "38314266|Folic acid|Stroke"
+      ]
+    },
+    {
+      "unit_key": "ee45ab86860bf0607cc3254d9ea8d8a9a95d1ce8f8164abbf0afa65a2597f0c4",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 28210468|Vitamin D|Atrial fibrillation",
+      "last_deferred_at": "2026-09-14T02:30:17.026527-04:00",
+      "context_ids": [
+        "28210468|Vitamin D|Atrial fibrillation",
+        "28286773|Vitamin D|Cardiovascular disease",
+        "28286906|Probiotics|Coronary heart disease",
+        "28288974|Folic acid|Stroke",
+        "28288977|Mediterranean diet|Cardiovascular disease",
+        "28288977|Mediterranean diet|Myocardial infarction",
+        "28288977|Mediterranean diet|Stroke"
+      ]
+    },
+    {
+      "unit_key": "ef11c58c48c3b349130b466350a63cf698da11cbf8c7df3688c03339771e8190",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Model omitted contexts: ['26167029|Iron|Venous thromboembolism']",
+      "last_deferred_at": "2026-09-10T06:20:09.606514-04:00",
+      "context_ids": [
+        "26160366|Alcohol|Cardiovascular disease",
+        "26160366|Alcohol|Heart failure"
+      ]
+    },
+    {
+      "unit_key": "f85f4344a1ef8b6f317d53b692f05cc026ae5f3adc762f58624559c426424d92",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: Unsupported effect_type for pooling: 'risk difference'",
+      "last_deferred_at": "2026-09-14T02:49:07.775287-04:00",
+      "context_ids": [
+        "38628905|Glutamine|Stroke",
+        "39211209|Protease|Cardiovascular disease",
+        "39211209|Western pattern diet|Cardiovascular disease",
+        "39211638|Alcohol|Stroke",
+        "39215972|Potassium|Atrial fibrillation",
+        "39216230|Collagen|Hemorrhagic stroke",
+        "39216230|Collagen|Stroke",
+        "3921727|Alcohol|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "f87f178066bf8d2a619b47c9c07fe3f534d468fb089a3ada91d34c559b70a4d8",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 30378449|Potassium|Atrial fibrillation",
+      "last_deferred_at": "2026-09-10T09:15:09.519459-04:00",
+      "context_ids": [
+        "30378449|Potassium|Atrial fibrillation"
+      ]
+    },
+    {
+      "unit_key": "faefb03b131cbdfff3db2b001f53d1db80889d5a888dbc5c907cfabfae2d8236",
+      "problem_type": "strict_validation",
+      "last_error": "claude_gemini second response failed strict validation: effect_size cannot exceed ci_upper",
+      "last_deferred_at": "2026-09-10T11:42:11.881601-04:00",
+      "context_ids": [
+        "33728151|Coenzyme Q10|Myocardial infarction",
+        "33729307|Alcohol|Cardiovascular disease"
+      ]
+    },
+    {
+      "unit_key": "fd270479741ca600ac2d4250c18ebabc7cbf31b045fc86cbae04e45b8bdeff0d",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 10517425|Legumes|Ischemic stroke",
+      "last_deferred_at": "2026-09-09T07:24:04.261983-04:00",
+      "context_ids": [
+        "10516985|Vitamin E|Cardiovascular disease",
+        "10516985|Vitamin E|Coronary heart disease",
+        "10517124|Folic acid|Venous thromboembolism"
+      ]
+    }
+  ]
+}

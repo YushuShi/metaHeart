@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T23:44:57.948995-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "15955467|Luteolin|Myocardial infarction",
+    "15955467|Luteolin|Stroke",
+    "15955467|Vitamin D|Myocardial infarction",
+    "15955467|Vitamin D|Stroke",
+    "15956291|Dairy|Coronary heart disease",
+    "15956807|Alcohol|Ischemic stroke",
+    "15956807|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15955467|Luteolin|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "15955467|Luteolin|Myocardial infarction",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Luteolin",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based follow-up study with nested case-control prediction analyses reporting that high dietary luteolin intake was associated with lowered risk of incident acute myocardial infarction (p = 0.0096).",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0096,
+        "ci_confidence_level": null,
+        "total_n": 755,
+        "cases": 130,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based prospective health survey with nested case-control prediction analyses",
+        "timing": "followed up for up to 10 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "elderly subjects aged 65-99 years",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years. The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract; total_n derived from reported group counts 361 + 394 = 755"
+          },
+          "cases": {
+            "excerpt": "Prediction analyses were based on 130 cases accumulated in the AMI group, 70 subjects in the stroke group, and corresponding control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "high dietary intakes of two flavonoids, luteolin (p = 0.0096) and kaempferol (p = 0.002) were associated with lowered risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "subjects aged 65-99 years were followed up for up to 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on individual food consumption was elicited by means of dietary history interviews.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "0.0096",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15955467|Luteolin|Stroke",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Luteolin",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract links luteolin only to acute myocardial infarction and reports no luteolin-specific result for incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15955467|Vitamin D|Myocardial infarction",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Vitamin D",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Vitamin D intake and serum 1,25-dihydroxy-vitamin D are reported as predictors of stroke only, with no separable estimate for myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15955467|Vitamin D|Stroke",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Reports that low dietary vitamin D intake significantly predicted incident stroke (p = 0.011) in an elderly population-based follow-up study.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.011,
+        "ci_confidence_level": null,
+        "total_n": 755,
+        "cases": 70,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based prospective health survey with nested case-control prediction analyses",
+        "timing": "followed up for up to 10 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "elderly subjects aged 65-99 years",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years. The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract; total_n derived from reported group counts 361 + 394 = 755"
+          },
+          "cases": {
+            "excerpt": "Prediction analyses were based on 130 cases accumulated in the AMI group, 70 subjects in the stroke group, and corresponding control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Low intake of vitamin D (p = 0.011) and low serum levels of 1,25-dihydroxy-vitamin D (p = 0.0053) were significantly predictive of stroke when adjusted for age, gender, smoking and functional capacity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "Low intake of vitamin D (p = 0.011) and low serum levels of 1,25-dihydroxy-vitamin D (p = 0.0053) were significantly predictive of stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "subjects aged 65-99 years were followed up for up to 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on individual food consumption was elicited by means of dietary history interviews.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "0.011",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15956291|Dairy|Coronary heart disease",
+      "pmid": "15956291",
+      "pmcid": "",
+      "published_date": "2005-07-01",
+      "title": "Invited review: Bovine milk fat globule membrane as a potential nutraceutical.",
+      "authors": [
+        "Spitsberg VL"
+      ],
+      "journal": "Journal of dairy science",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15956291/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Invited narrative review of bovine milk fat globule membrane components with no original human incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15956807|Alcohol|Ischemic stroke",
+      "pmid": "15956807",
+      "pmcid": "",
+      "published_date": "2005",
+      "title": "Is the effect of alcohol on risk of stroke confined to highly stressed persons?",
+      "authors": [
+        "Nielsen NR",
+        "Truelsen T",
+        "Barefoot JC",
+        "Johnsen SP",
+        "Overvad K",
+        "Boysen G",
+        "Schnohr P",
+        "Grønbaek M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Ischaemic stroke is mentioned only qualitatively as an effect-modification subtype, with no separable quantitative incidence estimate for alcohol.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15956807|Alcohol|Stroke",
+      "pmid": "15956807",
+      "pmcid": "",
+      "published_date": "2005",
+      "title": "Is the effect of alcohol on risk of stroke confined to highly stressed persons?",
+      "authors": [
+        "Nielsen NR",
+        "Truelsen T",
+        "Barefoot JC",
+        "Johnsen SP",
+        "Overvad K",
+        "Boysen G",
+        "Schnohr P",
+        "Grønbaek M"
+      ],
+      "journal": "Neuroepidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Copenhagen City Heart Study cohort reporting adjusted relative risk of first-ever stroke for weekly alcohol consumption versus none.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.57,
+        "effect_type": "RR",
+        "ci_lower": 0.31,
+        "ci_upper": 1.07,
+        "p_value": 0.07529716075337782,
+        "ci_confidence_level": 95,
+        "total_n": 12096,
+        "cases": 880,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "baseline 1981-1983 with follow-up until 31 December 1997",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "participants of the second examination of the Copenhagen City Heart Study",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The 5,373 men and 6,723 women participating in the second examination of the Copenhagen City Heart Study in 1981-1983 were asked at baseline about their self-reported level of stress and their weekly alcohol consumption. The participants were followed-up until 31st of December 1997 during which 880 first ever stroke events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract; total_n derived from reported group counts 5373 + 6723 = 12096"
+          },
+          "cases": {
+            "excerpt": "The participants were followed-up until 31st of December 1997 during which 880 first ever stroke events occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "At a high stress level, weekly total consumption of 1-14 units of alcohol compared with no consumption seemed associated with a lower risk of stroke (adjusted RR: 0.57, 95% CI: 0.31-1.07).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "At a high stress level, weekly total consumption of 1-14 units of alcohol compared with no consumption seemed associated with a lower risk of stroke (adjusted RR: 0.57, 95% CI: 0.31-1.07).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "weekly total consumption of 1-14 units of alcohol compared with no consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "whether the association between alcohol and stroke depends on level of self-reported stress in a large prospective cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "The participants were followed-up until 31st of December 1997",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "Copenhagen City Heart Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The 5,373 men and 6,723 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "were asked at baseline about their self-reported level of stress and their weekly alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15956807/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.31603683530630794,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

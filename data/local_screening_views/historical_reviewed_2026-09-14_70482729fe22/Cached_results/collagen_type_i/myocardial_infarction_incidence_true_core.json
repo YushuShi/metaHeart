@@ -1,0 +1,976 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.23,
+    "ci_low": 1.05,
+    "ci_upp": 1.44,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Statistically significant (increased risk/odds)",
+    "i2": 23.72,
+    "tau2": 0.0,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.15,
+    "baseline_risk_percent": 15.0,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an overall effect size of 1.23 (95% CI: 1.05–1.44), suggesting that collagen type i is associated with a higher risk of myocardial infarction. These findings were supported by low between-study heterogeneity (I² = 23.72%), indicating consistent findings across the included studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Bertelsen DM et al. (2018) [PMID: 29599489]</th>\n      <td>0.1547</td>\n      <td>0.0716</td>\n      <td>0.0144</td>\n      <td>0.2950</td>\n      <td>309.0</td>\n      <td>5450.0</td>\n    </tr>\n    <tr>\n      <th>Yeap BB et al. (2015) [PMID: 26308289]</th>\n      <td>0.3331</td>\n      <td>0.1385</td>\n      <td>0.0618</td>\n      <td>0.6045</td>\n      <td>293.0</td>\n      <td>3384.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/collagen_type_i/forest_myocardial_infarction_incidence_primary.png?t=9495",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/collagen_type_i/funnel_myocardial_infarction_incidence_primary.png?t=6505",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:7241caf4b7890ee331b2a0c3",
+      "Direct Exposure": "Collagen type I",
+      "Displayed Exposure": "Collagen type I",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Myocardial infarction",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.15,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Barasch E et al. (2011) [PMID: 21900186]",
+      "PMID": "21900186",
+      "PMCID": "PMC3263368",
+      "Effect Size": 2.3,
+      "Lower CI": 1.4,
+      "Upper CI": 3.2,
+      "P Value": 7.832381582911961e-05,
+      "Population": "community-dwelling adults aged 65 years or older",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "The relationship between serum markers of collagen turnover and cardiovascular outcome in the elderly: the Cardiovascular Health Study.",
+      "Authors": "Barasch E, Gottdiener JS, Aurigemma G, Kitzman DW, Han J, Kop WJ, Tracy RP",
+      "Journal": "Circulation. Heart failure",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21900186/",
+      "Effect Type": "HR",
+      "SE": 0.210891266294994,
+      "Sample Size": 880,
+      "Cases": 151,
+      "Estimated Cases": null,
+      "Design": "prospective observational cohort with a biomarker subcohort",
+      "Timing": "mean follow-up 12 ± 4 years (range 3–17 years)",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "highest versus lowest exposure tertile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "CITP was measured using the CITP RIA from Orion Diagnostica on serum samples.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 12 ± 4 yrs (range 3-17 yrs), of the 880 participants, 151 had myocardial infarction, 128 new (incident) HF, 132 strokes and 31 had transient ischemic attacks.",
+          "location": "Results, Cardiovascular Morbidity, Incident HF, and Hospitalization for HF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+        },
+        "comparison": {
+          "excerpt": "The hazard ratios (95% confidence intervals) for the highest tertile vs the lowest tertile were reported.",
+          "location": "Methods, Statistical Analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+        },
+        "confidence_interval": {
+          "excerpt": "In the participants with HFPEF, CITP was associated with hospitalization for HF in both demographic and demographic and risk factors adjusted models (HR = 2.0, 95% CI: 1.2, 3.2, and HR = 2.3, 95%CI, 1.2, 4.0, respectively).",
+          "location": "Methods, Statistical Analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Methods, The Cardiovascular Health Study",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+        },
+        "design": {
+          "excerpt": "Relationships between these serum markers and outcome at follow-up of 12±4 years (range, 3-17 years) was determined",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21900186/"
+        },
+        "effect_size": {
+          "excerpt": "In the healthy control group, no associations were found between fibrosis markers and incident HF or myocardial infarction. In the control group, CITP was associated with incident HF in unadjusted, adjusted for demographics and adjusted for demographics and risk factors models (HR=2.9, 95% CI: 1.7, 4.8, HR = 2.3, 95% CI: 1.2, 4.0, and HR = 2.3, 95% CI: 1.2, 3.6) and PIIINP was associated in unadjusted models with incident HF (HR = 2.3, 95% CI: 1.2, 3.6).",
+          "location": "Table 4, The Association of Fibrosis Biomarkers with Cardiovascular Morbidity, All-cause and Cardiovascular Mortality for the Entire Cohort; fully adjusted CITP column",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "CITP was measured using the CITP RIA from Orion Diagnostica on serum samples.",
+          "location": "Methods, Determination of plasma PCPIIINP, PIP, CITP",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In 880 participants in the Cardiovascular Health Study (mean age, 77±6 years; 48% women), serum levels of carboxyl-terminal peptide of procollagen type I (PIP), carboxyl-terminal telopeptide of collagen type I (CITP), and amino-terminal peptide of procollagen type III (PIIINP) were measured in 4 groups: HF with reduced ejection fraction (HFREF; n=146, EF <55%); HF with preserved EF (HFPEF; n=175, EF ≥55%), control subjects with CV risk factors but not HF (CVD; n=280), and healthy control subjects free of CV disease (n=279).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21900186/"
+        },
+        "timing": {
+          "excerpt": "at follow-up of 12±4 years (range, 3-17 years)",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21900186/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/",
+      "extraction_supporting_text": {
+        "sample_size": "In 880 participants in the Cardiovascular Health Study (mean age, 77±6 years; 48% women), serum levels of carboxyl-terminal peptide of procollagen type I (PIP), carboxyl-terminal telopeptide of collagen type I (CITP), and amino-terminal peptide of procollagen type III (PIIINP) were measured in 4 groups: HF with reduced ejection fraction (HFREF; n=146, EF <55%); HF with preserved EF (HFPEF; n=175, EF ≥55%), control subjects with CV risk factors but not HF (CVD; n=280), and healthy control subjects free of CV disease (n=279).",
+        "cases": "During a mean follow-up of 12 ± 4 yrs (range 3-17 yrs), of the 880 participants, 151 had myocardial infarction, 128 new (incident) HF, 132 strokes and 31 had transient ischemic attacks.",
+        "effect_size": "In the healthy control group, no associations were found between fibrosis markers and incident HF or myocardial infarction. In the control group, CITP was associated with incident HF in unadjusted, adjusted for demographics and adjusted for demographics and risk factors models (HR=2.9, 95% CI: 1.7, 4.8, HR = 2.3, 95% CI: 1.2, 4.0, and HR = 2.3, 95% CI: 1.2, 3.6) and PIIINP was associated in unadjusted models with incident HF (HR = 2.3, 95% CI: 1.2, 3.6).",
+        "effect_direction": "The hazard ratios (95% confidence intervals) for the highest tertile vs the lowest tertile were reported.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "In the participants with HFPEF, CITP was associated with hospitalization for HF in both demographic and demographic and risk factors adjusted models (HR = 2.0, 95% CI: 1.2, 3.2, and HR = 2.3, 95%CI, 1.2, 4.0, respectively).",
+        "outcome_definition": "Incident Myocardial infarction",
+        "exposure_definition": "The hazard ratios (95% confidence intervals) for the highest tertile vs the lowest tertile were reported.",
+        "design": "Relationships between these serum markers and outcome at follow-up of 12±4 years (range, 3-17 years) was determined",
+        "timing": "at follow-up of 12±4 years (range, 3-17 years)",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "21900186|Collagen type I|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 151,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.4,
+        "ci_scale": null,
+        "ci_upper": 3.2,
+        "comparison_type": "highest versus lowest exposure tertile",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective observational cohort with a biomarker subcohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": null,
+        "effect_size": 2.3,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 12 ± 4 yrs (range 3-17 yrs), of the 880 participants, 151 had myocardial infarction, 128 new (incident) HF, 132 strokes and 31 had transient ischemic attacks.",
+            "location": "Results, Cardiovascular Morbidity, Incident HF, and Hospitalization for HF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+          },
+          "comparison": {
+            "excerpt": "The hazard ratios (95% confidence intervals) for the highest tertile vs the lowest tertile were reported.",
+            "location": "Methods, Statistical Analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+          },
+          "confidence_interval": {
+            "excerpt": "In the participants with HFPEF, CITP was associated with hospitalization for HF in both demographic and demographic and risk factors adjusted models (HR = 2.0, 95% CI: 1.2, 3.2, and HR = 2.3, 95%CI, 1.2, 4.0, respectively).",
+            "location": "Methods, Statistical Analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Methods, The Cardiovascular Health Study",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+          },
+          "design": {
+            "excerpt": "Relationships between these serum markers and outcome at follow-up of 12±4 years (range, 3-17 years) was determined",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21900186/"
+          },
+          "effect_size": {
+            "excerpt": "In the healthy control group, no associations were found between fibrosis markers and incident HF or myocardial infarction. In the control group, CITP was associated with incident HF in unadjusted, adjusted for demographics and adjusted for demographics and risk factors models (HR=2.9, 95% CI: 1.7, 4.8, HR = 2.3, 95% CI: 1.2, 4.0, and HR = 2.3, 95% CI: 1.2, 3.6) and PIIINP was associated in unadjusted models with incident HF (HR = 2.3, 95% CI: 1.2, 3.6).",
+            "location": "Table 4, The Association of Fibrosis Biomarkers with Cardiovascular Morbidity, All-cause and Cardiovascular Mortality for the Entire Cohort; fully adjusted CITP column",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "CITP was measured using the CITP RIA from Orion Diagnostica on serum samples.",
+            "location": "Methods, Determination of plasma PCPIIINP, PIP, CITP",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3263368/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In 880 participants in the Cardiovascular Health Study (mean age, 77±6 years; 48% women), serum levels of carboxyl-terminal peptide of procollagen type I (PIP), carboxyl-terminal telopeptide of collagen type I (CITP), and amino-terminal peptide of procollagen type III (PIIINP) were measured in 4 groups: HF with reduced ejection fraction (HFREF; n=146, EF <55%); HF with preserved EF (HFPEF; n=175, EF ≥55%), control subjects with CV risk factors but not HF (CVD; n=280), and healthy control subjects free of CV disease (n=279).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21900186/"
+          },
+          "timing": {
+            "excerpt": "at follow-up of 12±4 years (range, 3-17 years)",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21900186/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 7.832381582911961e-05,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "community-dwelling adults aged 65 years or older",
+        "reported_effect_type": "HR",
+        "timing": "mean follow-up 12 ± 4 years (range 3–17 years)",
+        "total_n": 880,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "21900186|Collagen type I|Myocardial infarction",
+        "corrected_status": "ELIGIBLE_NOT_POOLABLE",
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "279 healthy controls without HF, coronary heart disease, hypertension, diabetes mellitus, peripheral arterial disease, stroke, TIA or use of cardioactive and/or anticoagulant agents.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "In the healthy control group, no associations were found between fibrosis markers and incident HF or myocardial infarction.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "Hazard ratios between the lowest and highest tertiles of the fibrosis markers for outcome events in the combined cohort are presented in Table 4 .",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "our population differs in evaluating older subjects, not selected by echocardiographic criteria and who were stratified based on CV health status including subgroups that were CV healthy, had prevalent CVD without HF, as well as prevalent HFREF, and prevalent HFPEF.",
+            "source_field": "full_text"
+          }
+        ],
+        "explanation": "Incident myocardial infarction was evaluated in an eligible initially cardiovascular-healthy subgroup, but its findings are reported only qualitatively in the supplied text. The combined-cohort results include participants with prevalent cardiovascular disease and cannot substitute for healthy-subgroup estimates. Retain the chatgpt record for display only; neither disputed HR is verified for the eligible subgroup, and the retained numbers must not be pooled.",
+        "source_sufficient": true,
+        "verdict": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "98ccf15a915febd13d133c1445102e25c81c45bf3f202e53d4e185797ce75435",
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "kind": "astra",
+        "original_status": "INCLUDE_META",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "4db371297a45f8bd67b381772dbba0be3f47a400d40568908b4dce99a22b853f",
+        "selected_source_sha256": "11c4da427153133006f0d5e440e5688fa8c1edb4562121dfa1f89a93a77b9d0a",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "dbee6faf0512f8bf8cab79f7afe72c4a03752c712d276096519963028a735fd3",
+        "stage": "full_text",
+        "status_corrected": true
+      },
+      "Screening Record ID": "21900186|Collagen type I|Myocardial infarction#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Collagen type I",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "9d02750afc60c857315a871dafa3ac2dfa32dbdd375fae34375415ad98623e56"
+    },
+    {
+      "Effect ID": "combined:b72da0acf98e785c1176fcfe",
+      "Direct Exposure": "Collagen type I",
+      "Displayed Exposure": "Collagen type I",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Myocardial infarction",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.1624,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Yeap BB et al. (2015) [PMID: 26308289]",
+      "PMID": "26308289",
+      "PMCID": "",
+      "Effect Size": 1.45,
+      "Lower CI": 1.06,
+      "Upper CI": 1.97,
+      "P Value": 0.018768896112449637,
+      "Population": "Community-dwelling men aged 70-89 years",
+      "Location": "Perth, Western Australia",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Proportion of Undercarboxylated Osteocalcin and Serum P1NP Predict Incidence of Myocardial Infarction in Older Men.",
+      "Authors": "Yeap BB, Alfonso H, Chubb SA, Byrnes E, Beilby JP, Ebeling PR, Allan CA, Schultz C, Hankey GJ, Golledge J, Flicker L, Norman PE",
+      "Journal": "The Journal of clinical endocrinology and metabolism",
+      "Year": "2015",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26308289/",
+      "Effect Type": "HR",
+      "SE": 0.1581061283560683,
+      "Sample Size": 3384,
+      "Cases": 293,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "7.0 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "P1NP ≥28.2 μg/L versus <28.2 μg/L",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Serum total osteocalcin (TOC), N-terminal propeptide of type I collagen (P1NP), and collagen type I C-terminal cross-linked telopeptide (CTX) were measured by immunoassay",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "There were 3384 men followed for 7.0 years, during which 293 experienced an MI, 251 stroke, and 2840 neither.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "comparison": {
+          "excerpt": "Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "confidence_interval": {
+          "excerpt": "Higher P1NP was associated with higher incidence of MI (Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L, hazard ratio 1.45, 95% confidence interval = 1.06-1.97), but not of stroke (0.94, 0.70-1.26).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "There were 3384 men followed for 7.0 years",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "effect_size": {
+          "excerpt": "Higher P1NP was associated with higher incidence of MI (Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L, hazard ratio 1.45, 95% confidence interval = 1.06-1.97), but not of stroke (0.94, 0.70-1.26). CTX was not associated with incident MI or stroke.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Serum total osteocalcin (TOC), N-terminal propeptide of type I collagen (P1NP), and collagen type I C-terminal cross-linked telopeptide (CTX) were measured by immunoassay",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "gender": {
+          "excerpt": "Community-dwelling men aged 70-89 years",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "location": {
+          "excerpt": "Community-dwelling men aged 70-89 years resident in Perth, Western Australia.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "There were 3384 men followed for 7.0 years, during which 293 experienced an MI, 251 stroke, and 2840 neither.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        },
+        "timing": {
+          "excerpt": "followed for 7.0 years",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/26308289/",
+      "extraction_supporting_text": {
+        "sample_size": "There were 3384 men followed for 7.0 years, during which 293 experienced an MI, 251 stroke, and 2840 neither.",
+        "cases": "There were 3384 men followed for 7.0 years, during which 293 experienced an MI, 251 stroke, and 2840 neither.",
+        "effect_size": "Higher P1NP was associated with higher incidence of MI (Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L, hazard ratio 1.45, 95% confidence interval = 1.06-1.97), but not of stroke (0.94, 0.70-1.26). CTX was not associated with incident MI or stroke.",
+        "effect_direction": "Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Higher P1NP was associated with higher incidence of MI (Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L, hazard ratio 1.45, 95% confidence interval = 1.06-1.97), but not of stroke (0.94, 0.70-1.26).",
+        "outcome_definition": "Incident Myocardial infarction",
+        "exposure_definition": "Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L",
+        "design": "There were 3384 men followed for 7.0 years",
+        "timing": "followed for 7.0 years",
+        "continent": "",
+        "gender": "Community-dwelling men aged 70-89 years",
+        "ethnicity": "",
+        "location": "Community-dwelling men aged 70-89 years resident in Perth, Western Australia."
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "26308289|Collagen type I|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 293,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.06,
+        "ci_scale": "ratio",
+        "ci_upper": 1.97,
+        "comparison_type": "P1NP ≥28.2 μg/L versus <28.2 μg/L",
+        "continent": null,
+        "country": "Australia",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.45,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "There were 3384 men followed for 7.0 years, during which 293 experienced an MI, 251 stroke, and 2840 neither.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "comparison": {
+            "excerpt": "Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "confidence_interval": {
+            "excerpt": "Higher P1NP was associated with higher incidence of MI (Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L, hazard ratio 1.45, 95% confidence interval = 1.06-1.97), but not of stroke (0.94, 0.70-1.26).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "There were 3384 men followed for 7.0 years",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "effect_size": {
+            "excerpt": "Higher P1NP was associated with higher incidence of MI (Q2-4, ≥ 28.2 μg/L versus Q1, <28.2 μg/L, hazard ratio 1.45, 95% confidence interval = 1.06-1.97), but not of stroke (0.94, 0.70-1.26). CTX was not associated with incident MI or stroke.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Serum total osteocalcin (TOC), N-terminal propeptide of type I collagen (P1NP), and collagen type I C-terminal cross-linked telopeptide (CTX) were measured by immunoassay",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "gender": {
+            "excerpt": "Community-dwelling men aged 70-89 years",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "location": {
+            "excerpt": "Community-dwelling men aged 70-89 years resident in Perth, Western Australia.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "There were 3384 men followed for 7.0 years, during which 293 experienced an MI, 251 stroke, and 2840 neither.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          },
+          "timing": {
+            "excerpt": "followed for 7.0 years",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26308289/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "male",
+        "location": "Perth, Western Australia",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.018768896112449637,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Community-dwelling men aged 70-89 years",
+        "reported_effect_type": "HR",
+        "standard_error": 0.15810612835606827,
+        "timing": "7.0 years",
+        "total_n": 3384,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "0c65a1de0420e618ca500127f57da8417df617cf22f7303deee4bfa8b94d4d0c",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "3247b04ab0030adc1ec4f8a4cea1ef5d9f6e311e149cf18339fc943d532ce4dc"
+      },
+      "Screening Record ID": "26308289|Collagen type I|Myocardial infarction#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Collagen type I",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "750db1f34d22f8ec534e82a5636f59ce4440f0d4397ec1851318ddfc4db70416",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:dc99aaee4ce168e4953ab61d",
+      "Direct Exposure": "Collagen type I",
+      "Displayed Exposure": "Collagen type I",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Myocardial infarction",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.116,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Bertelsen DM et al. (2018) [PMID: 29599489]",
+      "PMID": "29599489",
+      "PMCID": "PMC5876321",
+      "Effect Size": 1.18,
+      "Lower CI": 1.02,
+      "Upper CI": 1.38,
+      "P Value": 0.03,
+      "Population": "Postmenopausal women from the PERF cohort without baseline myocardial infarction and with complete data",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Matrix Metalloproteinase Mediated Type I Collagen Degradation is an Independent Predictor of Increased Risk of Acute Myocardial Infarction in Postmenopausal Women.",
+      "Authors": "Bertelsen DM, Neergaard JS, Bager CL, Nielsen SH, Secher NH, Svendsen JH, Bihlet AR, Andersen JR, Karsdal MA, Christiansen C, Nielsen HB",
+      "Journal": "Scientific reports",
+      "Year": "2018",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/29599489/",
+      "Effect Type": "HR",
+      "SE": 0.0771138843002439,
+      "Sample Size": 5450,
+      "Cases": 309,
+      "Estimated Cases": null,
+      "Design": "Prospective observational cohort",
+      "Timing": "Baseline serum-C1M with median 14-year follow-up",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "In 121 participants there were missing data (such as blood pressure, BMI, serum-cholesterol, diabetes) and the statistical analyses on a full data set involved 5,450 women with AMI occurring in 309 (5.7%) participants. In comparison, 18 (5.4%) events of AMI occurred in women who were excluded (n = 332) with no statistical difference between the two groups (p = 0.85).",
+          "location": "Results, Study Population paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Results, C1M and AMI paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "confidence_interval": {
+          "excerpt": "Variable Hazard ratio 95% confidence interval P-value C1M-Q Q1 Q2 Q3 Q4 C1M-cutoff Ref. 1.06 1.0 1.35 1.33 [0.76; 1.48] [0.71; 1.40] [0.98; 1.87] [1.04; 1.70] 0.75 0.98 0.068 0.025* Log 2- C1M 1.18 [1.02; 1.38] 0.03*",
+          "location": "Table 2, Multivariate Cox proportional-hazard analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Discussion, first paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Materials and Methods, Study population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "effect_size": {
+          "excerpt": "Variable Hazard ratio 95% confidence interval P-value C1M-Q Q1 Q2 Q3 Q4 C1M-cutoff Ref. 1.06 1.0 1.35 1.33 [0.76; 1.48] [0.71; 1.40] [0.98; 1.87] [1.04; 1.70] 0.75 0.98 0.068 0.025* Log 2- C1M 1.18 [1.02; 1.38] 0.03*",
+          "location": "Results, C1M and AMI paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Materials and Methods, Matrix Metalloproteinase Mediated Type I Collagen Degradation",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "gender": {
+          "excerpt": "The Prospective Epidemiological Risk Factor (PERF) Study including postmenopausal women.",
+          "location": "Abstract, sentence 3",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29599489/"
+        },
+        "location": null,
+        "p_value": {
+          "excerpt": "The log 2 -tranformed C1M analysis found that with a doubled given C1M-level, the hazard ratio for AMI increases by 18% (p = 0.03).",
+          "location": "Results, C1M and AMI paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "sample_size": {
+          "excerpt": "In 121 participants there were missing data (such as blood pressure, BMI, serum-cholesterol, diabetes) and the statistical analyses on a full data set involved 5,450 women with AMI occurring in 309 (5.7%) participants.",
+          "location": "Results, Study Population paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        },
+        "timing": {
+          "excerpt": "",
+          "location": "Results, Study Population paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/",
+      "extraction_supporting_text": {
+        "sample_size": "In 121 participants there were missing data (such as blood pressure, BMI, serum-cholesterol, diabetes) and the statistical analyses on a full data set involved 5,450 women with AMI occurring in 309 (5.7%) participants.",
+        "cases": "In 121 participants there were missing data (such as blood pressure, BMI, serum-cholesterol, diabetes) and the statistical analyses on a full data set involved 5,450 women with AMI occurring in 309 (5.7%) participants. In comparison, 18 (5.4%) events of AMI occurred in women who were excluded (n = 332) with no statistical difference between the two groups (p = 0.85).",
+        "effect_size": "Variable Hazard ratio 95% confidence interval P-value C1M-Q Q1 Q2 Q3 Q4 C1M-cutoff Ref. 1.06 1.0 1.35 1.33 [0.76; 1.48] [0.71; 1.40] [0.98; 1.87] [1.04; 1.70] 0.75 0.98 0.068 0.025* Log 2- C1M 1.18 [1.02; 1.38] 0.03*",
+        "effect_direction": "",
+        "p_value": "The log 2 -tranformed C1M analysis found that with a doubled given C1M-level, the hazard ratio for AMI increases by 18% (p = 0.03).",
+        "confidence_interval": "Variable Hazard ratio 95% confidence interval P-value C1M-Q Q1 Q2 Q3 Q4 C1M-cutoff Ref. 1.06 1.0 1.35 1.33 [0.76; 1.48] [0.71; 1.40] [0.98; 1.87] [1.04; 1.70] 0.75 0.98 0.068 0.025* Log 2- C1M 1.18 [1.02; 1.38] 0.03*",
+        "outcome_definition": "Incident Myocardial infarction",
+        "exposure_definition": "Higher versus lower",
+        "design": "",
+        "timing": "",
+        "continent": "",
+        "gender": "The Prospective Epidemiological Risk Factor (PERF) Study including postmenopausal women.",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "29599489|Collagen type I|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 309,
+        "ci_confidence_level": 95,
+        "ci_imputed": true,
+        "ci_lower": 1.02,
+        "ci_scale": null,
+        "ci_source_p_value_role": "exact_two_sided_target_effect",
+        "ci_upper": 1.38,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Denmark",
+        "design": "Prospective observational cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.18,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "In 121 participants there were missing data (such as blood pressure, BMI, serum-cholesterol, diabetes) and the statistical analyses on a full data set involved 5,450 women with AMI occurring in 309 (5.7%) participants. In comparison, 18 (5.4%) events of AMI occurred in women who were excluded (n = 332) with no statistical difference between the two groups (p = 0.85).",
+            "location": "Results, Study Population paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Results, C1M and AMI paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "confidence_interval": {
+            "excerpt": "Variable Hazard ratio 95% confidence interval P-value C1M-Q Q1 Q2 Q3 Q4 C1M-cutoff Ref. 1.06 1.0 1.35 1.33 [0.76; 1.48] [0.71; 1.40] [0.98; 1.87] [1.04; 1.70] 0.75 0.98 0.068 0.025* Log 2- C1M 1.18 [1.02; 1.38] 0.03*",
+            "location": "Table 2, Multivariate Cox proportional-hazard analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Discussion, first paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Materials and Methods, Study population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "effect_size": {
+            "excerpt": "Variable Hazard ratio 95% confidence interval P-value C1M-Q Q1 Q2 Q3 Q4 C1M-cutoff Ref. 1.06 1.0 1.35 1.33 [0.76; 1.48] [0.71; 1.40] [0.98; 1.87] [1.04; 1.70] 0.75 0.98 0.068 0.025* Log 2- C1M 1.18 [1.02; 1.38] 0.03*",
+            "location": "Results, C1M and AMI paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Materials and Methods, Matrix Metalloproteinase Mediated Type I Collagen Degradation",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "gender": {
+            "excerpt": "The Prospective Epidemiological Risk Factor (PERF) Study including postmenopausal women.",
+            "location": "Abstract, sentence 3",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29599489/"
+          },
+          "location": null,
+          "p_value": {
+            "excerpt": "The log 2 -tranformed C1M analysis found that with a doubled given C1M-level, the hazard ratio for AMI increases by 18% (p = 0.03).",
+            "location": "Results, C1M and AMI paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "sample_size": {
+            "excerpt": "In 121 participants there were missing data (such as blood pressure, BMI, serum-cholesterol, diabetes) and the statistical analyses on a full data set involved 5,450 women with AMI occurring in 309 (5.7%) participants.",
+            "location": "Results, Study Population paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          },
+          "timing": {
+            "excerpt": "",
+            "location": "Results, Study Population paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876321/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.03,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.03",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women from the PERF cohort without baseline myocardial infarction and with complete data",
+        "reported_effect_type": "HR",
+        "standard_error": 0.07627075820768385,
+        "timing": "Baseline serum-C1M with median 14-year follow-up",
+        "total_n": 5450,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "05f92a767d4de1772ba6c6e0afc117c0a0a1ecfb3502d7f7a1b2884a48a27beb",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "238b8fe37812365e137e962832e4cff3a0f0dad823aa73cbfae871cb061621a6"
+      },
+      "Screening Record ID": "29599489|Collagen type I|Myocardial infarction#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Collagen type I",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "34af8d66cb717aded7be54f8016840582ccc57e2d07628a30374c9c315b590e1",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Collagen type I",
+  "cancer": "Myocardial infarction",
+  "disease": "Myocardial infarction",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "e605802dddff63ee3e0bcafb44cea4d0dfd0dd6ce846ac664d01c12ef53efd47",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

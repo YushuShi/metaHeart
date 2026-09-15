@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T13:30:40.439912-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "30084660|Alcohol|Venous thromboembolism",
+    "30085593|Vitamin E|Coronary heart disease",
+    "30087217|Vitamin D|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 30084660|Alcohol|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "30084660|Alcohol|Venous thromboembolism",
+      "pmid": "30084660",
+      "pmcid": "",
+      "published_date": "2019",
+      "title": "Decreased incidence of venous thromboembolism found in trauma patients with positive blood alcohol concentration on admission.",
+      "authors": [
+        "Grigorian A",
+        "Gambhir S",
+        "Al-Khouja L",
+        "Gabriel V",
+        "Schubl SD",
+        "Nastanski F",
+        "Lekawa M",
+        "Joe V",
+        "Nahmias J"
+      ],
+      "journal": "The American journal of drug and alcohol abuse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+      "exposure": "Alcohol",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective registry study reports incident VTE associated with admission blood alcohol concentration in trauma patients.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.88,
+        "effect_type": "OR",
+        "ci_lower": 0.86,
+        "ci_upper": 0.9,
+        "p_value": 0.001,
+        "ci_confidence_level": 95.0,
+        "total_n": 2725032,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective registry cohort",
+        "timing": "blood alcohol concentration measured on admission",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "trauma patients",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "From 2,725,032 patients (70.1% male, 29.9% female), 1,800,216 (66.1%) had a negative BAC while 924,816 (33.9%) had a positive BAC.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "A positive BAC was associated with lower rates of VTE (OR = 0.88, CI = 0.86-0.90, p < 0.001) and mortality (OR = 0.91, CI = 0.90-0.93, p < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "A positive BAC was associated with lower rates of VTE (OR = 0.88, CI = 0.86-0.90, p < 0.001) and mortality (OR = 0.91, CI = 0.90-0.93, p < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "p < 0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "trauma patients with a positive BAC were associated with a lower rate of VTE compared to those with negative BAC",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Conclusion"
+          },
+          "design": {
+            "excerpt": "We queried the largest United States trauma registry, National Trauma Data Bank (2007-2015)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "positive BAC on admission",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "the largest United States trauma registry",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "70.1% male, 29.9% female",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Results"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30084660/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_level_assumed": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "30085593|Vitamin E|Coronary heart disease",
+      "pmid": "30085593",
+      "pmcid": "",
+      "published_date": "2026-01-01",
+      "title": "Vitamin E Deficiency",
+      "authors": [
+        "Kemnic TR",
+        "Coleman M"
+      ],
+      "journal": "StatPearls",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30085593/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative overview of vitamin E deficiency does not report an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30087217|Vitamin D|Cardiovascular disease",
+      "pmid": "30087217",
+      "pmcid": "",
+      "published_date": "2018-07-01",
+      "title": "Vitamin D Receptor Gene Polymorphisms and Environment Influencing the Impact on Survival in Hemodialysis Patients.",
+      "authors": [
+        "Machado-Souza C",
+        "Braosi APR",
+        "Luczyszyn SM",
+        "Olandoski M",
+        "Riella MC",
+        "Trevilatto PC",
+        "Pecoits-Filho R"
+      ],
+      "journal": "Iranian journal of kidney diseases",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30087217/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENOTYPE-INTERACTION",
+      "reason": "The report centers on a genotype-stratified or gene-exposure interaction, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

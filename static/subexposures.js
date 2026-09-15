@@ -1,4 +1,7 @@
 (() => {
+    const dialog = document.getElementById('analysis-settings-dialog');
+    document.getElementById('open-analysis-settings')?.addEventListener('click', () => dialog.showModal());
+    document.getElementById('close-analysis-settings')?.addEventListener('click', () => dialog.close());
     const button = document.getElementById('include-subexposures-toggle');
     if (!button) return;
     let include = button.getAttribute('aria-pressed') !== 'false';
@@ -16,8 +19,9 @@
     button.addEventListener('click', () => {
         include = !include;
         button.setAttribute('aria-pressed', String(include));
-        button.querySelector('span').textContent = include ? 'Yes' : 'No';
-        document.cookie = `include_subexposures=${include ? 'yes' : 'no'}; Path=/; SameSite=Lax`;
+        const label = include ? 'Yes' : 'No';
+        button.querySelector('span').textContent = window.MetaHeartI18n?.t ? window.MetaHeartI18n.t(label) : label;
+        document.cookie = `include_subexposures=${include ? 'yes' : 'no'}; Path=/; Max-Age=31536000; SameSite=Lax`;
         const url = new URL(location.href);
         url.searchParams.set('include_subexposures', include ? 'yes' : 'no');
         if (location.pathname.startsWith('/summary')) {

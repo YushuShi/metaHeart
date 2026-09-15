@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "launched_at": "2026-09-11T02:04:38.896557+00:00",
+  "pid": 82637,
+  "command": [
+    "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/.venv/bin/python",
+    "-u",
+    "scripts/retry_r2_then_r3.py"
+  ],
+  "working_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart",
+  "log_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/r2_retry_then_r3_2026-09-10/recovery.log",
+  "recovery_status_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/r2_retry_then_r3_2026-09-10/recovery_status.json",
+  "source_campaign": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09",
+  "starting_r2": {
+    "chatgpt": {
+      "accepted": 68421,
+      "retry_contexts": 6761
+    },
+    "claude_gemini": {
+      "accepted": 69539,
+      "retry_contexts": 5643
+    }
+  },
+  "concurrency": {
+    "second_screen": 2,
+    "full_text": 2
+  },
+  "retry_policy": "one_retry_then_record_and_proceed",
+  "scheduled_stages": [
+    "r2_retry",
+    "validation_r2_retry",
+    "accepted_r2_projection_each_track",
+    "r3",
+    "validation_r3"
+  ],
+  "full_campaign_complete": false,
+  "publishes_results": false,
+  "tests": "208 offline tests passed"
+}

@@ -1,0 +1,1017 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T13:47:57.055307-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "30415629|Vitamin D|Cardiovascular disease",
+    "30415629|Vitamin D|Myocardial infarction",
+    "30415629|Vitamin D|Stroke",
+    "30415637|Omega-3 fatty acids|Cardiovascular disease",
+    "30415637|Omega-3 fatty acids|Myocardial infarction",
+    "30415637|Omega-3 fatty acids|Stroke",
+    "30415757|Mediterranean diet|Cardiovascular disease",
+    "30415757|Olive oil intake|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 30415637|Omega-3 fatty acids|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "30415629|Vitamin D|Cardiovascular disease",
+      "pmid": "30415629",
+      "pmcid": "PMC6425757",
+      "published_date": "2019-01-03",
+      "title": "Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease.",
+      "authors": [
+        "Manson JE",
+        "Cook NR",
+        "Lee IM",
+        "Christen W",
+        "Bassuk SS",
+        "Mora S",
+        "Gibson H",
+        "Gordon D",
+        "Copeland T",
+        "D'Agostino D",
+        "Friedenberg G",
+        "Ridge C",
+        "Bubes V",
+        "Giovannucci EL",
+        "Willett WC",
+        "Buring JE",
+        "VITAL Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident major cardiovascular events for vitamin D supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.97,
+        "effect_type": "HR",
+        "ci_lower": 0.85,
+        "ci_upper": 1.12,
+        "p_value": 0.69,
+        "ci_confidence_level": 95,
+        "total_n": 25871,
+        "cases": 805,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "median follow-up of 5.3 years",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "men 50 years or older and women 55 years or older",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 25,871 participants, including 5106 black participants, underwent randomization.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 5.3 years, cancer was diagnosed in 1617 participants (793 in the vitamin D group and 824 in the placebo group; hazard ratio, 0.96; 95% confidence interval [CI], 0.88 to 1.06; P=0.47). A major cardiovascular event occurred in 805 participants (396 in the vitamin D group and 409 in the placebo group; hazard ratio, 0.97; 95% CI, 0.85 to 1.12; P=0.69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "A major cardiovascular event occurred in 805 participants (396 in the vitamin D group and 409 in the placebo group; hazard ratio, 0.97; 95% CI, 0.85 to 1.12; P=0.69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "A major cardiovascular event occurred in 805 participants (396 in the vitamin D group and 409 in the placebo group; hazard ratio, 0.97; 95% CI, 0.85 to 1.12; P=0.69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "P=0.69",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "This article reports the results of the comparison of vitamin D with placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We conducted a nationwide, randomized, placebo-controlled trial, with a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "among men 50 years of age or older and women 55 years of age or older",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.69",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30415629|Vitamin D|Myocardial infarction",
+      "pmid": "30415629",
+      "pmcid": "PMC6425757",
+      "published_date": "2019-01-03",
+      "title": "Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease.",
+      "authors": [
+        "Manson JE",
+        "Cook NR",
+        "Lee IM",
+        "Christen W",
+        "Bassuk SS",
+        "Mora S",
+        "Gibson H",
+        "Gordon D",
+        "Copeland T",
+        "D'Agostino D",
+        "Friedenberg G",
+        "Ridge C",
+        "Bubes V",
+        "Giovannucci EL",
+        "Willett WC",
+        "Buring JE",
+        "VITAL Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+      "exposure": "Vitamin D",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident myocardial infarction for vitamin D supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.96,
+        "effect_type": "HR",
+        "ci_lower": 0.78,
+        "ci_upper": 1.19,
+        "p_value": 0.7048212635246692,
+        "ci_confidence_level": 95,
+        "total_n": 25871,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "median follow-up of 5.3 years",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "men 50 years or older and women 55 years or older",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 25,871 participants, including 5106 black participants, underwent randomization.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In the analyses of secondary end points, the hazard ratios were as follows: for death from cancer (341 deaths), 0.83 (95% CI, 0.67 to 1.02); for breast cancer, 1.02 (95% CI, 0.79 to 1.31); for prostate cancer, 0.88 (95% CI, 0.72 to 1.07); for colorectal cancer, 1.09 (95% CI, 0.73 to 1.62); for the expanded composite end point of major cardiovascular events plus coronary revascularization, 0.96 (95% CI, 0.86 to 1.08); for myocardial infarction, 0.96 (95% CI, 0.78 to 1.19); for stroke, 0.95 (95% CI, 0.76 to 1.20); and for death from cardiovascular causes, 1.11 (95% CI, 0.88 to 1.40). In the analysis of death from any cause (978 deaths), the hazard ratio was 0.99 (95% CI, 0.87 to 1.12).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In the analyses of secondary end points, the hazard ratios were as follows: for death from cancer (341 deaths), 0.83 (95% CI, 0.67 to 1.02); for breast cancer, 1.02 (95% CI, 0.79 to 1.31); for prostate cancer, 0.88 (95% CI, 0.72 to 1.07); for colorectal cancer, 1.09 (95% CI, 0.73 to 1.62); for the expanded composite end point of major cardiovascular events plus coronary revascularization, 0.96 (95% CI, 0.86 to 1.08); for myocardial infarction, 0.96 (95% CI, 0.78 to 1.19); for stroke, 0.95 (95% CI, 0.76 to 1.20); and for death from cardiovascular causes, 1.11 (95% CI, 0.88 to 1.40).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "This article reports the results of the comparison of vitamin D with placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We conducted a nationwide, randomized, placebo-controlled trial, with a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "among men 50 years of age or older and women 55 years of age or older",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1077608236054057,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30415629|Vitamin D|Stroke",
+      "pmid": "30415629",
+      "pmcid": "PMC6425757",
+      "published_date": "2019-01-03",
+      "title": "Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease.",
+      "authors": [
+        "Manson JE",
+        "Cook NR",
+        "Lee IM",
+        "Christen W",
+        "Bassuk SS",
+        "Mora S",
+        "Gibson H",
+        "Gordon D",
+        "Copeland T",
+        "D'Agostino D",
+        "Friedenberg G",
+        "Ridge C",
+        "Bubes V",
+        "Giovannucci EL",
+        "Willett WC",
+        "Buring JE",
+        "VITAL Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident stroke for vitamin D supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.95,
+        "effect_type": "HR",
+        "ci_lower": 0.76,
+        "ci_upper": 1.2,
+        "p_value": 0.6597907209548644,
+        "ci_confidence_level": 95,
+        "total_n": 25871,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "median follow-up of 5.3 years",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "men 50 years or older and women 55 years or older",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 25,871 participants, including 5106 black participants, underwent randomization.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In the analyses of secondary end points, the hazard ratios were as follows: for death from cancer (341 deaths), 0.83 (95% CI, 0.67 to 1.02); for breast cancer, 1.02 (95% CI, 0.79 to 1.31); for prostate cancer, 0.88 (95% CI, 0.72 to 1.07); for colorectal cancer, 1.09 (95% CI, 0.73 to 1.62); for the expanded composite end point of major cardiovascular events plus coronary revascularization, 0.96 (95% CI, 0.86 to 1.08); for myocardial infarction, 0.96 (95% CI, 0.78 to 1.19); for stroke, 0.95 (95% CI, 0.76 to 1.20); and for death from cardiovascular causes, 1.11 (95% CI, 0.88 to 1.40). In the analysis of death from any cause (978 deaths), the hazard ratio was 0.99 (95% CI, 0.87 to 1.12).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In the analyses of secondary end points, the hazard ratios were as follows: for death from cancer (341 deaths), 0.83 (95% CI, 0.67 to 1.02); for breast cancer, 1.02 (95% CI, 0.79 to 1.31); for prostate cancer, 0.88 (95% CI, 0.72 to 1.07); for colorectal cancer, 1.09 (95% CI, 0.73 to 1.62); for the expanded composite end point of major cardiovascular events plus coronary revascularization, 0.96 (95% CI, 0.86 to 1.08); for myocardial infarction, 0.96 (95% CI, 0.78 to 1.19); for stroke, 0.95 (95% CI, 0.76 to 1.20); and for death from cardiovascular causes, 1.11 (95% CI, 0.88 to 1.40).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "This article reports the results of the comparison of vitamin D with placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We conducted a nationwide, randomized, placebo-controlled trial, with a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "among men 50 years of age or older and women 55 years of age or older",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11652214175836062,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30415637|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "30415637",
+      "pmcid": "PMC6392053",
+      "published_date": "2019-01-03",
+      "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer.",
+      "authors": [
+        "Manson JE",
+        "Cook NR",
+        "Lee IM",
+        "Christen W",
+        "Bassuk SS",
+        "Mora S",
+        "Gibson H",
+        "Albert CM",
+        "Gordon D",
+        "Copeland T",
+        "D'Agostino D",
+        "Friedenberg G",
+        "Ridge C",
+        "Bubes V",
+        "Giovannucci EL",
+        "Willett WC",
+        "Buring JE",
+        "VITAL Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident major cardiovascular events for marine omega-3 supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.92,
+        "effect_type": "HR",
+        "ci_lower": 0.8,
+        "ci_upper": 1.06,
+        "p_value": 0.24,
+        "ci_confidence_level": 95,
+        "total_n": 25871,
+        "cases": 805,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "median follow-up of 5.3 years",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "men 50 years or older and women 55 years or older",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 25,871 participants, including 5106 black participants, underwent randomization.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 5.3 years, a major cardiovascular event occurred in 386 participants in the n-3 group and in 419 in the placebo group (hazard ratio, 0.92; 95% confidence interval [CI], 0.80 to 1.06; P=0.24). Invasive cancer was diagnosed in 820 participants in the n-3 group and in 797 in the placebo group (hazard ratio, 1.03; 95% CI, 0.93 to 1.13; P=0.56).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results; cases derived from reported group counts 386 + 419 = 805"
+          },
+          "effect_size": {
+            "excerpt": "During a median follow-up of 5.3 years, a major cardiovascular event occurred in 386 participants in the n-3 group and in 419 in the placebo group (hazard ratio, 0.92; 95% confidence interval [CI], 0.80 to 1.06; P=0.24).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "During a median follow-up of 5.3 years, a major cardiovascular event occurred in 386 participants in the n-3 group and in 419 in the placebo group (hazard ratio, 0.92; 95% confidence interval [CI], 0.80 to 1.06; P=0.24).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "P=0.24",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "This article reports the results of the comparison of n-3 fatty acids with placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We conducted a randomized, placebo-controlled trial, with a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "among men 50 years of age or older and women 55 years of age or older",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "marine n-3 fatty acids (at a dose of 1 g per day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.24",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30415637|Omega-3 fatty acids|Myocardial infarction",
+      "pmid": "30415637",
+      "pmcid": "PMC6392053",
+      "published_date": "2019-01-03",
+      "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer.",
+      "authors": [
+        "Manson JE",
+        "Cook NR",
+        "Lee IM",
+        "Christen W",
+        "Bassuk SS",
+        "Mora S",
+        "Gibson H",
+        "Albert CM",
+        "Gordon D",
+        "Copeland T",
+        "D'Agostino D",
+        "Friedenberg G",
+        "Ridge C",
+        "Bubes V",
+        "Giovannucci EL",
+        "Willett WC",
+        "Buring JE",
+        "VITAL Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident myocardial infarction for marine omega-3 supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.72,
+        "effect_type": "HR",
+        "ci_lower": 0.59,
+        "ci_upper": 0.9,
+        "p_value": 0.002292350565200312,
+        "ci_confidence_level": 95,
+        "total_n": 25871,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "median follow-up of 5.3 years",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "men 50 years or older and women 55 years or older",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 25,871 participants, including 5106 black participants, underwent randomization.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In the analyses of key secondary end points, the hazard ratios were as follows: for the expanded composite end point of cardiovascular events, 0.93 (95% CI, 0.82 to 1.04); for total myocardial infarction, 0.72 (95% CI, 0.59 to 0.90); for total stroke, 1.04 (95% CI, 0.83 to 1.31); for death from cardiovascular causes, 0.96 (95% CI, 0.76 to 1.21); and for death from cancer (341 deaths from cancer), 0.97 (95% CI, 0.79 to 1.20). In the analysis of death from any cause (978 deaths overall), the hazard ratio was 1.02 (95% CI, 0.90 to 1.15).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In the analyses of key secondary end points, the hazard ratios were as follows: for the expanded composite end point of cardiovascular events, 0.93 (95% CI, 0.82 to 1.04); for total myocardial infarction, 0.72 (95% CI, 0.59 to 0.90); for total stroke, 1.04 (95% CI, 0.83 to 1.31); for death from cardiovascular causes, 0.96 (95% CI, 0.76 to 1.21); and for death from cancer (341 deaths from cancer), 0.97 (95% CI, 0.79 to 1.20).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "This article reports the results of the comparison of n-3 fatty acids with placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We conducted a randomized, placebo-controlled trial, with a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "among men 50 years of age or older and women 55 years of age or older",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "marine n-3 fatty acids (at a dose of 1 g per day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.10772448620366887,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30415637|Omega-3 fatty acids|Stroke",
+      "pmid": "30415637",
+      "pmcid": "PMC6392053",
+      "published_date": "2019-01-03",
+      "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer.",
+      "authors": [
+        "Manson JE",
+        "Cook NR",
+        "Lee IM",
+        "Christen W",
+        "Bassuk SS",
+        "Mora S",
+        "Gibson H",
+        "Albert CM",
+        "Gordon D",
+        "Copeland T",
+        "D'Agostino D",
+        "Friedenberg G",
+        "Ridge C",
+        "Bubes V",
+        "Giovannucci EL",
+        "Willett WC",
+        "Buring JE",
+        "VITAL Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident stroke for marine omega-3 supplementation versus placebo.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.04,
+        "effect_type": "HR",
+        "ci_lower": 0.83,
+        "ci_upper": 1.31,
+        "p_value": 0.7361992348968649,
+        "ci_confidence_level": 95,
+        "total_n": 25871,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "median follow-up of 5.3 years",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "men 50 years or older and women 55 years or older",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 25,871 participants, including 5106 black participants, underwent randomization.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In the analyses of key secondary end points, the hazard ratios were as follows: for the expanded composite end point of cardiovascular events, 0.93 (95% CI, 0.82 to 1.04); for total myocardial infarction, 0.72 (95% CI, 0.59 to 0.90); for total stroke, 1.04 (95% CI, 0.83 to 1.31); for death from cardiovascular causes, 0.96 (95% CI, 0.76 to 1.21); and for death from cancer (341 deaths from cancer), 0.97 (95% CI, 0.79 to 1.20). In the analysis of death from any cause (978 deaths overall), the hazard ratio was 1.02 (95% CI, 0.90 to 1.15).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In the analyses of key secondary end points, the hazard ratios were as follows: for the expanded composite end point of cardiovascular events, 0.93 (95% CI, 0.82 to 1.04); for total myocardial infarction, 0.72 (95% CI, 0.59 to 0.90); for total stroke, 1.04 (95% CI, 0.83 to 1.31); for death from cardiovascular causes, 0.96 (95% CI, 0.76 to 1.21); and for death from cancer (341 deaths from cancer), 0.97 (95% CI, 0.79 to 1.20).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "This article reports the results of the comparison of n-3 fatty acids with placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "We conducted a randomized, placebo-controlled trial, with a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 5.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "among men 50 years of age or older and women 55 years of age or older",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "marine n-3 fatty acids (at a dose of 1 g per day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11641966867866894,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30415757|Mediterranean diet|Cardiovascular disease",
+      "pmid": "30415757",
+      "pmcid": "",
+      "published_date": "2018-12-01",
+      "title": "Olive oil consumption and human health: A narrative review.",
+      "authors": [
+        "Foscolou A",
+        "Critselis E",
+        "Panagiotakos D"
+      ],
+      "journal": "Maturitas",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415757/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30415757|Olive oil intake|Cardiovascular disease",
+      "pmid": "30415757",
+      "pmcid": "",
+      "published_date": "2018-12-01",
+      "title": "Olive oil consumption and human health: A narrative review.",
+      "authors": [
+        "Foscolou A",
+        "Critselis E",
+        "Panagiotakos D"
+      ],
+      "journal": "Maturitas",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30415757/",
+      "exposure": "Olive oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

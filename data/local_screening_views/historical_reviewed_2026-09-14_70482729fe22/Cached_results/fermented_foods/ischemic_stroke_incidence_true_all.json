@@ -1,0 +1,708 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.18,
+    "ci_low": 0.99,
+    "ci_upp": 1.39,
+    "interpretation": "not statistically significant",
+    "baseline_risk": 0.183,
+    "baseline_risk_percent": 18.3
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>1870</td>\n      <td>55211</td>\n      <td>1.17687</td>\n      <td>0.990967</td>\n      <td>1.388136</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/fermented_foods/forest_ischemic_stroke_incidence_primary.png?t=5158",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/fermented_foods/funnel_ischemic_stroke_incidence_primary.png?t=3854",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Fermented foods",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:4c9086a67e64b47c2968d6e0",
+      "Direct Exposure": "Fermented foods",
+      "Displayed Exposure": "Fermented foods",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Laursen ASD et al. (2018) [PMID: 28608185]",
+      "PMID": "28608185",
+      "PMCID": "",
+      "Effect Size": 1.2,
+      "Lower CI": 0.99,
+      "Upper CI": 1.45,
+      "P Value": 0.06109569220444546,
+      "Population": "Danish men and women aged 50-64 years without previous stroke",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Substitutions of dairy product intake and risk of stroke: a Danish cohort study.",
+      "Authors": "Laursen ASD, Dahm CC, Johnsen SP, Tjønneland A, Overvad K, Jakobsen MU",
+      "Journal": "European journal of epidemiology",
+      "Year": "2018",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28608185/",
+      "Effect Type": "HR",
+      "SE": 0.0973522715968524,
+      "Sample Size": 55211,
+      "Cases": 1870,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Baseline diet with a median follow-up of 13.4 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Baseline diet was assessed by a food frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a median follow-up of 13.4 years, we identified 2272 strokes, of which 1870 were ischemic (318 large artery atherosclerotic, 839 lacunar, 102 cardioembolic, 98 other determined types, 513 of unknown type), 389 were hemorrhages (273 intracerebral, 116 subarachnoid) and 13 of unknown etiology.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "comparison": {
+          "excerpt": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "confidence_interval": {
+          "excerpt": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke [semi-skimmed fermented milk: hazard ratio (HR) = 1.20 (95% confidence interval (CI) 0.99-1.45), cheese: HR = 1.14 (95% CI 0.98-1.31) per serving/day substituted] and substitutions of whole-fat fermented milk for low-fat milk, whole-fat milk or buttermilk were associated with a lower rate [low-fat milk: HR = 0.85 (95% CI 0.74-0.99), whole-fat milk: HR = 0.84 (95% CI 0.71-0.98) and buttermilk: HR = 0.83 (95% CI 0.70-0.99)].",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Substitutions of dairy product intake and risk of stroke: a Danish cohort study.",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "effect_size": {
+          "excerpt": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke [semi-skimmed fermented milk: hazard ratio (HR) = 1.20 (95% confidence interval (CI) 0.99-1.45), cheese: HR = 1.14 (95% CI 0.98-1.31) per serving/day substituted] and substitutions of whole-fat fermented milk for low-fat milk, whole-fat milk or buttermilk were associated with a lower rate [low-fat milk: HR = 0.85 (95% CI 0.74-0.99), whole-fat milk: HR = 0.84 (95% CI 0.71-0.98) and buttermilk: HR = 0.83 (95% CI 0.70-0.99)].",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Baseline diet was assessed by a food frequency questionnaire.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "gender": {
+          "excerpt": "Danish men and women aged 50-64 years",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We included 55,211 Danish men and women aged 50-64 years without previous stroke.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "timing": {
+          "excerpt": "During a median follow-up of 13.4 years",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28608185/",
+      "extraction_supporting_text": {
+        "sample_size": "We included 55,211 Danish men and women aged 50-64 years without previous stroke.",
+        "cases": "During a median follow-up of 13.4 years, we identified 2272 strokes, of which 1870 were ischemic (318 large artery atherosclerotic, 839 lacunar, 102 cardioembolic, 98 other determined types, 513 of unknown type), 389 were hemorrhages (273 intracerebral, 116 subarachnoid) and 13 of unknown etiology.",
+        "effect_size": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke [semi-skimmed fermented milk: hazard ratio (HR) = 1.20 (95% confidence interval (CI) 0.99-1.45), cheese: HR = 1.14 (95% CI 0.98-1.31) per serving/day substituted] and substitutions of whole-fat fermented milk for low-fat milk, whole-fat milk or buttermilk were associated with a lower rate [low-fat milk: HR = 0.85 (95% CI 0.74-0.99), whole-fat milk: HR = 0.84 (95% CI 0.71-0.98) and buttermilk: HR = 0.83 (95% CI 0.70-0.99)].",
+        "effect_direction": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke [semi-skimmed fermented milk: hazard ratio (HR) = 1.20 (95% confidence interval (CI) 0.99-1.45), cheese: HR = 1.14 (95% CI 0.98-1.31) per serving/day substituted] and substitutions of whole-fat fermented milk for low-fat milk, whole-fat milk or buttermilk were associated with a lower rate [low-fat milk: HR = 0.85 (95% CI 0.74-0.99), whole-fat milk: HR = 0.84 (95% CI 0.71-0.98) and buttermilk: HR = 0.83 (95% CI 0.70-0.99)].",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke",
+        "design": "Substitutions of dairy product intake and risk of stroke: a Danish cohort study.",
+        "timing": "During a median follow-up of 13.4 years",
+        "continent": "",
+        "gender": "Danish men and women aged 50-64 years",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28608185|Fermented foods|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1870,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.99,
+        "ci_scale": "ratio",
+        "ci_upper": 1.45,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Denmark",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.2,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a median follow-up of 13.4 years, we identified 2272 strokes, of which 1870 were ischemic (318 large artery atherosclerotic, 839 lacunar, 102 cardioembolic, 98 other determined types, 513 of unknown type), 389 were hemorrhages (273 intracerebral, 116 subarachnoid) and 13 of unknown etiology.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "comparison": {
+            "excerpt": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "confidence_interval": {
+            "excerpt": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke [semi-skimmed fermented milk: hazard ratio (HR) = 1.20 (95% confidence interval (CI) 0.99-1.45), cheese: HR = 1.14 (95% CI 0.98-1.31) per serving/day substituted] and substitutions of whole-fat fermented milk for low-fat milk, whole-fat milk or buttermilk were associated with a lower rate [low-fat milk: HR = 0.85 (95% CI 0.74-0.99), whole-fat milk: HR = 0.84 (95% CI 0.71-0.98) and buttermilk: HR = 0.83 (95% CI 0.70-0.99)].",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Substitutions of dairy product intake and risk of stroke: a Danish cohort study.",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "effect_size": {
+            "excerpt": "Substitution of semi-skimmed fermented milk or cheese for whole-fat fermented milk was associated with a higher rate of ischemic stroke [semi-skimmed fermented milk: hazard ratio (HR) = 1.20 (95% confidence interval (CI) 0.99-1.45), cheese: HR = 1.14 (95% CI 0.98-1.31) per serving/day substituted] and substitutions of whole-fat fermented milk for low-fat milk, whole-fat milk or buttermilk were associated with a lower rate [low-fat milk: HR = 0.85 (95% CI 0.74-0.99), whole-fat milk: HR = 0.84 (95% CI 0.71-0.98) and buttermilk: HR = 0.83 (95% CI 0.70-0.99)].",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Baseline diet was assessed by a food frequency questionnaire.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "gender": {
+            "excerpt": "Danish men and women aged 50-64 years",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We included 55,211 Danish men and women aged 50-64 years without previous stroke.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 13.4 years",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.06109569220444546,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Danish men and women aged 50-64 years without previous stroke",
+        "reported_effect_type": "HR",
+        "standard_error": 0.09735227159685236,
+        "timing": "Baseline diet with a median follow-up of 13.4 years",
+        "total_n": 55211,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "554f92bbf20b37c36904d5ed925a3013aea261c76fe122a2f54ebb23c25bbca0",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "353784c7458f49eb0fdcb69477e5bcf469f22d73416bc347600807c8edf2f799"
+      },
+      "Screening Record ID": "28608185|Fermented foods|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Fermented foods",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "59feef4680ccf07233b824c035343a09910b51a42faf0b30bb0f3dafff1f5d50",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Fermented foods",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:eb8ad2a01defb4e1e53c427f",
+      "Direct Exposure": "Fermented foods",
+      "Displayed Exposure": "Fermented foods",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Ischemic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Olsson E et al. (2022) [PMID: 35268043]",
+      "PMID": "35268043",
+      "PMCID": "PMC8912552",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Swedish Mammography Cohort and Cohort of Swedish Men",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Milk and Fermented Milk Consumption and Risk of Stroke: Longitudinal Study.",
+      "Authors": "Olsson E, Larsson SC, Höijer J, Kilander L, Byberg L",
+      "Journal": "Nutrients",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35268043/",
+      "Effect Type": "HR",
+      "SE": null,
+      "Sample Size": 79618,
+      "Cases": 7573,
+      "Estimated Cases": null,
+      "Design": "prospective_cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Using a validated FFQ, we collected information about usual dietary intake during the past 6 months for FFQ1 (67 food items) in 1987 and during the past year for FFQ2 (96 items) and FFQ3 (132 items) in 1997 and 2008/2009",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+          "location": "Section 3.1, paragraph 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        },
+        "comparison": {
+          "excerpt": "No associations were observed between time-updated information on fermented milk consumption and risk of total stroke, cerebral infarction, or hemorrhagic stroke in the pooled cohort with baseline in 1997",
+          "location": "Section 3.3, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "from central Sweden (Uppsala, Västmanland, and Örebro counties)",
+          "location": "Section 2.1, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        },
+        "design": {
+          "excerpt": "We acquired data from two population-based cohorts of women born in 1914–1948 (Swedish Mammography Cohort; SMC) and men born in 1918–1952 (Cohort of Swedish Men (COSM))",
+          "location": "Section 2.1, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Using a validated FFQ, we collected information about usual dietary intake during the past 6 months for FFQ1 (67 food items) in 1987 and during the past year for FFQ2 (96 items) and FFQ3 (132 items) in 1997 and 2008/2009",
+          "location": "Section 2.3, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        },
+        "gender": {
+          "excerpt": "79,618 Swedish women and men",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The pooled analysis with repeat measurements included 79,618 participants without stroke at baseline in 1997. The mean follow-up was 17.7 years (1,407,536 person-years) and we identified 9735 total strokes, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+          "location": "Section 3.1, paragraph 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        },
+        "timing": {
+          "excerpt": "In the main analysis we calculated time at risk, for the pooled cohorts and for each cohort (SMC, and COSM) separately, from 1 January 1998 until the date of the first stroke diagnosis, date of death, or end of follow-up (31 December 2019), whichever came first.",
+          "location": "Section 2.5, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/",
+      "extraction_supporting_text": {
+        "sample_size": "The pooled analysis with repeat measurements included 79,618 participants without stroke at baseline in 1997. The mean follow-up was 17.7 years (1,407,536 person-years) and we identified 9735 total strokes, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+        "cases": "During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+        "effect_size": "",
+        "effect_direction": "No associations were observed between time-updated information on fermented milk consumption and risk of total stroke, cerebral infarction, or hemorrhagic stroke in the pooled cohort with baseline in 1997",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Ischemic stroke",
+        "exposure_definition": "No associations were observed between time-updated information on fermented milk consumption and risk of total stroke, cerebral infarction, or hemorrhagic stroke in the pooled cohort with baseline in 1997",
+        "design": "We acquired data from two population-based cohorts of women born in 1914–1948 (Swedish Mammography Cohort; SMC) and men born in 1918–1952 (Cohort of Swedish Men (COSM))",
+        "timing": "In the main analysis we calculated time at risk, for the pooled cohorts and for each cohort (SMC, and COSM) separately, from 1 January 1998 until the date of the first stroke diagnosis, date of death, or end of follow-up (31 December 2019), whichever came first.",
+        "continent": "from central Sweden (Uppsala, Västmanland, and Örebro counties)",
+        "gender": "79,618 Swedish women and men",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "35268043|Fermented foods|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 7573,
+        "ci_confidence_level": 95,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Sweden",
+        "design": "prospective_cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+            "location": "Section 3.1, paragraph 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          },
+          "comparison": {
+            "excerpt": "No associations were observed between time-updated information on fermented milk consumption and risk of total stroke, cerebral infarction, or hemorrhagic stroke in the pooled cohort with baseline in 1997",
+            "location": "Section 3.3, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "from central Sweden (Uppsala, Västmanland, and Örebro counties)",
+            "location": "Section 2.1, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          },
+          "design": {
+            "excerpt": "We acquired data from two population-based cohorts of women born in 1914–1948 (Swedish Mammography Cohort; SMC) and men born in 1918–1952 (Cohort of Swedish Men (COSM))",
+            "location": "Section 2.1, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Using a validated FFQ, we collected information about usual dietary intake during the past 6 months for FFQ1 (67 food items) in 1987 and during the past year for FFQ2 (96 items) and FFQ3 (132 items) in 1997 and 2008/2009",
+            "location": "Section 2.3, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          },
+          "gender": {
+            "excerpt": "79,618 Swedish women and men",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The pooled analysis with repeat measurements included 79,618 participants without stroke at baseline in 1997. The mean follow-up was 17.7 years (1,407,536 person-years) and we identified 9735 total strokes, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+            "location": "Section 3.1, paragraph 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          },
+          "timing": {
+            "excerpt": "In the main analysis we calculated time at risk, for the pooled cohorts and for each cohort (SMC, and COSM) separately, from 1 January 1998 until the date of the first stroke diagnosis, date of death, or end of follow-up (31 December 2019), whichever came first.",
+            "location": "Section 2.5, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912552/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Swedish Mammography Cohort and Cohort of Swedish Men",
+        "reported_effect_type": "HR",
+        "timing": "prospective",
+        "total_n": 79618,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 14,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 17,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "aeacd72e525cafdcde8ffc1fa186f1015f244e62d089f93d7b16af44bb1b3301",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "97932a5d0a14f1df196a5dd613cc543c52908f21502c231336f8ddd2516057b4"
+      },
+      "Screening Record ID": "35268043|Fermented foods|Ischemic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Fermented foods",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "287751e6aade8711e8564e398b36e80ea075128ad7a0bc9c05aec5ef7ebb1c9b"
+    }
+  ],
+  "exposure": "Fermented foods",
+  "cancer": "Ischemic stroke",
+  "disease": "Ischemic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 2,
+    "canonical_track": "combined",
+    "pooling_records": 1
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "1771d36fe59bdf836bd3e1a0d30d7558d85dbfaaf507d5324ad4b5fc3e3481e3",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

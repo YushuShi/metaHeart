@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:22:01.707365-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "8002851|Alcohol|Cardiovascular disease",
+    "8002851|Alcohol|Coronary heart disease",
+    "8002851|Alcohol|Myocardial infarction",
+    "8002875|Fish oil|Coronary heart disease",
+    "8003095|Dehydroepiandrosterone|Coronary heart disease",
+    "8003112|Alcohol|Coronary heart disease",
+    "8004599|Alcohol|Cardiovascular disease",
+    "8004662|Alcohol|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8003095|Dehydroepiandrosterone|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "8002851|Alcohol|Cardiovascular disease",
+      "pmid": "8002851",
+      "pmcid": "",
+      "published_date": "1994-02-01",
+      "title": "Declining cardiovascular disease incidence and environmental components.",
+      "authors": [
+        "Lloyd BL"
+      ],
+      "journal": "Australian and New Zealand journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8002851/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8002851|Alcohol|Coronary heart disease",
+      "pmid": "8002851",
+      "pmcid": "",
+      "published_date": "1994-02-01",
+      "title": "Declining cardiovascular disease incidence and environmental components.",
+      "authors": [
+        "Lloyd BL"
+      ],
+      "journal": "Australian and New Zealand journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8002851/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8002851|Alcohol|Myocardial infarction",
+      "pmid": "8002851",
+      "pmcid": "",
+      "published_date": "1994-02-01",
+      "title": "Declining cardiovascular disease incidence and environmental components.",
+      "authors": [
+        "Lloyd BL"
+      ],
+      "journal": "Australian and New Zealand journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8002851/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8002875|Fish oil|Coronary heart disease",
+      "pmid": "8002875",
+      "pmcid": "",
+      "published_date": "1994-02-01",
+      "title": "Review of dietary intervention studies: effect on coronary events and on total mortality.",
+      "authors": [
+        "Truswell AS"
+      ],
+      "journal": "Australian and New Zealand journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8002875/",
+      "exposure": "Fish oil",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This review and meta-analysis does not report a new original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8003095|Dehydroepiandrosterone|Coronary heart disease",
+      "pmid": "8003095",
+      "pmcid": "",
+      "published_date": "1994-02-01",
+      "title": "Adrenal androgens and testosterone as coronary risk factors in the Helsinki Heart Study.",
+      "authors": [
+        "Hautanen A",
+        "Mänttäri M",
+        "Manninen V",
+        "Tenkanen L",
+        "Huttunen JK",
+        "Frick MH",
+        "Adlercreutz H"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study measured serum dehydroepiandrosterone before subsequent coronary endpoints.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 159,
+        "cases": 62,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control",
+        "timing": "Exposure measured at the first annual visit before cardiac endpoints during the last four years of a five-year study",
+        "continent": null,
+        "country": null,
+        "location": "Helsinki Heart Study",
+        "ethnicity": "NA",
+        "population": "Placebo participants in the Helsinki Heart Study",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study population consisted of 62 cases with cardiac end-points and 97 controls on placebo during the last 4 years in the Helsinki Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, second sentence; total_n derived from reported group counts 62 + 97 = 159"
+          },
+          "cases": {
+            "excerpt": "The study population consisted of 62 cases with cardiac end-points and 97 controls on placebo during the last 4 years in the Helsinki Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, second sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We investigated the role of adrenal androgens, cortisol, testosterone and sex-hormone binding globulin (SHBG) as coronary risk factors using a nested case-control design.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "Serum concentrations of dehydroepiandrosterone, dehydroepiandrosterone sulfate (DHEAS), androstenedione, androstanediol glucuronide, cortisol, testosterone, and SHBG at the first annual visit of the 5-year study period were determined by radioimmunoassays.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "The study population consisted of 62 cases with cardiac end-points and 97 controls on placebo during the last 4 years in the Helsinki Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, second sentence"
+          },
+          "gender": {
+            "excerpt": "Studies of the joint effects of age and DHEAS disclosed that the risk associated with elevated DHEAS was confirmed to older men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, seventh sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum concentrations of dehydroepiandrosterone, dehydroepiandrosterone sulfate (DHEAS), androstenedione, androstanediol glucuronide, cortisol, testosterone, and SHBG at the first annual visit of the 5-year study period were determined by radioimmunoassays.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8003095/",
+            "location": "Abstract, third sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "8003112|Alcohol|Coronary heart disease",
+      "pmid": "8003112",
+      "pmcid": "",
+      "published_date": "1994-01-01",
+      "title": "Relation between alcohol intake, lipoproteins and coronary heart disease: the interest continues.",
+      "authors": [
+        "Srivastava LM",
+        "Vasisht S",
+        "Agarwal DP",
+        "Goedde HW"
+      ],
+      "journal": "Alcohol and alcoholism (Oxford, Oxfordshire)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8003112/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This paper reviews prior evidence and does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8004599|Alcohol|Cardiovascular disease",
+      "pmid": "8004599",
+      "pmcid": "",
+      "published_date": "1994-07-01",
+      "title": "Nutritional risk factors for breast cancer.",
+      "authors": [
+        "Byers T"
+      ],
+      "journal": "Cancer",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8004599/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review only mentions cardiovascular benefits while discussing breast cancer evidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8004662|Alcohol|Coronary heart disease",
+      "pmid": "8004662",
+      "pmcid": "",
+      "published_date": "1994-05-30",
+      "title": "[Alcohol and health--friend or foe?].",
+      "authors": [
+        "Simon J",
+        "Rosolová H"
+      ],
+      "journal": "Casopis lekaru ceskych",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This longitudinal human study reports coronary disease incidence in relation to regular alcohol intake.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.87,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3395,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "longitudinal cohort",
+        "timing": "Mean follow-up of 10.73 years",
+        "continent": null,
+        "country": "Czech Republic",
+        "location": "West Bohemian region",
+        "ethnicity": "NA",
+        "population": "Men aged 40-50 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "On account of manifest disease 171 subjects were eliminated and in the general evaluation after 12 years another 192 subjects could not be included. The final analysis was made in 3395 men, mean age 44.6 +/- 3.6 years, BMI 27.0 +/- 3.2, mean systolic pressure 133.1 +/- 18 mm Hg (17.74 +/- 2.4 kPa), mean diastolic pressure 83.2 +/- 10.7 mm Hg (11.0 +/- 1.5 kPa) and mean serum cholesterol values 5.69 +/- 0.99 mmol/l.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, study population description"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Regular alcohol intake was associated with a significantly lower risk (odds ratio 0.87).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "The investigation started in 1976 comprised 3758 men aged 40-50 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, study description"
+          },
+          "timing": {
+            "excerpt": "The mean follow-up period was 10.73 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, follow-up description"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In the West Bohemian region the consumption is 180-200 l of beer per head per year.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, background"
+          },
+          "gender": {
+            "excerpt": "The investigation started in 1976 comprised 3758 men aged 40-50 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, study description"
+          },
+          "exposure_measurement": {
+            "excerpt": "regular alcohol intake by 1815 (51.3%) of the investigated subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8004662/",
+            "location": "Abstract, baseline characteristics"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "No",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

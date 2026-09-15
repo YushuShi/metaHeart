@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:29:10.419542-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "8275213|Tea|Myocardial infarction",
+    "8279486|Lecithin|Coronary heart disease",
+    "8279486|Lipase|Coronary heart disease",
+    "8280182|Vitamin E|Coronary heart disease",
+    "8280182|Vitamin E|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8280182|Vitamin E|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "8275213|Tea|Myocardial infarction",
+      "pmid": "8275213",
+      "pmcid": "",
+      "published_date": "1993-07-01",
+      "title": "Coffee, tea, and mortality.",
+      "authors": [
+        "Klatsky AL",
+        "Armstrong MA",
+        "Friedman GD"
+      ],
+      "journal": "Annals of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8275213/",
+      "exposure": "Tea",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study reports mortality rather than incident myocardial infarction associated with tea.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8279486|Lecithin|Coronary heart disease",
+      "pmid": "8279486",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Genetic contributions to quantitative lipoprotein traits associated with coronary artery disease: analysis of a large pedigree from the Bogalusa Heart Study.",
+      "authors": [
+        "Heiba IM",
+        "DeMeester CA",
+        "Xia YR",
+        "Diep A",
+        "George VT",
+        "Amos CI",
+        "Srinivasan SR",
+        "Berenson GS",
+        "Elston RC",
+        "Lusis AJ"
+      ],
+      "journal": "American journal of medical genetics",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8279486/",
+      "exposure": "Lecithin",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Lecithin intake or status was not studied; the abstract refers to genetically linked lecithin cholesterol acyl transferase.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8279486|Lipase|Coronary heart disease",
+      "pmid": "8279486",
+      "pmcid": "",
+      "published_date": "1993-11-01",
+      "title": "Genetic contributions to quantitative lipoprotein traits associated with coronary artery disease: analysis of a large pedigree from the Bogalusa Heart Study.",
+      "authors": [
+        "Heiba IM",
+        "DeMeester CA",
+        "Xia YR",
+        "Diep A",
+        "George VT",
+        "Amos CI",
+        "Srinivasan SR",
+        "Berenson GS",
+        "Elston RC",
+        "Lusis AJ"
+      ],
+      "journal": "American journal of medical genetics",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8279486/",
+      "exposure": "Lipase",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study examines genetic variation at the lipoprotein lipase locus rather than a population-wide lipase exposure effect.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8280182|Vitamin E|Coronary heart disease",
+      "pmid": "8280182",
+      "pmcid": "",
+      "published_date": "1993-10-01",
+      "title": "Lack of an association between serum vitamin E and myocardial infarction in a population with high vitamin E levels.",
+      "authors": [
+        "Hense HW",
+        "Stender M",
+        "Bors W",
+        "Keil U"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported incidence endpoint is myocardial infarction rather than coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8280182|Vitamin E|Myocardial infarction",
+      "pmid": "8280182",
+      "pmcid": "",
+      "published_date": "1993-10-01",
+      "title": "Lack of an association between serum vitamin E and myocardial infarction in a population with high vitamin E levels.",
+      "authors": [
+        "Hense HW",
+        "Stender M",
+        "Bors W",
+        "Keil U"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study evaluates baseline serum vitamin E and subsequent fatal or non-fatal myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.72,
+        "effect_type": "RR",
+        "ci_lower": 0.2842857337039794,
+        "ci_upper": 1.8235174633835083,
+        "p_value": 0.48839662050984045,
+        "ci_confidence_level": 95.0,
+        "total_n": 230,
+        "cases": 46,
+        "comparison_type": "lowest tertile versus upper two tertiles",
+        "design": "nested case-control study",
+        "timing": "Serum vitamin E measured at baseline in 1984 with myocardial infarctions identified through 1991",
+        "continent": null,
+        "country": null,
+        "location": "Augsburg",
+        "ethnicity": "NA",
+        "population": "Population-based MONICA Augsburg cohort, ages 25-64 years at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": true,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentences 3-4"
+          },
+          "cases": {
+            "excerpt": "Between 1984 and 1991, 46 cases of fatal and non-fatal myocardial infarction from this cohort were recruited for a nested case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 3"
+          },
+          "effect_size": {
+            "excerpt": "The covariate adjusted relative risk (RR) for fatal plus non-fatal MI in the lowest tertile of vitamin E relative to the upper two tertiles was 0.72 (90% confidence interval: 0.33-1.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 6"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 6"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "in the lowest tertile of vitamin E relative to the upper two tertiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 6"
+          },
+          "design": {
+            "excerpt": "recruited for a nested case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 3"
+          },
+          "timing": {
+            "excerpt": "at baseline in 1984, 93% of whom were reexamined in 1987/88) we investigated the relationship between serum vitamin E concentrations and the risk of subsequent myocardial infarction (MI). Between 1984 and 1991",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentences 2-3"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In the population-based MONICA Augsburg cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 2"
+          },
+          "gender": {
+            "excerpt": "2023 men, 1999 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 2"
+          },
+          "exposure_measurement": {
+            "excerpt": "we investigated the relationship between serum vitamin E concentrations and the risk of subsequent myocardial infarction (MI)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8280182/",
+            "location": "Abstract, sentence 2"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "ci_original_reported_bounds": [
+          0.33,
+          1.57
+        ],
+        "ci_original_confidence_level": 90.0,
+        "ci_level_conversion": "Two-sided Wald conversion of reported confidence level to 95% on log scale",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.4741267606810114,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

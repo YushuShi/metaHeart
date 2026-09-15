@@ -68,10 +68,12 @@ except Exception as e:
     # Fallback if abspath fails (rare)
     app = Flask(__name__)
 
-CACHE_DIR = os.path.join(BASE_DIR, 'Cached_results')
+from scripts.local_screening_view import load_view, public_coverage
+LOCAL_SCREENING_VIEW = load_view(BASE_DIR)
+CACHE_DIR = LOCAL_SCREENING_VIEW.get('cache_root', os.path.join(BASE_DIR, 'Cached_results'))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 EXPOSURE_REVISION_FILE = os.path.join(DATA_DIR, 'exposure_revision_manifest.json')
-PLOT_DIR = os.path.join(BASE_DIR, 'Plot')
+PLOT_DIR = LOCAL_SCREENING_VIEW.get('plot_root', os.path.join(BASE_DIR, 'Plot'))
 SUMMARY_MANIFEST_FILE = os.path.join(PLOT_DIR, 'summary_manifest.json')
 BUNDLED_VERIFICATIONS_FILE = os.path.join(DATA_DIR, 'verifications.json')
 # Production deployments should point this at durable storage (for example a
@@ -205,6 +207,36 @@ def current_summary_manifest_file():
     if SUMMARY_MANIFEST_FILE != os.path.join(PLOT_DIR, 'summary_manifest.json'):
         return SUMMARY_MANIFEST_FILE
     return os.path.join(current_summary_root(), 'summary_manifest.json')
+
+
+from scripts.fair_quality_selection import adapt_trusted_source_rows, annotate_rows, is_fair_opt_in, prepare_quality_opt_in_rows
+
+
+@app.after_request
+def annotate_quality_selection(response):
+    """Expose trusted Fair-only permissions without changing saved analyses."""
+    if request.path in {'/analyze', '/reanalyze'} and response.is_json and response.status_code == 200:
+        payload = response.get_json(silent=True)
+        if isinstance(payload, dict) and isinstance(payload.get('studies'), list):
+            data = request.get_json(silent=True) or {}
+            trusted_rows = adapt_trusted_source_rows(payload['studies'], BASE_DIR, data.get('exposure'))
+            payload['studies'] = annotate_rows(trusted_rows, data.get('exposure'))
+            payload['quality_filter'] = data.get('quality_filter', 'Moderate+')
+            payload['allow_fair_quality'] = is_fair_opt_in(data)
+            response.set_data(app.json.dumps(payload))
+    return response
+
+
+def quality_request_rows(studies, data, exposure):
+    """Apply the user's inclusion threshold only to trusted request copies."""
+    quality = data.get('quality_filter', 'Moderate+')
+    trusted_rows = adapt_trusted_source_rows(studies, BASE_DIR, exposure)
+    rows = prepare_quality_opt_in_rows(
+        trusted_rows, quality, allow_fair_quality=is_fair_opt_in(data), target_exposure=exposure)
+    return [row for row in rows if
+            (str(row.get('Quality Score') or '').strip().lower() == 'good')
+            or (quality != 'Good' and str(row.get('Quality Score') or '').strip().lower() == 'moderate')
+            or (is_fair_opt_in(data) and row.get('fair_quality_opted_in') is True)]
 
 
 @app.context_processor
@@ -494,7 +526,12 @@ def get_cache_path(disease, exposure, outcome, exclude_meta, use_downstream=Fals
     )
 
     if has_request_context() and bool(exclude_meta):
-        from scripts.subexposure_views import ensure_cache
+        from scripts.subexposure_views import cache_path, ensure_cache
+        # Reviewed views are sealed, including both precomputed exposure modes.
+        # A checkout changes mtimes and paths: never rebuild these on a request.
+        if LOCAL_SCREENING_VIEW and os.path.abspath(CACHE_DIR) == LOCAL_SCREENING_VIEW['cache_root']:
+            return str(cache_path(CACHE_DIR, disease, canonical_exposure,
+                                  current_subexposure_mode(), use_downstream=use_downstream))
         return str(ensure_cache(CACHE_DIR, disease, canonical_exposure,
                                current_subexposure_mode(), use_downstream=use_downstream))
     exposure_dir = os.path.join(CACHE_DIR, safe_exposure)
@@ -729,6 +766,11 @@ def normalize_ethnicity(value):
         return 'NA'
     return raw
 
+@app.context_processor
+def local_screening_coverage_context():
+    return {'screening_coverage': public_coverage(LOCAL_SCREENING_VIEW)}
+
+
 @app.route('/')
 def index():
     scopes = get_scope_config()
@@ -865,7 +907,7 @@ def analyze():
     log_event(
         f"[MetaHeart] Analyze request: disease={disease}, exposure={exposure}, "
         f"outcome={outcome}, exclude_meta={exclude_meta}, "
-        f"force_refresh={force_refresh}, canonical_track=chatgpt"
+        f"force_refresh={force_refresh}, canonical_scope=audited"
     )
 
     best_cache_path = None
@@ -893,11 +935,12 @@ def analyze():
         }), 400
 
     if best_cache_path:
-        log_event(f"[MetaHeart] Returning ChatGPT-canonical cached results from {best_cache_path}")
+        log_event(f"[MetaHeart] Returning audited canonical cached results from {best_cache_path}")
         result = load_json(best_cache_path, {})
-        if result.get("canonical_track") != "chatgpt":
-            log_event(f"[MetaHeart] Rejected non-canonical cache: {best_cache_path}")
-            return jsonify({"error": "The saved result is not a ChatGPT-canonical screening result."}), 409
+        from scripts.reconciled_screening_apply import valid_combined_cache
+        if result.get("canonical_track") != "chatgpt" and not valid_combined_cache(result):
+            log_event(f"[MetaHeart] Rejected unverified canonical cache: {best_cache_path}")
+            return jsonify({"error": "The saved result lacks verified canonical screening lineage."}), 409
         screening_stats = result.get("screening_stats")
         if not screening_stats and "studies" in result:
             screening_stats = {
@@ -1288,9 +1331,10 @@ def reanalyze():
     if is_removed_exposure(exposure):
         return jsonify({"error": "This exposure has been removed from MetaHeart."}), 400
     # A hierarchy-mode selection must resolve to this mode's saved source rows.
-    if any(isinstance(row, dict) and row.get('subexposure_projection_id') for row in studies):
+    if is_fair_opt_in(data) or any(isinstance(row, dict) and row.get('subexposure_projection_id') for row in studies):
         path = get_cache_path(disease, exposure, 'Incidence', True)
         packet = load_json(path, {})
+        packet['studies'] = adapt_trusted_source_rows(packet.get('studies', []), BASE_DIR, exposure)
         allowed = {row.get('subexposure_projection_id'): row for row in packet.get('studies', [])}
         validated = []
         seen = set()
@@ -1304,10 +1348,9 @@ def reanalyze():
                 if field in requested:row[field]=requested[field]
             validated.append(row)
         studies = validated
-    # The quality dropdown controls table visibility; Fair never enters pooling.
     from scripts.dietary_only_policy import apply_row
     studies = [apply_row(study, exposure) for study in studies]
-    studies = [s for s in studies if str(s.get('Quality Score') or '').strip().lower() != 'fair']
+    studies = quality_request_rows(studies, data, exposure)
     quality_filter = data.get('quality_filter', 'Moderate+')
 
     if quality_filter == 'Moderate+':
@@ -1344,6 +1387,10 @@ def reanalyze():
 
 def get_last_updated_time():
     """Find the latest modification time of any file in CACHE_DIR as a Unix timestamp."""
+    if LOCAL_SCREENING_VIEW and os.path.abspath(CACHE_DIR) == LOCAL_SCREENING_VIEW['cache_root']:
+        updated_at = LOCAL_SCREENING_VIEW['coverage'].get('updated_at')
+        if updated_at:
+            return datetime.fromisoformat(updated_at.replace('Z', '+00:00')).timestamp()
     latest_time = 0.0
     if os.path.exists(CACHE_DIR):
         for root, dirs, files in os.walk(CACHE_DIR):
@@ -1375,6 +1422,7 @@ def get_config():
     return jsonify({
         "read_only": READ_ONLY_MODE,
         "cached_exposures": sorted(exposures),
+        "screening_coverage": public_coverage(LOCAL_SCREENING_VIEW),
         "last_updated": get_last_updated_time(),
         "default_disease": DEFAULT_DISEASE,
         "outcomes": ["Incidence"],

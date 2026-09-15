@@ -35,13 +35,14 @@ from openai import OpenAI
 from effect_measure import normalize_effect_type
 from scripts.relaxed_poolability import complete as complete_quantitative, prefer_adjusted, POLICY_INSTRUCTIONS, VERSION as QUANTITATIVE_POLICY_VERSION
 from scripts import pdf_only_source_policy
+from scripts.outcome_scope_policy import OUTCOME_SCOPE_INSTRUCTIONS
 
 
 CHATGPT_FIRST_MODEL = "gpt-5.6-luna"
 CHATGPT_SECOND_MODEL = "gpt-5.6-sol"
 CHATGPT_FULL_TEXT_MODEL = "gpt-5.6-luna"
 CLAUDE_SECOND_MODEL = "claude-opus-5"
-GEMINI_FULL_TEXT_MODEL = "gemini-3.7"
+GEMINI_FULL_TEXT_MODEL = "gemini-3.7-flash"
 DEEPSEEK_FIRST_MODEL = "deepseek-v4-flash"
 DEEPSEEK_SECOND_MODEL = "deepseek-v4-pro"
 DEEPSEEK_FULL_TEXT_MODEL = "deepseek-v4-flash"
@@ -134,7 +135,7 @@ EXCLUSION_CODES = frozenset(
 )
 JBI_TOTALS = {"cohort": 11, "case_control": 10, "cross_sectional": 8, "rct": 13}
 FIRST_SCREEN_PROTOCOL_VERSION = 12
-SCREENING_PROTOCOL_VERSION = 14
+SCREENING_PROTOCOL_VERSION = 15
 WALD_RATIO_EFFECT_TYPES = frozenset({"OR", "RR", "IRR", "HR"})
 WALD_95_Z = NormalDist().inv_cdf(0.975)
 WALD_CONFIDENCE_INTERVAL_METHOD = (
@@ -358,8 +359,8 @@ Neither exposure classification nor missing optional descriptors blocks pooling.
 
 
 from scripts.dietary_only_policy import PROMPT as DIETARY_ONLY_PROMPT
-SECOND_INSTRUCTIONS += POLICY_INSTRUCTIONS + "\n" + DIETARY_ONLY_PROMPT
-FULL_TEXT_INSTRUCTIONS += POLICY_INSTRUCTIONS + "\n" + DIETARY_ONLY_PROMPT
+SECOND_INSTRUCTIONS += POLICY_INSTRUCTIONS + "\n" + DIETARY_ONLY_PROMPT + "\n" + OUTCOME_SCOPE_INSTRUCTIONS
+FULL_TEXT_INSTRUCTIONS += POLICY_INSTRUCTIONS + "\n" + DIETARY_ONLY_PROMPT + "\n" + OUTCOME_SCOPE_INSTRUCTIONS
 
 class ScreeningValidationError(ValueError):
     """A model response violated the screening packet contract."""
@@ -375,6 +376,14 @@ class ScreeningResponseError(RuntimeError):
 
 class UnresolvedScreeningProblems(RuntimeError):
     """Recoverable work-unit problems remained after the deferred revisit."""
+
+
+class DeferredScreeningPassComplete(UnresolvedScreeningProblems):
+    """Untouched R2 work was attempted; failed contexts are held for later."""
+
+    def __init__(self, report: dict[str, Any]):
+        self.report = report
+        super().__init__("R2 main pass finished with explicitly deferred contexts")
 
 
 class _ScreeningCallCancelled(RuntimeError):
@@ -1798,6 +1807,23 @@ def _normalise_evidence(
         if not entry["url"].startswith("https://"):
             raise ScreeningValidationError(f"Evidence URL for {field} must be HTTPS")
         parsed = urlparse(entry["url"])
+        # PMC migrated its official article URLs from this exact NCBI route.
+        # Canonicalize only the same source article, retaining strict host and
+        # identity checks for every other URL. Raw model responses remain in
+        # the response journal for audit.
+        legacy_pmc = re.fullmatch(r"/pmc/articles/(PMC[0-9]+)/?", parsed.path, flags=re.IGNORECASE)
+        if (
+            entry["source"] == "full_text"
+            and parsed.netloc in {"www.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov"}
+            and legacy_pmc
+            and source_identifier
+            and legacy_pmc.group(1).casefold() == source_identifier.casefold()
+            and not parsed.query
+        ):
+            entry["url"] = f"https://pmc.ncbi.nlm.nih.gov/articles/{source_identifier.upper()}/"
+            if parsed.fragment:
+                entry["url"] += "#" + parsed.fragment
+            parsed = urlparse(entry["url"])
         required_host = (
             "pubmed.ncbi.nlm.nih.gov"
             if entry["source"] == "abstract"
@@ -2178,10 +2204,11 @@ def _require_numeric_support(
             evidence["excerpt"] = repaired_excerpt
             if components:
                 equation = " + ".join(_format_numeric_component(item) for item in components)
-                evidence["location"] = one_line(
-                    f"{evidence.get('location')}; {field} derived from reported group counts "
-                    f"{equation} = {_format_numeric_component(float(value))}"
-                )
+                annotation = (f"{field} derived from reported group counts "
+                              f"{equation} = {_format_numeric_component(float(value))}")
+                location = one_line(evidence.get("location"))
+                if annotation not in location.split("; "):
+                    evidence["location"] = one_line(f"{location}; {annotation}")
             return
     excerpt_numbers = _numbers_in_text((evidence or {}).get("excerpt"))
     if any(math.isclose(float(value), number, rel_tol=1e-9, abs_tol=1e-12) for number in excerpt_numbers):
@@ -2817,7 +2844,7 @@ def _screening_progress_root(output_dir: Path, track: str, stage: str) -> Path:
 
 
 @contextmanager
-def _exclusive_screening_stage_lock(output_dir: Path, track: str, stage: str):
+def _exclusive_screening_stage_lock(output_dir: Path, track: str, stage: str, *, wait: bool = False):
     """Prevent concurrent runners from issuing duplicate paid stage calls."""
     output_dir.mkdir(parents=True, exist_ok=True)
     lock_path = output_dir / f"{track}_{stage}_screen.lock"
@@ -2825,7 +2852,7 @@ def _exclusive_screening_stage_lock(output_dir: Path, track: str, stage: str):
     locked = False
     try:
         try:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
         except BlockingIOError as exc:
             raise RuntimeError(
                 f"{track} {stage}-screen stage is already running for this output directory"
@@ -2988,6 +3015,20 @@ def _validate_durable_screening_results(
                         f"Durable second-screen extraction is invalid for {cid}"
                     )
                 replay_extraction = dict(extraction)
+                # Reconstruct source inputs before recomputing derived metadata;
+                # otherwise canonical labels and assumed levels erase their
+                # own provenance during the strict durable replay comparison.
+                if extraction.get("reported_effect_type") is not None:
+                    replay_extraction["effect_type"] = extraction["reported_effect_type"]
+                if (extraction.get("ci_level_assumed") is True
+                        or extraction.get("ci_confidence_level_source") == "Explicit confidence interval evidence"):
+                    replay_extraction["ci_confidence_level"] = None
+                if extraction.get("ci_original_reported_bounds") is not None:
+                    original_bounds = extraction["ci_original_reported_bounds"]
+                    if not isinstance(original_bounds, list) or len(original_bounds) != 2:
+                        raise ScreeningValidationError(f"Invalid source confidence interval for {cid}")
+                    replay_extraction["ci_lower"], replay_extraction["ci_upper"] = original_bounds
+                    replay_extraction["ci_confidence_level"] = extraction.get("ci_original_confidence_level")
                 # Preserve inequality semantics during validation. Replaying the
                 # normalized numeric p-value alone would turn `<0.01` into an
                 # exact 0.01 and is the reason shards must not call validate_second.
@@ -3617,7 +3658,7 @@ def _problem_unit_key(track: str, stage: str, context_ids: Iterable[str]) -> str
 def _safe_problem_error(error: Exception) -> str:
     value = one_line(error)
     value = re.sub(
-        r"(?i)(api[_ -]?key|authorization|bearer)(\s*[:=]?\s*)\S+",
+        r"(?i)(api[_ -]?key|key|authorization|bearer)(\s*[:=]?\s*)\S+",
         r"\1\2[REDACTED]",
         value,
     )
@@ -3787,6 +3828,8 @@ def _run_units_with_problem_deferral(
     call_gate: _ScreeningCallGate | None = None,
     adaptive_retry_split: Callable[[Any, Exception], list[Any] | None] | None = None,
     process_retry_unit: Callable[[Any], Any] | None = None,
+    continue_on_errors: bool = False,
+    retry_deferred_once: bool = False,
 ) -> None:
     """Finish ordinary work first, then revisit recoverable problem units.
 
@@ -3814,6 +3857,9 @@ def _run_units_with_problem_deferral(
         else:
             with state_lock:
                 yield
+
+    if retry_deferred_once and not continue_on_errors:
+        raise ValueError("retry_deferred_once requires continue_on_errors")
 
     def metadata(unit: Any) -> tuple[str, list[str], str]:
         context_ids = sorted(context_ids_for(unit))
@@ -3865,7 +3911,10 @@ def _run_units_with_problem_deferral(
             deferred_context_ids.intersection(context_ids)
         )
 
-    ordered_units = sorted(units, key=was_deferred)
+    ordered_units = (
+        [unit for unit in units if not was_deferred(unit)]
+        if continue_on_errors and not retry_deferred_once else sorted(units, key=was_deferred)
+    )
     cancelled = object()
 
     def defer(unit: Any, error: Exception) -> None:
@@ -3971,7 +4020,8 @@ def _run_units_with_problem_deferral(
             failed.append((unit, error))
             consecutive_failures += 1
             if (
-                breaker is None
+                not continue_on_errors
+                and breaker is None
                 and consecutive_failures
                 >= MAX_CONSECUTIVE_RECOVERABLE_UNIT_FAILURES
             ):
@@ -4089,6 +4139,10 @@ def _run_units_with_problem_deferral(
     )
     if unexpected_splits:  # pragma: no cover - internal programming guard
         raise AssertionError("The ordinary screening pass cannot create retry splits")
+    if continue_on_errors:
+        # This pass deliberately does not retry either old or new failures.
+        # The R2 caller verifies that every remaining context is in the ledger.
+        return
     deferred_this_pass = [unit for unit, _error in deferred_outcomes]
 
     if deferred_this_pass:
@@ -4277,6 +4331,7 @@ def _run_first_track_locked(
     *,
     concurrency: int = DEFAULT_FIRST_SCREEN_CONCURRENCY,
 ) -> dict[str, Any]:
+    retry_deferred_once = os.environ.get("FIRST_SCREEN_RETRY_DEFERRED_ONCE", "0") == "1"
     output_path = output_dir / f"{runtime.name}_first_screen.json"
     progress_path = output_dir / f"{runtime.name}_first_screen_progress.json"
     expected = expected_contexts(candidates)
@@ -4519,6 +4574,8 @@ def _run_first_track_locked(
                 exposure_weights=_exposure_weights(batch_expected.values()),
                 on_usage=persist_progress,
                 call_gate=call_gate,
+                call_attempts=1 if retry_deferred_once else 3,
+                validation_attempts=1 if retry_deferred_once else 2,
             )
         except ScreeningValidationError as exc:
             # Only a response that exhausted R1's strict correction attempt is
@@ -4599,10 +4656,36 @@ def _run_first_track_locked(
         call_gate=call_gate,
         adaptive_retry_split=adaptive_retry_split,
         process_retry_unit=process_retry_unit,
+        continue_on_errors=retry_deferred_once,
+        retry_deferred_once=retry_deferred_once,
     )
 
     results = sorted(progress.values(), key=lambda item: item["context_id"])
     if len(results) != len(expected):
+        if retry_deferred_once:
+            pending = set(expected) - set(progress)
+            recorded = {cid for problem in deferred_by_key.values() for cid in problem.get("context_ids", [])}
+            if pending - recorded:
+                raise ScreeningValidationError("R1 retry pass left unattempted contexts without error records")
+            errors = [{"unit_key": problem["unit_key"], "problem_type": problem.get("problem_type"),
+                       "last_error": _safe_problem_error(RuntimeError(problem.get("last_error", ""))),
+                       "last_deferred_at": problem.get("last_deferred_at"),
+                       "context_ids": sorted(pending.intersection(problem.get("context_ids", [])))}
+                      for problem in deferred_by_key.values()
+                      if pending.intersection(problem.get("context_ids", []))]
+            report = {
+                "schema_version": 1, "status": "retry_pass_complete_with_deferred",
+                "updated_at": utc_now(), "track": runtime.name, "stage": "first",
+                "model": runtime.first_model, "input_digest": input_digest,
+                "total_contexts": len(expected), "completed_contexts": len(progress),
+                "deferred_contexts": len(pending), "untouched_contexts": 0,
+                "automatic_retries": False, "retry_policy": "one_retry_then_record_and_proceed",
+                "errors": sorted(errors, key=lambda row: row["unit_key"]),
+            }
+            persist_progress()
+            save_json(output_dir / f"{runtime.name}_first_screen_pass_report.json", report)
+            _update_cost_report(output_dir, runtime)
+            raise DeferredScreeningPassComplete(report)
         raise ScreeningValidationError(f"{runtime.name} first screen is incomplete")
     packet = {
         "schema_version": 2,
@@ -4697,18 +4780,45 @@ def _run_second_track_locked(
     *,
     concurrency: int = DEFAULT_SECOND_SCREEN_CONCURRENCY,
 ) -> dict[str, Any]:
+    retry_deferred_once = os.environ.get("SECOND_SCREEN_RETRY_DEFERRED_ONCE", "0") == "1"
+    continue_on_errors = retry_deferred_once or os.environ.get("SECOND_SCREEN_CONTINUE_ON_ERROR", "0") == "1"
     output_path = output_dir / f"{runtime.name}_second_screen.json"
     progress_path = output_dir / f"{runtime.name}_second_screen_progress.json"
     all_expected = expected_contexts(candidates)
-    first_packet = _validated_completed_screening_output(
-        first_packet,
-        track=runtime.name,
-        stage="first",
-        model=runtime.first_model,
-        input_digest=first_input_digest(candidates, runtime.first_model),
-        expected=all_expected,
-        candidates=candidates,
-    )
+    first_digest = first_input_digest(candidates, runtime.first_model)
+    if runtime.name == "claude_gemini" and first_packet.get("role") == "shared_gpt_r1_input":
+        # Sharing an authenticated source does not generate a second billed R1.
+        # Validate the paid original and exact shared content before accepting
+        # the deliberately zero-usage validation input.
+        source = _load_json_strict(output_dir / "chatgpt_first_screen.json", "shared R1 source")
+        _validated_completed_screening_output(
+            source, track="chatgpt", stage="first", model=runtime.first_model,
+            input_digest=first_digest, expected=all_expected, candidates=candidates,
+        )
+        _validate_packet_header(first_packet, stage="first", track=runtime.name, expected_model=runtime.first_model)
+        if (
+            first_packet.get("source_packet_sha256") != (source.get("packet_sha256") or stable_json_digest(source))
+            or first_packet.get("source_track") != "chatgpt"
+            or first_packet.get("source_model") != runtime.first_model
+            or first_packet.get("source_packet") != "chatgpt_first_screen.json"
+            or first_packet.get("input_digest") != first_digest
+            or first_packet.get("source_input_digest") != first_digest
+            or first_packet.get("results") != source["results"]
+            or first_packet.get("usage") != empty_usage(runtime.first_model)
+            or first_packet.get("r1_calls_performed_for_validation") != 0
+            or any(first_packet.get(key) != source.get(key) for key in ("source_candidates", "source_contexts", "pass", "fail"))
+        ):
+            raise ScreeningValidationError("Shared R1 does not match its validated paid source")
+    else:
+        first_packet = _validated_completed_screening_output(
+            first_packet,
+            track=runtime.name,
+            stage="first",
+            model=runtime.first_model,
+            input_digest=first_digest,
+            expected=all_expected,
+            candidates=candidates,
+        )
     passing = {
         item["context_id"]: item
         for item in first_packet.get("results", [])
@@ -4918,6 +5028,24 @@ def _run_second_track_locked(
         for batch_number, article_batch in work_units
     }
 
+    if continue_on_errors:
+        held = {cid for problem in deferred_by_key.values() for cid in problem.get("context_ids", [])}
+        original_units = work_units
+        work_units = []
+        unit_contexts = {}
+        # Make each request its own work unit. A failure in one subchunk must
+        # not suppress the other exposure/outcome contexts from that article.
+        for _number, article_batch in original_units:
+            ids = [cid for cid in _unit_context_ids(article_batch, contexts_by_pmid, context_rank)
+                   if cid not in progress and (retry_deferred_once or cid not in held)]
+            for chunk in _chunks(ids, SECOND_SCREEN_CONTEXTS_PER_CALL):
+                number = len(work_units) + 1
+                work_units.append((number, article_batch))
+                unit_contexts[number] = chunk
+        print(f"{runtime.name} second: {len(progress)} saved contexts; "
+              f"{len(held - set(progress))} previously deferred; {len(work_units)} "
+              f"{'retry-once' if retry_deferred_once else 'untouched'} request units", flush=True)
+
     def context_ids_for(unit: tuple[int, list[dict[str, Any]]]) -> list[str]:
         batch_number, _article_batch = unit
         return unit_contexts[batch_number]
@@ -4961,12 +5089,19 @@ def _run_second_track_locked(
                     # omit a data-poor context or repeat an invalid field.  A
                     # second failure still propagates into the durable
                     # defer/resume and circuit-breaker contract.
-                    validation_attempts=2 if len(pending_ids) == 1 else 1,
+                    validation_attempts=1 if continue_on_errors else (2 if len(pending_ids) == 1 else 1),
                     call_attempts=1,
                     call_gate=call_gate,
                 )
             except Exception as exc:
-                if _is_adaptive_split_error(exc) and len(pending_ids) > 1:
+                if continue_on_errors and not isinstance(exc, (*RECOVERABLE_SCREENING_PROBLEMS, _ScreeningCallCancelled)):
+                    # Provider 4xx responses and malformed nested model fields
+                    # are request-local failures too. Disk writes are outside
+                    # this handler, so persistence failures still stop safely.
+                    raise ScreeningResponseError(
+                        f"{runtime.name} second request/response error ({type(exc).__name__}): {_safe_problem_error(exc)}"
+                    ) from exc
+                if not continue_on_errors and _is_adaptive_split_error(exc) and len(pending_ids) > 1:
                     midpoint = len(pending_ids) // 2
                     print(
                         f"{runtime.name} second screen: adaptively splitting "
@@ -4982,15 +5117,30 @@ def _run_second_track_locked(
             # interruption never rebills it, while the shared lock serializes
             # shard -> manifest advancement across workers.
             with state_lock:
-                durable_results = _write_screening_result_shard(
-                    output_dir,
-                    track=runtime.name,
-                    stage="second",
-                    model=runtime.second_model,
-                    input_digest=input_digest,
-                    results=results,
-                    expected=expected,
-                )
+                try:
+                    durable_results = _write_screening_result_shard(
+                        output_dir,
+                        track=runtime.name,
+                        stage="second",
+                        model=runtime.second_model,
+                        input_digest=input_digest,
+                        results=results,
+                        expected=expected,
+                    )
+                except ScreeningValidationError as exc:
+                    if continue_on_errors:
+                        # Keep already-billed returned rows for later diagnosis,
+                        # distinct from accepted result shards and pooling input.
+                        rejected = {
+                            "schema_version": 1, "status": "rejected_pending_review",
+                            "created_at": utc_now(), "track": runtime.name,
+                            "stage": "second", "model": runtime.second_model,
+                            "input_digest": input_digest, "context_ids": pending_ids,
+                            "error": _safe_problem_error(exc), "results": results,
+                        }
+                        save_json(output_dir / f"{runtime.name}_second_screen_rejected_results"
+                                  / f"rejected_{stable_json_digest(results)}.json", rejected)
+                    raise
                 progress.update(
                     {item["context_id"]: item for item in durable_results}
                 )
@@ -5025,10 +5175,36 @@ def _run_second_track_locked(
         max_workers=concurrency,
         state_lock=state_lock,
         call_gate=call_gate,
+        continue_on_errors=continue_on_errors,
+        retry_deferred_once=retry_deferred_once,
     )
 
     results = sorted(progress.values(), key=lambda item: item["context_id"])
     if len(results) != len(expected):
+        if continue_on_errors:
+            pending = set(expected) - set(progress)
+            recorded = {cid for problem in deferred_by_key.values() for cid in problem.get("context_ids", [])}
+            if pending - recorded:
+                raise ScreeningValidationError("R2 main pass left unattempted contexts without error records")
+            errors = [{"unit_key": problem["unit_key"], "problem_type": problem.get("problem_type"),
+                       "last_error": _safe_problem_error(RuntimeError(problem.get("last_error", ""))),
+                       "last_deferred_at": problem.get("last_deferred_at"),
+                       "context_ids": sorted(pending.intersection(problem.get("context_ids", [])))}
+                      for problem in deferred_by_key.values()
+                      if pending.intersection(problem.get("context_ids", []))]
+            report = {
+                "schema_version": 1, "status": "retry_pass_complete_with_deferred" if retry_deferred_once else "main_pass_complete_with_deferred",
+                "updated_at": utc_now(), "track": runtime.name, "stage": "second",
+                "model": runtime.second_model, "input_digest": input_digest,
+                "total_contexts": len(expected), "completed_contexts": len(progress),
+                "deferred_contexts": len(pending), "untouched_contexts": 0,
+                "automatic_retries": False, "retry_policy": "one_retry_then_record_and_proceed" if retry_deferred_once else "defer_until_after_both_r2_passes",
+                "errors": sorted(errors, key=lambda row: row["unit_key"]),
+            }
+            persist_progress()
+            save_json(output_dir / f"{runtime.name}_second_screen_pass_report.json", report)
+            _update_cost_report(output_dir, runtime)
+            raise DeferredScreeningPassComplete(report)
         raise ScreeningValidationError(f"{runtime.name} second screen is incomplete")
     packet = {
         "schema_version": 2,

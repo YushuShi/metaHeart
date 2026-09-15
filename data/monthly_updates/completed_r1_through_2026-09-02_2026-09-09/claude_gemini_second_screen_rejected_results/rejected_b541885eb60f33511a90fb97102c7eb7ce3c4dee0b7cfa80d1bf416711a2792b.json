@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T07:57:36.183493-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "28613982|Phosphorus|Cardiovascular disease",
+    "28614536|Alcohol|Cardiovascular disease",
+    "28615253|Calcium|Cardiovascular disease",
+    "28615253|Calcium|Stroke",
+    "28615253|Phosphorus|Cardiovascular disease",
+    "28615253|Phosphorus|Stroke",
+    "28616432|Omega-3 fatty acids|Myocardial infarction",
+    "28616555|Vitamin B12|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 28615253|Calcium|Stroke",
+  "results": [
+    {
+      "context_id": "28613982|Phosphorus|Cardiovascular disease",
+      "pmid": "28613982",
+      "pmcid": "PMC5686387",
+      "published_date": "2017-08-21",
+      "title": "Dietary Phosphorus Intake and the Kidney.",
+      "authors": [
+        "Chang AR",
+        "Anderson C"
+      ],
+      "journal": "Annual review of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28613982/",
+      "exposure": "Phosphorus",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary phosphorus and kidney health, not an original study of incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28614536|Alcohol|Cardiovascular disease",
+      "pmid": "28614536",
+      "pmcid": "",
+      "published_date": "2017-04-01",
+      "title": "Implications of alcoholic cirrhosis in atherosclerosis of autopsied patients.",
+      "authors": [
+        "Silveira LAMD",
+        "Torquato BGS",
+        "Oliveira MS",
+        "Juliano GR",
+        "Oliveira LF",
+        "Cavellani CL",
+        "Ramalho LS",
+        "Espindula AP",
+        "Teixeira VPA",
+        "Ferraz MLF"
+      ],
+      "journal": "Revista da Associacao Medica Brasileira (1992)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28614536/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The autopsy study reports degree of aortic atherosclerosis and fibrosis, not incidence of cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28615253|Calcium|Cardiovascular disease",
+      "pmid": "28615253",
+      "pmcid": "",
+      "published_date": "2017-07-01",
+      "title": "Dietary calcium intake and risk of cardiovascular disease, stroke, and fracture in a population with low calcium intake.",
+      "authors": [
+        "Kong SH",
+        "Kim JH",
+        "Hong AR",
+        "Cho NH",
+        "Shin CS"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Korean cohort reporting adjusted hazard ratios for incident cardiovascular disease by quartile of dietary calcium intake in women.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.49,
+        "effect_type": "HR",
+        "ci_lower": 0.29,
+        "ci_upper": 0.83,
+        "p_value": 0.007832373086693191,
+        "ci_confidence_level": 95,
+        "total_n": 2153,
+        "cases": 150,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "Republic of Korea",
+        "location": "Ansung-Ansan, Korea",
+        "ethnicity": "Korean",
+        "population": "men and women aged >50 y in a population with low calcium intake",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Most previous reports have evaluated populations with high calcium intake.<b>Objective:</b> We aimed to evaluate whether high dietary calcium intake was associated with the risk of CVD, stroke, and fracture in a population with low calcium intake.<b>Design:</b> In a prospective cohort study beginning in 2001 in Ansung-Ansan, Korea, 2158 men and 2153 women aged >50 y were evaluated for all-cause mortality, CVD, stroke, and fractures over a median 9-y follow-up.<b>Results:</b> During follow-up, 242 and 100 deaths, 149 and 150 CVD events, 58 and 82 stroke events, and 211 and 292 incident fractures occurred in men and women, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "cases": {
+            "excerpt": "Most previous reports have evaluated populations with high calcium intake.<b>Objective:</b> We aimed to evaluate whether high dietary calcium intake was associated with the risk of CVD, stroke, and fracture in a population with low calcium intake.<b>Design:</b> In a prospective cohort study beginning in 2001 in Ansung-Ansan, Korea, 2158 men and 2153 women aged >50 y were evaluated for all-cause mortality, CVD, stroke, and fractures over a median 9-y follow-up.<b>Results:</b> During follow-up, 242 and 100 deaths, 149 and 150 CVD events, 58 and 82 stroke events, and 211 and 292 incident fractures occurred in men and women, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "In women, CVD risk and dietary calcium intake showed a U-shaped association; the HRs (95% CIs) without adjustment relative to the first quartile were 0.71 (0.47, 1.07), 0.57 (0.36, 0.88), and 0.52 (0.33, 0.83) for quartiles 2, 3, and 4, respectively, and the values after adjustment were 0.70 (0.45, 1.07), 0.51 (0.31, 0.81), and 0.49 (0.29, 0.83) for quartiles 2, 3, and 4, respectively.<b>Conclusion:</b> In Korean women, increased dietary calcium intake was associated with a decreased CVD risk, but it did not influence the risk of stroke or fracture.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In women, CVD risk and dietary calcium intake showed a U-shaped association; the HRs (95% CIs) without adjustment relative to the first quartile were 0.71 (0.47, 1.07), 0.57 (0.36, 0.88), and 0.52 (0.33, 0.83) for quartiles 2, 3, and 4, respectively, and the values after adjustment were 0.70 (0.45, 1.07), 0.51 (0.31, 0.81), and 0.49 (0.29, 0.83) for quartiles 2, 3, and 4, respectively.<b>Conclusion:</b> In Korean women, increased dietary calcium intake was associated with a decreased CVD risk, but it did not influence the risk of stroke or fracture.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "In a prospective cohort study beginning in 2001 in Ansung-Ansan, Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "timing": {
+            "excerpt": "over a median 9-y follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "continent": {
+            "excerpt": "Ansung-Ansan, Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "ethnicity": {
+            "excerpt": "In Korean women, increased dietary calcium intake was associated with a decreased CVD risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Conclusion"
+          },
+          "location": {
+            "excerpt": "prospective cohort study beginning in 2001 in Ansung-Ansan, Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "gender": {
+            "excerpt": "In women, CVD risk and dietary calcium intake showed a U-shaped association",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          },
+          "exposure_measurement": {
+            "excerpt": "energy-adjusted dietary calcium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.26825614809878534,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "28615253|Calcium|Stroke",
+      "pmid": "28615253",
+      "pmcid": "",
+      "published_date": "2017-07-01",
+      "title": "Dietary calcium intake and risk of cardiovascular disease, stroke, and fracture in a population with low calcium intake.",
+      "authors": [
+        "Kong SH",
+        "Kim JH",
+        "Hong AR",
+        "Cho NH",
+        "Shin CS"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The same prospective cohort reports incident stroke events in relation to dietary calcium intake, although no stroke-specific effect estimate is given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 4311,
+        "cases": 140,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "Republic of Korea",
+        "location": "Ansung-Ansan, Korea",
+        "ethnicity": "Korean",
+        "population": "men and women aged >50 y in a population with low calcium intake",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Most previous reports have evaluated populations with high calcium intake.<b>Objective:</b> We aimed to evaluate whether high dietary calcium intake was associated with the risk of CVD, stroke, and fracture in a population with low calcium intake.<b>Design:</b> In a prospective cohort study beginning in 2001 in Ansung-Ansan, Korea, 2158 men and 2153 women aged >50 y were evaluated for all-cause mortality, CVD, stroke, and fractures over a median 9-y follow-up.<b>Results:</b> During follow-up, 242 and 100 deaths, 149 and 150 CVD events, 58 and 82 stroke events, and 211 and 292 incident fractures occurred in men and women, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design; total_n derived from reported group counts 2158 + 2153 = 4311"
+          },
+          "cases": {
+            "excerpt": "Most previous reports have evaluated populations with high calcium intake.<b>Objective:</b> We aimed to evaluate whether high dietary calcium intake was associated with the risk of CVD, stroke, and fracture in a population with low calcium intake.<b>Design:</b> In a prospective cohort study beginning in 2001 in Ansung-Ansan, Korea, 2158 men and 2153 women aged >50 y were evaluated for all-cause mortality, CVD, stroke, and fractures over a median 9-y follow-up.<b>Results:</b> During follow-up, 242 and 100 deaths, 149 and 150 CVD events, 58 and 82 stroke events, and 211 and 292 incident fractures occurred in men and women, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results; cases derived from reported group counts 58 + 82 = 140"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "In a prospective cohort study beginning in 2001 in Ansung-Ansan, Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "timing": {
+            "excerpt": "over a median 9-y follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "continent": {
+            "excerpt": "Ansung-Ansan, Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "ethnicity": {
+            "excerpt": "In Korean women, increased dietary calcium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Conclusion"
+          },
+          "location": {
+            "excerpt": "prospective cohort study beginning in 2001 in Ansung-Ansan, Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "gender": {
+            "excerpt": "2158 men and 2153 women aged >50 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Design"
+          },
+          "exposure_measurement": {
+            "excerpt": "energy-adjusted dietary calcium intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "28615253|Phosphorus|Cardiovascular disease",
+      "pmid": "28615253",
+      "pmcid": "",
+      "published_date": "2017-07-01",
+      "title": "Dietary calcium intake and risk of cardiovascular disease, stroke, and fracture in a population with low calcium intake.",
+      "authors": [
+        "Kong SH",
+        "Kim JH",
+        "Hong AR",
+        "Cho NH",
+        "Shin CS"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+      "exposure": "Phosphorus",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Phosphorus intake is mentioned only incidentally as a correlate of calcium intake, with no phosphorus-specific cardiovascular disease result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28615253|Phosphorus|Stroke",
+      "pmid": "28615253",
+      "pmcid": "",
+      "published_date": "2017-07-01",
+      "title": "Dietary calcium intake and risk of cardiovascular disease, stroke, and fracture in a population with low calcium intake.",
+      "authors": [
+        "Kong SH",
+        "Kim JH",
+        "Hong AR",
+        "Cho NH",
+        "Shin CS"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28615253/",
+      "exposure": "Phosphorus",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Phosphorus intake is only a descriptive correlate and no phosphorus-specific stroke result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28616432|Omega-3 fatty acids|Myocardial infarction",
+      "pmid": "28616432",
+      "pmcid": "PMC5463556",
+      "published_date": "2017",
+      "title": "Effect of Pretreatment with Omega-3 Supplement on Cardiac Necrosis Markers in Chronic Kidney Disease Patients Undergoing Elective Percutaneous Coronary Intervention.",
+      "authors": [
+        "Foroughinia F",
+        "Foroozmehr M"
+      ],
+      "journal": "Journal of research in pharmacy practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28616432/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "Omega-3 was given to established coronary patients just before elective PCI, with periprocedural cardiac necrosis markers rather than incident myocardial infarction in a disease-free population.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "28616555|Vitamin B12|Coronary heart disease",
+      "pmid": "28616555",
+      "pmcid": "PMC5454152",
+      "published_date": "2017-03-01",
+      "title": "<i>MTRR</i> rs326119 polymorphism is associated with plasma concentrations of homocysteine and cobalamin, but not with congenital heart disease or coronary atherosclerosis in Brazilian patients.",
+      "authors": [
+        "Horita M",
+        "Bueno CT",
+        "Horimoto AR",
+        "Lemos PA",
+        "Morandini-Filho AA",
+        "Krieger JE",
+        "Santos PCJL",
+        "Pereira AC"
+      ],
+      "journal": "International journal of cardiology. Heart & vasculature",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28616555/",
+      "exposure": "Vitamin B12",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study examines an MTRR polymorphism and cobalamin concentrations, with no population-wide vitamin B12 exposure estimate for incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

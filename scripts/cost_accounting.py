@@ -346,6 +346,10 @@ def _stage_usage(output_dir: Path, stage: str) -> dict[str, Any]:
     """Read usage without loading a completed packet's giant result array."""
     progress = output_dir / f"chatgpt_{stage}_progress.json"
     completed = output_dir / f"chatgpt_{stage}.json"
+    if ((stage == "first_screen" and _top_level_dict_field(completed, "r1_reuse"))
+            or (stage == "second_screen" and _top_level_dict_field(completed, "r2_reuse"))):
+        # The source checkpoint already accounts for these historical calls.
+        return {}
     if progress.is_file():
         return _top_level_dict_field(progress, "usage")
     return _top_level_dict_field(completed, "usage")
@@ -659,6 +663,9 @@ def find_repo_root(output_dir: Path) -> Path | None:
 def update_cost_report_for_run(output_dir: Path) -> Path:
     """Update root ``cost.txt`` in production or a local report in test runs."""
     repo_root = find_repo_root(output_dir)
+    if (output_dir / "completed_r1_manifest.json").is_file():
+        # Keep this partial campaign's new spending separate from the original.
+        return write_cost_report(output_dir, output_dir, output_dir / "cost.txt")
     if repo_root is None:
         # A standalone run still receives a durable report beside its packets.
         return write_cost_report(output_dir, output_dir, output_dir / "cost.txt")

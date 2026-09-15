@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "canonical_track": "combined",
+  "primary_track": "chatgpt",
+  "validation_track": "claude_gemini",
+  "input_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/recovered_r1_delta_2026-09-10",
+  "requested_models": {
+    "r1": "gpt-5.6-luna",
+    "r2": "gpt-5.6-sol",
+    "r3": "gpt-5.6-luna",
+    "validation-r2": "claude-opus-5",
+    "validation-r3": "gemini-3.7-flash",
+    "adjudicate": "gpt-6-astra"
+  },
+  "astra_source_scope": [
+    "title",
+    "abstract",
+    "mesh",
+    "available_full_text_if_unresolved"
+  ],
+  "reconciliation_policy": "nonpoolable-retain-richer-then-astra-abstract-fulltext-v1",
+  "excluded_outcomes": [
+    "hypertension",
+    "blood pressure"
+  ],
+  "stages": {
+    "r2": {
+      "status": "blocked",
+      "started_at": "2026-09-10T22:54:33.885921-04:00",
+      "error": {
+        "error_type": "DeferredScreeningPassComplete",
+        "http_status": null,
+        "reason": "The operation failed; durable screening checkpoints are preserved."
+      },
+      "updated_at": "2026-09-10T23:03:13.544713-04:00"
+    },
+    "validation-r2": {
+      "status": "blocked",
+      "started_at": "2026-09-10T23:03:13.548553-04:00",
+      "error": {
+        "error_type": "DeferredScreeningPassComplete",
+        "http_status": null,
+        "reason": "The operation failed; durable screening checkpoints are preserved."
+      },
+      "updated_at": "2026-09-10T23:07:22.973691-04:00"
+    }
+  },
+  "status": "blocked",
+  "current_stage": "validation-r2",
+  "updated_at": "2026-09-10T23:07:22.973701-04:00",
+  "r1_checkpoint": {
+    "checkpoint_present": false
+  },
+  "error": {
+    "error_type": "DeferredScreeningPassComplete",
+    "http_status": null,
+    "reason": "The operation failed; durable screening checkpoints are preserved."
+  }
+}

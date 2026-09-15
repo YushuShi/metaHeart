@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T06:12:15.790116-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "25948665|Magnesium|Ischemic stroke",
+    "25948665|Magnesium|Stroke",
+    "25948665|Potassium|Hemorrhagic stroke",
+    "25948665|Potassium|Ischemic stroke",
+    "25948665|Potassium|Stroke",
+    "25948669|Vitamin C|Coronary heart disease",
+    "25949965|Sugar-sweetened beverage intake|Cardiovascular disease",
+    "25950057|Copper|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 25948665|Magnesium|Stroke",
+  "results": [
+    {
+      "context_id": "25948665|Magnesium|Ischemic stroke",
+      "pmid": "25948665",
+      "pmcid": "PMC4441806",
+      "published_date": "2015-06-01",
+      "title": "Association between intakes of magnesium, potassium, and calcium and risk of stroke: 2 cohorts of US women and updated meta-analyses.",
+      "authors": [
+        "Adebamowo SN",
+        "Spiegelman D",
+        "Willett WC",
+        "Rexrode KM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+      "exposure": "Magnesium",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Ischemic stroke results are reported only for the combined 3-mineral diet score, so no magnesium-specific ischemic stroke estimate can be separated.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25948665|Magnesium|Stroke",
+      "pmid": "25948665",
+      "pmcid": "PMC4441806",
+      "published_date": "2015-06-01",
+      "title": "Association between intakes of magnesium, potassium, and calcium and risk of stroke: 2 cohorts of US women and updated meta-analyses.",
+      "authors": [
+        "Adebamowo SN",
+        "Spiegelman D",
+        "Willett WC",
+        "Rexrode KM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+      "exposure": "Magnesium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohorts of US women reporting magnesium intake and incident total stroke with a pooled multivariable relative risk and confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.87,
+        "effect_type": "RR",
+        "ci_lower": 0.78,
+        "ci_upper": 0.97,
+        "p_value": 0.012276638005319602,
+        "ci_confidence_level": 95,
+        "total_n": 180864,
+        "cases": 3780,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Women in the Nurses' Health Study I and II",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We examined associations between intakes of magnesium, potassium, and calcium and risk of incident stroke in 86,149 women in the Nurses' Health Study (NHS) I and 94,715 women in the NHS II. In this prospective cohort study, we calculated HRs of stroke by quintiles of intake for each mineral and for a combined diet score of all 3 minerals by using multivariate Cox proportional hazard models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, methods sentence; total_n derived from reported group counts 86149 + 94715 = 180864"
+          },
+          "cases": {
+            "excerpt": "During follow-up (30 y in the NHS I; 22 y in the NHS II) a total of 3780 incident stroke cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Pooled multivariate RRs of total stroke for women in the highest compared with the lowest quintiles were 0.87 (95% CI: 0.78, 0.97) for total magnesium, 0.89 (95% CI: 0.80, 0.99) for total potassium, and 0.97 (95% CI: 0.87, 1.09) for total calcium intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Pooled multivariate RRs of total stroke for women in the highest compared with the lowest quintiles were 0.87 (95% CI: 0.78, 0.97) for total magnesium, 0.89 (95% CI: 0.80, 0.99) for total potassium, and 0.97 (95% CI: 0.87, 1.09) for total calcium intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for women in the highest compared with the lowest quintiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In this prospective cohort study, we calculated HRs of stroke by quintiles of intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up (30 y in the NHS I; 22 y in the NHS II)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "2 cohorts of US women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "86,149 women in the Nurses' Health Study (NHS) I and 94,715 women in the NHS II",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "MeSH terms"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.05561381574696379,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "25948665|Potassium|Hemorrhagic stroke",
+      "pmid": "25948665",
+      "pmcid": "PMC4441806",
+      "published_date": "2015-06-01",
+      "title": "Association between intakes of magnesium, potassium, and calcium and risk of stroke: 2 cohorts of US women and updated meta-analyses.",
+      "authors": [
+        "Adebamowo SN",
+        "Spiegelman D",
+        "Willett WC",
+        "Rexrode KM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+      "exposure": "Potassium",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Hemorrhagic stroke is reported only for the combined 3-mineral diet score, so a potassium-specific estimate cannot be separated.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25948665|Potassium|Ischemic stroke",
+      "pmid": "25948665",
+      "pmcid": "PMC4441806",
+      "published_date": "2015-06-01",
+      "title": "Association between intakes of magnesium, potassium, and calcium and risk of stroke: 2 cohorts of US women and updated meta-analyses.",
+      "authors": [
+        "Adebamowo SN",
+        "Spiegelman D",
+        "Willett WC",
+        "Rexrode KM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+      "exposure": "Potassium",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Ischemic stroke is reported only for the combined 3-mineral diet score, so a potassium-specific estimate cannot be separated.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25948665|Potassium|Stroke",
+      "pmid": "25948665",
+      "pmcid": "PMC4441806",
+      "published_date": "2015-06-01",
+      "title": "Association between intakes of magnesium, potassium, and calcium and risk of stroke: 2 cohorts of US women and updated meta-analyses.",
+      "authors": [
+        "Adebamowo SN",
+        "Spiegelman D",
+        "Willett WC",
+        "Rexrode KM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+      "exposure": "Potassium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohorts of US women reporting potassium intake and incident total stroke with a pooled multivariable relative risk and confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.89,
+        "effect_type": "RR",
+        "ci_lower": 0.8,
+        "ci_upper": 0.99,
+        "p_value": 0.03205834706332246,
+        "ci_confidence_level": 95,
+        "total_n": 180864,
+        "cases": 3780,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Women in the Nurses' Health Study I and II",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We examined associations between intakes of magnesium, potassium, and calcium and risk of incident stroke in 86,149 women in the Nurses' Health Study (NHS) I and 94,715 women in the NHS II. In this prospective cohort study, we calculated HRs of stroke by quintiles of intake for each mineral and for a combined diet score of all 3 minerals by using multivariate Cox proportional hazard models.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, methods sentence; total_n derived from reported group counts 86149 + 94715 = 180864"
+          },
+          "cases": {
+            "excerpt": "During follow-up (30 y in the NHS I; 22 y in the NHS II) a total of 3780 incident stroke cases were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Pooled multivariate RRs of total stroke for women in the highest compared with the lowest quintiles were 0.87 (95% CI: 0.78, 0.97) for total magnesium, 0.89 (95% CI: 0.80, 0.99) for total potassium, and 0.97 (95% CI: 0.87, 1.09) for total calcium intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Pooled multivariate RRs of total stroke for women in the highest compared with the lowest quintiles were 0.87 (95% CI: 0.78, 0.97) for total magnesium, 0.89 (95% CI: 0.80, 0.99) for total potassium, and 0.97 (95% CI: 0.87, 1.09) for total calcium intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for women in the highest compared with the lowest quintiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In this prospective cohort study, we calculated HRs of stroke by quintiles of intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During follow-up (30 y in the NHS I; 22 y in the NHS II)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "2 cohorts of US women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "86,149 women in the Nurses' Health Study (NHS) I and 94,715 women in the NHS II",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25948665/",
+            "location": "MeSH terms"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.05436151305369905,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "25948669|Vitamin C|Coronary heart disease",
+      "pmid": "25948669",
+      "pmcid": "",
+      "published_date": "2015-06-01",
+      "title": "Genetically high plasma vitamin C, intake of fruit and vegetables, and risk of ischemic heart disease and all-cause mortality: a Mendelian randomization study.",
+      "authors": [
+        "Kobylecki CJ",
+        "Afzal S",
+        "Davey Smith G",
+        "Nordestgaard BG"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25948669/",
+      "exposure": "Vitamin C",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25949965|Sugar-sweetened beverage intake|Cardiovascular disease",
+      "pmid": "25949965",
+      "pmcid": "PMC4408699",
+      "published_date": "2015",
+      "title": "Childhood obesity: causes and consequences.",
+      "authors": [
+        "Sahoo K",
+        "Sahoo B",
+        "Choudhury AK",
+        "Sofi NY",
+        "Kumar R",
+        "Bhadoria AS"
+      ],
+      "journal": "Journal of family medicine and primary care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25949965/",
+      "exposure": "Sugar-sweetened beverage intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of childhood obesity causes and consequences with no original comparative incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "25950057|Copper|Cardiovascular disease",
+      "pmid": "25950057",
+      "pmcid": "",
+      "published_date": "2014",
+      "title": "[Assessment of the impact of environmental factors on the morbidity rate of respiratory and cardiovascular diseases in adolescents of the city of Samara].",
+      "authors": [
+        "Kharlamova EN",
+        "Val'tseva EA"
+      ],
+      "journal": "Gigiena i sanitariia",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25950057/",
+      "exposure": "Copper",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure is ecological soil heavy-metal pollution rather than an individual-level copper exposure of the requested type.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

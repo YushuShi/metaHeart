@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T13:20:30.353231-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "29844244|Animal protein intake|Heart failure",
+    "29844244|Dietary protein intake|Heart failure",
+    "29844244|Plant protein intake|Heart failure",
+    "29845071|Nitric oxide|Cardiovascular disease",
+    "29847446|Curcumin|Cardiovascular disease",
+    "29847446|Folic acid|Cardiovascular disease",
+    "29847446|Mediterranean diet|Cardiovascular disease",
+    "29847446|Resveratrol|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29844244|Animal protein intake|Heart failure",
+  "results": [
+    {
+      "context_id": "29844244|Animal protein intake|Heart failure",
+      "pmid": "29844244",
+      "pmcid": "PMC6023591",
+      "published_date": "2018-06-01",
+      "title": "Intake of Different Dietary Proteins and Risk of Heart Failure in Men: The Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "authors": [
+        "Virtanen HEK",
+        "Voutilainen S",
+        "Koskinen TT",
+        "Mursu J",
+        "Tuomainen TP",
+        "Virtanen JK"
+      ],
+      "journal": "Circulation. Heart failure",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+      "exposure": "Animal protein intake",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports animal protein intake and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.43,
+        "effect_type": "HR",
+        "ci_lower": 1,
+        "ci_upper": 2.03,
+        "p_value": 0.0476801745964451,
+        "ci_confidence_level": 95,
+        "total_n": 2441,
+        "cases": 334,
+        "comparison_type": "highest versus lowest quartile",
+        "design": "prospective cohort",
+        "timing": "Baseline examinations in 1984 to 1989; mean follow-up 22.2 years",
+        "continent": null,
+        "country": null,
+        "location": "Kuopio",
+        "ethnicity": "NA",
+        "population": "men aged 42 to 60 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 2441 men aged 42 to 60 years at the baseline examinations in 1984 to 1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During the mean follow-up of 22.2 years, 334 incident HF cases occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "For example, the hazard ratio in the highest versus lowest quartile was 1.43 (95% confidence interval: 1.00-2.03; <i>P</i>-trend=0.07) for total animal protein and 1.17 (95% confidence interval: 0.72-1.91; <i>P</i>-trend=0.35) for total plant protein. In middle-aged men, higher protein intake was marginally associated with increased risk of HF.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "For example, the hazard ratio in the highest versus lowest quartile was 1.43 (95% confidence interval: 1.00-2.03; <i>P</i>-trend=0.07) for total animal protein and 1.17 (95% confidence interval: 0.72-1.91; <i>P</i>-trend=0.35) for total plant protein.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the hazard ratio in the highest versus lowest quartile was 1.43",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "at the baseline examinations in 1984 to 1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During the mean follow-up of 22.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "the Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "The study included 2441 men aged 42 to 60 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Protein intakes at baseline were assessed with 4-day dietary records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1806246948001576,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "29844244|Dietary protein intake|Heart failure",
+      "pmid": "29844244",
+      "pmcid": "PMC6023591",
+      "published_date": "2018-06-01",
+      "title": "Intake of Different Dietary Proteins and Risk of Heart Failure in Men: The Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "authors": [
+        "Virtanen HEK",
+        "Voutilainen S",
+        "Koskinen TT",
+        "Mursu J",
+        "Tuomainen TP",
+        "Virtanen JK"
+      ],
+      "journal": "Circulation. Heart failure",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports total dietary protein intake and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.33,
+        "effect_type": "HR",
+        "ci_lower": 0.95,
+        "ci_upper": 1.85,
+        "p_value": 0.09348506521673565,
+        "ci_confidence_level": 95,
+        "total_n": 2441,
+        "cases": 334,
+        "comparison_type": "highest versus lowest quartile",
+        "design": "prospective cohort",
+        "timing": "Baseline examinations in 1984 to 1989; mean follow-up 22.2 years",
+        "continent": null,
+        "country": null,
+        "location": "Kuopio",
+        "ethnicity": "NA",
+        "population": "men aged 42 to 60 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 2441 men aged 42 to 60 years at the baseline examinations in 1984 to 1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During the mean follow-up of 22.2 years, 334 incident HF cases occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "Higher intake of total protein indicated a trend toward increased risk of HF (multivariable-adjusted hazard ratio in the highest versus lowest quartile=1.33; 95% confidence interval: 0.95-1.85; <i>P</i>-trend=0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Higher intake of total protein indicated a trend toward increased risk of HF (multivariable-adjusted hazard ratio in the highest versus lowest quartile=1.33; 95% confidence interval: 0.95-1.85; <i>P</i>-trend=0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "in the highest versus lowest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "at the baseline examinations in 1984 to 1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During the mean follow-up of 22.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "the Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "The study included 2441 men aged 42 to 60 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Protein intakes at baseline were assessed with 4-day dietary records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1700232603085784,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "29844244|Plant protein intake|Heart failure",
+      "pmid": "29844244",
+      "pmcid": "PMC6023591",
+      "published_date": "2018-06-01",
+      "title": "Intake of Different Dietary Proteins and Risk of Heart Failure in Men: The Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "authors": [
+        "Virtanen HEK",
+        "Voutilainen S",
+        "Koskinen TT",
+        "Mursu J",
+        "Tuomainen TP",
+        "Virtanen JK"
+      ],
+      "journal": "Circulation. Heart failure",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+      "exposure": "Plant protein intake",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports plant protein intake and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.17,
+        "effect_type": "HR",
+        "ci_lower": 0.72,
+        "ci_upper": 1.91,
+        "p_value": 0.5281509968303741,
+        "ci_confidence_level": 95,
+        "total_n": 2441,
+        "cases": 334,
+        "comparison_type": "highest versus lowest quartile",
+        "design": "prospective cohort",
+        "timing": "Baseline examinations in 1984 to 1989; mean follow-up 22.2 years",
+        "continent": null,
+        "country": null,
+        "location": "Kuopio",
+        "ethnicity": "NA",
+        "population": "men aged 42 to 60 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 2441 men aged 42 to 60 years at the baseline examinations in 1984 to 1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During the mean follow-up of 22.2 years, 334 incident HF cases occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "For example, the hazard ratio in the highest versus lowest quartile was 1.43 (95% confidence interval: 1.00-2.03; <i>P</i>-trend=0.07) for total animal protein and 1.17 (95% confidence interval: 0.72-1.91; <i>P</i>-trend=0.35) for total plant protein. In middle-aged men, higher protein intake was marginally associated with increased risk of HF.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "For example, the hazard ratio in the highest versus lowest quartile was 1.43 (95% confidence interval: 1.00-2.03; <i>P</i>-trend=0.07) for total animal protein and 1.17 (95% confidence interval: 0.72-1.91; <i>P</i>-trend=0.35) for total plant protein.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the hazard ratio in the highest versus lowest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "at the baseline examinations in 1984 to 1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During the mean follow-up of 22.2 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "the Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "The study included 2441 men aged 42 to 60 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Protein intakes at baseline were assessed with 4-day dietary records.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29844244/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2488839888707244,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "29845071|Nitric oxide|Cardiovascular disease",
+      "pmid": "29845071",
+      "pmcid": "PMC5811069",
+      "published_date": "2017",
+      "title": "Designing and Validation of One-Step T-ARMS-PCR for Genotyping the <i>eNOS</i> rs1799983 SNP.",
+      "authors": [
+        "Heidar MM",
+        "Khatami M"
+      ],
+      "journal": "Iranian journal of biotechnology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29845071/",
+      "exposure": "Nitric oxide",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study validates an eNOS genotyping assay and does not assess nitric oxide exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29847446|Curcumin|Cardiovascular disease",
+      "pmid": "29847446",
+      "pmcid": "PMC6432651",
+      "published_date": "2018-07-01",
+      "title": "Nutriepigenetics and cardiovascular disease.",
+      "authors": [
+        "Kalea AZ",
+        "Drosatos K",
+        "Buxton JL"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29847446/",
+      "exposure": "Curcumin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of nutriepigenetics and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29847446|Folic acid|Cardiovascular disease",
+      "pmid": "29847446",
+      "pmcid": "PMC6432651",
+      "published_date": "2018-07-01",
+      "title": "Nutriepigenetics and cardiovascular disease.",
+      "authors": [
+        "Kalea AZ",
+        "Drosatos K",
+        "Buxton JL"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29847446/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of nutriepigenetics and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29847446|Mediterranean diet|Cardiovascular disease",
+      "pmid": "29847446",
+      "pmcid": "PMC6432651",
+      "published_date": "2018-07-01",
+      "title": "Nutriepigenetics and cardiovascular disease.",
+      "authors": [
+        "Kalea AZ",
+        "Drosatos K",
+        "Buxton JL"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29847446/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of nutriepigenetics and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29847446|Resveratrol|Cardiovascular disease",
+      "pmid": "29847446",
+      "pmcid": "PMC6432651",
+      "published_date": "2018-07-01",
+      "title": "Nutriepigenetics and cardiovascular disease.",
+      "authors": [
+        "Kalea AZ",
+        "Drosatos K",
+        "Buxton JL"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29847446/",
+      "exposure": "Resveratrol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of nutriepigenetics and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T04:05:48.220476-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "23071162|Calcium|Cardiovascular disease",
+    "23071162|Vitamin D|Cardiovascular disease",
+    "23073261|Total dietary fiber intake|Hemorrhagic stroke",
+    "23073261|Total dietary fiber intake|Ischemic stroke",
+    "23073261|Total dietary fiber intake|Stroke",
+    "23074054|Calcium|Myocardial infarction",
+    "23074495|Alcohol|Heart failure",
+    "23074503|Calcium|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 23071162|Calcium|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "23071162|Calcium|Cardiovascular disease",
+      "pmid": "23071162",
+      "pmcid": "",
+      "published_date": "2012-12-01",
+      "title": "Circulating 25OHD, dietary vitamin D, PTH, and calcium associations with incident cardiovascular disease and mortality: the MIDSPAN Family Study.",
+      "authors": [
+        "Welsh P",
+        "Doolin O",
+        "McConnachie A",
+        "Boulton E",
+        "McNeil G",
+        "Macdonald H",
+        "Hardcastle A",
+        "Hart C",
+        "Upton M",
+        "Watt G",
+        "Sattar N"
+      ],
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting the association of adjusted (circulating) calcium with incident cardiovascular disease events, stated as a separate null finding.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2338,
+        "cases": 416,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "West of Scotland",
+        "ethnicity": "NA",
+        "population": "Adult offspring of a general population cohort (MIDSPAN Family Study)",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The MIDSPAN Family Study is a prospective study of 1040 men and 1298 women from the West of Scotland recruited in 1996 and followed up for a median 14.4 yr. Locally resident adult offspring of a general population cohort were recruited from 1972-1976.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods; total_n derived from reported group counts 1040 + 1298 = 2338"
+          },
+          "cases": {
+            "excerpt": "CVD events (n = 416) and all-cause mortality (n = 100) were evaluated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "The MIDSPAN Family Study is a prospective study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "recruited in 1996 and followed up for a median 14.4 yr",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "from the West of Scotland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "1040 men and 1298 women from the West of Scotland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "1040 men and 1298 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "There was no evidence that dietary vitamin D intake, PTH, or adjusted calcium were associated with CVD events",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "23071162|Vitamin D|Cardiovascular disease",
+      "pmid": "23071162",
+      "pmcid": "",
+      "published_date": "2012-12-01",
+      "title": "Circulating 25OHD, dietary vitamin D, PTH, and calcium associations with incident cardiovascular disease and mortality: the MIDSPAN Family Study.",
+      "authors": [
+        "Welsh P",
+        "Doolin O",
+        "McConnachie A",
+        "Boulton E",
+        "McNeil G",
+        "Macdonald H",
+        "Hardcastle A",
+        "Hart C",
+        "Upton M",
+        "Watt G",
+        "Sattar N"
+      ],
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort giving a hazard ratio for vitamin D deficiency (circulating 25OHD) and incident cardiovascular disease events.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1,
+        "effect_type": "HR",
+        "ci_lower": 0.77,
+        "ci_upper": 1.31,
+        "p_value": 1.0,
+        "ci_confidence_level": 95,
+        "total_n": 2081,
+        "cases": 416,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "West of Scotland",
+        "ethnicity": "NA",
+        "population": "Adult offspring of a general population cohort (MIDSPAN Family Study)",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "CVD events (n = 416) and all-cause mortality (n = 100) were evaluated. 25OHD was measured using liquid chromatography-tandem mass spectrometry in available plasma (n = 2081).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "CVD events (n = 416) and all-cause mortality (n = 100) were evaluated.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "There was no evidence that dietary vitamin D intake, PTH, or adjusted calcium were associated with CVD events or with mortality. Vitamin D deficiency was not associated with CVD (fully adjusted hazard ratio = 1.00; 95% confidence interval = 0.77-1.31).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Vitamin D deficiency was not associated with CVD (fully adjusted hazard ratio = 1.00; 95% confidence interval = 0.77-1.31).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin D deficiency (25OHD <15 ng/ml) was present in 689 participants (33.1%)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The MIDSPAN Family Study is a prospective study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "recruited in 1996 and followed up for a median 14.4 yr",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "from the West of Scotland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "1040 men and 1298 women from the West of Scotland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "1040 men and 1298 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "25OHD was measured using liquid chromatography-tandem mass spectrometry in available plasma",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23071162/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.13556164948412813,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "23073261|Total dietary fiber intake|Hemorrhagic stroke",
+      "pmid": "23073261",
+      "pmcid": "",
+      "published_date": "2013-01-01",
+      "title": "Dietary fiber intake and stroke risk: a meta-analysis of prospective cohort studies.",
+      "authors": [
+        "Chen GC",
+        "Lv DB",
+        "Pang Z",
+        "Dong JY",
+        "Liu QF"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23073261/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a meta-analysis of prospective cohort studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23073261|Total dietary fiber intake|Ischemic stroke",
+      "pmid": "23073261",
+      "pmcid": "",
+      "published_date": "2013-01-01",
+      "title": "Dietary fiber intake and stroke risk: a meta-analysis of prospective cohort studies.",
+      "authors": [
+        "Chen GC",
+        "Lv DB",
+        "Pang Z",
+        "Dong JY",
+        "Liu QF"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23073261/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a meta-analysis of prospective cohort studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23073261|Total dietary fiber intake|Stroke",
+      "pmid": "23073261",
+      "pmcid": "",
+      "published_date": "2013-01-01",
+      "title": "Dietary fiber intake and stroke risk: a meta-analysis of prospective cohort studies.",
+      "authors": [
+        "Chen GC",
+        "Lv DB",
+        "Pang Z",
+        "Dong JY",
+        "Liu QF"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23073261/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a meta-analysis of prospective cohort studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23074054|Calcium|Myocardial infarction",
+      "pmid": "23074054",
+      "pmcid": "",
+      "published_date": "2012-10-17",
+      "title": "[Regular calcium substitution increases risk of myocardial infarction].",
+      "authors": [
+        "Mikulicic F"
+      ],
+      "journal": "Praxis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23074054/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Title-only news/commentary item with no abstract or original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23074495|Alcohol|Heart failure",
+      "pmid": "23074495",
+      "pmcid": "PMC3379532",
+      "published_date": "2006",
+      "title": "Metal-on-Metal Total Hip Resurfacing Arthroplasty: An Evidence-Based Analysis.",
+      "authors": [
+        "Medical Advisory Secretariat"
+      ],
+      "journal": "Ontario health technology assessment series",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23074495/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Evidence-based systematic review of hip resurfacing arthroplasty, not an original study of alcohol and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23074503|Calcium|Coronary heart disease",
+      "pmid": "23074503",
+      "pmcid": "PMC3377586",
+      "published_date": "2007",
+      "title": "Multidetector computed tomography for coronary artery disease screening in asymptomatic populations: evidence-based analysis.",
+      "authors": [
+        "Medical Advisory Secretariat"
+      ],
+      "journal": "Ontario health technology assessment series",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23074503/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Systematic evidence-based health technology assessment of CT imaging, not an original study of calcium intake and coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

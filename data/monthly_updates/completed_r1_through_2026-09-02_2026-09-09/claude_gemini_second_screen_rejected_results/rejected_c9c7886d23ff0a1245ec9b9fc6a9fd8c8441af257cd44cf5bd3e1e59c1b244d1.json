@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:31:50.546502-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "20653359|Omega-3 fatty acids|Coronary heart disease",
+    "20653359|Omega-3 fatty acids|Myocardial infarction",
+    "20653359|Omega-3 fatty acids|Stroke",
+    "20653401|Magnesium|Cardiovascular disease",
+    "2065340|Copper|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 2065340|Copper|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "20653359|Omega-3 fatty acids|Coronary heart disease",
+      "pmid": "20653359",
+      "pmcid": "",
+      "published_date": "2010-08-01",
+      "title": "Effects of lipid-lowering therapy on reduction of cardiovascular events in patients with end-stage renal disease requiring hemodialysis.",
+      "authors": [
+        "Marrs JC",
+        "Saseen JJ"
+      ],
+      "journal": "Pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20653359/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a literature review of published trials of lipid-lowering agents, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20653359|Omega-3 fatty acids|Myocardial infarction",
+      "pmid": "20653359",
+      "pmcid": "",
+      "published_date": "2010-08-01",
+      "title": "Effects of lipid-lowering therapy on reduction of cardiovascular events in patients with end-stage renal disease requiring hemodialysis.",
+      "authors": [
+        "Marrs JC",
+        "Saseen JJ"
+      ],
+      "journal": "Pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20653359/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a narrative review summarizing existing trials rather than original research.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20653359|Omega-3 fatty acids|Stroke",
+      "pmid": "20653359",
+      "pmcid": "",
+      "published_date": "2010-08-01",
+      "title": "Effects of lipid-lowering therapy on reduction of cardiovascular events in patients with end-stage renal disease requiring hemodialysis.",
+      "authors": [
+        "Marrs JC",
+        "Saseen JJ"
+      ],
+      "journal": "Pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20653359/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a review of clinical trials with no original stroke incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20653401|Magnesium|Cardiovascular disease",
+      "pmid": "20653401",
+      "pmcid": "",
+      "published_date": "2010-10-01",
+      "title": "Pediatric reference values for serum magnesium levels in Iranian subjects.",
+      "authors": [
+        "Ghasemi A",
+        "Syedmoradi L",
+        "Zahediasl S",
+        "Azizi F"
+      ],
+      "journal": "Scandinavian journal of clinical and laboratory investigation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20653401/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study only establishes pediatric serum magnesium reference values and reports no cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2065340|Copper|Coronary heart disease",
+      "pmid": "2065340",
+      "pmcid": "",
+      "published_date": "1991-04-01",
+      "title": "[Conditional logistic regression analysis of coronary heart disease].",
+      "authors": [
+        "Zhang G"
+      ],
+      "journal": "Zhonghua liu xing bing xue za zhi = Zhonghua liuxingbingxue zazhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2065340/",
+      "exposure": "Copper",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original case-control study reporting serum copper as a factor associated with coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 430,
+        "cases": 215,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "China",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adults enrolled in a case-control study of coronary heart disease",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A case-control study on 215 pairs was carried out in Jinan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2065340/",
+            "location": "abstract; total_n derived from reported group counts 215 + 215 = 430"
+          },
+          "cases": {
+            "excerpt": "A case-control study on 215 pairs was carried out in Jinan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2065340/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A case-control study on 215 pairs was carried out in Jinan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2065340/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "A case-control study on 215 pairs was carried out in Jinan.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2065340/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "serum copper and HDL-C/TC",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2065340/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

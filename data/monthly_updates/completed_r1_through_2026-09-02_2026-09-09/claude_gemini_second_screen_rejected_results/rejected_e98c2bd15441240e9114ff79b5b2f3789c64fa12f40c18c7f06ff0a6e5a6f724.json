@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T23:15:44.294866-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "152075|Chocolate|Coronary heart disease",
+    "15207992|Alcohol|Coronary heart disease",
+    "15207992|Alcohol|Stroke",
+    "15207993|Alcohol|Myocardial infarction",
+    "15207993|Whole-grain intake|Myocardial infarction",
+    "15208835|Chromium|Cardiovascular disease",
+    "15210432|Calcium|Myocardial infarction",
+    "15211444|Nitric oxide|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15207993|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "152075|Chocolate|Coronary heart disease",
+      "pmid": "152075",
+      "pmcid": "",
+      "published_date": "1978-10-01",
+      "title": "Chocolate: a review of published reports of allergic and other deleterious effects, real or presumed.",
+      "authors": [
+        "Fries JH"
+      ],
+      "journal": "Annals of allergy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/152075/",
+      "exposure": "Chocolate",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of published reports on chocolate's presumed deleterious effects, not an original study of incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15207992|Alcohol|Coronary heart disease",
+      "pmid": "15207992",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Derivation of tolerable upper alcohol intake levels in Germany: a systematic review of risks and benefits of moderate alcohol consumption.",
+      "authors": [
+        "Burger M",
+        "Brönstrup A",
+        "Pietrzik K"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15207992/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a systematic review of alcohol risks and benefits used to derive intake levels, not original primary data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15207992|Alcohol|Stroke",
+      "pmid": "15207992",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Derivation of tolerable upper alcohol intake levels in Germany: a systematic review of risks and benefits of moderate alcohol consumption.",
+      "authors": [
+        "Burger M",
+        "Brönstrup A",
+        "Pietrzik K"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15207992/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a systematic review of alcohol risks and benefits used to derive intake levels, not original primary data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15207993|Alcohol|Myocardial infarction",
+      "pmid": "15207993",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Risk factors for non-fatal acute myocardial infarction in Italian women.",
+      "authors": [
+        "Tavani A",
+        "Bertuzzi M",
+        "Gallus S",
+        "Negri E",
+        "La Vecchia C"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original pooled case-control analysis reporting an odds ratio for moderate alcohol drinking and non-fatal acute myocardial infarction in Italian women.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.8,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1602,
+        "cases": 558,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "Northern Italy",
+        "ethnicity": "NA",
+        "population": "Women with non-fatal acute myocardial infarction and hospital controls",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We analyzed the relation between selected lifestyles and diseases and the risk of non-fatal acute myocardial infarction (AMI) in women in Northern Italy. We used a combined data set from three case-control studies, including 558 cases and 1,044 hospital controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, methods; total_n derived from reported group counts 558 + 1044 = 1602"
+          },
+          "cases": {
+            "excerpt": "We used a combined data set from three case-control studies, including 558 cases and 1,044 hospital controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Moderate alcohol drinking was protective (OR 0.8 for < 2 drinks/day) compared to non-drinkers, and heavy coffee drinking non-significantly increased the risk (OR 1.4 for >3 cups/day).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "(OR 0.8 for < 2 drinks/day) compared to non-drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We used a combined data set from three case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the risk of non-fatal acute myocardial infarction (AMI) in women in Northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in women in Northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, objective"
+          },
+          "gender": {
+            "excerpt": "Risk factors for non-fatal acute myocardial infarction in Italian women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "We analyzed the relation between selected lifestyles and diseases and the risk of non-fatal acute myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15207993|Whole-grain intake|Myocardial infarction",
+      "pmid": "15207993",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Risk factors for non-fatal acute myocardial infarction in Italian women.",
+      "authors": [
+        "Tavani A",
+        "Bertuzzi M",
+        "Gallus S",
+        "Negri E",
+        "La Vecchia C"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+      "exposure": "Whole-grain intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The same case-control analysis explicitly assessed whole-grain intake in relation to non-fatal acute myocardial infarction, reporting no association without a numeric estimate.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1602,
+        "cases": 558,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "Northern Italy",
+        "ethnicity": "NA",
+        "population": "Women with non-fatal acute myocardial infarction and hospital controls",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We analyzed the relation between selected lifestyles and diseases and the risk of non-fatal acute myocardial infarction (AMI) in women in Northern Italy. We used a combined data set from three case-control studies, including 558 cases and 1,044 hospital controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, methods; total_n derived from reported group counts 558 + 1044 = 1602"
+          },
+          "cases": {
+            "excerpt": "We used a combined data set from three case-control studies, including 558 cases and 1,044 hospital controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We used a combined data set from three case-control studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "the risk of non-fatal acute myocardial infarction (AMI) in women in Northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in women in Northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, objective"
+          },
+          "gender": {
+            "excerpt": "Risk factors for non-fatal acute myocardial infarction in Italian women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "while meat, whole-grain, and diary products were unrelated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15207993/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15208835|Chromium|Cardiovascular disease",
+      "pmid": "15208835",
+      "pmcid": "",
+      "published_date": "2004",
+      "title": "A scientific review: the role of chromium in insulin resistance.",
+      "authors": [
+        "Havel PJ"
+      ],
+      "journal": "The Diabetes educator",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15208835/",
+      "exposure": "Chromium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative scientific review of chromium and insulin resistance discussing risk factors, not an original study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15210432|Calcium|Myocardial infarction",
+      "pmid": "15210432",
+      "pmcid": "",
+      "published_date": "2004-06-01",
+      "title": "By the way, doctor. I've heard that statins lower calcium levels in the blood. Should I take a calcium supplement to make up for the deficit and protect my bones, or is low calcium healthy because calcium is a component of the plaque in arteries that causes heart attacks?",
+      "authors": [
+        "Komaroff AL"
+      ],
+      "journal": "Harvard health letter",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15210432/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a physician question-and-answer column with no original data on calcium and myocardial infarction incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15211444|Nitric oxide|Cardiovascular disease",
+      "pmid": "15211444",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Association between ENOS gene polymorphism and cardiovascular events in nondiabetic hemodialysis patients: a prospective study.",
+      "authors": [
+        "Asakimori Y",
+        "Yorioka N",
+        "Tanaka J",
+        "Takasugi N",
+        "Harada S",
+        "Shigemoto K",
+        "Yamashita K",
+        "Usui K",
+        "Arita M",
+        "Kohno N"
+      ],
+      "journal": "American journal of kidney diseases : the official journal of the National Kidney Foundation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15211444/",
+      "exposure": "Nitric oxide",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The exposure studied is endothelial nitric oxide synthase gene polymorphisms rather than a population-wide nitric oxide exposure estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

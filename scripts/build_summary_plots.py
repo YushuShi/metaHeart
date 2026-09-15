@@ -638,116 +638,70 @@ def _close_label_candidates(
         22.5, 157.5, 337.5, 202.5, 67.5, 112.5, 292.5, 247.5,
     )
     candidates = []
-    for extra_gap in (0, 4, 8, 13, 19, 26, 34):
-        distance = base_gap + extra_gap
-        for angle in angles:
-            radians = math.radians(angle)
-            dx = distance * math.cos(radians)
-            dy = distance * math.sin(radians)
-            horizontal_alignment = "left" if dx > 1 else "right" if dx < -1 else "center"
-            vertical_alignment = "bottom" if dy > 1 else "top" if dy < -1 else "center"
-            anchor_x = point_x + dx * point_to_pixel
-            anchor_y = point_y + dy * point_to_pixel
-            if horizontal_alignment == "left":
-                x0 = anchor_x
-            elif horizontal_alignment == "right":
-                x0 = anchor_x - width
-            else:
-                x0 = anchor_x - width / 2.0
-            if vertical_alignment == "bottom":
-                y0 = anchor_y
-            elif vertical_alignment == "top":
-                y0 = anchor_y - height
-            else:
-                y0 = anchor_y - height / 2.0
-            candidates.append(
-                (
-                    dx,
-                    dy,
-                    horizontal_alignment,
-                    vertical_alignment,
-                    Bbox.from_bounds(x0, y0, width, height),
-                    distance,
-                )
+    distance = base_gap
+    for angle in angles:
+        radians = math.radians(angle)
+        dx = distance * math.cos(radians)
+        dy = distance * math.sin(radians)
+        horizontal_alignment = "left" if dx > 1 else "right" if dx < -1 else "center"
+        vertical_alignment = "bottom" if dy > 1 else "top" if dy < -1 else "center"
+        anchor_x = point_x + dx * point_to_pixel
+        anchor_y = point_y + dy * point_to_pixel
+        if horizontal_alignment == "left":
+            x0 = anchor_x
+        elif horizontal_alignment == "right":
+            x0 = anchor_x - width
+        else:
+            x0 = anchor_x - width / 2.0
+        if vertical_alignment == "bottom":
+            y0 = anchor_y
+        elif vertical_alignment == "top":
+            y0 = anchor_y - height
+        else:
+            y0 = anchor_y - height / 2.0
+        candidates.append(
+            (
+                dx,
+                dy,
+                horizontal_alignment,
+                vertical_alignment,
+                Bbox.from_bounds(x0, y0, width, height),
+                distance,
             )
+        )
     return candidates
 
 
 def _place_close_labels(fig: Any, ax: Any, labels: list[dict[str, Any]]) -> None:
-    """Place colored exposure labels near their markers without connector lines."""
+    """Keep every exposure name at its marker's edge, even when labels overlap."""
 
     if not labels:
         return
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     axes_box = ax.get_window_extent(renderer=renderer)
-    marker_points = [tuple(ax.transData.transform((label["x"], label["y"]))) for label in labels]
-    sizes = []
-    candidate_sets = []
-    for label, point in zip(labels, marker_points):
-        bounds = label["annotation"].get_window_extent(renderer=renderer)
-        width = max(bounds.width, 1.0)
-        height = max(bounds.height, 1.0)
-        sizes.append((width, height))
-        candidate_sets.append(
-            _close_label_candidates(
-                point,
-                width,
-                height,
-                label["marker_size"],
-                fig.dpi,
-            )
+    for label in labels:
+        annotation = label["annotation"]
+        bounds = annotation.get_window_extent(renderer=renderer)
+        point = tuple(ax.transData.transform((label["x"], label["y"])))
+        candidates = _close_label_candidates(
+            point,
+            max(bounds.width, 1.0),
+            max(bounds.height, 1.0),
+            label["marker_size"],
+            fig.dpi,
         )
-
-    indices = list(range(len(labels)))
-    orders = [
-        sorted(indices, key=lambda index: sizes[index][0], reverse=True),
-        sorted(indices, key=lambda index: marker_points[index][1], reverse=True),
-        sorted(indices, key=lambda index: marker_points[index][1]),
-        sorted(indices, key=lambda index: marker_points[index][0]),
-        sorted(indices, key=lambda index: marker_points[index][0], reverse=True),
-        sorted(indices, key=lambda index: labels[index]["marker_size"], reverse=True),
-    ]
-    best_score = math.inf
-    best_placements: dict[int, tuple[float, float, str, str, Bbox, float]] = {}
-    for order in orders:
-        placements: dict[int, tuple[float, float, str, str, Bbox, float]] = {}
-        placed_boxes: list[Bbox] = []
-        running_score = 0.0
-        for index in order:
-            best_candidate = None
-            best_candidate_score = math.inf
-            for candidate in candidate_sets[index]:
-                candidate_box = candidate[4]
-                candidate_area = candidate_box.width * candidate_box.height
-                inside_area = _intersection_area(candidate_box, axes_box)
-                outside_area = max(0.0, candidate_area - inside_area)
-                overlap_area = sum(_intersection_area(candidate_box, other) for other in placed_boxes)
-                marker_hits = sum(
-                    candidate_box.expanded(1.08, 1.18).contains(*point)
-                    for marker_index, point in enumerate(marker_points)
-                    if marker_index != index
-                )
-                candidate_score = (
-                    outside_area * 10_000.0
-                    + overlap_area * 220.0
-                    + marker_hits * 3_500.0
-                    + candidate[5] ** 2 * 0.06
-                )
-                if candidate_score < best_candidate_score:
-                    best_candidate_score = candidate_score
-                    best_candidate = candidate
-            assert best_candidate is not None
-            placements[index] = best_candidate
-            placed_boxes.append(best_candidate[4].expanded(1.04, 1.18))
-            running_score += best_candidate_score
-        if running_score < best_score:
-            best_score = running_score
-            best_placements = placements
-
-    for index, placement in best_placements.items():
+        # Change sides only to keep text inside the axes. Crowding must never
+        # push a name away from its own dot or hide an exposure's label.
+        placement = min(
+            candidates,
+            key=lambda candidate: max(
+                0.0,
+                candidate[4].width * candidate[4].height
+                - _intersection_area(candidate[4], axes_box),
+            ),
+        )
         dx, dy, horizontal_alignment, vertical_alignment, _, _ = placement
-        annotation = labels[index]["annotation"]
         annotation.set_position((dx, dy))
         annotation.set_ha(horizontal_alignment)
         annotation.set_va(vertical_alignment)

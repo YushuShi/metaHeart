@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T03:57:19.372062-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "22927177|Potassium|Atrial fibrillation",
+    "22927214|Genistein|Coronary heart disease",
+    "22927214|Soy|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 22927214|Genistein|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "22927177|Potassium|Atrial fibrillation",
+      "pmid": "22927177",
+      "pmcid": "PMC3501296",
+      "published_date": "2012-12-01",
+      "title": "The occurrence of postoperative atrial fibrillation according to different surgical settings in cardiac surgery patients.",
+      "authors": [
+        "Jakubová M",
+        "Mitro P",
+        "Stančák B",
+        "Sabol F",
+        "Kolesár A",
+        "Cisarik P",
+        "Nagy V"
+      ],
+      "journal": "Interactive cardiovascular and thoracic surgery",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22927177/",
+      "exposure": "Potassium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study's exposure is the type of extracorporeal circulation during cardiac surgery; serum potassium is only an incidental postoperative laboratory measure with no potassium-specific incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22927214|Genistein|Coronary heart disease",
+      "pmid": "22927214",
+      "pmcid": "PMC3465770",
+      "published_date": "2012-10-01",
+      "title": "Urinary isoflavonoids and risk of coronary heart disease.",
+      "authors": [
+        "Zhang X",
+        "Gao YT",
+        "Yang G",
+        "Li H",
+        "Cai Q",
+        "Xiang YB",
+        "Ji BT",
+        "Franke AA",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+      "exposure": "Genistein",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within prospective Chinese cohorts measuring baseline urinary genistein among individual isoflavonoids in relation to incident coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1130,
+        "cases": 377,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "Shanghai",
+        "ethnicity": "Chinese",
+        "population": "Chinese adults enrolled in two prospective cohort studies, free of CHD at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Baseline urinary isoflavonoids (daidzein, genistein, glycitein, equol, O-desmethylangolensin, dihydrodaidzein and dihydrogenistein) were compared between cases (n = 377) and control subjects (n = 753).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 377 + 753 = 1130"
+          },
+          "cases": {
+            "excerpt": "Baseline urinary isoflavonoids (daidzein, genistein, glycitein, equol, O-desmethylangolensin, dihydrodaidzein and dihydrogenistein) were compared between cases (n = 377) and control subjects (n = 753).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "in a case-control study nested within two prospective cohort studies of Chinese adults in Shanghai",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Cases were defined as subjects with no history of CHD at baseline who developed incident CHD during follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Chinese adults in Shanghai",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "two prospective cohort studies of Chinese adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods"
+          },
+          "location": {
+            "excerpt": "Chinese adults in Shanghai",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "Total urinary isoflavonoids were not associated with CHD in either women or men.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "Baseline urinary isoflavonoids (daidzein, genistein, glycitein, equol, O-desmethylangolensin, dihydrodaidzein and dihydrogenistein)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "22927214|Soy|Coronary heart disease",
+      "pmid": "22927214",
+      "pmcid": "PMC3465770",
+      "published_date": "2012-10-01",
+      "title": "Urinary isoflavonoids and risk of coronary heart disease.",
+      "authors": [
+        "Zhang X",
+        "Gao YT",
+        "Yang G",
+        "Li H",
+        "Cai Q",
+        "Xiang YB",
+        "Ji BT",
+        "Franke AA",
+        "Zheng W",
+        "Shu XO"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22927214/",
+      "exposure": "Soy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "No soy food intake exposure was analysed; the reported exposures are urinary isoflavonoid biomarkers, which are not interchangeable with soy food consumption.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

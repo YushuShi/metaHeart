@@ -1,15 +1,16 @@
-/* Baujat PNG download and a note tied to the actual red leave-one-out cells. */
+/* Downloads use the displayed plot; sensitivity notes follow the actual results. */
 (() => {
     'use strict';
     function initialize() {
-        const image = document.getElementById('baujat-plot');
-        const download = document.getElementById('download-baujat-png');
         const table = document.getElementById('loo-tbody');
         const note = document.querySelector('.loo-significance-note');
         const slug = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
         function updateNote() {
             if (note) note.hidden = !table?.querySelector('[data-loo-significant="true"]');
         }
+        function connectDownload(kind) {
+        const image = document.getElementById(`${kind}-plot`);
+        const download = document.getElementById(`download-${kind}-png`);
         function updateDownload() {
             if (!download) return;
             const src = image?.getAttribute('src');
@@ -19,11 +20,9 @@
             else download.removeAttribute('href');
             const disease = document.getElementById('disease');
             const exposure = document.getElementById('exposure');
-            download.download = `${slug(disease?.selectedOptions?.[0]?.textContent || disease?.value) || 'analysis'}-${slug(exposure?.value) || 'exposure'}-baujat.png`;
+            download.download = `${slug(disease?.selectedOptions?.[0]?.textContent || disease?.value) || 'analysis'}-${slug(exposure?.value) || 'exposure'}-${kind}.png`;
         }
-        updateNote();
         updateDownload();
-        if (table) new MutationObserver(updateNote).observe(table, {childList:true, subtree:true, attributes:true, attributeFilter:['data-loo-significant']});
         if (image) new MutationObserver(updateDownload).observe(image, {attributes:true, attributeFilter:['src', 'class']});
         download?.addEventListener('click', async event => {
             event.preventDefault();
@@ -49,6 +48,11 @@
                 download.title = `PNG download unavailable: ${error.message}`;
             }
         });
+        }
+        connectDownload('forest');
+        connectDownload('baujat');
+        updateNote();
+        if (table) new MutationObserver(updateNote).observe(table, {childList:true, subtree:true, attributes:true, attributeFilter:['data-loo-significant']});
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
     else initialize();

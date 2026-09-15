@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-14T01:34:48.384123-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "31001019|Alcohol|Stroke",
+    "31001019|Red meat|Stroke",
+    "31003810|DASH diet|Heart failure",
+    "31005522|Calcium|Cardiovascular disease",
+    "31005522|Calcium|Coronary heart disease",
+    "31005534|Calcium|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31001019|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "31001019|Alcohol|Stroke",
+      "pmid": "31001019",
+      "pmcid": "PMC6454960",
+      "published_date": "2019",
+      "title": "Dietary pattern in Adult Patients with Acute Stroke in South India: A Case-Control Study from a Tertiary Care Center in Hyderabad.",
+      "authors": [
+        "Durga AV",
+        "Manorenj S"
+      ],
+      "journal": "Journal of neurosciences in rural practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports alcohol use in patients with first-ever acute stroke and matched controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0017,
+        "ci_confidence_level": null,
+        "total_n": 300,
+        "cases": 150,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "June 2017 to November 2017",
+        "continent": "Asia",
+        "country": "India",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with first-ever acute ischemic or hemorrhagic stroke and age- and sex-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results; total_n derived from reported group counts 150 + 150 = 300"
+          },
+          "cases": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Significant differences were observed in risk factors such as diabetes (<i>P</i> < 0.0001), smoking (<i>P</i> = 0.0001), alcohol use (<i>P</i> = 0.0017), and heart disease (<i>P</i> = 0.0002), when stroke patients were compared with controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "A Case-Control Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "Patients with first-ever acute stroke (ischemic and hemorrhagic) admitted between June 2017 and November 2017 were enrolled",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "acute stroke in South India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, objective"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected using a pro forma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.0017",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31001019|Red meat|Stroke",
+      "pmid": "31001019",
+      "pmcid": "PMC6454960",
+      "published_date": "2019",
+      "title": "Dietary pattern in Adult Patients with Acute Stroke in South India: A Case-Control Study from a Tertiary Care Center in Hyderabad.",
+      "authors": [
+        "Durga AV",
+        "Manorenj S"
+      ],
+      "journal": "Journal of neurosciences in rural practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+      "exposure": "Red meat",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports red-meat intake in patients with first-ever acute stroke and matched controls.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.41,
+        "effect_type": "OR",
+        "ci_lower": 1.0409860218284717,
+        "ci_upper": 5.57942170039727,
+        "p_value": 0.04,
+        "ci_confidence_level": 95.0,
+        "total_n": 300,
+        "cases": 150,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "June 2017 to November 2017",
+        "continent": "Asia",
+        "country": "India",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with first-ever acute ischemic or hemorrhagic stroke and age- and sex-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results; total_n derived from reported group counts 150 + 150 = 300"
+          },
+          "cases": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "There was at the same time a higher intake of red meat products (<i>P</i> = 0.04; OR 2.41), organ meats (<i>P</i> = 0.0093; OR 4.35), fried snacks (<i>P</i> = 0.0038; OR 2.01), and pickles (<i>P</i> = 0.04; OR 1.81) although the data suggested lesser consumption of prawn and crab (<i>P</i> = 0.04; OR 0.55) and water (<i>P</i> = 0.0001 OR 4.59) among stroke patients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "There was at the same time a higher intake of red meat products (<i>P</i> = 0.04; OR 2.41), organ meats (<i>P</i> = 0.0093; OR 4.35), fried snacks (<i>P</i> = 0.0038; OR 2.01), and pickles (<i>P</i> = 0.04; OR 1.81) although the data suggested lesser consumption of prawn and crab (<i>P</i> = 0.04; OR 0.55) and water (<i>P</i> = 0.0001 OR 4.59) among stroke patients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "A Case-Control Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "Patients with first-ever acute stroke (ischemic and hemorrhagic) admitted between June 2017 and November 2017 were enrolled",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "acute stroke in South India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, objective"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected using a pro forma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.04",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "standard_error": 0.4283029648604669,
+        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+        "ci_source_p_value": 0.04,
+        "ci_source_p_value_role": "exact_two_sided_target_effect",
+        "ci_imputed": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31003810|DASH diet|Heart failure",
+      "pmid": "31003810",
+      "pmcid": "PMC6527445",
+      "published_date": "2019-06-01",
+      "title": "Dietary Approaches to Stop Hypertension Diet Concordance and Incident Heart Failure: The Multi-Ethnic Study of Atherosclerosis.",
+      "authors": [
+        "Campos CL",
+        "Wood A",
+        "Burke GL",
+        "Bahrami H",
+        "Bertoni AG"
+      ],
+      "journal": "American journal of preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+      "exposure": "DASH diet",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports DASH diet concordance and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.4,
+        "effect_type": "HR",
+        "ci_lower": 0.2,
+        "ci_upper": 0.9,
+        "p_value": 0.016938599797111865,
+        "ci_confidence_level": 95,
+        "total_n": 4478,
+        "cases": null,
+        "comparison_type": "highest DASH concordance versus lowest quintile",
+        "design": "prospective cohort study",
+        "timing": "Median 13 years of follow-up through 2015",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Six U.S. communities",
+        "ethnicity": "multiple ethnicities",
+        "population": "Adults aged 45–84 years who were free of clinical cardiovascular disease at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During a median 13 years of follow-up, 179 of 4,478 participants developed heart failure, corresponding to a rate of 3.4 per 1,000 person years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "In participants younger than 75 years, highest DASH concordance was associated with a lower risk of incident heart failure compared with those in the lowest quintile (hazard ratio=0.4, 95% CI=0.2, 0.9 vs all participants hazard ratio=1.0, 95% CI=0.2, 0.9) after adjusting for demographics, energy consumption, and known cardiovascular confounders. This study supports the hypothesis that DASH is beneficial in heart failure prevention within the individuals aged less than 75 years subgroup, an idea that to date was substantiated only by much smaller studies or in less diverse patient populations.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In participants younger than 75 years, highest DASH concordance was associated with a lower risk of incident heart failure compared with those in the lowest quintile (hazard ratio=0.4, 95% CI=0.2, 0.9 vs all participants hazard ratio=1.0, 95% CI=0.2, 0.9) after adjusting for demographics, energy consumption, and known cardiovascular confounders.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "highest DASH concordance was associated with a lower risk of incident heart failure compared with those in the lowest quintile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "The Multi-Ethnic Study of Atherosclerosis cohort includes men and women of multiple ethnicities",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During a median 13 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, results"
+          },
+          "continent": {
+            "excerpt": "six U.S. communities",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "men and women of multiple ethnicities",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, methods"
+          },
+          "location": {
+            "excerpt": "Participants were recruited between 2000 and 2002 from six U.S. communities",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "includes men and women of multiple ethnicities",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was measured using food-frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31003810/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.38370026404572866,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31005522|Calcium|Cardiovascular disease",
+      "pmid": "31005522",
+      "pmcid": "",
+      "published_date": "2020-01-01",
+      "title": "Coronary Artery Calcium: From the Power of 0 to >1,000.",
+      "authors": [
+        "Hecht HS"
+      ],
+      "journal": "JACC. Cardiovascular imaging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31005522/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The supplied record concerns coronary artery calcification rather than calcium intake, supplementation, or a human calcium biomarker.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31005522|Calcium|Coronary heart disease",
+      "pmid": "31005522",
+      "pmcid": "",
+      "published_date": "2020-01-01",
+      "title": "Coronary Artery Calcium: From the Power of 0 to >1,000.",
+      "authors": [
+        "Hecht HS"
+      ],
+      "journal": "JACC. Cardiovascular imaging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31005522/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The supplied record concerns coronary artery calcification rather than calcium intake, supplementation, or a human calcium biomarker.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31005534|Calcium|Coronary heart disease",
+      "pmid": "31005534",
+      "pmcid": "",
+      "published_date": "2019-07-01",
+      "title": "Characterization and Trajectory of Coronary Artery Calcium Percentiles: The Dallas Heart Study.",
+      "authors": [
+        "Eades MT",
+        "Paixao ARM",
+        "Mehta A",
+        "Ayers CR",
+        "Joshi PH",
+        "Berry JD",
+        "de Lemos JA",
+        "Khera A"
+      ],
+      "journal": "JACC. Cardiovascular imaging",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31005534/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The supplied record concerns coronary artery calcium imaging and its trajectory rather than the requested calcium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

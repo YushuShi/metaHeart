@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-14T02:36:26.936181-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "30916121|Omega-3 fatty acids|Atrial fibrillation",
+    "30918578|Antioxidants|Cardiovascular disease",
+    "31001019|Alcohol|Stroke",
+    "31001019|Red meat|Stroke",
+    "31040684|Alcohol|Stroke",
+    "31192363|Dairy|Cardiovascular disease",
+    "31192363|Fermented foods|Cardiovascular disease",
+    "31192363|Yogurt|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31001019|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "30916121|Omega-3 fatty acids|Atrial fibrillation",
+      "pmid": "30916121",
+      "pmcid": "PMC6436776",
+      "published_date": "2019",
+      "title": "Benefits of Fasting Abbreviation with Carbohydrates and Omega-3 Infusion During CABG: a Double-Blind Controlled Randomized Trial.",
+      "authors": [
+        "Feguri GR",
+        "Lima PRL",
+        "Franco AC",
+        "Cruz FRH",
+        "Borges DC",
+        "Toledo LR",
+        "Segri NJ",
+        "Aguilar-Nascimento JE"
+      ],
+      "journal": "Brazilian journal of cardiovascular surgery",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized double-blind trial in CABG patients reporting an omega-3-specific estimate for incidence of new-onset postoperative atrial fibrillation.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 4.83,
+        "effect_type": "RR",
+        "ci_lower": 1.56,
+        "ci_upper": 15.02,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 57,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "rct",
+        "timing": "perioperative (preoperative loading and intraoperative infusion)",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients undergoing on-pump coronary artery bypass grafting",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "57 patients undergoing coronary artery bypass grafting (CABG) were randomly assigned to receive 12.5% maltodextrin (200 mL, 2 h before anesthesia), (CHO, n=14); water (200 mL, 2 h before anesthesia), (control, n=14); 12.5% maltodextrin (200 mL, 2 h before anesthesia) plus intraoperative infusion of ω-3 PUFA (0.2 g/kg), (CHO+W3, n=15); or water (200 mL, 2 h before anesthesia) plus intraoperative infusion of ω-3 PUFA (0.2 g/kg), (W3, n=14).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "abstract methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Subjects who receive ω-3 PUFA groups had fewer occurrences of POAF (RR=4.83, 95% CI 1.56-15.02; P=0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "Subjects who receive ω-3 PUFA groups had fewer occurrences of POAF (RR=4.83, 95% CI 1.56-15.02; P=0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "abstract results"
+          },
+          "p_value": {
+            "excerpt": "RR=4.83, 95% CI 1.56-15.02; P=0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "abstract results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "Double-Blind Controlled Randomized Trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "12.5% maltodextrin (200 mL, 2 h before anesthesia) plus intraoperative infusion of ω-3 PUFA (0.2 g/kg)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "abstract methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "intraoperative infusion of ω-3 PUFA (0.2 g/kg)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30916121/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30918578|Antioxidants|Cardiovascular disease",
+      "pmid": "30918578",
+      "pmcid": "PMC6409025",
+      "published_date": "2019",
+      "title": "The Role of Traditional Chinese Medicine in the Regulation of Oxidative Stress in Treating Coronary Heart Disease.",
+      "authors": [
+        "Yang X",
+        "He T",
+        "Han S",
+        "Zhang X",
+        "Sun Y",
+        "Xing Y",
+        "Shang H"
+      ],
+      "journal": "Oxidative medicine and cellular longevity",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30918578/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of traditional Chinese medicine and oxidative stress mechanisms, not an original study of antioxidant exposure and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31001019|Alcohol|Stroke",
+      "pmid": "31001019",
+      "pmcid": "PMC6454960",
+      "published_date": "2019",
+      "title": "Dietary pattern in Adult Patients with Acute Stroke in South India: A Case-Control Study from a Tertiary Care Center in Hyderabad.",
+      "authors": [
+        "Durga AV",
+        "Manorenj S"
+      ],
+      "journal": "Journal of neurosciences in rural practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever acute stroke reporting an alcohol-use comparison between incident stroke cases and matched controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0017,
+        "ci_confidence_level": null,
+        "total_n": 300,
+        "cases": 150,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "India",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adult patients with first-ever acute stroke and age- and sex-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results; total_n derived from reported group counts 150 + 150 = 300"
+          },
+          "cases": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Significant differences were observed in risk factors such as diabetes (<i>P</i> < 0.0001), smoking (<i>P</i> = 0.0001), alcohol use (<i>P</i> = 0.0017), and heart disease (<i>P</i> = 0.0002), when stroke patients were compared with controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A Case-Control Study from a Tertiary Care Center in Hyderabad",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Patients with first-ever acute stroke (ischemic and hemorrhagic) admitted between June 2017 and November 2017 were enrolled",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "Dietary pattern in Adult Patients with Acute Stroke in South India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected using a pro forma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "0.0017",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31001019|Red meat|Stroke",
+      "pmid": "31001019",
+      "pmcid": "PMC6454960",
+      "published_date": "2019",
+      "title": "Dietary pattern in Adult Patients with Acute Stroke in South India: A Case-Control Study from a Tertiary Care Center in Hyderabad.",
+      "authors": [
+        "Durga AV",
+        "Manorenj S"
+      ],
+      "journal": "Journal of neurosciences in rural practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+      "exposure": "Red meat",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting a red-meat-specific odds ratio for first-ever acute stroke versus matched controls.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.41,
+        "effect_type": "OR",
+        "ci_lower": 1.0409860218284717,
+        "ci_upper": 5.57942170039727,
+        "p_value": 0.04,
+        "ci_confidence_level": 95.0,
+        "total_n": 300,
+        "cases": 150,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "India",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adult patients with first-ever acute stroke and age- and sex-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results; total_n derived from reported group counts 150 + 150 = 300"
+          },
+          "cases": {
+            "excerpt": "Out of 293 acute stroke patients, 150 were enrolled and compared with 150 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results"
+          },
+          "effect_size": {
+            "excerpt": "There was at the same time a higher intake of red meat products (<i>P</i> = 0.04; OR 2.41), organ meats (<i>P</i> = 0.0093; OR 4.35), fried snacks (<i>P</i> = 0.0038; OR 2.01), and pickles (<i>P</i> = 0.04; OR 1.81) although the data suggested lesser consumption of prawn and crab (<i>P</i> = 0.04; OR 0.55) and water (<i>P</i> = 0.0001 OR 4.59) among stroke patients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "There was at the same time a higher intake of red meat products (<i>P</i> = 0.04; OR 2.41), organ meats (<i>P</i> = 0.0093; OR 4.35), fried snacks (<i>P</i> = 0.0038; OR 2.01), and pickles (<i>P</i> = 0.04; OR 1.81) although the data suggested lesser consumption of prawn and crab (<i>P</i> = 0.04; OR 0.55) and water (<i>P</i> = 0.0001 OR 4.59) among stroke patients.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "A Case-Control Study from a Tertiary Care Center in Hyderabad",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Patients with first-ever acute stroke (ischemic and hemorrhagic) admitted between June 2017 and November 2017 were enrolled",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "Dietary pattern in Adult Patients with Acute Stroke in South India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information was collected using a pro forma.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31001019/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "0.04",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "standard_error": 0.4283029648604669,
+        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+        "ci_source_p_value": 0.04,
+        "ci_source_p_value_role": "exact_two_sided_target_effect",
+        "ci_imputed": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31040684|Alcohol|Stroke",
+      "pmid": "31040684",
+      "pmcid": "PMC6459140",
+      "published_date": "2019",
+      "title": "Lifetime predictors of stroke in subjects without a diagnosis of hypertension: the aerobics center longitudinal study.",
+      "authors": [
+        "Cavero-Redondo I",
+        "Sui X",
+        "Blair SN",
+        "Lavie CJ",
+        "Álvarez-Bueno C",
+        "Martínez-Vizcaíno V"
+      ],
+      "journal": "Neuropsychiatric disease and treatment",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Long-term cohort study evaluating alcohol consumption (drinking behavior) as a predictor of incident stroke occurrence, with an alcohol-specific p-value reported.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001,
+        "ci_confidence_level": null,
+        "total_n": 43852,
+        "cases": 507,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Aerobics Center Longitudinal Study participants aged 18-100 years without a hypertension diagnosis at baseline (stroke prediction in those aged 40-60 years)",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This study was a long-term follow-up study including 33,254 men and 10,598 women from the Aerobics Center Longitudinal Study (ACLS) who were 18-100 years old and did not have a HTN diagnosis at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract methods; total_n derived from reported group counts 33254 + 10598 = 43852"
+          },
+          "cases": {
+            "excerpt": "In total, 507 subjects had a stroke during an average follow-up period of 17 years (range=1-34 years).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Logistic regression models showed that MAP values (<i>P</i>=0.043) in those aged 19-39 years; SBP (<i>P</i><0.001), CRF (<i>P</i>=0.001), weight status (<i>P</i>=0.005), and alcohol consumption (<i>P</i>=0.001) in those 40-60 years old; and CRF (<i>P</i>=0.002), weight status (<i>P</i>=0.005), and DM status (<i>P</i>=0.037) in those over 60 years old were predictors of stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "This study was a long-term follow-up study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "during an average follow-up period of 17 years (range=1-34 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "33,254 men and 10,598 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "drinking behavior",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31040684/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "31192363|Dairy|Cardiovascular disease",
+      "pmid": "31192363",
+      "pmcid": "",
+      "published_date": "2019-10-01",
+      "title": "Total Fermented Dairy Food Intake Is Inversely Associated with Cardiovascular Disease Risk in Women.",
+      "authors": [
+        "Buziau AM",
+        "Soedamah-Muthu SS",
+        "Geleijnse JM",
+        "Mishra GD"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract gives results only for yogurt and total fermented dairy, stating no associations for other dairy groups without any total-dairy specific estimate for cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31192363|Fermented foods|Cardiovascular disease",
+      "pmid": "31192363",
+      "pmcid": "",
+      "published_date": "2019-10-01",
+      "title": "Total Fermented Dairy Food Intake Is Inversely Associated with Cardiovascular Disease Risk in Women.",
+      "authors": [
+        "Buziau AM",
+        "Soedamah-Muthu SS",
+        "Geleijnse JM",
+        "Mishra GD"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+      "exposure": "Fermented foods",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Australian women reporting a total fermented dairy intake estimate for incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.83,
+        "effect_type": "OR",
+        "ci_lower": 0.69,
+        "ci_upper": 1,
+        "p_value": 0.048,
+        "ci_confidence_level": 95,
+        "total_n": 7679,
+        "cases": 835,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Oceania",
+        "country": "Australia",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Australian women aged 45-50 y at baseline, free of CVD at baseline",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Of 7679 women free of CVD at baseline, 835 (10.9%) cases of CVD were reported during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "cases": {
+            "excerpt": "Of 7679 women free of CVD at baseline, 835 (10.9%) cases of CVD were reported during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "effect_size": {
+            "excerpt": "High intake of yogurt and total fermented dairy was associated with lower CVD risk (OR: 0.84; 95% CI: 0.70, 1.00; P = 0.05, 0.80; 0.67, 0.96; 0.017, respectively) than observed in the lowest tertile of dairy product intake. Additional adjustment attenuated the relation (OR: 0.87; 95% CI: 0.72, 1.04; P = 0.13, 0.83; 0.69, 1.00; 0.048, for yogurt and total fermented dairy, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "Additional adjustment attenuated the relation (OR: 0.87; 95% CI: 0.72, 1.04; P = 0.13, 0.83; 0.69, 1.00; 0.048, for yogurt and total fermented dairy, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "p_value": {
+            "excerpt": "0.83; 0.69, 1.00; 0.048",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "The Australian Longitudinal Study on Women's Health included Australian women (aged 45-50 y) at baseline in 2001, who were followed up through 5 surveys until 2016.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "during a maximum 15-y follow-up period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "continent": {
+            "excerpt": "an Australian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "population-based study of Australian women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract conclusions"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary intake was assessed through the use of a validated 101-item FFQ at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "0.048",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31192363|Yogurt|Cardiovascular disease",
+      "pmid": "31192363",
+      "pmcid": "",
+      "published_date": "2019-10-01",
+      "title": "Total Fermented Dairy Food Intake Is Inversely Associated with Cardiovascular Disease Risk in Women.",
+      "authors": [
+        "Buziau AM",
+        "Soedamah-Muthu SS",
+        "Geleijnse JM",
+        "Mishra GD"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+      "exposure": "Yogurt",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Australian women reporting a yogurt-specific estimate for incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.87,
+        "effect_type": "OR",
+        "ci_lower": 0.72,
+        "ci_upper": 1.04,
+        "p_value": 0.13,
+        "ci_confidence_level": 95,
+        "total_n": 7679,
+        "cases": 835,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Oceania",
+        "country": "Australia",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Australian women aged 45-50 y at baseline, free of CVD at baseline",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Of 7679 women free of CVD at baseline, 835 (10.9%) cases of CVD were reported during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "cases": {
+            "excerpt": "Of 7679 women free of CVD at baseline, 835 (10.9%) cases of CVD were reported during follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "effect_size": {
+            "excerpt": "High intake of yogurt and total fermented dairy was associated with lower CVD risk (OR: 0.84; 95% CI: 0.70, 1.00; P = 0.05, 0.80; 0.67, 0.96; 0.017, respectively) than observed in the lowest tertile of dairy product intake. Additional adjustment attenuated the relation (OR: 0.87; 95% CI: 0.72, 1.04; P = 0.13, 0.83; 0.69, 1.00; 0.048, for yogurt and total fermented dairy, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "Additional adjustment attenuated the relation (OR: 0.87; 95% CI: 0.72, 1.04; P = 0.13, 0.83; 0.69, 1.00; 0.048, for yogurt and total fermented dairy, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "p_value": {
+            "excerpt": "P = 0.13",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "The Australian Longitudinal Study on Women's Health included Australian women (aged 45-50 y) at baseline in 2001, who were followed up through 5 surveys until 2016.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "during a maximum 15-y follow-up period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract results"
+          },
+          "continent": {
+            "excerpt": "an Australian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "population-based study of Australian women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract conclusions"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary intake was assessed through the use of a validated 101-item FFQ at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31192363/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "0.13",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:55:32.875132-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "14579687|Linoleic acid|Stroke",
+    "14580156|Lipase|Coronary heart disease",
+    "14580165|Lipase|Coronary heart disease",
+    "14580166|Folic acid|Venous thromboembolism",
+    "14580166|Vitamin B12|Venous thromboembolism",
+    "14581258|Alcohol|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 14580166|Folic acid|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "14579687|Linoleic acid|Stroke",
+      "pmid": "14579687",
+      "pmcid": "",
+      "published_date": "2003",
+      "title": "The Japan Society for Lipid Nutrition recommends to reduce the intake of linoleic acid. A review and critique of the scientific evidence.",
+      "authors": [
+        "Hamazaki T",
+        "Okuyama H"
+      ],
+      "journal": "World review of nutrition and dietetics",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14579687/",
+      "exposure": "Linoleic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a review and critique of existing scientific evidence, not an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14580156|Lipase|Coronary heart disease",
+      "pmid": "14580156",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "A common truncated variant of lipoprotein lipase in the Japanese population is characterized by pattern B phenotype.",
+      "authors": [
+        "Li J",
+        "Kondo A",
+        "Kanno T",
+        "Maekawa M"
+      ],
+      "journal": "Clinical chemistry and laboratory medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14580156/",
+      "exposure": "Lipase",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The study examines a lipoprotein lipase gene mutation and lipid phenotypes, not a population-wide lipase exposure with coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14580165|Lipase|Coronary heart disease",
+      "pmid": "14580165",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "Common variants in the lipoprotein lipase gene in Brazil: association with lipids and angiographically assessed coronary atherosclerosis.",
+      "authors": [
+        "Rios DL",
+        "Vargas AF",
+        "Ewald GM",
+        "Torres MR",
+        "Zago AJ",
+        "Callegari-Jacques SM",
+        "Hutz MH"
+      ],
+      "journal": "Clinical chemistry and laboratory medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14580165/",
+      "exposure": "Lipase",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-GENETIC-FOCUS",
+      "reason": "The analysis concerns lipoprotein lipase gene variants and haplotypes in relation to angiographic coronary atherosclerosis, not a population-wide lipase exposure estimate for incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14580166|Folic acid|Venous thromboembolism",
+      "pmid": "14580166",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "The risk of venous thromboembolism associated with the factor V Leiden mutation and low B-vitamin status.",
+      "authors": [
+        "Obeid R",
+        "Hakki T",
+        "Jouma M",
+        "Herrmann W"
+      ],
+      "journal": "Clinical chemistry and laboratory medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+      "exposure": "Folic acid",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting the risk of venous thromboembolism associated with low serum folate levels.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 16.44,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 176,
+        "cases": 78,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Young patients with a history of lower-limb thrombosis and healthy control subjects",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We studied 78 patients (33 females/45 males, mean age 33 years) with a history of thrombosis in a lower limb. Additionally, 98 healthy subjects (45 females/54 males, mean age 44 years) were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods; total_n derived from reported group counts 78 + 98 = 176"
+          },
+          "cases": {
+            "excerpt": "We studied 78 patients (33 females/45 males, mean age 33 years) with a history of thrombosis in a lower limb.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Low levels of folate or vitamin B12 were independently and strongly associated with the risk of VTE in a multivariate model (OR for idiopathic thrombosis = 16.44 and 10.76, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "78 patients (33 females/45 males, mean age 33 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum levels of homocysteine (Hcy), folate and vitamin B12 were assayed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14580166|Vitamin B12|Venous thromboembolism",
+      "pmid": "14580166",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "The risk of venous thromboembolism associated with the factor V Leiden mutation and low B-vitamin status.",
+      "authors": [
+        "Obeid R",
+        "Hakki T",
+        "Jouma M",
+        "Herrmann W"
+      ],
+      "journal": "Clinical chemistry and laboratory medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+      "exposure": "Vitamin B12",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting the risk of venous thromboembolism associated with low serum vitamin B12 levels.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 10.76,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 176,
+        "cases": 78,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Young patients with a history of lower-limb thrombosis and healthy control subjects",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We studied 78 patients (33 females/45 males, mean age 33 years) with a history of thrombosis in a lower limb. Additionally, 98 healthy subjects (45 females/54 males, mean age 44 years) were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods; total_n derived from reported group counts 78 + 98 = 176"
+          },
+          "cases": {
+            "excerpt": "We studied 78 patients (33 females/45 males, mean age 33 years) with a history of thrombosis in a lower limb.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Low levels of folate or vitamin B12 were independently and strongly associated with the risk of VTE in a multivariate model (OR for idiopathic thrombosis = 16.44 and 10.76, respectively).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "78 patients (33 females/45 males, mean age 33 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum levels of homocysteine (Hcy), folate and vitamin B12 were assayed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14580166/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14581258|Alcohol|Cardiovascular disease",
+      "pmid": "14581258",
+      "pmcid": "",
+      "published_date": "2003-10-27",
+      "title": "Effects of lifestyle on hemostasis, fibrinolysis, and platelet reactivity: a systematic review.",
+      "authors": [
+        "Lee KW",
+        "Lip GY"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14581258/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a systematic review of lifestyle effects on hemostatic markers rather than an original study of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

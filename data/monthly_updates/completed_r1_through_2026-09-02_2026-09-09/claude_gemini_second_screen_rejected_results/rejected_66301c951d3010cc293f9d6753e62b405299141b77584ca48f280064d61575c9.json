@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T23:14:57.218962-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "15192236|Vitamin B6|Stroke",
+    "15192249|Folic acid|Venous thromboembolism",
+    "15192249|Vitamin B12|Venous thromboembolism",
+    "15192251|Alcohol|Ischemic stroke",
+    "15192251|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15192249|Folic acid|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "15192236|Vitamin B6|Stroke",
+      "pmid": "15192236",
+      "pmcid": "",
+      "published_date": "2004-08-01",
+      "title": "Homocysteine, vitamin B6, and endothelial dysfunction in circulatory disorders.",
+      "authors": [
+        "Tsuda K",
+        "Nishio I"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15192236/",
+      "exposure": "Vitamin B6",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The record provides no abstract and no incident stroke result; stroke appears only as a blood-biomarker context, so no incidence endpoint is available.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15192249|Folic acid|Venous thromboembolism",
+      "pmid": "15192249",
+      "pmcid": "",
+      "published_date": "2004-08-01",
+      "title": "Hyperhomocysteinemia, low folate and vitamin B12 concentrations, and methylene tetrahydrofolate reductase mutation in cerebral venous thrombosis.",
+      "authors": [
+        "Cantu C",
+        "Alonso E",
+        "Jara A",
+        "Martínez L",
+        "Ríos C",
+        "Fernández Mde L",
+        "Garcia I",
+        "Barinagarrementeria F"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+      "exposure": "Folic acid",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for cerebral venous thrombosis associated with low plasma folate levels.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 3.5,
+        "effect_type": "OR",
+        "ci_lower": 1.2,
+        "ci_upper": 10,
+        "p_value": 0.020552855071548057,
+        "ci_confidence_level": 95,
+        "total_n": 135,
+        "cases": 45,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with cerebral venous thrombosis and control subjects",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Forty-five patients with CVT and 90 control subjects were studied.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, methods; total_n derived from reported group counts 90 + 45 = 135"
+          },
+          "cases": {
+            "excerpt": "Through a case-control study, we examined the potential association among homocysteine, folate and vitamin B12 levels, and the common C677-->T mutation in the methylene tetrahydrofolate reductase (MTHFR) gene in patients with cerebral venous thrombosis (CVT). Forty-five patients with CVT and 90 control subjects were studied.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The adjusted OR for CVT associated with high (>90th percentile) fasting levels of homocysteine was 4.6 (1.6 to 12.8). The association between low plasma folate values (<10th percentile) and presence of CVT was 3.5 (1.2 to 10.0) after adjustment for confounding factors.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The association between low plasma folate values (<10th percentile) and presence of CVT was 3.5 (1.2 to 10.0) after adjustment for confounding factors.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "low plasma folate values (<10th percentile) and presence of CVT",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Through a case-control study, we examined the potential association",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Through a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma levels of homocysteine (fasting and after methionine load), folate, and vitamin B12 were measured.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.5408934941979701,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15192249|Vitamin B12|Venous thromboembolism",
+      "pmid": "15192249",
+      "pmcid": "",
+      "published_date": "2004-08-01",
+      "title": "Hyperhomocysteinemia, low folate and vitamin B12 concentrations, and methylene tetrahydrofolate reductase mutation in cerebral venous thrombosis.",
+      "authors": [
+        "Cantu C",
+        "Alonso E",
+        "Jara A",
+        "Martínez L",
+        "Ríos C",
+        "Fernández Mde L",
+        "Garcia I",
+        "Barinagarrementeria F"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15192249/",
+      "exposure": "Vitamin B12",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Vitamin B12 was measured but no vitamin B12-specific risk estimate for cerebral venous thrombosis is reported or separable.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15192251|Alcohol|Ischemic stroke",
+      "pmid": "15192251",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Ethnic differences in risk factors for ischemic stroke: a European case-control study.",
+      "authors": [
+        "Hajat C",
+        "Tilling K",
+        "Stewart JA",
+        "Lemic-Stojcevic N",
+        "Wolfe CD"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first ischemic stroke in which excess alcohol was assessed as a risk factor in multivariable analysis, so the exposure and endpoint match even though numbers are unreported.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1380,
+        "cases": 664,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "South London",
+        "ethnicity": "NA",
+        "population": "Adults aged 45 to 74 years with first ischemic stroke and community controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "664 cases and 716 controls aged 45 to 74 years were included, with ethnicity of white 78%:42%, black Caribbean 16%:43%, and black African 6%:15%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, results; total_n derived from reported group counts 664 + 716 = 1380"
+          },
+          "cases": {
+            "excerpt": "664 cases and 716 controls aged 45 to 74 years were included, with ethnicity of white 78%:42%, black Caribbean 16%:43%, and black African 6%:15%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "risk factors associated with ischemic stroke included TIA, AF, IHD on ECG, smoking, excess alcohol",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In this case-control study, cases of first ischemic stroke were taken from the South London Stroke Register",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "In this case-control study, cases of first ischemic stroke were taken from the South London Stroke Register",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "the first European case-control study examining risk factors for ischemic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, conclusion"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "cases of first ischemic stroke were taken from the South London Stroke Register",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "risk factors associated with ischemic stroke included TIA, AF, IHD on ECG, smoking, excess alcohol, obesity, HT, and DM",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "15192251|Alcohol|Stroke",
+      "pmid": "15192251",
+      "pmcid": "",
+      "published_date": "2004-07-01",
+      "title": "Ethnic differences in risk factors for ischemic stroke: a European case-control study.",
+      "authors": [
+        "Hajat C",
+        "Tilling K",
+        "Stewart JA",
+        "Lemic-Stojcevic N",
+        "Wolfe CD"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15192251/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports only first ischemic stroke, not overall stroke incidence, so the narrower endpoint cannot substitute for stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -86,13 +86,17 @@ class ComparisonTests(unittest.TestCase):
     def test_cases_verbal_evidence_and_nonquantitative_fields_are_ignored(self):
         left = final_record()
         right = final_record(extraction=extraction(cases=None, exposure_measurement_type="biospecimen", evidence={"effect_size": None}))
-        right["final_status"] = "ELIGIBLE_NOT_POOLABLE"
         right["jbi"] = {"grade": "Fair"}
         original = copy.deepcopy((left, right))
         self.assertEqual(self.compare(left, right)["records"], [])
         self.assertEqual((left, right), original)
-        right["final_status"] = "ELIGIBLE_SUBTYPE_REVIEW"
-        self.assertEqual(self.compare(left, right)["records"], [])
+
+    def test_poolability_disagreement_requires_review_even_when_numbers_match(self):
+        for status in ("ELIGIBLE_NOT_POOLABLE", "ELIGIBLE_SUBTYPE_REVIEW"):
+            with self.subTest(status=status):
+                records = self.compare(final_record(), final_record(final_status=status))["records"]
+                self.assertEqual(len(records), 1)
+                self.assertEqual(records[0]["discrepancy_fields"], "poolability")
 
     def test_total_n_discrepancy_contains_identity(self):
         result = self.compare(right=final_record(extraction=extraction(total_n=1001)))["records"][0]
@@ -161,6 +165,31 @@ class ComparisonTests(unittest.TestCase):
     def test_first_author_structured_and_pubmed_names(self):
         for author, expected in (({"LastName": "de Vries"}, "de Vries"), ("Smith, Jane", "Smith"), ("Smith JA", "Smith"), ("Jane Smith", "Smith")):
             self.assertEqual(comparison.first_author_last_name({"authors": [author]}), expected)
+
+    def test_exclude_nonpoolable_pair_is_resolved_without_manual_discrepancy(self):
+        retained=final_record(final_status='ELIGIBLE_NOT_POOLABLE')
+        excluded=final_record(final_status='EXCLUDE',extraction=None)
+        before=copy.deepcopy((retained,excluded))
+        for left,right in [(retained,excluded),(excluded,retained)]:
+            result=self.compare(left,right)
+            self.assertEqual(result['records'],[])
+            resolved=result['nonpoolable_status_resolutions'][0]['record']
+            self.assertEqual(resolved['final_status'],'ELIGIBLE_NOT_POOLABLE')
+            self.assertFalse(resolved['scientific_pooling_eligible'])
+            self.assertEqual(resolved['extraction'],retained['extraction'])
+        self.assertEqual((retained,excluded),before)
+
+    def test_eligibility_only_exclusion_resolves_without_final_status(self):
+        excluded=final_record(final_status=None,eligibility={'decision':'EXCLUDE'},extraction=None)
+        result=self.compare(final_record(final_status='ELIGIBLE_NOT_POOLABLE'),excluded)
+        self.assertEqual(result['records'],[])
+        self.assertEqual(result['nonpoolable_status_resolutions'][0]['record']['final_status'],'ELIGIBLE_NOT_POOLABLE')
+
+    def test_human_exclusion_is_not_automatically_resolved(self):
+        excluded=final_record(final_status='EXCLUDE',extraction=None,manual_review={'decision':'exclude'})
+        result=self.compare(final_record(final_status='ELIGIBLE_NOT_POOLABLE'),excluded)
+        self.assertEqual(result['nonpoolable_status_resolutions'],[])
+        self.assertEqual(result['records'][0]['discrepancy_fields'],'inclusion')
 
 
 class FableSafetyAndValidationTests(unittest.TestCase):

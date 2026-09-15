@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T11:16:29.465717-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "33264536|Alcohol|Stroke",
+    "33266413|Alcohol|Heart failure",
+    "33268459|Dairy|Cardiovascular disease",
+    "33268459|Dairy|Coronary heart disease",
+    "33268459|Dairy|Myocardial infarction",
+    "33268459|Eggs|Cardiovascular disease",
+    "33268459|Eggs|Coronary heart disease",
+    "33268459|Eggs|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33266413|Alcohol|Heart failure",
+  "results": [
+    {
+      "context_id": "33264536|Alcohol|Stroke",
+      "pmid": "33264536",
+      "pmcid": "",
+      "published_date": "2020-11-30",
+      "title": "[The connection between the socioeconomic status and stroke in Budapest].",
+      "authors": [
+        "Vastagh I",
+        "Szőcs I",
+        "Oberfrank F",
+        "Ajtay A",
+        "Bereczki D"
+      ],
+      "journal": "Ideggyogyaszati szemle",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33264536/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure studied is socioeconomic status of city districts; alcohol consumption appears only as an incidental risk-factor prevalence figure, with no alcohol-stroke incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33266413|Alcohol|Heart failure",
+      "pmid": "33266413",
+      "pmcid": "PMC7700236",
+      "published_date": "2020-11-22",
+      "title": "Predictive Factors on the Incidence of Heart Failure in Patients with Ischemic Heart Disease: Using a 10-Year Population-Based Korea National Health Insurance Cohort Data.",
+      "authors": [
+        "Hwang SY",
+        "Kim KA",
+        "Choi OJ"
+      ],
+      "journal": "International journal of environmental research and public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based cohort of patients with ischemic heart disease reporting alcohol intake in relation to incident heart failure, the requested endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 4308,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "2005-2015, 10-year follow-up",
+        "continent": "Asia",
+        "country": "Republic of Korea",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adults newly diagnosed with ischemic heart disease who responded to a health check-up survey",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A descriptive study was conducted using Korea National Health Insurance Service-National Sample Cohort (NHI-NSC) data (2005-2015). Among the patients diagnosed with IHD for the first time in 2005-2006, 2271 men and 2037 women who responded to the health check-up survey were finally selected.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+            "location": "abstract, methods; total_n derived from reported group counts 2271 + 2037 = 4308"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Using a 10-Year Population-Based Korea National Health Insurance Cohort Data",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Korea National Health Insurance Service-National Sample Cohort (NHI-NSC) data (2005-2015)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Korea National Health Insurance Service-National Sample Cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "2271 men and 2037 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "responded to the health check-up survey",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33266413/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "33268459|Dairy|Cardiovascular disease",
+      "pmid": "33268459",
+      "pmcid": "PMC8030119",
+      "published_date": "2020-12-02",
+      "title": "Red meat intake and risk of coronary heart disease among US men: prospective cohort study.",
+      "authors": [
+        "Al-Shaar L",
+        "Satija A",
+        "Wang DD",
+        "Rimm EB",
+        "Smith-Warner SA",
+        "Stampfer MJ",
+        "Hu FB",
+        "Willett WC"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is total coronary heart disease, not a composite cardiovascular disease incidence outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33268459|Dairy|Coronary heart disease",
+      "pmid": "33268459",
+      "pmcid": "PMC8030119",
+      "published_date": "2020-12-02",
+      "title": "Red meat intake and risk of coronary heart disease among US men: prospective cohort study.",
+      "authors": [
+        "Al-Shaar L",
+        "Satija A",
+        "Wang DD",
+        "Rimm EB",
+        "Smith-Warner SA",
+        "Stampfer MJ",
+        "Hu FB",
+        "Willett WC"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting that substituting dairy products for red meat was associated with lower incident coronary heart disease risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 43272,
+        "cases": 4456,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "1986-2016, 1 023 872 person years of follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Health Professionals Follow-Up Study cohort, United States",
+        "ethnicity": "NA",
+        "population": "Male health professionals without cardiovascular disease or cancer at baseline",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "43 272 men without cardiovascular disease or cancer at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, participants"
+          },
+          "cases": {
+            "excerpt": "During 1 023 872 person years of follow-up, 4456 incident CHD events were documented of which 1860 were fatal.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Prospective cohort study with repeated measures of diet and lifestyle factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, design"
+          },
+          "timing": {
+            "excerpt": "Health Professionals Follow-Up Study cohort, United States, 1986-2016",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, setting"
+          },
+          "continent": {
+            "excerpt": "Health Professionals Follow-Up Study cohort, United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Health Professionals Follow-Up Study cohort, United States, 1986-2016",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, setting"
+          },
+          "gender": {
+            "excerpt": "43 272 men without cardiovascular disease or cancer at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, participants"
+          },
+          "exposure_measurement": {
+            "excerpt": "repeated measures of diet and lifestyle factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, design"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "33268459|Dairy|Myocardial infarction",
+      "pmid": "33268459",
+      "pmcid": "PMC8030119",
+      "published_date": "2020-12-02",
+      "title": "Red meat intake and risk of coronary heart disease among US men: prospective cohort study.",
+      "authors": [
+        "Al-Shaar L",
+        "Satija A",
+        "Wang DD",
+        "Rimm EB",
+        "Smith-Warner SA",
+        "Stampfer MJ",
+        "Hu FB",
+        "Willett WC"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is only part of the combined total coronary heart disease outcome and is not reported separately for dairy intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33268459|Eggs|Cardiovascular disease",
+      "pmid": "33268459",
+      "pmcid": "PMC8030119",
+      "published_date": "2020-12-02",
+      "title": "Red meat intake and risk of coronary heart disease among US men: prospective cohort study.",
+      "authors": [
+        "Al-Shaar L",
+        "Satija A",
+        "Wang DD",
+        "Rimm EB",
+        "Smith-Warner SA",
+        "Stampfer MJ",
+        "Hu FB",
+        "Willett WC"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+      "exposure": "Eggs",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is total coronary heart disease, not a composite cardiovascular disease incidence outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33268459|Eggs|Coronary heart disease",
+      "pmid": "33268459",
+      "pmcid": "PMC8030119",
+      "published_date": "2020-12-02",
+      "title": "Red meat intake and risk of coronary heart disease among US men: prospective cohort study.",
+      "authors": [
+        "Al-Shaar L",
+        "Satija A",
+        "Wang DD",
+        "Rimm EB",
+        "Smith-Warner SA",
+        "Stampfer MJ",
+        "Hu FB",
+        "Willett WC"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+      "exposure": "Eggs",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting that substituting eggs for processed red meat was associated with lower incident coronary heart disease risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 43272,
+        "cases": 4456,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "1986-2016, 1 023 872 person years of follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Health Professionals Follow-Up Study cohort, United States",
+        "ethnicity": "NA",
+        "population": "Male health professionals without cardiovascular disease or cancer at baseline",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "43 272 men without cardiovascular disease or cancer at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, participants"
+          },
+          "cases": {
+            "excerpt": "During 1 023 872 person years of follow-up, 4456 incident CHD events were documented of which 1860 were fatal.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "eggs for processed red meat were also associated with lower CHD risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Prospective cohort study with repeated measures of diet and lifestyle factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, design"
+          },
+          "timing": {
+            "excerpt": "Health Professionals Follow-Up Study cohort, United States, 1986-2016",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, setting"
+          },
+          "continent": {
+            "excerpt": "Health Professionals Follow-Up Study cohort, United States",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Health Professionals Follow-Up Study cohort, United States, 1986-2016",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, setting"
+          },
+          "gender": {
+            "excerpt": "43 272 men without cardiovascular disease or cancer at baseline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, participants"
+          },
+          "exposure_measurement": {
+            "excerpt": "repeated measures of diet and lifestyle factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+            "location": "abstract, design"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "33268459|Eggs|Myocardial infarction",
+      "pmid": "33268459",
+      "pmcid": "PMC8030119",
+      "published_date": "2020-12-02",
+      "title": "Red meat intake and risk of coronary heart disease among US men: prospective cohort study.",
+      "authors": [
+        "Al-Shaar L",
+        "Satija A",
+        "Wang DD",
+        "Rimm EB",
+        "Smith-Warner SA",
+        "Stampfer MJ",
+        "Hu FB",
+        "Willett WC"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33268459/",
+      "exposure": "Eggs",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is only part of the combined total coronary heart disease outcome and is not reported separately for egg intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

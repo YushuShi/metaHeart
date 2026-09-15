@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:38:27.485008-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "20838006|Polyunsaturated fat (PUFA)|Atrial fibrillation",
+    "20838006|Vitamin C|Atrial fibrillation",
+    "2084022|Selenium|Coronary heart disease",
+    "2084022|Selenium|Myocardial infarction",
+    "2084023|Alcohol|Coronary heart disease",
+    "20842560|Alpha-linolenic acid|Cardiovascular disease",
+    "20842560|Alpha-linolenic acid|Heart failure",
+    "20842560|Docosahexaenoic acid|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 2084022|Selenium|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "20838006|Polyunsaturated fat (PUFA)|Atrial fibrillation",
+      "pmid": "20838006",
+      "pmcid": "PMC2951273",
+      "published_date": "2010-10-01",
+      "title": "Diet and risk of atrial fibrillation – epidemiologic and clinical evidence –.",
+      "authors": [
+        "Gronroos NN",
+        "Alonso A"
+      ],
+      "journal": "Circulation journal : official journal of the Japanese Circulation Society",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20838006/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of published observational studies and trials, not an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20838006|Vitamin C|Atrial fibrillation",
+      "pmid": "20838006",
+      "pmcid": "PMC2951273",
+      "published_date": "2010-10-01",
+      "title": "Diet and risk of atrial fibrillation – epidemiologic and clinical evidence –.",
+      "authors": [
+        "Gronroos NN",
+        "Alonso A"
+      ],
+      "journal": "Circulation journal : official journal of the Japanese Circulation Society",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20838006/",
+      "exposure": "Vitamin C",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a review summarising prior evidence on dietary exposures and atrial fibrillation, with no original data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2084022|Selenium|Coronary heart disease",
+      "pmid": "2084022",
+      "pmcid": "",
+      "published_date": "1990-12-01",
+      "title": "Decreased blood selenium and risk of myocardial infarction.",
+      "authors": [
+        "Beaglehole R",
+        "Jackson R",
+        "Watkinson J",
+        "Scragg R",
+        "Yee RL"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+      "exposure": "Selenium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for acute myocardial infarction, not for coronary heart disease incidence as a distinct endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2084022|Selenium|Myocardial infarction",
+      "pmid": "2084022",
+      "pmcid": "",
+      "published_date": "1990-12-01",
+      "title": "Decreased blood selenium and risk of myocardial infarction.",
+      "authors": [
+        "Beaglehole R",
+        "Jackson R",
+        "Watkinson J",
+        "Scragg R",
+        "Yee RL"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+      "exposure": "Selenium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Community-based case-control study reporting relative risk of acute myocardial infarction by whole blood selenium level.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.6,
+        "effect_type": "RR",
+        "ci_lower": 1.1,
+        "ci_upper": 2.2,
+        "p_value": 0.007860751969004405,
+        "ci_confidence_level": 95,
+        "total_n": 699,
+        "cases": 199,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Oceania",
+        "country": "New Zealand",
+        "location": "Auckland, New Zealand",
+        "ethnicity": "NA",
+        "population": "Hospital patients presenting within 20 hours of onset of acute myocardial infarction and community controls",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Some 252 cases (199 men, 53 women) presenting to hospital within 20 hours of onset of acute myocardial infarction were compared with 838 controls (500 men, 338 women), group-matched for age and sex.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, methods/results; total_n derived from reported group counts 199 + 500 = 699"
+          },
+          "cases": {
+            "excerpt": "Some 252 cases (199 men, 53 women) presenting to hospital within 20 hours of onset of acute myocardial infarction were compared with 838 controls (500 men, 338 women), group-matched for age and sex.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The relative risks of myocardial infarction in participants with selenium levels below the median level (85 micrograms/l) in comparison with participants above the median were 1.6 (95% CL 1.1-2.2) and 1.7 (95% CL 0.9-3.5) in men and women respectively. The effects of a low selenium level on risk of myocardial infarction were confined to cigarette smokers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The relative risks of myocardial infarction in participants with selenium levels below the median level (85 micrograms/l) in comparison with participants above the median were 1.6 (95% CL 1.1-2.2) and 1.7 (95% CL 0.9-3.5) in men and women respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "selenium levels below the median level (85 micrograms/l) in comparison with participants above the median",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "investigated in a community-based control study in Auckland, New Zealand",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "in Auckland, New Zealand",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "a community-based control study in Auckland, New Zealand",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The relationship between whole blood selenium levels and risk of acute myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084022/",
+            "location": "abstract, objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.17682650957553359,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "2084023|Alcohol|Coronary heart disease",
+      "pmid": "2084023",
+      "pmcid": "",
+      "published_date": "1990-12-01",
+      "title": "Alcohol consumption: protection against coronary heart disease and risks to health.",
+      "authors": [
+        "Miller GJ",
+        "Beckles GL",
+        "Maude GH",
+        "Carson DC"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Trinidadian men reporting incident coronary heart disease risk by baseline alcohol consumption.",
+      "missing_key_fields": [
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.5,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1341,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": null,
+        "continent": "North America",
+        "country": "Trinidad and Tobago",
+        "location": "Trinidad",
+        "ethnicity": "NA",
+        "population": "Trinidadian men aged 35-69 years free of coronary heart disease or diabetes at entry",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a prospective cardiovascular study of 1341 Trinidadian men aged 35-69 years undertaken between 1977 and 1986, the baseline prevalence rates of cardiac and arterial disease and diabetes mellitus were increased in the 118 (8.8%) who had been but were no longer regular drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Men who had taken 5-14 drinks had about half the CHD risk of those who had had no alcohol",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In a prospective cardiovascular study of 1341 Trinidadian men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "1341 Trinidadian men aged 35-69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Trinidadian men aged 35-69 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "prospective cardiovascular study of 1341 Trinidadian men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "alcohol consumption in the week before recruitment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2084023/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "20842560|Alpha-linolenic acid|Cardiovascular disease",
+      "pmid": "20842560",
+      "pmcid": "",
+      "published_date": "2010-08-01",
+      "title": "Omega-3 Fatty acids for cardiovascular disease prevention.",
+      "authors": [
+        "Defilippis AP",
+        "Blaha MJ",
+        "Jacobson TA"
+      ],
+      "journal": "Current treatment options in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20842560/",
+      "exposure": "Alpha-linolenic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review with clinical recommendations on omega-3 fatty acids, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20842560|Alpha-linolenic acid|Heart failure",
+      "pmid": "20842560",
+      "pmcid": "",
+      "published_date": "2010-08-01",
+      "title": "Omega-3 Fatty acids for cardiovascular disease prevention.",
+      "authors": [
+        "Defilippis AP",
+        "Blaha MJ",
+        "Jacobson TA"
+      ],
+      "journal": "Current treatment options in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20842560/",
+      "exposure": "Alpha-linolenic acid",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review offering dietary recommendations, reporting no original heart failure incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20842560|Docosahexaenoic acid|Cardiovascular disease",
+      "pmid": "20842560",
+      "pmcid": "",
+      "published_date": "2010-08-01",
+      "title": "Omega-3 Fatty acids for cardiovascular disease prevention.",
+      "authors": [
+        "Defilippis AP",
+        "Blaha MJ",
+        "Jacobson TA"
+      ],
+      "journal": "Current treatment options in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20842560/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of omega-3 fatty acids for cardiovascular prevention without original human results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:29:50.617445-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "12663274|Linoleic acid|Myocardial infarction",
+    "12663277|Calcium|Coronary heart disease",
+    "12663277|Calcium|Myocardial infarction",
+    "12663277|Dairy|Coronary heart disease",
+    "12663277|Dairy|Myocardial infarction",
+    "12663277|Vitamin D|Coronary heart disease",
+    "12663277|Vitamin D|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12663274|Linoleic acid|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "12663274|Linoleic acid|Myocardial infarction",
+      "pmid": "12663274",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "Adipose tissue n-6 fatty acids and acute myocardial infarction in a population consuming a diet high in polyunsaturated fatty acids.",
+      "authors": [
+        "Kark JD",
+        "Kaufmann NA",
+        "Binka F",
+        "Goldberger N",
+        "Berry EM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+      "exposure": "Linoleic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study reporting an odds ratio for linoleic acid and first acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.96,
+        "effect_type": "OR",
+        "ci_lower": 0.62,
+        "ci_upper": 1.48,
+        "p_value": 0.8540811261883459,
+        "ci_confidence_level": 95,
+        "total_n": 672,
+        "cases": 180,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "Israel",
+        "location": "Jerusalem",
+        "ethnicity": "Jewish",
+        "population": "Jerusalem residents aged 25-64 hospitalized with a first acute myocardial infarction and IHD-free controls",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 180 cases and 492 IHD-free controls aged 25-64 were included in a population-based case-control study of Jerusalem residents hospitalized with a first AMI.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, methods; total_n derived from reported group counts 180 + 492 = 672"
+          },
+          "cases": {
+            "excerpt": "A total of 180 cases and 492 IHD-free controls aged 25-64 were included in a population-based case-control study of Jerusalem residents hospitalized with a first AMI.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "High intakes of linoleic acid were not associated with excess risk of AMI (age- and sex-adjusted odds ratio for the third versus the first tertile: 0.96; 95% CI: 0.62, 1.48; NS).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "High intakes of linoleic acid were not associated with excess risk of AMI (age- and sex-adjusted odds ratio for the third versus the first tertile: 0.96; 95% CI: 0.62, 1.48; NS).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "odds ratio for the third versus the first tertile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a population-based case-control study of Jerusalem residents hospitalized with a first AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "The Jewish population of Israel",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, background"
+          },
+          "ethnicity": {
+            "excerpt": "The Jewish population of Israel",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, background"
+          },
+          "location": {
+            "excerpt": "Jerusalem residents hospitalized with a first AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed by the use of a food-frequency questionnaire and adipose tissue fatty acids by gas chromatography of biopsy samples",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663274/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.22196272369851874,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12663277|Calcium|Coronary heart disease",
+      "pmid": "12663277",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men.",
+      "authors": [
+        "Al-Delaimy WK",
+        "Rimm E",
+        "Willett WC",
+        "Stampfer MJ",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting relative risk of incident total ischemic heart disease across calcium intake quintiles.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.97,
+        "effect_type": "RR",
+        "ci_lower": 0.81,
+        "ci_upper": 1.16,
+        "p_value": 0.7395464158643841,
+        "ci_confidence_level": 95,
+        "total_n": 39800,
+        "cases": 1458,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men in the Health Professionals Follow-up Study",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Men in the Health Professionals Follow-up Study who returned a dietary questionnaire in 1986 (n = 39 800) were followed up for 12 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During 12 y of follow-up (415 965 person-years), we documented 1458 cases of IHD: 1030 of nonfatal myocardial infarction and 428 of fatal IHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "After control for standard IHD risk factors, the relative risk of developing IHD among men in the highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile was 0.97 (95% CI: 0.81, 1.16; P for trend = 0.64), for vitamin D intake was 1.00 (95% CI: 0.80, 1.24; P for trend = 0.66), and for total dairy product intake was 1.01 (95% CI: 0.83, 1.23; P for trend = 0.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After control for standard IHD risk factors, the relative risk of developing IHD among men in the highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile was 0.97 (95% CI: 0.81, 1.16; P for trend = 0.64), for vitamin D intake was 1.00 (95% CI: 0.80, 1.24; P for trend = 0.66), and for total dairy product intake was 1.01 (95% CI: 0.83, 1.23; P for trend = 0.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were followed up for 12 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "risk of IHD among men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Intakes of calcium and other nutrients were assessed in 1986, 1990, and 1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.0916192948612282,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "12663277|Calcium|Myocardial infarction",
+      "pmid": "12663277",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men.",
+      "authors": [
+        "Al-Delaimy WK",
+        "Rimm E",
+        "Willett WC",
+        "Stampfer MJ",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is only counted within the composite total ischemic heart disease endpoint, with no separate MI-specific risk estimate for calcium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12663277|Dairy|Coronary heart disease",
+      "pmid": "12663277",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men.",
+      "authors": [
+        "Al-Delaimy WK",
+        "Rimm E",
+        "Willett WC",
+        "Stampfer MJ",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting relative risk of incident total ischemic heart disease across total dairy product intake quintiles.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.01,
+        "effect_type": "RR",
+        "ci_lower": 0.83,
+        "ci_upper": 1.23,
+        "p_value": 0.9210099938765653,
+        "ci_confidence_level": 95,
+        "total_n": 39800,
+        "cases": 1458,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men in the Health Professionals Follow-up Study",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Men in the Health Professionals Follow-up Study who returned a dietary questionnaire in 1986 (n = 39 800) were followed up for 12 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During 12 y of follow-up (415 965 person-years), we documented 1458 cases of IHD: 1030 of nonfatal myocardial infarction and 428 of fatal IHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "After control for standard IHD risk factors, the relative risk of developing IHD among men in the highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile was 0.97 (95% CI: 0.81, 1.16; P for trend = 0.64), for vitamin D intake was 1.00 (95% CI: 0.80, 1.24; P for trend = 0.66), and for total dairy product intake was 1.01 (95% CI: 0.83, 1.23; P for trend = 0.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After control for standard IHD risk factors, the relative risk of developing IHD among men in the highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile was 0.97 (95% CI: 0.81, 1.16; P for trend = 0.64), for vitamin D intake was 1.00 (95% CI: 0.80, 1.24; P for trend = 0.66), and for total dairy product intake was 1.01 (95% CI: 0.83, 1.23; P for trend = 0.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "During 12 y of follow-up (415 965 person-years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "risk of IHD among men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "who returned a dietary questionnaire in 1986",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.10034463660517873,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "12663277|Dairy|Myocardial infarction",
+      "pmid": "12663277",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men.",
+      "authors": [
+        "Al-Delaimy WK",
+        "Rimm E",
+        "Willett WC",
+        "Stampfer MJ",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No dairy-specific estimate for myocardial infarction; MI is inseparable within the composite total ischemic heart disease outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12663277|Vitamin D|Coronary heart disease",
+      "pmid": "12663277",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men.",
+      "authors": [
+        "Al-Delaimy WK",
+        "Rimm E",
+        "Willett WC",
+        "Stampfer MJ",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+      "exposure": "Vitamin D",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort reporting relative risk of incident total ischemic heart disease across vitamin D intake quintiles.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1,
+        "effect_type": "RR",
+        "ci_lower": 0.8,
+        "ci_upper": 1.24,
+        "p_value": 1.0,
+        "ci_confidence_level": 95,
+        "total_n": 39800,
+        "cases": 1458,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men in the Health Professionals Follow-up Study",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Men in the Health Professionals Follow-up Study who returned a dietary questionnaire in 1986 (n = 39 800) were followed up for 12 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During 12 y of follow-up (415 965 person-years), we documented 1458 cases of IHD: 1030 of nonfatal myocardial infarction and 428 of fatal IHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "After control for standard IHD risk factors, the relative risk of developing IHD among men in the highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile was 0.97 (95% CI: 0.81, 1.16; P for trend = 0.64), for vitamin D intake was 1.00 (95% CI: 0.80, 1.24; P for trend = 0.66), and for total dairy product intake was 1.01 (95% CI: 0.83, 1.23; P for trend = 0.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After control for standard IHD risk factors, the relative risk of developing IHD among men in the highest (median intake = 1377 mg/d) compared with the lowest (median intake = 523 mg/d) calcium intake quintile was 0.97 (95% CI: 0.81, 1.16; P for trend = 0.64), for vitamin D intake was 1.00 (95% CI: 0.80, 1.24; P for trend = 0.66), and for total dairy product intake was 1.01 (95% CI: 0.83, 1.23; P for trend = 0.57).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "were followed up for 12 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "risk of IHD among men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, objective"
+          },
+          "exposure_measurement": {
+            "excerpt": "Intakes of calcium and other nutrients were assessed in 1986, 1990, and 1994",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11180178166233011,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "12663277|Vitamin D|Myocardial infarction",
+      "pmid": "12663277",
+      "pmcid": "",
+      "published_date": "2003-04-01",
+      "title": "A prospective study of calcium intake from diet and supplements and risk of ischemic heart disease among men.",
+      "authors": [
+        "Al-Delaimy WK",
+        "Rimm E",
+        "Willett WC",
+        "Stampfer MJ",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12663277/",
+      "exposure": "Vitamin D",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No vitamin D estimate for myocardial infarction alone; MI is combined within the total ischemic heart disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T13:45:59.902881-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "30376386|Hyaluronic acid|Ischemic stroke",
+    "30376386|Hyaluronic acid|Stroke",
+    "30378449|Potassium|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 30378449|Potassium|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "30376386|Hyaluronic acid|Ischemic stroke",
+      "pmid": "30376386",
+      "pmcid": "",
+      "published_date": "2019-08-01",
+      "title": "Ocular and cerebral infarction from periocular filler injection.",
+      "authors": [
+        "Ansari ZA",
+        "Choi CJ",
+        "Rong AJ",
+        "Erickson BP",
+        "Tse DT"
+      ],
+      "journal": "Orbit (Amsterdam, Netherlands)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30376386/",
+      "exposure": "Hyaluronic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative single-patient case report.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30376386|Hyaluronic acid|Stroke",
+      "pmid": "30376386",
+      "pmcid": "",
+      "published_date": "2019-08-01",
+      "title": "Ocular and cerebral infarction from periocular filler injection.",
+      "authors": [
+        "Ansari ZA",
+        "Choi CJ",
+        "Rong AJ",
+        "Erickson BP",
+        "Tse DT"
+      ],
+      "journal": "Orbit (Amsterdam, Netherlands)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30376386/",
+      "exposure": "Hyaluronic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative single-patient case report.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30378449|Potassium|Atrial fibrillation",
+      "pmid": "30378449",
+      "pmcid": "",
+      "published_date": "2020-11-01",
+      "title": "Predictors Affecting Postoperative Atrial Fibrillation in Patients After Coronary Artery Bypass Graft.",
+      "authors": [
+        "Lee J",
+        "Jang I"
+      ],
+      "journal": "Clinical nursing research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+      "exposure": "Potassium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort reports incident postoperative atrial fibrillation associated with postoperative potassium level.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.765,
+        "effect_type": "OR",
+        "ci_lower": 1.212798623044157,
+        "ci_upper": 2.5686251128655653,
+        "p_value": 0.003,
+        "ci_confidence_level": 95.0,
+        "total_n": 999,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective cohort",
+        "timing": "after coronary artery bypass graft surgery",
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "South Korea",
+        "ethnicity": "NA",
+        "population": "patients after coronary artery bypass graft",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This retrospective cohort study included 999 patients followed-up for at least 1 year after coronary artery bypass graft, between January 2011 and December 2015.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The adjusted multivariate analysis demonstrated that risk factors for POAF were old age (⩾65 years; odds ratio [OR] = 3.022, <i>p</i> < .001), ejection fraction less than 45% (OR = 1.489, <i>p</i> = .036), electrolyte potassium level after surgery (OR = 1.765, <i>p</i> = .003), and the average pain score on Postoperative Day 1 (OR = 1.253, <i>p</i> < .001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Results"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "The adjusted multivariate analysis demonstrated that risk factors for POAF were old age (⩾65 years; odds ratio [OR] = 3.022, <i>p</i> < .001), ejection fraction less than 45% (OR = 1.489, <i>p</i> = .036), electrolyte potassium level after surgery (OR = 1.765, <i>p</i> = .003), and the average pain score on Postoperative Day 1 (OR = 1.253, <i>p</i> < .001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "This retrospective cohort study included 999 patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "electrolyte potassium level after surgery",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "in South Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in South Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Objective"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "electrolyte potassium level after surgery",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "0.003",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "standard_error": 0.19144233914112488,
+        "ci_method": "95% Wald CI from effect and two-sided p value on the log scale",
+        "ci_source_p_value": 0.003,
+        "ci_source_p_value_role": "exact_two_sided_target_effect",
+        "ci_imputed": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

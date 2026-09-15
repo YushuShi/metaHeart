@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T21:35:57.945921-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "8610698|Folic acid|Myocardial infarction",
+    "8610698|Vitamin B12|Myocardial infarction",
+    "8610698|Vitamin B6|Myocardial infarction",
+    "8614913|Calcium|Stroke",
+    "8615347|Vegetable and seed oil intake|Cardiovascular disease",
+    "8615347|Vegetable and seed oil intake|Coronary heart disease",
+    "8620351|Alcohol|Coronary heart disease",
+    "8622248|Alcohol|Atherosclerotic cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 8610698|Folic acid|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "8610698|Folic acid|Myocardial infarction",
+      "pmid": "8610698",
+      "pmcid": "",
+      "published_date": "1996-05-01",
+      "title": "Homocysteine metabolism and risk of myocardial infarction: relation with vitamins B6, B12, and folate.",
+      "authors": [
+        "Verhoef P",
+        "Stampfer MJ",
+        "Buring JE",
+        "Gaziano JM",
+        "Allen RH",
+        "Stabler SP",
+        "Reynolds RD",
+        "Kok FJ",
+        "Hennekens CH",
+        "Willett WC"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+      "exposure": "Folic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study assessed folate exposure in patients with a first myocardial infarction and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 248,
+        "cases": 130,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "enrolled in 1982 and 1983",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Boston area",
+        "ethnicity": "NA",
+        "population": "Patients hospitalized with a first myocardial infarction and population controls less than 76 years of age",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The cases were 130 Boston area patients hospitalized with a first myocardial infarction and 118 population controls, less than 76 years of age, enrolled in 1982 and 1983.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 130 + 118 = 248"
+          },
+          "cases": {
+            "excerpt": "The cases were 130 Boston area patients hospitalized with a first myocardial infarction and 118 population controls, less than 76 years of age, enrolled in 1982 and 1983.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "In a case-control study, the authors studied the associations of fasting plasma homocyst(e)ine and vitamins, which are important cofactors in homocysteine metabolism, with the risk of myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "enrolled in 1982 and 1983",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": {
+            "excerpt": "Boston area patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Boston area patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, fourth and ninth sentences"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8610698|Vitamin B12|Myocardial infarction",
+      "pmid": "8610698",
+      "pmcid": "",
+      "published_date": "1996-05-01",
+      "title": "Homocysteine metabolism and risk of myocardial infarction: relation with vitamins B6, B12, and folate.",
+      "authors": [
+        "Verhoef P",
+        "Stampfer MJ",
+        "Buring JE",
+        "Gaziano JM",
+        "Allen RH",
+        "Stabler SP",
+        "Reynolds RD",
+        "Kok FJ",
+        "Hennekens CH",
+        "Willett WC"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+      "exposure": "Vitamin B12",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study assessed vitamin B12 exposure in patients with a first myocardial infarction and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 248,
+        "cases": 130,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "enrolled in 1982 and 1983",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Boston area",
+        "ethnicity": "NA",
+        "population": "Patients hospitalized with a first myocardial infarction and population controls less than 76 years of age",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The cases were 130 Boston area patients hospitalized with a first myocardial infarction and 118 population controls, less than 76 years of age, enrolled in 1982 and 1983.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 130 + 118 = 248"
+          },
+          "cases": {
+            "excerpt": "The cases were 130 Boston area patients hospitalized with a first myocardial infarction and 118 population controls, less than 76 years of age, enrolled in 1982 and 1983.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "In a case-control study, the authors studied the associations of fasting plasma homocyst(e)ine and vitamins, which are important cofactors in homocysteine metabolism, with the risk of myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "enrolled in 1982 and 1983",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": {
+            "excerpt": "Boston area patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Boston area patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, fourth and final sentences"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8610698|Vitamin B6|Myocardial infarction",
+      "pmid": "8610698",
+      "pmcid": "",
+      "published_date": "1996-05-01",
+      "title": "Homocysteine metabolism and risk of myocardial infarction: relation with vitamins B6, B12, and folate.",
+      "authors": [
+        "Verhoef P",
+        "Stampfer MJ",
+        "Buring JE",
+        "Gaziano JM",
+        "Allen RH",
+        "Stabler SP",
+        "Reynolds RD",
+        "Kok FJ",
+        "Hennekens CH",
+        "Willett WC"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+      "exposure": "Vitamin B6",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study assessed vitamin B6 exposure in patients with a first myocardial infarction and population controls.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 248,
+        "cases": 130,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": "enrolled in 1982 and 1983",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Boston area",
+        "ethnicity": "NA",
+        "population": "Patients hospitalized with a first myocardial infarction and population controls less than 76 years of age",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The cases were 130 Boston area patients hospitalized with a first myocardial infarction and 118 population controls, less than 76 years of age, enrolled in 1982 and 1983.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 130 + 118 = 248"
+          },
+          "cases": {
+            "excerpt": "The cases were 130 Boston area patients hospitalized with a first myocardial infarction and 118 population controls, less than 76 years of age, enrolled in 1982 and 1983.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "In a case-control study, the authors studied the associations of fasting plasma homocyst(e)ine and vitamins, which are important cofactors in homocysteine metabolism, with the risk of myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, second sentence"
+          },
+          "timing": {
+            "excerpt": "enrolled in 1982 and 1983",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": {
+            "excerpt": "Boston area patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Boston area patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8610698/",
+            "location": "Abstract, fourth and ninth sentences"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 40.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "8614913|Calcium|Stroke",
+      "pmid": "8614913",
+      "pmcid": "",
+      "published_date": "1996-04-01",
+      "title": "Nimodipine neuroprotection in cardiac valve replacement: report of an early terminated trial.",
+      "authors": [
+        "Legault C",
+        "Furberg CD",
+        "Wagenknecht LE",
+        "Rogers AT",
+        "Stump DA",
+        "Coker L",
+        "Troost BT",
+        "Hammon JW"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8614913/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure was perioperative nimodipine treatment rather than calcium intake or calcium status.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8615347|Vegetable and seed oil intake|Cardiovascular disease",
+      "pmid": "8615347",
+      "pmcid": "",
+      "published_date": "1996-05-01",
+      "title": "Position paper on trans fatty acids. ASCN/AIN Task Force on Trans Fatty Acids. American Society for Clinical Nutrition and American Institute of Nutrition.",
+      "authors": [],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8615347/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This position paper summarizes existing evidence and does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8615347|Vegetable and seed oil intake|Coronary heart disease",
+      "pmid": "8615347",
+      "pmcid": "",
+      "published_date": "1996-05-01",
+      "title": "Position paper on trans fatty acids. ASCN/AIN Task Force on Trans Fatty Acids. American Society for Clinical Nutrition and American Institute of Nutrition.",
+      "authors": [],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8615347/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This position paper summarizes existing evidence and does not report an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8620351|Alcohol|Coronary heart disease",
+      "pmid": "8620351",
+      "pmcid": "",
+      "published_date": "1996-02-01",
+      "title": "Poland and United States Collaborative Study on Cardiovascular Epidemiology. A comparison of HDL cholesterol and its subfractions in populations covered by the United States Atherosclerosis Risk in Communities Study and the Pol-MONICA Project.",
+      "authors": [
+        "Broda G",
+        "Davis CE",
+        "Pajak A",
+        "Williams OD",
+        "Rywik SL",
+        "Baczyńska E",
+        "Folsom AR",
+        "Szklo M"
+      ],
+      "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8620351/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study compared HDL cholesterol levels and did not report incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "8622248|Alcohol|Atherosclerotic cardiovascular disease",
+      "pmid": "8622248",
+      "pmcid": "",
+      "published_date": "1996",
+      "title": "Blood pressure as a cardiovascular risk factor: prevention and treatment.",
+      "authors": [
+        "Kannel WB"
+      ],
+      "journal": "JAMA",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/8622248/",
+      "exposure": "Alcohol",
+      "cancer": "Atherosclerotic cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Alcohol was mentioned only as an associated risk factor or prevention recommendation rather than the analyzed exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-09-14T10:17:18.385365+00:00",
+  "campaign": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09",
+  "source_projection": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5",
+  "source_final_sha256": {
+    "chatgpt": "d39183f9861e7e6367609d2fb992c97703205c4aff3b7eb22471d5e099f9e5db",
+    "claude_gemini": "dbacee3e26c9863b9b1e058b5079732d39381e006ffc3c4fd31036c173f9b62f"
+  },
+  "original_pass_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles",
+  "original_index_sha256": "a2b323750f344a794bc96a87cc0bc2fad61c25b6483557c5de84ccc1fc4feda9",
+  "audit_path": "/private/tmp/metaheart-astra-compatibility/full_95_article_audit.json",
+  "audit_sha256": "f3f4311cf657b29a759c30505bb9bda2170bc8fb0c43717ef39f3262fe2f6fa8",
+  "native_protocol_sha256": "16b5b9c57ff5254b7e4112a60b58ab43e899bee0bdd0b451f44923eec78c6131",
+  "records": [
+    {
+      "context_id": "11171795|Dietary protein intake|Hemorrhagic stroke",
+      "source_pair_sha256": "12e834b7531cb7010cf0061878326769094489ae113066695e1f12197aa98b4b",
+      "hold_class": "potential_conflict_in_unvalidated_alternative",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "abstract"
+      ],
+      "recommendations": [
+        {
+          "context_id": "11171795|Dietary protein intake|Hemorrhagic stroke",
+          "source_pair_sha256": "12e834b7531cb7010cf0061878326769094489ae113066695e1f12197aa98b4b",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "Animal protein is a dietary-protein exposure, so this prospective study supports inclusion under the broader requested exposure. The selected estimate is supported specifically for animal protein, highest versus lowest quintile, and incident intraparenchymal hemorrhage; it must not be relabeled as an estimate for total protein or all hemorrhagic strokes. The cohort size and reported numerical bundle match the abstract.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "In 1980, 85 764 women in the Nurses' Health Study cohort, who were 34 to 59 years old and free of diagnosed cardiovascular disease and cancer, completed dietary questionnaires. From these questionnaires, we calculated fat and protein intake."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "By 1994, after 1.16 million person-years of follow-up, 690 incident strokes, including 74 intraparenchymal hemorrhages, had been documented."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "Animal protein intake was inversely associated with risk (RR in the highest versus lowest quintiles, 0.32; 95% CI, 0.10 to 1.00; P:=0.04)."
+            }
+          ],
+          "request_digest": "4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/11171795/astra_requests/4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be.json",
+          "request_file_sha256": "4a390b1d285e7ce502657710a48e87d253a85e20d31cdbea9f68d4ecdf272fab",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/11171795/astra_receipts/4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be.0001.json",
+          "native_receipt_sha256": "3bb45cabcdc14c3f0c19d5e8c0a3de3e7abf25a34686e790a7f3cff7847f24f7",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:25:4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000025_4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be.json",
+          "raw_response_sha256": "3cbc8aa2679078117182a4dfd24a83c9dc4d9778113aae9e3a736bc49d590c75",
+          "response_result_sha256": "f5493354c2c27112ae2869e9f1155680b3853d40c7fd9dc438488da57d8a5c71",
+          "exception_message": null
+        },
+        {
+          "context_id": "11171795|Dietary protein intake|Hemorrhagic stroke",
+          "source_pair_sha256": "12e834b7531cb7010cf0061878326769094489ae113066695e1f12197aa98b4b",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "uncertain",
+            "corrected_status": null
+          },
+          "response_validation_status": "invalid",
+          "source_sufficient": false,
+          "confidence": "not_high",
+          "explanation": "The study is potentially eligible, but the reported estimate is explicitly for animal protein, not dietary protein generally. The abstract does not establish that this estimate can represent the separately requested dietary protein exposure, nor does it establish exclusion or nonpoolability. Neither whole record is verified for this context. Verified full-text review is required to resolve exposure identity and availability of the corresponding estimate.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "In 1980, 85 764 women in the Nurses' Health Study cohort, who were 34 to 59 years old and free of diagnosed cardiovascular disease and cancer, completed dietary questionnaires. From these questionnaires, we calculated fat and protein intake."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "By 1994, after 1.16 million person-years of follow-up, 690 incident strokes, including 74 intraparenchymal hemorrhages, had been documented."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "Animal protein intake was inversely associated with risk (RR in the highest versus lowest quintiles, 0.32; 95% CI, 0.10 to 1.00; P:=0.04)."
+            }
+          ],
+          "request_digest": "4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/11171795/astra_requests/4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be.json",
+          "request_file_sha256": "4a390b1d285e7ce502657710a48e87d253a85e20d31cdbea9f68d4ecdf272fab",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/11171795/astra_receipts/4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be.0002.json",
+          "native_receipt_sha256": "cdfe47e87f4428177af28101f8204e3510c08caf0dd5bef998cc07e573f345e3",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:26:4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000026_4a6a781c22ca454c908747fa3e378da5734431f425d51619d97bbc7bb73842be.json",
+          "raw_response_sha256": "45ad6c07c59b336947ebc52c6287f2022976f276c4c41bfcf11161db3320d301",
+          "response_result_sha256": "27ddb5dcd79eaefe58e854efd153e37c6a137a7b66e7b50ea67e4b14069eddae",
+          "exception_message": "Quoted numeric evidence does not support the selected source."
+        }
+      ]
+    },
+    {
+      "context_id": "12505888|Animal protein intake|Hemorrhagic stroke",
+      "source_pair_sha256": "5ff0719b54fd6e73de5b0fb1186b8b48b074e4787e23b304176b8baba3efebc6",
+      "hold_class": "materially_different_valid_recommendations",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "abstract"
+      ],
+      "recommendations": [
+        {
+          "context_id": "12505888|Animal protein intake|Hemorrhagic stroke",
+          "source_pair_sha256": "5ff0719b54fd6e73de5b0fb1186b8b48b074e4787e23b304176b8baba3efebc6",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "uncertain",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": false,
+          "confidence": "not_high",
+          "explanation": "The abstract supports an original prospective human study of animal protein and subsequent intraparenchymal hemorrhage, and explicitly reports the claude_gemini estimate. However, it does not establish that participants were initially free of cardiovascular disease. Neither exclusion nor full eligibility is established under the specified population criterion. Verified full-text review of baseline eligibility is required.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "The authors examined the relation between low intakes of saturated fat and animal protein and risk of intraparenchymal hemorrhage in a 14-year prospective study (ending in 1997) of 4,775 Japanese aged 40-69 years who undertook a single 24-hour dietary recall."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "Intake of animal protein tended to correlate inversely with risk; the relative risk with a one standard deviation increase in animal protein intake (17.6 g/day) was 0.79 (95% CI: 0.61, 1.02); p = 0.07."
+            }
+          ],
+          "request_digest": "466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_requests/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "request_file_sha256": "8cf8d9232add0d172cadc3eb2b70e82cf96a9bd034126d068e3166a46416f2c8",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_receipts/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.0001.json",
+          "native_receipt_sha256": "667381416a6355e1a198cf049919105ef427fd4184e21590aec6668fbd844882",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:54:466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000054_466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "raw_response_sha256": "06ed41a3871ce523796e82ef72af2540c919e8b152efae6b9bba21c58493aad5",
+          "response_result_sha256": "6367d78b1f1750ec61e3890f554d408c79e6db129eb72e6be3811b3d25ea3acd",
+          "exception_message": null
+        },
+        {
+          "context_id": "12505888|Animal protein intake|Hemorrhagic stroke",
+          "source_pair_sha256": "5ff0719b54fd6e73de5b0fb1186b8b48b074e4787e23b304176b8baba3efebc6",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "The abstract supports an original prospective population study of animal protein intake and subsequent intraparenchymal hemorrhage, a hemorrhagic stroke endpoint. It directly reports the selected sample size and poolable RR per 17.6 g/day increase in animal protein. Hypertension is a subgroup characteristic, not the studied endpoint.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "The authors examined the relation between low intakes of saturated fat and animal protein and risk of intraparenchymal hemorrhage in a 14-year prospective study (ending in 1997) of 4,775 Japanese aged 40-69 years who undertook a single 24-hour dietary recall."
+            },
+            {
+              "field": "total_n",
+              "source_field": "abstract",
+              "quote": "a 14-year prospective study (ending in 1997) of 4,775 Japanese aged 40-69 years"
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "the relative risk with a one standard deviation increase in animal protein intake (17.6 g/day) was 0.79 (95% CI: 0.61, 1.02); p = 0.07."
+            },
+            {
+              "field": "ci_or_p_value",
+              "source_field": "abstract",
+              "quote": "0.79 (95% CI: 0.61, 1.02); p = 0.07."
+            }
+          ],
+          "request_digest": "466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_requests/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "request_file_sha256": "8cf8d9232add0d172cadc3eb2b70e82cf96a9bd034126d068e3166a46416f2c8",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_receipts/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.0002.json",
+          "native_receipt_sha256": "22fdf7c99f5ba153e3ff57794cbe813928e239d64f097bf8e47995d6efa9d5fe",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:57:466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000057_466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "raw_response_sha256": "79f792b4d2356b954b1721419955052572b73923c78a4b3786d4e327ee2741b0",
+          "response_result_sha256": "b811e86f75a07db391caf820a5601ac89135cebf07a72abf2231eb5dd41d75e7",
+          "exception_message": null
+        }
+      ]
+    },
+    {
+      "context_id": "12505888|Dietary protein intake|Hemorrhagic stroke",
+      "source_pair_sha256": "b5696dc6b64b647cebd64b90468a0932dc28ad2933f9e3b963828bf6702774cf",
+      "hold_class": "materially_different_valid_recommendations",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "abstract"
+      ],
+      "recommendations": [
+        {
+          "context_id": "12505888|Dietary protein intake|Hemorrhagic stroke",
+          "source_pair_sha256": "b5696dc6b64b647cebd64b90468a0932dc28ad2933f9e3b963828bf6702774cf",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "uncertain",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": false,
+          "confidence": "not_high",
+          "explanation": "The abstract reports a prospective dietary study, but does not establish freedom from cardiovascular disease at baseline. The reported protein estimate is specifically for animal protein and must not be relabeled as total dietary protein. The source therefore does not establish either entire record: exclusion is unsupported, while full eligibility remains unverified. Verified full-text review is required to confirm baseline eligibility and the applicable protein exposure.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "The authors examined the relation between low intakes of saturated fat and animal protein and risk of intraparenchymal hemorrhage in a 14-year prospective study (ending in 1997) of 4,775 Japanese aged 40-69 years who undertook a single 24-hour dietary recall."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "Intake of animal protein tended to correlate inversely with risk; the relative risk with a one standard deviation increase in animal protein intake (17.6 g/day) was 0.79 (95% CI: 0.61, 1.02); p = 0.07."
+            }
+          ],
+          "request_digest": "466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_requests/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "request_file_sha256": "8cf8d9232add0d172cadc3eb2b70e82cf96a9bd034126d068e3166a46416f2c8",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_receipts/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.0001.json",
+          "native_receipt_sha256": "667381416a6355e1a198cf049919105ef427fd4184e21590aec6668fbd844882",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:54:466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000054_466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "raw_response_sha256": "06ed41a3871ce523796e82ef72af2540c919e8b152efae6b9bba21c58493aad5",
+          "response_result_sha256": "6367d78b1f1750ec61e3890f554d408c79e6db129eb72e6be3811b3d25ea3acd",
+          "exception_message": null
+        },
+        {
+          "context_id": "12505888|Dietary protein intake|Hemorrhagic stroke",
+          "source_pair_sha256": "b5696dc6b64b647cebd64b90468a0932dc28ad2933f9e3b963828bf6702774cf",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "Animal protein is a dietary protein exposure within the requested broad category. The prospective study and reported estimate support inclusion, provided the estimate retains its actual identity: RR per 17.6 g/day increase in animal protein, not total protein or a categorical contrast. The selected numerical record matches the abstract.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "The authors examined the relation between low intakes of saturated fat and animal protein and risk of intraparenchymal hemorrhage in a 14-year prospective study (ending in 1997) of 4,775 Japanese aged 40-69 years who undertook a single 24-hour dietary recall."
+            },
+            {
+              "field": "total_n",
+              "source_field": "abstract",
+              "quote": "a 14-year prospective study (ending in 1997) of 4,775 Japanese aged 40-69 years"
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "the relative risk with a one standard deviation increase in animal protein intake (17.6 g/day) was 0.79 (95% CI: 0.61, 1.02); p = 0.07."
+            },
+            {
+              "field": "ci_or_p_value",
+              "source_field": "abstract",
+              "quote": "0.79 (95% CI: 0.61, 1.02); p = 0.07."
+            }
+          ],
+          "request_digest": "466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_requests/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "request_file_sha256": "8cf8d9232add0d172cadc3eb2b70e82cf96a9bd034126d068e3166a46416f2c8",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/12505888/astra_receipts/466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.0002.json",
+          "native_receipt_sha256": "22fdf7c99f5ba153e3ff57794cbe813928e239d64f097bf8e47995d6efa9d5fe",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:57:466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000057_466c04e8640b4fb39b723630d329ec063cbbf81367c7174a7a5ee7df75229295.json",
+          "raw_response_sha256": "79f792b4d2356b954b1721419955052572b73923c78a4b3786d4e327ee2741b0",
+          "response_result_sha256": "b811e86f75a07db391caf820a5601ac89135cebf07a72abf2231eb5dd41d75e7",
+          "exception_message": null
+        }
+      ]
+    },
+    {
+      "context_id": "16467234|Low-fat diet|Cardiovascular disease",
+      "source_pair_sha256": "308220a6f12fb45075f171804ebfb8e7bec8a149efe9969fb5d567aa6e6a962f",
+      "hold_class": "materially_different_valid_recommendations",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "abstract"
+      ],
+      "recommendations": [
+        {
+          "context_id": "16467234|Low-fat diet|Cardiovascular disease",
+          "source_pair_sha256": "308220a6f12fb45075f171804ebfb8e7bec8a149efe9969fb5d567aa6e6a962f",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": "ELIGIBLE_NOT_POOLABLE"
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "This randomized dietary prevention study includes an eligible baseline-CVD-free population, so article-level exclusion is unsupported. However, the reported composite CVD estimate includes participants with baseline CVD; the abstract supplies baseline-CVD-excluded estimates only for CHD and stroke. Retain the claude_gemini record for display with corrected nonpoolable status. Its numerical bundle is not verified as an eligible-population estimate and must not be pooled.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "Randomized controlled trial of 48,835 postmenopausal women aged 50 to 79 years, of diverse backgrounds and ethnicities, who participated in the Women's Health Initiative Dietary Modification Trial."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "Intensive behavior modification in group and individual sessions designed to reduce total fat intake to 20% of calories and increase intakes of vegetables/fruits to 5 servings/d and grains to at least 6 servings/d."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "Excluding participants with baseline CVD (3.4%), the HRs (95% CIs) for CHD and stroke were 0.94 (0.86-1.02) and 1.02 (0.90-1.17), respectively."
+            },
+            {
+              "field": "poolability",
+              "source_field": "abstract",
+              "quote": "The diet had no significant effects on incidence of CHD (hazard ratio [HR], 0.97; 95% confidence interval [CI], 0.90-1.06), stroke (HR, 1.02; 95% CI, 0.90-1.15), or CVD (HR, 0.98; 95% CI, 0.92-1.05)."
+            },
+            {
+              "field": "poolability",
+              "source_field": "abstract",
+              "quote": "Excluding participants with baseline CVD (3.4%), the HRs (95% CIs) for CHD and stroke were 0.94 (0.86-1.02) and 1.02 (0.90-1.17), respectively."
+            }
+          ],
+          "request_digest": "5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/16467234/astra_requests/5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737.json",
+          "request_file_sha256": "bd96e0ce48200b3fda202b94129e03a2eccfed8023b582d12acd577d718aaa85",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/16467234/astra_receipts/5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737.0001.json",
+          "native_receipt_sha256": "c3bc618fcc738f03799cd090ced65eb17d2337ab34685053511559715d7a2920",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:117:5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000117_5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737.json",
+          "raw_response_sha256": "ad91c2fafbd34671c9a13b3b43bb664f2a061a29bb193e7cb496540b9ac66631",
+          "response_result_sha256": "8eb716a5959ada6c7969e7bd6441e659ad145e1a80bad6e3c5674a0324edba6c",
+          "exception_message": null
+        },
+        {
+          "context_id": "16467234|Low-fat diet|Cardiovascular disease",
+          "source_pair_sha256": "308220a6f12fb45075f171804ebfb8e7bec8a149efe9969fb5d567aa6e6a962f",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "uncertain",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": false,
+          "confidence": "not_high",
+          "explanation": "The abstract describes a prevention trial, so exclusion of the entire study is not established. However, the selected CVD estimate includes participants with baseline CVD and therefore does not establish the requested initially healthy population effect. The abstract reports baseline-CVD-excluded estimates only for CHD and stroke. A verified full-text review is required to determine whether an eligible composite CVD estimate is available; abstract nonreporting alone does not establish article-level nonpoolability.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "To test the hypothesis that a dietary intervention, intended to be low in fat and high in vegetables, fruits, and grains to reduce cancer, would reduce CVD risk."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "Excluding participants with baseline CVD (3.4%), the HRs (95% CIs) for CHD and stroke were 0.94 (0.86-1.02) and 1.02 (0.90-1.17), respectively."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "The diet had no significant effects on incidence of CHD (hazard ratio [HR], 0.97; 95% confidence interval [CI], 0.90-1.06), stroke (HR, 1.02; 95% CI, 0.90-1.15), or CVD (HR, 0.98; 95% CI, 0.92-1.05)."
+            }
+          ],
+          "request_digest": "5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/16467234/astra_requests/5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737.json",
+          "request_file_sha256": "bd96e0ce48200b3fda202b94129e03a2eccfed8023b582d12acd577d718aaa85",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/16467234/astra_receipts/5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737.0002.json",
+          "native_receipt_sha256": "ec9ad4891807899bde549575a3e501ea40c43b8fa4521f3fdad5a5513441e614",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:119:5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000119_5829ebd8dfd8d79f98e0e9a72f9e47278b9e02d9a499f79793383cbcfeef7737.json",
+          "raw_response_sha256": "ded4d7c931b18d99442833b9f2d17e5faf931a6bd7ed567542ee8338e8956820",
+          "response_result_sha256": "cba201440b92422433efa513e612bfbdcf0a55487e8ccf028a0dc18a81cf0b2b",
+          "exception_message": null
+        }
+      ]
+    },
+    {
+      "context_id": "20713902|Red meat|Coronary heart disease",
+      "source_pair_sha256": "a4bd1784b55621a0571d52d2c0a2eec9905feda3e7a1a8caed410cf848fa7a72",
+      "hold_class": "potential_conflict_in_unvalidated_alternative",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "abstract"
+      ],
+      "recommendations": [
+        {
+          "context_id": "20713902|Red meat|Coronary heart disease",
+          "source_pair_sha256": "a4bd1784b55621a0571d52d2c0a2eec9905feda3e7a1a8caed410cf848fa7a72",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "invalid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "The reported 30% lower risk corresponds to RR 0.70 for one serving/day of nuts compared with one serving/day of red meat. This supports the claude_gemini record while preserving the reported substitution contrast; it does not indicate that higher red-meat intake is protective. RR 1.43 represents the reverse contrast rather than the contrast as reported.",
+          "evidence": [
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "In a model controlling statistically for energy intake, 1 serving per day of nuts was associated with a 30% (95% confidence interval, 17% to 42%) lower risk of CHD compared with 1 serving per day of red meat."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "We prospectively followed 84,136 women aged 30 to 55 years in the Nurses' Health Study with no known cancer, diabetes mellitus, angina, myocardial infarction, stroke, or other cardiovascular disease."
+            }
+          ],
+          "request_digest": "7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/20713902/astra_requests/7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a.json",
+          "request_file_sha256": "8b2076baaf851ee5188f8f308b6c8e14ab9d696ad0cf93ded72df24fa12541bf",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/20713902/astra_receipts/7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a.0001.json",
+          "native_receipt_sha256": "a3c0f145feea0098745f54e9f2dfda4260b9195c20aeba82f1699079a901c35f",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:213:7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000213_7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a.json",
+          "raw_response_sha256": "95787e9047fc403f4f98608c6f07682f93f2e8abcaed45986eac74db4b044e11",
+          "response_result_sha256": "8c70cdfa15441a24163a1fb99ee66246e0f1fc8fb1adf278abcfb7ad07fc3647",
+          "exception_message": "Quoted numeric evidence does not support the selected source."
+        },
+        {
+          "context_id": "20713902|Red meat|Coronary heart disease",
+          "source_pair_sha256": "a4bd1784b55621a0571d52d2c0a2eec9905feda3e7a1a8caed410cf848fa7a72",
+          "stage": "abstract",
+          "signature": {
+            "verdict": "chatgpt",
+            "corrected_status": null
+          },
+          "response_validation_status": "invalid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "The reported nuts-versus-red-meat substitution estimate is RR 0.70. Reversing this same contrast to express red meat versus nuts gives RR 1.42857, with inverted 95% CI 1.20482–1.72414, matching the chatgpt record. This interpretation preserves the one-serving-per-day substitution contrast; it is not a high-versus-low red-meat estimate. The prospective study enrolled women without known cardiovascular disease and assessed incident CHD.",
+          "evidence": [
+            {
+              "field": "effect_size",
+              "source_field": "abstract",
+              "quote": "In a model controlling statistically for energy intake, 1 serving per day of nuts was associated with a 30% (95% confidence interval, 17% to 42%) lower risk of CHD compared with 1 serving per day of red meat."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "We prospectively followed 84,136 women aged 30 to 55 years in the Nurses' Health Study with no known cancer, diabetes mellitus, angina, myocardial infarction, stroke, or other cardiovascular disease."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "abstract",
+              "quote": "During 26 years of follow-up, we documented 2210 incident nonfatal infarctions and 952 deaths from CHD."
+            }
+          ],
+          "request_digest": "7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/20713902/astra_requests/7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a.json",
+          "request_file_sha256": "8b2076baaf851ee5188f8f308b6c8e14ab9d696ad0cf93ded72df24fa12541bf",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/20713902/astra_receipts/7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a.0002.json",
+          "native_receipt_sha256": "d27c06b2d5eb30935e9a59a70dc2885d9b99b8b9cce7b380f7b194d2495009f7",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:214:7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000214_7fbfbfd97c9fe20ab14d796fc67a68416da49768aa3167036f49a64232edfd3a.json",
+          "raw_response_sha256": "be9c416c3bc5f412a361a977d0b0f63b0b4dc9581c059bdfa220db3b69d3e50c",
+          "response_result_sha256": "4ef5dc1746cf2d8bba7a0f11c82f5318d11d239c1639bb7bb9df86185e077214",
+          "exception_message": "Quoted numeric evidence does not support the selected source."
+        }
+      ]
+    },
+    {
+      "context_id": "24819748|Vitamin B12|Peripheral artery disease",
+      "source_pair_sha256": "240310a570368ac34ba912191260586f6dbe41e6bb5984d2d6c7156add412caa",
+      "hold_class": "materially_different_valid_recommendations",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "full_text"
+      ],
+      "recommendations": [
+        {
+          "context_id": "24819748|Vitamin B12|Peripheral artery disease",
+          "source_pair_sha256": "240310a570368ac34ba912191260586f6dbe41e6bb5984d2d6c7156add412caa",
+          "stage": "full_text",
+          "signature": {
+            "verdict": "uncertain",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": false,
+          "confidence": "not_high",
+          "explanation": "Scientific eligibility is established: vitamin B12 intake was studied prospectively for incident PAD after baseline CVD exclusions, and quantitative HRs with CIs are reported. Thus EXCLUDE is unsupported. However, the supplied text does not establish the other record's specific numerical bundle or its combined-cohort population assignment. The available continuous estimates cannot replace that bundle. Nonpoolability is not established; manual review of the relevant quantitative table is required.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Women were excluded from our analyses if they had confirmed CVD (myocardial infarction, stroke, PAD, or revascularization of the coronary, carotid, or peripheral beds) at baseline."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We used the same exclusion criteria for men, with the exception of a higher cutoff for implausible energy intake, <800 or >4200 kcal/day."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "A total of 516 incident cases of PAD occurred over 26 years of follow-up in men and 274 cases over 20 years of follow-up among women."
+            },
+            {
+              "field": "poolability",
+              "source_field": "full_text",
+              "quote": "Similarly, we found no significant associations of PAD with vitamin B 12 as a continuous variable, as each 215 μg higher intake (approximately 1 SD) was associated with an adjusted HR of 0.90 (95% CI 0.79-1.02) in men and 1.03 (95% CI 0.97-1.09) in women."
+            }
+          ],
+          "request_digest": "3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_requests/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "request_file_sha256": "84732a3088ad2d183233c666c6e73aca7f0c14ed6c8753abd04316c5df61a1f4",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_receipts/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.0001.json",
+          "native_receipt_sha256": "63affacfc5c1edcae963cb94bb6d72bdc80f3f3a532dd84e54e6be5c87f768d8",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:345:3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000345_3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "raw_response_sha256": "12a030f461a6b1c0175767304dca3affc926e17ed8c660f1b036a40842dfdda7",
+          "response_result_sha256": "bb964d13d31ba2f3606b1ad40af7de462238b151d28d62b1d26a9da0e1a1608e",
+          "exception_message": null
+        },
+        {
+          "context_id": "24819748|Vitamin B12|Peripheral artery disease",
+          "source_pair_sha256": "240310a570368ac34ba912191260586f6dbe41e6bb5984d2d6c7156add412caa",
+          "stage": "full_text",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "The disputed inclusion decision is resolved in favor of inclusion. This original prospective human study measured vitamin B12 intake before incident PAD and excluded baseline CVD in both cohorts. It reports Cox hazard-ratio analyses of the requested exposure and endpoint. The selected record is retained whole; its numerical extraction, which is not the disputed field here, is not independently verified by this inclusion adjudication.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Women were excluded from our analyses if they had confirmed CVD (myocardial infarction, stroke, PAD, or revascularization of the coronary, carotid, or peripheral beds) at baseline."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We used the same exclusion criteria for men, with the exception of a higher cutoff for implausible energy intake, <800 or >4200 kcal/day."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "A total of 516 incident cases of PAD occurred over 26 years of follow-up in men and 274 cases over 20 years of follow-up among women."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Categorized into quintiles, intakes of vitamins B 6 and B 12 were also generally inversely associated with risk of PAD in men, but these associations were not statistically significant."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We used Cox proportional hazards models to estimate hazard ratios for PAD according to dietary intakes of B vitamins, categorized into quintiles and as continuous variables."
+            }
+          ],
+          "request_digest": "3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_requests/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "request_file_sha256": "84732a3088ad2d183233c666c6e73aca7f0c14ed6c8753abd04316c5df61a1f4",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_receipts/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.0002.json",
+          "native_receipt_sha256": "4dd7490a84832752109d89d18f9bc28a826e01ce7f92c74f018f919d5d9086be",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:358:3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000358_3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "raw_response_sha256": "d7d0f9ad6907ee3279c2fb624d4dd837bc9a8a01ecb9badc10e6a548d214d146",
+          "response_result_sha256": "043d76de104864f0b1ef2e4e051de04da972e7513bdf759e23f10090f8b5c980",
+          "exception_message": null
+        }
+      ]
+    },
+    {
+      "context_id": "24819748|Vitamin B2|Peripheral artery disease",
+      "source_pair_sha256": "e4a2beaa7b6bf09491fc939ac0f8e7c0041983f0e59c931563561ac7d9f0aeb5",
+      "hold_class": "materially_different_valid_recommendations",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "full_text"
+      ],
+      "recommendations": [
+        {
+          "context_id": "24819748|Vitamin B2|Peripheral artery disease",
+          "source_pair_sha256": "e4a2beaa7b6bf09491fc939ac0f8e7c0041983f0e59c931563561ac7d9f0aeb5",
+          "stage": "full_text",
+          "signature": {
+            "verdict": "uncertain",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": false,
+          "confidence": "not_high",
+          "explanation": "Riboflavin is explicitly identified as vitamin B2 and was analyzed prospectively for PAD in cohorts excluding baseline CVD, so scientific exclusion is unsupported. However, Table 5 is absent from the supplied text, leaving the INCLUDE_META record's numerical bundle and population assignment unverified. A qualitative null finding does not establish nonpoolability. Neither entire record is established; manual review of Table 5 is required.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Betaine or folate (vitamin B 9 ) can donate the methyl group, the latter of which requires cobalamin (vitamin B 12 ) and riboflavin (vitamin B 2 )."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Women were excluded from our analyses if they had confirmed CVD (myocardial infarction, stroke, PAD, or revascularization of the coronary, carotid, or peripheral beds) at baseline."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We used the same exclusion criteria for men, with the exception of a higher cutoff for implausible energy intake, <800 or >4200 kcal/day."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "A total of 516 incident cases of PAD occurred over 26 years of follow-up in men and 274 cases over 20 years of follow-up among women."
+            },
+            {
+              "field": "poolability",
+              "source_field": "full_text",
+              "quote": "There were no associations between riboflavin, betaine, and choline intake and risk of PAD in men or women ( Table 5 )."
+            }
+          ],
+          "request_digest": "3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_requests/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "request_file_sha256": "84732a3088ad2d183233c666c6e73aca7f0c14ed6c8753abd04316c5df61a1f4",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_receipts/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.0001.json",
+          "native_receipt_sha256": "63affacfc5c1edcae963cb94bb6d72bdc80f3f3a532dd84e54e6be5c87f768d8",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:345:3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000345_3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "raw_response_sha256": "12a030f461a6b1c0175767304dca3affc926e17ed8c660f1b036a40842dfdda7",
+          "response_result_sha256": "bb964d13d31ba2f3606b1ad40af7de462238b151d28d62b1d26a9da0e1a1608e",
+          "exception_message": null
+        },
+        {
+          "context_id": "24819748|Vitamin B2|Peripheral artery disease",
+          "source_pair_sha256": "e4a2beaa7b6bf09491fc939ac0f8e7c0041983f0e59c931563561ac7d9f0aeb5",
+          "stage": "full_text",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "The disputed inclusion decision is resolved in favor of inclusion. Riboflavin is explicitly identified as vitamin B2, measured prospectively, and analyzed against incident PAD in cohorts excluding baseline CVD. A nonsignificant association is not an exclusion reason. The selected record is retained whole; the numerical extraction is not independently verified because Table 5 is absent from the supplied text.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Betaine or folate (vitamin B 9 ) can donate the methyl group, the latter of which requires cobalamin (vitamin B 12 ) and riboflavin (vitamin B 2 )."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Food frequency questionnaires (FFQs) collected every four years from 1990 to 2006 were used to measure the intake of four B vitamins (folate, vitamin B 6 , vitamin B 12 , and riboflavin) and related compounds betaine, and choline in the NHS."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "Women were excluded from our analyses if they had confirmed CVD (myocardial infarction, stroke, PAD, or revascularization of the coronary, carotid, or peripheral beds) at baseline."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We used the same exclusion criteria for men, with the exception of a higher cutoff for implausible energy intake, <800 or >4200 kcal/day."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "A total of 516 incident cases of PAD occurred over 26 years of follow-up in men and 274 cases over 20 years of follow-up among women."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "There were no associations between riboflavin, betaine, and choline intake and risk of PAD in men or women ( Table 5 )."
+            }
+          ],
+          "request_digest": "3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_requests/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "request_file_sha256": "84732a3088ad2d183233c666c6e73aca7f0c14ed6c8753abd04316c5df61a1f4",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/24819748/astra_receipts/3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.0002.json",
+          "native_receipt_sha256": "4dd7490a84832752109d89d18f9bc28a826e01ce7f92c74f018f919d5d9086be",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:358:3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000358_3a09bec933509ca8ce507e310669a44c30fb6414fc0d63d330dcdeaa9b74b2e0.json",
+          "raw_response_sha256": "d7d0f9ad6907ee3279c2fb624d4dd837bc9a8a01ecb9badc10e6a548d214d146",
+          "response_result_sha256": "043d76de104864f0b1ef2e4e051de04da972e7513bdf759e23f10090f8b5c980",
+          "exception_message": null
+        }
+      ]
+    },
+    {
+      "context_id": "31091295|Alcohol|Coronary heart disease",
+      "source_pair_sha256": "b86705c24ef00bd3906dbfbcde5b7e098e543d784defd1204ad0b8f8b4b102fe",
+      "hold_class": "materially_different_valid_recommendations",
+      "reason": "Differing Astra recommendations across saved attempts require human review; invalid alternatives are retained as unvalidated claims, not independent valid judgments.",
+      "conflict_stages": [
+        "full_text"
+      ],
+      "recommendations": [
+        {
+          "context_id": "31091295|Alcohol|Coronary heart disease",
+          "source_pair_sha256": "b86705c24ef00bd3906dbfbcde5b7e098e543d784defd1204ad0b8f8b4b102fe",
+          "stage": "full_text",
+          "signature": {
+            "verdict": "chatgpt",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "Retain the entire ChatGPT record for alcohol consumption ≤twice/week versus none in the total cohort: HR 0.89, 95% CI 0.87–0.92. Its p-value is consistent with a same-estimate Wald calculation from the reported CI, rather than a directly reported p-value. The other pipeline's HR 1.00 (0.96–1.04) is also reported, but represents ≥3 times/week versus none—a different exposure contrast, not a conflicting estimate of the selected contrast. The study assessed incident IHD after excluding baseline diabetes and circulatory disease.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We excluded subjects who had medical records of type 2 diabetes (T2D) or circulatory diseases before the health examinations (n = 90,375) based on International Classification of Diseases (ICD)-10 codes [ 32 ]: E11 for T2D and I00-I99 for circulatory diseases."
+            },
+            {
+              "field": "poolability",
+              "source_field": "full_text",
+              "quote": "IHD incidence was identified based on ICD-10 codes (I20-I25) and dates of the first diagnosis in the medical treatment database [ 32 ]."
+            },
+            {
+              "field": "total_n",
+              "source_field": "full_text",
+              "quote": "A total of 209,598 people (119,929 men and 89,669 women) were included in the final analysis."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "full_text",
+              "quote": "Alcohol consumption\nNone\n15,497\n1,005,517\n1.00\nRef.\n5,781\n369,071\n1.00\nRef.\n9,716\n636,446\n1.00\nRef.\n≤twice/week\n10,426\n981,063\n0.89\n(0.87, 0.92)"
+            },
+            {
+              "field": "ci_or_p_value",
+              "source_field": "full_text",
+              "quote": "subjects who consumed alcohol ≤twice/week (HR = 0.89, 95% CI 0.87–0.92)"
+            }
+          ],
+          "request_digest": "7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/31091295/astra_requests/7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b.json",
+          "request_file_sha256": "518c54525e9bdf9b0ba9022d95dcec61261fc04869d8f8c475ea51f903ed2418",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/31091295/astra_receipts/7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b.0001.json",
+          "native_receipt_sha256": "8214cc9f530c7dea1f8c8c99adea4e0cac3edf915350b7b14825db5ea0e47254",
+          "native_attempt": 1,
+          "guard_dispatch_identity": "dispatch:602:7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000602_7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b.json",
+          "raw_response_sha256": "50208fff5a0c060dc39c73f4b07356a71288fe5236b5b91c15b6716f687969b7",
+          "response_result_sha256": "3936708148c6d19e7c7f6034f3952bd3a25e9615aa10ddc400038c5b96ab0550",
+          "exception_message": null
+        },
+        {
+          "context_id": "31091295|Alcohol|Coronary heart disease",
+          "source_pair_sha256": "b86705c24ef00bd3906dbfbcde5b7e098e543d784defd1204ad0b8f8b4b102fe",
+          "stage": "full_text",
+          "signature": {
+            "verdict": "claude_gemini",
+            "corrected_status": null
+          },
+          "response_validation_status": "valid",
+          "source_sufficient": true,
+          "confidence": "high",
+          "explanation": "Retain the claude_gemini record for alcohol consumption ≥3 times/week versus none in the total cohort: HR 1.00, 95% CI 0.96–1.04. Its p=1 is consistent with a Wald representation of the reported null estimate. The chatgpt estimate describes a different, also reported contrast—≤twice/week versus none—not a conflicting estimate of frequent consumption. The selected contrast matches the study-defined alcohol risk factor. This is an eligible incident-IHD cohort with prior circulatory disease excluded.",
+          "evidence": [
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "We excluded subjects who had medical records of type 2 diabetes (T2D) or circulatory diseases before the health examinations (n = 90,375) based on International Classification of Diseases (ICD)-10 codes [ 32 ]: E11 for T2D and I00-I99 for circulatory diseases."
+            },
+            {
+              "field": "inclusion",
+              "source_field": "full_text",
+              "quote": "IHD incidence was identified based on ICD-10 codes (I20-I25) and dates of the first diagnosis in the medical treatment database [ 32 ]."
+            },
+            {
+              "field": "total_n",
+              "source_field": "full_text",
+              "quote": "A total of 209,598 people (119,929 men and 89,669 women) were included in the final analysis."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "full_text",
+              "quote": "Lifestyle-related risk factors were defined as follows: mainly vegetable/mainly meat diet, former/current smoking, alcohol consumption ≥3 times/week, or no physical activity."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "full_text",
+              "quote": "Alcohol consumption\nNone\n15,497\n1,005,517\n1.00\nRef."
+            },
+            {
+              "field": "effect_size",
+              "source_field": "full_text",
+              "quote": "≥3 times/week\n3,540\n201,850\n1.00\n(0.96, 1.04)"
+            },
+            {
+              "field": "ci_or_p_value",
+              "source_field": "full_text",
+              "quote": "≥3 times/week\n3,540\n201,850\n1.00\n(0.96, 1.04)"
+            }
+          ],
+          "request_digest": "7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b",
+          "request_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/31091295/astra_requests/7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b.json",
+          "request_file_sha256": "518c54525e9bdf9b0ba9022d95dcec61261fc04869d8f8c475ea51f903ed2418",
+          "native_receipt_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/paired_final/d6e388894830f3b94f6129bd3469a20860d4eeee4f9eafe4d8b82f14de1262e5/astra_articles/31091295/astra_receipts/7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b.0002.json",
+          "native_receipt_sha256": "56823e1f77830c48600cc9cb1e5b79e82b172a002971dc99a0c03490af0b78c5",
+          "native_attempt": 2,
+          "guard_dispatch_identity": "dispatch:607:7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b",
+          "raw_response_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/completed_r1_through_2026-09-02_2026-09-09/astra_compatibility_recovery/original_dispatch/responses/000607_7b94e809c6767acf4685cf6a7232236a30dcf17e66abf2d3e8a8b131489c379b.json",
+          "raw_response_sha256": "b3b6ea06dcb43ed5b5b8f6c8e139741996704897633e0036f7cbcf60478611cc",
+          "response_result_sha256": "e074f04dc3d02d35def9fc1eeaf53de138450e38e08d8bd52ba29b984ea8c59f",
+          "exception_message": null
+        }
+      ]
+    }
+  ],
+  "records_sha256": "298e680d638a2c3ec9003fdc128782ca06200027be1f28a6721d2c12f9053e7a",
+  "packet_sha256": "676ba04bd3ba67d904149ccdba07d2dbd11d0e15e96a995d4295b87923a30ac7"
+}

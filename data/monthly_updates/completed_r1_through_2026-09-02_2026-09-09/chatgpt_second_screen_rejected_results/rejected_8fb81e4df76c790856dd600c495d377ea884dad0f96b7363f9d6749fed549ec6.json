@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T13:13:45.151849-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "29650710|Choline|Atrial fibrillation",
+    "29650710|Choline|Cardiovascular disease",
+    "29651212|Nitric oxide|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29650710|Choline|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "29650710|Choline|Atrial fibrillation",
+      "pmid": "29650710",
+      "pmcid": "PMC6015426",
+      "published_date": "2018-04-12",
+      "title": "Plasma Concentrations and Dietary Intakes of Choline and Betaine in Association With Atrial Fibrillation Risk: Results From 3 Prospective Cohorts With Different Health Profiles.",
+      "authors": [
+        "Zuo H",
+        "Svingen GFT",
+        "Tell GS",
+        "Ueland PM",
+        "Vollset SE",
+        "Pedersen ER",
+        "Ulvik A",
+        "Meyer K",
+        "Nordrehaug JE",
+        "Nilsen DWT",
+        "Bønaa KH",
+        "Nygård O"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+      "exposure": "Choline",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Three prospective cohorts reported incident atrial fibrillation associated with plasma choline concentrations.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.13,
+        "effect_type": "HR",
+        "ci_lower": 1.08,
+        "ci_upper": 1.19,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 14846,
+        "cases": 1626,
+        "comparison_type": "Per SD increment in log-transformed plasma choline",
+        "design": "Prospective cohort study with pooled results from three cohorts",
+        "timing": "Median follow-up of 10.9, 7.3, and 8.7 years",
+        "continent": null,
+        "country": "Norway",
+        "location": "Norway",
+        "ethnicity": "NA",
+        "population": "One community-based cohort and two patient cohorts with different health profiles",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "In HUSK, WECAC (Western Norway Coronary Angiography Cohort), and NORVIT, 552, 411, and 663 AF cases were identified during a median follow-up time of 10.9, 7.3, and, 8.7 years, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results; cases derived from reported group counts 552 + 411 + 663 = 1626"
+          },
+          "effect_size": {
+            "excerpt": "The pooled hazard ratio was 1.13 (95% confidence interval 1.08-1.19, <i>P</i><0.001) and 1.16 (95% confidence interval 1.10-1.22, <i>P</i><0.001) per SD increment for log-transformed choline and betaine, respectively. Moreover, dietary intake of choline was marginally associated with AF risk (pooled hazard ratio 1.29, 95% confidence interval 1.01-1.66, fifth versus first quintile), whereas no significant association was observed between dietary betaine and AF risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The pooled hazard ratio was 1.13 (95% confidence interval 1.08-1.19, <i>P</i><0.001) and 1.16 (95% confidence interval 1.10-1.22, <i>P</i><0.001) per SD increment for log-transformed choline and betaine, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "The pooled hazard ratio was 1.13 (95% confidence interval 1.08-1.19, <i>P</i><0.001) and 1.16 (95% confidence interval 1.10-1.22, <i>P</i><0.001) per SD increment for log-transformed choline and betaine, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "per SD increment for log-transformed choline",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We evaluated associations of plasma concentrations and dietary intakes of choline and betaine with long-term atrial fibrillation (AF) risk in a community-based cohort, HUSK",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "during a median follow-up time of 10.9, 7.3, and, 8.7 years, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "the Western Norway Coronary Angiography Cohort (n=4164) and the NORVIT (Norwegian B-Vitamin) Trial (n=3733).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma concentrations of choline and betaine were significantly positively associated with later AF risk after multivariable adjustments in HUSK.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+            "location": "Abstract, results"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "29650710|Choline|Cardiovascular disease",
+      "pmid": "29650710",
+      "pmcid": "PMC6015426",
+      "published_date": "2018-04-12",
+      "title": "Plasma Concentrations and Dietary Intakes of Choline and Betaine in Association With Atrial Fibrillation Risk: Results From 3 Prospective Cohorts With Different Health Profiles.",
+      "authors": [
+        "Zuo H",
+        "Svingen GFT",
+        "Tell GS",
+        "Ueland PM",
+        "Vollset SE",
+        "Pedersen ER",
+        "Ulvik A",
+        "Meyer K",
+        "Nordrehaug JE",
+        "Nilsen DWT",
+        "Bønaa KH",
+        "Nygård O"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29650710/",
+      "exposure": "Choline",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reported atrial fibrillation rather than incidence of the cardiovascular disease composite.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29651212|Nitric oxide|Cardiovascular disease",
+      "pmid": "29651212",
+      "pmcid": "PMC5891454",
+      "published_date": "2018-04-01",
+      "title": "Correlation Between Intron 4 Polymorphism of the Endothelial Nitric Oxide Synthase Gene and Cardiovascular Risk with the Numbers of Circulating Endothelial Progenitor Cells in Healthy Subjects.",
+      "authors": [
+        "Rishiraj U",
+        "Rohilla S",
+        "Kaur S"
+      ],
+      "journal": "Indian journal of clinical biochemistry : IJCB",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29651212/",
+      "exposure": "Nitric oxide",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study examined an eNOS polymorphism and endothelial progenitor cells rather than nitric oxide exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

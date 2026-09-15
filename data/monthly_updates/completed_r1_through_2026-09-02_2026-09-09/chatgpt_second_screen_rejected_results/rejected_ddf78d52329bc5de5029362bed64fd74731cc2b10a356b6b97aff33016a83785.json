@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:13:41.499315-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "11022052|Vitamin C|Hemorrhagic stroke",
+    "11022052|Vitamin C|Ischemic stroke",
+    "11022052|Vitamin C|Stroke",
+    "11022054|Antioxidants|Hemorrhagic stroke",
+    "11022054|Antioxidants|Ischemic stroke",
+    "11022054|Antioxidants|Stroke",
+    "11022054|Beta-carotene|Hemorrhagic stroke",
+    "11022054|Beta-carotene|Ischemic stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 11022052|Vitamin C|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "11022052|Vitamin C|Hemorrhagic stroke",
+      "pmid": "11022052",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Serum vitamin C concentration was inversely associated with subsequent 20-year incidence of stroke in a Japanese rural community. The Shibata study.",
+      "authors": [
+        "Yokoyama T",
+        "Date C",
+        "Kokubo Y",
+        "Yoshiike N",
+        "Matsumura Y",
+        "Tanaka H"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+      "exposure": "Vitamin C",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident hemorrhagic stroke according to baseline serum vitamin C concentration.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.45,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2121,
+        "cases": 54,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "20-year follow-up",
+        "continent": null,
+        "country": "Japan",
+        "location": "Japanese rural community",
+        "ethnicity": "NA",
+        "population": "Adults aged 40 years and older initially free of stroke",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a Japanese rural community, a cohort of 880 men and 1241 women aged 40 years and older who were initially free of stroke was examined in 1977 and followed until 1997.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 880 + 1241 = 2121"
+          },
+          "cases": {
+            "excerpt": "During the 20-year observation period, 196 incident cases of all stroke, including 109 cerebral infarctions and 54 hemorrhagic strokes, were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, sixth sentence"
+          },
+          "effect_size": {
+            "excerpt": "Strong inverse associations were observed between serum vitamin C concentration and all stroke (sex- and age-adjusted hazard ratios were 0.93, 0.72, and 0.59, respectively, for the second, third, and fourth quartiles compared with the first quartile; P for trend=0.002), cerebral infarction (0.71, 0.59, and 0.51; P for trend=0.015), and hemorrhagic stroke (0.89, 0.75, and 0. 45; P for trend=0.013).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, seventh sentence"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the second, third, and fourth quartiles compared with the first quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, seventh sentence"
+          },
+          "design": {
+            "excerpt": "a cohort of 880 men and 1241 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "followed until 1997",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In a Japanese rural community",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": {
+            "excerpt": "880 men and 1241 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "The baseline examination included a measurement of serum vitamin C concentration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, fourth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "11022052|Vitamin C|Ischemic stroke",
+      "pmid": "11022052",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Serum vitamin C concentration was inversely associated with subsequent 20-year incidence of stroke in a Japanese rural community. The Shibata study.",
+      "authors": [
+        "Yokoyama T",
+        "Date C",
+        "Kokubo Y",
+        "Yoshiike N",
+        "Matsumura Y",
+        "Tanaka H"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+      "exposure": "Vitamin C",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident cerebral infarction, an ischemic stroke endpoint, according to baseline serum vitamin C concentration.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.51,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2121,
+        "cases": 109,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "20-year follow-up",
+        "continent": null,
+        "country": "Japan",
+        "location": "Japanese rural community",
+        "ethnicity": "NA",
+        "population": "Adults aged 40 years and older initially free of stroke",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a Japanese rural community, a cohort of 880 men and 1241 women aged 40 years and older who were initially free of stroke was examined in 1977 and followed until 1997.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 880 + 1241 = 2121"
+          },
+          "cases": {
+            "excerpt": "During the 20-year observation period, 196 incident cases of all stroke, including 109 cerebral infarctions and 54 hemorrhagic strokes, were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, sixth sentence"
+          },
+          "effect_size": {
+            "excerpt": "Strong inverse associations were observed between serum vitamin C concentration and all stroke (sex- and age-adjusted hazard ratios were 0.93, 0.72, and 0.59, respectively, for the second, third, and fourth quartiles compared with the first quartile; P for trend=0.002), cerebral infarction (0.71, 0.59, and 0.51; P for trend=0.015), and hemorrhagic stroke (0.89, 0.75, and 0.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, seventh sentence"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the second, third, and fourth quartiles compared with the first quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, seventh sentence"
+          },
+          "design": {
+            "excerpt": "a cohort of 880 men and 1241 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "During the 20-year observation period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, sixth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In a Japanese rural community",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": {
+            "excerpt": "880 men and 1241 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "The baseline examination included a measurement of serum vitamin C concentration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, fourth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "11022052|Vitamin C|Stroke",
+      "pmid": "11022052",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Serum vitamin C concentration was inversely associated with subsequent 20-year incidence of stroke in a Japanese rural community. The Shibata study.",
+      "authors": [
+        "Yokoyama T",
+        "Date C",
+        "Kokubo Y",
+        "Yoshiike N",
+        "Matsumura Y",
+        "Tanaka H"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+      "exposure": "Vitamin C",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident all-stroke risk according to baseline serum vitamin C concentration.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.59,
+        "effect_type": "HR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 2121,
+        "cases": 196,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "20-year follow-up",
+        "continent": null,
+        "country": "Japan",
+        "location": "Japanese rural community",
+        "ethnicity": "NA",
+        "population": "Adults aged 40 years and older initially free of stroke",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a Japanese rural community, a cohort of 880 men and 1241 women aged 40 years and older who were initially free of stroke was examined in 1977 and followed until 1997.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 880 + 1241 = 2121"
+          },
+          "cases": {
+            "excerpt": "During the 20-year observation period, 196 incident cases of all stroke, including 109 cerebral infarctions and 54 hemorrhagic strokes, were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, sixth sentence"
+          },
+          "effect_size": {
+            "excerpt": "Strong inverse associations were observed between serum vitamin C concentration and all stroke (sex- and age-adjusted hazard ratios were 0.93, 0.72, and 0.59, respectively, for the second, third, and fourth quartiles compared with the first quartile; P for trend=0.002), cerebral infarction (0.71, 0.59, and 0.51; P for trend=0.015), and hemorrhagic stroke (0.89, 0.75, and 0.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, seventh sentence"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the second, third, and fourth quartiles compared with the first quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, seventh sentence"
+          },
+          "design": {
+            "excerpt": "a cohort of 880 men and 1241 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "During the 20-year observation period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, sixth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "In a Japanese rural community",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": {
+            "excerpt": "880 men and 1241 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "The baseline examination included a measurement of serum vitamin C concentration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022052/",
+            "location": "Abstract, fourth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "11022054|Antioxidants|Hemorrhagic stroke",
+      "pmid": "11022054",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Intake of flavonoids, carotenoids, vitamins C and E, and risk of stroke in male smokers.",
+      "authors": [
+        "Hirvonen T",
+        "Virtamo J",
+        "Korhonen P",
+        "Albanes D",
+        "Pietinen P"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+      "exposure": "Antioxidants",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract reports separate nutrient estimates but no overall antioxidant estimate for hemorrhagic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11022054|Antioxidants|Ischemic stroke",
+      "pmid": "11022054",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Intake of flavonoids, carotenoids, vitamins C and E, and risk of stroke in male smokers.",
+      "authors": [
+        "Hirvonen T",
+        "Virtamo J",
+        "Korhonen P",
+        "Albanes D",
+        "Pietinen P"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+      "exposure": "Antioxidants",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract reports separate nutrient estimates but no overall antioxidant estimate for ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11022054|Antioxidants|Stroke",
+      "pmid": "11022054",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Intake of flavonoids, carotenoids, vitamins C and E, and risk of stroke in male smokers.",
+      "authors": [
+        "Hirvonen T",
+        "Virtamo J",
+        "Korhonen P",
+        "Albanes D",
+        "Pietinen P"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+      "exposure": "Antioxidants",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract reports separate nutrient estimates but no overall antioxidant estimate for stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11022054|Beta-carotene|Hemorrhagic stroke",
+      "pmid": "11022054",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Intake of flavonoids, carotenoids, vitamins C and E, and risk of stroke in male smokers.",
+      "authors": [
+        "Hirvonen T",
+        "Virtamo J",
+        "Korhonen P",
+        "Albanes D",
+        "Pietinen P"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+      "exposure": "Beta-carotene",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "No beta-carotene estimate is reported for a hemorrhagic stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11022054|Beta-carotene|Ischemic stroke",
+      "pmid": "11022054",
+      "pmcid": "",
+      "published_date": "2000-10-01",
+      "title": "Intake of flavonoids, carotenoids, vitamins C and E, and risk of stroke in male smokers.",
+      "authors": [
+        "Hirvonen T",
+        "Virtamo J",
+        "Korhonen P",
+        "Albanes D",
+        "Pietinen P"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+      "exposure": "Beta-carotene",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident cerebral infarction according to dietary beta-carotene intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.77,
+        "effect_type": "RR",
+        "ci_lower": 0.61,
+        "ci_upper": 0.99,
+        "p_value": 0.03436825393860823,
+        "ci_confidence_level": 95,
+        "total_n": 26593,
+        "cases": 736,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "6.1-year follow-up",
+        "continent": null,
+        "country": "Finland",
+        "location": "Finland",
+        "ethnicity": "NA",
+        "population": "Male smokers aged 50 to 69 years without a history of stroke",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study cohort consisted of 26 593 male smokers, aged 50 to 69 years, without a history of stroke. They were participants of the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study in Finland.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, third sentence"
+          },
+          "cases": {
+            "excerpt": "Incident cases were identified through national registers. During a 6.1-year follow-up, 736 cerebral infarctions, 83 subarachnoid hemorrhages, and 95 intracerebral hemorrhages occurred.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, sixth sentence"
+          },
+          "effect_size": {
+            "excerpt": "After simultaneous modeling of the antioxidants, a significant association remained only between beta-carotene intake and risk for cerebral infarction (RR 0.77, 95% CI 0.61 to 0.99).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, tenth sentence"
+          },
+          "confidence_interval": {
+            "excerpt": "After simultaneous modeling of the antioxidants, a significant association remained only between beta-carotene intake and risk for cerebral infarction (RR 0.77, 95% CI 0.61 to 0.99).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, tenth sentence"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, eighth sentence"
+          },
+          "design": {
+            "excerpt": "The study cohort consisted of 26 593 male smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "During a 6.1-year follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, sixth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "participants of the Alpha-Tocopherol, Beta-Carotene Cancer Prevention (ATBC) Study in Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, fourth sentence"
+          },
+          "gender": {
+            "excerpt": "26 593 male smokers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "The men completed a validated dietary questionnaire at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11022054/",
+            "location": "Abstract, fifth sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12353440924959576,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    }
+  ]
+}

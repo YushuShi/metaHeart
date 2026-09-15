@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T12:55:26.632061-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "35264864|Copper|Coronary heart disease",
+    "35264864|Iron|Coronary heart disease",
+    "35265975|Planetary health diet|Cardiovascular disease",
+    "35265975|Plant-based diet|Cardiovascular disease",
+    "35266343|Docosahexaenoic acid|Atrial fibrillation",
+    "35266343|Eicosapentaenoic acid|Atrial fibrillation",
+    "35267278|Total dietary fiber intake|Cardiovascular disease",
+    "35267901|Vitamin K2|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35265975|Plant-based diet|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "35264864|Copper|Coronary heart disease",
+      "pmid": "35264864",
+      "pmcid": "PMC8901420",
+      "published_date": "2022",
+      "title": "Molecular Functions of Ceruloplasmin in Metabolic Disease Pathology.",
+      "authors": [
+        "Liu Z",
+        "Wang M",
+        "Zhang C",
+        "Zhou S",
+        "Ji G"
+      ],
+      "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35264864/",
+      "exposure": "Copper",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of ceruloplasmin biology in metabolic disease, not an original study of copper exposure and coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35264864|Iron|Coronary heart disease",
+      "pmid": "35264864",
+      "pmcid": "PMC8901420",
+      "published_date": "2022",
+      "title": "Molecular Functions of Ceruloplasmin in Metabolic Disease Pathology.",
+      "authors": [
+        "Liu Z",
+        "Wang M",
+        "Zhang C",
+        "Zhou S",
+        "Ji G"
+      ],
+      "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35264864/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review overview of ceruloplasmin, copper and iron metabolism; no original incidence data for coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35265975|Planetary health diet|Cardiovascular disease",
+      "pmid": "35265975",
+      "pmcid": "PMC9257478",
+      "published_date": "2022-07-06",
+      "title": "Adherence to emerging plant-based dietary patterns and its association with cardiovascular disease risk in a nationally representative sample of Canadian adults.",
+      "authors": [
+        "Lazarova SV",
+        "Sutherland JM",
+        "Jessri M"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+      "exposure": "Planetary health diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original Canadian study linking dietary recalls to health administrative data assessed adherence to the EAT-Lancet Reference Diet (planetary health diet) score and incident cardiovascular disease risk with Cox models.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 12323,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "Canada",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adult participants of the nationally representative Canadian Community Health Survey linked to health administrative databases",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Data were obtained from repeated 24-h dietary recalls of adult participants in the cross-sectional, nationally representative Canadian Community Health Survey cycle 2004 linked to health administrative databases (n = 12,323) and cycle 2015 (n = 14,026).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "No significant associations were observed between dietary index scores and CVD risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "weighted multivariable-adjusted Cox proportional hazards models for associations with CVD risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "linked to health administrative databases",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "a nationally representative sample of Canadian adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Data were obtained from repeated 24-h dietary recalls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "35265975|Plant-based diet|Cardiovascular disease",
+      "pmid": "35265975",
+      "pmcid": "PMC9257478",
+      "published_date": "2022-07-06",
+      "title": "Adherence to emerging plant-based dietary patterns and its association with cardiovascular disease risk in a nationally representative sample of Canadian adults.",
+      "authors": [
+        "Lazarova SV",
+        "Sutherland JM",
+        "Jessri M"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+      "exposure": "Plant-based diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original Canadian linked-data cohort analysis evaluated the revised Plant-based Dietary Index and incident cardiovascular disease risk using Cox proportional hazards models.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 12323,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "Canada",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adult participants of the nationally representative Canadian Community Health Survey linked to health administrative databases",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Data were obtained from repeated 24-h dietary recalls of adult participants in the cross-sectional, nationally representative Canadian Community Health Survey cycle 2004 linked to health administrative databases (n = 12,323) and cycle 2015 (n = 14,026).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Adherence to the plant-based dietary patterns was not associated with CVD risk.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, conclusions"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "participants in the highest (healthiest) quartile, compared to those in the lowest (least healthy)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "weighted multivariable-adjusted Cox proportional hazards models for associations with CVD risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "linked to health administrative databases",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "a nationally representative sample of Canadian adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Plant-based diet quality was assessed with a revised Plant-based Dietary Index (PDI)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35265975/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "35266343|Docosahexaenoic acid|Atrial fibrillation",
+      "pmid": "35266343",
+      "pmcid": "",
+      "published_date": "2022-03-09",
+      "title": "[High-dose Omega-3 for cardiovascular prevention, a bad idea?].",
+      "authors": [
+        "Berger C",
+        "Gencer B",
+        "Nanchen D"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35266343/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative commentary/review summarizing published omega-3 trials rather than reporting original data on docosahexaenoic acid and incident atrial fibrillation.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35266343|Eicosapentaenoic acid|Atrial fibrillation",
+      "pmid": "35266343",
+      "pmcid": "",
+      "published_date": "2022-03-09",
+      "title": "[High-dose Omega-3 for cardiovascular prevention, a bad idea?].",
+      "authors": [
+        "Berger C",
+        "Gencer B",
+        "Nanchen D"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35266343/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative commentary/review of REDUCE-IT and STRENGTH results; no original analysis of eicosapentaenoic acid and atrial fibrillation incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35267278|Total dietary fiber intake|Cardiovascular disease",
+      "pmid": "35267278",
+      "pmcid": "PMC8909293",
+      "published_date": "2022-02-23",
+      "title": "Red Fruits Composition and Their Health Benefits-A Review.",
+      "authors": [
+        "Cosme F",
+        "Pinto T",
+        "Aires A",
+        "Morais MC",
+        "Bacelar E",
+        "Anjos R",
+        "Ferreira-Cardoso J",
+        "Oliveira I",
+        "Vilela A",
+        "Gonçalves B"
+      ],
+      "journal": "Foods (Basel, Switzerland)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35267278/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Review article on red fruit composition and health benefits, with no original incidence data for dietary fiber and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35267901|Vitamin K2|Cardiovascular disease",
+      "pmid": "35267901",
+      "pmcid": "PMC8912443",
+      "published_date": "2022-02-22",
+      "title": "Vitamin K Supplementation for Prevention of Vascular Calcification in Chronic Kidney Disease Patients: Are We There Yet?",
+      "authors": [
+        "Roumeliotis S",
+        "Duni A",
+        "Vaios V",
+        "Kitsos A",
+        "Liakopoulos V",
+        "Dounousi E"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35267901/",
+      "exposure": "Vitamin K2",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Review of current evidence on vitamin K supplementation in chronic kidney disease, not an original study of vitamin K2 and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

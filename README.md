@@ -126,6 +126,8 @@ price may differ.
 Requires Python 3.12 or newer.
 
 ```bash
+git lfs install
+git lfs pull
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -138,9 +140,18 @@ Each meta-analysis repository uses a distinct default local port so multiple app
 can run together. Use the address printed at startup. Setting `PORT` overrides
 this default; choose an unused port.
 
-The public application reads saved analyses from
-`Cached_results/`; new evidence reaches it only through the audited monthly
-workflow.
+The application loads the reviewed snapshot selected by
+`data/local_screening_active.json`, including its precomputed subexposure modes,
+plots, and workbooks. Every asset is checked against its saved SHA-256 digest at
+startup. Large evidence packets require Git LFS; download them before starting
+Flask, including on a hosting provider. With no active selection, the app uses
+`Cached_results/` and `Plot/`.
+
+The brick-red interface follows the latest metaFemina layout, with language
+selection, Analysis settings, forest-plot downloads, study review, and summaries.
+The reviewed snapshot remains explicitly incomplete. See
+[UI publication notes](docs/ui-publication-2026-09-15.md) for evidence coverage,
+published files, and the current monthly-refresh limitation.
 
 For local PubMed discovery and screening, keep the following entries in the
 ignored `mykey.env` file. `python-dotenv` reads it directly; do not shell-source
@@ -159,7 +170,8 @@ GitHub Actions uses `NCBI_API_KEY`, `NCBI_EMAIL`, `CORNELL_API_KEY`, and
 ## Tests
 
 ```bash
-python -m unittest discover -s tests -p 'test_*.py'
+pip install pytest jsonschema
+python -m pytest tests -q
 ```
 
 ## Repository layout

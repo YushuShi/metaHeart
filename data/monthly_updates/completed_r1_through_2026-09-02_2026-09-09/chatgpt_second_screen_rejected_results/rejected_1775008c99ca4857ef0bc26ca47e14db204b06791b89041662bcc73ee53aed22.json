@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T14:17:04.522858-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "31143226|Vitamin D|Cardiovascular disease",
+    "31143397|Alcohol|Hemorrhagic stroke",
+    "31143397|Alcohol|Ischemic stroke",
+    "31143397|Alcohol|Stroke",
+    "31143479|Nitric oxide|Myocardial infarction",
+    "31143479|Nitric oxide|ST-elevation myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31143226|Vitamin D|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "31143226|Vitamin D|Cardiovascular disease",
+      "pmid": "31143226",
+      "pmcid": "PMC6527149",
+      "published_date": "2018-11-01",
+      "title": "The association between the serum 25-hydroxyvitamin D level and cardiovascular events in individuals with and without metabolic syndrome.",
+      "authors": [
+        "Kiani K",
+        "Roohafza H",
+        "Gharipour M",
+        "Dianatkhah M",
+        "Talaei M",
+        "Oveisgharan S",
+        "Sarrafzadegan N",
+        "Sadeghi M"
+      ],
+      "journal": "ARYA atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The nested case-control study reports incident cardiovascular events in relation to baseline serum 25(OH)D.",
+      "missing_key_fields": [
+        "effect_type"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.19,
+        "effect_type": null,
+        "ci_lower": 0.05,
+        "ci_upper": 0.73,
+        "p_value": 0.016,
+        "ci_confidence_level": null,
+        "total_n": 110,
+        "cases": 55,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study",
+        "timing": "baseline exposure followed for incident CVD events",
+        "continent": null,
+        "country": "Iran",
+        "location": "Isfahan",
+        "ethnicity": "NA",
+        "population": "individuals without metabolic syndrome",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC), 55 patients with CVD events were selected as case group, and 55 sex- and age-matched individuals without CVD events as control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Methods; total_n derived from reported group counts 55 + 55 = 110"
+          },
+          "cases": {
+            "excerpt": "In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC), 55 patients with CVD events were selected as case group, and 55 sex- and age-matched individuals without CVD events as control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "The level of 25(OH)D significantly decreased risk of incidence of CVD events in individuals without MetS after adjusting for age, sex, nutrition, and exposure to sunlight [0.19 (0.05-0.73); P = 0.016].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "The level of 25(OH)D significantly decreased risk of incidence of CVD events in individuals without MetS after adjusting for age, sex, nutrition, and exposure to sunlight [0.19 (0.05-0.73); P = 0.016].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "The level of 25(OH)D significantly decreased risk of incidence of CVD events in individuals without MetS after adjusting for age, sex, nutrition, and exposure to sunlight [0.19 (0.05-0.73); P = 0.016].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "There was not any significant relationship between the amount of 25(OH)D at the baseline and CVD events in individuals with MetS.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "This study aimed to evaluate the relationship between serum 25(OH)D level and CVD events in individuals with and without metabolic syndrome (MetS) in an Iranian population. In this nested case-control study conducted as a part of the Isfahan Cohort Study (ISC)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "This study aimed to evaluate the relationship between serum 25(OH)D level and CVD events",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31143226/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "0.016",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31143397|Alcohol|Hemorrhagic stroke",
+      "pmid": "31143397",
+      "pmcid": "PMC6526339",
+      "published_date": "2019-03-01",
+      "title": "Pattern of stroke in a rural Kenyan hospital.",
+      "authors": [
+        "Ominde BS",
+        "Ogeng'o JA",
+        "Misiani MK",
+        "Kariuki BN"
+      ],
+      "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143397/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study describes prevalent hemorrhagic stroke among admitted patients rather than incident stroke associated with alcohol exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143397|Alcohol|Ischemic stroke",
+      "pmid": "31143397",
+      "pmcid": "PMC6526339",
+      "published_date": "2019-03-01",
+      "title": "Pattern of stroke in a rural Kenyan hospital.",
+      "authors": [
+        "Ominde BS",
+        "Ogeng'o JA",
+        "Misiani MK",
+        "Kariuki BN"
+      ],
+      "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143397/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study describes prevalent ischemic stroke among admitted patients rather than incident stroke associated with alcohol exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143397|Alcohol|Stroke",
+      "pmid": "31143397",
+      "pmcid": "PMC6526339",
+      "published_date": "2019-03-01",
+      "title": "Pattern of stroke in a rural Kenyan hospital.",
+      "authors": [
+        "Ominde BS",
+        "Ogeng'o JA",
+        "Misiani MK",
+        "Kariuki BN"
+      ],
+      "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143397/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study describes stroke patterns and prevalence among admitted patients rather than incident stroke associated with alcohol exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143479|Nitric oxide|Myocardial infarction",
+      "pmid": "31143479",
+      "pmcid": "PMC6501229",
+      "published_date": "2019",
+      "title": "Premature Myocardial Infarction: Genetic Variations in SIRT1 Affect Disease Susceptibility.",
+      "authors": [
+        "Yamac AH",
+        "Uysal O",
+        "Ismailoglu Z",
+        "Ertürk M",
+        "Celikten M",
+        "Bacaksiz A",
+        "Kilic U"
+      ],
+      "journal": "Cardiology research and practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143479/",
+      "exposure": "Nitric oxide",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study evaluates SIRT1 variants and postdiagnosis eNOS expression without measuring nitric oxide exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31143479|Nitric oxide|ST-elevation myocardial infarction",
+      "pmid": "31143479",
+      "pmcid": "PMC6501229",
+      "published_date": "2019",
+      "title": "Premature Myocardial Infarction: Genetic Variations in SIRT1 Affect Disease Susceptibility.",
+      "authors": [
+        "Yamac AH",
+        "Uysal O",
+        "Ismailoglu Z",
+        "Ertürk M",
+        "Celikten M",
+        "Bacaksiz A",
+        "Kilic U"
+      ],
+      "journal": "Cardiology research and practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31143479/",
+      "exposure": "Nitric oxide",
+      "cancer": "ST-elevation myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study evaluates SIRT1 variants and postdiagnosis eNOS expression without measuring nitric oxide exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

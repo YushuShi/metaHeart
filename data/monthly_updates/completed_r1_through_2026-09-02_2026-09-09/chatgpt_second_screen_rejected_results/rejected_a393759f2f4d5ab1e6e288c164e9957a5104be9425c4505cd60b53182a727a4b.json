@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:10:52.250710-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "10639004|Alcohol|Cardiovascular disease",
+    "10639539|Vitamin E|Heart failure",
+    "10639539|Vitamin E|Myocardial infarction",
+    "10639539|Vitamin E|Stroke",
+    "10639540|Vitamin E|Cardiovascular disease",
+    "10639540|Vitamin E|Coronary heart disease",
+    "10639540|Vitamin E|Heart failure",
+    "10639540|Vitamin E|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 10639540|Vitamin E|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "10639004|Alcohol|Cardiovascular disease",
+      "pmid": "10639004",
+      "pmcid": "",
+      "published_date": "1999-12-01",
+      "title": "Endothelial no release caused by red wine polyphenols.",
+      "authors": [
+        "Stoclet JC",
+        "Kleschyov A",
+        "Andriambeloson E",
+        "Diebolt M",
+        "Andriantsitohaina R"
+      ],
+      "journal": "Journal of physiology and pharmacology : an official journal of the Polish Physiological Society",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639004/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "The study reports only rat aortic-ring and cell experiments, not incident cardiovascular disease in humans.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10639539|Vitamin E|Heart failure",
+      "pmid": "10639539",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Effects of an angiotensin-converting-enzyme inhibitor, ramipril, on cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Sleight P",
+        "Pogue J",
+        "Bosch J",
+        "Davies R",
+        "Dagenais G"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639539/",
+      "exposure": "Vitamin E",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Vitamin E was part of the factorial trial, but this abstract reports only ramipril results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10639539|Vitamin E|Myocardial infarction",
+      "pmid": "10639539",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Effects of an angiotensin-converting-enzyme inhibitor, ramipril, on cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Sleight P",
+        "Pogue J",
+        "Bosch J",
+        "Davies R",
+        "Dagenais G"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639539/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Vitamin E was part of the factorial trial, but this abstract reports only ramipril results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10639539|Vitamin E|Stroke",
+      "pmid": "10639539",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Effects of an angiotensin-converting-enzyme inhibitor, ramipril, on cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Sleight P",
+        "Pogue J",
+        "Bosch J",
+        "Davies R",
+        "Dagenais G"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639539/",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Vitamin E was part of the factorial trial, but this abstract reports only ramipril results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10639540|Vitamin E|Cardiovascular disease",
+      "pmid": "10639540",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Vitamin E supplementation and cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Dagenais G",
+        "Pogue J",
+        "Bosch J",
+        "Sleight P"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports vitamin E supplementation and incidence of a composite cardiovascular disease outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.05,
+        "effect_type": "RR",
+        "ci_lower": 0.95,
+        "ci_upper": 1.16,
+        "p_value": 0.33,
+        "ci_confidence_level": 95,
+        "total_n": 9541,
+        "cases": 1511,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized controlled trial",
+        "timing": "mean of 4.5 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients aged 55 years or older at high risk for cardiovascular events because of cardiovascular disease or diabetes plus another risk factor",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We enrolled a total of 2545 women and 6996 men 55 years of age or older who were at high risk for cardiovascular events because they had cardiovascular disease or diabetes in addition to one other risk factor.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods; total_n derived from reported group counts 2545 + 6996 = 9541"
+          },
+          "cases": {
+            "excerpt": "A total of 772 of the 4761 patients assigned to vitamin E (16.2 percent) and 739 of the 4780 assigned to placebo (15.5 percent) had a primary outcome event (relative risk, 1.05; 95 percent confidence interval, 0.95 to 1.16; P=0.33).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results; cases derived from reported group counts 772 + 739 = 1511"
+          },
+          "effect_size": {
+            "excerpt": "The secondary outcomes included unstable angina, congestive heart failure, revascularization or amputation, death from any cause, complications of diabetes, and cancer. A total of 772 of the 4761 patients assigned to vitamin E (16.2 percent) and 739 of the 4780 assigned to placebo (15.5 percent) had a primary outcome event (relative risk, 1.05; 95 percent confidence interval, 0.95 to 1.16; P=0.33).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "A total of 772 of the 4761 patients assigned to vitamin E (16.2 percent) and 739 of the 4780 assigned to placebo (15.5 percent) had a primary outcome event (relative risk, 1.05; 95 percent confidence interval, 0.95 to 1.16; P=0.33).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P=0.33",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "receive either 400 IU of vitamin E daily from natural sources or matching placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "These patients were randomly assigned according to a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "for a mean of 4.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "2545 women and 6996 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "receive either 400 IU of vitamin E daily from natural sources or matching placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.33",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "10639540|Vitamin E|Coronary heart disease",
+      "pmid": "10639540",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Vitamin E supplementation and cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Dagenais G",
+        "Pogue J",
+        "Bosch J",
+        "Sleight P"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Coronary heart disease is mentioned only in the background and is not reported as an incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10639540|Vitamin E|Heart failure",
+      "pmid": "10639540",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Vitamin E supplementation and cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Dagenais G",
+        "Pogue J",
+        "Bosch J",
+        "Sleight P"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+      "exposure": "Vitamin E",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial identifies congestive heart failure as a secondary incidence outcome and reports no significant difference with vitamin E.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 9541,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized controlled trial",
+        "timing": "mean of 4.5 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients aged 55 years or older at high risk for cardiovascular events because of cardiovascular disease or diabetes plus another risk factor",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We enrolled a total of 2545 women and 6996 men 55 years of age or older who were at high risk for cardiovascular events because they had cardiovascular disease or diabetes in addition to one other risk factor.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods; total_n derived from reported group counts 2545 + 6996 = 9541"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "receive either 400 IU of vitamin E daily from natural sources or matching placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "These patients were randomly assigned according to a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "for a mean of 4.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "2545 women and 6996 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "receive either 400 IU of vitamin E daily from natural sources or matching placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "10639540|Vitamin E|Myocardial infarction",
+      "pmid": "10639540",
+      "pmcid": "",
+      "published_date": "2000-01-20",
+      "title": "Vitamin E supplementation and cardiovascular events in high-risk patients.",
+      "authors": [
+        "Heart Outcomes Prevention Evaluation Study Investigators",
+        "Yusuf S",
+        "Dagenais G",
+        "Pogue J",
+        "Bosch J",
+        "Sleight P"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports vitamin E supplementation and incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.02,
+        "effect_type": "RR",
+        "ci_lower": 0.9,
+        "ci_upper": 1.15,
+        "p_value": 0.7514879968651669,
+        "ci_confidence_level": 95,
+        "total_n": 9541,
+        "cases": 1056,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized controlled trial",
+        "timing": "mean of 4.5 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients aged 55 years or older at high risk for cardiovascular events because of cardiovascular disease or diabetes plus another risk factor",
+        "gender": "mixed",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We enrolled a total of 2545 women and 6996 men 55 years of age or older who were at high risk for cardiovascular events because they had cardiovascular disease or diabetes in addition to one other risk factor.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods; total_n derived from reported group counts 2545 + 6996 = 9541"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "524; relative risk, 1.02; 95 percent confidence interval, 0.90 to 1.15), or stroke (209 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "524; relative risk, 1.02; 95 percent confidence interval, 0.90 to 1.15), or stroke (209 vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "receive either 400 IU of vitamin E daily from natural sources or matching placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "These patients were randomly assigned according to a two-by-two factorial design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "for a mean of 4.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "2545 women and 6996 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "receive either 400 IU of vitamin E daily from natural sources or matching placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10639540/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.06253238834143884,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

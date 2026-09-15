@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T20:14:56.662548-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "9568794|Antioxidants|Myocardial infarction",
+    "9570171|Folic acid|Coronary heart disease",
+    "9570171|Folic acid|Myocardial infarction",
+    "9575327|Alcohol|Heart failure",
+    "9576426|Iron|Coronary heart disease",
+    "9576426|Iron|Myocardial infarction",
+    "9578855|Alcohol|Cardiovascular disease",
+    "9578984|Alcohol|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 9576426|Iron|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "9568794|Antioxidants|Myocardial infarction",
+      "pmid": "9568794",
+      "pmcid": "",
+      "published_date": "1998-04-01",
+      "title": "Correspondence re: L. Kohlmeier et al., Adipose tissue trans fatty acids and breast cancer in the European Community multicenter study on antioxidants, myocardial infarction, and breast cancer. Cancer Epidemiol. Biomark. Prev., 6: 705-710, 1997.",
+      "authors": [
+        "Ackman RG"
+      ],
+      "journal": "Cancer epidemiology, biomarkers & prevention : a publication of the American Association for Cancer Research, cosponsored by the American Society of Preventive Oncology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9568794/",
+      "exposure": "Antioxidants",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a correspondence letter about a breast cancer paper and reports no original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9570171|Folic acid|Coronary heart disease",
+      "pmid": "9570171",
+      "pmcid": "",
+      "published_date": "1998-04-27",
+      "title": "Homocysteine and ischemic heart disease: results of a prospective study with implications regarding prevention.",
+      "authors": [
+        "Wald NJ",
+        "Watt HC",
+        "Law MR",
+        "Weir DG",
+        "McPartlin J",
+        "Scott JM"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9570171/",
+      "exposure": "Folic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The measured exposure is serum homocysteine, not folic acid intake or status, which is only mentioned as a possible future prevention measure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9570171|Folic acid|Myocardial infarction",
+      "pmid": "9570171",
+      "pmcid": "",
+      "published_date": "1998-04-27",
+      "title": "Homocysteine and ischemic heart disease: results of a prospective study with implications regarding prevention.",
+      "authors": [
+        "Wald NJ",
+        "Watt HC",
+        "Law MR",
+        "Weir DG",
+        "McPartlin J",
+        "Scott JM"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9570171/",
+      "exposure": "Folic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study measured serum homocysteine rather than folic acid, so the requested exposure is absent.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9575327|Alcohol|Heart failure",
+      "pmid": "9575327",
+      "pmcid": "",
+      "published_date": "1998-04-15",
+      "title": "Preventing congestive heart failure.",
+      "authors": [
+        "Cohn JN"
+      ],
+      "journal": "American family physician",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9575327/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review on preventing congestive heart failure with no original comparative data on alcohol intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9576426|Iron|Coronary heart disease",
+      "pmid": "9576426",
+      "pmcid": "",
+      "published_date": "1998-04-21",
+      "title": "Association between body iron stores and the risk of acute myocardial infarction in men.",
+      "authors": [
+        "Tuomainen TP",
+        "Punnonen K",
+        "Nyyssönen K",
+        "Salonen JT"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for acute myocardial infarction, and no separate coronary heart disease incidence estimate is given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9576426|Iron|Myocardial infarction",
+      "pmid": "9576426",
+      "pmcid": "",
+      "published_date": "1998-04-21",
+      "title": "Association between body iron stores and the risk of acute myocardial infarction in men.",
+      "authors": [
+        "Tuomainen TP",
+        "Punnonen K",
+        "Nyyssönen K",
+        "Salonen JT"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective nested case-control study relating body iron stores measured in serum to incident acute myocardial infarction with an adjusted odds ratio and confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.9,
+        "effect_type": "OR",
+        "ci_lower": 1.3,
+        "ci_upper": 6.6,
+        "p_value": 0.011,
+        "ci_confidence_level": 95,
+        "total_n": 197,
+        "cases": 99,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Finland",
+        "location": "eastern Finland",
+        "ethnicity": "NA",
+        "population": "men with no clinical coronary heart disease at baseline from the Kuopio Ischemic Heart Disease Risk Factor Study cohort",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Transferrin receptor assays were carried out for 99 men who had an AMI during an average 6.4 years of follow-up and 98 control men.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods; total_n derived from reported group counts 99 + 98 = 197"
+          },
+          "cases": {
+            "excerpt": "Transferrin receptor assays were carried out for 99 men who had an AMI during an average 6.4 years of follow-up and 98 control men. Both the cases and the controls were nested from the Kuopio Ischemic Heart Disease Risk Factor Study (KIHD) cohort of 1931 men who had no clinical CHD at the baseline study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "In logistic regression models adjusting for other strongest risk factors for AMI and indicators of inflammation and alcohol intake, men in the lowest and second lowest thirds of the TfR/ferritin ratio had a 2.9-fold (95% CI, 1.3 to 6.6, P=.011) and 2.0-fold (0.9 to 4.2, P=.081) risk of AMI compared with men in the highest third (P=.010 for trend).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In logistic regression models adjusting for other strongest risk factors for AMI and indicators of inflammation and alcohol intake, men in the lowest and second lowest thirds of the TfR/ferritin ratio had a 2.9-fold (95% CI, 1.3 to 6.6, P=.011) and 2.0-fold (0.9 to 4.2, P=.081) risk of AMI compared with men in the highest third (P=.010 for trend).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P=.011",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "prospective nested case-control study in men from eastern Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "AMIs were registered prospectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "men from eastern Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "eastern Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "in men from eastern Finland",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Soluble transferrin receptors were measured by immunoenzymometric assay and ferritin concentration by radioimmunoassay from frozen baseline serum samples.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9576426/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.011",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "9578855|Alcohol|Cardiovascular disease",
+      "pmid": "9578855",
+      "pmcid": "PMC1756662",
+      "published_date": "1998-02-01",
+      "title": "Psychosocial work environment and cardiovascular risk factors in an occupational cohort in France.",
+      "authors": [
+        "Niedhammer I",
+        "Goldberg M",
+        "Leclerc A",
+        "David S",
+        "Bugel I",
+        "Landre MF"
+      ],
+      "journal": "Journal of epidemiology and community health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9578855/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The cross-sectional analysis reports prevalence of risk factors including alcohol consumption as an outcome, with no incident cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9578984|Alcohol|Cardiovascular disease",
+      "pmid": "9578984",
+      "pmcid": "",
+      "published_date": "1998-05-01",
+      "title": "Prevention of cancer and cardiovascular diseases: a common strategy?",
+      "authors": [
+        "Argilés JM",
+        "Carbó N",
+        "Costelli P",
+        "López-Soriano FJ"
+      ],
+      "journal": "Medicinal research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9578984/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of dietary compounds and disease prevention without original cardiovascular incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

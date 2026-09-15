@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:34:37.573010-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "14425065|Dietary protein intake|Cardiovascular disease",
+    "1442610|Dehydroepiandrosterone|Coronary heart disease",
+    "1442747|Alcohol|Coronary heart disease",
+    "1442747|Alcohol|Myocardial infarction",
+    "1444030|Antioxidants|Cardiovascular disease",
+    "1444060|Antioxidants|Coronary heart disease",
+    "1444060|Beta-carotene|Coronary heart disease",
+    "1444060|Glutathione|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 1442747|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "14425065|Dietary protein intake|Cardiovascular disease",
+      "pmid": "14425065",
+      "pmcid": "",
+      "published_date": "1960-07-01",
+      "title": "Hypertensive cardiovascular disease of dog. Relation of sodium and dietary protein to ureterocaval anastomosis and ureteral ligation.",
+      "authors": [
+        "MUIRHEAD EE",
+        "JONES F",
+        "STIRMAN JA"
+      ],
+      "journal": "Archives of pathology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14425065/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This study was conducted exclusively in dogs.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1442610|Dehydroepiandrosterone|Coronary heart disease",
+      "pmid": "1442610",
+      "pmcid": "",
+      "published_date": "1992-12-01",
+      "title": "Psychological, behavioral and biochemical risk factors for coronary artery disease among American and Italian male corporate managers.",
+      "authors": [
+        "Fava M",
+        "Littman A",
+        "Lamon-Fava S",
+        "Milani R",
+        "Shera D",
+        "MacLaughlin R",
+        "Cassem E",
+        "Leaf A",
+        "Marchiò B",
+        "Bolognesi E"
+      ],
+      "journal": "The American journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1442610/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study compared risk-factor levels and did not assess incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1442747|Alcohol|Coronary heart disease",
+      "pmid": "1442747",
+      "pmcid": "",
+      "published_date": "1992-10-01",
+      "title": "Does recent alcohol consumption reduce the risk of acute myocardial infarction and coronary death in regular drinkers?",
+      "authors": [
+        "Jackson R",
+        "Scragg R",
+        "Beaglehole R"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study assessed recent alcohol consumption in relation to fatal and nonfatal coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "case-control",
+        "timing": "Alcohol consumption during the 24 hours before the coronary event or a comparable control period",
+        "continent": null,
+        "country": "New Zealand",
+        "location": "Auckland, New Zealand",
+        "ethnicity": "NA",
+        "population": "Regular alcohol drinkers aged 25-64 years",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "drinkers had a consistently lower estimated risk of both fatal and nonfatal coronary heart disease than participants reporting no alcohol in the previous 24 hours",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 8"
+          },
+          "design": {
+            "excerpt": "This study, conducted in Auckland, New Zealand, over 2 years from March 1986, used a case-control design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 1"
+          },
+          "timing": {
+            "excerpt": "Information on alcohol consumption in the 24 hours before the coronary event in cases and a comparable 24-hour period in controls was collected.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 4"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "conducted in Auckland, New Zealand",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 1"
+          },
+          "gender": {
+            "excerpt": "Controls were more likely than cases to report a drinking episode in the 24-hour period examined in both sexes and for fatal and nonfatal disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 6"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on alcohol consumption in the 24 hours before the coronary event in cases and a comparable 24-hour period in controls was collected.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 4"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "1442747|Alcohol|Myocardial infarction",
+      "pmid": "1442747",
+      "pmcid": "",
+      "published_date": "1992-10-01",
+      "title": "Does recent alcohol consumption reduce the risk of acute myocardial infarction and coronary death in regular drinkers?",
+      "authors": [
+        "Jackson R",
+        "Scragg R",
+        "Beaglehole R"
+      ],
+      "journal": "American journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study reported an alcohol-associated odds ratio for nonfatal myocardial infarction in men.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.75,
+        "effect_type": "OR",
+        "ci_lower": 0.62,
+        "ci_upper": 0.9,
+        "p_value": 0.0024786159391838986,
+        "ci_confidence_level": 95,
+        "total_n": 736,
+        "cases": 278,
+        "comparison_type": "Yes versus no",
+        "design": "case-control",
+        "timing": "Alcohol consumption during the 24 hours before the myocardial infarction or a comparable control period",
+        "continent": null,
+        "country": "New Zealand",
+        "location": "Auckland, New Zealand",
+        "ethnicity": "NA",
+        "population": "Male regular alcohol drinkers aged 25-64 years",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The nonfatal myocardial infarction analyses included 278 male and 60 female cases identified from a population-based coronary heart disease surveillance program and 458 male and 266 female controls randomly selected from the same population matched by age and sex.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 2; total_n derived from reported group counts 278 + 458 = 736"
+          },
+          "cases": {
+            "excerpt": "The nonfatal myocardial infarction analyses included 278 male and 60 female cases identified from a population-based coronary heart disease surveillance program and 458 male and 266 female controls randomly selected from the same population matched by age and sex.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 2"
+          },
+          "effect_size": {
+            "excerpt": "The odds ratios ranged from 0.75 (95% confidence interval 0.62-0.90) for nonfatal myocardial infarction in men to 0.46 (95% confidence interval 0.19-1.10) for coronary death in women. There were no clear differences in estimated acute risk among those who drank one or two drinks, three or four drinks, or more than four drinks in the 24-hour period.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 9"
+          },
+          "confidence_interval": {
+            "excerpt": "The odds ratios ranged from 0.75 (95% confidence interval 0.62-0.90) for nonfatal myocardial infarction in men to 0.46 (95% confidence interval 0.19-1.10) for coronary death in women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 9"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "drinkers had a consistently lower estimated risk of both fatal and nonfatal coronary heart disease than participants reporting no alcohol in the previous 24 hours",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 8"
+          },
+          "design": {
+            "excerpt": "This study, conducted in Auckland, New Zealand, over 2 years from March 1986, used a case-control design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 1"
+          },
+          "timing": {
+            "excerpt": "Information on alcohol consumption in the 24 hours before the coronary event in cases and a comparable 24-hour period in controls was collected.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 4"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "conducted in Auckland, New Zealand",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 1"
+          },
+          "gender": {
+            "excerpt": "for nonfatal myocardial infarction in men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 9"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on alcohol consumption in the 24 hours before the coronary event in cases and a comparable 24-hour period in controls was collected.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1442747/",
+            "location": "Abstract, sentence 4"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.09507197280786503,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "1444030|Antioxidants|Cardiovascular disease",
+      "pmid": "1444030",
+      "pmcid": "",
+      "published_date": "1992-09-30",
+      "title": "Dietary antioxidants and cardiovascular disease.",
+      "authors": [
+        "Gaziano JM",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Annals of the New York Academy of Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1444030/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a review of dietary antioxidants and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1444060|Antioxidants|Coronary heart disease",
+      "pmid": "1444060",
+      "pmcid": "",
+      "published_date": "1992-09-30",
+      "title": "Antioxidant functions of vitamins. Vitamins E and C, beta-carotene, and other carotenoids.",
+      "authors": [
+        "Sies H",
+        "Stahl W",
+        "Sundquist AR"
+      ],
+      "journal": "Annals of the New York Academy of Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1444060/",
+      "exposure": "Antioxidants",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a narrative review of antioxidant functions rather than an original incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1444060|Beta-carotene|Coronary heart disease",
+      "pmid": "1444060",
+      "pmcid": "",
+      "published_date": "1992-09-30",
+      "title": "Antioxidant functions of vitamins. Vitamins E and C, beta-carotene, and other carotenoids.",
+      "authors": [
+        "Sies H",
+        "Stahl W",
+        "Sundquist AR"
+      ],
+      "journal": "Annals of the New York Academy of Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1444060/",
+      "exposure": "Beta-carotene",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a narrative review of antioxidant functions rather than an original incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1444060|Glutathione|Coronary heart disease",
+      "pmid": "1444060",
+      "pmcid": "",
+      "published_date": "1992-09-30",
+      "title": "Antioxidant functions of vitamins. Vitamins E and C, beta-carotene, and other carotenoids.",
+      "authors": [
+        "Sies H",
+        "Stahl W",
+        "Sundquist AR"
+      ],
+      "journal": "Annals of the New York Academy of Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1444060/",
+      "exposure": "Glutathione",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a narrative review of antioxidant functions rather than an original incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

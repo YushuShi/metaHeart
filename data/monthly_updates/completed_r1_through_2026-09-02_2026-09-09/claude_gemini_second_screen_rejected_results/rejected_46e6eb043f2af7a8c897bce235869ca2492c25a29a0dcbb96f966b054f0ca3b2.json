@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T13:37:40.902507-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "36080352|Quercetin|Cardiovascular disease",
+    "36082721|Iron|Coronary heart disease",
+    "36082721|Iron|Myocardial infarction",
+    "36083880|Dairy|Cardiovascular disease",
+    "36083880|Dairy|Coronary heart disease",
+    "36083880|Fermented foods|Cardiovascular disease",
+    "36083880|Fermented foods|Coronary heart disease",
+    "36083880|Yogurt|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 36082721|Iron|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "36080352|Quercetin|Cardiovascular disease",
+      "pmid": "36080352",
+      "pmcid": "PMC9457819",
+      "published_date": "2022-08-30",
+      "title": "Molecular Shield for Protection of Buckwheat Plants from UV-B Radiation.",
+      "authors": [
+        "Kreft I",
+        "Vollmannová A",
+        "Lidiková J",
+        "Musilová J",
+        "Germ M",
+        "Golob A",
+        "Vombergar B",
+        "Kocjan Ačko D",
+        "Luthar Z"
+      ],
+      "journal": "Molecules (Basel, Switzerland)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36080352/",
+      "exposure": "Quercetin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review about UV-B protective metabolites in buckwheat plants, with no original human data on quercetin and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36082721|Iron|Coronary heart disease",
+      "pmid": "36082721",
+      "pmcid": "",
+      "published_date": "2022-08-01",
+      "title": "Relation between Serum Ferritin Level and the Risk of Acute Myocardial Infarction.",
+      "authors": [
+        "Medisetty MK",
+        "Runwal K",
+        "Phalgune DS"
+      ],
+      "journal": "The Journal of the Association of Physicians of India",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports only acute myocardial infarction as the endpoint; coronary heart disease was used only to define control status, with no separate coronary heart disease incidence result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36082721|Iron|Myocardial infarction",
+      "pmid": "36082721",
+      "pmcid": "",
+      "published_date": "2022-08-01",
+      "title": "Relation between Serum Ferritin Level and the Risk of Acute Myocardial Infarction.",
+      "authors": [
+        "Medisetty MK",
+        "Runwal K",
+        "Phalgune DS"
+      ],
+      "journal": "The Journal of the Association of Physicians of India",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study relating serum ferritin (iron status biomarker) to newly diagnosed acute myocardial infarction, with a reported comparison and p-value.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001,
+        "ci_confidence_level": null,
+        "total_n": 124,
+        "cases": 64,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "May 2016 to October 2017",
+        "continent": "Asia",
+        "country": "India",
+        "location": "India",
+        "ethnicity": "NA",
+        "population": "Patients aged ≥30 years diagnosed with acute myocardial infarction and hospital-based controls without AMI or CHD",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The present case-control study was conducted from May 2016 to October 2017 on 64 patients aged ≥30 years of either sex who were diagnosed with AMI (group I) and 60 controls (group II).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Methods; total_n derived from reported group counts 64 + 60 = 124"
+          },
+          "cases": {
+            "excerpt": "The present case-control study was conducted from May 2016 to October 2017 on 64 patients aged ≥30 years of either sex who were diagnosed with AMI (group I) and 60 controls (group II).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "In group I, 82.9% patients had serum ferritin ≥150 µg/L as compared to group II (15.0%) with p-value = 0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "The present case-control study was conducted from May 2016 to October 2017",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "conducted from May 2016 to October 2017",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "The data in India regarding association between AMI and levels of serum ferritin are lacking.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Background"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "The data in India regarding association between AMI and levels of serum ferritin are lacking.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Background"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Quantitative measurement of serum ferritin was done in all subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36082721/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "36083880|Dairy|Cardiovascular disease",
+      "pmid": "36083880",
+      "pmcid": "PMC9462570",
+      "published_date": "2022",
+      "title": "Association between dairy consumption and cardiovascular disease events, bone fracture and all-cause mortality.",
+      "authors": [
+        "Guo J",
+        "Givens DI",
+        "Heitmann BL"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of dairy consumption with a reported hazard ratio for incident cardiovascular disease (low-fat milk dairy subtype).",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.84,
+        "effect_type": "HR",
+        "ci_lower": 0.68,
+        "ci_upper": 1.03,
+        "p_value": 0.03,
+        "ci_confidence_level": 95,
+        "total_n": 1746,
+        "cases": 904,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "mean follow-up of 30 years",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Danish healthy men and women aged 30-60 years",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We investigated the association of total dairy, total fermented dairy, and different dairy subtypes (including total/high-fat/low-fat milk, yogurt, cheese, butter, and cream) and the risk of cardiovascular disease (CVD), coronary heart disease (CHD), bone fracture and all-cause mortality among 1746 Danish healthy men and women (30-60 years, 52%female).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 30 years, incident cases of CVD (n = 904), CHD (n = 332), fracture (n = 447) and all-cause mortality (n = 680) were reported.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "High intake of total fermented dairy was associated with lower fracture risk (HR 0.67, 95% CI: 0.51-0.90, P = 0.02) than observed in the lowest tertile of the fermented dairy group. Furthermore, high intake of low-fat milk was associated with lower risks of CVD (HR 0.84, 95% CI: 0.68-1.03, P = 0.03), CHD (HR 0.82, 95% CI: 0.59-1.16, P = 0.04), and all-cause mortality (HR 0.77, 95% CI: 0.61-0.97, P = 0.004) compared with the lowest tertile of low-fat milk group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Furthermore, high intake of low-fat milk was associated with lower risks of CVD (HR 0.84, 95% CI: 0.68-1.03, P = 0.03), CHD (HR 0.82, 95% CI: 0.59-1.16, P = 0.04), and all-cause mortality (HR 0.77, 95% CI: 0.61-0.97, P = 0.004) compared with the lowest tertile of low-fat milk group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "HR 0.84, 95% CI: 0.68-1.03, P = 0.03",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "compared with the lowest tertile of low-fat milk group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "The findings from this prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Conclusion"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 30 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "1746 Danish healthy men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Danish healthy men and women (30-60 years, 52%female)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "We investigated the association of total dairy, total fermented dairy, and different dairy subtypes (including total/high-fat/low-fat milk, yogurt, cheese, butter, and cream)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.03",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "36083880|Dairy|Coronary heart disease",
+      "pmid": "36083880",
+      "pmcid": "PMC9462570",
+      "published_date": "2022",
+      "title": "Association between dairy consumption and cardiovascular disease events, bone fracture and all-cause mortality.",
+      "authors": [
+        "Guo J",
+        "Givens DI",
+        "Heitmann BL"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of dairy consumption with a reported hazard ratio for incident coronary heart disease (low-fat milk dairy subtype).",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.82,
+        "effect_type": "HR",
+        "ci_lower": 0.59,
+        "ci_upper": 1.16,
+        "p_value": 0.04,
+        "ci_confidence_level": 95,
+        "total_n": 1746,
+        "cases": 332,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "mean follow-up of 30 years",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Danish healthy men and women aged 30-60 years",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We investigated the association of total dairy, total fermented dairy, and different dairy subtypes (including total/high-fat/low-fat milk, yogurt, cheese, butter, and cream) and the risk of cardiovascular disease (CVD), coronary heart disease (CHD), bone fracture and all-cause mortality among 1746 Danish healthy men and women (30-60 years, 52%female).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 30 years, incident cases of CVD (n = 904), CHD (n = 332), fracture (n = 447) and all-cause mortality (n = 680) were reported.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "High intake of total fermented dairy was associated with lower fracture risk (HR 0.67, 95% CI: 0.51-0.90, P = 0.02) than observed in the lowest tertile of the fermented dairy group. Furthermore, high intake of low-fat milk was associated with lower risks of CVD (HR 0.84, 95% CI: 0.68-1.03, P = 0.03), CHD (HR 0.82, 95% CI: 0.59-1.16, P = 0.04), and all-cause mortality (HR 0.77, 95% CI: 0.61-0.97, P = 0.004) compared with the lowest tertile of low-fat milk group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Furthermore, high intake of low-fat milk was associated with lower risks of CVD (HR 0.84, 95% CI: 0.68-1.03, P = 0.03), CHD (HR 0.82, 95% CI: 0.59-1.16, P = 0.04), and all-cause mortality (HR 0.77, 95% CI: 0.61-0.97, P = 0.004) compared with the lowest tertile of low-fat milk group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "HR 0.82, 95% CI: 0.59-1.16, P = 0.04",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "compared with the lowest tertile of low-fat milk group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "The findings from this prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Conclusion"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 30 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "1746 Danish healthy men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Danish healthy men and women (30-60 years, 52%female)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "the association of total dairy, total fermented dairy, and different dairy subtypes (including total/high-fat/low-fat milk, yogurt, cheese, butter, and cream)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.04",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "36083880|Fermented foods|Cardiovascular disease",
+      "pmid": "36083880",
+      "pmcid": "PMC9462570",
+      "published_date": "2022",
+      "title": "Association between dairy consumption and cardiovascular disease events, bone fracture and all-cause mortality.",
+      "authors": [
+        "Guo J",
+        "Givens DI",
+        "Heitmann BL"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+      "exposure": "Fermented foods",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "For total fermented dairy the abstract reports only a fracture risk estimate, so no cardiovascular disease incidence result for fermented foods can be separated.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36083880|Fermented foods|Coronary heart disease",
+      "pmid": "36083880",
+      "pmcid": "PMC9462570",
+      "published_date": "2022",
+      "title": "Association between dairy consumption and cardiovascular disease events, bone fracture and all-cause mortality.",
+      "authors": [
+        "Guo J",
+        "Givens DI",
+        "Heitmann BL"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+      "exposure": "Fermented foods",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "No coronary heart disease estimate is reported for fermented dairy intake; only fracture risk is quantified for this exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36083880|Yogurt|Cardiovascular disease",
+      "pmid": "36083880",
+      "pmcid": "PMC9462570",
+      "published_date": "2022",
+      "title": "Association between dairy consumption and cardiovascular disease events, bone fracture and all-cause mortality.",
+      "authors": [
+        "Guo J",
+        "Givens DI",
+        "Heitmann BL"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36083880/",
+      "exposure": "Yogurt",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Yogurt is listed among dairy subtypes but no yogurt-specific cardiovascular disease incidence estimate is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

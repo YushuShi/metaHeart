@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T20:22:35.373278-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "41413773|Alcohol|Cardiovascular disease",
+    "41413850|Folic acid|Coronary heart disease",
+    "41413850|Vitamin B12|Coronary heart disease",
+    "41416395|Alcohol|Cardiovascular disease",
+    "41416395|Alcohol|Myocardial infarction",
+    "41416395|Alcohol|Stroke",
+    "41416395|Mediterranean diet|Cardiovascular disease",
+    "41416395|Mediterranean diet|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 41413850|Folic acid|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "41413773|Alcohol|Cardiovascular disease",
+      "pmid": "41413773",
+      "pmcid": "PMC12828964",
+      "published_date": "2025-12-18",
+      "title": "Ethnicity, subjective wellbeing, and cardiovascular disease: insights from path and machine learning analyses using data from the UK biobank.",
+      "authors": [
+        "Patel M",
+        "Buchya MA",
+        "Uthman O"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41413773/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The cross-sectional analysis reports CVD odds rather than incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "41413850|Folic acid|Coronary heart disease",
+      "pmid": "41413850",
+      "pmcid": "PMC12752140",
+      "published_date": "2025-12-18",
+      "title": "Relationship and predictive value of controlling nutritional status score and serum vitamin level with coronary heart disease in young and middle-aged adults.",
+      "authors": [
+        "Deng J",
+        "Liu X",
+        "Liu H",
+        "Lu W"
+      ],
+      "journal": "BMC nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+      "exposure": "Folic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports the association between serum folic acid and coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 255,
+        "cases": 135,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective case-control study",
+        "timing": "April 2023 to October 2024",
+        "continent": null,
+        "country": null,
+        "location": "Tangshan Workers’ Hospital",
+        "ethnicity": "NA",
+        "population": "young and middle-aged adults assessed for coronary heart disease",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 135 young and middle-aged patients with CHD diagnosed by coronary angiography in Tangshan Workers’ Hospital from April 2023 to October 2024 were selected as the case group (n = 135), and 120 patients with negative coronary angiography or CTA results in our hospital during the same period were selected as the control group (n = 120).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods; total_n derived from reported group counts 135 + 120 = 255"
+          },
+          "cases": {
+            "excerpt": "A total of 135 young and middle-aged patients with CHD diagnosed by coronary angiography in Tangshan Workers’ Hospital from April 2023 to October 2024 were selected as the case group (n = 135), and 120 patients with negative coronary angiography or CTA results in our hospital during the same period were selected as the control group (n = 120).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "serum 25-OHD ≤ 17.20 ng/ml, folic acid ≤ 10.90 ng/ml, serum vitamin B12 ≤ 485.50 pg/ml, the risk of CHD was higher",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "This study was a retrospective case–control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "from April 2023 to October 2024",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Tangshan Workers’ Hospital",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "the serum vitamin level of the subjects was detected by chemiluminescence method",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "41413850|Vitamin B12|Coronary heart disease",
+      "pmid": "41413850",
+      "pmcid": "PMC12752140",
+      "published_date": "2025-12-18",
+      "title": "Relationship and predictive value of controlling nutritional status score and serum vitamin level with coronary heart disease in young and middle-aged adults.",
+      "authors": [
+        "Deng J",
+        "Liu X",
+        "Liu H",
+        "Lu W"
+      ],
+      "journal": "BMC nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+      "exposure": "Vitamin B12",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports the association between serum vitamin B12 and coronary heart disease.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 255,
+        "cases": 135,
+        "comparison_type": "Higher versus lower",
+        "design": "retrospective case-control study",
+        "timing": "April 2023 to October 2024",
+        "continent": null,
+        "country": null,
+        "location": "Tangshan Workers’ Hospital",
+        "ethnicity": "NA",
+        "population": "young and middle-aged adults assessed for coronary heart disease",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 135 young and middle-aged patients with CHD diagnosed by coronary angiography in Tangshan Workers’ Hospital from April 2023 to October 2024 were selected as the case group (n = 135), and 120 patients with negative coronary angiography or CTA results in our hospital during the same period were selected as the control group (n = 120).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods; total_n derived from reported group counts 135 + 120 = 255"
+          },
+          "cases": {
+            "excerpt": "A total of 135 young and middle-aged patients with CHD diagnosed by coronary angiography in Tangshan Workers’ Hospital from April 2023 to October 2024 were selected as the case group (n = 135), and 120 patients with negative coronary angiography or CTA results in our hospital during the same period were selected as the control group (n = 120).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "serum 25-OHD ≤ 17.20 ng/ml, folic acid ≤ 10.90 ng/ml, serum vitamin B12 ≤ 485.50 pg/ml, the risk of CHD was higher",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "This study was a retrospective case–control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "from April 2023 to October 2024",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Tangshan Workers’ Hospital",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "the serum vitamin level of the subjects was detected by chemiluminescence method",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41413850/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "41416395|Alcohol|Cardiovascular disease",
+      "pmid": "41416395",
+      "pmcid": "PMC12915844",
+      "published_date": "2026-02-01",
+      "title": "Managing cardiovascular risk factors in patients with Sjögren's disease: a comprehensive approach.",
+      "authors": [
+        "Giuggioli D",
+        "Mattioli AV",
+        "Pinti M"
+      ],
+      "journal": "Future cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41416395/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing literature rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "41416395|Alcohol|Myocardial infarction",
+      "pmid": "41416395",
+      "pmcid": "PMC12915844",
+      "published_date": "2026-02-01",
+      "title": "Managing cardiovascular risk factors in patients with Sjögren's disease: a comprehensive approach.",
+      "authors": [
+        "Giuggioli D",
+        "Mattioli AV",
+        "Pinti M"
+      ],
+      "journal": "Future cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41416395/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing literature rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "41416395|Alcohol|Stroke",
+      "pmid": "41416395",
+      "pmcid": "PMC12915844",
+      "published_date": "2026-02-01",
+      "title": "Managing cardiovascular risk factors in patients with Sjögren's disease: a comprehensive approach.",
+      "authors": [
+        "Giuggioli D",
+        "Mattioli AV",
+        "Pinti M"
+      ],
+      "journal": "Future cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41416395/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing literature rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "41416395|Mediterranean diet|Cardiovascular disease",
+      "pmid": "41416395",
+      "pmcid": "PMC12915844",
+      "published_date": "2026-02-01",
+      "title": "Managing cardiovascular risk factors in patients with Sjögren's disease: a comprehensive approach.",
+      "authors": [
+        "Giuggioli D",
+        "Mattioli AV",
+        "Pinti M"
+      ],
+      "journal": "Future cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41416395/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing literature rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "41416395|Mediterranean diet|Myocardial infarction",
+      "pmid": "41416395",
+      "pmcid": "PMC12915844",
+      "published_date": "2026-02-01",
+      "title": "Managing cardiovascular risk factors in patients with Sjögren's disease: a comprehensive approach.",
+      "authors": [
+        "Giuggioli D",
+        "Mattioli AV",
+        "Pinti M"
+      ],
+      "journal": "Future cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41416395/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing literature rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

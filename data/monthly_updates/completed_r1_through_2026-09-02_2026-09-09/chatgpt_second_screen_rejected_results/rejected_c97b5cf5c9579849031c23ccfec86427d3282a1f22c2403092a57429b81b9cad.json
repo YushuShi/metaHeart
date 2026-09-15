@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:39:43.416456-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "14980987|Total dietary fiber intake|Coronary heart disease",
+    "14982276|Iron|Venous thromboembolism",
+    "14982544|Alcohol|Myocardial infarction",
+    "14992791|Alcohol|Cardiovascular disease",
+    "14992791|Antioxidants|Cardiovascular disease",
+    "14992791|Lycopene|Cardiovascular disease",
+    "14992791|Tomato|Cardiovascular disease",
+    "14992881|Magnesium|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 14980987|Total dietary fiber intake|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "14980987|Total dietary fiber intake|Coronary heart disease",
+      "pmid": "14980987",
+      "pmcid": "",
+      "published_date": "2004-02-23",
+      "title": "Dietary fiber and risk of coronary heart disease: a pooled analysis of cohort studies.",
+      "authors": [
+        "Pereira MA",
+        "O'Reilly E",
+        "Augustsson K",
+        "Fraser GE",
+        "Goldbourt U",
+        "Heitmann BL",
+        "Hallmans G",
+        "Knekt P",
+        "Liu S",
+        "Pietinen P",
+        "Spiegelman D",
+        "Stevens J",
+        "Virtamo J",
+        "Willett WC",
+        "Ascherio A"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original prospective cohort data report total dietary fiber intake and incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.86,
+        "effect_type": "RR",
+        "ci_lower": 0.78,
+        "ci_upper": 0.96,
+        "p_value": 0.004408958790587118,
+        "ci_confidence_level": 95,
+        "total_n": 336244,
+        "cases": 5249,
+        "comparison_type": "per 10-g/day increment in total dietary fiber",
+        "design": "Pooled analysis of prospective cohort studies",
+        "timing": "6 to 10 years of follow-up",
+        "continent": "North America and Europe",
+        "country": "United States and unspecified European countries",
+        "location": "United States and Europe",
+        "ethnicity": "NA",
+        "population": "Men and women from 10 prospective cohort studies",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Over 6 to 10 years of follow-up, 5249 incident total coronary cases and 2011 coronary deaths occurred among 91058 men and 245186 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results; total_n derived from reported group counts 91058 + 245186 = 336244"
+          },
+          "cases": {
+            "excerpt": "Over 6 to 10 years of follow-up, 5249 incident total coronary cases and 2011 coronary deaths occurred among 91058 men and 245186 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for demographics, body mass index, and lifestyle factors, each 10-g/d increment of energy-adjusted and measurement error-corrected total dietary fiber was associated with a 14% (relative risk [RR], 0.86; 95% confidence interval [CI], 0.78-0.96) decrease in risk of all coronary events and a 27% (RR, 0.73; 95% CI, 0.61-0.87) decrease in risk of coronary death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for demographics, body mass index, and lifestyle factors, each 10-g/d increment of energy-adjusted and measurement error-corrected total dietary fiber was associated with a 14% (relative risk [RR], 0.86; 95% confidence interval [CI], 0.78-0.96) decrease in risk of all coronary events and a 27% (RR, 0.73; 95% CI, 0.61-0.87) decrease in risk of coronary death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "each 10-g/d increment of energy-adjusted and measurement error-corrected total dietary fiber",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We analyzed the original data from 10 prospective cohort studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Over 6 to 10 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          },
+          "continent": {
+            "excerpt": "from the United States and Europe",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "from the United States and Europe",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "among 91058 men and 245186 women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "energy-adjusted and measurement error-corrected total dietary fiber",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14980987/",
+            "location": "Abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.05297019904857368,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14982276|Iron|Venous thromboembolism",
+      "pmid": "14982276",
+      "pmcid": "",
+      "published_date": "2004-02-01",
+      "title": "Central retinal vein occlusion in sickle cell disease.",
+      "authors": [
+        "Hasan S",
+        "Elbedawi M",
+        "Castro O",
+        "Gladwin M",
+        "Palestine A"
+      ],
+      "journal": "Southern medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14982276/",
+      "exposure": "Iron",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a single-patient case report without a comparative incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14982544|Alcohol|Myocardial infarction",
+      "pmid": "14982544",
+      "pmcid": "",
+      "published_date": "2004-03-01",
+      "title": "Drinking pattern and risk of non-fatal myocardial infarction: a population-based case-control study.",
+      "authors": [
+        "Trevisan M",
+        "Dorn J",
+        "Falkner K",
+        "Russell M",
+        "Ram M",
+        "Muti P",
+        "Freudenheim JL",
+        "Nochajaski T",
+        "Hovey K"
+      ],
+      "journal": "Addiction (Abingdon, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This population-based case-control study reports alcohol consumption before incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.5,
+        "effect_type": "OR",
+        "ci_lower": 0.24,
+        "ci_upper": 1.02,
+        "p_value": 0.060402614109365586,
+        "ci_confidence_level": 95,
+        "total_n": 1332,
+        "cases": 427,
+        "comparison_type": "Higher versus lower",
+        "design": "Population-based case-control study",
+        "timing": "Alcohol consumption during the 12-24 months before interview or myocardial infarction",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Two Western New York counties",
+        "ethnicity": "white",
+        "population": "White men aged 35-69 years from two Western New York counties",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Participants were 427 white males with incident MI and 905 healthy white male controls (age 35-69 years) selected randomly from two Western New York counties.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods; total_n derived from reported group counts 427 + 905 = 1332"
+          },
+          "cases": {
+            "excerpt": "A population-based case-control study. Participants were 427 white males with incident MI and 905 healthy white male controls (age 35-69 years) selected randomly from two Western New York counties.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared to life-time abstainers, adjusted odds ratios (ORs) and 95% confidence interval (CI) for non-current and current drinkers were 0.66 (0.31-1.39) and 0.50 (0.24-1.02), respectively. Daily drinkers exhibited a significantly lower OR (0.41) compared to life-time abstainers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared to life-time abstainers, adjusted odds ratios (ORs) and 95% confidence interval (CI) for non-current and current drinkers were 0.66 (0.31-1.39) and 0.50 (0.24-1.02), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared to life-time abstainers, adjusted odds ratios (ORs) and 95% confidence interval (CI) for non-current and current drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "A population-based case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "patterns of alcohol consumption during the 12-24 months prior to interview (controls) or MI (cases)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "selected randomly from two Western New York counties",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "427 white males with incident MI and 905 healthy white male controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "location": {
+            "excerpt": "selected randomly from two Western New York counties",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "427 white males with incident MI and 905 healthy white male controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "During computer-assisted interviews detailed information was collected regarding patterns of alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14982544/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3691187680869237,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14992791|Alcohol|Cardiovascular disease",
+      "pmid": "14992791",
+      "pmcid": "PMC6361147",
+      "published_date": "2004-03-01",
+      "title": "The role of carotenoids in the prevention of human pathologies.",
+      "authors": [
+        "Tapiero H",
+        "Townsend DM",
+        "Tew KD"
+      ],
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14992791/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review does not report an original alcohol analysis of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14992791|Antioxidants|Cardiovascular disease",
+      "pmid": "14992791",
+      "pmcid": "PMC6361147",
+      "published_date": "2004-03-01",
+      "title": "The role of carotenoids in the prevention of human pathologies.",
+      "authors": [
+        "Tapiero H",
+        "Townsend DM",
+        "Tew KD"
+      ],
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14992791/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review does not report an original antioxidant analysis of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14992791|Lycopene|Cardiovascular disease",
+      "pmid": "14992791",
+      "pmcid": "PMC6361147",
+      "published_date": "2004-03-01",
+      "title": "The role of carotenoids in the prevention of human pathologies.",
+      "authors": [
+        "Tapiero H",
+        "Townsend DM",
+        "Tew KD"
+      ],
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14992791/",
+      "exposure": "Lycopene",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review does not report an original lycopene analysis of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14992791|Tomato|Cardiovascular disease",
+      "pmid": "14992791",
+      "pmcid": "PMC6361147",
+      "published_date": "2004-03-01",
+      "title": "The role of carotenoids in the prevention of human pathologies.",
+      "authors": [
+        "Tapiero H",
+        "Townsend DM",
+        "Tew KD"
+      ],
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14992791/",
+      "exposure": "Tomato",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review does not report an original tomato analysis of cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14992881|Magnesium|Atrial fibrillation",
+      "pmid": "14992881",
+      "pmcid": "",
+      "published_date": "2004-03-01",
+      "title": "The efficacy of supplemental magnesium in reducing atrial fibrillation after coronary artery bypass grafting.",
+      "authors": [
+        "Hazelrigg SR",
+        "Boley TM",
+        "Cetindag IB",
+        "Moulton KP",
+        "Trammell GL",
+        "Polancic JE",
+        "Shawgo TS",
+        "Quin JA",
+        "Verhulst S"
+      ],
+      "journal": "The Annals of thoracic surgery",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+      "exposure": "Magnesium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports intravenous magnesium supplementation and incident atrial fibrillation after coronary bypass surgery.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.08,
+        "ci_confidence_level": null,
+        "total_n": 202,
+        "cases": 73,
+        "comparison_type": "Higher versus lower",
+        "design": "Randomized controlled trial",
+        "timing": "Perioperative administration through 48 hours after surgery",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Coronary bypass patients",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Two hundred-two coronary bypass patients were randomized to magnesium (n = 105) or placebo (n = 97). The experimental group received 80-mg magnesium sulfate per kilogram ideal weight in 100 mL dextrose 5% water 30 minutes preoperatively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, methods; total_n derived from reported group counts 105 + 97 = 202"
+          },
+          "cases": {
+            "excerpt": "The incidence of atrial fibrillation was experimental 32 of 105 (30.5%) versus control 41 of 97 (42.3%) p = 0.08.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, results; cases derived from reported group counts 32 + 41 = 73"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "The incidence of atrial fibrillation was experimental 32 of 105 (30.5%) versus control 41 of 97 (42.3%) p = 0.08.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "randomized to magnesium (n = 105) or placebo (n = 97)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "Two hundred-two coronary bypass patients were randomized to magnesium (n = 105) or placebo (n = 97).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "The experimental group received 80-mg magnesium sulfate per kilogram ideal weight in 100 mL dextrose 5% water 30 minutes preoperatively. Postoperatively, patients received 8-mg magnesium sulfate per kilogram ideal weight intravenous per hour more than 48 hours.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The experimental group received 80-mg magnesium sulfate per kilogram ideal weight in 100 mL dextrose 5% water 30 minutes preoperatively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14992881/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.08",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

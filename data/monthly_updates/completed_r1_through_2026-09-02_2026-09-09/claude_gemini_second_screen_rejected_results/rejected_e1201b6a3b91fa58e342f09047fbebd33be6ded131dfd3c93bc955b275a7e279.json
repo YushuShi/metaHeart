@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:01:12.462611-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "665576|Alcohol|Coronary heart disease",
+    "665576|Alcohol|Myocardial infarction",
+    "665576|Plant protein intake|Coronary heart disease",
+    "665576|Plant protein intake|Myocardial infarction",
+    "6658951|Alcohol|Ischemic stroke",
+    "6658951|Alcohol|Stroke",
+    "6662036|Magnesium|Heart failure",
+    "6669090|Alcohol|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 6658951|Alcohol|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "665576|Alcohol|Coronary heart disease",
+      "pmid": "665576",
+      "pmcid": "",
+      "published_date": "1978-07-01",
+      "title": "Dietary intake and the risk of coronary heart disease in Japanese men living in Hawaii.",
+      "authors": [
+        "Yano K",
+        "Rhoads GG",
+        "Kagan A",
+        "Tillotson J"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Japanese men in Hawaii reporting dietary alcohol intake and subsequent coronary heart disease incidence, with alcohol remaining significantly inversely associated after adjustment.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7705,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective, 6-year follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Hawaii",
+        "ethnicity": "Japanese ancestry",
+        "population": "Men of Japanese ancestry aged 45 to 68 living in Hawaii",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The relationship of dietary intakes to subsequent development of coronary heart disease (CHD) during a 6-year follow-up period was investigated in 7705 men of Japanese ancestry, ages 45 to 68 and living in Hawaii.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "the negative association with CHD remained statistically significant only for alcohol and, to a lesser extent, total carbohydrate intakes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "The relationship of dietary intakes to subsequent development of coronary heart disease (CHD) during a 6-year follow-up period was investigated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "during a 6-year follow-up period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, first sentence"
+          },
+          "continent": {
+            "excerpt": "living in Hawaii",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "ethnicity": {
+            "excerpt": "7705 men of Japanese ancestry",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "location": {
+            "excerpt": "living in Hawaii",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "gender": {
+            "excerpt": "7705 men of Japanese ancestry, ages 45 to 68",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Data on the intakes of calories and nutrients were obtained by 24-hr diet recall interviews at the base-line examination",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "665576|Alcohol|Myocardial infarction",
+      "pmid": "665576",
+      "pmcid": "",
+      "published_date": "1978-07-01",
+      "title": "Dietary intake and the risk of coronary heart disease in Japanese men living in Hawaii.",
+      "authors": [
+        "Yano K",
+        "Rhoads GG",
+        "Kagan A",
+        "Tillotson J"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is only part of the combined coronary heart disease endpoint (myocardial infarction or CHD death) and no separate myocardial infarction result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "665576|Plant protein intake|Coronary heart disease",
+      "pmid": "665576",
+      "pmcid": "",
+      "published_date": "1978-07-01",
+      "title": "Dietary intake and the risk of coronary heart disease in Japanese men living in Hawaii.",
+      "authors": [
+        "Yano K",
+        "Rhoads GG",
+        "Kagan A",
+        "Tillotson J"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+      "exposure": "Plant protein intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same prospective cohort reports vegetable (plant) protein intake in relation to incident coronary heart disease, with a significantly lower intake in men who developed CHD.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7705,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective, 6-year follow-up",
+        "continent": "North America",
+        "country": "United States",
+        "location": "Hawaii",
+        "ethnicity": "Japanese ancestry",
+        "population": "Men of Japanese ancestry aged 45 to 68 living in Hawaii",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The relationship of dietary intakes to subsequent development of coronary heart disease (CHD) during a 6-year follow-up period was investigated in 7705 men of Japanese ancestry, ages 45 to 68 and living in Hawaii.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "The relationship of dietary intakes to subsequent development of coronary heart disease (CHD) during a 6-year follow-up period was investigated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, first sentence"
+          },
+          "timing": {
+            "excerpt": "during a 6-year follow-up period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, first sentence"
+          },
+          "continent": {
+            "excerpt": "living in Hawaii",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "ethnicity": {
+            "excerpt": "7705 men of Japanese ancestry",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "location": {
+            "excerpt": "living in Hawaii",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "gender": {
+            "excerpt": "7705 men of Japanese ancestry, ages 45 to 68",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Data on the intakes of calories and nutrients were obtained by 24-hr diet recall interviews at the base-line examination",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+            "location": "abstract, methods sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "665576|Plant protein intake|Myocardial infarction",
+      "pmid": "665576",
+      "pmcid": "",
+      "published_date": "1978-07-01",
+      "title": "Dietary intake and the risk of coronary heart disease in Japanese men living in Hawaii.",
+      "authors": [
+        "Yano K",
+        "Rhoads GG",
+        "Kagan A",
+        "Tillotson J"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/665576/",
+      "exposure": "Plant protein intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No separate myocardial infarction incidence result is given; myocardial infarction is combined with CHD death in the reported endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6658951|Alcohol|Ischemic stroke",
+      "pmid": "6658951",
+      "pmcid": "",
+      "published_date": "1983",
+      "title": "Ethanol intoxication: a risk factor for ischemic brain infarction.",
+      "authors": [
+        "Hillbom M",
+        "Kaste M"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Original human comparative study of ethanol intoxication and heavy drinking frequency in patients with verified acute ischemic brain infarction versus the general Finnish population.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 100,
+        "cases": 100,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Finland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Consecutive patients aged 15-55 with acute ischemic brain infarction verified by imaging",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women) aged from 15-55 with acute ischemic brain infarction verified by computed tomography and/or angiography and/or brain scanning were studied. In 40 cases the onset of symptoms was preceded within 24 hours by ethanol intoxication.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, first sentence; total_n derived from reported group counts 67 + 33 = 100"
+          },
+          "cases": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women) aged from 15-55 with acute ischemic brain infarction verified by computed tomography and/or angiography and/or brain scanning were studied. In 40 cases the onset of symptoms was preceded within 24 hours by ethanol intoxication.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, first sentence; cases derived from reported group counts 67 + 33 = 100"
+          },
+          "effect_size": {
+            "excerpt": "Ethanol intoxication preceding brain infarction was 4-7 times as common in men and 6-15 times as common in women as ethanol intoxication in the general Finnish population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "as ethanol intoxication in the general Finnish population of the same age and sex",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, methods/results"
+          },
+          "timing": {
+            "excerpt": "the onset of symptoms was preceded within 24 hours by ethanol intoxication",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "the general Finnish population of the same age and sex",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, results"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "One hundred consecutive patients (67 men, 33 women)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, first sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Nineteen of the patients were heavy drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "No",
+          "q4": "Unclear",
+          "q5": "No",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 10.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "6658951|Alcohol|Stroke",
+      "pmid": "6658951",
+      "pmcid": "",
+      "published_date": "1983",
+      "title": "Ethanol intoxication: a risk factor for ischemic brain infarction.",
+      "authors": [
+        "Hillbom M",
+        "Kaste M"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6658951/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic brain infarction is studied, so no result for overall stroke incidence is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6662036|Magnesium|Heart failure",
+      "pmid": "6662036",
+      "pmcid": "",
+      "published_date": "1983-09-01",
+      "title": "[Magnesium deficiency and congestive heart failure].",
+      "authors": [
+        "Zhu SC",
+        "Xiong LL"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6662036/",
+      "exposure": "Magnesium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Short non-comparative clinical report without abstract or original incidence results for magnesium and heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "6669090|Alcohol|Coronary heart disease",
+      "pmid": "6669090",
+      "pmcid": "",
+      "published_date": "1983-11-01",
+      "title": "Is coronary heart disease caused by an environmentally-induced chronic metabolic imbalance?",
+      "authors": [
+        "StGeorge DP"
+      ],
+      "journal": "Medical hypotheses",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/6669090/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Hypothesis paper discussing mechanisms of coronary heart disease rather than an original study with incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

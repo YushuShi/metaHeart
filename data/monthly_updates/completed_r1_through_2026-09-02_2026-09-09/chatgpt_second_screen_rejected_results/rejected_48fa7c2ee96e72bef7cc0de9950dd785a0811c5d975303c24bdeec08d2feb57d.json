@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T19:17:34.277894-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "39353268|Alcohol|Venous thromboembolism",
+    "39354059|Iron|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 39353268|Alcohol|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "39353268|Alcohol|Venous thromboembolism",
+      "pmid": "39353268",
+      "pmcid": "",
+      "published_date": "2024-11-01",
+      "title": "Mild and Severe Blood Alcohol Concentration Effects on Trauma and Traumatic Brain Injury Outcomes.",
+      "authors": [
+        "Huck NA",
+        "Grigorian A",
+        "Haththotuwegama K",
+        "Kuza CM",
+        "Swentek L",
+        "Chin T",
+        "Qazi A",
+        "Lekawa M",
+        "Nahmias J"
+      ],
+      "journal": "The Journal of surgical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+      "exposure": "Alcohol",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective human study reports VTE risk according to admission blood alcohol concentration.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.8,
+        "effect_type": "OR",
+        "ci_lower": 0.72,
+        "ci_upper": 0.89,
+        "p_value": 0.001,
+        "ci_confidence_level": 95.0,
+        "total_n": 203535,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "retrospective cohort study",
+        "timing": "BAC measured on admission",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "adults with trauma screened for BAC on admission",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "From 203,535 tested patients, 118,427 (58.2%) had no-BAC, 19,813 (9.7%) had mild-BAC, and 65,295 (32.1%) had severe-BAC.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The associated risk of VTE was lower for mild-BAC (odds ratios [OR] 0.69, 0.58-0.82, P < 0.001) and severe-BAC (OR 0.80, 0.72-0.89, P < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "The associated risk of VTE was lower for mild-BAC (odds ratios [OR] 0.69, 0.58-0.82, P < 0.001) and severe-BAC (OR 0.80, 0.72-0.89, P < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "severe-BAC (OR 0.80, 0.72-0.89, P < 0.001)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "We compared three groups: no-BAC, mild-BAC (0-70 mg/dL), and-severe BAC (>80 mg/dL)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "A retrospective review of the 2017 Trauma Quality Improvement Program was performed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "screened for BAC on admission",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "adults (≥18 y old) screened for BAC on admission",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39353268/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_level_assumed": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "39354059|Iron|Coronary heart disease",
+      "pmid": "39354059",
+      "pmcid": "PMC11445377",
+      "published_date": "2024-10-01",
+      "title": "An optimized instrument variable selection approach to improve causality estimation in association studies.",
+      "authors": [
+        "Sharma J",
+        "Jangale V",
+        "Swain AK",
+        "Yadav P"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39354059/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

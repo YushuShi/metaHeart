@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T15:52:54.476245-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "33631772|Vitamin B12|Ischemic stroke",
+    "33631772|Vitamin B12|Stroke",
+    "33632150|Magnesium|Cardiovascular disease",
+    "33633333|Alcohol|Atrial fibrillation",
+    "3364095|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 3364095|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "33631772|Vitamin B12|Ischemic stroke",
+      "pmid": "33631772",
+      "pmcid": "",
+      "published_date": "2021-07-01",
+      "title": "The role of dietary supplements that modulate one-carbon metabolism on stroke outcome.",
+      "authors": [
+        "Yahn GB",
+        "Leoncio J",
+        "Jadavji NM"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33631772/",
+      "exposure": "Vitamin B12",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of supplementation and stroke outcomes rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33631772|Vitamin B12|Stroke",
+      "pmid": "33631772",
+      "pmcid": "",
+      "published_date": "2021-07-01",
+      "title": "The role of dietary supplements that modulate one-carbon metabolism on stroke outcome.",
+      "authors": [
+        "Yahn GB",
+        "Leoncio J",
+        "Jadavji NM"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33631772/",
+      "exposure": "Vitamin B12",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a review of supplementation and stroke outcomes rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33632150|Magnesium|Cardiovascular disease",
+      "pmid": "33632150",
+      "pmcid": "PMC7905862",
+      "published_date": "2021-02-25",
+      "title": "Low plasma magnesium concentration and future abdominal aortic calcifications in moderate chronic kidney disease.",
+      "authors": [
+        "Ter Braake AD",
+        "Govers LP",
+        "Peeters MJ",
+        "van Zuilen AD",
+        "Wetzels JFM",
+        "Blankenstijn PJ",
+        "Hoenderop JGJ",
+        "de Baaij JHF",
+        "van den Brand JAJG",
+        "MASTERPLAN study group"
+      ],
+      "journal": "BMC nephrology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33632150/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports abdominal aortic calcification rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33633333|Alcohol|Atrial fibrillation",
+      "pmid": "33633333",
+      "pmcid": "PMC7907194",
+      "published_date": "2021-02-25",
+      "title": "Lifestyle is associated with atrial fibrillation development in patients with type 2 diabetes mellitus.",
+      "authors": [
+        "Park CS",
+        "Han KD",
+        "Choi EK",
+        "Kim DH",
+        "Lee HJ",
+        "Lee SR",
+        "Oh S"
+      ],
+      "journal": "Scientific reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+      "exposure": "Alcohol",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports alcohol consumption and incident atrial fibrillation among patients with type 2 diabetes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.24,
+        "effect_type": "HR",
+        "ci_lower": 1.21,
+        "ci_upper": 1.28,
+        "p_value": 8.116899295382579e-51,
+        "ci_confidence_level": 95,
+        "total_n": 2551036,
+        "cases": 73988,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort study",
+        "timing": "median follow-up 7.1 years",
+        "continent": "Asia",
+        "country": "Korea",
+        "location": "Korea",
+        "ethnicity": "NA",
+        "population": "Patients with type 2 diabetes mellitus and no previous history of atrial fibrillation",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 2,551,036 included subjects, AF was newly diagnosed in 73,988 patients (median follow-up 7.1 years).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Results, first sentence"
+          },
+          "cases": {
+            "excerpt": "Among 2,551,036 included subjects, AF was newly diagnosed in 73,988 patients (median follow-up 7.1 years).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Results, first sentence"
+          },
+          "effect_size": {
+            "excerpt": "Patients with moderate (15-29 g/day) (HR 1.12, 95% CI 1.09-1.15) and heavy (≥ 30 g/day) (HR 1.24, 95% CI 1.21-1.28) alcohol consumption exhibited an increased risk of AF, while subjects with mild alcohol consumption (< 15 g/day) (HR 1.01, 95% CI 0.99-1.03) had an AF risk similar to that of non-drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Results, alcohol-consumption sentence"
+          },
+          "confidence_interval": {
+            "excerpt": "Patients with moderate (15-29 g/day) (HR 1.12, 95% CI 1.09-1.15) and heavy (≥ 30 g/day) (HR 1.24, 95% CI 1.21-1.28) alcohol consumption exhibited an increased risk of AF, while subjects with mild alcohol consumption (< 15 g/day) (HR 1.01, 95% CI 0.99-1.03) had an AF risk similar to that of non-drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Results, alcohol-consumption sentence"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Patients with moderate (15-29 g/day) (HR 1.12, 95% CI 1.09-1.15) and heavy (≥ 30 g/day) (HR 1.24, 95% CI 1.21-1.28) alcohol consumption exhibited an increased risk of AF, while subjects with mild alcohol consumption (< 15 g/day) (HR 1.01, 95% CI 0.99-1.03) had an AF risk similar to that of non-drinkers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Results, alcohol-consumption sentence"
+          },
+          "design": {
+            "excerpt": "Using the Korean Nationwide database, we identified subjects diagnosed with type 2 DM and without previous history of AF between 2009 and 2012.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Methods, second sentence"
+          },
+          "timing": {
+            "excerpt": "median follow-up 7.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Results, first sentence"
+          },
+          "continent": {
+            "excerpt": "Using the Korean Nationwide database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Methods, second sentence"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Using the Korean Nationwide database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Methods, second sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Self-reported lifestyle behaviors were analyzed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33633333/",
+            "location": "Methods, third sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.014347130550991715,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "3364095|Alcohol|Stroke",
+      "pmid": "3364095",
+      "pmcid": "",
+      "published_date": "1988",
+      "title": "[Experience of prognosis and the risk factors of stroke in Novosibirsk].",
+      "authors": [
+        "Ierusalimskiĭ AP",
+        "Feĭgin VL",
+        "Al'perin LB",
+        "Korostyshevskiĭ MA",
+        "Verevkin EG"
+      ],
+      "journal": "Zhurnal nevropatologii i psikhiatrii imeni S.S. Korsakova (Moscow, Russia : 1952)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3364095/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study evaluates systematic alcohol abuse as a risk factor for developing stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1251,
+        "cases": 937,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control study",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "Novosibirsk",
+        "ethnicity": "NA",
+        "population": "Cerebral stroke registry cases and healthy control subjects in Novosibirsk",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "On the basis of the data from the registry of cerebral stroke (CS) cases in Novosibirsk (covering 937 patients and 314 healthy control subjects) the authors have made a mathematical analysis of 19 factors of the risk of disease development.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3364095/",
+            "location": "First sentence; total_n derived from reported group counts 937 + 314 = 1251"
+          },
+          "cases": {
+            "excerpt": "On the basis of the data from the registry of cerebral stroke (CS) cases in Novosibirsk (covering 937 patients and 314 healthy control subjects) the authors have made a mathematical analysis of 19 factors of the risk of disease development.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3364095/",
+            "location": "First sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "the registry of cerebral stroke (CS) cases in Novosibirsk (covering 937 patients and 314 healthy control subjects)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3364095/",
+            "location": "First sentence"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "the registry of cerebral stroke (CS) cases in Novosibirsk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3364095/",
+            "location": "First sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "systematic alcohol abuse",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3364095/",
+            "location": "Second sentence, risk-factor list"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 0.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

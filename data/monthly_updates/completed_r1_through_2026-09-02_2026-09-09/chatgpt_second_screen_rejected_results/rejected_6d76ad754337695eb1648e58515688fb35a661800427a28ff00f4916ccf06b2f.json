@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:10:13.438327-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "10600089|Vitamin E|Myocardial infarction",
+    "10600955|Alcohol|Cardiovascular disease",
+    "10600955|Alcohol|Stroke",
+    "10601381|Beta-carotene|Cardiovascular disease",
+    "10601381|Beta-carotene|Myocardial infarction",
+    "10601381|Beta-carotene|Stroke",
+    "10601381|Vitamin E|Cardiovascular disease",
+    "10601381|Vitamin E|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 10601381|Beta-carotene|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "10600089|Vitamin E|Myocardial infarction",
+      "pmid": "10600089",
+      "pmcid": "",
+      "published_date": "1999-12-01",
+      "title": "Vitamins for the management of cardiovascular disease: a simple solution to a complex problem?",
+      "authors": [
+        "Lenhart SE",
+        "Nappi JM"
+      ],
+      "journal": "Pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10600089/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of vitamins in cardiovascular disease management.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10600955|Alcohol|Cardiovascular disease",
+      "pmid": "10600955",
+      "pmcid": "PMC28303",
+      "published_date": "1999",
+      "title": "Shaken, not stirred: bioanalytical study of the antioxidant activities of martinis.",
+      "authors": [
+        "Trevithick CC",
+        "Chartrand MM",
+        "Wahlman J",
+        "Rahman F",
+        "Hirst M",
+        "Trevithick JR"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10600955/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DIAGNOSTIC-MECHANISTIC",
+      "reason": "This laboratory study measures martini antioxidant activity rather than incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10600955|Alcohol|Stroke",
+      "pmid": "10600955",
+      "pmcid": "PMC28303",
+      "published_date": "1999",
+      "title": "Shaken, not stirred: bioanalytical study of the antioxidant activities of martinis.",
+      "authors": [
+        "Trevithick CC",
+        "Chartrand MM",
+        "Wahlman J",
+        "Rahman F",
+        "Hirst M",
+        "Trevithick JR"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10600955/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DIAGNOSTIC-MECHANISTIC",
+      "reason": "This laboratory study measures martini antioxidant activity rather than incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10601381|Beta-carotene|Cardiovascular disease",
+      "pmid": "10601381",
+      "pmcid": "",
+      "published_date": "1999-12-15",
+      "title": "Beta-carotene supplementation and incidence of cancer and cardiovascular disease: the Women's Health Study.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Journal of the National Cancer Institute",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+      "exposure": "Beta-carotene",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident cardiovascular disease during beta-carotene supplementation versus placebo.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 39876,
+        "cases": 218,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized, double-blind, placebo-controlled trial",
+        "timing": "median 4.1 years of observation, including median 2.1 years of treatment and 2.0 additional years of follow-up",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "apparently healthy women aged 45 years or older",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "cases": {
+            "excerpt": "For cardiovascular disease, there were no statistically significant differences for myocardial infarction (42 in the beta-carotene group versus 50 in the placebo group), stroke (61 versus 43), deaths from cardiovascular causes (14 versus 12), or the combined end point of these three events (116 versus 102; among women with more than one event, only the first was counted).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, cardiovascular disease results; cases derived from reported group counts 116 + 102 = 218"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937), there were no statistically significant differences in incidence of cancer, cardiovascular disease, or total mortality after a median of 4.1 years (2.1 years' treatment plus another 2.0 years' follow-up).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups and follow-up"
+          },
+          "design": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "The beta-carotene component was terminated early after a median treatment duration of 2.1 years (range = 0.00-2. 72 years).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, fourth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Unclear"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "10601381|Beta-carotene|Myocardial infarction",
+      "pmid": "10601381",
+      "pmcid": "",
+      "published_date": "1999-12-15",
+      "title": "Beta-carotene supplementation and incidence of cancer and cardiovascular disease: the Women's Health Study.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Journal of the National Cancer Institute",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+      "exposure": "Beta-carotene",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident myocardial infarction during beta-carotene supplementation versus placebo.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 39876,
+        "cases": 92,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized, double-blind, placebo-controlled trial",
+        "timing": "median 4.1 years of observation, including median 2.1 years of treatment and 2.0 additional years of follow-up",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "apparently healthy women aged 45 years or older",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "cases": {
+            "excerpt": "For cardiovascular disease, there were no statistically significant differences for myocardial infarction (42 in the beta-carotene group versus 50 in the placebo group), stroke (61 versus 43), deaths from cardiovascular causes (14 versus 12), or the combined end point of these three events (116 versus 102; among women with more than one event, only the first was counted).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, cardiovascular disease results; cases derived from reported group counts 42 + 50 = 92"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups"
+          },
+          "design": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937), there were no statistically significant differences in incidence of cancer, cardiovascular disease, or total mortality after a median of 4.1 years (2.1 years' treatment plus another 2.0 years' follow-up).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups and follow-up"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Unclear"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "10601381|Beta-carotene|Stroke",
+      "pmid": "10601381",
+      "pmcid": "",
+      "published_date": "1999-12-15",
+      "title": "Beta-carotene supplementation and incidence of cancer and cardiovascular disease: the Women's Health Study.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Journal of the National Cancer Institute",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+      "exposure": "Beta-carotene",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized trial reports incident stroke during beta-carotene supplementation versus placebo.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 39876,
+        "cases": 104,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized, double-blind, placebo-controlled trial",
+        "timing": "median 4.1 years of observation, including median 2.1 years of treatment and 2.0 additional years of follow-up",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "apparently healthy women aged 45 years or older",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "cases": {
+            "excerpt": "For cardiovascular disease, there were no statistically significant differences for myocardial infarction (42 in the beta-carotene group versus 50 in the placebo group), stroke (61 versus 43), deaths from cardiovascular causes (14 versus 12), or the combined end point of these three events (116 versus 102; among women with more than one event, only the first was counted).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, cardiovascular disease results; cases derived from reported group counts 61 + 43 = 104"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups"
+          },
+          "design": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937), there were no statistically significant differences in incidence of cancer, cardiovascular disease, or total mortality after a median of 4.1 years (2.1 years' treatment plus another 2.0 years' follow-up).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups and follow-up"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The Women's Health Study is a randomized, double-blind, placebo-controlled trial originally testing aspirin, vitamin E, and beta-carotene in the prevention of cancer and cardiovascular disease among 39 876 women aged 45 years or older.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, third sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Among women randomly assigned to receive beta-carotene (50 mg on alternate days; n = 19 939) or placebo (n =19 937)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+            "location": "Abstract, treatment groups"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Unclear",
+          "q12": "Yes",
+          "q13": "Unclear"
+        },
+        "score_percent": 38.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "10601381|Vitamin E|Cardiovascular disease",
+      "pmid": "10601381",
+      "pmcid": "",
+      "published_date": "1999-12-15",
+      "title": "Beta-carotene supplementation and incidence of cancer and cardiovascular disease: the Women's Health Study.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Journal of the National Cancer Institute",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract provides cardiovascular disease results for beta-carotene but no separable vitamin E estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "10601381|Vitamin E|Myocardial infarction",
+      "pmid": "10601381",
+      "pmcid": "",
+      "published_date": "1999-12-15",
+      "title": "Beta-carotene supplementation and incidence of cancer and cardiovascular disease: the Women's Health Study.",
+      "authors": [
+        "Lee IM",
+        "Cook NR",
+        "Manson JE",
+        "Buring JE",
+        "Hennekens CH"
+      ],
+      "journal": "Journal of the National Cancer Institute",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/10601381/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract provides myocardial infarction results for beta-carotene but no separable vitamin E estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

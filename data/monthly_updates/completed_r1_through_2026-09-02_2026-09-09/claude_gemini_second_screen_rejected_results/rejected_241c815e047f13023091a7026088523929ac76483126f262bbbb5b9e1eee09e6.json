@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T10:13:11.200055-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "31690251|Vitamin D|Stroke",
+    "31690253|Vitamin D|Stroke",
+    "31690818|Collagen|Atrial fibrillation",
+    "31691679|Dairy|Cardiovascular disease",
+    "31691679|Dairy|Myocardial infarction",
+    "31691679|Vegetable and seed oil intake|Cardiovascular disease",
+    "31691679|Vegetable and seed oil intake|Myocardial infarction",
+    "31693943|Arachidonic acid|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31691679|Dairy|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "31690251|Vitamin D|Stroke",
+      "pmid": "31690251",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Response by Berghout et al to Letters Regarding Article, \"Vitamin D Status and Risk of Stroke: The Rotterdam Study\".",
+      "authors": [
+        "Berghout BBP",
+        "Fani L",
+        "Ikram MK"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31690251/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is an authors' response letter with no original data or results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31690253|Vitamin D|Stroke",
+      "pmid": "31690253",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Letter by Boucher and Grant Regarding Article, \"Vitamin D Status and Risk of Stroke: The Rotterdam Study\".",
+      "authors": [
+        "Boucher BJ",
+        "Grant WB"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31690253/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a correspondence letter commenting on a published article, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31690818|Collagen|Atrial fibrillation",
+      "pmid": "31690818",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Invited review: hypertension and atrial fibrillation: epidemiology, pathophysiology, and implications for management.",
+      "authors": [
+        "Gumprecht J",
+        "Domek M",
+        "Lip GYH",
+        "Shantsila A"
+      ],
+      "journal": "Journal of human hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31690818/",
+      "exposure": "Collagen",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Invited narrative review of hypertension and atrial fibrillation without original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31691679|Dairy|Cardiovascular disease",
+      "pmid": "31691679",
+      "pmcid": "",
+      "published_date": "2019-11-15",
+      "title": "Dietary habits and myocardial infarction in occupationally active men.",
+      "authors": [
+        "Bortkiewicz A",
+        "Gadzicka E",
+        "Siedlecka J",
+        "Szyjkowska A",
+        "Viebig P",
+        "Wranicz JK",
+        "Kurpesa M",
+        "Trzos E",
+        "Makowiec-Dąbrowska T"
+      ],
+      "journal": "International journal of occupational medicine and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports first myocardial infarction, not a composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31691679|Dairy|Myocardial infarction",
+      "pmid": "31691679",
+      "pmcid": "",
+      "published_date": "2019-11-15",
+      "title": "Dietary habits and myocardial infarction in occupationally active men.",
+      "authors": [
+        "Bortkiewicz A",
+        "Gadzicka E",
+        "Siedlecka J",
+        "Szyjkowska A",
+        "Viebig P",
+        "Wranicz JK",
+        "Kurpesa M",
+        "Trzos E",
+        "Makowiec-Dąbrowska T"
+      ],
+      "journal": "International journal of occupational medicine and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control comparison of dietary habits, including daily cheese (dairy) consumption, between men hospitalized for first myocardial infarction and working reference men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 646,
+        "cases": 243,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Poland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Occupationally active men hospitalized for first myocardial infarction and blue- and white-collar worker reference men",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "It comprised 243 men aged 26-70 years. The reference group consisted of 403 men, blue- and white-collar workers, aged 35-65 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods; total_n derived from reported group counts 243 + 403 = 646"
+          },
+          "cases": {
+            "excerpt": "It comprised 243 men aged 26-70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "The MI patients significantly less frequently reported the daily consumption of fruit, raw vegetables, cheese, vegetable oils and fish.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The study was conducted in 2 groups. The first group included all the men hospitalized during 1 year",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Int J Occup Med Environ Health. 2019;32(6):853-63.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, citation"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31691679|Vegetable and seed oil intake|Cardiovascular disease",
+      "pmid": "31691679",
+      "pmcid": "",
+      "published_date": "2019-11-15",
+      "title": "Dietary habits and myocardial infarction in occupationally active men.",
+      "authors": [
+        "Bortkiewicz A",
+        "Gadzicka E",
+        "Siedlecka J",
+        "Szyjkowska A",
+        "Viebig P",
+        "Wranicz JK",
+        "Kurpesa M",
+        "Trzos E",
+        "Makowiec-Dąbrowska T"
+      ],
+      "journal": "International journal of occupational medicine and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only first myocardial infarction is assessed; no composite cardiovascular disease incidence endpoint is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31691679|Vegetable and seed oil intake|Myocardial infarction",
+      "pmid": "31691679",
+      "pmcid": "",
+      "published_date": "2019-11-15",
+      "title": "Dietary habits and myocardial infarction in occupationally active men.",
+      "authors": [
+        "Bortkiewicz A",
+        "Gadzicka E",
+        "Siedlecka J",
+        "Szyjkowska A",
+        "Viebig P",
+        "Wranicz JK",
+        "Kurpesa M",
+        "Trzos E",
+        "Makowiec-Dąbrowska T"
+      ],
+      "journal": "International journal of occupational medicine and environmental health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting that daily vegetable oil consumption significantly reduced risk of first myocardial infarction in working men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 646,
+        "cases": 243,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Poland",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Occupationally active men hospitalized for first myocardial infarction and blue- and white-collar worker reference men",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "It comprised 243 men aged 26-70 years. The reference group consisted of 403 men, blue- and white-collar workers, aged 35-65 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods; total_n derived from reported group counts 243 + 403 = 646"
+          },
+          "cases": {
+            "excerpt": "It comprised 243 men aged 26-70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "the daily consumption of fish, salads and cooked vegetables, as well as fruit and vegetable oils, significantly reduced the risk of myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "The study was conducted in 2 groups.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "all the men hospitalized during 1 year (January-December 2009) in 2 clinics of cardiology",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Int J Occup Med Environ Health. 2019;32(6):853-63.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, citation"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The reference group consisted of 403 men, blue- and white-collar workers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31691679/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "31693943|Arachidonic acid|Cardiovascular disease",
+      "pmid": "31693943",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Macrophage fatty acid metabolism and atherosclerosis: The rise of PUFAs.",
+      "authors": [
+        "Ménégaut L",
+        "Jalil A",
+        "Thomas C",
+        "Masson D"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31693943/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of macrophage fatty acid metabolism and atherosclerosis without original human incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

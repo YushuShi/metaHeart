@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T20:06:37.678772-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "9324208|Beta-carotene|Myocardial infarction",
+    "9324208|Vitamin A|Myocardial infarction",
+    "9326996|Iron|Myocardial infarction",
+    "9326996|Iron|Stroke",
+    "9328799|Nitric oxide|Myocardial infarction",
+    "9328799|Nitric oxide|Stroke",
+    "9329762|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "9333583|Folic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 9324208|Beta-carotene|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "9324208|Beta-carotene|Myocardial infarction",
+      "pmid": "9324208",
+      "pmcid": "",
+      "published_date": "1997-09-01",
+      "title": "Beta-carotene intake and risk of nonfatal acute myocardial infarction in women.",
+      "authors": [
+        "Tavani A",
+        "Negri E",
+        "D'Avanzo B",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+      "exposure": "Beta-carotene",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an endpoint-specific odds ratio for dietary beta-carotene intake and nonfatal acute myocardial infarction in women.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.5,
+        "effect_type": "OR",
+        "ci_lower": 0.3,
+        "ci_upper": 0.8,
+        "p_value": 0.00560229646471244,
+        "ci_confidence_level": 95,
+        "total_n": 1302,
+        "cases": 433,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": "1983-1992",
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "northern Italy",
+        "ethnicity": "NA",
+        "population": "Women with nonfatal acute myocardial infarction and hospital controls with acute non-cardiovascular conditions",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The relationship between nonfatal AMI and the intake of beta-carotene and retinol was investigated in a case-control study conducted between 1983 and 1992 in northern Italy on 433 women with nonfatal AMI and 869 controls in hospital for acute, non-cardiovascular, non-neoplastic, non-digestive, non-hormone related conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract; total_n derived from reported group counts 433 + 869 = 1302"
+          },
+          "cases": {
+            "excerpt": "The relationship between nonfatal AMI and the intake of beta-carotene and retinol was investigated in a case-control study conducted between 1983 and 1992 in northern Italy on 433 women with nonfatal AMI and 869 controls in hospital for acute, non-cardiovascular, non-neoplastic, non-digestive, non-hormone related conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "The risk of AMI was inversely related to beta-carotene intake, with an OR of 0.5 (95% CI: 0.3 to 0.8) for the highest quintile of intake compared to the lowest (chi2 trend = 10.53, p < 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "The risk of AMI was inversely related to beta-carotene intake, with an OR of 0.5 (95% CI: 0.3 to 0.8) for the highest quintile of intake compared to the lowest (chi2 trend = 10.53, p < 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the highest quintile of intake compared to the lowest",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "investigated in a case-control study conducted between 1983 and 1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "conducted between 1983 and 1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "433 women with nonfatal AMI and 869 controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "the risk of nonfatal AMI in women is inversely related to intake of beta-carotene containing foods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2502161419159696,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "9324208|Vitamin A|Myocardial infarction",
+      "pmid": "9324208",
+      "pmcid": "",
+      "published_date": "1997-09-01",
+      "title": "Beta-carotene intake and risk of nonfatal acute myocardial infarction in women.",
+      "authors": [
+        "Tavani A",
+        "Negri E",
+        "D'Avanzo B",
+        "La Vecchia C"
+      ],
+      "journal": "European journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+      "exposure": "Vitamin A",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same case-control study reports a retinol (pre-formed vitamin A) intake odds ratio specifically for nonfatal acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.9,
+        "effect_type": "OR",
+        "ci_lower": 0.6,
+        "ci_upper": 1.3,
+        "p_value": 0.5932321638455138,
+        "ci_confidence_level": 95,
+        "total_n": 1302,
+        "cases": 433,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": "1983-1992",
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "northern Italy",
+        "ethnicity": "NA",
+        "population": "Women with nonfatal acute myocardial infarction and hospital controls with acute non-cardiovascular conditions",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The relationship between nonfatal AMI and the intake of beta-carotene and retinol was investigated in a case-control study conducted between 1983 and 1992 in northern Italy on 433 women with nonfatal AMI and 869 controls in hospital for acute, non-cardiovascular, non-neoplastic, non-digestive, non-hormone related conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract; total_n derived from reported group counts 433 + 869 = 1302"
+          },
+          "cases": {
+            "excerpt": "The relationship between nonfatal AMI and the intake of beta-carotene and retinol was investigated in a case-control study conducted between 1983 and 1992 in northern Italy on 433 women with nonfatal AMI and 869 controls in hospital for acute, non-cardiovascular, non-neoplastic, non-digestive, non-hormone related conditions.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "The risk of AMI was inversely related to beta-carotene intake, with an OR of 0.5 (95% CI: 0.3 to 0.8) for the highest quintile of intake compared to the lowest (chi2 trend = 10.53, p < 0.01). Retinol intake was not associated with AMI, with an OR of 0.9 (95% CI: 0.6 to 1.3) for the highest quintile of intake compared to the lowest.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Retinol intake was not associated with AMI, with an OR of 0.9 (95% CI: 0.6 to 1.3) for the highest quintile of intake compared to the lowest.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for the highest quintile of intake compared to the lowest",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "investigated in a case-control study conducted between 1983 and 1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "conducted between 1983 and 1992",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "gender": {
+            "excerpt": "433 women with nonfatal AMI and 869 controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "the intake of beta-carotene and retinol was investigated",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9324208/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.19724594286739586,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "9326996|Iron|Myocardial infarction",
+      "pmid": "9326996",
+      "pmcid": "PMC484902",
+      "published_date": "1997-08-01",
+      "title": "Possible association of a reduction in cardiovascular events with blood donation.",
+      "authors": [
+        "Meyers DG",
+        "Strickland D",
+        "Maloley PA",
+        "Seburg JK",
+        "Wilson JE",
+        "McManus BF"
+      ],
+      "journal": "Heart (British Cardiac Society)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9326996/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported only for a combined cardiovascular event endpoint (myocardial infarction, angina, stroke, procedures, death), with no separable myocardial infarction incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9326996|Iron|Stroke",
+      "pmid": "9326996",
+      "pmcid": "PMC484902",
+      "published_date": "1997-08-01",
+      "title": "Possible association of a reduction in cardiovascular events with blood donation.",
+      "authors": [
+        "Meyers DG",
+        "Strickland D",
+        "Maloley PA",
+        "Seburg JK",
+        "Wilson JE",
+        "McManus BF"
+      ],
+      "journal": "Heart (British Cardiac Society)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9326996/",
+      "exposure": "Iron",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Stroke is only part of a composite cardiovascular event outcome and no stroke-specific incidence result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9328799|Nitric oxide|Myocardial infarction",
+      "pmid": "9328799",
+      "pmcid": "",
+      "published_date": "1997-09-01",
+      "title": "Cardiovascular effects of chronic inhibition of nitric oxide synthesis and dietary salt in spontaneously hypertensive rats.",
+      "authors": [
+        "Vaskonen T",
+        "Mervaala E",
+        "Krogerus L",
+        "Teräväinen TL",
+        "Laakso J",
+        "Karppanen H",
+        "Vapaatalo H"
+      ],
+      "journal": "Hypertension research : official journal of the Japanese Society of Hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9328799/",
+      "exposure": "Nitric oxide",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Experimental study conducted exclusively in spontaneously hypertensive rats.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9328799|Nitric oxide|Stroke",
+      "pmid": "9328799",
+      "pmcid": "",
+      "published_date": "1997-09-01",
+      "title": "Cardiovascular effects of chronic inhibition of nitric oxide synthesis and dietary salt in spontaneously hypertensive rats.",
+      "authors": [
+        "Vaskonen T",
+        "Mervaala E",
+        "Krogerus L",
+        "Teräväinen TL",
+        "Laakso J",
+        "Karppanen H",
+        "Vapaatalo H"
+      ],
+      "journal": "Hypertension research : official journal of the Japanese Society of Hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9328799/",
+      "exposure": "Nitric oxide",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Experimental study conducted exclusively in spontaneously hypertensive rats.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9329762|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "9329762",
+      "pmcid": "",
+      "published_date": "1997-09-20",
+      "title": "Does dietary fat influence insulin action?",
+      "authors": [
+        "Storlien LH",
+        "Kriketos AD",
+        "Jenkins AB",
+        "Baur LA",
+        "Pan DA",
+        "Tapsell LC",
+        "Calvert GD"
+      ],
+      "journal": "Annals of the New York Academy of Sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9329762/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of dietary fat and insulin action with no original cardiovascular disease incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9333583|Folic acid|Coronary heart disease",
+      "pmid": "9333583",
+      "pmcid": "",
+      "published_date": "1997-07-20",
+      "title": "[Homocysteine and coronary heart disease. Is slight or moderate homocysteinemia related to increased risk of coronary heart disease?].",
+      "authors": [
+        "Donner MG",
+        "Schwandt P",
+        "Richter WO"
+      ],
+      "journal": "Fortschritte der Medizin",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9333583/",
+      "exposure": "Folic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of homocysteine and coronary artery disease without original folic acid exposure results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

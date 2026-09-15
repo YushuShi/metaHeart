@@ -1,0 +1,970 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.18,
+    "ci_low": 0.93,
+    "ci_upp": 1.49,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Not statistically significant",
+    "i2": 82.39,
+    "tau2": 0.02,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.249,
+    "baseline_risk_percent": 24.9,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an effect size of 1.18 (95% CI: 0.93–1.49), indicating no statistically significant association between BCAAs and stroke. Although the point estimate suggests a potential positive relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 82.39%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Tobias DK et al. (2018) [PMID: 29572205]</th>\n      <td>0.0580</td>\n      <td>0.0326</td>\n      <td>-0.0059</td>\n      <td>0.1220</td>\n      <td>-</td>\n      <td>27041.0</td>\n    </tr>\n    <tr>\n      <th>Ruiz-Canela M et al. (2016) [PMID: 26888892]</th>\n      <td>0.2997</td>\n      <td>0.0960</td>\n      <td>0.1115</td>\n      <td>0.4878</td>\n      <td>117.0</td>\n      <td>970.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/bcaas/forest_stroke_incidence_primary.png?t=503",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/bcaas/funnel_stroke_incidence_primary.png?t=8601",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:2df0fbd4dc5cb88f55ae66a9",
+      "Direct Exposure": "BCAAs",
+      "Displayed Exposure": "BCAAs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.249,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Ruiz-Canela M et al. (2016) [PMID: 26888892]",
+      "PMID": "26888892",
+      "PMCID": "PMC4896732",
+      "Effect Size": 1.43,
+      "Lower CI": 1.13,
+      "Upper CI": 1.8,
+      "P Value": 0.003,
+      "Population": "Older participants at high cardiovascular risk from the PREDIMED trial",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Plasma Branched-Chain Amino Acids and Incident Cardiovascular Disease in the PREDIMED Trial.",
+      "Authors": "Ruiz-Canela M, Toledo E, Clish CB, Hruby A, Liang L, Salas-Salvadó J, Razquin C, Corella D, Estruch R, Ros E, Fitó M, Gómez-Gracia E, Arós F, Fiol M, Lapetra J, Serra-Majem L, Martínez-González MA, Hu FB",
+      "Journal": "Clinical chemistry",
+      "Year": "2016",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26888892/",
+      "Effect Type": "HR",
+      "SE": 0.1187697926722683,
+      "Sample Size": 970,
+      "Cases": 117,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Liquid chromatography tandem mass spectrometry (LC-MS/MS) techniques developed at the Broad Institute were used to quantitatively profile amino acids",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Cases, n 117",
+          "location": "Table 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Table 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "confidence_interval": {
+          "excerpt": "Q2–Q4=1.80; 95%CI, 1.17–2.76) ( Figure 1A ) ( P for interaction = 0.058) compared to the lowest quartile of the BCAA score of the MedDiet groups.",
+          "location": "Table 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "References, Reference 12",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "design": {
+          "excerpt": "We designed an unstratified case-cohort study within the “PREvención con DIeta MEDiterránea” (PREDIMED) trial",
+          "location": "Methods, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "effect_size": {
+          "excerpt": "1.43 (1.13–1.80)",
+          "location": "Table 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Liquid chromatography tandem mass spectrometry (LC-MS/MS) techniques developed at the Broad Institute were used to quantitatively profile amino acids",
+          "location": "Methods, Study samples and metabolite profiling, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "0.003",
+          "location": "Table 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "sample_size": {
+          "excerpt": "We included 970 participants, 226 CVD cases and 744 non-cases followed for a median of 4.6 years.",
+          "location": "Methods, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        },
+        "timing": {
+          "excerpt": "Fasting blood samples were collected at baseline and yearly thereafter during follow-up.",
+          "location": "Methods, Study samples and metabolite profiling",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/",
+      "extraction_supporting_text": {
+        "sample_size": "We included 970 participants, 226 CVD cases and 744 non-cases followed for a median of 4.6 years.",
+        "cases": "Cases, n 117",
+        "effect_size": "1.43 (1.13–1.80)",
+        "effect_direction": "",
+        "p_value": "0.003",
+        "confidence_interval": "Q2–Q4=1.80; 95%CI, 1.17–2.76) ( Figure 1A ) ( P for interaction = 0.058) compared to the lowest quartile of the BCAA score of the MedDiet groups.",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "We designed an unstratified case-cohort study within the “PREvención con DIeta MEDiterránea” (PREDIMED) trial",
+        "timing": "Fasting blood samples were collected at baseline and yearly thereafter during follow-up.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "26888892|BCAAs|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 117,
+        "ci_confidence_level": 95.0,
+        "ci_lower": 1.13,
+        "ci_scale": null,
+        "ci_upper": 1.8,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Spain",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 1.43,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Cases, n 117",
+            "location": "Table 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Table 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "confidence_interval": {
+            "excerpt": "Q2–Q4=1.80; 95%CI, 1.17–2.76) ( Figure 1A ) ( P for interaction = 0.058) compared to the lowest quartile of the BCAA score of the MedDiet groups.",
+            "location": "Table 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "References, Reference 12",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "design": {
+            "excerpt": "We designed an unstratified case-cohort study within the “PREvención con DIeta MEDiterránea” (PREDIMED) trial",
+            "location": "Methods, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "effect_size": {
+            "excerpt": "1.43 (1.13–1.80)",
+            "location": "Table 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Liquid chromatography tandem mass spectrometry (LC-MS/MS) techniques developed at the Broad Institute were used to quantitatively profile amino acids",
+            "location": "Methods, Study samples and metabolite profiling, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "0.003",
+            "location": "Table 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "sample_size": {
+            "excerpt": "We included 970 participants, 226 CVD cases and 744 non-cases followed for a median of 4.6 years.",
+            "location": "Methods, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          },
+          "timing": {
+            "excerpt": "Fasting blood samples were collected at baseline and yearly thereafter during follow-up.",
+            "location": "Methods, Study samples and metabolite profiling",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896732/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.003,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.003",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Older participants at high cardiovascular risk from the PREDIMED trial",
+        "reported_effect_type": "HR",
+        "timing": "prospective",
+        "total_n": 970,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "26888892|BCAAs|Stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "total_n",
+            "quote": "Of the 970 participants included in our analyses, 781 were in the subcohort (including 37 overlapping cases) and 226 were CVD cases",
+            "source_field": "full_text"
+          }
+        ],
+        "explanation": "The source explicitly reports 970 participants in the analyses, supporting claude_gemini for the sole disputed field. It does not report a total of 767. This adjudication does not independently verify the shared, undisputed effect estimates.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "1e90f6087efc41135eb4b206a7e017a565e24525ce6ada857ac22ef20c889657",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "a46cb629ababb67df59e1ddd70d4ba9df5a5bd648238f6258af2bd92185e7769",
+        "selected_source_sha256": "0d0b42cbc5b7bc68393c9af663632cca3870e19b560bbfe02b846ae64c9f6e34",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "8bab41afd408cf05a206dd346b64270cc3691b7a314a74bb922c6313a83af050",
+        "stage": "full_text"
+      },
+      "Screening Record ID": "26888892|BCAAs|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "BCAAs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "5a32e4ce4d5842c16a3169b6e5540f9cdd6ef15d78abf069b6cf4cfbe2a9e096",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:30a4850e518def0fef27c518",
+      "Direct Exposure": "BCAAs",
+      "Displayed Exposure": "BCAAs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.251,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Tobias DK et al. (2018) [PMID: 29572205]",
+      "PMID": "29572205",
+      "PMCID": "PMC5880282",
+      "Effect Size": 1.07,
+      "Lower CI": 0.99,
+      "Upper CI": 1.15,
+      "P Value": 0.07667234109854672,
+      "Population": "Women's Health Study participants free of cardiovascular disease at baseline blood collection",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Circulating Branched-Chain Amino Acids and Incident Cardiovascular Disease in a Prospective Cohort of US Women.",
+      "Authors": "Tobias DK, Lawler PR, Harada PH, Demler OV, Ridker PM, Manson JE, Cheng S, Mora S",
+      "Journal": "Circulation. Genomic and precision medicine",
+      "Year": "2018",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/29572205/",
+      "Effect Type": "HR",
+      "SE": 0.0382181201824014,
+      "Sample Size": 27041,
+      "Cases": null,
+      "Estimated Cases": 6787,
+      "Design": "prospective cohort",
+      "Timing": "mean 18.6 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "per SD increase",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Plasma metabolites were measured via nuclear magnetic resonance spectroscopy.",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "total BCAAs were positively associated with CVD (per SD: HR, 1.13; 95% CI, 1.08-1.18)",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "confidence_interval": {
+          "excerpt": "BCAAs were associated with coronary events (myocardial infarction: HR, 1.16; 95% CI, 1.06-1.26; revascularization: HR, 1.17; 95% CI, 1.11-1.25), and borderline significant association with stroke (HR, 1.07; 95% CI, 0.99-1.15).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Women's Health Study prospective cohort",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "effect_size": {
+          "excerpt": "BCAAs were associated with coronary events (myocardial infarction: HR, 1.16; 95% CI, 1.06-1.26; revascularization: HR, 1.17; 95% CI, 1.11-1.25), and borderline significant association with stroke (HR, 1.07; 95% CI, 0.99-1.15).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Plasma metabolites were measured via nuclear magnetic resonance spectroscopy.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "gender": {
+          "excerpt": "Circulating plasma BCAAs were positively associated with incident CVD in women.",
+          "location": "Abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Participants in the Women's Health Study prospective cohort were eligible if free of CVD at baseline blood collection (n=27 041).",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        },
+        "timing": {
+          "excerpt": "over a mean 18.6 years of follow-up",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/29572205/",
+      "extraction_supporting_text": {
+        "sample_size": "Participants in the Women's Health Study prospective cohort were eligible if free of CVD at baseline blood collection (n=27 041).",
+        "cases": "",
+        "effect_size": "BCAAs were associated with coronary events (myocardial infarction: HR, 1.16; 95% CI, 1.06-1.26; revascularization: HR, 1.17; 95% CI, 1.11-1.25), and borderline significant association with stroke (HR, 1.07; 95% CI, 0.99-1.15).",
+        "effect_direction": "total BCAAs were positively associated with CVD (per SD: HR, 1.13; 95% CI, 1.08-1.18)",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "BCAAs were associated with coronary events (myocardial infarction: HR, 1.16; 95% CI, 1.06-1.26; revascularization: HR, 1.17; 95% CI, 1.11-1.25), and borderline significant association with stroke (HR, 1.07; 95% CI, 0.99-1.15).",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "total BCAAs were positively associated with CVD (per SD: HR, 1.13; 95% CI, 1.08-1.18)",
+        "design": "Women's Health Study prospective cohort",
+        "timing": "over a mean 18.6 years of follow-up",
+        "continent": "",
+        "gender": "Circulating plasma BCAAs were positively associated with incident CVD in women.",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+      "estimated_cases": 6787,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 27041,
+        "risk": 0.251,
+        "risk_percent": 25.1,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 27041,
+        "risk": 0.251,
+        "risk_percent": 25.1,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492; https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "29572205|BCAAs|Stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.99,
+        "ci_scale": "ratio",
+        "ci_upper": 1.15,
+        "comparison_type": "per SD increase",
+        "continent": null,
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.07,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "total BCAAs were positively associated with CVD (per SD: HR, 1.13; 95% CI, 1.08-1.18)",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "confidence_interval": {
+            "excerpt": "BCAAs were associated with coronary events (myocardial infarction: HR, 1.16; 95% CI, 1.06-1.26; revascularization: HR, 1.17; 95% CI, 1.11-1.25), and borderline significant association with stroke (HR, 1.07; 95% CI, 0.99-1.15).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Women's Health Study prospective cohort",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "effect_size": {
+            "excerpt": "BCAAs were associated with coronary events (myocardial infarction: HR, 1.16; 95% CI, 1.06-1.26; revascularization: HR, 1.17; 95% CI, 1.11-1.25), and borderline significant association with stroke (HR, 1.07; 95% CI, 0.99-1.15).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma metabolites were measured via nuclear magnetic resonance spectroscopy.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "gender": {
+            "excerpt": "Circulating plasma BCAAs were positively associated with incident CVD in women.",
+            "location": "Abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Participants in the Women's Health Study prospective cohort were eligible if free of CVD at baseline blood collection (n=27 041).",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          },
+          "timing": {
+            "excerpt": "over a mean 18.6 years of follow-up",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29572205/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.07667234109854672,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Women's Health Study participants free of cardiovascular disease at baseline blood collection",
+        "reported_effect_type": "HR",
+        "standard_error": 0.03821812018240138,
+        "timing": "mean 18.6 years of follow-up",
+        "total_n": 27041,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "0d929d18cb1af84985db9cebd1e95f156731f5596d3f547091b90a1781e10412",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "44ebb40358e2025d079632b74f78540409ac2379706c0cc5bbadd1d3c1300b3b"
+      },
+      "Screening Record ID": "29572205|BCAAs|Stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "BCAAs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "06b0cf67c3fa18f68fc3876a485c913c1329bd7ef69accdf0462ff828e9a65ba",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:bf563949d1336a2aec57fef8",
+      "Direct Exposure": "BCAAs",
+      "Displayed Exposure": "BCAAs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Ischemic stroke",
+      "Displayed Disease": "Stroke",
+      "Disease Hierarchy Inherited": true,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": false,
+      "pool_in_parent_meta_analysis": false,
+      "Baseline Risk": 0.183,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Zhou M et al. (2024) [PMID: 39004238]",
+      "PMID": "39004238",
+      "PMCID": "",
+      "Effect Size": 2.03,
+      "Lower CI": 1.05,
+      "Upper CI": 3.95,
+      "P Value": 0.04,
+      "Population": "women in a community-based cohort",
+      "Location": "China",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Sex differences in the association between plasma branched-chain amino acids and risk of ischemic stroke: A nested case-control study from China.",
+      "Authors": "Zhou M, Liu D, Tan S, Mu Y, Zhou Z, Gu S, Zuo H",
+      "Journal": "Journal of stroke and cerebrovascular diseases : the official journal of National Stroke Association",
+      "Year": "2024",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+      "Effect Type": "OR",
+      "SE": 0.3379973880118313,
+      "Sample Size": 358,
+      "Cases": 179,
+      "Estimated Cases": null,
+      "Design": "nested case-control study within a community-based cohort",
+      "Timing": "prospective follow-up during 2013-2018",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 70.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest versus lowest quartile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "prospective associations between plasma branched-chain amino acids (BCAAs) and the risk of ischemic stroke",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "comparison": {
+          "excerpt": "The OR for the highest compared to the lowest quartile was 2.22",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "confidence_interval": {
+          "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "continent": {
+          "excerpt": "within a community-based cohort in China",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "design": {
+          "excerpt": "We conducted a nested case-control study within a community-based cohort in China.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "effect_size": {
+          "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "prospective associations between plasma branched-chain amino acids (BCAAs) and the risk of ischemic stroke",
+          "location": "Abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "gender": {
+          "excerpt": "Plasma isoleucine and total BCAAs were significantly associated with ischemic stroke risk in women",
+          "location": "Abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "location": {
+          "excerpt": "within a community-based cohort in China",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "p_value": {
+          "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "sample_size": {
+          "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        },
+        "timing": {
+          "excerpt": "The cohort consisted of 15,926 participants in 2013-2018. A total of 321 ischemic stroke cases were identified during the follow up",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/39004238/",
+      "extraction_supporting_text": {
+        "sample_size": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+        "cases": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+        "effect_size": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+        "effect_direction": "The OR for the highest compared to the lowest quartile was 2.22",
+        "p_value": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+        "confidence_interval": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+        "outcome_definition": "Incident Stroke",
+        "exposure_definition": "The OR for the highest compared to the lowest quartile was 2.22",
+        "design": "We conducted a nested case-control study within a community-based cohort in China.",
+        "timing": "The cohort consisted of 15,926 participants in 2013-2018. A total of 321 ischemic stroke cases were identified during the follow up",
+        "continent": "within a community-based cohort in China",
+        "gender": "Plasma isoleucine and total BCAAs were significantly associated with ischemic stroke risk in women",
+        "ethnicity": "",
+        "location": "within a community-based cohort in China"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "39004238|BCAAs|Ischemic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 179,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.05,
+        "ci_scale": "ratio",
+        "ci_upper": 3.95,
+        "comparison_type": "highest versus lowest quartile",
+        "continent": "Asia",
+        "country": "China",
+        "design": "nested case-control study within a community-based cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_is_adjusted": true,
+        "effect_scale": "ratio",
+        "effect_size": 2.03,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "comparison": {
+            "excerpt": "The OR for the highest compared to the lowest quartile was 2.22",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "confidence_interval": {
+            "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "continent": {
+            "excerpt": "within a community-based cohort in China",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "design": {
+            "excerpt": "We conducted a nested case-control study within a community-based cohort in China.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "effect_size": {
+            "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "prospective associations between plasma branched-chain amino acids (BCAAs) and the risk of ischemic stroke",
+            "location": "Abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "gender": {
+            "excerpt": "Plasma isoleucine and total BCAAs were significantly associated with ischemic stroke risk in women",
+            "location": "Abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "location": {
+            "excerpt": "within a community-based cohort in China",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "p_value": {
+            "excerpt": "A similar association was found for total BCAAs (adjusted OR = 2.03, 95% CI: 1.05-3.95, P trend = 0.04).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "sample_size": {
+            "excerpt": "Females accounted for 55.8% (n = 358, 179 cases vs 179 controls) of the study population.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          },
+          "timing": {
+            "excerpt": "The cohort consisted of 15,926 participants in 2013-2018. A total of 321 ischemic stroke cases were identified during the follow up",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39004238/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "female",
+        "location": "China",
+        "needs_inversion": false,
+        "p_value": 0.04,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "P trend = 0.04",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "women in a community-based cohort",
+        "reported_effect_type": "adjusted OR",
+        "timing": "prospective follow-up during 2013-2018",
+        "total_n": 358,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "a3a06fa56b3a9f354dffb4397b1b1e2c4dea02c70f918311bf8dffe44418c752",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "2549a1edbd1c0144e867d202be94940c75f52c0d5463f30f99a27f006e212bae"
+      },
+      "Screening Record ID": "39004238|BCAAs|Ischemic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "BCAAs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "007a65aa9e6859c7318fcb52052716a6a29e8a3417a40657cfb76554437e5f40",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "BCAAs",
+  "cancer": "Stroke",
+  "disease": "Stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "75de45d39d4525933c36f57d7eec71058e08888e3f3033c2d162518ab1a8ade5",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

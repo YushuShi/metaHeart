@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T17:44:36.412211-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "36530894|Alcohol|Ischemic stroke",
+    "36530894|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 36530894|Alcohol|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "36530894|Alcohol|Ischemic stroke",
+      "pmid": "36530894",
+      "pmcid": "PMC9747750",
+      "published_date": "2022",
+      "title": "Genetic variation within the pri-let-7f-2 in the X chromosome predicting stroke risk in a Chinese Han population from Liaoning, China: From a case-control study to a new predictive nomogram.",
+      "authors": [
+        "Wang Y",
+        "Qiu L",
+        "Wang Y",
+        "He Z",
+        "Lan X",
+        "Cui L",
+        "Wang Y"
+      ],
+      "journal": "Frontiers in medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The case-control study reports history of alcohol use as a risk factor for ischemic stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3259,
+        "cases": 1803,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": "China",
+        "location": "NA",
+        "ethnicity": "Han",
+        "population": "Ischemic stroke patients and healthy controls from Liaoning province",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 1,803 IS patients and 1,456 healthy controls from the Liaoning province in China (Han population) were included which randomly divided into training cohort (70%) and validation cohort (30%) using the sample function in R software.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+            "location": "Abstract, methods; total_n derived from reported group counts 1803 + 1456 = 3259"
+          },
+          "cases": {
+            "excerpt": "This case-control study aimed to create and verify a gender-specific genetic signature-based nomogram to facilitate the prediction of ischemic stroke (IS) risk using only easily available clinical variables. A total of 1,803 IS patients and 1,456 healthy controls from the Liaoning province in China (Han population) were included which randomly divided into training cohort (70%) and validation cohort (30%) using the sample function in R software.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This case-control study aimed to create and verify a gender-specific genetic signature-based nomogram to facilitate the prediction of ischemic stroke (IS) risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+            "location": "Abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "from the Liaoning province in China (Han population)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+            "location": "Abstract, methods"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "The genotyping analysis identified the A allele as a potential risk factor for IS in both men and women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+            "location": "Abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "history of alcohol use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+            "location": "Abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 30.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "36530894|Alcohol|Stroke",
+      "pmid": "36530894",
+      "pmcid": "PMC9747750",
+      "published_date": "2022",
+      "title": "Genetic variation within the pri-let-7f-2 in the X chromosome predicting stroke risk in a Chinese Han population from Liaoning, China: From a case-control study to a new predictive nomogram.",
+      "authors": [
+        "Wang Y",
+        "Qiu L",
+        "Wang Y",
+        "He Z",
+        "Lan X",
+        "Cui L",
+        "Wang Y"
+      ],
+      "journal": "Frontiers in medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36530894/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports ischemic stroke rather than the requested stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

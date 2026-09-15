@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T06:03:18.119705-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "25733646|Folic acid|Venous thromboembolism",
+    "25733646|Multivitamin|Venous thromboembolism",
+    "25733646|Vitamin A|Venous thromboembolism",
+    "25733646|Vitamin B6|Venous thromboembolism",
+    "25733646|Vitamin C|Venous thromboembolism",
+    "25733646|Vitamin D|Venous thromboembolism",
+    "25733646|Vitamin E|Venous thromboembolism",
+    "25733777|Omega-3 fatty acids|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 25733646|Folic acid|Venous thromboembolism",
+  "results": [
+    {
+      "context_id": "25733646|Folic acid|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Folic acid",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of vitamin supplement use, including folic acid, and incident venous thrombosis; folic acid-specific adjusted ORs are stated to have been calculated but numbers are not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733646|Multivitamin|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Multivitamin",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting multivitamin use and incident venous thrombosis; a multivitamin-specific adjusted OR was calculated but its value is not reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733646|Vitamin A|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Vitamin A",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting vitamin A supplement use and incident venous thrombosis; the vitamin A-specific adjusted OR value is not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733646|Vitamin B6|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Vitamin B6",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting vitamin B-6 supplement use and incident venous thrombosis; the vitamin B-6-specific adjusted OR value is not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733646|Vitamin C|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Vitamin C",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting vitamin C supplement use and incident venous thrombosis; the vitamin C-specific adjusted OR value is not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733646|Vitamin D|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Vitamin D",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting vitamin D supplement use and incident venous thrombosis; the vitamin D-specific adjusted OR value is not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733646|Vitamin E|Venous thromboembolism",
+      "pmid": "25733646",
+      "pmcid": "",
+      "published_date": "2015-03-01",
+      "title": "Vitamin supplementation on the risk of venous thrombosis: results from the MEGA case-control study.",
+      "authors": [
+        "Vučković BA",
+        "van Rein N",
+        "Cannegieter SC",
+        "Rosendaal FR",
+        "Lijfering WM"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+      "exposure": "Vitamin E",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting vitamin E supplement use and incident venous thrombosis; the vitamin E-specific adjusted OR value is not given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 7696,
+        "cases": 2506,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Netherlands",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with venous thrombosis, partner controls and random-digit dialing controls",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods; total_n derived from reported group counts 2506 + 2506 + 2684 = 7696"
+          },
+          "cases": {
+            "excerpt": "A large case-control study included 2506 patients with venous thrombosis, 2506 partner controls, and 2684 random-digit dialing (RDD) controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Vitamin use yielded a 37% lower risk of venous thrombosis than no vitamin use",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from the MEGA case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The fully adjusted ORs for vitamin A, vitamin B-6, vitamin B-12, folic acid, vitamin C, vitamin D, vitamin E, and multivitamin use were in the same range.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25733646/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "25733777|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "25733777",
+      "pmcid": "PMC4334932",
+      "published_date": "2015",
+      "title": "Effects on serum fractalkine by diet and omega-3 fatty acid intervention: relation to clinical outcome.",
+      "authors": [
+        "Laake K",
+        "Seljeflot I",
+        "Fagerland MW",
+        "Njerve IU",
+        "Arnesen H",
+        "Solheim S"
+      ],
+      "journal": "Mediators of inflammation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/25733777/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract reports only fractalkine changes and fractalkine's lack of prediction of cardiovascular events, with no result for omega-3 supplementation and incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

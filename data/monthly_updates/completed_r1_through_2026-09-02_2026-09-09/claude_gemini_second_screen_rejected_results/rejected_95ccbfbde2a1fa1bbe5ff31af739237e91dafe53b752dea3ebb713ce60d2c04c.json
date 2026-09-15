@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T06:29:53.197463-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "26399866|Eggs|Cardiovascular disease",
+    "26399866|Eggs|Coronary heart disease",
+    "26399866|Eggs|Heart failure",
+    "26399866|Eggs|Ischemic stroke",
+    "26399866|Eggs|Myocardial infarction",
+    "26399866|Eggs|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 26399866|Eggs|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "26399866|Eggs|Cardiovascular disease",
+      "pmid": "26399866",
+      "pmcid": "",
+      "published_date": "2015-11-01",
+      "title": "Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Åkesson A",
+        "Wolk A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+      "exposure": "Eggs",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports separate results for heart failure, myocardial infarction and stroke types, with no incidence estimate for a composite cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26399866|Eggs|Coronary heart disease",
+      "pmid": "26399866",
+      "pmcid": "",
+      "published_date": "2015-11-01",
+      "title": "Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Åkesson A",
+        "Wolk A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+      "exposure": "Eggs",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only myocardial infarction is reported; no coronary heart disease incidence endpoint is presented.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26399866|Eggs|Heart failure",
+      "pmid": "26399866",
+      "pmcid": "",
+      "published_date": "2015-11-01",
+      "title": "Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Åkesson A",
+        "Wolk A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+      "exposure": "Eggs",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Swedish cohort of men reporting incident heart failure risk with daily egg consumption.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.3,
+        "effect_type": "RR",
+        "ci_lower": 1.01,
+        "ci_upper": 1.67,
+        "p_value": 0.0408405233298382,
+        "ci_confidence_level": 95,
+        "total_n": 37766,
+        "cases": 1628,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "13 years of follow-up",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men free of cardiovascular disease in the Cohort of Swedish Men",
+        "gender": "male",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In prospective cohorts of 37,766 men (Cohort of Swedish Men) and 32,805 women (Swedish Mammography Cohort) who were free of cardiovascular disease (CVD), egg consumption was assessed at baseline with a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During 13 y of follow-up, we ascertained 1628 HFs, 3262 MIs, 2039 ischemic strokes, and 405 hemorrhagic strokes in men and 1207 HFs, 1504 MIs, 1561 ischemic strokes, and 294 hemorrhagic strokes in women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "There was no statistically significant association between egg consumption and risk of MI or any stroke type in either men or women or HF in women. In men, consumption of ≤6 eggs/wk was not associated with HF risk; however, daily egg consumption (≥1/d) was associated with a 30% higher risk of HF (RR: 1.30; 95% CI: 1.01, 1.67).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In men, consumption of ≤6 eggs/wk was not associated with HF risk; however, daily egg consumption (≥1/d) was associated with a 30% higher risk of HF (RR: 1.30; 95% CI: 1.01, 1.67).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "consumption of ≤6 eggs/wk was not associated with HF risk; however, daily egg consumption (≥1/d) was associated with a 30% higher risk of HF",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During 13 y of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "In men, consumption of ≤6 eggs/wk was not associated with HF risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "egg consumption was assessed at baseline with a food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12828636126533352,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "26399866|Eggs|Ischemic stroke",
+      "pmid": "26399866",
+      "pmcid": "",
+      "published_date": "2015-11-01",
+      "title": "Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Åkesson A",
+        "Wolk A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+      "exposure": "Eggs",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohorts reporting incident ischemic stroke in relation to egg consumption, though only a qualitative null result is given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 70571,
+        "cases": 3600,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "13 years of follow-up",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women free of cardiovascular disease (Cohort of Swedish Men and Swedish Mammography Cohort)",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In prospective cohorts of 37,766 men (Cohort of Swedish Men) and 32,805 women (Swedish Mammography Cohort) who were free of cardiovascular disease (CVD), egg consumption was assessed at baseline with a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods; total_n derived from reported group counts 37766 + 32805 = 70571"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During 13 y of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "37,766 men (Cohort of Swedish Men) and 32,805 women (Swedish Mammography Cohort)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "egg consumption was assessed at baseline with a food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "26399866|Eggs|Myocardial infarction",
+      "pmid": "26399866",
+      "pmcid": "",
+      "published_date": "2015-11-01",
+      "title": "Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Åkesson A",
+        "Wolk A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+      "exposure": "Eggs",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohorts reporting incident myocardial infarction in relation to egg consumption, with a qualitative null result in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 70571,
+        "cases": 4766,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "13 years of follow-up",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and women free of cardiovascular disease (Cohort of Swedish Men and Swedish Mammography Cohort)",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In prospective cohorts of 37,766 men (Cohort of Swedish Men) and 32,805 women (Swedish Mammography Cohort) who were free of cardiovascular disease (CVD), egg consumption was assessed at baseline with a food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods; total_n derived from reported group counts 37766 + 32805 = 70571"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "During 13 y of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "MeSH terms"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "37,766 men (Cohort of Swedish Men) and 32,805 women (Swedish Mammography Cohort)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "egg consumption was assessed at baseline with a food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "26399866|Eggs|Stroke",
+      "pmid": "26399866",
+      "pmcid": "",
+      "published_date": "2015-11-01",
+      "title": "Egg consumption and risk of heart failure, myocardial infarction, and stroke: results from 2 prospective cohorts.",
+      "authors": [
+        "Larsson SC",
+        "Åkesson A",
+        "Wolk A"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26399866/",
+      "exposure": "Eggs",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are given only for ischemic and hemorrhagic stroke types, with no total stroke incidence estimate reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

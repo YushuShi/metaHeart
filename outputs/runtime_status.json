@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "canonical_track": "chatgpt",
+  "canonical_track": "combined",
   "validation_track": "claude_gemini",
-  "input_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/all_history_through_2026-09-02",
+  "input_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09",
   "requested_models": {
     "r1": "gpt-5.6-luna",
     "r2": "gpt-5.6-sol",
     "r3": "gpt-5.6-luna",
     "validation-r2": "claude-opus-5",
-    "validation-r3": "gemini-3.7",
-    "adjudicate": "claude-fable-5.1"
+    "validation-r3": "gemini-3.7-flash",
+    "adjudicate": "gpt-6-astra"
   },
   "fable_source_scope": [
     "title",
@@ -29,30 +29,116 @@
         "max_budget_usd": 2000.0
       },
       "updated_at": "2026-09-05T00:11:04.386572-04:00"
+    },
+    "r1": {
+      "status": "deferred_by_user",
+      "deferred_batches": 75,
+      "deferred_contexts": 2835,
+      "problem_type_counts": {
+        "gateway": 46,
+        "strict_validation": 29
+      }
+    },
+    "r2": {
+      "status": "main_pass_complete_with_deferred",
+      "started_at": "2026-09-09T12:00:10.199198-04:00",
+      "updated_at": "2026-09-09T22:03:58.145352-04:00",
+      "completed_contexts": 68421,
+      "deferred_contexts": 6761,
+      "untouched_contexts": 0,
+      "report": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09/chatgpt_second_screen_pass_report.json"
+    },
+    "validation-r2": {
+      "status": "main_pass_complete_with_deferred",
+      "started_at": "2026-09-09T22:03:58.155441-04:00",
+      "updated_at": "2026-09-10T20:26:15.237770-04:00",
+      "completed_contexts": 69539,
+      "deferred_contexts": 5643,
+      "untouched_contexts": 0,
+      "report": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09/claude_gemini_second_screen_pass_report.json"
+    },
+    "r3": {
+      "status": "pending",
+      "reason": "r2 is incomplete"
+    },
+    "validation-r3": {
+      "status": "pending",
+      "reason": "validation-r2 is incomplete"
     }
   },
-  "status": "blocked",
-  "current_stage": "preflight",
-  "updated_at": "2026-09-05T00:14:27.478851-04:00",
-  "error": {
-    "error_type": "RateLimitError",
-    "http_status": 429,
-    "reason": "The Cornell gateway key budget is exhausted.",
-    "error_code": "budget_exceeded",
-    "current_cost_usd": 2000.012629775006,
-    "max_budget_usd": 2000.0
-  },
+  "status": "r2_passes_complete_with_deferred",
+  "current_stage": "r2-r3-completed-r1",
+  "updated_at": "2026-09-10T20:26:15.261942-04:00",
   "r1_checkpoint": {
     "checkpoint_present": true,
     "status": "in_progress",
-    "updated_at": "2026-09-04T12:19:51.884933-04:00",
+    "updated_at": "2026-09-08T22:14:40.437047-04:00",
     "model": "gpt-5.6-luna",
     "input_digest": "2e7478593b35104400032f61f082ffdc1e92165d9b7d0e8ebdd0007f8110c3ab",
-    "completed_contexts": 298820,
-    "deferred_batches": 71,
+    "completed_contexts": 427874,
+    "deferred_batches": 75,
     "total_contexts": 430709,
     "candidate_articles": 234045,
-    "denominator_source": "2026-09-05 streaming audit of immutable candidates.json; exact R1 input-digest compatibility verified separately",
-    "remaining_contexts": 131889
+    "denominator_source": "Verified original immutable candidate packet",
+    "remaining_contexts": 2835
+  },
+  "primary_track": "chatgpt",
+  "astra_source_scope": [
+    "title",
+    "abstract",
+    "mesh",
+    "available_full_text_if_unresolved"
+  ],
+  "reconciliation_policy": "nonpoolable-retain-richer-then-astra-abstract-fulltext-v1",
+  "excluded_outcomes": [
+    "hypertension",
+    "blood pressure"
+  ],
+  "coverage": "partial_completed_r1_passes",
+  "original_r1_complete": false,
+  "r1_deferred": {
+    "deferred_batches": 75,
+    "deferred_contexts": 2835,
+    "problem_type_counts": {
+      "gateway": 46,
+      "strict_validation": 29
+    }
+  },
+  "completed_r1_manifest": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09/completed_r1_manifest.json",
+  "r1_retry": "deferred_by_user_until_after_r2",
+  "stage_errors": {},
+  "next_action": "Revisit recorded R2 errors; all untouched R2 work has been attempted",
+  "r2_error_policy": "record_and_skip_until_after_both_r2_passes",
+  "deferred_r2_passes": {
+    "r2": {
+      "schema_version": 1,
+      "status": "main_pass_complete_with_deferred",
+      "updated_at": "2026-09-09T22:03:56.927853-04:00",
+      "track": "chatgpt",
+      "stage": "second",
+      "model": "gpt-5.6-sol",
+      "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+      "total_contexts": 75182,
+      "completed_contexts": 68421,
+      "deferred_contexts": 6761,
+      "untouched_contexts": 0,
+      "automatic_retries": false,
+      "retry_policy": "defer_until_after_both_r2_passes"
+    },
+    "validation-r2": {
+      "schema_version": 1,
+      "status": "main_pass_complete_with_deferred",
+      "updated_at": "2026-09-10T20:26:15.148374-04:00",
+      "track": "claude_gemini",
+      "stage": "second",
+      "model": "claude-opus-5",
+      "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+      "total_contexts": 75182,
+      "completed_contexts": 69539,
+      "deferred_contexts": 5643,
+      "untouched_contexts": 0,
+      "automatic_retries": false,
+      "retry_policy": "defer_until_after_both_r2_passes"
+    }
   }
 }

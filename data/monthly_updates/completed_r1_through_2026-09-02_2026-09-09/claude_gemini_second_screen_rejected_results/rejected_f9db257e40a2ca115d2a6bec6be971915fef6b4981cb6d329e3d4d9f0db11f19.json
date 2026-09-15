@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T19:22:46.486555-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "7901680|Vitamin E|Coronary heart disease",
+    "7901680|Vitamin E|Myocardial infarction",
+    "7903242|Calcium|Myocardial infarction",
+    "7903246|Calcium|Myocardial infarction",
+    "7904445|Calcium|Myocardial infarction",
+    "7906338|Antioxidants|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 7901680|Vitamin E|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "7901680|Vitamin E|Coronary heart disease",
+      "pmid": "7901680",
+      "pmcid": "",
+      "published_date": "1993-12-04",
+      "title": "Antioxidants in adipose tissue and risk of myocardial infarction: the EURAMIC Study.",
+      "authors": [
+        "Kardinaal AF",
+        "Kok FJ",
+        "Ringstad J",
+        "Gomez-Aracena J",
+        "Mazaev VP",
+        "Kohlmeier L",
+        "Martin BC",
+        "Aro A",
+        "Kark JD",
+        "Delgado-Rodriguez M"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+      "exposure": "Vitamin E",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study endpoint is incident acute myocardial infarction; coronary heart disease appears only as background rationale and no coronary heart disease incidence result is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "7901680|Vitamin E|Myocardial infarction",
+      "pmid": "7901680",
+      "pmcid": "",
+      "published_date": "1993-12-04",
+      "title": "Antioxidants in adipose tissue and risk of myocardial infarction: the EURAMIC Study.",
+      "authors": [
+        "Kardinaal AF",
+        "Kok FJ",
+        "Ringstad J",
+        "Gomez-Aracena J",
+        "Mazaev VP",
+        "Kohlmeier L",
+        "Martin BC",
+        "Aro A",
+        "Kark JD",
+        "Delgado-Rodriguez M"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study measuring adipose-tissue alpha-tocopherol (vitamin E) in relation to risk of first acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1410,
+        "cases": 683,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Adipose-tissue samples collected in 1991-92",
+        "continent": "Europe",
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "People with acute myocardial infarction and controls",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a European multicentre case-control study alpha-tocopherol and beta-carotene concentrations were measured in adipose-tissue samples collected in 1991-92 from 683 people with acute myocardial infarction and 727 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, methods sentence; total_n derived from reported group counts 683 + 727 = 1410"
+          },
+          "cases": {
+            "excerpt": "In a European multicentre case-control study alpha-tocopherol and beta-carotene concentrations were measured in adipose-tissue samples collected in 1991-92 from 683 people with acute myocardial infarction and 727 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, methods sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "A low alpha-tocopherol concentration was not associated with risk of myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, results sentence"
+          },
+          "design": {
+            "excerpt": "In a European multicentre case-control study alpha-tocopherol and beta-carotene concentrations were measured",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "adipose-tissue samples collected in 1991-92",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "In a European multicentre case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, methods sentence"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "alpha-tocopherol and beta-carotene concentrations were measured in adipose-tissue samples",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7901680/",
+            "location": "abstract, methods sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "7903242|Calcium|Myocardial infarction",
+      "pmid": "7903242",
+      "pmcid": "",
+      "published_date": "1993-10-01",
+      "title": "Unstable and stable angina.",
+      "authors": [
+        "Fox KM",
+        "Mulcahy D",
+        "Purcell H"
+      ],
+      "journal": "European heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7903242/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The article discusses calcium antagonist drug therapy for angina, not calcium as the requested nutrient exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "7903246|Calcium|Myocardial infarction",
+      "pmid": "7903246",
+      "pmcid": "",
+      "published_date": "1993-10-01",
+      "title": "beta-blockers or calcium antagonists in silent ischaemia?",
+      "authors": [
+        "Pepine CJ"
+      ],
+      "journal": "European heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7903246/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure described is calcium antagonist medication for silent ischaemia rather than calcium intake or calcium status.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "7904445|Calcium|Myocardial infarction",
+      "pmid": "7904445",
+      "pmcid": "",
+      "published_date": "1993-06-01",
+      "title": "[Circadian changes of myocardial infarction].",
+      "authors": [
+        "Leizorovicz A",
+        "Decousus H"
+      ],
+      "journal": "Archives des maladies du coeur et des vaisseaux",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7904445/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "This narrative discussion concerns calcium antagonist drug treatment and circadian infarction timing, not calcium as a nutrient exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "7906338|Antioxidants|Myocardial infarction",
+      "pmid": "7906338",
+      "pmcid": "",
+      "published_date": "1994-03-05",
+      "title": "Antioxidants in adipose tissue and risk of myocardial infarction.",
+      "authors": [
+        "Hense HW",
+        "Döring A"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/7906338/",
+      "exposure": "Antioxidants",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a brief correspondence item with no abstract or original results on antioxidants and myocardial infarction incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

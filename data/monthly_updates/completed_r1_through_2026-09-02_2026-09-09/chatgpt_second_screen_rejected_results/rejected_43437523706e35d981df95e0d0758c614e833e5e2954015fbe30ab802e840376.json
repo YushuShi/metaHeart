@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T20:52:47.069920-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "42443959|Alcohol|Cardiovascular disease",
+    "42443959|Alcohol|Coronary heart disease",
+    "42443959|Alcohol|Heart failure",
+    "42443959|Alcohol|Stroke",
+    "42446039|Vitamin D|Cardiovascular disease",
+    "42451045|Ultra-processed food intake|Stroke",
+    "42451086|Vitamin D|Stroke",
+    "42452429|Ketones|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 42452429|Ketones|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "42443959|Alcohol|Cardiovascular disease",
+      "pmid": "42443959",
+      "pmcid": "",
+      "published_date": "2026-07-13",
+      "title": "Association of healthy lifestyle with incident cardiovascular diseases in individuals with type 1 diabetes mellitus: a prospective cohort study.",
+      "authors": [
+        "Wang Y",
+        "Liu J",
+        "Cao F",
+        "Wang Y",
+        "Li Z",
+        "Zeng H",
+        "Zhou M",
+        "He Q",
+        "Jiang W",
+        "Li Y",
+        "Yan J"
+      ],
+      "journal": "Diabetology & metabolic syndrome",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed alcohol consumption and incident cardiovascular disease among participants with type 1 diabetes.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1390,
+        "cases": 455,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "median follow-up of 14.38 years",
+        "continent": null,
+        "country": "United Kingdom",
+        "location": "UK Biobank",
+        "ethnicity": "NA",
+        "population": "participants with type 1 diabetes mellitus who were free of cardiovascular disease at baseline",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Over a median follow-up of 14.38 years, 455 incident CVD events were documented among 1,390 participants with T1DM.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "cases": {
+            "excerpt": "Over a median follow-up of 14.38 years, 455 incident CVD events were documented among 1,390 participants with T1DM.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This prospective cohort study included participants with T1DM from the UK Biobank who were free of CVDs at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 14.38 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "participants with T1DM from the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A composite lifestyle score was constructed from six factors: smoking status, alcohol consumption, body mass index (BMI), diet quality, physical activity, and sleep duration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "42443959|Alcohol|Coronary heart disease",
+      "pmid": "42443959",
+      "pmcid": "",
+      "published_date": "2026-07-13",
+      "title": "Association of healthy lifestyle with incident cardiovascular diseases in individuals with type 1 diabetes mellitus: a prospective cohort study.",
+      "authors": [
+        "Wang Y",
+        "Liu J",
+        "Cao F",
+        "Wang Y",
+        "Li Z",
+        "Zeng H",
+        "Zhou M",
+        "He Q",
+        "Jiang W",
+        "Li Y",
+        "Yan J"
+      ],
+      "journal": "Diabetology & metabolic syndrome",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed alcohol consumption and incident coronary heart disease, although no alcohol-specific estimate was reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1390,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "median follow-up of 14.38 years",
+        "continent": null,
+        "country": "United Kingdom",
+        "location": "UK Biobank",
+        "ethnicity": "NA",
+        "population": "participants with type 1 diabetes mellitus who were free of cardiovascular disease at baseline",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Over a median follow-up of 14.38 years, 455 incident CVD events were documented among 1,390 participants with T1DM.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This prospective cohort study included participants with T1DM from the UK Biobank who were free of CVDs at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 14.38 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "participants with T1DM from the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A composite lifestyle score was constructed from six factors: smoking status, alcohol consumption, body mass index (BMI), diet quality, physical activity, and sleep duration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "42443959|Alcohol|Heart failure",
+      "pmid": "42443959",
+      "pmcid": "",
+      "published_date": "2026-07-13",
+      "title": "Association of healthy lifestyle with incident cardiovascular diseases in individuals with type 1 diabetes mellitus: a prospective cohort study.",
+      "authors": [
+        "Wang Y",
+        "Liu J",
+        "Cao F",
+        "Wang Y",
+        "Li Z",
+        "Zeng H",
+        "Zhou M",
+        "He Q",
+        "Jiang W",
+        "Li Y",
+        "Yan J"
+      ],
+      "journal": "Diabetology & metabolic syndrome",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed alcohol consumption and incident heart failure, although no alcohol-specific estimate was reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1390,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "median follow-up of 14.38 years",
+        "continent": null,
+        "country": "United Kingdom",
+        "location": "UK Biobank",
+        "ethnicity": "NA",
+        "population": "participants with type 1 diabetes mellitus who were free of cardiovascular disease at baseline",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Over a median follow-up of 14.38 years, 455 incident CVD events were documented among 1,390 participants with T1DM.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This prospective cohort study included participants with T1DM from the UK Biobank who were free of CVDs at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 14.38 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "participants with T1DM from the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A composite lifestyle score was constructed from six factors: smoking status, alcohol consumption, body mass index (BMI), diet quality, physical activity, and sleep duration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "42443959|Alcohol|Stroke",
+      "pmid": "42443959",
+      "pmcid": "",
+      "published_date": "2026-07-13",
+      "title": "Association of healthy lifestyle with incident cardiovascular diseases in individuals with type 1 diabetes mellitus: a prospective cohort study.",
+      "authors": [
+        "Wang Y",
+        "Liu J",
+        "Cao F",
+        "Wang Y",
+        "Li Z",
+        "Zeng H",
+        "Zhou M",
+        "He Q",
+        "Jiang W",
+        "Li Y",
+        "Yan J"
+      ],
+      "journal": "Diabetology & metabolic syndrome",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed alcohol consumption and incident stroke, although no alcohol-specific estimate was reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1390,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "median follow-up of 14.38 years",
+        "continent": null,
+        "country": "United Kingdom",
+        "location": "UK Biobank",
+        "ethnicity": "NA",
+        "population": "participants with type 1 diabetes mellitus who were free of cardiovascular disease at baseline",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Over a median follow-up of 14.38 years, 455 incident CVD events were documented among 1,390 participants with T1DM.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "This prospective cohort study included participants with T1DM from the UK Biobank who were free of CVDs at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 14.38 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "participants with T1DM from the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A composite lifestyle score was constructed from six factors: smoking status, alcohol consumption, body mass index (BMI), diet quality, physical activity, and sleep duration.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42443959/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "42446039|Vitamin D|Cardiovascular disease",
+      "pmid": "42446039",
+      "pmcid": "",
+      "published_date": "2026-07-14",
+      "title": "The role of vitamin D in cardiovascular health.",
+      "authors": [
+        "Herrmann M",
+        "Sourij H",
+        "von Lewinski D",
+        "Herrmann W"
+      ],
+      "journal": "Critical reviews in clinical laboratory sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42446039/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article reviews existing literature rather than reporting an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "42451045|Ultra-processed food intake|Stroke",
+      "pmid": "42451045",
+      "pmcid": "PMC13363463",
+      "published_date": "2026-06-23",
+      "title": "Ultra-Processed Foods, MASLD, and Cognitive Aging: A Processing-Centered Gut-Liver-Brain Axis Perspective.",
+      "authors": [
+        "Chen Y",
+        "Gui H",
+        "Zhao T",
+        "Liu C",
+        "Zhang Y",
+        "Wang M",
+        "Yang R"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42451045/",
+      "exposure": "Ultra-processed food intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This structured narrative review does not report an original human study of incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "42451086|Vitamin D|Stroke",
+      "pmid": "42451086",
+      "pmcid": "PMC13363698",
+      "published_date": "2026-06-25",
+      "title": "Vitamin D Signaling in Neurodegenerative Disorders: Mechanisms, Therapeutic Potential, and Clinical Implications.",
+      "authors": [
+        "Soni N",
+        "Debnath N",
+        "Rekapally E",
+        "Jabbar A",
+        "Tyagi SC",
+        "Bissa B",
+        "Tyagi N"
+      ],
+      "journal": "Nutrients",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42451086/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article is a review of vitamin D signaling and neurodegenerative disorders.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "42452429|Ketones|Atrial fibrillation",
+      "pmid": "42452429",
+      "pmcid": "PMC13362377",
+      "published_date": "2026-06-25",
+      "title": "Association Between Endogenous Ketosis and Risk of Atrial Fibrillation in Intensive Care Versus General Ward Patients: A Retrospective Cohort Study.",
+      "authors": [
+        "Maduray K",
+        "Zhong J"
+      ],
+      "journal": "Journal of clinical medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+      "exposure": "Ketones",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort reported an adjusted association between endogenous urinary ketosis and incident atrial fibrillation in ICU patients.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.79,
+        "effect_type": "OR",
+        "ci_lower": 0.64,
+        "ci_upper": 0.98,
+        "p_value": 0.032,
+        "ci_confidence_level": 95,
+        "total_n": 10251,
+        "cases": null,
+        "comparison_type": "urine ketone positivity versus no urine ketone positivity",
+        "design": "retrospective cohort study",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "intensive care unit patients without preexisting atrial fibrillation or flutter",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The final analytic cohort included a general ward cohort (<i>n</i> = 13,641) and an ICU cohort (<i>n</i> = 10,251).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "After adjustment, urine ketone positivity remained independently associated with reduced odds of incident AF (adjusted OR 0.79, 95% CI 0.64-0.98, <i>p</i> = 0.032).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment, urine ketone positivity remained independently associated with reduced odds of incident AF (adjusted OR 0.79, 95% CI 0.64-0.98, <i>p</i> = 0.032).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "After adjustment, urine ketone positivity remained independently associated with reduced odds of incident AF (adjusted OR 0.79, 95% CI 0.64-0.98, <i>p</i> = 0.032).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "urine ketone positivity and elevated serum β-hydroxybutyrate were associated with lower incidence of AF (5.2% vs. 6.8%",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "This retrospective cohort study utilized the MIMIC-IV v3.1 database.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Ketosis was defined as urine ketone positivity (≥20 mg/dL) or serum β-hydroxybutyrate (≥1.0 mmol/L).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42452429/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "0.032",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted OR",
+        "effect_is_adjusted": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:59:41.740069-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "17069347|Omega-3 fatty acids|Cardiovascular disease",
+    "17069878|Alcohol|Coronary heart disease",
+    "17069878|Eggs|Coronary heart disease",
+    "17069878|Processed meat intake|Coronary heart disease",
+    "17070445|Antioxidants|Cardiovascular disease",
+    "17070445|Antioxidants|Coronary heart disease",
+    "17070445|Vitamin A|Cardiovascular disease",
+    "17070445|Vitamin A|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17069878|Eggs|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "17069347|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "17069347",
+      "pmcid": "",
+      "published_date": "2006-07-01",
+      "title": "Fatty acid composition of habitual omnivore and vegetarian diets.",
+      "authors": [
+        "Mann N",
+        "Pirotta Y",
+        "O'Connell S",
+        "Li D",
+        "Kelly F",
+        "Sinclair A"
+      ],
+      "journal": "Lipids",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17069347/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study measures fatty acid intake and plasma levels without reporting incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17069878|Alcohol|Coronary heart disease",
+      "pmid": "17069878",
+      "pmcid": "",
+      "published_date": "2007-02-01",
+      "title": "Health-related behaviours as predictors of mortality and morbidity in Australian Aborigines.",
+      "authors": [
+        "Burke V",
+        "Zhao Y",
+        "Lee AH",
+        "Hunter E",
+        "Spargo RM",
+        "Gracey M",
+        "Smith RM",
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "No alcohol-specific coronary heart disease incidence estimate is reported separately from clustered behaviors.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17069878|Eggs|Coronary heart disease",
+      "pmid": "17069878",
+      "pmcid": "",
+      "published_date": "2007-02-01",
+      "title": "Health-related behaviours as predictors of mortality and morbidity in Australian Aborigines.",
+      "authors": [
+        "Burke V",
+        "Zhao Y",
+        "Lee AH",
+        "Hunter E",
+        "Spargo RM",
+        "Gracey M",
+        "Smith RM",
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+      "exposure": "Eggs",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This longitudinal human study reports coronary heart disease risk associated with egg consumption.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.59,
+        "effect_type": "HR",
+        "ci_lower": 1.11,
+        "ci_upper": 6.04,
+        "p_value": 0.027659244401376678,
+        "ci_confidence_level": 95,
+        "total_n": 514,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "1988-89 to the end of 2002",
+        "continent": "Australia",
+        "country": "Australia",
+        "location": "Western Australia",
+        "ethnicity": "NA",
+        "population": "Western Australian Aborigines aged 15-88 years",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 1988-89, a survey of Western Australian Aborigines (256 women, 258 men) aged 15-88 years documented diet, alcohol and smoking habits.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods; total_n derived from reported group counts 256 + 258 = 514"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Coronary heart disease risk increased with smoking (HR 2.62, 95% CI: 1.19, 5.75), consumption of processed meats >once/week (HR 2.21, 95% CI: 1.05, 4.63), eggs >twice/week (HR 2.59, 95% CI: 1.11, 6.04) and using spreads on bread (HR 3.14.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Coronary heart disease risk increased with smoking (HR 2.62, 95% CI: 1.19, 5.75), consumption of processed meats >once/week (HR 2.21, 95% CI: 1.05, 4.63), eggs >twice/week (HR 2.59, 95% CI: 1.11, 6.04) and using spreads on bread (HR 3.14.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Linkage to mortality and hospital admissions to the end of 2002 provided longitudinal data for modelling of coronary heart disease endpoints and all-cause mortality using Cox regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "In 1988-89, a survey of Western Australian Aborigines (256 women, 258 men) aged 15-88 years documented diet, alcohol and smoking habits. Linkage to mortality and hospital admissions to the end of 2002 provided longitudinal data",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Western Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "256 women, 258 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "documented diet, alcohol and smoking habits",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.4321620218496065,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "17069878|Processed meat intake|Coronary heart disease",
+      "pmid": "17069878",
+      "pmcid": "",
+      "published_date": "2007-02-01",
+      "title": "Health-related behaviours as predictors of mortality and morbidity in Australian Aborigines.",
+      "authors": [
+        "Burke V",
+        "Zhao Y",
+        "Lee AH",
+        "Hunter E",
+        "Spargo RM",
+        "Gracey M",
+        "Smith RM",
+        "Beilin LJ",
+        "Puddey IB"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+      "exposure": "Processed meat intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This longitudinal human study reports coronary heart disease risk associated with processed meat consumption.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.21,
+        "effect_type": "HR",
+        "ci_lower": 1.05,
+        "ci_upper": 4.63,
+        "p_value": 0.03617205315585702,
+        "ci_confidence_level": 95,
+        "total_n": 514,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "1988-89 to the end of 2002",
+        "continent": "Australia",
+        "country": "Australia",
+        "location": "Western Australia",
+        "ethnicity": "NA",
+        "population": "Western Australian Aborigines aged 15-88 years",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 1988-89, a survey of Western Australian Aborigines (256 women, 258 men) aged 15-88 years documented diet, alcohol and smoking habits.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods; total_n derived from reported group counts 256 + 258 = 514"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Coronary heart disease risk increased with smoking (HR 2.62, 95% CI: 1.19, 5.75), consumption of processed meats >once/week (HR 2.21, 95% CI: 1.05, 4.63), eggs >twice/week (HR 2.59, 95% CI: 1.11, 6.04) and using spreads on bread (HR 3.14.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Coronary heart disease risk increased with smoking (HR 2.62, 95% CI: 1.19, 5.75), consumption of processed meats >once/week (HR 2.21, 95% CI: 1.05, 4.63), eggs >twice/week (HR 2.59, 95% CI: 1.11, 6.04) and using spreads on bread (HR 3.14.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Linkage to mortality and hospital admissions to the end of 2002 provided longitudinal data for modelling of coronary heart disease endpoints and all-cause mortality using Cox regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "In 1988-89, a survey of Western Australian Aborigines (256 women, 258 men) aged 15-88 years documented diet, alcohol and smoking habits. Linkage to mortality and hospital admissions to the end of 2002 provided longitudinal data",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Objective"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Western Australian Aborigines",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "256 women, 258 men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "documented diet, alcohol and smoking habits",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17069878/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3785188696405836,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "17070445|Antioxidants|Cardiovascular disease",
+      "pmid": "17070445",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Antioxidants and coronary artery disease among individuals with type 1 diabetes: Findings from the Pittsburgh Epidemiology of Diabetes Complications Study.",
+      "authors": [
+        "Costacou T",
+        "Zgibor JC",
+        "Evans RW",
+        "Tyurina YY",
+        "Kagan VE",
+        "Orchard TJ"
+      ],
+      "journal": "Journal of diabetes and its complications",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports incident coronary artery disease rather than the cardiovascular disease composite endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17070445|Antioxidants|Coronary heart disease",
+      "pmid": "17070445",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Antioxidants and coronary artery disease among individuals with type 1 diabetes: Findings from the Pittsburgh Epidemiology of Diabetes Complications Study.",
+      "authors": [
+        "Costacou T",
+        "Zgibor JC",
+        "Evans RW",
+        "Tyurina YY",
+        "Kagan VE",
+        "Orchard TJ"
+      ],
+      "journal": "Journal of diabetes and its complications",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+      "exposure": "Antioxidants",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human study evaluates serum antioxidants before incident coronary artery disease in type 1 diabetes.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 121,
+        "cases": 54,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study within a prospective cohort",
+        "timing": "10-year prospective follow-up",
+        "continent": null,
+        "country": null,
+        "location": "Pittsburgh",
+        "ethnicity": "NA",
+        "population": "People with childhood-onset type 1 diabetes",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Samples and risk factors used in analyses were identified from the earliest exam prior to incidence in cases (54 cases, 67 controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods; total_n derived from reported group counts 54 + 67 = 121"
+          },
+          "cases": {
+            "excerpt": "Samples and risk factors used in analyses were identified from the earliest exam prior to incidence in cases (54 cases, 67 controls). None of the antioxidant measures (alpha-tocopherol, gamma-tocopherol, retinol, TAR) showed protection against incident CAD overall.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Subjects were identified from the Pittsburgh Epidemiology of Diabetes Complications Study (EDC) cohort, a 10-year prospective study of childhood-onset type 1 diabetes.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "a 10-year prospective study of childhood-onset type 1 diabetes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Pittsburgh Epidemiology of Diabetes Complications Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "We evaluated the effect of serum antioxidants and total antioxidant reserve (TAR) on coronary artery disease (CAD) incidence in type 1 diabetes.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "17070445|Vitamin A|Cardiovascular disease",
+      "pmid": "17070445",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Antioxidants and coronary artery disease among individuals with type 1 diabetes: Findings from the Pittsburgh Epidemiology of Diabetes Complications Study.",
+      "authors": [
+        "Costacou T",
+        "Zgibor JC",
+        "Evans RW",
+        "Tyurina YY",
+        "Kagan VE",
+        "Orchard TJ"
+      ],
+      "journal": "Journal of diabetes and its complications",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+      "exposure": "Vitamin A",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports incident coronary artery disease rather than the cardiovascular disease composite endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17070445|Vitamin A|Coronary heart disease",
+      "pmid": "17070445",
+      "pmcid": "",
+      "published_date": "2006",
+      "title": "Antioxidants and coronary artery disease among individuals with type 1 diabetes: Findings from the Pittsburgh Epidemiology of Diabetes Complications Study.",
+      "authors": [
+        "Costacou T",
+        "Zgibor JC",
+        "Evans RW",
+        "Tyurina YY",
+        "Kagan VE",
+        "Orchard TJ"
+      ],
+      "journal": "Journal of diabetes and its complications",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+      "exposure": "Vitamin A",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human study evaluates serum retinol before incident coronary artery disease in type 1 diabetes.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 121,
+        "cases": 54,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study within a prospective cohort",
+        "timing": "10-year prospective follow-up",
+        "continent": null,
+        "country": null,
+        "location": "Pittsburgh",
+        "ethnicity": "NA",
+        "population": "People with childhood-onset type 1 diabetes",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Samples and risk factors used in analyses were identified from the earliest exam prior to incidence in cases (54 cases, 67 controls).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods; total_n derived from reported group counts 54 + 67 = 121"
+          },
+          "cases": {
+            "excerpt": "Samples and risk factors used in analyses were identified from the earliest exam prior to incidence in cases (54 cases, 67 controls). None of the antioxidant measures (alpha-tocopherol, gamma-tocopherol, retinol, TAR) showed protection against incident CAD overall.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Subjects were identified from the Pittsburgh Epidemiology of Diabetes Complications Study (EDC) cohort, a 10-year prospective study of childhood-onset type 1 diabetes.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "a 10-year prospective study of childhood-onset type 1 diabetes",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Pittsburgh Epidemiology of Diabetes Complications Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "None of the antioxidant measures (alpha-tocopherol, gamma-tocopherol, retinol, TAR) showed protection against incident CAD overall.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17070445/",
+            "location": "Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

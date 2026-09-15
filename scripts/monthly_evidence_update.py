@@ -3681,6 +3681,7 @@ def _finalize_track_from_indexes(
     publication_date_end: str | None,
 ) -> dict[str, Any]:
     """Finalize validated contexts while consuming the three stage indexes."""
+    from scripts.dietary_only_policy import apply_record
     results = []
     wald_confidence_intervals = 0
     wald_p_values = 0
@@ -3801,6 +3802,7 @@ def _finalize_track_from_indexes(
                 }
             )
         final = dual_screening.apply_whole_food_subtype_disposition(final)
+        final = apply_record(final, base.get("exposure"))
         final["track"] = track
         results.append(final)
         status = str(final["final_status"])

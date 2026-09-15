@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:36:04.067176-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "14553958|Potassium|Hemorrhagic stroke",
+    "14553958|Potassium|Ischemic stroke",
+    "14553958|Potassium|Stroke",
+    "14556117|Flaxseed|Cardiovascular disease",
+    "14556117|Genistein|Cardiovascular disease",
+    "14556117|Soy isoflavones|Cardiovascular disease",
+    "14556117|Soy|Cardiovascular disease",
+    "14559767|Olive|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 14553958|Potassium|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "14553958|Potassium|Hemorrhagic stroke",
+      "pmid": "14553958",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "Serum potassium and stroke risk among treated hypertensive adults.",
+      "authors": [
+        "Smith NL",
+        "Lemaitre RN",
+        "Heckbert SR",
+        "Kaplan RC",
+        "Tirschwell DL",
+        "Longstreth WT",
+        "Psaty BM"
+      ],
+      "journal": "American journal of hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+      "exposure": "Potassium",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The case-control study reports incident hemorrhagic stroke associated with pre-event serum potassium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 3.29,
+        "effect_type": "OR",
+        "ci_lower": 1.45,
+        "ci_upper": 7.48,
+        "p_value": 0.0044369842487890256,
+        "ci_confidence_level": 95,
+        "total_n": 2522,
+        "cases": 125,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based case-control study",
+        "timing": "most recent serum potassium measurement in the year before the index date",
+        "continent": null,
+        "country": null,
+        "location": "Group Health Cooperative",
+        "ethnicity": "NA",
+        "population": "treated hypertensive adults, 30 to 79 years old",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results; total_n derived from reported group counts 125 + 2397 = 2522"
+          },
+          "cases": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "an on-going, population-based, case-control study of incident stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "the most recent serum K(+) measure in the year before the index date",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Group Health Cooperative (GHC)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Serum potassium (K(+)) levels were collected from GHC laboratory database.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.4185457611709432,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14553958|Potassium|Ischemic stroke",
+      "pmid": "14553958",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "Serum potassium and stroke risk among treated hypertensive adults.",
+      "authors": [
+        "Smith NL",
+        "Lemaitre RN",
+        "Heckbert SR",
+        "Kaplan RC",
+        "Tirschwell DL",
+        "Longstreth WT",
+        "Psaty BM"
+      ],
+      "journal": "American journal of hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+      "exposure": "Potassium",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The case-control study reports incident ischemic stroke associated with pre-event serum potassium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.04,
+        "effect_type": "OR",
+        "ci_lower": 1.14,
+        "ci_upper": 3.64,
+        "p_value": 0.016073088436939255,
+        "ci_confidence_level": 95,
+        "total_n": 2990,
+        "cases": 593,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based case-control study",
+        "timing": "most recent serum potassium measurement in the year before the index date",
+        "continent": null,
+        "country": null,
+        "location": "Group Health Cooperative",
+        "ethnicity": "NA",
+        "population": "treated hypertensive adults, 30 to 79 years old",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results; total_n derived from reported group counts 593 + 2397 = 2990"
+          },
+          "cases": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk of ischemic (odds ratio [OR]: 2.04; 95% confidence interval [CI]: 1.14-3.64) and hemorrhagic stroke (OR: 3.29; 95% CI: 1.45-7.48) in adjusted analyses.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "an on-going, population-based, case-control study of incident stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "the most recent serum K(+) measure in the year before the index date",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Group Health Cooperative (GHC)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Serum potassium (K(+)) levels were collected from GHC laboratory database.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.29616753889349856,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14553958|Potassium|Stroke",
+      "pmid": "14553958",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "Serum potassium and stroke risk among treated hypertensive adults.",
+      "authors": [
+        "Smith NL",
+        "Lemaitre RN",
+        "Heckbert SR",
+        "Kaplan RC",
+        "Tirschwell DL",
+        "Longstreth WT",
+        "Psaty BM"
+      ],
+      "journal": "American journal of hypertension",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+      "exposure": "Potassium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The study evaluates incident stroke, although it reports effect estimates separately by stroke subtype.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3115,
+        "cases": 718,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based case-control study",
+        "timing": "most recent serum potassium measurement in the year before the index date",
+        "continent": null,
+        "country": null,
+        "location": "Group Health Cooperative",
+        "ethnicity": "NA",
+        "population": "treated hypertensive adults, 30 to 79 years old",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results; total_n derived from reported group counts 593 + 125 + 2397 = 3115"
+          },
+          "cases": {
+            "excerpt": "Among 593 ischemic and 125 hemorrhagic stroke cases, and 2397 controls, few subjects were hypokalemic: 3%, 6%, and 2%, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results; cases derived from reported group counts 593 + 125 = 718"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Using the normal range of serum K(+) as a reference (3.5 to 5.0 mM/L), hypokalemia was associated with an elevated risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "an on-going, population-based, case-control study of incident stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "the most recent serum K(+) measure in the year before the index date",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Group Health Cooperative (GHC)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Serum potassium (K(+)) levels were collected from GHC laboratory database.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14553958/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "14556117|Flaxseed|Cardiovascular disease",
+      "pmid": "14556117",
+      "pmcid": "",
+      "published_date": "2003-06-01",
+      "title": "[Phytoestrogens].",
+      "authors": [
+        "Zittermann A"
+      ],
+      "journal": "Zentralblatt fur Gynakologie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14556117/",
+      "exposure": "Flaxseed",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article critically reviews available controlled clinical trials rather than reporting an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14556117|Genistein|Cardiovascular disease",
+      "pmid": "14556117",
+      "pmcid": "",
+      "published_date": "2003-06-01",
+      "title": "[Phytoestrogens].",
+      "authors": [
+        "Zittermann A"
+      ],
+      "journal": "Zentralblatt fur Gynakologie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14556117/",
+      "exposure": "Genistein",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article critically reviews available controlled clinical trials rather than reporting an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14556117|Soy isoflavones|Cardiovascular disease",
+      "pmid": "14556117",
+      "pmcid": "",
+      "published_date": "2003-06-01",
+      "title": "[Phytoestrogens].",
+      "authors": [
+        "Zittermann A"
+      ],
+      "journal": "Zentralblatt fur Gynakologie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14556117/",
+      "exposure": "Soy isoflavones",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article critically reviews available controlled clinical trials rather than reporting an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14556117|Soy|Cardiovascular disease",
+      "pmid": "14556117",
+      "pmcid": "",
+      "published_date": "2003-06-01",
+      "title": "[Phytoestrogens].",
+      "authors": [
+        "Zittermann A"
+      ],
+      "journal": "Zentralblatt fur Gynakologie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14556117/",
+      "exposure": "Soy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This article critically reviews available controlled clinical trials rather than reporting an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "14559767|Olive|Myocardial infarction",
+      "pmid": "14559767",
+      "pmcid": "",
+      "published_date": "2003-10-01",
+      "title": "Is the Mediterranean diet relevant to myocardial infarction? Olive oil consumption versus geographical latitude.",
+      "authors": [
+        "Jongbloet PH"
+      ],
+      "journal": "International journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/14559767/",
+      "exposure": "Olive",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The supplied title and terms do not establish a myocardial infarction incidence outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

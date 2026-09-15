@@ -1,4 +1,5 @@
 import json
+import copy
 import tempfile
 import unittest
 from dataclasses import replace
@@ -14,7 +15,7 @@ def runtime(name="chatgpt"):
     return screening.TrackRuntime(
         name=name, client=Mock(), first_model="gpt-5.6-luna",
         second_model="gpt-5.6-sol" if name == "chatgpt" else "claude-opus-5",
-        full_text_model="gpt-5.6-luna" if name == "chatgpt" else "gemini-3.7",
+        full_text_model="gpt-5.6-luna" if name == "chatgpt" else "gemini-3.7-flash",
         api_style="responses" if name == "chatgpt" else "chat_completions",
     )
 
@@ -42,8 +43,8 @@ class ValidationRunnerTests(unittest.TestCase):
     def test_requested_provider_versions_accept_provider_and_date_aliases(self):
         accepted = {
             "validation-r2": ["claude-opus-5", "anthropic/claude-opus-5", "anthropic/claude-opus-5-20260901", "claude-opus-5.0-2026-09-01"],
-            "validation-r3": ["gemini-3.7", "vertex_ai/gemini-3.7-20260901", "google/gemini-3-7-2026-09-01"],
-            "adjudicate": ["claude-fable-5.1", "anthropic/claude-fable-5.1-20260901", "claude-fable-5-1-2026-09-01"],
+            "validation-r3": ["gemini-3.7-flash", "gemini-3.7", "vertex_ai/gemini-3.7-20260901", "google/gemini-3-7-2026-09-01"],
+            "adjudicate": ["gpt-6-astra", "openai/gpt-6-astra-20260901", "gpt-6-astra-2026-09-01"],
         }
         for stage, models in accepted.items():
             for model in models:
@@ -53,8 +54,8 @@ class ValidationRunnerTests(unittest.TestCase):
     def test_requested_provider_versions_reject_adjacent_or_different_models(self):
         rejected = {
             "validation-r2": ["claude-opus-4.6", "claude-opus-5.1", "claude-opus-5-1", "claude-opus-6", "anthropic/claude-sonnet-5", "claude-opus-5-latest"],
-            "validation-r3": ["gemini-3.6", "gemini-3.70", "google/gemini-4.7", "gemini-3.7-flash"],
-            "adjudicate": ["claude-fable-5", "claude-fable-5.10", "anthropic/claude-fable-5.2", "claude-opus-5.1", "claude-fable-5.1-latest"],
+            "validation-r3": ["gemini-3.6", "gemini-3.70", "google/gemini-4.7", "gemini-3.7-pro", "gemini-3.8-flash"],
+            "adjudicate": ["claude-astra-5", "gpt-6-astra0", "anthropic/claude-astra-5.2", "claude-opus-5.1", "gpt-6-astra-latest"],
         }
         for stage, models in rejected.items():
             for model in models:
@@ -127,6 +128,26 @@ class ValidationRunnerTests(unittest.TestCase):
             self.assertEqual(runner.share_first_screen(root, candidate, screening.CHATGPT_FIRST_MODEL), shared)
             self.assertEqual(json.loads((root / "chatgpt_first_screen.json").read_text()), source)
 
+    def test_validation_final_source_hash_stays_stable_across_read_validation(self):
+        candidate = candidates()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            screening.save_json(root / "chatgpt_first_screen.json", first_packet(candidate))
+            runner.share_first_screen(root, candidate, screening.CHATGPT_FIRST_MODEL)
+            finalized = [{"created_at": "old", "results": [{"effect": 0.9}]},
+                         {"created_at": "new", "results": [{"effect": 0.9}]},
+                         {"created_at": "newest", "results": [{"effect": 1.2}]}]
+            with patch.object(runner.monthly, "_validated_finalization_inputs", return_value=({}, {}, {}, {}, {})), patch.object(runner.monthly, "_finalize_track_from_indexes", side_effect=finalized), patch.object(runner.monthly, "apply_reclassification_wording_boundaries", side_effect=lambda c, p: p):
+                first = runner.finalize_validation(root, runtime("claude_gemini"), candidate)
+                path = root / "claude_gemini_final_screening.json"
+                saved_bytes = path.read_bytes()
+                second = runner.finalize_validation(root, runtime("claude_gemini"), candidate)
+                self.assertEqual(first, second)
+                self.assertEqual(path.read_bytes(), saved_bytes)
+                with self.assertRaises(screening.ScreeningValidationError):
+                    runner.finalize_validation(root, runtime("claude_gemini"), candidate)
+                self.assertEqual(path.read_bytes(), saved_bytes)
+
     def test_incomplete_r1_cannot_be_shared(self):
         candidate = candidates()
         source = first_packet(candidate)
@@ -140,7 +161,7 @@ class ValidationRunnerTests(unittest.TestCase):
                 runner.share_first_screen(root, candidate, screening.CHATGPT_FIRST_MODEL)
             self.assertFalse((root / "claude_gemini_first_screen.json").exists())
 
-    def test_all_stage_order_keeps_gpt_primary_and_never_applies_validation(self):
+    def test_all_stage_order_applies_only_after_comparison_and_astra(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(screening, "configure_runtime", side_effect=lambda name, _: runtime(name)):
             root = Path(directory)
             task = runner.ValidationRunner(root, root / "outputs", root / "reports")
@@ -148,8 +169,61 @@ class ValidationRunnerTests(unittest.TestCase):
                 task.run("all")
             names = [call.args[0] for call in stage.call_args_list]
             self.assertEqual(names, list(runner.STAGES))
-            self.assertLess(names.index("gpt-apply"), names.index("validation-r2"))
-            self.assertEqual([name for name in names if "apply" in name], ["gpt-apply"])
+            self.assertLess(names.index("compare"), names.index("adjudicate"))
+            self.assertLess(names.index("adjudicate"), names.index("reconciled-apply"))
+            self.assertEqual([name for name in names if "apply" in name], ["reconciled-apply"])
+
+    def test_follow_on_stops_without_paid_calls_when_r1_did_not_finish(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(screening, "configure_runtime", side_effect=lambda name, _: runtime(name)):
+            root = Path(directory)
+            task = runner.ValidationRunner(root, root / "outputs", root / "reports")
+            with patch.object(task, "run_stage") as stages:
+                with self.assertRaises(runner.PipelineBlocked):
+                    task.run("after-r1", wait_for_r1=True)
+            stages.assert_not_called()
+            self.assertEqual(task.state["error"]["error_code"], "r1_incomplete")
+
+    def test_follow_on_preserves_completed_r1_and_runs_remaining_stages(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(screening, "configure_runtime", side_effect=lambda name, _: runtime(name)):
+            root = Path(directory)
+            screening.save_json(root / "chatgpt_first_screen.json", first_packet(candidates()))
+            task = runner.ValidationRunner(root, root / "outputs", root / "reports")
+            with patch.object(task, "run_stage") as stages:
+                task.run("after-r1", wait_for_r1=True)
+            self.assertEqual([call.args[0] for call in stages.call_args_list], list(runner.STAGES[1:]))
+            self.assertEqual(task.state["canonical_track"], "combined")
+
+    def test_compare_adjudicate_apply_retains_richer_nonpoolable_source_without_calls(self):
+        candidate = candidates()
+        base = next(iter(screening.expected_contexts(candidate).values()))
+        left = {**base, "final_status": "ELIGIBLE_NOT_POOLABLE", "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+                "eligibility": "INCLUDE", "authors": ["Smith A"], "reason": "Retained without pooling.",
+                "extraction": {"effect_size": None, "effect_type": "RR", "total_n": None},
+                "jbi": {"grade": "Good", "score_percent": 90}}
+        right = copy.deepcopy(left)
+        right["extraction"].update(effect_size=0.7, ci_lower=0.5, ci_upper=0.9, total_n=1000)
+        sources = {"chatgpt": {"results": [left]}, "claude_gemini": {"results": [right]}}
+        with tempfile.TemporaryDirectory() as directory, patch.object(screening, "configure_runtime", side_effect=lambda name, _: runtime(name)):
+            root = Path(directory)
+            task = runner.ValidationRunner(root, root / "outputs", root / "reports")
+            screening.save_json(root / "candidates.json", candidate)
+            with patch.object(task, "_validated_source_packets", return_value=sources), patch.object(runner, "preflight") as probe, patch.object(runner, "astra_transport") as model, patch.object(runner.monthly, "CACHE_DIR", root / "cache"):
+                task._execute("compare")
+                task._execute("adjudicate")
+                applied = task._execute("reconciled-apply")
+            model.assert_not_called()
+            probe.assert_not_called()
+            self.assertEqual(applied["status_counts"], {"ELIGIBLE_NOT_POOLABLE": 1})
+            caches = list((root / "cache").glob("*/*_all.json"))
+            self.assertTrue(caches)
+            for path in caches:
+                saved = json.loads(path.read_text())
+                self.assertEqual(saved["canonical_track"], "combined")
+                self.assertEqual(saved["screening_stats"]["pooling_records"], 0)
+                for study in saved["studies"]:
+                    self.assertEqual(study["combined_source"], "claude_gemini")
+                    self.assertEqual(study["Effect Size"], 0.7)
+                    self.assertFalse(study["scientific_pooling_eligible"])
 
     def test_later_model_unavailability_does_not_preflight_or_block_r1(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(screening, "configure_runtime", side_effect=lambda name, _: runtime(name)):
@@ -204,14 +278,14 @@ class ValidationRunnerTests(unittest.TestCase):
             self.assertEqual(snapshot["deferred_batches"], 2)
             self.assertIsNone(runner.checkpoint_snapshot(root, {"input_digest": "def", "total_contexts": 100})["total_contexts"])
 
-    def test_fable_transport_has_no_tools_and_retains_cost_even_bad_json(self):
+    def test_astra_transport_has_no_tools_and_retains_cost_even_bad_json(self):
         client = Mock()
-        raw = client.chat.completions.with_raw_response.create.return_value
+        raw = client.responses.with_raw_response.create.return_value
         raw.headers = {"x-litellm-response-cost": "0.0123"}
-        raw.parse.return_value = SimpleNamespace(id="response123", choices=[SimpleNamespace(message=SimpleNamespace(content="INVALID JSON"))], usage=SimpleNamespace(prompt_tokens=100, completion_tokens=30, prompt_tokens_details=SimpleNamespace(cached_tokens=20)))
-        request = {"model": "claude-fable-5.1", "system": "Only title abstract mesh", "input": {"title": "Cohort", "abstract": "N=100", "mesh": []}, "response_schema": {"type": "object"}}
-        receipt = runner.fable_transport(client, request)
-        kwargs = client.chat.completions.with_raw_response.create.call_args.kwargs
+        raw.parse.return_value = SimpleNamespace(id="response123", output_text="INVALID JSON", usage=SimpleNamespace(input_tokens=100, output_tokens=30, input_tokens_details=SimpleNamespace(cached_tokens=20)))
+        request = {"model": "gpt-6-astra", "system": "Only title abstract mesh", "input": {"title": "Cohort", "abstract": "N=100", "mesh": []}, "response_schema": {"type": "object"}}
+        receipt = runner.astra_transport(client, request)
+        kwargs = client.responses.with_raw_response.create.call_args.kwargs
         self.assertNotIn("tools", kwargs)
         self.assertNotIn("full_text", json.dumps(kwargs))
         self.assertEqual(receipt["actual_cost_usd"], 0.0123)

@@ -30,7 +30,7 @@ from scripts.dual_screening import add_wald_derivations
 from scripts.relaxed_poolability import POLICY_INSTRUCTIONS
 
 
-COMPARISON_VERSION = 1
+COMPARISON_VERSION = 2
 FABLE_PROMPT_VERSION = 3
 TRACKS = ("chatgpt", "claude+gemini")
 VALUE_FIELDS = ("total_n", "effect_type", "effect_size", "ci_lower", "ci_upper", "ci_confidence_level", "p_value")
@@ -172,7 +172,10 @@ def _records(packet: dict[str, Any]) -> dict[tuple[str, str, str], dict[str, Any
 def _status(record: dict[str, Any] | None) -> str:
     if record is None:
         return "MISSING"
-    status = _line(record.get("final_status") or record.get("eligibility")).upper()
+    value = record.get("final_status") or record.get("full_text_status") or record.get("eligibility")
+    if isinstance(value, dict):
+        value = value.get("decision")
+    status = _line(value).upper()
     if status not in {"EXCLUDE", "INCLUDE", "INCLUDE_META", "ELIGIBLE_NOT_POOLABLE", "ELIGIBLE_SUBTYPE_REVIEW"}:
         raise ComparisonValidationError(f"Unknown final screening status {status!r}.")
     return status
@@ -236,6 +239,38 @@ def _uncertainty_equal(left: dict[str, Any], right: dict[str, Any]) -> bool:
     return not left_ci and not right_ci and a is None and b is None
 
 
+def nonpoolable_status_resolution(chatgpt, claude_gemini):
+    """Resolve nonpoolable status pairs for display without a pooling decision.
+
+    Explicit human decisions remain authoritative. No agreement about numeric
+    values or eligibility for pooling is inferred from the automatic resolution.
+    """
+    records = {'chatgpt': chatgpt, 'claude_gemini': claude_gemini}
+    if not all(isinstance(row, dict) for row in records.values()):
+        return None
+    for row in records.values():
+        authority = str(row.get('decision_authority') or row.get('decision_origin') or '').strip().lower()
+        resolution = str((row.get('combined_adjudication') or {}).get('resolution') or '').upper()
+        if (row.get('manual_review') or row.get('manual_adjudication') or row.get('human_adjudication')
+                or row.get('manual_full_text_adjudication') or row.get('manual_full_text_review')
+                or ('PENDING' not in resolution and any(word in resolution for word in ('HUMAN', 'MANUAL')))
+                or row.get('combined_manual_authority') or authority in {'human', 'manual', 'human_manual_review'}):
+            return None
+    statuses = {}
+    for track, row in records.items():
+        eligibility = row.get('eligibility')
+        if isinstance(eligibility, dict):eligibility = eligibility.get('decision')
+        fallback = 'EXCLUDE' if str(eligibility or '').strip().upper() == 'EXCLUDE' else ''
+        statuses[track] = str(row.get('final_status') or row.get('full_text_status') or fallback).strip().upper()
+    if set(statuses.values()) == {'ELIGIBLE_NOT_POOLABLE'}:
+        from scripts.nonpoolable_display_selection import select_display_source
+        return select_display_source(chatgpt, claude_gemini)
+    if set(statuses.values()) != {'EXCLUDE', 'ELIGIBLE_NOT_POOLABLE'}:
+        return None
+    return {'retained_track': next(track for track, status in statuses.items() if status == 'ELIGIBLE_NOT_POOLABLE'),
+            'final_status': 'ELIGIBLE_NOT_POOLABLE'}
+
+
 def compare_final_packets(
     chatgpt_packet: dict[str, Any],
     validation_packet: dict[str, Any],
@@ -243,16 +278,29 @@ def compare_final_packets(
 ) -> dict[str, Any]:
     """Report inclusion differences and total N/effect/CI-or-p disagreements.
 
-    Cases, verbal evidence, exposure-measurement labels, and pooling/JBI status
-    differences alone are intentionally outside this comparison's scope.
+    Cases, verbal evidence, exposure-measurement labels, and JBI grades alone
+    remain outside this comparison. A difference in eligibility for pooling is
+    adjudicated unless it is covered by an explicit nonpoolable retention rule.
     """
     indexed = [_records(packet) for packet in (chatgpt_packet, validation_packet)]
     articles = {str(item.get("pmid")): item for item in (candidates or {}).get("articles", [])}
     records = []
+    nonpoolable_resolutions = []
     keys = sorted(indexed[0].keys() | indexed[1].keys())
     for key in keys:
         pair = [index.get(key) for index in indexed]
         statuses = [_status(item) for item in pair]
+        resolution = nonpoolable_status_resolution(*pair)
+        if resolution:
+            selected = 0 if resolution['retained_track'] == 'chatgpt' else 1
+            retained = copy.deepcopy(pair[selected])
+            retained.update(eligibility='INCLUDE', final_status='ELIGIBLE_NOT_POOLABLE',
+                            full_text_status='ELIGIBLE_NOT_POOLABLE', scientific_pooling_eligible=False,
+                            nonpoolable_status_resolution=resolution)
+            nonpoolable_resolutions.append({**resolution, 'context_id': retained.get('context_id') or '|'.join(key),
+                                            'source_statuses': dict(zip(('chatgpt','claude_gemini'),statuses)),
+                                            'record': retained})
+            continue
         # A missing excluded-only record is a coverage problem, also report it.
         included = [_included(status) for status in statuses]
         if statuses[0] == statuses[1] == "EXCLUDE":
@@ -275,6 +323,10 @@ def compare_final_packets(
             else:
                 reasons.append(f"This context has no final record in {missing_pipeline}")
         elif all(included):
+            nonpoolable = [status in {"ELIGIBLE_NOT_POOLABLE", "ELIGIBLE_SUBTYPE_REVIEW"} for status in statuses]
+            if nonpoolable[0] != nonpoolable[1]:
+                fields.append("poolability")
+                reasons.append("One pipeline permits pooling while the other retains the context as nonpoolable")
             if not numeric_equal(values[0]["total_n"], values[1]["total_n"], integer=True):
                 fields.append("total_n")
                 reasons.append("Total sample sizes differ or one is missing")
@@ -307,6 +359,7 @@ def compare_final_packets(
         "validation_track": "claude+gemini", "compared_contexts": len(keys),
         "discrepancy_count": len(records), "discrepancy_articles": len({item["PMID"] for item in records}),
         "records": records,
+        "nonpoolable_status_resolutions": nonpoolable_resolutions,
     }
 
 

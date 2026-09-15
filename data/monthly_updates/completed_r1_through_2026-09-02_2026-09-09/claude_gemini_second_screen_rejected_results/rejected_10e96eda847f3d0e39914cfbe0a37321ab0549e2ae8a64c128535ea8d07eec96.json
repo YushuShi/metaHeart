@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T12:05:45.579814-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "34238147|Tea|Heart failure",
+    "34243604|Butyric acid|Stroke",
+    "34244009|Calcium|Heart failure",
+    "34244740|Calcium|Cardiovascular disease",
+    "34244740|Calcium|Myocardial infarction",
+    "34244740|Mineral supplements|Cardiovascular disease",
+    "34244740|Mineral supplements|Myocardial infarction",
+    "34244740|Vitamin D|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 34244740|Calcium|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "34238147|Tea|Heart failure",
+      "pmid": "34238147",
+      "pmcid": "",
+      "published_date": "2022",
+      "title": "The Cardiovascular Benefits of Caffeinated Beverages: Real or Surreal? \"Metron Ariston - All in Moderation\".",
+      "authors": [
+        "Manolis AA",
+        "Manolis TA",
+        "Apostolopoulos EJ",
+        "Melita H",
+        "Manolis AS"
+      ],
+      "journal": "Current medicinal chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34238147/",
+      "exposure": "Tea",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of caffeinated beverages and cardiovascular health, not an original study of tea intake and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34243604|Butyric acid|Stroke",
+      "pmid": "34243604",
+      "pmcid": "",
+      "published_date": "2021-07-01",
+      "title": "Role of microbiota-derived short-chain fatty acids in nervous system disorders.",
+      "authors": [
+        "Mirzaei R",
+        "Bouzari B",
+        "Hosseini-Fard SR",
+        "Mazaheri M",
+        "Ahmadyousefi Y",
+        "Abdi M",
+        "Jalalifar S",
+        "Karimitabar Z",
+        "Teimoori A",
+        "Keyvani H",
+        "Zamani F",
+        "Yousefimashouf R",
+        "Karampoor S"
+      ],
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34243604/",
+      "exposure": "Butyric acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of microbiota-derived short-chain fatty acids in neurological disorders with no original incident stroke analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34244009|Calcium|Heart failure",
+      "pmid": "34244009",
+      "pmcid": "",
+      "published_date": "2022-01-01",
+      "title": "Hypocalcemic cardiomyopathy - A rare and reversible entity.",
+      "authors": [
+        "da Silva Santos T",
+        "de Carvalho AC"
+      ],
+      "journal": "The American journal of emergency medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34244009/",
+      "exposure": "Calcium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "Single non-comparative case report of hypocalcemic cardiomyopathy, not an original comparative study of incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34244740|Calcium|Cardiovascular disease",
+      "pmid": "34244740",
+      "pmcid": "",
+      "published_date": "2022-09-03",
+      "title": "Cardiovascular risks associated with calcium supplementation in patients with osteoporosis: a nationwide cohort study.",
+      "authors": [
+        "Kim KJ",
+        "Kim MS",
+        "Hong N",
+        "Bae JH",
+        "Kim KJ",
+        "Kim NH",
+        "Rhee Y",
+        "Lee J",
+        "Kim SG"
+      ],
+      "journal": "European heart journal. Cardiovascular pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nationwide propensity-matched cohort reporting incident composite cardiovascular disease risk for calcium supplement users versus non-users.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.12,
+        "effect_type": "HR",
+        "ci_lower": 0.99,
+        "ci_upper": 1.28,
+        "p_value": 0.08,
+        "ci_confidence_level": 95,
+        "total_n": 22594,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "median follow-up of 54 months",
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "patients with osteoporosis taking calcium supplementation for at least 90 days",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "From a nationwide health screening database in South Korea, a total of 11 297 patients with osteoporosis who had taken calcium supplementation with or without vitamin D for at least 90 days [total calcium group; calcium supplementation only (CaO), n = 567; calcium supplementation in combination with vitamin D (CaD), n = 10 730] were matched at a 1:1 ratio to patients who had not taken calcium supplements (control group) by using propensity scores.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods; total_n derived from reported group counts 11297 + 567 + 10730 = 22594"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Over a median follow-up of 54 months, the incidence rate of composite cardiovascular diseases (CVDs) per 1000 person-years was not different between the groups: 9.73 in the total calcium group and 8.97 in the control group [adjusted hazard ratio (HR): 1.12; 95% confidence interval (CI): 0.99-1.28; P = 0.08]. However, calcium supplementation without vitamin D was associated with an increased risk of composite CVD (HR: 1.54; 95% CI: 1.17-2.04; P &lt; 0.01), especially non-fatal myocardial infarction (HR: 1.89; 95% CI: 1.23-2.91; P &lt; 0.01), compared with no calcium supplementation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Over a median follow-up of 54 months, the incidence rate of composite cardiovascular diseases (CVDs) per 1000 person-years was not different between the groups: 9.73 in the total calcium group and 8.97 in the control group [adjusted hazard ratio (HR): 1.12; 95% confidence interval (CI): 0.99-1.28; P = 0.08].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = 0.08",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "the incidence rate of composite cardiovascular diseases (CVDs) per 1000 person-years was not different between the groups: 9.73 in the total calcium group and 8.97 in the control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "cardiovascular risks associated with calcium supplementation in patients with osteoporosis: a nationwide cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 54 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "From a nationwide health screening database in South Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.08",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34244740|Calcium|Myocardial infarction",
+      "pmid": "34244740",
+      "pmcid": "",
+      "published_date": "2022-09-03",
+      "title": "Cardiovascular risks associated with calcium supplementation in patients with osteoporosis: a nationwide cohort study.",
+      "authors": [
+        "Kim KJ",
+        "Kim MS",
+        "Hong N",
+        "Bae JH",
+        "Kim KJ",
+        "Kim NH",
+        "Rhee Y",
+        "Lee J",
+        "Kim SG"
+      ],
+      "journal": "European heart journal. Cardiovascular pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports a calcium-supplementation-specific hazard ratio for incident non-fatal myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.89,
+        "effect_type": "HR",
+        "ci_lower": 1.23,
+        "ci_upper": 2.91,
+        "p_value": 0.01,
+        "ci_confidence_level": 95,
+        "total_n": 1134,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "median follow-up of 54 months",
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "patients with osteoporosis taking calcium supplementation without vitamin D versus matched non-users",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "However, calcium supplementation without vitamin D was associated with an increased risk of composite CVD (HR: 1.54; 95% CI: 1.17-2.04; P &lt; 0.01), especially non-fatal myocardial infarction (HR: 1.89; 95% CI: 1.23-2.91; P &lt; 0.01), compared with no calcium supplementation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "However, calcium supplementation without vitamin D was associated with an increased risk of composite CVD (HR: 1.54; 95% CI: 1.17-2.04; P &lt; 0.01), especially non-fatal myocardial infarction (HR: 1.89; 95% CI: 1.23-2.91; P &lt; 0.01), compared with no calcium supplementation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P &lt; 0.01",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a nationwide cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 54 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "From a nationwide health screening database in South Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "who had taken calcium supplementation with or without vitamin D for at least 90 days",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34244740|Mineral supplements|Cardiovascular disease",
+      "pmid": "34244740",
+      "pmcid": "",
+      "published_date": "2022-09-03",
+      "title": "Cardiovascular risks associated with calcium supplementation in patients with osteoporosis: a nationwide cohort study.",
+      "authors": [
+        "Kim KJ",
+        "Kim MS",
+        "Hong N",
+        "Bae JH",
+        "Kim KJ",
+        "Kim NH",
+        "Rhee Y",
+        "Lee J",
+        "Kim SG"
+      ],
+      "journal": "European heart journal. Cardiovascular pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+      "exposure": "Mineral supplements",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Calcium supplement use represents a mineral supplement exposure, and incident composite cardiovascular disease risk is reported for supplement users versus non-users.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.12,
+        "effect_type": "HR",
+        "ci_lower": 0.99,
+        "ci_upper": 1.28,
+        "p_value": 0.08,
+        "ci_confidence_level": 95,
+        "total_n": 22594,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "median follow-up of 54 months",
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "patients with osteoporosis using calcium supplements with or without vitamin D",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "From a nationwide health screening database in South Korea, a total of 11 297 patients with osteoporosis who had taken calcium supplementation with or without vitamin D for at least 90 days [total calcium group; calcium supplementation only (CaO), n = 567; calcium supplementation in combination with vitamin D (CaD), n = 10 730] were matched at a 1:1 ratio to patients who had not taken calcium supplements (control group) by using propensity scores.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods; total_n derived from reported group counts 11297 + 567 + 10730 = 22594"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Over a median follow-up of 54 months, the incidence rate of composite cardiovascular diseases (CVDs) per 1000 person-years was not different between the groups: 9.73 in the total calcium group and 8.97 in the control group [adjusted hazard ratio (HR): 1.12; 95% confidence interval (CI): 0.99-1.28; P = 0.08]. However, calcium supplementation without vitamin D was associated with an increased risk of composite CVD (HR: 1.54; 95% CI: 1.17-2.04; P &lt; 0.01), especially non-fatal myocardial infarction (HR: 1.89; 95% CI: 1.23-2.91; P &lt; 0.01), compared with no calcium supplementation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Over a median follow-up of 54 months, the incidence rate of composite cardiovascular diseases (CVDs) per 1000 person-years was not different between the groups: 9.73 in the total calcium group and 8.97 in the control group [adjusted hazard ratio (HR): 1.12; 95% confidence interval (CI): 0.99-1.28; P = 0.08].",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = 0.08",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "9.73 in the total calcium group and 8.97 in the control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a nationwide cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 54 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "From a nationwide health screening database in South Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "MeSH terms"
+          }
+        },
+        "p_value_reported_as": "0.08",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34244740|Mineral supplements|Myocardial infarction",
+      "pmid": "34244740",
+      "pmcid": "",
+      "published_date": "2022-09-03",
+      "title": "Cardiovascular risks associated with calcium supplementation in patients with osteoporosis: a nationwide cohort study.",
+      "authors": [
+        "Kim KJ",
+        "Kim MS",
+        "Hong N",
+        "Bae JH",
+        "Kim KJ",
+        "Kim NH",
+        "Rhee Y",
+        "Lee J",
+        "Kim SG"
+      ],
+      "journal": "European heart journal. Cardiovascular pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+      "exposure": "Mineral supplements",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Calcium (mineral) supplement use without vitamin D is linked to incident non-fatal myocardial infarction with an endpoint-specific hazard ratio.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.89,
+        "effect_type": "HR",
+        "ci_lower": 1.23,
+        "ci_upper": 2.91,
+        "p_value": 0.01,
+        "ci_confidence_level": 95,
+        "total_n": 1134,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "median follow-up of 54 months",
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "patients with osteoporosis using calcium supplements without vitamin D versus matched non-users",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "However, calcium supplementation without vitamin D was associated with an increased risk of composite CVD (HR: 1.54; 95% CI: 1.17-2.04; P &lt; 0.01), especially non-fatal myocardial infarction (HR: 1.89; 95% CI: 1.23-2.91; P &lt; 0.01), compared with no calcium supplementation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "However, calcium supplementation without vitamin D was associated with an increased risk of composite CVD (HR: 1.54; 95% CI: 1.17-2.04; P &lt; 0.01), especially non-fatal myocardial infarction (HR: 1.89; 95% CI: 1.23-2.91; P &lt; 0.01), compared with no calcium supplementation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P &lt; 0.01",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "compared with no calcium supplementation",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a nationwide cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Over a median follow-up of 54 months",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "From a nationwide health screening database in South Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+            "location": "MeSH terms"
+          }
+        },
+        "p_value_reported_as": "<0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34244740|Vitamin D|Cardiovascular disease",
+      "pmid": "34244740",
+      "pmcid": "",
+      "published_date": "2022-09-03",
+      "title": "Cardiovascular risks associated with calcium supplementation in patients with osteoporosis: a nationwide cohort study.",
+      "authors": [
+        "Kim KJ",
+        "Kim MS",
+        "Hong N",
+        "Bae JH",
+        "Kim KJ",
+        "Kim NH",
+        "Rhee Y",
+        "Lee J",
+        "Kim SG"
+      ],
+      "journal": "European heart journal. Cardiovascular pharmacotherapy",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34244740/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Vitamin D is only given in combination with calcium and no vitamin D-specific estimate for cardiovascular disease incidence is reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

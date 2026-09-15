@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T03:44:17.494403-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "22570770|Eicosapentaenoic acid|Cardiovascular disease",
+    "22570770|Western pattern diet|Cardiovascular disease",
+    "22570955|Vitamin D|Cardiovascular disease",
+    "22571914|Alcohol|Heart failure",
+    "22572495|Iron|Coronary heart disease",
+    "22572495|Iron|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 22572495|Iron|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "22570770|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "22570770",
+      "pmcid": "PMC3335257",
+      "published_date": "2012",
+      "title": "Health implications of high dietary omega-6 polyunsaturated Fatty acids.",
+      "authors": [
+        "Patterson E",
+        "Wall R",
+        "Fitzgerald GF",
+        "Ross RP",
+        "Stanton C"
+      ],
+      "journal": "Journal of nutrition and metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22570770/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of omega-6 and omega-3 PUFA and inflammatory disease, not an original study of eicosapentaenoic acid and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22570770|Western pattern diet|Cardiovascular disease",
+      "pmid": "22570770",
+      "pmcid": "PMC3335257",
+      "published_date": "2012",
+      "title": "Health implications of high dietary omega-6 polyunsaturated Fatty acids.",
+      "authors": [
+        "Patterson E",
+        "Wall R",
+        "Fitzgerald GF",
+        "Ross RP",
+        "Stanton C"
+      ],
+      "journal": "Journal of nutrition and metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22570770/",
+      "exposure": "Western pattern diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review discussing the Western diet fatty acid ratio, with no original data on cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22570955|Vitamin D|Cardiovascular disease",
+      "pmid": "22570955",
+      "pmcid": "",
+      "published_date": "2012",
+      "title": "The relation of vitamin D deficiency with puberty and insulin resistance in obese children and adolescents.",
+      "authors": [
+        "Buyukinan M",
+        "Ozen S",
+        "Kokkun S",
+        "Saz EU"
+      ],
+      "journal": "Journal of pediatric endocrinology & metabolism : JPEM",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22570955/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports vitamin D status with puberty and insulin resistance in obese children; incident cardiovascular disease is only mentioned speculatively and is not an outcome.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22571914|Alcohol|Heart failure",
+      "pmid": "22571914",
+      "pmcid": "",
+      "published_date": "2012-06-01",
+      "title": "Alterations in cardiac structure and function in a murine model of chronic alcohol consumption.",
+      "authors": [
+        "Law BA",
+        "Levick SP",
+        "Carver WE"
+      ],
+      "journal": "Microscopy and microanalysis : the official journal of Microscopy Society of America, Microbeam Analysis Society, Microscopical Society of Canada",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22571914/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "The study is an experiment in ethanol-fed mice, not a human study of heart failure incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22572495|Iron|Coronary heart disease",
+      "pmid": "22572495",
+      "pmcid": "PMC3861068",
+      "published_date": "2012",
+      "title": "Serum ferritin-a novel risk factor in acute myocardial infarction.",
+      "authors": [
+        "Holay MP",
+        "Choudhary AA",
+        "Suryawanshi SD"
+      ],
+      "journal": "Indian heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is acute myocardial infarction only; no separate coronary heart disease incidence result is given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "22572495|Iron|Myocardial infarction",
+      "pmid": "22572495",
+      "pmcid": "PMC3861068",
+      "published_date": "2012",
+      "title": "Serum ferritin-a novel risk factor in acute myocardial infarction.",
+      "authors": [
+        "Holay MP",
+        "Choudhary AA",
+        "Suryawanshi SD"
+      ],
+      "journal": "Indian heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Human case-control study reporting an adjusted odds ratio for high serum ferritin (body iron status biomarker) and acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 5.72,
+        "effect_type": "OR",
+        "ci_lower": 2.16,
+        "ci_upper": 15.17,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 150,
+        "cases": 75,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Hospital patients aged 30-70 years with acute myocardial infarction and age- and gender-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Hospital based case-control study of 75 cases of AMI, and 75 age and equal number of age, and gender-matched controls without having AMI in the age group of 30-70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, methods; total_n derived from reported group counts 75 + 75 = 150"
+          },
+          "cases": {
+            "excerpt": "Hospital based case-control study of 75 cases of AMI, and 75 age and equal number of age, and gender-matched controls without having AMI in the age group of 30-70 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After controlling for all conventional risk factors, in multiple logistic regression analysis, high ferritin was significantly associated with AMI. (adjusted OR=5.72, 95% CI=2.16-15.17, P < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "(adjusted OR=5.72, 95% CI=2.16-15.17, P < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P < 0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "ferritin > 200 μg/L",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Hospital based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Hospital based case-control study of 75 cases of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Median serum ferritin levels were significantly higher in cases (220 μg/L) than controls (155 μg/L)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22572495/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T17:35:12.620887-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "36228591|Vitamin B6|Cardiovascular disease",
+    "36229204|Potassium|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 36228591|Vitamin B6|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "36228591|Vitamin B6|Cardiovascular disease",
+      "pmid": "36228591",
+      "pmcid": "",
+      "published_date": "2023",
+      "title": "Dietary Folate, Vitamin B6, and Vitamin B12 and Risk of Cardiovascular Diseases among Individuals with Type 2 Diabetes: A Case-Control Study.",
+      "authors": [
+        "Wu S",
+        "Feng P",
+        "Li W",
+        "Zhuo S",
+        "Lu W",
+        "Chen P",
+        "Sui Y",
+        "Fang S",
+        "Yang Z",
+        "Ye Y"
+      ],
+      "journal": "Annals of nutrition & metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+      "exposure": "Vitamin B6",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports newly diagnosed cardiovascular disease associated with dietary vitamin B6 intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.47,
+        "effect_type": "OR",
+        "ci_lower": 0.3,
+        "ci_upper": 0.76,
+        "p_value": 0.002,
+        "ci_confidence_level": 95,
+        "total_n": 838,
+        "cases": 419,
+        "comparison_type": "highest quartile versus lowest quartile",
+        "design": "hospital-based case-control study",
+        "timing": "newly diagnosed cardiovascular disease",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "Chinese",
+        "population": "patients with type 2 diabetes",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A hospital-based case-control study of 419 patients with T2D and newly diagnosed CVD and 419 age- (±5 years) and sex-matched T2D-only controls was carried out in China.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods; total_n derived from reported group counts 419 + 419 = 838"
+          },
+          "cases": {
+            "excerpt": "A hospital-based case-control study of 419 patients with T2D and newly diagnosed CVD and 419 age- (±5 years) and sex-matched T2D-only controls was carried out in China.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Compared with the lowest quartile, the multivariable-adjusted ORs and 95% CIs for highest quartile were 0.32 (95% CI: 0.20, 0.52; p trend <0.001) for folate, 0.47 (95% CI: 0.30, 0.76; p trend = 0.002) for vitamin B6, and 1.02 (95% CI: 0.67, 1.55; p trend = 0.841) for vitamin B12.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with the lowest quartile, the multivariable-adjusted ORs and 95% CIs for highest quartile were 0.32 (95% CI: 0.20, 0.52; p trend <0.001) for folate, 0.47 (95% CI: 0.30, 0.76; p trend = 0.002) for vitamin B6, and 1.02 (95% CI: 0.67, 1.55; p trend = 0.841) for vitamin B12.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "0.47 (95% CI: 0.30, 0.76; p trend = 0.002) for vitamin B6",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Compared with the lowest quartile, the multivariable-adjusted ORs and 95% CIs for highest quartile were",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "A hospital-based case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "newly diagnosed CVD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "was carried out in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Chinese patients with T2D",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, objective"
+          },
+          "location": {
+            "excerpt": "was carried out in China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "A validated 79-item semi-quantitative food-frequency questionnaire administered in face-to-face interviews was used to measure dietary B-vitamin intake.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36228591/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "p trend = 0.002",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted OR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "36229204|Potassium|Atrial fibrillation",
+      "pmid": "36229204",
+      "pmcid": "",
+      "published_date": "2022-10-18",
+      "title": "[Association study between the KCNE family gene polymorphisms of potassium channel gene and the susceptibility of atrial fibrillation].",
+      "authors": [
+        "Qin M",
+        "Tao JR",
+        "Liu ZJ",
+        "Hu WY",
+        "Yan PY",
+        "Wang R",
+        "Zhang Y",
+        "Xu GJ"
+      ],
+      "journal": "Zhonghua yi xue za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36229204/",
+      "exposure": "Potassium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study evaluates potassium-channel gene polymorphisms rather than potassium exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

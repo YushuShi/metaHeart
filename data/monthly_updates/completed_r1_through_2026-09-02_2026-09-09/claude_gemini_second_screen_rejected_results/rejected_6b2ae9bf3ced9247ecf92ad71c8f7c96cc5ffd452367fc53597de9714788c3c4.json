@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T08:18:40.402394-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "29093302|Potassium|Cardiovascular disease",
+    "29094199|Oleic acid|Heart failure",
+    "29094199|Olive oil intake|Heart failure",
+    "29094199|Olive|Heart failure",
+    "29098137|Selenium|Heart failure"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29094199|Oleic acid|Heart failure",
+  "results": [
+    {
+      "context_id": "29093302|Potassium|Cardiovascular disease",
+      "pmid": "29093302",
+      "pmcid": "PMC5742378",
+      "published_date": "2018-01-05",
+      "title": "Effectiveness of a Self-monitoring Device for Urinary Sodium-to-Potassium Ratio on Dietary Improvement in Free-Living Adults: a Randomized Controlled Trial.",
+      "authors": [
+        "Iwahori T",
+        "Ueshima H",
+        "Ohgami N",
+        "Yamashita H",
+        "Miyagawa N",
+        "Kondo K",
+        "Torii S",
+        "Yoshita K",
+        "Shiga T",
+        "Ohkubo T",
+        "Arima H",
+        "Miura K"
+      ],
+      "journal": "Journal of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29093302/",
+      "exposure": "Potassium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The trial reported only changes in urinary sodium-to-potassium ratio, sodium and potassium excretion, blood pressure and body weight, with no incident cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29094199|Oleic acid|Heart failure",
+      "pmid": "29094199",
+      "pmcid": "PMC6519072",
+      "published_date": "2018-12-01",
+      "title": "Relation between plasma phospholipid oleic acid and risk of heart failure.",
+      "authors": [
+        "Morin SJ",
+        "Gaziano JM",
+        "Djoussé L"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+      "exposure": "Oleic acid",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective nested case-control study relating plasma phospholipid oleic acid to incident heart failure with quartile-specific adjusted odds ratios.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.05,
+        "effect_type": "OR",
+        "ci_lower": 0.72,
+        "ci_upper": 1.54,
+        "p_value": 0.8013849811224767,
+        "ci_confidence_level": 95,
+        "total_n": 1576,
+        "cases": 788,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "male physicians in the Physicians' Health Study",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This prospective nested case-control study was based on 788 incident HF cases and 788 controls from the Physicians' Health Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract methods; total_n derived from reported group counts 788 + 788 = 1576"
+          },
+          "cases": {
+            "excerpt": "This prospective nested case-control study was based on 788 incident HF cases and 788 controls from the Physicians' Health Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract methods"
+          },
+          "effect_size": {
+            "excerpt": "In a conditional logistic regression, multivariable adjusted-odds ratios (95% confidence interval) for HF across consecutive quartiles of oleic acid were 1.0 (reference), 1.10 (0.79-1.54), 1.02 (0.72-1.44), and 1.05 (0.72-1.54).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract results"
+          },
+          "confidence_interval": {
+            "excerpt": "In a conditional logistic regression, multivariable adjusted-odds ratios (95% confidence interval) for HF across consecutive quartiles of oleic acid were 1.0 (reference), 1.10 (0.79-1.54), 1.02 (0.72-1.44), and 1.05 (0.72-1.54).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract results"
+          },
+          "design": {
+            "excerpt": "This prospective nested case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract methods"
+          },
+          "timing": {
+            "excerpt": "prospective nested case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract methods"
+          },
+          "continent": {
+            "excerpt": "from the Physicians' Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "we sought to examine the relation of plasma phospholipid oleic acid with HF in a male cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract background"
+          },
+          "exposure_measurement": {
+            "excerpt": "Plasma phospholipid fatty acids were measured using gas chromatography",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+            "location": "abstract methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.19395419747368245,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "29094199|Olive oil intake|Heart failure",
+      "pmid": "29094199",
+      "pmcid": "PMC6519072",
+      "published_date": "2018-12-01",
+      "title": "Relation between plasma phospholipid oleic acid and risk of heart failure.",
+      "authors": [
+        "Morin SJ",
+        "Gaziano JM",
+        "Djoussé L"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+      "exposure": "Olive oil intake",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study measured plasma phospholipid oleic acid, not olive oil intake; olive oil is mentioned only incidentally as a dietary source.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29094199|Olive|Heart failure",
+      "pmid": "29094199",
+      "pmcid": "PMC6519072",
+      "published_date": "2018-12-01",
+      "title": "Relation between plasma phospholipid oleic acid and risk of heart failure.",
+      "authors": [
+        "Morin SJ",
+        "Gaziano JM",
+        "Djoussé L"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29094199/",
+      "exposure": "Olive",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "No estimate for olive or olive food intake is reported; the exposure assessed was a circulating fatty acid biomarker.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29098137|Selenium|Heart failure",
+      "pmid": "29098137",
+      "pmcid": "PMC5659335",
+      "published_date": "2017-08-29",
+      "title": "A Rare Cause of Cardiomyopathy: A Case of Selenium Deficiency Causing Severe Cardiomyopathy that Improved on Supplementation.",
+      "authors": [
+        "Munguti CM",
+        "Al Rifai M",
+        "Shaheen W"
+      ],
+      "journal": "Cureus",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29098137/",
+      "exposure": "Selenium",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a single non-comparative case report of selenium-deficient cardiomyopathy improving with supplementation, not a comparative incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

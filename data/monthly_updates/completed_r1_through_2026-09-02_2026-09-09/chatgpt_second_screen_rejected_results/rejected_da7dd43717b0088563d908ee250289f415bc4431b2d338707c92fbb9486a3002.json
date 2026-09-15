@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T19:25:54.432134-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "39567654|Dairy|Cardiovascular disease",
+    "39567654|Fermented foods|Cardiovascular disease",
+    "39567654|Yogurt|Cardiovascular disease",
+    "39567969|Magnesium|Cardiovascular disease",
+    "39567981|Calcium|Cardiovascular disease",
+    "39567981|Calcium|Stroke",
+    "39568514|Legumes|Cardiovascular disease",
+    "39570908|Alcohol|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 39567654|Yogurt|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "39567654|Dairy|Cardiovascular disease",
+      "pmid": "39567654",
+      "pmcid": "",
+      "published_date": "2025-04-01",
+      "title": "The prolonged impact of swapping non-fermented with fermented dairy products on cardiovascular disease: the ATTICA cohort study (2002-2022).",
+      "authors": [
+        "Kouvari M",
+        "Tsiampalis T",
+        "Kosti RI",
+        "Damigou E",
+        "Chrysohoou C",
+        "Anastasiou G",
+        "Koutsogianni AD",
+        "Liberopoulos E",
+        "Tsioufis C",
+        "Sfikakis PP",
+        "Pitsavos C",
+        "Panagiotakos D",
+        "ATTICA study group"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident cardiovascular disease associated with fermented dairy intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.82,
+        "effect_type": "HR",
+        "ci_lower": 0.58,
+        "ci_upper": 0.95,
+        "p_value": 0.11490367852747783,
+        "ci_confidence_level": 95,
+        "total_n": 1988,
+        "cases": 718,
+        "comparison_type": "Per 1-serving increase in fermented dairy consumption",
+        "design": "Prospective cohort study",
+        "timing": "20 years",
+        "continent": null,
+        "country": "Greece",
+        "location": "Attica, Greece",
+        "ethnicity": "NA",
+        "population": "Participants free of cardiovascular disease at recruitment",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "CVD evaluation was performed in three follow-up time points at 5, 10 and 20 years, in n = 1988 participants (718 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "cases": {
+            "excerpt": "CVD evaluation was performed in three follow-up time points at 5, 10 and 20 years, in n = 1988 participants (718 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Participants reported >2 servings/day of fermented dairy products had 1.5 times lower risk to develop CVD compared with their lower level of consumption. Multi-adjusted analysis revealed similar cardioprotective properties per 1 serving increase in dairy consumption of fermented dairy products (Hazard Ratio (HR) = 0.82, 95% Confidence Interval (95%CI) (0.58, 0.95)) as well as when the ratios of fermented:total dairy products (0.90, (0.53, 0.95)) and fermented:non-fermented dairy products (0.74, (0.39, 0.92)) were ≥0.76 and ≥2.5, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Multi-adjusted analysis revealed similar cardioprotective properties per 1 serving increase in dairy consumption of fermented dairy products (Hazard Ratio (HR) = 0.82, 95% Confidence Interval (95%CI) (0.58, 0.95)) as well as when the ratios of fermented:total dairy products (0.90, (0.53, 0.95)) and fermented:non-fermented dairy products (0.74, (0.39, 0.92)) were ≥0.76 and ≥2.5, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "per 1 serving increase in dairy consumption of fermented dairy products",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "the ATTICA cohort study (2002-2022)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "20-year fatal/non-fatal cardiovascular disease (CVD) incidence was examined",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, objective"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "n = 3042 free-of-CVD men and women from Attica, Greece, were recruited",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "free-of-CVD men and women from Attica, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary assessment was based on a validated semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12587830310818598,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "No",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "39567654|Fermented foods|Cardiovascular disease",
+      "pmid": "39567654",
+      "pmcid": "",
+      "published_date": "2025-04-01",
+      "title": "The prolonged impact of swapping non-fermented with fermented dairy products on cardiovascular disease: the ATTICA cohort study (2002-2022).",
+      "authors": [
+        "Kouvari M",
+        "Tsiampalis T",
+        "Kosti RI",
+        "Damigou E",
+        "Chrysohoou C",
+        "Anastasiou G",
+        "Koutsogianni AD",
+        "Liberopoulos E",
+        "Tsioufis C",
+        "Sfikakis PP",
+        "Pitsavos C",
+        "Panagiotakos D",
+        "ATTICA study group"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+      "exposure": "Fermented foods",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident cardiovascular disease associated specifically with fermented dairy foods.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.82,
+        "effect_type": "HR",
+        "ci_lower": 0.58,
+        "ci_upper": 0.95,
+        "p_value": 0.11490367852747783,
+        "ci_confidence_level": 95,
+        "total_n": 1988,
+        "cases": 718,
+        "comparison_type": "Per 1-serving increase in fermented dairy consumption",
+        "design": "Prospective cohort study",
+        "timing": "20 years",
+        "continent": null,
+        "country": "Greece",
+        "location": "Attica, Greece",
+        "ethnicity": "NA",
+        "population": "Participants free of cardiovascular disease at recruitment",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "CVD evaluation was performed in three follow-up time points at 5, 10 and 20 years, in n = 1988 participants (718 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "cases": {
+            "excerpt": "CVD evaluation was performed in three follow-up time points at 5, 10 and 20 years, in n = 1988 participants (718 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Participants reported >2 servings/day of fermented dairy products had 1.5 times lower risk to develop CVD compared with their lower level of consumption. Multi-adjusted analysis revealed similar cardioprotective properties per 1 serving increase in dairy consumption of fermented dairy products (Hazard Ratio (HR) = 0.82, 95% Confidence Interval (95%CI) (0.58, 0.95)) as well as when the ratios of fermented:total dairy products (0.90, (0.53, 0.95)) and fermented:non-fermented dairy products (0.74, (0.39, 0.92)) were ≥0.76 and ≥2.5, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Multi-adjusted analysis revealed similar cardioprotective properties per 1 serving increase in dairy consumption of fermented dairy products (Hazard Ratio (HR) = 0.82, 95% Confidence Interval (95%CI) (0.58, 0.95)) as well as when the ratios of fermented:total dairy products (0.90, (0.53, 0.95)) and fermented:non-fermented dairy products (0.74, (0.39, 0.92)) were ≥0.76 and ≥2.5, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "per 1 serving increase in dairy consumption of fermented dairy products",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "the ATTICA cohort study (2002-2022)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "20-year fatal/non-fatal cardiovascular disease (CVD) incidence was examined",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, objective"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "n = 3042 free-of-CVD men and women from Attica, Greece, were recruited",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "free-of-CVD men and women from Attica, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary assessment was based on a validated semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.12587830310818598,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "No",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "39567654|Yogurt|Cardiovascular disease",
+      "pmid": "39567654",
+      "pmcid": "",
+      "published_date": "2025-04-01",
+      "title": "The prolonged impact of swapping non-fermented with fermented dairy products on cardiovascular disease: the ATTICA cohort study (2002-2022).",
+      "authors": [
+        "Kouvari M",
+        "Tsiampalis T",
+        "Kosti RI",
+        "Damigou E",
+        "Chrysohoou C",
+        "Anastasiou G",
+        "Koutsogianni AD",
+        "Liberopoulos E",
+        "Tsioufis C",
+        "Sfikakis PP",
+        "Pitsavos C",
+        "Panagiotakos D",
+        "ATTICA study group"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+      "exposure": "Yogurt",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident cardiovascular disease for a direct comparison of whole-fat and low-fat yogurt.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.35,
+        "effect_type": "HR",
+        "ci_lower": 1.02,
+        "ci_upper": 1.58,
+        "p_value": 0.007185195743837339,
+        "ci_confidence_level": 95.0,
+        "total_n": 1988,
+        "cases": 718,
+        "comparison_type": "Higher versus lower",
+        "design": "Prospective cohort study",
+        "timing": "20 years",
+        "continent": null,
+        "country": "Greece",
+        "location": "Attica, Greece",
+        "ethnicity": "NA",
+        "population": "Participants free of cardiovascular disease at recruitment",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "CVD evaluation was performed in three follow-up time points at 5, 10 and 20 years, in n = 1988 participants (718 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "cases": {
+            "excerpt": "CVD evaluation was performed in three follow-up time points at 5, 10 and 20 years, in n = 1988 participants (718 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Substitution of low-fat with whole-fat yogurt increased CVD risk (1.35, (1.02, 1.58)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Substitution of low-fat with whole-fat yogurt increased CVD risk (1.35, (1.02, 1.58)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Substitution of low-fat with whole-fat yogurt",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "the ATTICA cohort study (2002-2022)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "20-year fatal/non-fatal cardiovascular disease (CVD) incidence was examined",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, objective"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "n = 3042 free-of-CVD men and women from Attica, Greece, were recruited",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          },
+          "gender": {
+            "excerpt": "free-of-CVD men and women from Attica, Greece",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary assessment was based on a validated semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39567654/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11164037278098071,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "No",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "39567969|Magnesium|Cardiovascular disease",
+      "pmid": "39567969",
+      "pmcid": "PMC11580479",
+      "published_date": "2024-11-20",
+      "title": "Association of magnesium intake with predicted atherosclerotic lesions and cardiovascular risk in young adults based on PDAY score: a cross-sectional study.",
+      "authors": [
+        "Song Q",
+        "Song L",
+        "Liu H",
+        "Tan H",
+        "Yang B",
+        "Fan C",
+        "Liu L"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39567969/",
+      "exposure": "Magnesium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study evaluates predicted atherosclerotic lesions and risk factors rather than incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39567981|Calcium|Cardiovascular disease",
+      "pmid": "39567981",
+      "pmcid": "PMC11580643",
+      "published_date": "2024-11-20",
+      "title": "Systematic review of Mendelian randomization studies on antihypertensive drugs.",
+      "authors": [
+        "Fan B",
+        "Zhang J",
+        "Zhao JV"
+      ],
+      "journal": "BMC medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39567981/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39567981|Calcium|Stroke",
+      "pmid": "39567981",
+      "pmcid": "PMC11580643",
+      "published_date": "2024-11-20",
+      "title": "Systematic review of Mendelian randomization studies on antihypertensive drugs.",
+      "authors": [
+        "Fan B",
+        "Zhang J",
+        "Zhao JV"
+      ],
+      "journal": "BMC medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39567981/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39568514|Legumes|Cardiovascular disease",
+      "pmid": "39568514",
+      "pmcid": "PMC11577150",
+      "published_date": "2024-12-30",
+      "title": "Glycemic impact of cereal and legume-based bakery products: Implications for chronic disease management.",
+      "authors": [
+        "Naveed H",
+        "Sultan W",
+        "Awan KA",
+        "Imtiaz A",
+        "Yaqoob S",
+        "Al-Asmari F",
+        "Faraz A",
+        "Qian JY",
+        "Sharma A",
+        "Mugabi R",
+        "Alotaibi SS",
+        "Nayik GA"
+      ],
+      "journal": "Food chemistry: X",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39568514/",
+      "exposure": "Legumes",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review and does not report original cardiovascular disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "39570908|Alcohol|Atrial fibrillation",
+      "pmid": "39570908",
+      "pmcid": "PMC11581337",
+      "published_date": "2024",
+      "title": "The association between alcohol intake and incident atrial fibrillation in older adults: The ARIC cohort.",
+      "authors": [
+        "Li LY",
+        "Li L",
+        "Chen LY",
+        "Soliman EZ",
+        "Alonso A"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+      "exposure": "Alcohol",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports incident atrial fibrillation associated with alcohol intake in older adults.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.04,
+        "effect_type": "HR",
+        "ci_lower": 0.83,
+        "ci_upper": 1.29,
+        "p_value": 0.7273562511433056,
+        "ci_confidence_level": 95,
+        "total_n": 5131,
+        "cases": 739,
+        "comparison_type": "Higher versus lower",
+        "design": "Community-based cohort study",
+        "timing": "Between the 2011-2013 visit and 2019",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "23% Black",
+        "population": "Older adults in the ARIC cohort",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "There were 5,131 participants with mean (SD) age 75.2 (5.0) years, 41% male, 23% Black, and 739 (14%) cases of incident AF.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, results"
+          },
+          "cases": {
+            "excerpt": "There were 5,131 participants with mean (SD) age 75.2 (5.0) years, 41% male, 23% Black, and 739 (14%) cases of incident AF.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Current and former drinkers had a similar risk of AF compared to never drinkers (HR 1.04, 95% CI 0.83-1.29; HR 1.16, 95% CI 0.93-1.45).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Current and former drinkers had a similar risk of AF compared to never drinkers (HR 1.04, 95% CI 0.83-1.29; HR 1.16, 95% CI 0.93-1.45).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Current and former drinkers had a similar risk of AF compared to never drinkers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "the Atherosclerosis Risk in Communities (ARIC) cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, objective"
+          },
+          "timing": {
+            "excerpt": "Incident AF was ascertained between the 2011-2013 visit and 2019.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "23% Black",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, results"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Alcohol intake was assessed through interviewer-administered questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39570908/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11249487236587093,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

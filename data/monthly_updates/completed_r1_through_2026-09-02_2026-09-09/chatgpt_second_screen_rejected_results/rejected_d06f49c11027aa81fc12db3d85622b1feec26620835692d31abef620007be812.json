@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T12:02:13.740629-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "27666526|Dairy|Cardiovascular disease",
+    "27666526|Dairy|Myocardial infarction",
+    "27667181|Antioxidants|Ischemic stroke",
+    "27667181|Antioxidants|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 27667181|Antioxidants|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "27666526|Dairy|Cardiovascular disease",
+      "pmid": "27666526",
+      "pmcid": "",
+      "published_date": "2016-12-01",
+      "title": "Dairy food products: good or bad for cardiometabolic disease?",
+      "authors": [
+        "Lovegrove JA",
+        "Givens DI"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27666526/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "27666526|Dairy|Myocardial infarction",
+      "pmid": "27666526",
+      "pmcid": "",
+      "published_date": "2016-12-01",
+      "title": "Dairy food products: good or bad for cardiometabolic disease?",
+      "authors": [
+        "Lovegrove JA",
+        "Givens DI"
+      ],
+      "journal": "Nutrition research reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27666526/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "27667181|Antioxidants|Ischemic stroke",
+      "pmid": "27667181",
+      "pmcid": "",
+      "published_date": "2017-01-01",
+      "title": "Dietary antioxidant capacity and risk for stroke in a prospective cohort study of Swedish men and women.",
+      "authors": [
+        "Colarusso L",
+        "Serafini M",
+        "Lagerros YT",
+        "Nyren O",
+        "La Vecchia C",
+        "Rossi M",
+        "Ye W",
+        "Tavani A",
+        "Adami HO",
+        "Grotta A",
+        "Bellocco R"
+      ],
+      "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+      "exposure": "Antioxidants",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort reports dietary antioxidant capacity and incident ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.65,
+        "effect_type": "HR",
+        "ci_lower": 0.43,
+        "ci_upper": 0.99,
+        "p_value": null,
+        "ci_confidence_level": 95,
+        "total_n": 34555,
+        "cases": 860,
+        "comparison_type": "highest quartile versus lowest quartile",
+        "design": "prospective cohort study",
+        "timing": "Enrollment in 1997 through 2010",
+        "continent": null,
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Swedish National March Cohort",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The cohort study included 34 555 men and women from the Swedish National March Cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, fourth sentence"
+          },
+          "cases": {
+            "excerpt": "We identified 1186 incident cases of a first stroke, of which 860 were ischemic, 201 hemorrhagic, and 125 unspecified.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, seventh sentence"
+          },
+          "effect_size": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile had a 27% lower incidence of total stroke (HR, 0.73; 95% CI, 0.53-0.99; P<sub>trend</sub> = 0.03) and 35% lower incidence of ischemic stroke (HR, 0.65; 95% CI, 0.43-0.99; P<sub>trend</sub> = 0.01). Among men, the relationship between NEAC and risk for stroke was not statistically significant and all HRs were close to unity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile had a 27% lower incidence of total stroke (HR, 0.73; 95% CI, 0.53-0.99; P<sub>trend</sub> = 0.03) and 35% lower incidence of ischemic stroke (HR, 0.65; 95% CI, 0.43-0.99; P<sub>trend</sub> = 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "p_value": {
+            "excerpt": "ischemic stroke (HR, 0.65; 95% CI, 0.43-0.99; P<sub>trend</sub> = 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "comparison": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "design": {
+            "excerpt": "We investigated the relationship of nonenzymatic antioxidant capacity (NEAC) on risk for stroke in a large Swedish prospective cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "We achieved complete follow-up from enrollment in 1997 through 2010 by record linkage to nationwide registers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, sixth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "NEAC was assessed using a detailed food frequency questionnaire, collected at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, fifth sentence"
+          }
+        },
+        "p_value_reported_as": "P_trend = 0.01",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "NA",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "27667181|Antioxidants|Stroke",
+      "pmid": "27667181",
+      "pmcid": "",
+      "published_date": "2017-01-01",
+      "title": "Dietary antioxidant capacity and risk for stroke in a prospective cohort study of Swedish men and women.",
+      "authors": [
+        "Colarusso L",
+        "Serafini M",
+        "Lagerros YT",
+        "Nyren O",
+        "La Vecchia C",
+        "Rossi M",
+        "Ye W",
+        "Tavani A",
+        "Adami HO",
+        "Grotta A",
+        "Bellocco R"
+      ],
+      "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+      "exposure": "Antioxidants",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort reports dietary antioxidant capacity and incident total stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.73,
+        "effect_type": "HR",
+        "ci_lower": 0.53,
+        "ci_upper": 0.99,
+        "p_value": null,
+        "ci_confidence_level": 95,
+        "total_n": 34555,
+        "cases": 1186,
+        "comparison_type": "highest quartile versus lowest quartile",
+        "design": "prospective cohort study",
+        "timing": "Enrollment in 1997 through 2010",
+        "continent": null,
+        "country": "Sweden",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Swedish National March Cohort",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The cohort study included 34 555 men and women from the Swedish National March Cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, fourth sentence"
+          },
+          "cases": {
+            "excerpt": "We identified 1186 incident cases of a first stroke, of which 860 were ischemic, 201 hemorrhagic, and 125 unspecified.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, seventh sentence"
+          },
+          "effect_size": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile had a 27% lower incidence of total stroke (HR, 0.73; 95% CI, 0.53-0.99; P<sub>trend</sub> = 0.03) and 35% lower incidence of ischemic stroke (HR, 0.65; 95% CI, 0.43-0.99; P<sub>trend</sub> = 0.01). Among men, the relationship between NEAC and risk for stroke was not statistically significant and all HRs were close to unity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile had a 27% lower incidence of total stroke (HR, 0.73; 95% CI, 0.53-0.99; P<sub>trend</sub> = 0.03) and 35% lower incidence of ischemic stroke (HR, 0.65; 95% CI, 0.43-0.99; P<sub>trend</sub> = 0.01).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "p_value": {
+            "excerpt": "total stroke (HR, 0.73; 95% CI, 0.53-0.99; P<sub>trend</sub> = 0.03)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "comparison": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "design": {
+            "excerpt": "We investigated the relationship of nonenzymatic antioxidant capacity (NEAC) on risk for stroke in a large Swedish prospective cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "We achieved complete follow-up from enrollment in 1997 through 2010 by record linkage to nationwide registers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, sixth sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Compared with women in the lowest quartile of NEAC, women in the highest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, ninth sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "NEAC was assessed using a detailed food frequency questionnaire, collected at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27667181/",
+            "location": "Abstract, fifth sentence"
+          }
+        },
+        "p_value_reported_as": "P_trend = 0.03",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "NA",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

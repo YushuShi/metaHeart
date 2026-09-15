@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:07:17.871465-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "11988610|Alcohol|Hemorrhagic stroke",
+    "11991806|Vitamin E|Cardiovascular disease",
+    "11995291|Iron|Myocardial infarction",
+    "11995291|Iron|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 11988610|Alcohol|Hemorrhagic stroke",
+  "results": [
+    {
+      "context_id": "11988610|Alcohol|Hemorrhagic stroke",
+      "pmid": "11988610",
+      "pmcid": "",
+      "published_date": "2002-05-01",
+      "title": "Subarachnoid hemorrhage: a preventable disease with a heritable component.",
+      "authors": [
+        "Kissela BM",
+        "Sauerbeck L",
+        "Woo D",
+        "Khoury J",
+        "Carrozzella J",
+        "Pancioli A",
+        "Jauch E",
+        "Moomaw CJ",
+        "Shukla R",
+        "Gebel J",
+        "Fontaine R",
+        "Broderick J"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study reporting frequent alcohol use as an independent risk factor for incident subarachnoid hemorrhage, a hemorrhagic stroke event; no numeric estimate is given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 304,
+        "cases": 107,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Adults with subarachnoid hemorrhage and matched community controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Between June 1997 and February 2000, 107 cases and 197 controls were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+            "location": "Results; total_n derived from reported group counts 107 + 197 = 304"
+          },
+          "cases": {
+            "excerpt": "Between June 1997 and February 2000, 107 cases and 197 controls were enrolled.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We present a preliminary analysis of risk factors for SAH from our population-based, case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Cases were prospectively collected and matched 2:1 by age, race, and gender to controls using random digit dialing.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "affects approximately 16 000 Americans annually",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+            "location": "Background"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Personal risk factor history, family history, neuroimaging data, and genetic samples were obtained.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11988610/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "11991806|Vitamin E|Cardiovascular disease",
+      "pmid": "11991806",
+      "pmcid": "PMC134477",
+      "published_date": "2002-03-19",
+      "title": "Long-term vitamin E supplementation fails to reduce lipid peroxidation in people at cardiovascular risk: analysis of underlying factors.",
+      "authors": [
+        "Chiabrando C",
+        "Avanzini F",
+        "Rivalta C",
+        "Colombo F",
+        "Fanelli R",
+        "Palumbo G",
+        "Roncaglioni MC",
+        "PPP Collaborative Group on the antioxidant effect of vitamin E"
+      ],
+      "journal": "Current controlled trials in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11991806/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The analysis reports urinary lipid peroxidation biomarker levels with vitamin E supplementation, not incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11995291|Iron|Myocardial infarction",
+      "pmid": "11995291",
+      "pmcid": "",
+      "published_date": "2000-12-01",
+      "title": "Role of stored iron in atherosclerosis.",
+      "authors": [
+        "Howes PS",
+        "Zacharski LR",
+        "Sullivan J",
+        "Chow B"
+      ],
+      "journal": "Journal of vascular nursing : official publication of the Society for Peripheral Vascular Nursing",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11995291/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarizing evidence on stored iron and atherosclerosis with no original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11995291|Iron|Stroke",
+      "pmid": "11995291",
+      "pmcid": "",
+      "published_date": "2000-12-01",
+      "title": "Role of stored iron in atherosclerosis.",
+      "authors": [
+        "Howes PS",
+        "Zacharski LR",
+        "Sullivan J",
+        "Chow B"
+      ],
+      "journal": "Journal of vascular nursing : official publication of the Society for Peripheral Vascular Nursing",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11995291/",
+      "exposure": "Iron",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of the iron hypothesis in atherosclerosis without original stroke incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

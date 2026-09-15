@@ -1,0 +1,1251 @@
+{
+  "records": [
+    {
+      "context_id": "19766759|Alcohol|Coronary heart disease",
+      "pmid": "19766759",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "track": "claude_gemini",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in ci_or_p_value, effect_size. Source versions retained; not eligible for interim pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/55f65a5283d5687f348f26a694a0d20cb1e37189bad3a1d10991d585cdd2b0cc",
+      "differing_fields": [
+        "ci_or_p_value",
+        "effect_size"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/55f65a5283d5687f348f26a694a0d20cb1e37189bad3a1d10991d585cdd2b0cc/response_1.json",
+          "sha256": "a3bf22460270f976713af7ee6fe725de3d4fd0df87a1b9e99373b8aaf4aa5b92",
+          "row": {
+            "context_id": "19766759|Alcohol|Coronary heart disease",
+            "pmid": "19766759",
+            "pmcid": "PMC2749239",
+            "published_date": "2009-10-01",
+            "title": "Relation of alcohol consumption and coronary heart disease in hypertensive male physicians (from the Physicians' Health Study).",
+            "authors": [
+              "Britton KA",
+              "Gaziano JM",
+              "Sesso HD",
+              "Djoussé L"
+            ],
+            "journal": "The American journal of cardiology",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19766759/",
+            "exposure": "Alcohol",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "Prospective cohort study investigating the association between alcohol consumption and incident coronary heart disease in hypertensive men.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.62,
+              "effect_type": "HR",
+              "ci_lower": 0.45,
+              "ci_upper": 0.84,
+              "p_value": 0.002679939217203199,
+              "ci_confidence_level": 95,
+              "total_n": 5164,
+              "cases": 1441,
+              "comparison_type": "Higher versus lower",
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "location": "NA",
+              "ethnicity": "NA",
+              "population": "Hypertensive male physicians from the Physicians' Health Study",
+              "gender": "male",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Of 5236 subjects with prevalent hypertension at baseline, we excluded 72 subjects for missing covariate data, leaving a final sample of 5,164 subjects. Subject’s usual alcohol consumption was self-reported on a standard questionnaire with subjects being asked “How often do you usually consume alcoholic beverages?” Responses included rarely/never, 1–3 times/month, 1 time/week, 2–4 times/week, 5–6 times/week, daily, and ≥ 2 times/day.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "During an average follow-up of 17.9 years, 623 new cases of MI, 1249 cases of angina pectoris, and 1441 cases of total CHD occurred.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Results, paragraph 1"
+                },
+                "effect_size": {
+                  "excerpt": "0.62 (0.45–0.84)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Table 3"
+                },
+                "confidence_interval": {
+                  "excerpt": "0.62 (0.45–0.84)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Table 3"
+                },
+                "p_value": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Table 3"
+                },
+                "comparison": {
+                  "excerpt": "Subjects who described their alcohol consumption as rarely/never were used as the reference group for all analyses.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 5"
+                },
+                "design": {
+                  "excerpt": "Thus, we sought to prospectively evaluate whether alcohol consumption is associated with a reduced risk of myocardial infarction (MI) among hypertensive participants of the Physicians’ Health Study (PHS), a large cohort with > 20 years of follow-up.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Introduction, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "Thus, we sought to prospectively evaluate whether alcohol consumption is associated with a reduced risk of myocardial infarction (MI) among hypertensive participants of the Physicians’ Health Study (PHS)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Introduction, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "in 22,071 US male physicians without a history of MI at baseline.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 1"
+                },
+                "ethnicity": null,
+                "location": null,
+                "gender": {
+                  "excerpt": "an inverse relation between moderate alcohol consumption and CHD in hypertensive men",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/19766759/",
+                  "location": "abstract, conclusion"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Subject’s usual alcohol consumption was self-reported on a standard questionnaire with subjects being asked “How often do you usually consume alcoholic beverages?”",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 2"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+              "reported_effect_type": "HR"
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 100.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/55f65a5283d5687f348f26a694a0d20cb1e37189bad3a1d10991d585cdd2b0cc/response_2.json",
+          "sha256": "c24d27cdd2c7b8f14f27d6a8385af158c5636b65f1f261b9570cd667bdb75120",
+          "row": {
+            "context_id": "19766759|Alcohol|Coronary heart disease",
+            "pmid": "19766759",
+            "pmcid": "PMC2749239",
+            "published_date": "2009-10-01",
+            "title": "Relation of alcohol consumption and coronary heart disease in hypertensive male physicians (from the Physicians' Health Study).",
+            "authors": [
+              "Britton KA",
+              "Gaziano JM",
+              "Sesso HD",
+              "Djoussé L"
+            ],
+            "journal": "The American journal of cardiology",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19766759/",
+            "exposure": "Alcohol",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "Prospective cohort study evaluating the association between alcohol consumption and incident coronary heart disease (myocardial infarction) in hypertensive male physicians.",
+            "missing_key_fields": [],
+            "invalid_key_fields": [],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": 0.57,
+              "effect_type": "HR",
+              "ci_lower": 0.35,
+              "ci_upper": 0.95,
+              "p_value": 0.027334178123172886,
+              "ci_confidence_level": 95,
+              "total_n": 5164,
+              "cases": 623,
+              "comparison_type": "Higher versus lower",
+              "design": "prospective_cohort",
+              "timing": "prospective",
+              "continent": "North America",
+              "country": "United States",
+              "location": "NA",
+              "ethnicity": "NA",
+              "population": "Hypertensive male physicians free of CHD at baseline",
+              "gender": "male",
+              "exposure_subtype": "dietary_component",
+              "exposure_measurement_type": "dietary_intake",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Of 5236 subjects with prevalent hypertension at baseline, we excluded 72 subjects for missing covariate data, leaving a final sample of 5,164 subjects. Subject’s usual alcohol consumption was self-reported on a standard questionnaire with subjects being asked “How often do you usually consume alcoholic beverages?” Responses included rarely/never, 1–3 times/month, 1 time/week, 2–4 times/week, 5–6 times/week, daily, and ≥ 2 times/day.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "Between 1982 and 2008, 623 cases of MI occurred.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Abstract"
+                },
+                "effect_size": {
+                  "excerpt": "0.57 (0.35–0.95)",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Abstract"
+                },
+                "confidence_interval": {
+                  "excerpt": "Compared to subjects consuming <1 drink per week, hazard ratios for MI were 1.05 [95% confidence interval (CI) 0.85–1.28], 0.78 (95% CI 0.64–0.97), and 0.57 (95% CI 0.35–0.95) for alcohol consumption of 1–4, 5–7, and >8 drinks per week adjusted for age, body mass index, smoking, exercise, diabetes, multivitamin use, vegetable intake, breakfast cereal intake, and cholesterol (p for trend <.0022).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Abstract"
+                },
+                "p_value": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Abstract"
+                },
+                "comparison": {
+                  "excerpt": "Compared to subjects consuming <1 drink per week, hazard ratios for MI were 1.05 [95% confidence interval (CI) 0.85–1.28], 0.78 (95% CI 0.64–0.97), and 0.57 (95% CI 0.35–0.95) for alcohol consumption of 1–4, 5–7, and >8 drinks per week",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Abstract"
+                },
+                "design": {
+                  "excerpt": "Thus, we sought to prospectively evaluate whether alcohol consumption is associated with a reduced risk of myocardial infarction (MI) among hypertensive participants of the Physicians’ Health Study (PHS), a large cohort with > 20 years of follow-up.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Introduction, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "Incident MI was ascertained by annual follow-up questionnaires and validated through a review of medical records.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Abstract"
+                },
+                "continent": {
+                  "excerpt": "in 22,071 US male physicians without a history of MI at baseline.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 1"
+                },
+                "ethnicity": null,
+                "location": null,
+                "gender": {
+                  "excerpt": "an inverse relation between moderate alcohol consumption and CHD in hypertensive men",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/19766759/",
+                  "location": "abstract, conclusion"
+                },
+                "exposure_measurement": {
+                  "excerpt": "Subject’s usual alcohol consumption was self-reported on a standard questionnaire with subjects being asked “How often do you usually consume alcoholic beverages?”",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2749239/",
+                  "location": "Methods, paragraph 2"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+              "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+              "reported_effect_type": "HR"
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "Yes",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 100.0,
+              "grade": "Good"
+            },
+            "final_status": "INCLUDE_META",
+            "full_text_status": "INCLUDE_META",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "27631543|Calcium|Coronary heart disease",
+      "pmid": "27631543",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "track": "claude_gemini",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Source versions retained; not eligible for interim pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/898d851e2b19de7b1626a3c48d2369ee5ed97b3011b3689d8c01a75048dfc335",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/898d851e2b19de7b1626a3c48d2369ee5ed97b3011b3689d8c01a75048dfc335/response_1.json",
+          "sha256": "04359152818bf379d24f6b20afe62c05a29621f847ffdad28470ef3cd54f62af",
+          "row": {
+            "context_id": "27631543|Calcium|Coronary heart disease",
+            "pmid": "27631543",
+            "pmcid": "PMC5155693",
+            "published_date": "2016-12-01",
+            "title": "Racial Differences in Association of Serum Calcium with Mortality and Incident Cardio- and Cerebrovascular Events.",
+            "authors": [
+              "Lu JL",
+              "Molnar MZ",
+              "Ma JZ",
+              "George LK",
+              "Sumida K",
+              "Kalantar-Zadeh K",
+              "Kovesdy CP"
+            ],
+            "journal": "The Journal of clinical endocrinology and metabolism",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+            "exposure": "Calcium",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "Historical cohort study evaluating the association of serum calcium with incident coronary heart disease.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 1967622,
+              "cases": null,
+              "comparison_type": "Higher versus lower",
+              "design": "cohort",
+              "timing": "retrospective",
+              "continent": "North America",
+              "country": "United States",
+              "location": "U.S. Department of Veterans Affairs health care facilities",
+              "ethnicity": "NA",
+              "population": "Veterans with estimated glomerular filtration rate >= 60 mL/min/1.73 m2",
+              "gender": "NA",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Participants included veterans (n = 1 967 622) with estimated glomerular filtration rate ≥ 60 mL/min/1.73 m 2 .",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Participants"
+                },
+                "cases": null,
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": null,
+                "design": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "timing": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "continent": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "U.S. Department of Veterans Affairs health care facilities",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+                  "location": "abstract, methods"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "The association between serum calcium levels with all-cause mortality, incident coronary heart disease (CHD), and ischemic stroke incidence was examined",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Main Outcome Measures"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Unclear",
+                "q9": "Unclear",
+                "q10": "Unclear",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 72.7,
+              "grade": "Moderate"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/898d851e2b19de7b1626a3c48d2369ee5ed97b3011b3689d8c01a75048dfc335/response_2.json",
+          "sha256": "7a9d95cfeb08b256fed71a66c40b9ee66b441b0114760eda1e344abcad3dd8d5",
+          "row": {
+            "context_id": "27631543|Calcium|Coronary heart disease",
+            "pmid": "27631543",
+            "pmcid": "PMC5155693",
+            "published_date": "2016-12-01",
+            "title": "Racial Differences in Association of Serum Calcium with Mortality and Incident Cardio- and Cerebrovascular Events.",
+            "authors": [
+              "Lu JL",
+              "Molnar MZ",
+              "Ma JZ",
+              "George LK",
+              "Sumida K",
+              "Kalantar-Zadeh K",
+              "Kovesdy CP"
+            ],
+            "journal": "The Journal of clinical endocrinology and metabolism",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+            "exposure": "Calcium",
+            "cancer": "Coronary heart disease",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "The study investigates the association between serum calcium levels and incident coronary heart disease in a cohort of US veterans.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 1967622,
+              "cases": null,
+              "comparison_type": "Higher versus lower",
+              "design": "cohort",
+              "timing": "retrospective",
+              "continent": "North America",
+              "country": "United States",
+              "location": "U.S. Department of Veterans Affairs health care facilities",
+              "ethnicity": "NA",
+              "population": "US veterans with eGFR >= 60 mL/min/1.73 m2",
+              "gender": "NA",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Participants included veterans (n = 1 967 622) with estimated glomerular filtration rate ≥ 60 mL/min/1.73 m 2 .",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Participants"
+                },
+                "cases": null,
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": null,
+                "design": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "timing": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "continent": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "U.S. Department of Veterans Affairs health care facilities",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+                  "location": "abstract, methods"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "The association between serum calcium levels with all-cause mortality, incident coronary heart disease (CHD), and ischemic stroke incidence was examined in multivariable adjusted Cox proportional hazards models",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Main Outcome Measures"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Unclear",
+                "q10": "Unclear",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 81.8,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "27631543|Calcium|Ischemic stroke",
+      "pmid": "27631543",
+      "exposure": "Calcium",
+      "cancer": "Ischemic stroke",
+      "track": "claude_gemini",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Source versions retained; not eligible for interim pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/5d9775730e608937b0bc8ac2b9ce6c56ac03f4003538a24df87797b8749bcd35",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/5d9775730e608937b0bc8ac2b9ce6c56ac03f4003538a24df87797b8749bcd35/response_1.json",
+          "sha256": "7ec659071375362b043875050037dd1935b5860e5ab8255f25b58d1487ba97ca",
+          "row": {
+            "context_id": "27631543|Calcium|Ischemic stroke",
+            "pmid": "27631543",
+            "pmcid": "PMC5155693",
+            "published_date": "2016-12-01",
+            "title": "Racial Differences in Association of Serum Calcium with Mortality and Incident Cardio- and Cerebrovascular Events.",
+            "authors": [
+              "Lu JL",
+              "Molnar MZ",
+              "Ma JZ",
+              "George LK",
+              "Sumida K",
+              "Kalantar-Zadeh K",
+              "Kovesdy CP"
+            ],
+            "journal": "The Journal of clinical endocrinology and metabolism",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+            "exposure": "Calcium",
+            "cancer": "Ischemic stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "The study is an eligible cohort study examining serum calcium levels and incident ischemic stroke in US veterans.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 1967622,
+              "cases": null,
+              "comparison_type": "Higher versus lower",
+              "design": "cohort",
+              "timing": "retrospective",
+              "continent": "North America",
+              "country": "United States",
+              "location": "U.S. Department of Veterans Affairs health care facilities",
+              "ethnicity": "NA",
+              "population": "Veterans with eGFR >= 60 mL/min/1.73 m2",
+              "gender": "NA",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Participants included veterans (n = 1 967 622) with estimated glomerular filtration rate ≥ 60 mL/min/1.73 m 2 .",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Participants"
+                },
+                "cases": null,
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": {
+                  "excerpt": "Calcium showed no significant association with ischemic stroke or CHD in both races",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Results"
+                },
+                "design": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "timing": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "continent": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "U.S. Department of Veterans Affairs health care facilities",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+                  "location": "abstract, methods"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "We examined racial differences in the association of corrected serum calcium with mortality, CHD and ischemic strokes.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Conclusions"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Unclear",
+                "q7": "Yes",
+                "q8": "Unclear",
+                "q9": "Unclear",
+                "q10": "Unclear",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 63.6,
+              "grade": "Moderate"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/5d9775730e608937b0bc8ac2b9ce6c56ac03f4003538a24df87797b8749bcd35/response_2.json",
+          "sha256": "dc312e55eb6d078612d2ebc61eedec72dd8830ce29a51717f7c0ebb38e39d16e",
+          "row": {
+            "context_id": "27631543|Calcium|Ischemic stroke",
+            "pmid": "27631543",
+            "pmcid": "PMC5155693",
+            "published_date": "2016-12-01",
+            "title": "Racial Differences in Association of Serum Calcium with Mortality and Incident Cardio- and Cerebrovascular Events.",
+            "authors": [
+              "Lu JL",
+              "Molnar MZ",
+              "Ma JZ",
+              "George LK",
+              "Sumida K",
+              "Kalantar-Zadeh K",
+              "Kovesdy CP"
+            ],
+            "journal": "The Journal of clinical endocrinology and metabolism",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+            "exposure": "Calcium",
+            "cancer": "Ischemic stroke",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "This historical cohort study evaluates the association between serum calcium levels and incident ischemic stroke.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": null,
+              "ci_confidence_level": null,
+              "total_n": 1967622,
+              "cases": null,
+              "comparison_type": "Higher versus lower",
+              "design": "cohort",
+              "timing": "retrospective",
+              "continent": "North America",
+              "country": "United States",
+              "location": "U.S. Department of Veterans Affairs health care facilities",
+              "ethnicity": "NA",
+              "population": "veterans with estimated glomerular filtration rate ≥ 60 mL/min/1.73 m2",
+              "gender": "NA",
+              "exposure_subtype": "human_biomarker",
+              "exposure_measurement_type": "human_biospecimen",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": false,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "Participants included veterans (n = 1 967 622) with estimated glomerular filtration rate ≥ 60 mL/min/1.73 m 2 .",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Participants"
+                },
+                "cases": null,
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": null,
+                "comparison": null,
+                "design": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "timing": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "continent": {
+                  "excerpt": "This was a historical cohort study in the U.S. Department of Veterans Affairs health care facilities.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Design and Setting"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "U.S. Department of Veterans Affairs health care facilities",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/27631543/",
+                  "location": "abstract, methods"
+                },
+                "gender": null,
+                "exposure_measurement": {
+                  "excerpt": "The association between serum calcium levels with all-cause mortality, incident coronary heart disease (CHD), and ischemic stroke incidence was examined in multivariable adjusted Cox proportional hazards models",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5155693/",
+                  "location": "Main Outcome Measures"
+                }
+              },
+              "p_value_reported_as": "",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": false,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Unclear",
+                "q9": "Unclear",
+                "q10": "Unclear",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 72.7,
+              "grade": "Moderate"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    },
+    {
+      "context_id": "30412111|Vitamin D|Atrial fibrillation",
+      "pmid": "30412111",
+      "exposure": "Vitamin D",
+      "cancer": "Atrial fibrillation",
+      "track": "claude_gemini",
+      "stage": "R3 duplicate response",
+      "status": "unresolved_model_discrepancy",
+      "reason": "Paid retry responses differ in jbi. Source versions retained; not eligible for interim pooling until reviewed.",
+      "source_path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/bb1b639071879e1a0eecf26bb09beabc3e47d01cf7abb46c5e250dcb4d7c806d",
+      "differing_fields": [
+        "jbi"
+      ],
+      "versions": [
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/bb1b639071879e1a0eecf26bb09beabc3e47d01cf7abb46c5e250dcb4d7c806d/response_1.json",
+          "sha256": "b8791b1191e53477b61a98a337d399f73427eaf651c859b4d1b291cebb5b30ff",
+          "row": {
+            "context_id": "30412111|Vitamin D|Atrial fibrillation",
+            "pmid": "30412111",
+            "pmcid": "PMC6221698",
+            "published_date": "2018-10-01",
+            "title": "Vitamin D and bisphosphonates therapies for osteoporosis are associated with different risks of atrial fibrillation in women: A nationwide population-based analysis.",
+            "authors": [
+              "Yang HY",
+              "Huang JH",
+              "Chiu HW",
+              "Lin YK",
+              "Hsu CY",
+              "Chen YJ"
+            ],
+            "journal": "Medicine",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30412111/",
+            "exposure": "Vitamin D",
+            "cancer": "Atrial fibrillation",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "Nationwide retrospective cohort study evaluating the association between vitamin D therapy and incident atrial fibrillation in female patients with osteoporosis.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": 0.074,
+              "ci_confidence_level": null,
+              "total_n": 20788,
+              "cases": 1,
+              "comparison_type": "Higher versus lower",
+              "design": "retrospective cohort",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "Taiwan",
+              "location": "Taiwan",
+              "ethnicity": "NA",
+              "population": "female patients suffering from osteoporosis",
+              "gender": "female",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "unclear",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "In this study, 20,788 female patients were included, among which 525 received bisphosphonates, 354 received vitamin D, and 19,909 received neither bisphosphonates nor vitamin D (Fig. 1 ).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Abstract, paragraph 3"
+                },
+                "cases": {
+                  "excerpt": "Vitamin D: Importance and prevention of cancers, type 1 diabetes, heart disease, and osteoporosis",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Abstract, paragraph 4"
+                },
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": {
+                  "excerpt": "In addition, the patients who were treated with vitamin D had a lower incidence of AF than did those who were not treated with either vitamin D or bisphosphonates ( P = .074).",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Abstract, paragraph 4"
+                },
+                "comparison": {
+                  "excerpt": "We compared a new diagnosis of AF at the end of 5 years follow-up in bisphosphonates, vitamin D, and neither group.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "This study used NHI nationwide data from 1997 to 2008, which included 480685 females in the data bank.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "timing": {
+                  "excerpt": "",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The National Health Insurance (NHI) program provides a database of medical care and is commonly used to analyze real-world practices in Taiwan.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Introduction, paragraph 2"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Taiwan National Health Insurance nationwide database",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/30412111/",
+                  "location": "abstract, methods"
+                },
+                "gender": {
+                  "excerpt": "We identified 20,788 female patients suffering from osteoporosis",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/30412111/",
+                  "location": "abstract, methods"
+                },
+                "exposure_measurement": {
+                  "excerpt": "So We excluded patients with osteoporosis or AF diagnosis before 2000, patients who had ever received bisphosphonates (etidronate, clodronate, pamidronate, alendronate, risedronate), vitamin D, or patients receiving both bisphosphonates and vitamin D",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                }
+              },
+              "p_value_reported_as": "0.074",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "No",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "Yes",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Yes",
+                "q10": "NA",
+                "q11": "Yes",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 81.8,
+              "grade": "Good"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        },
+        {
+          "path": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/outputs/local_completion_2026-09-14/recovered_r1_delta_2026-09-10/r3_covered/claude_gemini/bb1b639071879e1a0eecf26bb09beabc3e47d01cf7abb46c5e250dcb4d7c806d/response_2.json",
+          "sha256": "82eac6d32a51f967031d984ee654c1a897d8e56ac659a14fb27a19b332a7f40e",
+          "row": {
+            "context_id": "30412111|Vitamin D|Atrial fibrillation",
+            "pmid": "30412111",
+            "pmcid": "PMC6221698",
+            "published_date": "2018-10-01",
+            "title": "Vitamin D and bisphosphonates therapies for osteoporosis are associated with different risks of atrial fibrillation in women: A nationwide population-based analysis.",
+            "authors": [
+              "Yang HY",
+              "Huang JH",
+              "Chiu HW",
+              "Lin YK",
+              "Hsu CY",
+              "Chen YJ"
+            ],
+            "journal": "Medicine",
+            "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30412111/",
+            "exposure": "Vitamin D",
+            "cancer": "Atrial fibrillation",
+            "outcome": "Incidence",
+            "eligibility": "INCLUDE",
+            "exclusion_code": null,
+            "reason": "Nationwide cohort study examining vitamin D therapy and incident atrial fibrillation in postmenopausal women with osteoporosis.",
+            "missing_key_fields": [
+              "effect_size",
+              "effect_type",
+              "ci_lower",
+              "ci_upper"
+            ],
+            "invalid_key_fields": [
+              "effect_type"
+            ],
+            "needs_full_text": true,
+            "full_text_eligible": true,
+            "extraction": {
+              "effect_size": null,
+              "effect_type": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "p_value": 0.074,
+              "ci_confidence_level": null,
+              "total_n": 20788,
+              "cases": 294,
+              "comparison_type": "Higher versus lower",
+              "design": "cohort",
+              "timing": "retrospective",
+              "continent": "Asia",
+              "country": "Taiwan",
+              "location": "Taiwan",
+              "ethnicity": "NA",
+              "population": "Female patients with osteoporosis from the Taiwan National Health Insurance database",
+              "gender": "female",
+              "exposure_subtype": "supplement",
+              "exposure_measurement_type": "unclear",
+              "exposure_classification_ambiguous": false,
+              "wald_inputs_same_estimate": true,
+              "needs_inversion": false,
+              "ci_scale": null,
+              "effect_scale": null,
+              "evidence": {
+                "sample_size": {
+                  "excerpt": "In this study, 20,788 female patients were included, among which 525 received bisphosphonates, 354 received vitamin D, and 19,909 received neither bisphosphonates nor vitamin D (Fig.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "cases": {
+                  "excerpt": "During the 5-year follow-up, there were 14 (2.67%), 1 (0.28%), and 279 (1.40%) new cases of AF diagnoses in osteoporosis patients treated with bisphosphonates, osteoporosis patients treated with vitamin D, and osteoporosis patients without either treatment (neither group), respectively.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Results, paragraph 1; cases derived from reported group counts 14 + 1 + 279 = 294"
+                },
+                "effect_size": null,
+                "confidence_interval": null,
+                "p_value": {
+                  "excerpt": "Furthermore, the tendency for the incidence of new AF was lower than that among the patients who were not treated with either vitamin D or bisphosphonates ( P = .074 ) .",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Results, paragraph 1"
+                },
+                "comparison": {
+                  "excerpt": "We compared a new diagnosis of AF at the end of 5 years follow-up in bisphosphonates, vitamin D, and neither group.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "design": {
+                  "excerpt": "We identified 20,788 female patients suffering from osteoporosis who were or were not treated with vitamin D or bisphosphonates using the Taiwan National Health Insurance nationwide database from 2000 to 2008 and followed them up for 5 consecutive years",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Abstract, paragraph 3"
+                },
+                "timing": {
+                  "excerpt": "This study used NHI nationwide data from 1997 to 2008, which included 480685 females in the data bank.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                },
+                "continent": {
+                  "excerpt": "The National Health Insurance (NHI) program provides a database of medical care and is commonly used to analyze real-world practices in Taiwan.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Introduction, paragraph 2"
+                },
+                "ethnicity": null,
+                "location": {
+                  "excerpt": "Taiwan National Health Insurance nationwide database",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/30412111/",
+                  "location": "abstract, methods"
+                },
+                "gender": {
+                  "excerpt": "We identified 20,788 female patients suffering from osteoporosis",
+                  "source": "abstract",
+                  "url": "https://pubmed.ncbi.nlm.nih.gov/30412111/",
+                  "location": "abstract, methods"
+                },
+                "exposure_measurement": {
+                  "excerpt": "So We excluded patients with osteoporosis or AF diagnosis before 2000, patients who had ever received bisphosphonates (etidronate, clodronate, pamidronate, alendronate, risedronate), vitamin D, or patients receiving both bisphosphonates and vitamin D (in combination or sequentially) before 2000, patients got AF before osteoporosis onset and patients who taking bisphosphonates or vitamin D over 1 year after osteoporosis onset.",
+                  "source": "full_text",
+                  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6221698/",
+                  "location": "Methods, Study population, paragraph 1"
+                }
+              },
+              "p_value_reported_as": "0.074",
+              "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+              "p_value_is_exact": true,
+              "effect_direction_imputed": true,
+              "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+            },
+            "jbi": {
+              "checklist_type": "cohort",
+              "answers": {
+                "q1": "Yes",
+                "q2": "Yes",
+                "q3": "Yes",
+                "q4": "Yes",
+                "q5": "No",
+                "q6": "Yes",
+                "q7": "Yes",
+                "q8": "Yes",
+                "q9": "Unclear",
+                "q10": "Unclear",
+                "q11": "No",
+                "q12": "NA",
+                "q13": "NA"
+              },
+              "score_percent": 63.6,
+              "grade": "Moderate"
+            },
+            "final_status": "ELIGIBLE_NOT_POOLABLE",
+            "full_text_status": "ELIGIBLE_NOT_POOLABLE",
+            "pmc_source_status": "full_text"
+          }
+        }
+      ]
+    }
+  ],
+  "policy": "No conflicting retry version is silently accepted for interim pooling"
+}

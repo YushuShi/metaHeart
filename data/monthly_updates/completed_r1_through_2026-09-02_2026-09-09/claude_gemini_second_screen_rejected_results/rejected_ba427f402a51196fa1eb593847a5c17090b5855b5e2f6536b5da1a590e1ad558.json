@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T12:22:31.923646-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "34553876|Vegetable and seed oil intake|Cardiovascular disease",
+    "34553876|Vitamin C|Cardiovascular disease",
+    "3455427|Selenium|Myocardial infarction",
+    "34555447|Calcium|Coronary heart disease",
+    "34558624|Vitamin D|Hemorrhagic stroke",
+    "34558624|Vitamin D|Ischemic stroke",
+    "34558624|Vitamin D|Stroke",
+    "34562607|Mediterranean diet|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 3455427|Selenium|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "34553876|Vegetable and seed oil intake|Cardiovascular disease",
+      "pmid": "34553876",
+      "pmcid": "",
+      "published_date": "2021",
+      "title": "Health-promoting effects of bioactive compounds in blackcurrant (Ribes nigrum L.) Berries.",
+      "authors": [
+        "Oczkowski M"
+      ],
+      "journal": "Roczniki Panstwowego Zakladu Higieny",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34553876/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarizing blackcurrant bioactive compounds, not an original study of oil intake and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34553876|Vitamin C|Cardiovascular disease",
+      "pmid": "34553876",
+      "pmcid": "",
+      "published_date": "2021",
+      "title": "Health-promoting effects of bioactive compounds in blackcurrant (Ribes nigrum L.) Berries.",
+      "authors": [
+        "Oczkowski M"
+      ],
+      "journal": "Roczniki Panstwowego Zakladu Higieny",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34553876/",
+      "exposure": "Vitamin C",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review article summarizing existing studies rather than original data on vitamin C and incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3455427|Selenium|Myocardial infarction",
+      "pmid": "3455427",
+      "pmcid": "PMC1052655",
+      "published_date": "1987-12-01",
+      "title": "The Tromsø Heart Study: serum selenium and risk of myocardial infarction a nested case-control study.",
+      "authors": [
+        "Ringstad J",
+        "Jacobsen BK",
+        "Thomassen Y",
+        "Thelle DS"
+      ],
+      "journal": "Journal of epidemiology and community health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+      "exposure": "Selenium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within the Tromsø Heart Study reporting serum selenium and risk of incident myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.34,
+        "ci_confidence_level": null,
+        "total_n": 118,
+        "cases": 59,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Norway",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men initially free of disease, aged 28-54 years at blood sampling",
+        "gender": "male",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Altogether 59 men, initially free of disease, aged 28-54 at the time of blood sampling, died suddenly or experienced a fatal or non-fatal myocardial infarction during a six year follow-up period. Case-control pairs came from a population of 9364 persons examined in 1979-80 in the second Tromsø Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract; total_n derived from reported group counts 59 + 59 = 118"
+          },
+          "cases": {
+            "excerpt": "Altogether 59 men, initially free of disease, aged 28-54 at the time of blood sampling, died suddenly or experienced a fatal or non-fatal myocardial infarction during a six year follow-up period. Case-control pairs came from a population of 9364 persons examined in 1979-80 in the second Tromsø Heart Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "No significant difference was observed between serum selenium in cases and controls (p = 0.34)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "The association between serum selenium concentration and the risk of myocardial infarction was studied in a nested case-control study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "during a six year follow-up period",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "The Tromsø Heart Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Altogether 59 men, initially free of disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "serum selenium concentration",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3455427/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "0.34",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "34555447|Calcium|Coronary heart disease",
+      "pmid": "34555447",
+      "pmcid": "",
+      "published_date": "2021-12-01",
+      "title": "Comparison of guidelines for diagnosing suspected stable angina and the additional value of the calcium score.",
+      "authors": [
+        "Rijlaarsdam-Hermsen D",
+        "van Domburg RT",
+        "Deckers JW",
+        "Kuijpers D",
+        "van Dijkman PRM"
+      ],
+      "journal": "International journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34555447/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure is an imaging coronary artery calcium score used for diagnostic reclassification, not calcium intake or a calcium biomarker.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34558624|Vitamin D|Hemorrhagic stroke",
+      "pmid": "34558624",
+      "pmcid": "",
+      "published_date": "2022-01-11",
+      "title": "Joint Associations between Plasma 25-Hydroxyvitamin D, Glycemic Status, and First Stroke in General Hypertensive Adults: Results from the China Stroke Primary Prevention Trial (CSPPT).",
+      "authors": [
+        "Wei Y",
+        "Xu B",
+        "Wang Z",
+        "Zhou Z",
+        "Liu L",
+        "Lin T",
+        "Song Y",
+        "Li J",
+        "Zhang Y",
+        "Huo Y",
+        "Mao G",
+        "Wang B",
+        "Tang G",
+        "Qin X",
+        "Zhang H",
+        "Wang X",
+        "Guo H",
+        "Xu X"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+      "exposure": "Vitamin D",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Hemorrhagic stroke cases are only counted within total stroke, with no separate result for that endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "34558624|Vitamin D|Ischemic stroke",
+      "pmid": "34558624",
+      "pmcid": "",
+      "published_date": "2022-01-11",
+      "title": "Joint Associations between Plasma 25-Hydroxyvitamin D, Glycemic Status, and First Stroke in General Hypertensive Adults: Results from the China Stroke Primary Prevention Trial (CSPPT).",
+      "authors": [
+        "Wei Y",
+        "Xu B",
+        "Wang Z",
+        "Zhou Z",
+        "Liu L",
+        "Lin T",
+        "Song Y",
+        "Li J",
+        "Zhang Y",
+        "Huo Y",
+        "Mao G",
+        "Wang B",
+        "Tang G",
+        "Qin X",
+        "Zhang H",
+        "Wang X",
+        "Guo H",
+        "Xu X"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+      "exposure": "Vitamin D",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control analysis of plasma 25(OH)D and first stroke reports ischemic stroke separately, though without a numeric estimate in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 1182,
+        "cases": 475,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "NA",
+        "population": "General hypertensive adults aged 45-75 years in the China Stroke Primary Prevention Trial",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This analysis included 591 first stroke cases (of which 475 were ischemic stroke, 114 were hemorrhagic stroke, and 2 were uncertain type) and 591 matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract; total_n derived from reported group counts 591 + 591 = 1182"
+          },
+          "cases": {
+            "excerpt": "This analysis included 591 first stroke cases (of which 475 were ischemic stroke, 114 were hemorrhagic stroke, and 2 were uncertain type) and 591 matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Similar results were observed for ischemic stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "This study was a nested, case-control design utilizing data from the China Stroke Primary Prevention Trial (CSPPT).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "risk of first stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "China Stroke Primary Prevention Trial (CSPPT)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "data from the China Stroke Primary Prevention Trial (CSPPT)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "plasma 25-hydroxyvitamin D [25(OH)D]",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "34558624|Vitamin D|Stroke",
+      "pmid": "34558624",
+      "pmcid": "",
+      "published_date": "2022-01-11",
+      "title": "Joint Associations between Plasma 25-Hydroxyvitamin D, Glycemic Status, and First Stroke in General Hypertensive Adults: Results from the China Stroke Primary Prevention Trial (CSPPT).",
+      "authors": [
+        "Wei Y",
+        "Xu B",
+        "Wang Z",
+        "Zhou Z",
+        "Liu L",
+        "Lin T",
+        "Song Y",
+        "Li J",
+        "Zhang Y",
+        "Huo Y",
+        "Mao G",
+        "Wang B",
+        "Tang G",
+        "Qin X",
+        "Zhang H",
+        "Wang X",
+        "Guo H",
+        "Xu X"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study reporting odds ratios for first total stroke by plasma 25(OH)D level in hypertensive adults.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.73,
+        "effect_type": "OR",
+        "ci_lower": 1.22,
+        "ci_upper": 2.44,
+        "p_value": 0.0019367134364562885,
+        "ci_confidence_level": 95,
+        "total_n": 1182,
+        "cases": 591,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "China",
+        "ethnicity": "NA",
+        "population": "General hypertensive adults aged 45-75 years in the China Stroke Primary Prevention Trial",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "This analysis included 591 first stroke cases (of which 475 were ischemic stroke, 114 were hemorrhagic stroke, and 2 were uncertain type) and 591 matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract; total_n derived from reported group counts 591 + 591 = 1182"
+          },
+          "cases": {
+            "excerpt": "This analysis included 591 first stroke cases (of which 475 were ischemic stroke, 114 were hemorrhagic stroke, and 2 were uncertain type) and 591 matched controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "Those with NFG and low 25(OH)D (OR = 1.73, 95% CI: 1.22 to 2.44) or those with IFG and high 25(OH)D (OR = 1.74, 95% CI: 1.14 to 2.67) both had a higher risk of total stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "Those with NFG and low 25(OH)D (OR = 1.73, 95% CI: 1.22 to 2.44) or those with IFG and high 25(OH)D (OR = 1.74, 95% CI: 1.14 to 2.67) both had a higher risk of total stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "compared with the reference group of NFG and high 25(OH)D",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "This study was a nested, case-control design utilizing data from the China Stroke Primary Prevention Trial (CSPPT).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "risk of first stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "continent": {
+            "excerpt": "China Stroke Primary Prevention Trial (CSPPT)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "data from the China Stroke Primary Prevention Trial (CSPPT)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "plasma 25-hydroxyvitamin D [25(OH)D]",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34558624/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.17682650957553356,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "34562607|Mediterranean diet|Cardiovascular disease",
+      "pmid": "34562607",
+      "pmcid": "",
+      "published_date": "2021-11-20",
+      "title": "Mediterranean diet and cognitive function: From methodology to mechanisms of action.",
+      "authors": [
+        "Siervo M",
+        "Shannon OM",
+        "Llewellyn DJ",
+        "Stephan BC",
+        "Fontana L"
+      ],
+      "journal": "Free radical biology & medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/34562607/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of the Mediterranean diet and cognitive function without original cardiovascular incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

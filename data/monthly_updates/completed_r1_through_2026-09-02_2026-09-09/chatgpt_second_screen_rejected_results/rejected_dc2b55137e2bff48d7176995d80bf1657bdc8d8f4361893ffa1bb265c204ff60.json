@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T17:13:47.593205-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "35733208|Alcohol|Cardiovascular disease",
+    "35733368|Processed meat intake|Heart failure",
+    "35733368|Processed meat intake|Stroke",
+    "35733368|Red meat|Heart failure",
+    "35733368|Red meat|Stroke",
+    "35733496|Fenugreek|Venous thromboembolism"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35733368|Red meat|Stroke",
+  "results": [
+    {
+      "context_id": "35733208|Alcohol|Cardiovascular disease",
+      "pmid": "35733208",
+      "pmcid": "PMC9219153",
+      "published_date": "2022-06-22",
+      "title": "Perceptions of community members on contextual factors driving cardiovascular disease behavioural risk in Ghana: a qualitative study.",
+      "authors": [
+        "Mensah NA",
+        "Sanuade OA",
+        "Baatiema L"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35733208/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The qualitative study examines perceived cardiovascular risk factors but does not report incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "35733368|Processed meat intake|Heart failure",
+      "pmid": "35733368",
+      "pmcid": "PMC9989707",
+      "published_date": "2023-03-01",
+      "title": "Red meat consumption, incident CVD and the influence of dietary quality in the Jackson Heart Study.",
+      "authors": [
+        "Bigornia SJ",
+        "Noel SE",
+        "Porter C",
+        "Zhang X",
+        "Talegawker SA",
+        "Carithers T",
+        "Correa A",
+        "Tucker KL"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+      "exposure": "Processed meat intake",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed processed meat intake in relation to incident heart failure, although no heart-failure-specific estimate is reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3242,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "9.8 years of follow-up",
+        "continent": "North America",
+        "country": "USA",
+        "location": "Jackson, MS, USA",
+        "ethnicity": "African American",
+        "population": "African American adults",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, study population"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We investigated the prospective associations between meat consumption and CVD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "timing": {
+            "excerpt": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "ethnicity": {
+            "excerpt": "among African American (AA) adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "location": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Baseline diet was assessed with a regionally specific FFQ.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "35733368|Processed meat intake|Stroke",
+      "pmid": "35733368",
+      "pmcid": "PMC9989707",
+      "published_date": "2023-03-01",
+      "title": "Red meat consumption, incident CVD and the influence of dietary quality in the Jackson Heart Study.",
+      "authors": [
+        "Bigornia SJ",
+        "Noel SE",
+        "Porter C",
+        "Zhang X",
+        "Talegawker SA",
+        "Carithers T",
+        "Correa A",
+        "Tucker KL"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+      "exposure": "Processed meat intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed processed meat intake in relation to incident stroke, although no processed-meat-specific stroke estimate is reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3242,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "9.8 years of follow-up",
+        "continent": "North America",
+        "country": "USA",
+        "location": "Jackson, MS, USA",
+        "ethnicity": "African American",
+        "population": "African American adults",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, study population"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We investigated the prospective associations between meat consumption and CVD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "timing": {
+            "excerpt": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "ethnicity": {
+            "excerpt": "among African American (AA) adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "location": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Baseline diet was assessed with a regionally specific FFQ.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "35733368|Red meat|Heart failure",
+      "pmid": "35733368",
+      "pmcid": "PMC9989707",
+      "published_date": "2023-03-01",
+      "title": "Red meat consumption, incident CVD and the influence of dietary quality in the Jackson Heart Study.",
+      "authors": [
+        "Bigornia SJ",
+        "Noel SE",
+        "Porter C",
+        "Zhang X",
+        "Talegawker SA",
+        "Carithers T",
+        "Correa A",
+        "Tucker KL"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+      "exposure": "Red meat",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed red meat intake in relation to incident heart failure, although no heart-failure-specific estimate is reported in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 3242,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "9.8 years of follow-up",
+        "continent": "North America",
+        "country": "USA",
+        "location": "Jackson, MS, USA",
+        "ethnicity": "African American",
+        "population": "African American adults",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, study population"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We investigated the prospective associations between meat consumption and CVD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "timing": {
+            "excerpt": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "ethnicity": {
+            "excerpt": "among African American (AA) adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "location": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Baseline diet was assessed with a regionally specific FFQ.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "35733368|Red meat|Stroke",
+      "pmid": "35733368",
+      "pmcid": "PMC9989707",
+      "published_date": "2023-03-01",
+      "title": "Red meat consumption, incident CVD and the influence of dietary quality in the Jackson Heart Study.",
+      "authors": [
+        "Bigornia SJ",
+        "Noel SE",
+        "Porter C",
+        "Zhang X",
+        "Talegawker SA",
+        "Carithers T",
+        "Correa A",
+        "Tucker KL"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+      "exposure": "Red meat",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort reports a hazard ratio for incident stroke associated with greater unprocessed red meat intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.43,
+        "effect_type": "HR",
+        "ci_lower": 1.07,
+        "ci_upper": 1.9,
+        "p_value": 0.014615077396785943,
+        "ci_confidence_level": 95.0,
+        "total_n": 3242,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "9.8 years of follow-up",
+        "continent": "North America",
+        "country": "USA",
+        "location": "Jackson, MS, USA",
+        "ethnicity": "African American",
+        "population": "African American adults",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "AA adults (<i>n</i> 3242, aged 55 y, 66 % female).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, study population"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Mostly, null associations were observed between meat categories and CVD or subtypes. However, greater intake of unprocessed red meat (three servings/week) was associated with significantly elevated risk of stroke (hazard ratio = 1·43 (CI: 1·07,1·90)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "However, greater intake of unprocessed red meat (three servings/week) was associated with significantly elevated risk of stroke (hazard ratio = 1·43 (CI: 1·07,1·90)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "greater intake of unprocessed red meat (three servings/week) was associated with significantly elevated risk of stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "We investigated the prospective associations between meat consumption and CVD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "timing": {
+            "excerpt": "Incident total CVD, CHD, stroke and heart failure were assessed annually over 9·8 years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "ethnicity": {
+            "excerpt": "among African American (AA) adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, opening sentence"
+          },
+          "location": {
+            "excerpt": "Jackson, MS, USA.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, setting"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Baseline diet was assessed with a regionally specific FFQ.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35733368/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.14648106858793294,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "35733496|Fenugreek|Venous thromboembolism",
+      "pmid": "35733496",
+      "pmcid": "PMC9205273",
+      "published_date": "2022-05-01",
+      "title": "First-Time Submassive Pulmonary Embolism Likely Caused by Testosterone-Enhancing Supplement.",
+      "authors": [
+        "Alakhras H",
+        "Yelton BR",
+        "Beano H"
+      ],
+      "journal": "Cureus",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35733496/",
+      "exposure": "Fenugreek",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative report of a single patient with pulmonary embolism.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

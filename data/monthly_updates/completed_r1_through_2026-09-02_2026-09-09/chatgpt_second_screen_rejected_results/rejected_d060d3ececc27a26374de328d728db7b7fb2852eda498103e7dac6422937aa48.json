@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T13:36:45.610227-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "30207271|Palmitoleic acid|Cardiovascular disease",
+    "30207271|Palmitoleic acid|Myocardial infarction",
+    "30209430|Dietary protein intake|Cardiovascular disease",
+    "30209430|Red meat|Cardiovascular disease",
+    "3020969|Total dietary fiber intake|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 30207271|Palmitoleic acid|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "30207271|Palmitoleic acid|Cardiovascular disease",
+      "pmid": "30207271",
+      "pmcid": "PMC6136248",
+      "published_date": "2018-10-01",
+      "title": "Adipose tissue palmitoleic acid is inversely associated with nonfatal acute myocardial infarction in Costa Rican adults.",
+      "authors": [
+        "Luan D",
+        "Wang D",
+        "Campos H",
+        "Baylin A"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+      "exposure": "Palmitoleic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports myocardial infarction rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30207271|Palmitoleic acid|Myocardial infarction",
+      "pmid": "30207271",
+      "pmcid": "PMC6136248",
+      "published_date": "2018-10-01",
+      "title": "Adipose tissue palmitoleic acid is inversely associated with nonfatal acute myocardial infarction in Costa Rican adults.",
+      "authors": [
+        "Luan D",
+        "Wang D",
+        "Campos H",
+        "Baylin A"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+      "exposure": "Palmitoleic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This case-control study reports palmitoleic acid biomarker levels and nonfatal acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.55,
+        "effect_type": "OR",
+        "ci_lower": 0.41,
+        "ci_upper": 0.75,
+        "p_value": 0.00010425489106314708,
+        "ci_confidence_level": 95,
+        "total_n": 3656,
+        "cases": 1828,
+        "comparison_type": "highest quintile versus lowest quintile",
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": "Costa Rica",
+        "location": "Costa Rica",
+        "ethnicity": "NA",
+        "population": "Costa Rican adults",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Odds ratios of nonfatal acute myocardial infarction by quintiles of adipose tissue palmitoleic acid were calculated using conditional logistic regression in a case-control study of 1828 cases and 1828 controls matched by age, sex, and area of residence.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, methods; total_n derived from reported group counts 1828 + 1828 = 3656"
+          },
+          "cases": {
+            "excerpt": "Odds ratios of nonfatal acute myocardial infarction by quintiles of adipose tissue palmitoleic acid were calculated using conditional logistic regression in a case-control study of 1828 cases and 1828 controls matched by age, sex, and area of residence.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "We observed an inverse relationship between nonfatal acute myocardial infarction and adipose tissue palmitoleic acid (OR for highest quintile compared to lowest quintile of palmitoleic acid: 0.55; 95% CI: 0.41, 0.75; P for trend: <0.0001). We additionally observed a significant positive association between adipose tissue palmitoleic acid and high-density lipoprotein cholesterol.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "We observed an inverse relationship between nonfatal acute myocardial infarction and adipose tissue palmitoleic acid (OR for highest quintile compared to lowest quintile of palmitoleic acid: 0.55; 95% CI: 0.41, 0.75; P for trend: <0.0001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "highest quintile compared to lowest quintile of palmitoleic acid",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "a case-control study of 1828 cases and 1828 controls matched by age, sex, and area of residence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "a representative population of Costa Rican adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "adipose tissue palmitoleic acid",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30207271/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1540630469732137,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "30209430|Dietary protein intake|Cardiovascular disease",
+      "pmid": "30209430",
+      "pmcid": "",
+      "published_date": "2018-04-01",
+      "title": "The effects of meat consumption on global health.",
+      "authors": [
+        "Salter AM"
+      ],
+      "journal": "Revue scientifique et technique (International Office of Epizootics)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30209430/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative overview without original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30209430|Red meat|Cardiovascular disease",
+      "pmid": "30209430",
+      "pmcid": "",
+      "published_date": "2018-04-01",
+      "title": "The effects of meat consumption on global health.",
+      "authors": [
+        "Salter AM"
+      ],
+      "journal": "Revue scientifique et technique (International Office of Epizootics)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30209430/",
+      "exposure": "Red meat",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative overview without original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3020969|Total dietary fiber intake|Coronary heart disease",
+      "pmid": "3020969",
+      "pmcid": "",
+      "published_date": "1986-10-01",
+      "title": "Dietary fiber: hyperlipidemia, hypertension, and coronary heart disease.",
+      "authors": [
+        "Anderson JW",
+        "Tietyen-Clark J"
+      ],
+      "journal": "The American journal of gastroenterology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3020969/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The supplied record does not report incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

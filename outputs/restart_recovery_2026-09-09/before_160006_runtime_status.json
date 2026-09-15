@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "canonical_track": "combined",
+  "validation_track": "claude_gemini",
+  "input_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09",
+  "requested_models": {
+    "r1": "gpt-5.6-luna",
+    "r2": "gpt-5.6-sol",
+    "r3": "gpt-5.6-luna",
+    "validation-r2": "claude-opus-5",
+    "validation-r3": "gemini-3.7-flash",
+    "adjudicate": "gpt-6-astra"
+  },
+  "fable_source_scope": [
+    "title",
+    "abstract",
+    "mesh"
+  ],
+  "stages": {
+    "preflight": {
+      "status": "blocked",
+      "started_at": "2026-09-05T00:11:03.823489-04:00",
+      "error": {
+        "error_type": "RateLimitError",
+        "http_status": 429,
+        "reason": "The Cornell gateway key budget is exhausted.",
+        "error_code": "budget_exceeded",
+        "current_cost_usd": 2000.012629775006,
+        "max_budget_usd": 2000.0
+      },
+      "updated_at": "2026-09-05T00:11:04.386572-04:00"
+    },
+    "r1": {
+      "status": "deferred_by_user",
+      "deferred_batches": 75,
+      "deferred_contexts": 2835,
+      "problem_type_counts": {
+        "gateway": 46,
+        "strict_validation": 29
+      }
+    },
+    "r2": {
+      "status": "running",
+      "started_at": "2026-09-09T10:56:26.448813-04:00"
+    },
+    "validation-r2": {
+      "status": "blocked",
+      "started_at": "2026-09-09T07:10:29.365632-04:00",
+      "error": {
+        "error_type": "UnresolvedScreeningProblems",
+        "http_status": null,
+        "reason": "The operation failed; durable screening checkpoints are preserved."
+      },
+      "updated_at": "2026-09-09T08:14:03.503747-04:00"
+    },
+    "r3": {
+      "status": "pending",
+      "reason": "r2 is incomplete"
+    },
+    "validation-r3": {
+      "status": "pending",
+      "reason": "validation-r2 is incomplete"
+    }
+  },
+  "status": "running",
+  "current_stage": "r2",
+  "updated_at": "2026-09-09T10:56:26.448874-04:00",
+  "error": {
+    "error_code": "downstream_stages_incomplete",
+    "reason": "Some stages remain incomplete; their durable checkpoints are preserved."
+  },
+  "r1_checkpoint": {
+    "checkpoint_present": true,
+    "status": "in_progress",
+    "updated_at": "2026-09-08T22:14:40.437047-04:00",
+    "model": "gpt-5.6-luna",
+    "input_digest": "2e7478593b35104400032f61f082ffdc1e92165d9b7d0e8ebdd0007f8110c3ab",
+    "completed_contexts": 427874,
+    "deferred_batches": 75,
+    "total_contexts": 430709,
+    "candidate_articles": 234045,
+    "denominator_source": "Verified original immutable candidate packet",
+    "remaining_contexts": 2835
+  },
+  "primary_track": "chatgpt",
+  "astra_source_scope": [
+    "title",
+    "abstract",
+    "mesh",
+    "available_full_text_if_unresolved"
+  ],
+  "reconciliation_policy": "nonpoolable-retain-richer-then-astra-abstract-fulltext-v1",
+  "excluded_outcomes": [
+    "hypertension",
+    "blood pressure"
+  ],
+  "coverage": "partial_completed_r1_passes",
+  "original_r1_complete": false,
+  "r1_deferred": {
+    "deferred_batches": 75,
+    "deferred_contexts": 2835,
+    "problem_type_counts": {
+      "gateway": 46,
+      "strict_validation": 29
+    }
+  },
+  "completed_r1_manifest": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/completed_r1_through_2026-09-02_2026-09-09/completed_r1_manifest.json",
+  "r1_retry": "deferred_by_user_until_after_r2",
+  "stage_errors": {
+    "r2": {
+      "error_type": "UnresolvedScreeningProblems",
+      "http_status": null,
+      "reason": "The operation failed; durable screening checkpoints are preserved."
+    },
+    "validation-r2": {
+      "error_type": "UnresolvedScreeningProblems",
+      "http_status": null,
+      "reason": "The operation failed; durable screening checkpoints are preserved."
+    }
+  },
+  "next_action": "Resolve incomplete downstream stages",
+  "r2_error_policy": "record_and_skip_until_after_both_r2_passes"
+}

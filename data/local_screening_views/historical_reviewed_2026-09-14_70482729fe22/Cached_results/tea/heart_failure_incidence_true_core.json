@@ -1,0 +1,1015 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.9,
+    "ci_low": 0.68,
+    "ci_upp": 1.19,
+    "pi_low": 0.02,
+    "pi_upp": 32.97,
+    "interpretation": "Not statistically significant",
+    "i2": 94.41,
+    "tau2": 0.06,
+    "eggers_p": 0.30633723095708315,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Ma T et al. (2025) [PMID: 40537848]",
+        "pooled_es": 0.9724127573055791,
+        "ci_low": 0.6858649997078063,
+        "ci_upp": 1.3786773942007244,
+        "is_significant": false
+      },
+      {
+        "omitted": "Huang H et al. (2025) [PMID: 40519233]",
+        "pooled_es": 0.9427043735789638,
+        "ci_low": 0.6202411537184918,
+        "ci_upp": 1.4328161403624888,
+        "is_significant": false
+      },
+      {
+        "omitted": "Ke D et al. (2025) [PMID: 39949547]",
+        "pooled_es": 0.8070697102655566,
+        "ci_low": 0.7767242586718504,
+        "ci_upp": 0.838600713130702,
+        "is_significant": true
+      }
+    ],
+    "baseline_risk": 0.2368,
+    "baseline_risk_percent": 23.68,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an effect size of 0.9 (95% CI: 0.68–1.19), indicating no statistically significant association between tea and heart failure. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 94.41%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Ma T et al. (2025) [PMID: 40537848]</th>\n      <td>-0.2796</td>\n      <td>0.0873</td>\n      <td>-0.4508</td>\n      <td>-0.1085</td>\n      <td>-</td>\n      <td>14277.0</td>\n    </tr>\n    <tr>\n      <th>Huang H et al. (2025) [PMID: 40519233]</th>\n      <td>-0.2085</td>\n      <td>0.0583</td>\n      <td>-0.3227</td>\n      <td>-0.0943</td>\n      <td>483.0</td>\n      <td>177810.0</td>\n    </tr>\n    <tr>\n      <th>Ke D et al. (2025) [PMID: 39949547]</th>\n      <td>0.1478</td>\n      <td>0.0412</td>\n      <td>0.0670</td>\n      <td>0.2285</td>\n      <td>-</td>\n      <td>210239.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/tea/forest_heart_failure_incidence_primary.png?t=8540",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/tea/funnel_heart_failure_incidence_primary.png?t=5081",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/tea/baujat_heart_failure_incidence_primary.png?t=2274",
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Tea",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:0e0683d0c60e5aedc8ac43ac",
+      "Direct Exposure": "Tea",
+      "Displayed Exposure": "Tea",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2525,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Ke D et al. (2025) [PMID: 39949547]",
+      "PMID": "39949547",
+      "PMCID": "PMC11823423",
+      "Effect Size": 1.19,
+      "Lower CI": 1.08,
+      "Upper CI": 1.31,
+      "P Value": 0.00041263149869617377,
+      "Population": "UK Biobank participants",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Sex differences in the associations of water, coffee and tea consumption with cardiovascular diseases: a prospective cohort study.",
+      "Authors": "Ke D, Wang Y, Hou Y, Shao W, Ke J, Zhang X, Yang H, He Z, Lu Z",
+      "Journal": "Frontiers in nutrition",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/39949547/",
+      "Effect Type": "HR",
+      "SE": 0.0492524601471794,
+      "Sample Size": 210239,
+      "Cases": null,
+      "Estimated Cases": 53085,
+      "Design": "prospective cohort study",
+      "Timing": "median follow-up of 8.7 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "The consumption of water, coffee and tea were self-reported.",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": null,
+        "confidence_interval": {
+          "excerpt": "Similarly, heavy tea consumption was associated with an increased risk of HF (men: HR 1.19 [1.08-1.31]; women: HR 1.12 [1.02-1.23]) and CHD (men: HR 1.12 [1.05-1.18]; women: HR 1.18 [1.12-1.24]).",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Sex differences in the associations of water, coffee and tea consumption with cardiovascular diseases: a prospective cohort study.",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        },
+        "effect_size": {
+          "excerpt": "Similarly, heavy tea consumption was associated with an increased risk of HF (men: HR 1.19 [1.08-1.31]; women: HR 1.12 [1.02-1.23]) and CHD (men: HR 1.12 [1.05-1.18]; women: HR 1.18 [1.12-1.24]). Our study revealed that water consumption was associated with a lower risk of CVDs, with a lower risk of CVDs, while heavy coffee or tea consumption was linked to a higher risk.",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "The consumption of water, coffee and tea were self-reported.",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        },
+        "gender": {
+          "excerpt": "210,239 men",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In total, 210,239 men and 251,383 women from the UK Biobank were included.",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        },
+        "timing": {
+          "excerpt": "During a median follow-up of 8.7 years",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/39949547/",
+      "extraction_supporting_text": {
+        "sample_size": "In total, 210,239 men and 251,383 women from the UK Biobank were included.",
+        "cases": "",
+        "effect_size": "Similarly, heavy tea consumption was associated with an increased risk of HF (men: HR 1.19 [1.08-1.31]; women: HR 1.12 [1.02-1.23]) and CHD (men: HR 1.12 [1.05-1.18]; women: HR 1.18 [1.12-1.24]). Our study revealed that water consumption was associated with a lower risk of CVDs, with a lower risk of CVDs, while heavy coffee or tea consumption was linked to a higher risk.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Similarly, heavy tea consumption was associated with an increased risk of HF (men: HR 1.19 [1.08-1.31]; women: HR 1.12 [1.02-1.23]) and CHD (men: HR 1.12 [1.05-1.18]; women: HR 1.18 [1.12-1.24]).",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Higher versus lower",
+        "design": "Sex differences in the associations of water, coffee and tea consumption with cardiovascular diseases: a prospective cohort study.",
+        "timing": "During a median follow-up of 8.7 years",
+        "continent": "",
+        "gender": "210,239 men",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": 53085,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 210239,
+        "risk": 0.2525,
+        "risk_percent": 25.25,
+        "basis": "reported_male",
+        "gender": "male",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 210239,
+        "risk": 0.2525,
+        "risk_percent": 25.25,
+        "basis": "reported_male",
+        "gender": "male",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "39949547|Tea|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.08,
+        "ci_scale": "ratio",
+        "ci_upper": 1.31,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "United Kingdom",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.19,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": null,
+          "confidence_interval": {
+            "excerpt": "Similarly, heavy tea consumption was associated with an increased risk of HF (men: HR 1.19 [1.08-1.31]; women: HR 1.12 [1.02-1.23]) and CHD (men: HR 1.12 [1.05-1.18]; women: HR 1.18 [1.12-1.24]).",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Sex differences in the associations of water, coffee and tea consumption with cardiovascular diseases: a prospective cohort study.",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          },
+          "effect_size": {
+            "excerpt": "Similarly, heavy tea consumption was associated with an increased risk of HF (men: HR 1.19 [1.08-1.31]; women: HR 1.12 [1.02-1.23]) and CHD (men: HR 1.12 [1.05-1.18]; women: HR 1.18 [1.12-1.24]). Our study revealed that water consumption was associated with a lower risk of CVDs, with a lower risk of CVDs, while heavy coffee or tea consumption was linked to a higher risk.",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "The consumption of water, coffee and tea were self-reported.",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          },
+          "gender": {
+            "excerpt": "210,239 men",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In total, 210,239 men and 251,383 women from the UK Biobank were included.",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 8.7 years",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39949547/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.00041263149869617377,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "UK Biobank participants",
+        "reported_effect_type": "HR",
+        "standard_error": 0.04925246014717939,
+        "timing": "median follow-up of 8.7 years",
+        "total_n": 210239,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "70570fcfa3c4a1edfc174ac4e19c9e9a0e1d47ae50a1099671476642f8cef7bb",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "4a7b4da56509970f05408bc1467bcda08d30419cc8b68835c37b789de0a6a83b"
+      },
+      "Screening Record ID": "39949547|Tea|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Tea",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "3eaeb5a073e355d59562459141e853f4e0c080690ff32896876a1e6c6a54c54a",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Tea",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:6cc9ccb6dbd5a52608810220",
+      "Direct Exposure": "Tea",
+      "Displayed Exposure": "Tea",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Huang H et al. (2025) [PMID: 40519233]",
+      "PMID": "40519233",
+      "PMCID": "PMC12167100",
+      "Effect Size": 0.79,
+      "Lower CI": 0.69,
+      "Upper CI": 0.89,
+      "P Value": 0.0002831144057468175,
+      "Population": "Adults aged 37–73 years without cardiovascular disease at baseline",
+      "Location": "UK Biobank",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association of unsweetened and sweetened tea consumption with risk of incident cardiovascular disease: Evidence from the UK Biobank.",
+      "Authors": "Huang H, Zhang L, Zhang D, Lu S, Lin J, Huang J, Ni Z, Pan J, Hu X, Lin Y, Hu D, Zhang M, Hu F",
+      "Journal": "International journal of cardiology. Cardiovascular risk and prevention",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/40519233/",
+      "Effect Type": "HR",
+      "SE": 0.0649322811905167,
+      "Sample Size": 177810,
+      "Cases": 483,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort",
+      "Timing": "Incident events during median 12.7-year follow-up",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "2 Table 2 Associations of tea consumption with risk of CVD incident. Table 2 Outcome Non-consumers Tea consumers 0-2 drinks/d 2-4 drinks/d >4 drinks/d Unsweetened tea Number of participants 29907 34254 50992 35991 CVD Cases/person-years 2593/368620 2695/427116 4068/635011 2820/447696 Basic model a 1 (Reference) 0.82 (0.78–0.87) 0.85 (0.81–0.89) 0.88 (0.84–0.93) Multivariable model b 1 (Reference) 0.92 (0.87–0.97) 0.94 (0.89–0.99) 0.95 (0.89–1.00) CAD Cases/person-years 1849/371926 1907/430820 2870/640587 1987/451612 Basic model a 1 (Reference) 0.83 (0.78–0.88) 0.85 (0.81–0.91) 0.89(0.84–0.95) Multivariable model b 1 (Reference) 0.93 (0.87–0.99) 0.95 (0.89–1.01) 0.97 (0.90–1.04) Stroke Cases/person-years 486/380512 485/439416 714/653904 492/460882 Basic model a 1 (Reference) 0.78 (0.69–0.89) 0.77 (0.69–0.87) 0.80 (0.70–0.90) Multivariable model b 1 (Reference) 0.86 (0.75–0.98) 0.84 (0.74–0.95) 0.83 (0.72–0.96) HF Cases/person-years 544/380306 483/439627 774/653923 557/460915 Basic model a 1 (Reference) 0.68 (0.60–0.77) 0.74 (0.66–0.82) 0.81 (0.72–0.91) Multivariable model b 1 (Reference) 0.79 (0.69–0.89) 0.83 (0.74–0.93) 0.86 (0.76–0.99) Sugar-sweetened tea Number of participants 29907 6366 7315 4151 CVD Cases/person-years 2593/368620 592/77606 732/89130 480/49724 Basic model a 1 (Reference) 0.95 (0.86–1.04) 0.99 (0.91–1.07) 1.12 (1.01–1.23) Multivariable model b 1 (Reference) 0.96 (0.87–1.05) 0.98 (0.90–1.07) 0.99 (0.89–1.11) CAD Cases/person-years 1849/371926 433/78358 528/90078 350/50380 Basic model a 1 (Reference) 0.95 (0.85–1.06) 0.98 (0.89–1.09) 1.12 (1.00–1.26) Multivariable model b 1 (Reference) 0.97 (0.87–1.08) 0.99 (0.89–1.10) 1.01 (0.89–1.15) Stroke Cases/person-years 486/380512 108/80302 137/92452 88/52093 Basic model a 1 (Reference) 0.96 (0.78–1.19) 1.01 (0.83–1.23) 1.11 (0.88–1.39) Multivariable model b 1 (Reference) 0.96 (0.78–1.20) 1.00 (0.81–1.23) 0.96 (0.74–1.24) HF Cases/person-years 544/380306 95/80415 156/92373 91/52105 Basic model a 1 (Reference) 0.72 (0.58–0.90) 0.98 (0.82–1.18) 0.97 (0.77–1.21) Multivariable model b 1 (Reference) 0.75 (0.60–0.94) 1.01 (0.83–1.23) 0.85 (0.66–1.09) Artificially sweetened tea Number of participants 29907 2882 3659 2293 CVD Cases/person-years 2593/368620 316/35052 413/44432 294/27664 Basic model a 1 (Reference) 1.10 (0.98–1.24) 1.13 (1.01–1.25) 1.29 (1.14–1.46) Multivariable model b 1 (Reference) 0.97 (0.86–1.10) 0.97 (0.87–1.08) 1.04 (0.91–1.18) CAD Cases/person-years 1849/371926 237/35401 292/44999 217/27961 Basic model a 1 (Reference) 1.17 (1.02–1.33) 1.12 (0.99–1.27) 1.35 (1.17–1.55) Multivariable model b 1 (Reference) 1.02 (0.89–1.17) 0.96 (0.85–1.10) 1.08 (0.92–1.25) Stroke Cases/person-years 486/380512 51/36510 71/46362 47/29024 Basic model a 1 (Reference) 0.94 (0.70–1.25) 1.01 (0.78–1.29) 1.06 (0.78–1.43) Multivariable model b 1 (Reference) 0.84 (0.63–1.13) 0.88 (0.68–1.15) 0.86 (0.62–1.18) HF Cases/person-years 544/380306 64/36548 89/46307 55/29060 Basic model a 1 (Reference) 0.99 (0.76–1.28) 1.06 (0.85–1.33) 1.05 (0.80–1.39) Multivariable model b 1 (Reference) 0.85 (0.65–1.10) 0.87 (0.69–1.10) 0.79 (0.58–1.06) Note: one drink is equal to approximately 250 mL or 8.5 ounces.",
+          "location": "Table 2, Unsweetened tea, HF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Table 2, Unsweetened tea, HF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "confidence_interval": {
+          "excerpt": "For those consuming 0–2 drinks/day of unsweetened tea, HRs were 0.93 (95 % CI: 0.87–0.99) for CAD, 0.86 (95 % CI: 0.75–0.98) for stroke, and 0.79 (95 % CI: 0.69–0.89) for HF ( Table 2 ).",
+          "location": "Results, Association of tea intake with subtypes of CVD",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "",
+          "location": "Methods, Statistical analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "effect_size": {
+          "excerpt": "2 Table 2 Associations of tea consumption with risk of CVD incident. Table 2 Outcome Non-consumers Tea consumers 0-2 drinks/d 2-4 drinks/d >4 drinks/d Unsweetened tea Number of participants 29907 34254 50992 35991 CVD Cases/person-years 2593/368620 2695/427116 4068/635011 2820/447696 Basic model a 1 (Reference) 0.82 (0.78–0.87) 0.85 (0.81–0.89) 0.88 (0.84–0.93) Multivariable model b 1 (Reference) 0.92 (0.87–0.97) 0.94 (0.89–0.99) 0.95 (0.89–1.00) CAD Cases/person-years 1849/371926 1907/430820 2870/640587 1987/451612 Basic model a 1 (Reference) 0.83 (0.78–0.88) 0.85 (0.81–0.91) 0.89(0.84–0.95) Multivariable model b 1 (Reference) 0.93 (0.87–0.99) 0.95 (0.89–1.01) 0.97 (0.90–1.04) Stroke Cases/person-years 486/380512 485/439416 714/653904 492/460882 Basic model a 1 (Reference) 0.78 (0.69–0.89) 0.77 (0.69–0.87) 0.80 (0.70–0.90) Multivariable model b 1 (Reference) 0.86 (0.75–0.98) 0.84 (0.74–0.95) 0.83 (0.72–0.96) HF Cases/person-years 544/380306 483/439627 774/653923 557/460915 Basic model a 1 (Reference) 0.68 (0.60–0.77) 0.74 (0.66–0.82) 0.81 (0.72–0.91) Multivariable model b 1 (Reference) 0.79 (0.69–0.89) 0.83 (0.74–0.93) 0.86 (0.76–0.99) Sugar-sweetened tea Number of participants 29907 6366 7315 4151 CVD Cases/person-years 2593/368620 592/77606 732/89130 480/49724 Basic model a 1 (Reference) 0.95 (0.86–1.04) 0.99 (0.91–1.07) 1.12 (1.01–1.23) Multivariable model b 1 (Reference) 0.96 (0.87–1.05) 0.98 (0.90–1.07) 0.99 (0.89–1.11) CAD Cases/person-years 1849/371926 433/78358 528/90078 350/50380 Basic model a 1 (Reference) 0.95 (0.85–1.06) 0.98 (0.89–1.09) 1.12 (1.00–1.26) Multivariable model b 1 (Reference) 0.97 (0.87–1.08) 0.99 (0.89–1.10) 1.01 (0.89–1.15) Stroke Cases/person-years 486/380512 108/80302 137/92452 88/52093 Basic model a 1 (Reference) 0.96 (0.78–1.19) 1.01 (0.83–1.23) 1.11 (0.88–1.39) Multivariable model b 1 (Reference) 0.96 (0.78–1.20) 1.00 (0.81–1.23) 0.96 (0.74–1.24) HF Cases/person-years 544/380306 95/80415 156/92373 91/52105 Basic model a 1 (Reference) 0.72 (0.58–0.90) 0.98 (0.82–1.18) 0.97 (0.77–1.21) Multivariable model b 1 (Reference) 0.75 (0.60–0.94) 1.01 (0.83–1.23) 0.85 (0.66–1.09) Artificially sweetened tea Number of participants 29907 2882 3659 2293 CVD Cases/person-years 2593/368620 316/35052 413/44432 294/27664 Basic model a 1 (Reference) 1.10 (0.98–1.24) 1.13 (1.01–1.25) 1.29 (1.14–1.46) Multivariable model b 1 (Reference) 0.97 (0.86–1.10) 0.97 (0.87–1.08) 1.04 (0.91–1.18) CAD Cases/person-years 1849/371926 237/35401 292/44999 217/27961 Basic model a 1 (Reference) 1.17 (1.02–1.33) 1.12 (0.99–1.27) 1.35 (1.17–1.55) Multivariable model b 1 (Reference) 1.02 (0.89–1.17) 0.96 (0.85–1.10) 1.08 (0.92–1.25) Stroke Cases/person-years 486/380512 51/36510 71/46362 47/29024 Basic model a 1 (Reference) 0.94 (0.70–1.25) 1.01 (0.78–1.29) 1.06 (0.78–1.43) Multivariable model b 1 (Reference) 0.84 (0.63–1.13) 0.88 (0.68–1.15) 0.86 (0.62–1.18) HF Cases/person-years 544/380306 64/36548 89/46307 55/29060 Basic model a 1 (Reference) 0.99 (0.76–1.28) 1.06 (0.85–1.33) 1.05 (0.80–1.39) Multivariable model b 1 (Reference) 0.85 (0.65–1.10) 0.87 (0.69–1.10) 0.79 (0.58–1.06) Note: one drink is equal to approximately 250 mL or 8.5 ounces.",
+          "location": "Results, Association of tea intake with subtypes of CVD",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Assessment of tea consumption",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "participants from the UK Biobank",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40519233/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Among the 177,810 participants included in the analysis, 147,903 (83.2 %) reported consuming tea.",
+          "location": "Methods, Study population, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        },
+        "timing": {
+          "excerpt": "",
+          "location": "Abstract, Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/",
+      "extraction_supporting_text": {
+        "sample_size": "Among the 177,810 participants included in the analysis, 147,903 (83.2 %) reported consuming tea.",
+        "cases": "2 Table 2 Associations of tea consumption with risk of CVD incident. Table 2 Outcome Non-consumers Tea consumers 0-2 drinks/d 2-4 drinks/d >4 drinks/d Unsweetened tea Number of participants 29907 34254 50992 35991 CVD Cases/person-years 2593/368620 2695/427116 4068/635011 2820/447696 Basic model a 1 (Reference) 0.82 (0.78–0.87) 0.85 (0.81–0.89) 0.88 (0.84–0.93) Multivariable model b 1 (Reference) 0.92 (0.87–0.97) 0.94 (0.89–0.99) 0.95 (0.89–1.00) CAD Cases/person-years 1849/371926 1907/430820 2870/640587 1987/451612 Basic model a 1 (Reference) 0.83 (0.78–0.88) 0.85 (0.81–0.91) 0.89(0.84–0.95) Multivariable model b 1 (Reference) 0.93 (0.87–0.99) 0.95 (0.89–1.01) 0.97 (0.90–1.04) Stroke Cases/person-years 486/380512 485/439416 714/653904 492/460882 Basic model a 1 (Reference) 0.78 (0.69–0.89) 0.77 (0.69–0.87) 0.80 (0.70–0.90) Multivariable model b 1 (Reference) 0.86 (0.75–0.98) 0.84 (0.74–0.95) 0.83 (0.72–0.96) HF Cases/person-years 544/380306 483/439627 774/653923 557/460915 Basic model a 1 (Reference) 0.68 (0.60–0.77) 0.74 (0.66–0.82) 0.81 (0.72–0.91) Multivariable model b 1 (Reference) 0.79 (0.69–0.89) 0.83 (0.74–0.93) 0.86 (0.76–0.99) Sugar-sweetened tea Number of participants 29907 6366 7315 4151 CVD Cases/person-years 2593/368620 592/77606 732/89130 480/49724 Basic model a 1 (Reference) 0.95 (0.86–1.04) 0.99 (0.91–1.07) 1.12 (1.01–1.23) Multivariable model b 1 (Reference) 0.96 (0.87–1.05) 0.98 (0.90–1.07) 0.99 (0.89–1.11) CAD Cases/person-years 1849/371926 433/78358 528/90078 350/50380 Basic model a 1 (Reference) 0.95 (0.85–1.06) 0.98 (0.89–1.09) 1.12 (1.00–1.26) Multivariable model b 1 (Reference) 0.97 (0.87–1.08) 0.99 (0.89–1.10) 1.01 (0.89–1.15) Stroke Cases/person-years 486/380512 108/80302 137/92452 88/52093 Basic model a 1 (Reference) 0.96 (0.78–1.19) 1.01 (0.83–1.23) 1.11 (0.88–1.39) Multivariable model b 1 (Reference) 0.96 (0.78–1.20) 1.00 (0.81–1.23) 0.96 (0.74–1.24) HF Cases/person-years 544/380306 95/80415 156/92373 91/52105 Basic model a 1 (Reference) 0.72 (0.58–0.90) 0.98 (0.82–1.18) 0.97 (0.77–1.21) Multivariable model b 1 (Reference) 0.75 (0.60–0.94) 1.01 (0.83–1.23) 0.85 (0.66–1.09) Artificially sweetened tea Number of participants 29907 2882 3659 2293 CVD Cases/person-years 2593/368620 316/35052 413/44432 294/27664 Basic model a 1 (Reference) 1.10 (0.98–1.24) 1.13 (1.01–1.25) 1.29 (1.14–1.46) Multivariable model b 1 (Reference) 0.97 (0.86–1.10) 0.97 (0.87–1.08) 1.04 (0.91–1.18) CAD Cases/person-years 1849/371926 237/35401 292/44999 217/27961 Basic model a 1 (Reference) 1.17 (1.02–1.33) 1.12 (0.99–1.27) 1.35 (1.17–1.55) Multivariable model b 1 (Reference) 1.02 (0.89–1.17) 0.96 (0.85–1.10) 1.08 (0.92–1.25) Stroke Cases/person-years 486/380512 51/36510 71/46362 47/29024 Basic model a 1 (Reference) 0.94 (0.70–1.25) 1.01 (0.78–1.29) 1.06 (0.78–1.43) Multivariable model b 1 (Reference) 0.84 (0.63–1.13) 0.88 (0.68–1.15) 0.86 (0.62–1.18) HF Cases/person-years 544/380306 64/36548 89/46307 55/29060 Basic model a 1 (Reference) 0.99 (0.76–1.28) 1.06 (0.85–1.33) 1.05 (0.80–1.39) Multivariable model b 1 (Reference) 0.85 (0.65–1.10) 0.87 (0.69–1.10) 0.79 (0.58–1.06) Note: one drink is equal to approximately 250 mL or 8.5 ounces.",
+        "effect_size": "2 Table 2 Associations of tea consumption with risk of CVD incident. Table 2 Outcome Non-consumers Tea consumers 0-2 drinks/d 2-4 drinks/d >4 drinks/d Unsweetened tea Number of participants 29907 34254 50992 35991 CVD Cases/person-years 2593/368620 2695/427116 4068/635011 2820/447696 Basic model a 1 (Reference) 0.82 (0.78–0.87) 0.85 (0.81–0.89) 0.88 (0.84–0.93) Multivariable model b 1 (Reference) 0.92 (0.87–0.97) 0.94 (0.89–0.99) 0.95 (0.89–1.00) CAD Cases/person-years 1849/371926 1907/430820 2870/640587 1987/451612 Basic model a 1 (Reference) 0.83 (0.78–0.88) 0.85 (0.81–0.91) 0.89(0.84–0.95) Multivariable model b 1 (Reference) 0.93 (0.87–0.99) 0.95 (0.89–1.01) 0.97 (0.90–1.04) Stroke Cases/person-years 486/380512 485/439416 714/653904 492/460882 Basic model a 1 (Reference) 0.78 (0.69–0.89) 0.77 (0.69–0.87) 0.80 (0.70–0.90) Multivariable model b 1 (Reference) 0.86 (0.75–0.98) 0.84 (0.74–0.95) 0.83 (0.72–0.96) HF Cases/person-years 544/380306 483/439627 774/653923 557/460915 Basic model a 1 (Reference) 0.68 (0.60–0.77) 0.74 (0.66–0.82) 0.81 (0.72–0.91) Multivariable model b 1 (Reference) 0.79 (0.69–0.89) 0.83 (0.74–0.93) 0.86 (0.76–0.99) Sugar-sweetened tea Number of participants 29907 6366 7315 4151 CVD Cases/person-years 2593/368620 592/77606 732/89130 480/49724 Basic model a 1 (Reference) 0.95 (0.86–1.04) 0.99 (0.91–1.07) 1.12 (1.01–1.23) Multivariable model b 1 (Reference) 0.96 (0.87–1.05) 0.98 (0.90–1.07) 0.99 (0.89–1.11) CAD Cases/person-years 1849/371926 433/78358 528/90078 350/50380 Basic model a 1 (Reference) 0.95 (0.85–1.06) 0.98 (0.89–1.09) 1.12 (1.00–1.26) Multivariable model b 1 (Reference) 0.97 (0.87–1.08) 0.99 (0.89–1.10) 1.01 (0.89–1.15) Stroke Cases/person-years 486/380512 108/80302 137/92452 88/52093 Basic model a 1 (Reference) 0.96 (0.78–1.19) 1.01 (0.83–1.23) 1.11 (0.88–1.39) Multivariable model b 1 (Reference) 0.96 (0.78–1.20) 1.00 (0.81–1.23) 0.96 (0.74–1.24) HF Cases/person-years 544/380306 95/80415 156/92373 91/52105 Basic model a 1 (Reference) 0.72 (0.58–0.90) 0.98 (0.82–1.18) 0.97 (0.77–1.21) Multivariable model b 1 (Reference) 0.75 (0.60–0.94) 1.01 (0.83–1.23) 0.85 (0.66–1.09) Artificially sweetened tea Number of participants 29907 2882 3659 2293 CVD Cases/person-years 2593/368620 316/35052 413/44432 294/27664 Basic model a 1 (Reference) 1.10 (0.98–1.24) 1.13 (1.01–1.25) 1.29 (1.14–1.46) Multivariable model b 1 (Reference) 0.97 (0.86–1.10) 0.97 (0.87–1.08) 1.04 (0.91–1.18) CAD Cases/person-years 1849/371926 237/35401 292/44999 217/27961 Basic model a 1 (Reference) 1.17 (1.02–1.33) 1.12 (0.99–1.27) 1.35 (1.17–1.55) Multivariable model b 1 (Reference) 1.02 (0.89–1.17) 0.96 (0.85–1.10) 1.08 (0.92–1.25) Stroke Cases/person-years 486/380512 51/36510 71/46362 47/29024 Basic model a 1 (Reference) 0.94 (0.70–1.25) 1.01 (0.78–1.29) 1.06 (0.78–1.43) Multivariable model b 1 (Reference) 0.84 (0.63–1.13) 0.88 (0.68–1.15) 0.86 (0.62–1.18) HF Cases/person-years 544/380306 64/36548 89/46307 55/29060 Basic model a 1 (Reference) 0.99 (0.76–1.28) 1.06 (0.85–1.33) 1.05 (0.80–1.39) Multivariable model b 1 (Reference) 0.85 (0.65–1.10) 0.87 (0.69–1.10) 0.79 (0.58–1.06) Note: one drink is equal to approximately 250 mL or 8.5 ounces.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "For those consuming 0–2 drinks/day of unsweetened tea, HRs were 0.93 (95 % CI: 0.87–0.99) for CAD, 0.86 (95 % CI: 0.75–0.98) for stroke, and 0.79 (95 % CI: 0.69–0.89) for HF ( Table 2 ).",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Higher versus lower",
+        "design": "",
+        "timing": "",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "participants from the UK Biobank"
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "40519233|Tea|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 483,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.69,
+        "ci_scale": null,
+        "ci_upper": 0.89,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "design": "Prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 0.79,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "2 Table 2 Associations of tea consumption with risk of CVD incident. Table 2 Outcome Non-consumers Tea consumers 0-2 drinks/d 2-4 drinks/d >4 drinks/d Unsweetened tea Number of participants 29907 34254 50992 35991 CVD Cases/person-years 2593/368620 2695/427116 4068/635011 2820/447696 Basic model a 1 (Reference) 0.82 (0.78–0.87) 0.85 (0.81–0.89) 0.88 (0.84–0.93) Multivariable model b 1 (Reference) 0.92 (0.87–0.97) 0.94 (0.89–0.99) 0.95 (0.89–1.00) CAD Cases/person-years 1849/371926 1907/430820 2870/640587 1987/451612 Basic model a 1 (Reference) 0.83 (0.78–0.88) 0.85 (0.81–0.91) 0.89(0.84–0.95) Multivariable model b 1 (Reference) 0.93 (0.87–0.99) 0.95 (0.89–1.01) 0.97 (0.90–1.04) Stroke Cases/person-years 486/380512 485/439416 714/653904 492/460882 Basic model a 1 (Reference) 0.78 (0.69–0.89) 0.77 (0.69–0.87) 0.80 (0.70–0.90) Multivariable model b 1 (Reference) 0.86 (0.75–0.98) 0.84 (0.74–0.95) 0.83 (0.72–0.96) HF Cases/person-years 544/380306 483/439627 774/653923 557/460915 Basic model a 1 (Reference) 0.68 (0.60–0.77) 0.74 (0.66–0.82) 0.81 (0.72–0.91) Multivariable model b 1 (Reference) 0.79 (0.69–0.89) 0.83 (0.74–0.93) 0.86 (0.76–0.99) Sugar-sweetened tea Number of participants 29907 6366 7315 4151 CVD Cases/person-years 2593/368620 592/77606 732/89130 480/49724 Basic model a 1 (Reference) 0.95 (0.86–1.04) 0.99 (0.91–1.07) 1.12 (1.01–1.23) Multivariable model b 1 (Reference) 0.96 (0.87–1.05) 0.98 (0.90–1.07) 0.99 (0.89–1.11) CAD Cases/person-years 1849/371926 433/78358 528/90078 350/50380 Basic model a 1 (Reference) 0.95 (0.85–1.06) 0.98 (0.89–1.09) 1.12 (1.00–1.26) Multivariable model b 1 (Reference) 0.97 (0.87–1.08) 0.99 (0.89–1.10) 1.01 (0.89–1.15) Stroke Cases/person-years 486/380512 108/80302 137/92452 88/52093 Basic model a 1 (Reference) 0.96 (0.78–1.19) 1.01 (0.83–1.23) 1.11 (0.88–1.39) Multivariable model b 1 (Reference) 0.96 (0.78–1.20) 1.00 (0.81–1.23) 0.96 (0.74–1.24) HF Cases/person-years 544/380306 95/80415 156/92373 91/52105 Basic model a 1 (Reference) 0.72 (0.58–0.90) 0.98 (0.82–1.18) 0.97 (0.77–1.21) Multivariable model b 1 (Reference) 0.75 (0.60–0.94) 1.01 (0.83–1.23) 0.85 (0.66–1.09) Artificially sweetened tea Number of participants 29907 2882 3659 2293 CVD Cases/person-years 2593/368620 316/35052 413/44432 294/27664 Basic model a 1 (Reference) 1.10 (0.98–1.24) 1.13 (1.01–1.25) 1.29 (1.14–1.46) Multivariable model b 1 (Reference) 0.97 (0.86–1.10) 0.97 (0.87–1.08) 1.04 (0.91–1.18) CAD Cases/person-years 1849/371926 237/35401 292/44999 217/27961 Basic model a 1 (Reference) 1.17 (1.02–1.33) 1.12 (0.99–1.27) 1.35 (1.17–1.55) Multivariable model b 1 (Reference) 1.02 (0.89–1.17) 0.96 (0.85–1.10) 1.08 (0.92–1.25) Stroke Cases/person-years 486/380512 51/36510 71/46362 47/29024 Basic model a 1 (Reference) 0.94 (0.70–1.25) 1.01 (0.78–1.29) 1.06 (0.78–1.43) Multivariable model b 1 (Reference) 0.84 (0.63–1.13) 0.88 (0.68–1.15) 0.86 (0.62–1.18) HF Cases/person-years 544/380306 64/36548 89/46307 55/29060 Basic model a 1 (Reference) 0.99 (0.76–1.28) 1.06 (0.85–1.33) 1.05 (0.80–1.39) Multivariable model b 1 (Reference) 0.85 (0.65–1.10) 0.87 (0.69–1.10) 0.79 (0.58–1.06) Note: one drink is equal to approximately 250 mL or 8.5 ounces.",
+            "location": "Table 2, Unsweetened tea, HF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Table 2, Unsweetened tea, HF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "confidence_interval": {
+            "excerpt": "For those consuming 0–2 drinks/day of unsweetened tea, HRs were 0.93 (95 % CI: 0.87–0.99) for CAD, 0.86 (95 % CI: 0.75–0.98) for stroke, and 0.79 (95 % CI: 0.69–0.89) for HF ( Table 2 ).",
+            "location": "Results, Association of tea intake with subtypes of CVD",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "",
+            "location": "Methods, Statistical analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "effect_size": {
+            "excerpt": "2 Table 2 Associations of tea consumption with risk of CVD incident. Table 2 Outcome Non-consumers Tea consumers 0-2 drinks/d 2-4 drinks/d >4 drinks/d Unsweetened tea Number of participants 29907 34254 50992 35991 CVD Cases/person-years 2593/368620 2695/427116 4068/635011 2820/447696 Basic model a 1 (Reference) 0.82 (0.78–0.87) 0.85 (0.81–0.89) 0.88 (0.84–0.93) Multivariable model b 1 (Reference) 0.92 (0.87–0.97) 0.94 (0.89–0.99) 0.95 (0.89–1.00) CAD Cases/person-years 1849/371926 1907/430820 2870/640587 1987/451612 Basic model a 1 (Reference) 0.83 (0.78–0.88) 0.85 (0.81–0.91) 0.89(0.84–0.95) Multivariable model b 1 (Reference) 0.93 (0.87–0.99) 0.95 (0.89–1.01) 0.97 (0.90–1.04) Stroke Cases/person-years 486/380512 485/439416 714/653904 492/460882 Basic model a 1 (Reference) 0.78 (0.69–0.89) 0.77 (0.69–0.87) 0.80 (0.70–0.90) Multivariable model b 1 (Reference) 0.86 (0.75–0.98) 0.84 (0.74–0.95) 0.83 (0.72–0.96) HF Cases/person-years 544/380306 483/439627 774/653923 557/460915 Basic model a 1 (Reference) 0.68 (0.60–0.77) 0.74 (0.66–0.82) 0.81 (0.72–0.91) Multivariable model b 1 (Reference) 0.79 (0.69–0.89) 0.83 (0.74–0.93) 0.86 (0.76–0.99) Sugar-sweetened tea Number of participants 29907 6366 7315 4151 CVD Cases/person-years 2593/368620 592/77606 732/89130 480/49724 Basic model a 1 (Reference) 0.95 (0.86–1.04) 0.99 (0.91–1.07) 1.12 (1.01–1.23) Multivariable model b 1 (Reference) 0.96 (0.87–1.05) 0.98 (0.90–1.07) 0.99 (0.89–1.11) CAD Cases/person-years 1849/371926 433/78358 528/90078 350/50380 Basic model a 1 (Reference) 0.95 (0.85–1.06) 0.98 (0.89–1.09) 1.12 (1.00–1.26) Multivariable model b 1 (Reference) 0.97 (0.87–1.08) 0.99 (0.89–1.10) 1.01 (0.89–1.15) Stroke Cases/person-years 486/380512 108/80302 137/92452 88/52093 Basic model a 1 (Reference) 0.96 (0.78–1.19) 1.01 (0.83–1.23) 1.11 (0.88–1.39) Multivariable model b 1 (Reference) 0.96 (0.78–1.20) 1.00 (0.81–1.23) 0.96 (0.74–1.24) HF Cases/person-years 544/380306 95/80415 156/92373 91/52105 Basic model a 1 (Reference) 0.72 (0.58–0.90) 0.98 (0.82–1.18) 0.97 (0.77–1.21) Multivariable model b 1 (Reference) 0.75 (0.60–0.94) 1.01 (0.83–1.23) 0.85 (0.66–1.09) Artificially sweetened tea Number of participants 29907 2882 3659 2293 CVD Cases/person-years 2593/368620 316/35052 413/44432 294/27664 Basic model a 1 (Reference) 1.10 (0.98–1.24) 1.13 (1.01–1.25) 1.29 (1.14–1.46) Multivariable model b 1 (Reference) 0.97 (0.86–1.10) 0.97 (0.87–1.08) 1.04 (0.91–1.18) CAD Cases/person-years 1849/371926 237/35401 292/44999 217/27961 Basic model a 1 (Reference) 1.17 (1.02–1.33) 1.12 (0.99–1.27) 1.35 (1.17–1.55) Multivariable model b 1 (Reference) 1.02 (0.89–1.17) 0.96 (0.85–1.10) 1.08 (0.92–1.25) Stroke Cases/person-years 486/380512 51/36510 71/46362 47/29024 Basic model a 1 (Reference) 0.94 (0.70–1.25) 1.01 (0.78–1.29) 1.06 (0.78–1.43) Multivariable model b 1 (Reference) 0.84 (0.63–1.13) 0.88 (0.68–1.15) 0.86 (0.62–1.18) HF Cases/person-years 544/380306 64/36548 89/46307 55/29060 Basic model a 1 (Reference) 0.99 (0.76–1.28) 1.06 (0.85–1.33) 1.05 (0.80–1.39) Multivariable model b 1 (Reference) 0.85 (0.65–1.10) 0.87 (0.69–1.10) 0.79 (0.58–1.06) Note: one drink is equal to approximately 250 mL or 8.5 ounces.",
+            "location": "Results, Association of tea intake with subtypes of CVD",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Assessment of tea consumption",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "participants from the UK Biobank",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40519233/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Among the 177,810 participants included in the analysis, 147,903 (83.2 %) reported consuming tea.",
+            "location": "Methods, Study population, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          },
+          "timing": {
+            "excerpt": "",
+            "location": "Abstract, Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167100/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "UK Biobank",
+        "needs_inversion": false,
+        "p_value": 0.0002831144057468175,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged 37–73 years without cardiovascular disease at baseline",
+        "reported_effect_type": "HR",
+        "timing": "Incident events during median 12.7-year follow-up",
+        "total_n": 177810,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "40519233|Tea|Heart failure",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "For this analysis, we applied several exclusion criteria: individuals with a history of CVD at baseline, those lost to follow-up, participants with implausible dietary reports, individuals in the top 1 % of tea consumption, those who consumed both unsweetened and sweetened tea (sugar-sweetened or artificially sweetened), and participants who reported adding an unspecified amount of sweetener to their tea.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "inclusion",
+            "quote": "The primary outcome was the first occurrence of CVD, including both fatal and non-fatal events. CVD subtypes—heart failure (HF), stroke, and coronary artery disease (CAD)—were also examined individually.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "For those consuming 0–2 drinks/day of unsweetened tea, HRs were 0.93 (95 % CI: 0.87–0.99) for CAD, 0.86 (95 % CI: 0.75–0.98) for stroke, and 0.79 (95 % CI: 0.69–0.89) for HF ( Table 2 ).",
+            "source_field": "full_text"
+          }
+        ],
+        "explanation": "The study is an eligible prospective human cohort analysis of tea intake and incident heart failure, with baseline CVD excluded. The source supports pooling the reported HR for 0–2 drinks/day of unsweetened tea versus non-consumers. This is incident disease research, not postdiagnosis prognosis or a genetic-instrument study.",
+        "source_sufficient": true,
+        "verdict": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "0cc89b38246383a356b1410751801ed7c936300b3f312f1a2f06cf8a6576f46d",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "795687f4d62bd1bd067748c280b7a68fa4e795a555c499069a54d8b22a59f11c",
+        "selected_source_sha256": "27bbef3beb036de0c856a175993f26c61f9892c6d592a437a93a1c053c776f60",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "c884c9a75d3e4af5aa242e6b18fcfc83a4caf10a6acb174fb712cf21473cb3d6",
+        "stage": "full_text"
+      },
+      "Screening Record ID": "40519233|Tea|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Tea",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "efe8ed3ea9641c5c47c5731b787c883676412a0747e8813960abcefb78bbce90",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Tea",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:8a2e693af4efc0be71c55165",
+      "Direct Exposure": "Tea",
+      "Displayed Exposure": "Tea",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Ma T et al. (2025) [PMID: 40537848]",
+      "PMID": "40537848",
+      "PMCID": "PMC12178019",
+      "Effect Size": 0.73,
+      "Lower CI": 0.602,
+      "Upper CI": 0.879,
+      "P Value": 0.001,
+      "Population": "Adults with type 2 diabetes mellitus in the UK Biobank",
+      "Location": "UK Biobank",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association between coffee and tea consumption and the risk of macrovascular complications in type 2 diabetes: a UK Biobank cohort study.",
+      "Authors": "Ma T, Yang L, Wu M, Wang B, Li J, Yang J, Sun X",
+      "Journal": "Diabetology & metabolic syndrome",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/40537848/",
+      "Effect Type": "HR",
+      "SE": 0.0965649000089115,
+      "Sample Size": 14277,
+      "Cases": null,
+      "Estimated Cases": 3381,
+      "Design": "prospective cohort",
+      "Timing": "Baseline FFQ exposure with follow-up to December 1, 2023; mean follow-up 14.40 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "0.5–1 cup of tea/day versus 0 cups/day",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "The FFQ was administered at baseline (2006–2010) and captured habitual consumption patterns over the preceding year.",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+        },
+        "confidence_interval": {
+          "excerpt": "Compared with non-coffee or tea drinkers, those who consumed 0.5-1 cup of coffee (HR 0.67,95% CI 0.518 to 0.856) or 2-4 cups of tea (HR 0.66,95% CI 0.524 to 0.839) per day had the lowest risk of stroke; daily intake of 2-4 cups of coffee associated with reduced risk of angina pectoris (AP) (HR 0.82,95% CI 0.726 to 0.916); those who consumed 0.5-1 cup of tea per day had the lowest risk of the heart failure (HF) (HR 0.73,95% CI 0.602 to 0.879); furthermore, those who consumed 2-4 cups of coffee and 0.5-1 cup of tea per day (HR 0.55, 95% CI 0.379-0.790) demonstrated the lowest risk of HF onset compared with those who did not consume coffee and tea at all.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Methods, Study population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Abstract, Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+        },
+        "effect_size": {
+          "excerpt": "Compared with non-coffee or tea drinkers, those who consumed 0.5-1 cup of coffee (HR 0.67,95% CI 0.518 to 0.856) or 2-4 cups of tea (HR 0.66,95% CI 0.524 to 0.839) per day had the lowest risk of stroke; daily intake of 2-4 cups of coffee associated with reduced risk of angina pectoris (AP) (HR 0.82,95% CI 0.726 to 0.916); those who consumed 0.5-1 cup of tea per day had the lowest risk of the heart failure (HF) (HR 0.73,95% CI 0.602 to 0.879); furthermore, those who consumed 2-4 cups of coffee and 0.5-1 cup of tea per day (HR 0.55, 95% CI 0.379-0.790) demonstrated the lowest risk of HF onset compared with those who did not consume coffee and tea at all.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "The FFQ was administered at baseline (2006–2010) and captured habitual consumption patterns over the preceding year.",
+          "location": "Methods, Exposure assessment",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "UK Biobank participants",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We used the Cox proportional hazards regression model to estimate the hazard ratio (HR) and 95% confidence interval (CI), which determined the relationship between coffee and tea consumption and the risk of macrovascular complications among 14,277 UK Biobank participants.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+        },
+        "timing": {
+          "excerpt": "Ultimately, 14,277 participants were included in this study, with follow-up until December 1, 2023, and an average follow-up time of 14.40 years.",
+          "location": "Methods, Study population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/40537848/",
+      "extraction_supporting_text": {
+        "sample_size": "We used the Cox proportional hazards regression model to estimate the hazard ratio (HR) and 95% confidence interval (CI), which determined the relationship between coffee and tea consumption and the risk of macrovascular complications among 14,277 UK Biobank participants.",
+        "cases": "",
+        "effect_size": "Compared with non-coffee or tea drinkers, those who consumed 0.5-1 cup of coffee (HR 0.67,95% CI 0.518 to 0.856) or 2-4 cups of tea (HR 0.66,95% CI 0.524 to 0.839) per day had the lowest risk of stroke; daily intake of 2-4 cups of coffee associated with reduced risk of angina pectoris (AP) (HR 0.82,95% CI 0.726 to 0.916); those who consumed 0.5-1 cup of tea per day had the lowest risk of the heart failure (HF) (HR 0.73,95% CI 0.602 to 0.879); furthermore, those who consumed 2-4 cups of coffee and 0.5-1 cup of tea per day (HR 0.55, 95% CI 0.379-0.790) demonstrated the lowest risk of HF onset compared with those who did not consume coffee and tea at all.",
+        "effect_direction": "",
+        "p_value": "0.001",
+        "confidence_interval": "Compared with non-coffee or tea drinkers, those who consumed 0.5-1 cup of coffee (HR 0.67,95% CI 0.518 to 0.856) or 2-4 cups of tea (HR 0.66,95% CI 0.524 to 0.839) per day had the lowest risk of stroke; daily intake of 2-4 cups of coffee associated with reduced risk of angina pectoris (AP) (HR 0.82,95% CI 0.726 to 0.916); those who consumed 0.5-1 cup of tea per day had the lowest risk of the heart failure (HF) (HR 0.73,95% CI 0.602 to 0.879); furthermore, those who consumed 2-4 cups of coffee and 0.5-1 cup of tea per day (HR 0.55, 95% CI 0.379-0.790) demonstrated the lowest risk of HF onset compared with those who did not consume coffee and tea at all.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "0.5–1 cup of tea/day versus 0 cups/day",
+        "design": "",
+        "timing": "Ultimately, 14,277 participants were included in this study, with follow-up until December 1, 2023, and an average follow-up time of 14.40 years.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "UK Biobank participants"
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": 3381,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 14277,
+        "risk": 0.2368,
+        "risk_percent": 23.68,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 14277,
+        "risk": 0.2368,
+        "risk_percent": 23.68,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "40537848|Tea|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95.0,
+        "ci_lower": 0.602,
+        "ci_scale": "ratio",
+        "ci_upper": 0.879,
+        "comparison_type": "0.5–1 cup of tea/day versus 0 cups/day",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.73,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with non-coffee or tea drinkers, those who consumed 0.5-1 cup of coffee (HR 0.67,95% CI 0.518 to 0.856) or 2-4 cups of tea (HR 0.66,95% CI 0.524 to 0.839) per day had the lowest risk of stroke; daily intake of 2-4 cups of coffee associated with reduced risk of angina pectoris (AP) (HR 0.82,95% CI 0.726 to 0.916); those who consumed 0.5-1 cup of tea per day had the lowest risk of the heart failure (HF) (HR 0.73,95% CI 0.602 to 0.879); furthermore, those who consumed 2-4 cups of coffee and 0.5-1 cup of tea per day (HR 0.55, 95% CI 0.379-0.790) demonstrated the lowest risk of HF onset compared with those who did not consume coffee and tea at all.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Methods, Study population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Abstract, Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+          },
+          "effect_size": {
+            "excerpt": "Compared with non-coffee or tea drinkers, those who consumed 0.5-1 cup of coffee (HR 0.67,95% CI 0.518 to 0.856) or 2-4 cups of tea (HR 0.66,95% CI 0.524 to 0.839) per day had the lowest risk of stroke; daily intake of 2-4 cups of coffee associated with reduced risk of angina pectoris (AP) (HR 0.82,95% CI 0.726 to 0.916); those who consumed 0.5-1 cup of tea per day had the lowest risk of the heart failure (HF) (HR 0.73,95% CI 0.602 to 0.879); furthermore, those who consumed 2-4 cups of coffee and 0.5-1 cup of tea per day (HR 0.55, 95% CI 0.379-0.790) demonstrated the lowest risk of HF onset compared with those who did not consume coffee and tea at all.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "The FFQ was administered at baseline (2006–2010) and captured habitual consumption patterns over the preceding year.",
+            "location": "Methods, Exposure assessment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "UK Biobank participants",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We used the Cox proportional hazards regression model to estimate the hazard ratio (HR) and 95% confidence interval (CI), which determined the relationship between coffee and tea consumption and the risk of macrovascular complications among 14,277 UK Biobank participants.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40537848/"
+          },
+          "timing": {
+            "excerpt": "Ultimately, 14,277 participants were included in this study, with follow-up until December 1, 2023, and an average follow-up time of 14.40 years.",
+            "location": "Methods, Study population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12178019/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "UK Biobank",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.001,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_relation": null,
+        "p_value_reported_as": "0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults with type 2 diabetes mellitus in the UK Biobank",
+        "reported_effect_type": "HR",
+        "standard_error": 0.09656490000891149,
+        "timing": "Baseline FFQ exposure with follow-up to December 1, 2023; mean follow-up 14.40 years",
+        "total_n": 14277,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "38c19cb1904c00ab1796a87f3f3b4d7ed2761d1202e1c9e5b3208734248030b7",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "59f4c8c28ca7a13ceaff537f3944333077a9935dbf37f311a2e6daf10d618767"
+      },
+      "Screening Record ID": "40537848|Tea|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Tea",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "66b437bce4d5ca42660c15cc157da7f18c80f3e4bb92dff63e6393c8fb899ba8",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Tea",
+  "cancer": "Heart failure",
+  "disease": "Heart failure",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "538125ace7106266d1db30d2df6a477f19901e50c0dc0290a4b68d5fc4091aba",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

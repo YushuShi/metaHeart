@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "source_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/recovered_r1_delta_2026-09-10",
+  "created_at": "2026-09-10T22:54:33.294009-04:00",
+  "tracks": {
+    "chatgpt": {
+      "status": "r3_blocked_with_recorded_error",
+      "retry_started_at": "2026-09-10T22:54:33.885620-04:00",
+      "retry_report": {
+        "schema_version": 1,
+        "status": "retry_pass_complete_with_deferred",
+        "updated_at": "2026-09-10T23:03:12.882271-04:00",
+        "track": "chatgpt",
+        "stage": "second",
+        "model": "gpt-5.6-sol",
+        "input_digest": "54e2eb33bfc84930653694964c15ed52e50cbc8258d50cbe0f2f5c2aa69b8291",
+        "total_contexts": 439,
+        "completed_contexts": 413,
+        "deferred_contexts": 26,
+        "untouched_contexts": 0,
+        "automatic_retries": false,
+        "retry_policy": "one_retry_then_record_and_proceed"
+      },
+      "retry_finished_at": "2026-09-10T23:03:13.545415-04:00",
+      "projection_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/recovered_r1_delta_r3_2026-09-10/chatgpt_accepted_r2",
+      "accepted_contexts": 413,
+      "unresolved_contexts": 26,
+      "gated_r3_contexts": 5,
+      "r3_error": {
+        "error_type": "RateLimitError",
+        "http_status": 429,
+        "reason": "The Cornell gateway key budget is exhausted.",
+        "error_code": "budget_exceeded",
+        "current_cost_usd": 2000.0,
+        "max_budget_usd": 2000.0
+      }
+    },
+    "claude_gemini": {
+      "status": "r3_blocked_with_recorded_error",
+      "retry_started_at": "2026-09-10T23:03:13.548124-04:00",
+      "retry_report": {
+        "schema_version": 1,
+        "status": "retry_pass_complete_with_deferred",
+        "updated_at": "2026-09-10T23:07:22.967808-04:00",
+        "track": "claude_gemini",
+        "stage": "second",
+        "model": "claude-opus-5",
+        "input_digest": "121a953f45afe37e52c2a9053dc2277ab888e1b87b9694c952b898d6adaa9d5a",
+        "total_contexts": 439,
+        "completed_contexts": 161,
+        "deferred_contexts": 278,
+        "untouched_contexts": 0,
+        "automatic_retries": false,
+        "retry_policy": "one_retry_then_record_and_proceed"
+      },
+      "retry_finished_at": "2026-09-10T23:07:22.974155-04:00",
+      "projection_directory": "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/monthly_updates/recovered_r1_delta_r3_2026-09-10/claude_gemini_accepted_r2",
+      "accepted_contexts": 161,
+      "unresolved_contexts": 278,
+      "gated_r3_contexts": 1,
+      "r3_error": {
+        "error_type": "RateLimitError",
+        "http_status": 429,
+        "reason": "The Cornell gateway key budget is exhausted.",
+        "error_code": "budget_exceeded",
+        "current_cost_usd": 2000.0,
+        "max_budget_usd": 2000.0
+      }
+    }
+  },
+  "full_campaign_complete": false,
+  "publication_authorized": false,
+  "coverage": "separate_partial_accepted_r2_contexts_per_track",
+  "retry_policy": "one_retry_then_record_and_proceed",
+  "updated_at": "2026-09-10T23:07:26.267063-04:00",
+  "status": "partial_r3_incomplete_with_recorded_errors",
+  "next_action": "Reconcile unequal track coverage and remaining R1/R2 operational holds before campaign finalization"
+}

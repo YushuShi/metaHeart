@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:43:45.181474-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "12949380|Dietary protein intake|Myocardial infarction",
+    "12949380|Soy|Cardiovascular disease",
+    "12949380|Soy|Coronary heart disease",
+    "12949380|Soy|Myocardial infarction",
+    "12949449|Calcium|Myocardial infarction",
+    "12951627|Omega-3 fatty acids|Cardiovascular disease",
+    "12951627|Omega-3 fatty acids|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12949380|Soy|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "12949380|Dietary protein intake|Myocardial infarction",
+      "pmid": "12949380",
+      "pmcid": "",
+      "published_date": "2003-09-01",
+      "title": "Soy food consumption is associated with lower risk of coronary heart disease in Chinese women.",
+      "authors": [
+        "Zhang X",
+        "Shu XO",
+        "Gao YT",
+        "Yang G",
+        "Li Q",
+        "Li H",
+        "Jin F",
+        "Zheng W"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The study assessed soy food and soy protein intake, not total dietary protein intake, so the requested exposure is absent.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12949380|Soy|Cardiovascular disease",
+      "pmid": "12949380",
+      "pmcid": "",
+      "published_date": "2003-09-01",
+      "title": "Soy food consumption is associated with lower risk of coronary heart disease in Chinese women.",
+      "authors": [
+        "Zhang X",
+        "Shu XO",
+        "Gao YT",
+        "Yang G",
+        "Li Q",
+        "Li H",
+        "Jin F",
+        "Zheng W"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+      "exposure": "Soy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only incident coronary heart disease and myocardial infarction are reported; no composite cardiovascular disease incidence estimate is given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12949380|Soy|Coronary heart disease",
+      "pmid": "12949380",
+      "pmcid": "",
+      "published_date": "2003-09-01",
+      "title": "Soy food consumption is associated with lower risk of coronary heart disease in Chinese women.",
+      "authors": [
+        "Zhang X",
+        "Shu XO",
+        "Gao YT",
+        "Yang G",
+        "Li Q",
+        "Li H",
+        "Jin F",
+        "Zheng W"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+      "exposure": "Soy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of Chinese women reporting adjusted relative risk of incident coronary heart disease for highest versus lowest soy intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.25,
+        "effect_type": "RR",
+        "ci_lower": 0.1,
+        "ci_upper": 0.63,
+        "p_value": 0.003152391149279815,
+        "ci_confidence_level": 95,
+        "total_n": 64915,
+        "cases": 62,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "Mean 2.5 years of follow-up (162277 person-years)",
+        "continent": "Asia",
+        "country": "China",
+        "location": "NA",
+        "ethnicity": "Chinese",
+        "population": "Women aged 40-70 y without previously diagnosed CHD, stroke, cancer or diabetes at baseline",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We examined the relationship between soy food intake and incidence of coronary heart disease (CHD) among participants in the Shanghai Women's Health Study, a population-based prospective cohort study of approximately 75000 Chinese women aged 40-70 y at the baseline survey that was conducted from 1997 to 2000. Included in this study were 64915 women without previously diagnosed CHD, stroke, cancer and diabetes at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "After a mean of 2.5 y (162277 person-years) of follow-up, 62 incident cases of CHD (43 nonfatal myocardial infarctions and 19 CHD deaths) were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "There was a clear monotonic dose-response relationship between soy food intake and risk of total CHD (P for trend = 0.003) with an adjusted relative risk (RR) of 0.25 (95% CI, 0.10-0.63) observed for women in the highest vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "There was a clear monotonic dose-response relationship between soy food intake and risk of total CHD (P for trend = 0.003) with an adjusted relative risk (RR) of 0.25 (95% CI, 0.10-0.63) observed for women in the highest vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "for women in the highest vs. the lowest quartile of total soy protein intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "the Shanghai Women's Health Study, a population-based prospective cohort study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "After a mean of 2.5 y (162277 person-years) of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "approximately 75000 Chinese women aged 40-70 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Chinese women aged 40-70 y",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "lower risk of coronary heart disease in Chinese women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on usual intake of soy foods was obtained at baseline through an in-person interview using a validated food-frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.46953659554856825,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12949380|Soy|Myocardial infarction",
+      "pmid": "12949380",
+      "pmcid": "",
+      "published_date": "2003-09-01",
+      "title": "Soy food consumption is associated with lower risk of coronary heart disease in Chinese women.",
+      "authors": [
+        "Zhang X",
+        "Shu XO",
+        "Gao YT",
+        "Yang G",
+        "Li Q",
+        "Li H",
+        "Jin F",
+        "Zheng W"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+      "exposure": "Soy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Cohort reports a soy-specific relative risk for incident nonfatal myocardial infarction with confidence interval.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.14,
+        "effect_type": "RR",
+        "ci_lower": 0.04,
+        "ci_upper": 0.48,
+        "p_value": 0.0019252120321068594,
+        "ci_confidence_level": 95,
+        "total_n": 64915,
+        "cases": 43,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "Mean 2.5 years of follow-up (162277 person-years)",
+        "continent": "Asia",
+        "country": "China",
+        "location": "NA",
+        "ethnicity": "Chinese",
+        "population": "Women aged 40-70 y without previously diagnosed CHD, stroke, cancer or diabetes at baseline",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We examined the relationship between soy food intake and incidence of coronary heart disease (CHD) among participants in the Shanghai Women's Health Study, a population-based prospective cohort study of approximately 75000 Chinese women aged 40-70 y at the baseline survey that was conducted from 1997 to 2000. Included in this study were 64915 women without previously diagnosed CHD, stroke, cancer and diabetes at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "After a mean of 2.5 y (162277 person-years) of follow-up, 62 incident cases of CHD (43 nonfatal myocardial infarctions and 19 CHD deaths) were documented.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "The inverse association was more pronounced for nonfatal myocardial infarction (RR = 0.14; 95% CI, 0.04-0.48 for the highest vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The inverse association was more pronounced for nonfatal myocardial infarction (RR = 0.14; 95% CI, 0.04-0.48 for the highest vs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "for the highest vs. the lowest quartile of intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "a population-based prospective cohort study of approximately 75000 Chinese women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "After a mean of 2.5 y (162277 person-years) of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Chinese women aged 40-70 y at the baseline survey",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Chinese women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "location": null,
+          "gender": {
+            "excerpt": "64915 women without previously diagnosed CHD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "usual intake of soy foods was obtained at baseline through an in-person interview using a validated food-frequency questionnaire",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12949380/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.6339164059616982,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "12949449|Calcium|Myocardial infarction",
+      "pmid": "12949449",
+      "pmcid": "",
+      "published_date": "2003",
+      "title": "Myocardial infarction. Coronary calcium and C-reactive protein: another tip of the iceberg.",
+      "authors": [
+        "Mazur W",
+        "McCracken M",
+        "Kereiakes DJ"
+      ],
+      "journal": "Reviews in cardiovascular medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12949449/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is an editorial-style commentary without original comparative results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12951627|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "12951627",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Treatment of diabetic dyslipoproteinemia.",
+      "authors": [
+        "Steinmetz A"
+      ],
+      "journal": "Experimental and clinical endocrinology & diabetes : official journal, German Society of Endocrinology [and] German Diabetes Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12951627/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of diabetic dyslipidemia treatment with no original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12951627|Omega-3 fatty acids|Coronary heart disease",
+      "pmid": "12951627",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Treatment of diabetic dyslipoproteinemia.",
+      "authors": [
+        "Steinmetz A"
+      ],
+      "journal": "Experimental and clinical endocrinology & diabetes : official journal, German Society of Endocrinology [and] German Diabetes Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12951627/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of dyslipidemia treatment; no original coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

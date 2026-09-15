@@ -329,15 +329,41 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             self.assertEqual(count, 2)
             self.assertTrue(output.is_file())
 
-    def test_close_label_placement_retains_collision_avoidance(self):
-        source = inspect.getsource(build_summary_plots._place_close_labels)
-        self.assertIn("overlap_area", source)
-        self.assertIn("marker_hits", source)
+    def test_close_label_placement_keeps_every_label_beside_its_marker(self):
+        import math
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from matplotlib.figure import Figure
+
+        marker_size = 81.0
+        marker_radius = math.sqrt(marker_size) / 2.0
         candidates = build_summary_plots._close_label_candidates(
-            (100.0, 100.0), 60.0, 12.0, 81.0, 100.0
+            (100.0, 100.0), 60.0, 12.0, marker_size, 100.0
         )
-        self.assertGreater(len(candidates), 16)
-        self.assertLess(min(candidate[5] for candidate in candidates), 10.0)
+        self.assertTrue(candidates)
+        for candidate in candidates:
+            self.assertGreaterEqual(math.hypot(candidate[0], candidate[1]), marker_radius)
+            self.assertLessEqual(math.hypot(candidate[0], candidate[1]), marker_radius + 3.0)
+
+        figure = Figure(figsize=(4, 3), dpi=100)
+        FigureCanvasAgg(figure)
+        axis = figure.add_subplot()
+        axis.set(xlim=(0, 1), ylim=(0, 1))
+        labels = []
+        for x, y, name in ((0.5, 0.5, "Vitamin A"), (0.5, 0.5, "Vitamin D"),
+                           (0.5, 0.5, "Lycopene"), (0.985, 0.985, "Alpha-linolenic acid")):
+            annotation = axis.annotate(name, (x, y), xytext=(0, 0), textcoords="offset points")
+            labels.append({"x": x, "y": y, "marker_size": marker_size, "annotation": annotation})
+        build_summary_plots._place_close_labels(figure, axis, labels)
+        self.assertEqual(len(axis.texts), len(labels))
+        for label in labels:
+            annotation = label["annotation"]
+            self.assertEqual(annotation.xy, (label["x"], label["y"]))
+            self.assertTrue(annotation.get_visible())
+            self.assertIsNone(annotation.arrow_patch)
+            distance = math.hypot(*annotation.get_position())
+            self.assertGreaterEqual(distance, marker_radius)
+            self.assertLessEqual(distance, marker_radius + 3.0)
+        figure.clear()
 
     def test_forest_marks_intervals_that_continue_beyond_the_axis(self):
         axis = Mock()

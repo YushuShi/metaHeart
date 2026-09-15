@@ -1,0 +1,1582 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.97,
+    "ci_low": 0.89,
+    "ci_upp": 1.06,
+    "pi_low": 0.56,
+    "pi_upp": 1.69,
+    "interpretation": "Not statistically significant",
+    "i2": 0.0,
+    "tau2": 0.0,
+    "eggers_p": 0.12462581382300719,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Levitan EB et al. (2012) [PMID: 22172525]",
+        "pooled_es": 1.0778948747182793,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      },
+      {
+        "omitted": "Lemaitre RN et al. (2012) [PMID: 22743310]",
+        "pooled_es": 1.0288195541226537,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      },
+      {
+        "omitted": "Djoussé L et al. (2014) [PMID: 24395612]",
+        "pooled_es": 1.0124410934926313,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.2368,
+    "baseline_risk_percent": 23.68,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an effect size of 0.97 (95% CI: 0.89–1.06), indicating no statistically significant association between alpha-linolenic acid and heart failure. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by low heterogeneity (I² = 0.00%), indicating consistent findings across the included studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Levitan EB et al. (2012) [PMID: 22172525]</th>\n      <td>-0.0943</td>\n      <td>0.1274</td>\n      <td>-0.3441</td>\n      <td>0.1554</td>\n      <td>-</td>\n      <td>36234.0</td>\n    </tr>\n    <tr>\n      <th>Lemaitre RN et al. (2012) [PMID: 22743310]</th>\n      <td>-0.0357</td>\n      <td>0.0846</td>\n      <td>-0.2015</td>\n      <td>0.1302</td>\n      <td>1072.0</td>\n      <td>4432.0</td>\n    </tr>\n    <tr>\n      <th>Djoussé L et al. (2014) [PMID: 24395612]</th>\n      <td>-0.0155</td>\n      <td>0.0557</td>\n      <td>-0.1246</td>\n      <td>0.0937</td>\n      <td>421.0</td>\n      <td>842.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/alpha_linolenic_acid/forest_heart_failure_incidence_primary.png?t=7507",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/alpha_linolenic_acid/funnel_heart_failure_incidence_primary.png?t=7150",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/alpha_linolenic_acid/baujat_heart_failure_incidence_primary.png?t=2076",
+  "studies": [
+    {
+      "Effect ID": "combined:6383209f8fa040bb0248a77d",
+      "Direct Exposure": "Alpha-linolenic acid",
+      "Displayed Exposure": "Alpha-linolenic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2255,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Belin RJ et al. (2011) [PMID: 21610249]",
+      "PMID": "21610249",
+      "PMCID": "PMC3310223",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Postmenopausal women aged 50–79 years",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "diverse ethnicity and background",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Fish intake and the risk of incident heart failure: the Women's Health Initiative.",
+      "Authors": "Belin RJ, Greenland P, Martin L, Oberman A, Tinker L, Robinson J, Larson J, Van Horn L, Lloyd-Jones D",
+      "Journal": "Circulation. Heart failure",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21610249/",
+      "Effect Type": "HR",
+      "SE": null,
+      "Sample Size": 84493,
+      "Cases": 1858,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort",
+      "Timing": "Baseline dietary intake with incident heart failure during approximately 10 years of follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Fish and fatty acid intake were determined using the calculated values of fish, DHA+EPA, ALA, and TFA intake based on the WHI-food frequency questionnaire (WHI-FFQ) administered at the baseline screening visit.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "There were 1,858 incident cases (2.2% of cohort) of HF during an average of 10.0 years of follow up.",
+          "location": "Results, Fish Intake and Incident HF paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+        },
+        "comparison": {
+          "excerpt": "For fatty acid intake, hazard ratios were computed as the rate in a specific quartile of ALA, DHA+EPA, or TFA intake divided by the rate in quartile 1.",
+          "location": "Methods, Statistical Analyses paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "",
+          "location": "Methods, Study Sample paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+        },
+        "design": {
+          "excerpt": "The baseline Women's Health Initiative Observational Study cohort consisted of 93 676 women ages 50 to 79 years of diverse ethnicity and background, of which 84 493 were eligible for analyses.",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+        },
+        "effect_size": {
+          "excerpt": "",
+          "location": "Results, Fatty Acid Intake and Incident HF paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+        },
+        "ethnicity": {
+          "excerpt": "women ages 50 to 79 years of diverse ethnicity and background",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+        },
+        "exposure_measurement": {
+          "excerpt": "Fish and fatty acid intake were determined using the calculated values of fish, DHA+EPA, ALA, and TFA intake based on the WHI-food frequency questionnaire (WHI-FFQ) administered at the baseline screening visit.",
+          "location": "Methods, Dietary assessment paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+        },
+        "gender": {
+          "excerpt": "93 676 women ages 50 to 79 years",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The baseline Women's Health Initiative Observational Study cohort consisted of 93 676 women ages 50 to 79 years of diverse ethnicity and background, of which 84 493 were eligible for analyses.",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+        },
+        "timing": {
+          "excerpt": "Intakes of baked/broiled fish, fried fish, and omega-3 fatty acid (eicosapentaenoic acid+docosahexaenoic acid, α-linolenic acid), and trans-fatty acid were determined from the Women's Health Initiative food frequency questionnaire.",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/",
+      "extraction_supporting_text": {
+        "sample_size": "The baseline Women's Health Initiative Observational Study cohort consisted of 93 676 women ages 50 to 79 years of diverse ethnicity and background, of which 84 493 were eligible for analyses.",
+        "cases": "There were 1,858 incident cases (2.2% of cohort) of HF during an average of 10.0 years of follow up.",
+        "effect_size": "",
+        "effect_direction": "For fatty acid intake, hazard ratios were computed as the rate in a specific quartile of ALA, DHA+EPA, or TFA intake divided by the rate in quartile 1.",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "For fatty acid intake, hazard ratios were computed as the rate in a specific quartile of ALA, DHA+EPA, or TFA intake divided by the rate in quartile 1.",
+        "design": "The baseline Women's Health Initiative Observational Study cohort consisted of 93 676 women ages 50 to 79 years of diverse ethnicity and background, of which 84 493 were eligible for analyses.",
+        "timing": "Intakes of baked/broiled fish, fried fish, and omega-3 fatty acid (eicosapentaenoic acid+docosahexaenoic acid, α-linolenic acid), and trans-fatty acid were determined from the Women's Health Initiative food frequency questionnaire.",
+        "continent": "",
+        "gender": "93 676 women ages 50 to 79 years",
+        "ethnicity": "women ages 50 to 79 years of diverse ethnicity and background",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "21610249|Alpha-linolenic acid|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1858,
+        "ci_confidence_level": 95,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "Prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": "HR",
+        "ethnicity": "diverse ethnicity and background",
+        "evidence": {
+          "cases": {
+            "excerpt": "There were 1,858 incident cases (2.2% of cohort) of HF during an average of 10.0 years of follow up.",
+            "location": "Results, Fish Intake and Incident HF paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+          },
+          "comparison": {
+            "excerpt": "For fatty acid intake, hazard ratios were computed as the rate in a specific quartile of ALA, DHA+EPA, or TFA intake divided by the rate in quartile 1.",
+            "location": "Methods, Statistical Analyses paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "",
+            "location": "Methods, Study Sample paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+          },
+          "design": {
+            "excerpt": "The baseline Women's Health Initiative Observational Study cohort consisted of 93 676 women ages 50 to 79 years of diverse ethnicity and background, of which 84 493 were eligible for analyses.",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+          },
+          "effect_size": {
+            "excerpt": "",
+            "location": "Results, Fatty Acid Intake and Incident HF paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+          },
+          "ethnicity": {
+            "excerpt": "women ages 50 to 79 years of diverse ethnicity and background",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+          },
+          "exposure_measurement": {
+            "excerpt": "Fish and fatty acid intake were determined using the calculated values of fish, DHA+EPA, ALA, and TFA intake based on the WHI-food frequency questionnaire (WHI-FFQ) administered at the baseline screening visit.",
+            "location": "Methods, Dietary assessment paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3310223/"
+          },
+          "gender": {
+            "excerpt": "93 676 women ages 50 to 79 years",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The baseline Women's Health Initiative Observational Study cohort consisted of 93 676 women ages 50 to 79 years of diverse ethnicity and background, of which 84 493 were eligible for analyses.",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+          },
+          "timing": {
+            "excerpt": "Intakes of baked/broiled fish, fried fish, and omega-3 fatty acid (eicosapentaenoic acid+docosahexaenoic acid, α-linolenic acid), and trans-fatty acid were determined from the Women's Health Initiative food frequency questionnaire.",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21610249/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women aged 50–79 years",
+        "reported_effect_type": "HR",
+        "timing": "Baseline dietary intake with incident heart failure during approximately 10 years of follow-up",
+        "total_n": 84493,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 18,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "ethnicity",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 18,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "03450807e570ef8df9c08191cec03f03a9b3bff57bc00d6d5f90dc5a5370121d",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b33860d43e36faeca5b5e6c268bcf152615f6329d526053b3b5f260a37e0ae81"
+      },
+      "Screening Record ID": "21610249|Alpha-linolenic acid|Heart failure#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Alpha-linolenic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "80b041794f4e6e222cf476087d3a6a3877bae47175f63097870ac982ad0673fb"
+    },
+    {
+      "Effect ID": "combined:02f8819577fbfa1e893aeedb",
+      "Direct Exposure": "Alpha-linolenic acid",
+      "Displayed Exposure": "Alpha-linolenic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2255,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Levitan EB et al. (2012) [PMID: 22172525]",
+      "PMID": "22172525",
+      "PMCID": "",
+      "Effect Size": 0.91,
+      "Lower CI": 0.71,
+      "Upper CI": 1.17,
+      "P Value": 0.41,
+      "Population": "Swedish Mammography Cohort participants aged 48-83 years",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "α-Linolenic acid, linoleic acid and heart failure in women.",
+      "Authors": "Levitan EB, Wolk A, Håkansson N, Mittleman MA",
+      "Journal": "The British journal of nutrition",
+      "Year": "2012",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/22172525/",
+      "Effect Type": "RR",
+      "SE": 0.1274242949606182,
+      "Sample Size": 36234,
+      "Cases": null,
+      "Estimated Cases": 8171,
+      "Design": "cohort",
+      "Timing": "1 January 1998 to 31 December 2006; over 9 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d)",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "confidence_interval": {
+          "excerpt": "In models accounting for age and other covariates, the RR for HF comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d) was 0·91 (95 % CI 0·71, 1·17, P(trend) = 0·41).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ and followed participants",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "effect_size": {
+          "excerpt": "In models accounting for age and other covariates, the RR for HF comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d) was 0·91 (95 % CI 0·71, 1·17, P(trend) = 0·41).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "gender": {
+          "excerpt": "women with higher intakes of 18 : 3n-3 and 18 : 2n-6",
+          "location": "Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "location": null,
+        "p_value": {
+          "excerpt": "P(trend) = 0·41",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "sample_size": {
+          "excerpt": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ and followed participants through Swedish inpatient and cause-of-death registers from 1 January 1998 until 31 December 2006.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        },
+        "timing": {
+          "excerpt": "followed participants through Swedish inpatient and cause-of-death registers from 1 January 1998 until 31 December 2006",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/22172525/",
+      "extraction_supporting_text": {
+        "sample_size": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ and followed participants through Swedish inpatient and cause-of-death registers from 1 January 1998 until 31 December 2006.",
+        "cases": "",
+        "effect_size": "In models accounting for age and other covariates, the RR for HF comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d) was 0·91 (95 % CI 0·71, 1·17, P(trend) = 0·41).",
+        "effect_direction": "comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d)",
+        "p_value": "P(trend) = 0·41",
+        "confidence_interval": "In models accounting for age and other covariates, the RR for HF comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d) was 0·91 (95 % CI 0·71, 1·17, P(trend) = 0·41).",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d)",
+        "design": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ and followed participants",
+        "timing": "followed participants through Swedish inpatient and cause-of-death registers from 1 January 1998 until 31 December 2006",
+        "continent": "",
+        "gender": "women with higher intakes of 18 : 3n-3 and 18 : 2n-6",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": 8171,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 36234,
+        "risk": 0.2255,
+        "risk_percent": 22.55,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 36234,
+        "risk": 0.2255,
+        "risk_percent": 22.55,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "22172525|Alpha-linolenic acid|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.71,
+        "ci_scale": "ratio",
+        "ci_upper": 1.17,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Sweden",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.91,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d)",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "confidence_interval": {
+            "excerpt": "In models accounting for age and other covariates, the RR for HF comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d) was 0·91 (95 % CI 0·71, 1·17, P(trend) = 0·41).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ and followed participants",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "effect_size": {
+            "excerpt": "In models accounting for age and other covariates, the RR for HF comparing the top quintile of 18 : 3n-3 (median 1·50 g/d) with the bottom quintile (median 0·88 g/d) was 0·91 (95 % CI 0·71, 1·17, P(trend) = 0·41).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "gender": {
+            "excerpt": "women with higher intakes of 18 : 3n-3 and 18 : 2n-6",
+            "location": "Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "location": null,
+          "p_value": {
+            "excerpt": "P(trend) = 0·41",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "sample_size": {
+            "excerpt": "We measured 18 : 3n-3 and 18 : 2n-6 intake in 36 234 Swedish Mammography Cohort participants aged 48-83 years using FFQ and followed participants through Swedish inpatient and cause-of-death registers from 1 January 1998 until 31 December 2006.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          },
+          "timing": {
+            "excerpt": "followed participants through Swedish inpatient and cause-of-death registers from 1 January 1998 until 31 December 2006",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22172525/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.41,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "P(trend) = 0.41",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Swedish Mammography Cohort participants aged 48-83 years",
+        "reported_effect_type": "RR",
+        "timing": "1 January 1998 to 31 December 2006; over 9 years",
+        "total_n": 36234,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "abf3de7dbde44a3467ec538564569da7ec1301b2ffb70c0a7ac11eee1b42b72b",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "0ebab9b6440d4560374114e3fcac60b7648b32c7832d98b9e0e8cc7299eff485"
+      },
+      "Screening Record ID": "22172525|Alpha-linolenic acid|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Alpha-linolenic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "c5bbac516a1d24a0b8e88a33503d96529012a5d3dd7f430bd0814bcb68d82886",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:ea17af7d5b8b92c0d84434eb",
+      "Direct Exposure": "Alpha-linolenic acid",
+      "Displayed Exposure": "Alpha-linolenic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Lemaitre RN et al. (2012) [PMID: 22743310]",
+      "PMID": "22743310",
+      "PMCID": "PMC3396442",
+      "Effect Size": 0.96,
+      "Lower CI": 0.82,
+      "Upper CI": 1.2,
+      "P Value": 0.6743035286269254,
+      "Population": "Adults aged 65 years or older free of prevalent heart disease",
+      "Location": "4 US communities",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Circulating and dietary α-linolenic acid and incidence of congestive heart failure in older adults: the Cardiovascular Health Study.",
+      "Authors": "Lemaitre RN, Sitlani C, Song X, King IB, McKnight B, Spiegelman D, Sacks FM, Djoussé L, Rimm EB, Siscovick DS, Mozaffarian D",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2012",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/22743310/",
+      "Effect Type": "HR",
+      "SE": 0.0971376256199802,
+      "Sample Size": 4432,
+      "Cases": 1072,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": "52,609 person-years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest versus lowest quartile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "estimated dietary consumption of ALA",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "A total of 4432 participants free of prevalent heart disease were included in dietary analyses (52,609 person-years and 1072 events). We investigated the association of ALA with incident CHF by using Cox regression.",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "comparison": {
+          "excerpt": "adjusted HR for the highest compared with the lowest quartile",
+          "location": "Abstract, seventh sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "confidence_interval": {
+          "excerpt": "Likewise, dietary ALA was not associated with incident CHF (adjusted HR for the highest compared with the lowest quartile: 0.96; 95% CI: 0.82, 1.20; P-trend = 0.97).",
+          "location": "Abstract, seventh sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "the Cardiovascular Health Study, a prospective cohort study of cardiovascular diseases among adults aged ≥65 y, from 4 US communities",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "effect_size": {
+          "excerpt": "Likewise, dietary ALA was not associated with incident CHF (adjusted HR for the highest compared with the lowest quartile: 0.96; 95% CI: 0.82, 1.20; P-trend = 0.97). We observed no association of biomarker or dietary ALA with nonvalvular CHF subtype.",
+          "location": "Abstract, seventh sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "estimated dietary consumption of ALA",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "from 4 US communities",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 4432 participants free of prevalent heart disease were included in dietary analyses (52,609 person-years and 1072 events).",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        },
+        "timing": {
+          "excerpt": "52,609 person-years",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/22743310/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 4432 participants free of prevalent heart disease were included in dietary analyses (52,609 person-years and 1072 events).",
+        "cases": "A total of 4432 participants free of prevalent heart disease were included in dietary analyses (52,609 person-years and 1072 events). We investigated the association of ALA with incident CHF by using Cox regression.",
+        "effect_size": "Likewise, dietary ALA was not associated with incident CHF (adjusted HR for the highest compared with the lowest quartile: 0.96; 95% CI: 0.82, 1.20; P-trend = 0.97). We observed no association of biomarker or dietary ALA with nonvalvular CHF subtype.",
+        "effect_direction": "adjusted HR for the highest compared with the lowest quartile",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Likewise, dietary ALA was not associated with incident CHF (adjusted HR for the highest compared with the lowest quartile: 0.96; 95% CI: 0.82, 1.20; P-trend = 0.97).",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "adjusted HR for the highest compared with the lowest quartile",
+        "design": "the Cardiovascular Health Study, a prospective cohort study of cardiovascular diseases among adults aged ≥65 y, from 4 US communities",
+        "timing": "52,609 person-years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "from 4 US communities"
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "22743310|Alpha-linolenic acid|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1072,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.82,
+        "ci_scale": "ratio",
+        "ci_upper": 1.2,
+        "comparison_type": "highest versus lowest quartile",
+        "continent": null,
+        "country": "United States",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.96,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "A total of 4432 participants free of prevalent heart disease were included in dietary analyses (52,609 person-years and 1072 events). We investigated the association of ALA with incident CHF by using Cox regression.",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "comparison": {
+            "excerpt": "adjusted HR for the highest compared with the lowest quartile",
+            "location": "Abstract, seventh sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "confidence_interval": {
+            "excerpt": "Likewise, dietary ALA was not associated with incident CHF (adjusted HR for the highest compared with the lowest quartile: 0.96; 95% CI: 0.82, 1.20; P-trend = 0.97).",
+            "location": "Abstract, seventh sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "the Cardiovascular Health Study, a prospective cohort study of cardiovascular diseases among adults aged ≥65 y, from 4 US communities",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "effect_size": {
+            "excerpt": "Likewise, dietary ALA was not associated with incident CHF (adjusted HR for the highest compared with the lowest quartile: 0.96; 95% CI: 0.82, 1.20; P-trend = 0.97). We observed no association of biomarker or dietary ALA with nonvalvular CHF subtype.",
+            "location": "Abstract, seventh sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "estimated dietary consumption of ALA",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "from 4 US communities",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 4432 participants free of prevalent heart disease were included in dietary analyses (52,609 person-years and 1072 events).",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          },
+          "timing": {
+            "excerpt": "52,609 person-years",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22743310/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "4 US communities",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.6743035286269254,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged 65 years or older free of prevalent heart disease",
+        "reported_effect_type": "HR",
+        "standard_error": 0.09713762561998024,
+        "timing": "52,609 person-years",
+        "total_n": 4432,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "23a2fea7eeda421ef308d029b614e35b434559a95ef2c86f7e863ebaabc1b234",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "31919784b464ee742314d9671e16546e98319ddcdb5442422e19bb38a7895df6"
+      },
+      "Screening Record ID": "22743310|Alpha-linolenic acid|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Alpha-linolenic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "4889694acc541a85434a9688ae734e5f39e0020c6172d3fe8fbc84860595241b",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:71f3adfd1728f8e26f8cf6b0",
+      "Direct Exposure": "Alpha-linolenic acid",
+      "Displayed Exposure": "Alpha-linolenic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2525,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Wilk JB et al. (2012) [PMID: 22952185]",
+      "PMID": "22952185",
+      "PMCID": "PMC3441114",
+      "Effect Size": 0.66,
+      "Lower CI": 0.47,
+      "Upper CI": 0.94,
+      "P Value": 0.018781071904593924,
+      "Population": "US male physicians",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Plasma and dietary omega-3 fatty acids, fish intake, and heart failure risk in the Physicians' Health Study.",
+      "Authors": "Wilk JB, Tsai MY, Hanson NQ, Gaziano JM, Djoussé L",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2012",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/22952185/",
+      "Effect Type": "OR",
+      "SE": 0.1768265095755336,
+      "Sample Size": 1572,
+      "Cases": null,
+      "Estimated Cases": 397,
+      "Design": "nested case-control",
+      "Timing": "prospective",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 50.0,
+      "Quality Score": "Fair",
+      "display_only": true,
+      "pooling_exclusion_reason": "no_verified_substantive_full_text",
+      "comparison_type": "quintile 4 versus reference quintile",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Unclear",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Unclear",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": null,
+        "confidence_interval": {
+          "excerpt": "In a multivariable model, plasma α-linolenic acid (ALA) was associated with a lower risk of HF in a nonlinear fashion (P-quadratic trend = 0.02), and the lowest OR was observed in quintile 4 (0.66; 95% CI: 0.47, 0.94).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We used nested case-control (n = 1572) and prospective cohort study designs (n = 19,097).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+        },
+        "effect_size": {
+          "excerpt": "In a multivariable model, plasma α-linolenic acid (ALA) was associated with a lower risk of HF in a nonlinear fashion (P-quadratic trend = 0.02), and the lowest OR was observed in quintile 4 (0.66; 95% CI: 0.47, 0.94).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Abstract, Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3441114/"
+        },
+        "gender": {
+          "excerpt": "We evaluated the relation of n-3 FAs with HF in US male physicians.",
+          "location": "Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We used nested case-control (n = 1572) and prospective cohort study designs (n = 19,097).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+        },
+        "timing": {
+          "excerpt": "Incident HF was ascertained via annual follow-up questionnaires and validated in a subsample.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/22952185/",
+      "extraction_supporting_text": {
+        "sample_size": "We used nested case-control (n = 1572) and prospective cohort study designs (n = 19,097).",
+        "cases": "",
+        "effect_size": "In a multivariable model, plasma α-linolenic acid (ALA) was associated with a lower risk of HF in a nonlinear fashion (P-quadratic trend = 0.02), and the lowest OR was observed in quintile 4 (0.66; 95% CI: 0.47, 0.94).",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "In a multivariable model, plasma α-linolenic acid (ALA) was associated with a lower risk of HF in a nonlinear fashion (P-quadratic trend = 0.02), and the lowest OR was observed in quintile 4 (0.66; 95% CI: 0.47, 0.94).",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "quintile 4 versus reference quintile",
+        "design": "We used nested case-control (n = 1572) and prospective cohort study designs (n = 19,097).",
+        "timing": "Incident HF was ascertained via annual follow-up questionnaires and validated in a subsample.",
+        "continent": "",
+        "gender": "We evaluated the relation of n-3 FAs with HF in US male physicians.",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": 397,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 1572,
+        "risk": 0.2525,
+        "risk_percent": 25.25,
+        "basis": "reported_male",
+        "gender": "male",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 1572,
+        "risk": 0.2525,
+        "risk_percent": 25.25,
+        "basis": "reported_male",
+        "gender": "male",
+        "disease": "Heart failure",
+        "source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "22952185|Alpha-linolenic acid|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.47,
+        "ci_scale": "ratio",
+        "ci_upper": 0.94,
+        "comparison_type": "quintile 4 versus reference quintile",
+        "continent": "North America",
+        "country": "United States",
+        "design": "nested case-control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.66,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": null,
+          "confidence_interval": {
+            "excerpt": "In a multivariable model, plasma α-linolenic acid (ALA) was associated with a lower risk of HF in a nonlinear fashion (P-quadratic trend = 0.02), and the lowest OR was observed in quintile 4 (0.66; 95% CI: 0.47, 0.94).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We used nested case-control (n = 1572) and prospective cohort study designs (n = 19,097).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+          },
+          "effect_size": {
+            "excerpt": "In a multivariable model, plasma α-linolenic acid (ALA) was associated with a lower risk of HF in a nonlinear fashion (P-quadratic trend = 0.02), and the lowest OR was observed in quintile 4 (0.66; 95% CI: 0.47, 0.94).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Abstract, Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3441114/"
+          },
+          "gender": {
+            "excerpt": "We evaluated the relation of n-3 FAs with HF in US male physicians.",
+            "location": "Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We used nested case-control (n = 1572) and prospective cohort study designs (n = 19,097).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+          },
+          "timing": {
+            "excerpt": "Incident HF was ascertained via annual follow-up questionnaires and validated in a subsample.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22952185/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.018781071904593924,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "US male physicians",
+        "reported_effect_type": "OR",
+        "standard_error": 0.17682650957553356,
+        "timing": "prospective",
+        "total_n": 1572,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "manual_review_pending": true,
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "pending",
+        "pending_kind": "manual",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "665e1356772420f19694fce74d065e1bf6b64248cc94cb183ffc30da07d533de",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "d9d95ff8fdabd7e54ad07530f56a4412a05ff0dddb6e52a4547fcd5a5bddb830"
+      },
+      "Screening Record ID": "22952185|Alpha-linolenic acid|Heart failure#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "no_verified_substantive_full_text",
+      "Primary Estimate": false,
+      "subexposure_source": "Alpha-linolenic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "85db7b80286a398503bfa5a2ab964f1a3aaa416955d00fee2462876ee1d60ffb"
+    },
+    {
+      "Effect ID": "combined:89bdcec2ad91d85ee62e537a",
+      "Direct Exposure": "Alpha-linolenic acid",
+      "Displayed Exposure": "Alpha-linolenic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Djoussé L et al. (2014) [PMID: 24395612]",
+      "PMID": "24395612",
+      "PMCID": "PMC4085145",
+      "Effect Size": 0.98,
+      "Lower CI": 0.85,
+      "Upper CI": 1.13,
+      "P Value": 0.7809142456626917,
+      "Population": "Male physicians participating in the Physicians' Health Study",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Repeated versus single measurement of plasma omega-3 fatty acids and risk of heart failure.",
+      "Authors": "Djoussé L, Petrone AB, Weir NL, Hanson NQ, Glynn RJ, Tsai MY, Gaziano JM",
+      "Journal": "European journal of nutrition",
+      "Year": "2014",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/24395612/",
+      "Effect Type": "OR",
+      "SE": 0.0726382128620704,
+      "Sample Size": 842,
+      "Cases": 421,
+      "Estimated Cases": null,
+      "Design": "case_control",
+      "Timing": "prospective",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 80.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "higher_vs_lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Plasma omega-3 fatty acids were measured at baseline (1982) and approximately 15 years later using gas chromatography",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Using a nested case-control design, this ancillary study used 421 cases and 421 matched controls from the Physicians' Health Study to assess the variability of plasma phospholipid fatty acids over time and compare the results of omega-3 fatty acids heart failure associations using a single versus repeated measurements of plasma phospholipid fatty acids.",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "comparison": {
+          "excerpt": "per standard deviation higher plasma ALA",
+          "location": "abstract, results sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "confidence_interval": {
+          "excerpt": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+          "location": "abstract, results sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Using a nested case-control design",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "effect_size": {
+          "excerpt": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+          "location": "abstract, results sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Plasma omega-3 fatty acids were measured at baseline (1982) and approximately 15 years later using gas chromatography",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Using a nested case-control design, this ancillary study used 421 cases and 421 matched controls from the Physicians' Health Study to assess the variability of plasma phospholipid fatty acids over time and compare the results of omega-3 fatty acids heart failure associations using a single versus repeated measurements of plasma phospholipid fatty acids.",
+          "location": "abstract, methods sentence; total_n derived from reported group counts 421 + 421 = 842",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        },
+        "timing": {
+          "excerpt": "Plasma omega-3 fatty acids were measured at baseline (1982) and approximately 15 years later",
+          "location": "abstract, methods sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/24395612/",
+      "extraction_supporting_text": {
+        "sample_size": "Using a nested case-control design, this ancillary study used 421 cases and 421 matched controls from the Physicians' Health Study to assess the variability of plasma phospholipid fatty acids over time and compare the results of omega-3 fatty acids heart failure associations using a single versus repeated measurements of plasma phospholipid fatty acids.",
+        "cases": "Using a nested case-control design, this ancillary study used 421 cases and 421 matched controls from the Physicians' Health Study to assess the variability of plasma phospholipid fatty acids over time and compare the results of omega-3 fatty acids heart failure associations using a single versus repeated measurements of plasma phospholipid fatty acids.",
+        "effect_size": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+        "effect_direction": "per standard deviation higher plasma ALA",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "per standard deviation higher plasma ALA",
+        "design": "Using a nested case-control design",
+        "timing": "Plasma omega-3 fatty acids were measured at baseline (1982) and approximately 15 years later",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "24395612|Alpha-linolenic acid|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 421,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.85,
+        "ci_scale": "ratio",
+        "ci_upper": 1.13,
+        "comparison_type": "higher_vs_lower",
+        "continent": null,
+        "country": null,
+        "design": "case_control",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.98,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Using a nested case-control design, this ancillary study used 421 cases and 421 matched controls from the Physicians' Health Study to assess the variability of plasma phospholipid fatty acids over time and compare the results of omega-3 fatty acids heart failure associations using a single versus repeated measurements of plasma phospholipid fatty acids.",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "comparison": {
+            "excerpt": "per standard deviation higher plasma ALA",
+            "location": "abstract, results sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "confidence_interval": {
+            "excerpt": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+            "location": "abstract, results sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Using a nested case-control design",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "effect_size": {
+            "excerpt": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+            "location": "abstract, results sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma omega-3 fatty acids were measured at baseline (1982) and approximately 15 years later using gas chromatography",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Using a nested case-control design, this ancillary study used 421 cases and 421 matched controls from the Physicians' Health Study to assess the variability of plasma phospholipid fatty acids over time and compare the results of omega-3 fatty acids heart failure associations using a single versus repeated measurements of plasma phospholipid fatty acids.",
+            "location": "abstract, methods sentence; total_n derived from reported group counts 421 + 421 = 842",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          },
+          "timing": {
+            "excerpt": "Plasma omega-3 fatty acids were measured at baseline (1982) and approximately 15 years later",
+            "location": "abstract, methods sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24395612/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.7809142456626917,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Male physicians participating in the Physicians' Health Study",
+        "reported_effect_type": "OR",
+        "standard_error": 0.07263821286207038,
+        "timing": "prospective",
+        "total_n": 842,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "24395612|Alpha-linolenic acid|Heart failure",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "effect_size",
+            "quote": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+            "source_field": "abstract"
+          },
+          {
+            "field": "ci_or_p_value",
+            "quote": "Multivariable adjusted odds ratios for heart failure per standard deviation higher plasma ALA were 0.98 (95% CI 0.85-1.13) when using baseline ALA and 0.86 (95% CI 0.74-1.01) when using the average of baseline and follow-up ALA measurements.",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The selected whole record matches the explicitly reported baseline-ALA estimate: OR 0.98 per standard deviation, with 95% CI 0.85–1.13. Its p-value is compatible with a Wald calculation from that estimate and interval. The other pipeline's OR 0.86 is also reported, but represents average baseline and follow-up ALA rather than baseline ALA alone; it is not a conflicting estimate of the same exposure contrast. Selection here preserves the baseline contrast, without asserting that the repeated-measure estimate is erroneous.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "cf8d6f6dfa424ea4f56f9bf9e76ef1b50d405652fc1144d43d58c491c79cb88f",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "0abb4f65bc11aa44d4e8f756a4a73c1717870573cacf2b0647b1e5ecccb1d9ab",
+        "selected_source_sha256": "48f4884879c605dc09745a573642a9b72903602871d7bcc4d2be4637032c86b3",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "1a52783b5681ffc19816159461fde10e8709bc79d27b943028034f9230808a61",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "24395612|Alpha-linolenic acid|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Alpha-linolenic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "3049d5a987c9ca9784d5b4f564dfb224048165a613d79d6a9202d02ceca5fdde",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Alpha-linolenic acid",
+  "cancer": "Heart failure",
+  "disease": "Heart failure",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 5,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "a1daf9a68d522f5d4aab4cdcaef2f081ed5aeb2a7a906a57692abc1095aa0529",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

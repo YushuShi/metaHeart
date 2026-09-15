@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T10:02:30.471394-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "31464016|Vitamin C|Cardiovascular disease",
+    "31464405|Eggs|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 31464405|Eggs|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "31464016|Vitamin C|Cardiovascular disease",
+      "pmid": "31464016",
+      "pmcid": "",
+      "published_date": "2019-12-01",
+      "title": "Beneficial effects of celery (Apium graveolens) on metabolic syndrome: A review of the existing evidences.",
+      "authors": [
+        "Hedayati N",
+        "Bemani Naeini M",
+        "Mohammadinejad A",
+        "Mohajeri SA"
+      ],
+      "journal": "Phytotherapy research : PTR",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31464016/",
+      "exposure": "Vitamin C",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of celery's mechanisms on metabolic syndrome components, not an original study of vitamin C and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "31464405|Eggs|Myocardial infarction",
+      "pmid": "31464405",
+      "pmcid": "",
+      "published_date": "2019",
+      "title": "Egg intake in extremely undernourished Chinese women during reproductive age and subsequent nonfatal perimenopausal coronary events.",
+      "authors": [
+        "Liu R",
+        "Li D",
+        "Ding L",
+        "Liu Y",
+        "Sun X",
+        "Xue F"
+      ],
+      "journal": "Asia Pacific journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+      "exposure": "Eggs",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based matched case-control study reporting an adjusted odds ratio for egg intake and incident nonfatal coronary (myocardial infarction) events, indexed as Myocardial Infarction/epidemiology.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.588,
+        "effect_type": "OR",
+        "ci_lower": 0.358,
+        "ci_upper": 0.964,
+        "p_value": 0.035602894856594285,
+        "ci_confidence_level": 95,
+        "total_n": 924,
+        "cases": 462,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "Yiyuan County, Shandong Province, China",
+        "ethnicity": "Chinese",
+        "population": "Rural Chinese women aged >=55 years who experienced extreme undernutrition during childbearing age",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this study, 462 women with NCE (cases; onset age >=55 years) were included from the Active Surveillance System for Chronic Diseases, and 462 age-matched women without NCE and stroke (controls) from the same village were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods; total_n derived from reported group counts 462 + 462 = 924"
+          },
+          "cases": {
+            "excerpt": "In this study, 462 women with NCE (cases; onset age >=55 years) were included from the Active Surveillance System for Chronic Diseases, and 462 age-matched women without NCE and stroke (controls) from the same village were included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "0 egg intake per month under extreme undernutrition status during childbearing period exhibited a strong preventive effect against NCE during the postmenopausal period (OR=0.588, 95% CI=0.358-0.964).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "0 egg intake per month under extreme undernutrition status during childbearing period exhibited a strong preventive effect against NCE during the postmenopausal period (OR=0.588, 95% CI=0.358-0.964).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": ">=12 eggs vs. 0 egg intake per month",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A population-based matched case-control design for NCE was conducted in Yiyuan County, Shandong Province, China.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Conditional logistic model analysis was used to determine the association between egg intake and NCE during the postmenopausal period in 3 specific life-periods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Yiyuan County, Shandong Province, China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Chinese women in rural areas who are currently >=55 years old",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, background"
+          },
+          "location": {
+            "excerpt": "conducted in Yiyuan County, Shandong Province, China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "462 women with NCE (cases; onset age >=55 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "the association between egg intake and NCE during the postmenopausal period in 3 specific life-periods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31464405/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.25269808935859106,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

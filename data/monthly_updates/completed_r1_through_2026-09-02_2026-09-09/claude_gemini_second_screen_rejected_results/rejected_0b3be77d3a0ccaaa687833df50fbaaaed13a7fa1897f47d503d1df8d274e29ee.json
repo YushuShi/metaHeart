@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:38:13.966396-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "17390612|Antioxidants|Cardiovascular disease",
+    "17391284|Antioxidants|Cardiovascular disease",
+    "17391555|Alcohol|Myocardial infarction",
+    "17391555|Dairy|Myocardial infarction",
+    "17391555|Tomato|Myocardial infarction",
+    "17391555|Vegetable and seed oil intake|Myocardial infarction",
+    "17391555|Whole-grain intake|Myocardial infarction",
+    "17392117|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17391555|Alcohol|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "17390612|Antioxidants|Cardiovascular disease",
+      "pmid": "17390612",
+      "pmcid": "",
+      "published_date": "2007-02-01",
+      "title": "Chromatographic and electrophoretic methods for the analysis of biomarkers of oxidative damage to macromolecules (DNA, lipids, and proteins).",
+      "authors": [
+        "Mateos R",
+        "Bravo L"
+      ],
+      "journal": "Journal of separation science",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17390612/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a methodological review of analytical techniques for oxidative damage biomarkers, not an original study of antioxidants and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17391284|Antioxidants|Cardiovascular disease",
+      "pmid": "17391284",
+      "pmcid": "",
+      "published_date": "2007-04-01",
+      "title": "Clinical pharmacology and therapeutic use of antioxidant vitamins.",
+      "authors": [
+        "Rodrigo R",
+        "Guichard C",
+        "Charles R"
+      ],
+      "journal": "Fundamental & clinical pharmacology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17391284/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The article is a narrative review of clinical pharmacology and therapeutic use of antioxidant vitamins without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17391555|Alcohol|Myocardial infarction",
+      "pmid": "17391555",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Dietary patterns, food groups and myocardial infarction: a case-control study.",
+      "authors": [
+        "Lockheart MS",
+        "Steffen LM",
+        "Rebnord HM",
+        "Fimreite RL",
+        "Ringstad J",
+        "Thelle DS",
+        "Pedersen JI",
+        "Jacobs DR"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting a wine (alcoholic beverage) intake estimate for first incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.58,
+        "effect_type": "OR",
+        "ci_lower": 0.41,
+        "ci_upper": 0.83,
+        "p_value": 0.0024648071542887886,
+        "ci_confidence_level": 95,
+        "total_n": 211,
+        "cases": 106,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Norway",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and postmenopausal women aged 45-75 years with first myocardial infarction and frequency-matched controls",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases). Controls (n 105) were frequency matched on sex, age and geographic location.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods; total_n derived from reported group counts 106 + 105 = 211"
+          },
+          "cases": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women (age 45-75 years) was performed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Norwegian men and postmenopausal women (age 45-75 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1799187502054524,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17391555|Dairy|Myocardial infarction",
+      "pmid": "17391555",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Dietary patterns, food groups and myocardial infarction: a case-control study.",
+      "authors": [
+        "Lockheart MS",
+        "Steffen LM",
+        "Rebnord HM",
+        "Fimreite RL",
+        "Ringstad J",
+        "Thelle DS",
+        "Pedersen JI",
+        "Jacobs DR"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "No dairy-specific estimate is reported; only a combined butter and margarine food group is given, so a dairy result cannot be separated.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17391555|Tomato|Myocardial infarction",
+      "pmid": "17391555",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Dietary patterns, food groups and myocardial infarction: a case-control study.",
+      "authors": [
+        "Lockheart MS",
+        "Steffen LM",
+        "Rebnord HM",
+        "Fimreite RL",
+        "Ringstad J",
+        "Thelle DS",
+        "Pedersen JI",
+        "Jacobs DR"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+      "exposure": "Tomato",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting tomato intake and risk of first incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.53,
+        "effect_type": "OR",
+        "ci_lower": 0.35,
+        "ci_upper": 0.79,
+        "p_value": 0.0022358806404338886,
+        "ci_confidence_level": 95,
+        "total_n": 211,
+        "cases": 106,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Norway",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and postmenopausal women aged 45-75 years with first myocardial infarction and frequency-matched controls",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases). Controls (n 105) were frequency matched on sex, age and geographic location.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods; total_n derived from reported group counts 106 + 105 = 211"
+          },
+          "cases": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women (age 45-75 years) was performed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Norwegian men and postmenopausal women (age 45-75 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "On the FFQ, 190 items were categorised into thirty-five food groups",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.20768233431816185,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17391555|Vegetable and seed oil intake|Myocardial infarction",
+      "pmid": "17391555",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Dietary patterns, food groups and myocardial infarction: a case-control study.",
+      "authors": [
+        "Lockheart MS",
+        "Steffen LM",
+        "Rebnord HM",
+        "Fimreite RL",
+        "Ringstad J",
+        "Thelle DS",
+        "Pedersen JI",
+        "Jacobs DR"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+      "exposure": "Vegetable and seed oil intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting non-hydrogenated vegetable oil intake and risk of first incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.68,
+        "effect_type": "OR",
+        "ci_lower": 0.49,
+        "ci_upper": 0.95,
+        "p_value": 0.022404228932918387,
+        "ci_confidence_level": 95,
+        "total_n": 211,
+        "cases": 106,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Norway",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and postmenopausal women aged 45-75 years with first myocardial infarction and frequency-matched controls",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases). Controls (n 105) were frequency matched on sex, age and geographic location.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods; total_n derived from reported group counts 106 + 105 = 211"
+          },
+          "cases": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women (age 45-75 years) was performed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Norwegian men and postmenopausal women (age 45-75 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "On the FFQ, 190 items were categorised into thirty-five food groups",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1688950916221248,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17391555|Whole-grain intake|Myocardial infarction",
+      "pmid": "17391555",
+      "pmcid": "",
+      "published_date": "2007-08-01",
+      "title": "Dietary patterns, food groups and myocardial infarction: a case-control study.",
+      "authors": [
+        "Lockheart MS",
+        "Steffen LM",
+        "Rebnord HM",
+        "Fimreite RL",
+        "Ringstad J",
+        "Thelle DS",
+        "Pedersen JI",
+        "Jacobs DR"
+      ],
+      "journal": "The British journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+      "exposure": "Whole-grain intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting whole grain breakfast cereal intake and risk of first incident myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.64,
+        "effect_type": "OR",
+        "ci_lower": 0.45,
+        "ci_upper": 0.9,
+        "p_value": 0.011607088040897598,
+        "ci_confidence_level": 95,
+        "total_n": 211,
+        "cases": 106,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Norway",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men and postmenopausal women aged 45-75 years with first myocardial infarction and frequency-matched controls",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases). Controls (n 105) were frequency matched on sex, age and geographic location.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods; total_n derived from reported group counts 106 + 105 = 211"
+          },
+          "cases": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI (n 106 cases).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Among food groups, the risk of MI was significantly higher per SD of butter and margarine (OR 1.66 (95 % CI 1.12, 2.46)), and lower per SD of tomatoes (OR 0.53 (95 % CI 0.35, 0.79)), high-fat fish (OR 0.57 (95 % CI 0.38, 0.86)), wine (OR 0.58 (95 % CI 0.41, 0.83)), salad (OR 0.59 (95 % CI 0.40, 0.87)), whole grain breakfast cereals (OR 0.64 (95 % CI 0.45, 0.90)), cruciferous vegetables (OR 0.66 (95 % CI 0.47, 0.93)) and non-hydrogenated vegetable oil (OR 0.68 (95 % CI 0.49, 0.95)).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women (age 45-75 years) was performed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "A FFQ was administered, generally within 3 d after incident MI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "A case-control study of Norwegian men and postmenopausal women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "Norwegian men and postmenopausal women (age 45-75 years)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "On the FFQ, 190 items were categorised into thirty-five food groups",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17391555/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.17682650957553359,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17392117|Alcohol|Stroke",
+      "pmid": "17392117",
+      "pmcid": "",
+      "published_date": "2007",
+      "title": "Nutrition and stroke.",
+      "authors": [
+        "Huang CY"
+      ],
+      "journal": "Asia Pacific journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17392117/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of nutrition and stroke risk factors without original comparative incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

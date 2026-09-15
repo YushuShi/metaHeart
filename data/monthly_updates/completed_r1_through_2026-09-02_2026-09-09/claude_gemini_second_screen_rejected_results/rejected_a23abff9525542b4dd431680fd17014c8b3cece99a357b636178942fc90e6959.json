@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T05:21:19.987706-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "24741564|Vitamin D|Cardiovascular disease",
+    "24741564|Vitamin D|Ischemic stroke",
+    "24741564|Vitamin D|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 24741564|Vitamin D|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "24741564|Vitamin D|Cardiovascular disease",
+      "pmid": "24741564",
+      "pmcid": "PMC3961818",
+      "published_date": "2014-01-01",
+      "title": "Serum 25-hydroxyvitamin d deficiency in ischemic stroke and subtypes in Indian patients.",
+      "authors": [
+        "Chaudhuri JR",
+        "Mridula KR",
+        "Alladi S",
+        "Anamika A",
+        "Umamahesh M",
+        "Balaraju B",
+        "Swath A",
+        "Bandaru VS"
+      ],
+      "journal": "Journal of stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports only ischemic stroke and its subtypes, not incidence of the composite cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "24741564|Vitamin D|Ischemic stroke",
+      "pmid": "24741564",
+      "pmcid": "PMC3961818",
+      "published_date": "2014-01-01",
+      "title": "Serum 25-hydroxyvitamin d deficiency in ischemic stroke and subtypes in Indian patients.",
+      "authors": [
+        "Chaudhuri JR",
+        "Mridula KR",
+        "Alladi S",
+        "Anamika A",
+        "Umamahesh M",
+        "Balaraju B",
+        "Swath A",
+        "Bandaru VS"
+      ],
+      "journal": "Journal of stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+      "exposure": "Vitamin D",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an adjusted odds ratio for serum 25-hydroxyvitamin D deficiency and ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.6,
+        "effect_type": "OR",
+        "ci_lower": 1.2,
+        "ci_upper": 2.8,
+        "p_value": 0.029673699678417147,
+        "ci_confidence_level": 95,
+        "total_n": 500,
+        "cases": 250,
+        "comparison_type": "Yes versus no",
+        "design": "case_control",
+        "timing": "January 2011 to December 2012",
+        "continent": "Asia",
+        "country": "India",
+        "location": "Yashoda hospital, Hyderabad, India",
+        "ethnicity": "Indian",
+        "population": "Consecutive ischemic stroke patients and age- and sex-matched hospital controls",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We recruited 250 consecutive ischemic stroke patients and 250 age and sex matched controls attending the Department of Neurology, at Yashoda hospital, Hyderabad, India, from January 2011 to December 2012.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods; total_n derived from reported group counts 250 + 250 = 500"
+          },
+          "cases": {
+            "excerpt": "We measured 25-hydroxyvitamin D by chemiluminescence test, serum calcium, phosphorus, alkaline phosphatase, and C-reactive protein (CRP) in cases and controls. Out of 250 stroke patients, 190 (76%) were men and mean age was 58.4±11.1 years (age range-26-89 years).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Multiple logistic regression analysis showed an independent association of 25-hydroxyvitamin D deficiency with ischemic stroke (odds ratio: 1.6; 95% CI 1.2-2.8).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Multiple logistic regression analysis showed an independent association of 25-hydroxyvitamin D deficiency with ischemic stroke (odds ratio: 1.6; 95% CI 1.2-2.8).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "25-hydroxyvitamin D deficiency was observed in 122 (48.8%) stroke patients and 79 (31.6%) controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We recruited 250 consecutive ischemic stroke patients and 250 age and sex matched controls attending the Department of Neurology",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "from January 2011 to December 2012",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Yashoda hospital, Hyderabad, India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Serum 25-hydroxyvitamin d deficiency in ischemic stroke and subtypes in Indian patients",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "title"
+          },
+          "location": {
+            "excerpt": "attending the Department of Neurology, at Yashoda hospital, Hyderabad, India",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "We measured 25-hydroxyvitamin D by chemiluminescence test",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.21615138519650903,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "24741564|Vitamin D|Stroke",
+      "pmid": "24741564",
+      "pmcid": "PMC3961818",
+      "published_date": "2014-01-01",
+      "title": "Serum 25-hydroxyvitamin d deficiency in ischemic stroke and subtypes in Indian patients.",
+      "authors": [
+        "Chaudhuri JR",
+        "Mridula KR",
+        "Alladi S",
+        "Anamika A",
+        "Umamahesh M",
+        "Balaraju B",
+        "Swath A",
+        "Bandaru VS"
+      ],
+      "journal": "Journal of stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24741564/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are specific to ischemic stroke and subtypes, with no all-stroke endpoint reported.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

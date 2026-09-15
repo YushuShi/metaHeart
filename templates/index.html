@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#a44336">
     <title>MetaHeart: Cardiovascular Disease & Nutrition</title>
-    <link rel="stylesheet" href="/static/style.css?v=plot-layout-20260907">
+    <link rel="stylesheet" href="/static/style.css?v=brick-red-20260915">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="/static/i18n.js?v=1.4" defer></script>
 </head>
@@ -32,6 +33,7 @@
             </a>
         </nav>
     </header>
+    {% include '_screening_coverage.html' %}
 
     <main>
         <!-- Main Content -->
@@ -72,7 +74,7 @@
             </div>
 
             <!-- Synonyms Info Box -->
-            <div id="synonyms-box" style="display:none; margin-top: 1.2rem; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.25); border-radius: 10px; padding: 0.85rem 1.2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+            <div id="synonyms-box" style="display:none; margin-top: 1.2rem; background: rgba(var(--primary-rgb),0.07); border: 1px solid rgba(var(--primary-rgb),0.25); border-radius: 10px; padding: 0.85rem 1.2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom: 0.5rem;">
                     <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #444;">
                         🔎 Search terms used in PubMed query
@@ -95,7 +97,10 @@
         <!-- Results -->
         <div id="results" class="hidden">
             <section class="card">
-                <h2>Forest Plot</h2>
+                <div class="forest-toolbar">
+                    <h2>Forest Plot</h2>
+                    <a id="download-forest-png" class="download-forest-png" aria-disabled="true" download>Download</a>
+                </div>
                 <div class="plot-container">
                     <img id="forest-plot" src="" alt="Forest Plot will appear here">
                 </div>
@@ -133,8 +138,7 @@
                         <select id="filter-quality"
                             style="padding: 0.4rem; border-radius: 4px; border: 1px solid #ccc; width: 165px;">
                             <option value="All">All</option>
-                            <option value="Fair+" selected>Fair and above</option>
-                            <option value="Moderate+">Moderate and above</option>
+                            <option value="Moderate+" selected>Moderate and above</option>
                             <option value="Good">Good</option>
                         </select>
                     </div>
@@ -178,7 +182,7 @@
                 <div class="table-responsive">
                     <table id="studies-table"
                         style="table-layout: fixed; width: 100%; border-collapse: collapse; min-width: 1415px;">
-                        <thead style="background-color: rgba(37, 99, 235, 0.15);">
+                        <thead style="background-color: rgba(var(--primary-rgb), 0.15);">
                             <tr>
                                 <th style="width: 40px; padding: 0.75rem; vertical-align: middle;"></th>
                                 <th style="width: 40px; padding: 0.75rem; vertical-align: middle;">
@@ -216,11 +220,11 @@
 
                 <p id="no-pooling-note" class="hidden">Screened evidence is listed for review. No studies currently meet the pooling criteria for this category.</p>
                 <div id="headline-result" class="hidden"
-                    style="margin-bottom: 2rem; padding: 1.5rem; border-radius: 8px; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.25);">
+                    style="margin-bottom: 2rem; padding: 1.5rem; border-radius: 8px; background: rgba(var(--primary-rgb),0.07); border: 1px solid rgba(var(--primary-rgb),0.25);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
-                        <h3 id="pooled-label" style="margin-bottom: 0; color: #1D4ED8;">Pooled Relative Risk (RR)</h3>
+                        <h3 id="pooled-label" style="margin-bottom: 0; color: var(--primary-hover);">Pooled Relative Risk (RR)</h3>
                         <div class="input-group" style="margin-bottom: 0;">
-                            <select id="display-measure" style="padding: 0.3rem 0.6rem; border-radius: 4px; border: 1px solid rgba(37,99,235,0.25); font-size: 0.85rem; background: white; color: #1D4ED8; font-weight: 600;">
+                            <select id="display-measure" style="padding: 0.3rem 0.6rem; border-radius: 4px; border: 1px solid rgba(var(--primary-rgb),0.25); font-size: 0.85rem; background: white; color: var(--primary-hover); font-weight: 600;">
                                 <option value="RR" selected>Relative Risk (RR)</option>
                                 <option value="OR">Odds Ratio (OR)</option>
                                 <option value="HR">Hazard Ratio (HR)</option>
@@ -232,7 +236,7 @@
                             style="font-size: 1.2rem; font-weight: 400; opacity: 0.8; color: #555;">(95% CI: <span
                                 id="pooled-ci"></span><span id="pi-container" style="display: none;"> | 95% PI: <span id="pooled-pi"></span></span>)</span>
                     </div>
-                    <div id="estimated-rr-container" style="font-size: 1.1rem; color: #1D4ED8; margin-top: 0.3rem; font-weight: 600; display: none;">
+                    <div id="estimated-rr-container" style="font-size: 1.1rem; color: var(--primary-hover); margin-top: 0.3rem; font-weight: 600; display: none;">
                         Estimated Relative Risk <span style="font-size: 0.85em; font-weight: 400; opacity: 0.8;">(assuming <span id="baseline-risk-label">{{ default_scope.baseline_risk_percent }}</span>% lifetime risk):</span>
                         <div id="estimated-rr" style="font-size: 0.9em; margin-top: 0.3rem; margin-left: 0.5rem; font-weight: 400; color: #555;"></div>
                     </div>
@@ -241,20 +245,20 @@
                     </div>
 
                     <div id="heterogeneity-stats" class="hidden"
-                        style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(37,99,235,0.25); display: flex; gap: 2rem; font-size: 0.9rem;">
+                        style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(var(--primary-rgb),0.25); display: flex; gap: 2rem; font-size: 0.9rem;">
                         <div><strong>Heterogeneity (I²):</strong> <span id="val-i2">-</span>%</div>
                         <div><strong>τ²:</strong> <span id="val-tau2">-</span></div>
                         <div><strong>Egger's Test (p):</strong> <span id="val-eggers">-</span></div>
                     </div>
 
                     <div id="results-interpretation"
-                        style="margin-top: 1.2rem; padding: 1rem 1.2rem; background: rgba(37,99,235,0.05); border-left: 4px solid #1D4ED8; border-radius: 4px; font-size: 0.92rem; color: #444; line-height: 1.6; font-style: italic;">
+                        style="margin-top: 1.2rem; padding: 1rem 1.2rem; background: rgba(var(--primary-rgb),0.05); border-left: 4px solid var(--primary-hover); border-radius: 4px; font-size: 0.92rem; color: #444; line-height: 1.6; font-style: italic;">
                         Generating interpretation...
                     </div>
 
                     <!-- New Pooled Power Analysis Section -->
-                    <div id="pooled-power-analysis" class="hidden" style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.25); border-radius: 8px;">
-                        <h4 style="margin-top: 0; color: #1D4ED8; font-size: 0.95rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <div id="pooled-power-analysis" class="hidden" style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(var(--primary-rgb),0.07); border: 1px solid rgba(var(--primary-rgb),0.25); border-radius: 8px;">
+                        <h4 style="margin-top: 0; color: var(--primary-hover); font-size: 0.95rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
                             Required Sample Size to Detect Pooled RR
                         </h4>
@@ -317,7 +321,7 @@
                     <img id="funnel-plot" src="" alt="Funnel Plot will appear here">
                 </div>
                 <div id="funnel-explanation"
-                    style="margin-top: 1rem; font-size: 0.9rem; color: #555; background: #f8f9fa; padding: 1rem; border-radius: 4px; border-left: 4px solid #2563eb;">
+                    style="margin-top: 1rem; font-size: 0.9rem; color: #555; background: #f8f9fa; padding: 1rem; border-radius: 4px; border-left: 4px solid var(--primary);">
                     <p style="margin-bottom: 0.5rem;"><strong>How to read:</strong> Studies should ideally be
                         distributed symmetrically within the white triangle. Asymmetry (clusters on one side) can
                         indicate publication bias, where smaller studies with negative results remain unpublished.</p>
@@ -363,8 +367,8 @@
         </div> <!-- End of tab-meta -->
     </main>
 
-    <script src="/static/script.js?v=plot-layout-20260907"></script>
-    <script src="/static/plot_controls.js?v=20260907"></script>
+    <script src="/static/script.js?v=brick-red-20260915"></script>
+    <script src="/static/plot_controls.js?v=forest-download-20260915"></script>
 </body>
 
 </html>

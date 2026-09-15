@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T11:09:20.873859-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "26605242|Vitamin D|Cardiovascular disease",
+    "26605242|Vitamin D|Ischemic stroke",
+    "26605242|Vitamin D|Stroke",
+    "26609174|Alpha-linolenic acid|Cardiovascular disease",
+    "26609174|Alpha-linolenic acid|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 26609174|Alpha-linolenic acid|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "26605242|Vitamin D|Cardiovascular disease",
+      "pmid": "26605242",
+      "pmcid": "PMC4627183",
+      "published_date": "2015",
+      "title": "The relation between serum Vitamin D levels and body antioxidant status in ischemic stroke patients: A case-control study.",
+      "authors": [
+        "Afshari L",
+        "Amani R",
+        "Soltani F",
+        "Haghighizadeh MH",
+        "Afsharmanesh MR"
+      ],
+      "journal": "Advanced biomedical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26605242/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports ischemic stroke rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26605242|Vitamin D|Ischemic stroke",
+      "pmid": "26605242",
+      "pmcid": "PMC4627183",
+      "published_date": "2015",
+      "title": "The relation between serum Vitamin D levels and body antioxidant status in ischemic stroke patients: A case-control study.",
+      "authors": [
+        "Afshari L",
+        "Amani R",
+        "Soltani F",
+        "Haghighizadeh MH",
+        "Afsharmanesh MR"
+      ],
+      "journal": "Advanced biomedical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26605242/",
+      "exposure": "Vitamin D",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "Serum vitamin D was measured in patients after ischemic stroke diagnosis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26605242|Vitamin D|Stroke",
+      "pmid": "26605242",
+      "pmcid": "PMC4627183",
+      "published_date": "2015",
+      "title": "The relation between serum Vitamin D levels and body antioxidant status in ischemic stroke patients: A case-control study.",
+      "authors": [
+        "Afshari L",
+        "Amani R",
+        "Soltani F",
+        "Haghighizadeh MH",
+        "Afsharmanesh MR"
+      ],
+      "journal": "Advanced biomedical research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26605242/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study is limited to ischemic stroke and does not report the broader stroke endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26609174|Alpha-linolenic acid|Cardiovascular disease",
+      "pmid": "26609174",
+      "pmcid": "PMC4725432",
+      "published_date": "2016-02-01",
+      "title": "Plasma α-Linolenic and Long-Chain ω-3 Fatty Acids Are Associated with a Lower Risk of Acute Myocardial Infarction in Singapore Chinese Adults.",
+      "authors": [
+        "Sun Y",
+        "Koh WP",
+        "Yuan JM",
+        "Choi H",
+        "Su J",
+        "Ong CN",
+        "van Dam RM"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+      "exposure": "Alpha-linolenic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports acute myocardial infarction rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26609174|Alpha-linolenic acid|Myocardial infarction",
+      "pmid": "26609174",
+      "pmcid": "PMC4725432",
+      "published_date": "2016-02-01",
+      "title": "Plasma α-Linolenic and Long-Chain ω-3 Fatty Acids Are Associated with a Lower Risk of Acute Myocardial Infarction in Singapore Chinese Adults.",
+      "authors": [
+        "Sun Y",
+        "Koh WP",
+        "Yuan JM",
+        "Choi H",
+        "Su J",
+        "Ong CN",
+        "van Dam RM"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+      "exposure": "Alpha-linolenic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study reports plasma alpha-linolenic acid and incident acute myocardial infarction risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.73,
+        "effect_type": "OR",
+        "ci_lower": 0.51,
+        "ci_upper": 1.05,
+        "p_value": 0.07,
+        "ci_confidence_level": 95,
+        "total_n": 1488,
+        "cases": 744,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study",
+        "timing": "incident acute myocardial infarction",
+        "continent": "Asia",
+        "country": "Singapore",
+        "location": "Singapore",
+        "ethnicity": "Chinese",
+        "population": "Singapore Chinese Health Study participants aged 47-83 y",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A nested case-control study with 744 incident AMI cases and 744 matched controls was conducted within the Singapore Chinese Health Study for participants aged 47-83 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 744 + 744 = 1488"
+          },
+          "cases": {
+            "excerpt": "A nested case-control study with 744 incident AMI cases and 744 matched controls was conducted within the Singapore Chinese Health Study for participants aged 47-83 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, third sentence"
+          },
+          "effect_size": {
+            "excerpt": "Plasma ALA was marginally associated with a lower risk of AMI (multivariable OR: 0.73; 95% CI: 0.51, 1.05; P-trend = 0.07) even in persons with high plasma concentrations of long-chain n-3 PUFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, eighth sentence"
+          },
+          "confidence_interval": {
+            "excerpt": "Plasma ALA was marginally associated with a lower risk of AMI (multivariable OR: 0.73; 95% CI: 0.51, 1.05; P-trend = 0.07) even in persons with high plasma concentrations of long-chain n-3 PUFAs.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, eighth sentence"
+          },
+          "p_value": {
+            "excerpt": "P-trend = 0.07",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, eighth sentence"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "A nested case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "744 incident AMI cases",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": {
+            "excerpt": "this Asian population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, final sentence"
+          },
+          "ethnicity": {
+            "excerpt": "Singapore Chinese Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, third sentence"
+          },
+          "location": {
+            "excerpt": "Singapore Chinese Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, third sentence"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma ALA was marginally associated with a lower risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609174/",
+            "location": "Abstract, eighth sentence"
+          }
+        },
+        "p_value_reported_as": "P-trend = 0.07",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

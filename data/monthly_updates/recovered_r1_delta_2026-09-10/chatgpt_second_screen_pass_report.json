@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "retry_pass_complete_with_deferred",
+  "updated_at": "2026-09-10T23:03:12.882271-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "54e2eb33bfc84930653694964c15ed52e50cbc8258d50cbe0f2f5c2aa69b8291",
+  "total_contexts": 439,
+  "completed_contexts": 413,
+  "deferred_contexts": 26,
+  "untouched_contexts": 0,
+  "automatic_retries": false,
+  "retry_policy": "one_retry_then_record_and_proceed",
+  "errors": [
+    {
+      "unit_key": "2cdb94479e7c7875f3cf12c330232652c1dcdd7f21cd2a38154fadb96bdcdd7a",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 8173000|Iron|Myocardial infarction",
+      "last_deferred_at": "2026-09-10T23:03:12.876218-04:00",
+      "context_ids": [
+        "8172987|Iron|Myocardial infarction",
+        "8172996|Alcohol|Hemorrhagic stroke",
+        "8173000|Iron|Myocardial infarction",
+        "8173000|Mineral supplements|Myocardial infarction"
+      ]
+    },
+    {
+      "unit_key": "4084e320b74f978242922cb1e91562a0ad5dd49715ef403e8e7a76cf54d17835",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 12720587|Zinc|Myocardial infarction",
+      "last_deferred_at": "2026-09-10T22:55:47.311063-04:00",
+      "context_ids": [
+        "12720587|Zinc|Myocardial infarction",
+        "14176256|Fluoride|Cardiovascular disease",
+        "14176256|Fluoride|Coronary heart disease",
+        "14178091|Dairy|Hemorrhagic stroke"
+      ]
+    },
+    {
+      "unit_key": "add7583223a20b0af47f3d69d589c13e066b49d30d18cd5c858a273faf8a074b",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 28992939|Phosphorus|Peripheral artery disease",
+      "last_deferred_at": "2026-09-10T22:59:06.147014-04:00",
+      "context_ids": [
+        "28981338|Nitric oxide|Heart failure",
+        "28981338|Nitric oxide|Myocardial infarction",
+        "28981338|Yohimbe|Heart failure",
+        "28981338|Yohimbe|Myocardial infarction",
+        "28982033|Inositol|Cardiovascular disease",
+        "28991640|Genistein|Cardiovascular disease",
+        "28992939|Calcium|Peripheral artery disease",
+        "28992939|Phosphorus|Peripheral artery disease"
+      ]
+    },
+    {
+      "unit_key": "ca7c4482b195d1cd1b9e2d11bd1471bf7c94bb7b50bfa62ad7d9ca9b9ef044ce",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32147453|Olive oil intake|Cardiovascular disease",
+      "last_deferred_at": "2026-09-10T23:00:10.138906-04:00",
+      "context_ids": [
+        "30770140|Vitamin K|Stroke",
+        "32147331|Alcohol|Atrial fibrillation",
+        "32147453|Olive oil intake|Cardiovascular disease",
+        "32147453|Olive oil intake|Coronary heart disease",
+        "32147453|Olive oil intake|Ischemic stroke",
+        "32147453|Olive oil intake|Stroke",
+        "32147453|Olive|Cardiovascular disease",
+        "32147453|Olive|Coronary heart disease"
+      ]
+    },
+    {
+      "unit_key": "f7b7a1dc34093f3b5f561d3f7fc8c16ea2fbd8d219257c488fcd65f7fa28d2c8",
+      "problem_type": "strict_validation",
+      "last_error": "Durable second-screen extraction audit is invalid for 32147453|Olive|Ischemic stroke",
+      "last_deferred_at": "2026-09-10T23:00:10.142682-04:00",
+      "context_ids": [
+        "32147453|Olive|Ischemic stroke",
+        "32147453|Olive|Stroke"
+      ]
+    }
+  ]
+}

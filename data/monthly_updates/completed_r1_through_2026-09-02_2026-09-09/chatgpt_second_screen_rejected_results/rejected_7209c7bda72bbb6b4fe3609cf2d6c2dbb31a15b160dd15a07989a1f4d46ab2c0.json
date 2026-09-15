@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T11:10:09.549467-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "2664509|Beta-carotene|Hemorrhagic stroke",
+    "2664509|Beta-carotene|Myocardial infarction",
+    "2664509|Beta-carotene|Stroke",
+    "26647372|Vitamin D|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 26647372|Vitamin D|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "2664509|Beta-carotene|Hemorrhagic stroke",
+      "pmid": "2664509",
+      "pmcid": "",
+      "published_date": "1989-07-20",
+      "title": "Final report on the aspirin component of the ongoing Physicians' Health Study.",
+      "authors": [
+        "Steering Committee of the Physicians' Health Study Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2664509/",
+      "exposure": "Beta-carotene",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Hemorrhagic stroke results are reported for aspirin, not beta-carotene.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2664509|Beta-carotene|Myocardial infarction",
+      "pmid": "2664509",
+      "pmcid": "",
+      "published_date": "1989-07-20",
+      "title": "Final report on the aspirin component of the ongoing Physicians' Health Study.",
+      "authors": [
+        "Steering Committee of the Physicians' Health Study Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2664509/",
+      "exposure": "Beta-carotene",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Myocardial infarction results are reported for aspirin, not beta-carotene.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2664509|Beta-carotene|Stroke",
+      "pmid": "2664509",
+      "pmcid": "",
+      "published_date": "1989-07-20",
+      "title": "Final report on the aspirin component of the ongoing Physicians' Health Study.",
+      "authors": [
+        "Steering Committee of the Physicians' Health Study Research Group"
+      ],
+      "journal": "The New England journal of medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2664509/",
+      "exposure": "Beta-carotene",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Stroke results are reported for aspirin, not beta-carotene.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "26647372|Vitamin D|Coronary heart disease",
+      "pmid": "26647372",
+      "pmcid": "",
+      "published_date": "2016-01-01",
+      "title": "Contribution of vitamin D deficiency to the risk of coronary heart disease in subjects with essential hypertension.",
+      "authors": [
+        "Nargesi AA",
+        "Heidari B",
+        "Esteghamati S",
+        "Hafezi-Nejad N",
+        "Sheikhbahaei S",
+        "Pajouhi A",
+        "Nakhjavani M",
+        "Esteghamati A"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+      "exposure": "Vitamin D",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort reports serum vitamin D and incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 2.87,
+        "effect_type": "HR",
+        "ci_lower": 1.76,
+        "ci_upper": 4.7,
+        "p_value": 2.5819301853350466e-05,
+        "ci_confidence_level": 95.0,
+        "total_n": 1586,
+        "cases": 176,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "8.5 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "patients with essential hypertension",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In this cohort, we followed 1586 patients with essential hypertension (1078 diabetic and 508 non-diabetic) for 8.5 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 4"
+          },
+          "cases": {
+            "excerpt": "During follow-up, 176 events were recorded.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 8"
+          },
+          "effect_size": {
+            "excerpt": "A significant linear trend was observed in hazard ratios (HR) of incident hard CHD events in 25-Hydroxy-Vitamin-D quartiles which remained significant after multiple adjustments for conventional CHD risk-factors (HRs in full-adjusted model: 2.87 [1.76-4.70] for 1st quartile, 2.31 [1.39-3.83] for 2nd quartile and 1.87 [1.15-3.03] for 3rd quartile, compared with the highest quartile; p-for-trend<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 10"
+          },
+          "confidence_interval": {
+            "excerpt": "A significant linear trend was observed in hazard ratios (HR) of incident hard CHD events in 25-Hydroxy-Vitamin-D quartiles which remained significant after multiple adjustments for conventional CHD risk-factors (HRs in full-adjusted model: 2.87 [1.76-4.70] for 1st quartile, 2.31 [1.39-3.83] for 2nd quartile and 1.87 [1.15-3.03] for 3rd quartile, compared with the highest quartile; p-for-trend<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 10"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "2.87 [1.76-4.70] for 1st quartile, 2.31 [1.39-3.83] for 2nd quartile and 1.87 [1.15-3.03] for 3rd quartile, compared with the highest quartile",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 10"
+          },
+          "design": {
+            "excerpt": "In this cohort, we followed 1586 patients with essential hypertension (1078 diabetic and 508 non-diabetic) for 8.5 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 4"
+          },
+          "timing": {
+            "excerpt": "we followed 1586 patients with essential hypertension (1078 diabetic and 508 non-diabetic) for 8.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 4"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Cox regression analysis was used to investigate the association between 25-Hydroxy-Vitamin-D quartiles and incident CHD.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26647372/",
+            "location": "Abstract, sentence 6"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.250578252308156,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

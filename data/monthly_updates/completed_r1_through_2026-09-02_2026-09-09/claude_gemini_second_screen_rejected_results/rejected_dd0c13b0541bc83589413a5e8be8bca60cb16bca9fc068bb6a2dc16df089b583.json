@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T04:45:06.497770-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "23899914|Arachidonic acid|Stroke",
+    "23899914|Docosahexaenoic acid|Ischemic stroke",
+    "23899914|Docosahexaenoic acid|Stroke",
+    "23899914|Oleic acid|Ischemic stroke",
+    "23899914|Oleic acid|Stroke",
+    "23900333|Collagen type III|Ischemic stroke",
+    "23900333|Collagen type III|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 23899914|Docosahexaenoic acid|Ischemic stroke",
+  "results": [
+    {
+      "context_id": "23899914|Arachidonic acid|Stroke",
+      "pmid": "23899914",
+      "pmcid": "PMC3892376",
+      "published_date": "2013-10-01",
+      "title": "Serum fatty acids and incidence of ischemic stroke among postmenopausal women.",
+      "authors": [
+        "Yaemsiri S",
+        "Sen S",
+        "Tinker LF",
+        "Robinson WR",
+        "Evans RW",
+        "Rosamond W",
+        "Wasserthiel-Smoller S",
+        "He K"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+      "exposure": "Arachidonic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported endpoint is incident ischemic stroke and its subtypes, not overall stroke incidence, so a stroke-specific result is not available.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23899914|Docosahexaenoic acid|Ischemic stroke",
+      "pmid": "23899914",
+      "pmcid": "PMC3892376",
+      "published_date": "2013-10-01",
+      "title": "Serum fatty acids and incidence of ischemic stroke among postmenopausal women.",
+      "authors": [
+        "Yaemsiri S",
+        "Sen S",
+        "Tinker LF",
+        "Robinson WR",
+        "Evans RW",
+        "Rosamond W",
+        "Wasserthiel-Smoller S",
+        "He K"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a prospective cohort reporting an adjusted odds ratio for incident ischemic stroke per 1-SD higher serum docosahexaenoic acid.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.72,
+        "effect_type": "OR",
+        "ci_lower": 0.6413574679826163,
+        "ci_upper": 0.8082855909211164,
+        "p_value": 2.597629964468379e-08,
+        "ci_confidence_level": 95.0,
+        "total_n": 1928,
+        "cases": 964,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Between 1993 and 2003",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Postmenopausal US women aged 50 to 79 years in the Women's Health Initiative Observational Study",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a prospective case-control study nested in the Women's Health Initiative Observational Study cohort of postmenopausal US women aged 50 to 79 years. Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls on age, race, and length of follow-up (964 matched pairs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods; total_n derived from reported group counts 964 + 964 = 1928"
+          },
+          "cases": {
+            "excerpt": "Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls on age, race, and length of follow-up (964 matched pairs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "The multivariable-adjusted odds ratios and 99.9% CI of ischemic stroke associated with a 1-SD increment in serum fatty acid concentration were 1.38 (99.9% CI, 1.05-1.83) for linoelaidic acid (18:2tt, SD=0.04%), 1.27 (99.9% CI, 1.06-1.51) for palmitic acid (16:0, SD=2.74%), 1.20 (99.9% CI, 1.01-1.43) for oleic acid (18:1n9, SD=2.32%), 0.72 (99.9% CI, 0.59-0.87) for docosapentaenoic acid (22:5n3, SD=0.18%), 0.72 (99.9% CI, 0.59-0.87) for docosahexaenoic acid (22:6n3, SD=0.91%), and 0.81 (99.9% CI, 0.67-0.98) for arachidonic acid (20:4n6, SD=2.02%).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "multivariable-adjusted odds ratios and 99.9% CI of ischemic stroke associated with a 1-SD increment in serum fatty acid concentration",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We conducted a prospective case-control study nested in the Women's Health Initiative Observational Study cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "postmenopausal US women aged 50 to 79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "postmenopausal US women aged 50 to 79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "associations between serum fatty acid concentrations and incidence of ischemic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_original_reported_bounds": [
+          0.59,
+          0.87
+        ],
+        "ci_original_confidence_level": 99.9,
+        "ci_level_conversion": "Two-sided Wald conversion of reported confidence level to 95% on log scale",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.059013450799832445,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "23899914|Docosahexaenoic acid|Stroke",
+      "pmid": "23899914",
+      "pmcid": "PMC3892376",
+      "published_date": "2013-10-01",
+      "title": "Serum fatty acids and incidence of ischemic stroke among postmenopausal women.",
+      "authors": [
+        "Yaemsiri S",
+        "Sen S",
+        "Tinker LF",
+        "Robinson WR",
+        "Evans RW",
+        "Rosamond W",
+        "Wasserthiel-Smoller S",
+        "He K"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported for incident ischemic stroke and its subtypes only, not for overall stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23899914|Oleic acid|Ischemic stroke",
+      "pmid": "23899914",
+      "pmcid": "PMC3892376",
+      "published_date": "2013-10-01",
+      "title": "Serum fatty acids and incidence of ischemic stroke among postmenopausal women.",
+      "authors": [
+        "Yaemsiri S",
+        "Sen S",
+        "Tinker LF",
+        "Robinson WR",
+        "Evans RW",
+        "Rosamond W",
+        "Wasserthiel-Smoller S",
+        "He K"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+      "exposure": "Oleic acid",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within a prospective cohort reporting an adjusted odds ratio for incident ischemic stroke per 1-SD higher serum oleic acid.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.2,
+        "effect_type": "OR",
+        "ci_lower": 1.0819474853251578,
+        "ci_upper": 1.330933358163161,
+        "p_value": 0.0005592758355442525,
+        "ci_confidence_level": 95.0,
+        "total_n": 1928,
+        "cases": 964,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "Between 1993 and 2003",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Postmenopausal US women aged 50 to 79 years in the Women's Health Initiative Observational Study",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a prospective case-control study nested in the Women's Health Initiative Observational Study cohort of postmenopausal US women aged 50 to 79 years. Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls on age, race, and length of follow-up (964 matched pairs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods; total_n derived from reported group counts 964 + 964 = 1928"
+          },
+          "cases": {
+            "excerpt": "Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls on age, race, and length of follow-up (964 matched pairs).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "The multivariable-adjusted odds ratios and 99.9% CI of ischemic stroke associated with a 1-SD increment in serum fatty acid concentration were 1.38 (99.9% CI, 1.05-1.83) for linoelaidic acid (18:2tt, SD=0.04%), 1.27 (99.9% CI, 1.06-1.51) for palmitic acid (16:0, SD=2.74%), 1.20 (99.9% CI, 1.01-1.43) for oleic acid (18:1n9, SD=2.32%), 0.72 (99.9% CI, 0.59-0.87) for docosapentaenoic acid (22:5n3, SD=0.18%), 0.72 (99.9% CI, 0.59-0.87) for docosahexaenoic acid (22:6n3, SD=0.91%), and 0.81 (99.9% CI, 0.67-0.98) for arachidonic acid (20:4n6, SD=2.02%).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "odds ratios and 99.9% CI of ischemic stroke associated with a 1-SD increment in serum fatty acid concentration",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We conducted a prospective case-control study nested in the Women's Health Initiative Observational Study cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Between 1993 and 2003, incident cases of ischemic stroke were matched 1:1 to controls",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "postmenopausal US women aged 50 to 79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "postmenopausal US women aged 50 to 79 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "associations between serum fatty acid concentrations and incidence of ischemic stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_original_reported_bounds": [
+          1.01,
+          1.43
+        ],
+        "ci_original_confidence_level": 99.9,
+        "ci_level_conversion": "Two-sided Wald conversion of reported confidence level to 95% on log scale",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.05283715067420068,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 90.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "23899914|Oleic acid|Stroke",
+      "pmid": "23899914",
+      "pmcid": "PMC3892376",
+      "published_date": "2013-10-01",
+      "title": "Serum fatty acids and incidence of ischemic stroke among postmenopausal women.",
+      "authors": [
+        "Yaemsiri S",
+        "Sen S",
+        "Tinker LF",
+        "Robinson WR",
+        "Evans RW",
+        "Rosamond W",
+        "Wasserthiel-Smoller S",
+        "He K"
+      ],
+      "journal": "Stroke",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23899914/",
+      "exposure": "Oleic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Only ischemic stroke incidence and its subtypes are reported, not overall stroke incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23900333|Collagen type III|Ischemic stroke",
+      "pmid": "23900333",
+      "pmcid": "",
+      "published_date": "2013-03-01",
+      "title": "[Carotid dissection associated with Ehlers-Danlos syndrome. Report of one case].",
+      "authors": [
+        "Chassin-Trubert Contreras AM"
+      ],
+      "journal": "Revista medica de Chile",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23900333/",
+      "exposure": "Collagen type III",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a single non-comparative case report of carotid dissection in Ehlers-Danlos syndrome with no incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23900333|Collagen type III|Stroke",
+      "pmid": "23900333",
+      "pmcid": "",
+      "published_date": "2013-03-01",
+      "title": "[Carotid dissection associated with Ehlers-Danlos syndrome. Report of one case].",
+      "authors": [
+        "Chassin-Trubert Contreras AM"
+      ],
+      "journal": "Revista medica de Chile",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23900333/",
+      "exposure": "Collagen type III",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a single non-comparative case report without any population-level stroke incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:26:06.401884-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "20482788|Alcohol|Hemorrhagic stroke",
+    "20482788|Alcohol|Ischemic stroke",
+    "20482788|Alcohol|Stroke",
+    "20483002|Alcohol|Ischemic stroke",
+    "20483002|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 20483002|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "20482788|Alcohol|Hemorrhagic stroke",
+      "pmid": "20482788",
+      "pmcid": "PMC2888740",
+      "published_date": "2010-05-18",
+      "title": "Alcohol consumption and the risk of morbidity and mortality for different stroke types--a systematic review and meta-analysis.",
+      "authors": [
+        "Patra J",
+        "Taylor B",
+        "Irving H",
+        "Roerecke M",
+        "Baliunas D",
+        "Mohapatra S",
+        "Rehm J"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20482788/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a systematic review and meta-analysis of observational studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20482788|Alcohol|Ischemic stroke",
+      "pmid": "20482788",
+      "pmcid": "PMC2888740",
+      "published_date": "2010-05-18",
+      "title": "Alcohol consumption and the risk of morbidity and mortality for different stroke types--a systematic review and meta-analysis.",
+      "authors": [
+        "Patra J",
+        "Taylor B",
+        "Irving H",
+        "Roerecke M",
+        "Baliunas D",
+        "Mohapatra S",
+        "Rehm J"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20482788/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a systematic review and meta-analysis of observational studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20482788|Alcohol|Stroke",
+      "pmid": "20482788",
+      "pmcid": "PMC2888740",
+      "published_date": "2010-05-18",
+      "title": "Alcohol consumption and the risk of morbidity and mortality for different stroke types--a systematic review and meta-analysis.",
+      "authors": [
+        "Patra J",
+        "Taylor B",
+        "Irving H",
+        "Roerecke M",
+        "Baliunas D",
+        "Mohapatra S",
+        "Rehm J"
+      ],
+      "journal": "BMC public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20482788/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a systematic review and meta-analysis of observational studies, not an original primary study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20483002|Alcohol|Ischemic stroke",
+      "pmid": "20483002",
+      "pmcid": "",
+      "published_date": "2010-05-01",
+      "title": "Risk factors and treatment of stroke in Chinese young adults.",
+      "authors": [
+        "Bi Q",
+        "Wang L",
+        "Li X",
+        "Song Z"
+      ],
+      "journal": "Neurological research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "Alcohol results are reported for all stroke patients combined, with no separate estimate for ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20483002|Alcohol|Stroke",
+      "pmid": "20483002",
+      "pmcid": "",
+      "published_date": "2010-05-01",
+      "title": "Risk factors and treatment of stroke in Chinese young adults.",
+      "authors": [
+        "Bi Q",
+        "Wang L",
+        "Li X",
+        "Song Z"
+      ],
+      "journal": "Neurological research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Hospital-based case-control study comparing alcohol drinking frequency between young Chinese stroke patients and healthy controls, reporting stroke as the endpoint.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 14248,
+        "cases": 1988,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "36 hospitals in mainland China",
+        "ethnicity": "Chinese",
+        "population": "In-hospital stroke patients aged 35-45 years and age-matched healthy controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We collected data from 1988 in-hospital stroke patients aged 35-45 years old from 36 hospitals in mainland China and compared it to 12,260 health controls with the same age.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods; total_n derived from reported group counts 1988 + 12260 = 14248"
+          },
+          "cases": {
+            "excerpt": "We collected data from 1988 in-hospital stroke patients aged 35-45 years old from 36 hospitals in mainland China and compared it to 12,260 health controls with the same age.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "drinking (38.0% versus 24.9%, p<0.05)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "compared it to 12,260 health controls with the same age",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Information about stroke risk factors was obtained through a questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "36 hospitals in mainland China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": {
+            "excerpt": "Majority of the Chinese stroke patients aged 35-45 years were male",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, conclusion"
+          },
+          "location": {
+            "excerpt": "36 hospitals in mainland China",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Information about stroke risk factors was obtained through a questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20483002/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

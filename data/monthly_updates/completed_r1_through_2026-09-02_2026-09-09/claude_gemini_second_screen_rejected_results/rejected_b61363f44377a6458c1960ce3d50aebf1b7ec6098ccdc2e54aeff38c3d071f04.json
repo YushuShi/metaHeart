@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T04:30:01.799192-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "23537810|Magnesium|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 23537810|Magnesium|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "23537810|Magnesium|Coronary heart disease",
+      "pmid": "23537810",
+      "pmcid": "PMC3647257",
+      "published_date": "2013-03-18",
+      "title": "Dietary and plasma magnesium and risk of coronary heart disease among women.",
+      "authors": [
+        "Chiuve SE",
+        "Sun Q",
+        "Curhan GC",
+        "Taylor EN",
+        "Spiegelman D",
+        "Willett WC",
+        "Manson JE",
+        "Rexrode KM",
+        "Albert CM"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+      "exposure": "Magnesium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Nurses' Health Study analysis with a nested case-control of incident coronary heart disease reporting a plasma magnesium relative risk with 95% CI for total CHD incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.67,
+        "effect_type": "RR",
+        "ci_lower": 0.44,
+        "ci_upper": 1.04,
+        "p_value": 0.06800525638863485,
+        "ci_confidence_level": 95,
+        "total_n": 916,
+        "cases": 458,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control within prospective cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Women in the Nurses' Health Study",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "For plasma magnesium, we conducted a nested case-control analysis, with 458 cases of incident CHD (400 nonfatal/58 fatal) matched to controls (1:1) on age, smoking, fasting status, and date of blood sampling.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, methods; total_n derived from reported group counts 458 + 400 + 58 = 916"
+          },
+          "cases": {
+            "excerpt": "For plasma magnesium, we conducted a nested case-control analysis, with 458 cases of incident CHD (400 nonfatal/58 fatal) matched to controls (1:1) on age, smoking, fasting status, and date of blood sampling.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Plasma magnesium levels above 2.0 mg/dL were associated with lower risk of CHD, although not independent of other cardiovascular biomarkers (RR, 0.67; 95% CI, 0.44 to 1.04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Plasma magnesium levels above 2.0 mg/dL were associated with lower risk of CHD, although not independent of other cardiovascular biomarkers (RR, 0.67; 95% CI, 0.44 to 1.04).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Plasma magnesium levels above 2.0 mg/dL were associated with lower risk of CHD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "For plasma magnesium, we conducted a nested case-control analysis",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "We prospectively examined the association between dietary and plasma magnesium and risk of CHD",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "risk of CHD among women in the Nurses' Health Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "matched to controls (1:1) on age, smoking, fasting status, and date of blood sampling",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23537810/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.21944313059022252,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    }
+  ]
+}

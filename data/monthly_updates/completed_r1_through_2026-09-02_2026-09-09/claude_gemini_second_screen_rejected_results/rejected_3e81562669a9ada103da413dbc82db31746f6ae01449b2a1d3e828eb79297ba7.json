@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T20:05:31.823614-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "9311659|L-arginine|Stroke",
+    "9311659|Nitric oxide|Stroke",
+    "9314758|Potassium|Coronary heart disease",
+    "9314758|Potassium|Myocardial infarction",
+    "9315314|Selenium|Cardiovascular disease",
+    "9315314|Selenium|Coronary heart disease",
+    "93193|Total dietary fiber intake|Cardiovascular disease",
+    "93193|Total dietary fiber intake|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 9314758|Potassium|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "9311659|L-arginine|Stroke",
+      "pmid": "9311659",
+      "pmcid": "",
+      "published_date": "1997-08-20",
+      "title": "Angiotensin receptor antagonists delay nitric oxide-deficient stroke in stroke-prone rats.",
+      "authors": [
+        "Ahmad S"
+      ],
+      "journal": "European journal of pharmacology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9311659/",
+      "exposure": "L-arginine",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "This is an experimental study in stroke-prone spontaneously hypertensive rats, not a human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9311659|Nitric oxide|Stroke",
+      "pmid": "9311659",
+      "pmcid": "",
+      "published_date": "1997-08-20",
+      "title": "Angiotensin receptor antagonists delay nitric oxide-deficient stroke in stroke-prone rats.",
+      "authors": [
+        "Ahmad S"
+      ],
+      "journal": "European journal of pharmacology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9311659/",
+      "exposure": "Nitric oxide",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Stroke onset was studied only in rats given nitric oxide synthase inhibitors, so no human evidence is provided.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9314758|Potassium|Coronary heart disease",
+      "pmid": "9314758",
+      "pmcid": "PMC2127508",
+      "published_date": "1997-09-20",
+      "title": "Comparison of the prediction by 27 different factors of coronary heart disease and death in men and women of the Scottish Heart Health Study: cohort study.",
+      "authors": [
+        "Tunstall-Pedoe H",
+        "Woodward M",
+        "Tavendale R",
+        "A'Brook R",
+        "McCluskey MK"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+      "exposure": "Potassium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based cohort of Scottish men and women that ranked dietary potassium among 27 factors predicting incident coronary heart disease events.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 11629,
+        "cases": 581,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "Follow up averaged 7.6 years",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Residents aged 40-59 sampled at random in a Scottish population study",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In 1984-7 random sampling of residents aged 40-59 produced 11,629 men and women who generated survey clinic questionnaires, examination findings, and blood and urine specimens.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "Follow up averaged 7.6 years, during which the 5754 men had 404 coronary events, 159 coronary deaths, and 383 deaths and the 5875 women 177, 47, and 208 respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, results; cases derived from reported group counts 404 + 177 = 581"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Cohort study. Scottish population study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, design"
+          },
+          "timing": {
+            "excerpt": "Follow up averaged 7.6 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, results"
+          },
+          "continent": {
+            "excerpt": "Scottish population study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "11,629 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "an unexpectedly powerful protective relation of dietary potassium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "No",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 36.4,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "9314758|Potassium|Myocardial infarction",
+      "pmid": "9314758",
+      "pmcid": "PMC2127508",
+      "published_date": "1997-09-20",
+      "title": "Comparison of the prediction by 27 different factors of coronary heart disease and death in men and women of the Scottish Heart Health Study: cohort study.",
+      "authors": [
+        "Tunstall-Pedoe H",
+        "Woodward M",
+        "Tavendale R",
+        "A'Brook R",
+        "McCluskey MK"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9314758/",
+      "exposure": "Potassium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is reported only inside the combined coronary event endpoint, so no myocardial-infarction-specific incidence result is separable.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9315314|Selenium|Cardiovascular disease",
+      "pmid": "9315314",
+      "pmcid": "",
+      "published_date": "1997-09-01",
+      "title": "Selenium and cardiovascular diseases--an update.",
+      "authors": [
+        "Huttunen JK"
+      ],
+      "journal": "Biomedical and environmental sciences : BES",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9315314/",
+      "exposure": "Selenium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review update summarising other studies of selenium and cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "9315314|Selenium|Coronary heart disease",
+      "pmid": "9315314",
+      "pmcid": "",
+      "published_date": "1997-09-01",
+      "title": "Selenium and cardiovascular diseases--an update.",
+      "authors": [
+        "Huttunen JK"
+      ],
+      "journal": "Biomedical and environmental sciences : BES",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/9315314/",
+      "exposure": "Selenium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review without original participant-level data on selenium and coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "93193|Total dietary fiber intake|Cardiovascular disease",
+      "pmid": "93193",
+      "pmcid": "",
+      "published_date": "1979-12-15",
+      "title": "Dietary fibre, diabetes, and hyperlipidaemia. Progress and prospects.",
+      "authors": [
+        "Jenkins DJ"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/93193/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of progress on dietary fibre in diabetes and hyperlipidaemia with no original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "93193|Total dietary fiber intake|Coronary heart disease",
+      "pmid": "93193",
+      "pmcid": "",
+      "published_date": "1979-12-15",
+      "title": "Dietary fibre, diabetes, and hyperlipidaemia. Progress and prospects.",
+      "authors": [
+        "Jenkins DJ"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/93193/",
+      "exposure": "Total dietary fiber intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review discussing metabolic effects of fibre rather than original coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

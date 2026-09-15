@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:18:53.892178-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "11696463|Polyunsaturated fat (PUFA)|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 11696463|Polyunsaturated fat (PUFA)|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "11696463|Polyunsaturated fat (PUFA)|Myocardial infarction",
+      "pmid": "11696463",
+      "pmcid": "",
+      "published_date": "2001-11-06",
+      "title": "n-3 Polyunsaturated fatty acids, fish, and nonfatal acute myocardial infarction.",
+      "authors": [
+        "Tavani A",
+        "Pelucchi C",
+        "Negri E",
+        "Bertuzzi M",
+        "La Vecchia C"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study reports a target-specific association between dietary n-3 PUFA intake and nonfatal acute myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.67,
+        "effect_type": "OR",
+        "ci_lower": 0.47,
+        "ci_upper": 0.95,
+        "p_value": 0.025697778295077595,
+        "ci_confidence_level": 95,
+        "total_n": 985,
+        "cases": 507,
+        "comparison_type": "Higher versus lower",
+        "design": "case-control",
+        "timing": null,
+        "continent": null,
+        "country": "Italy",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "low-risk population",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "An Italian case-control study including 507 patients with nonfatal acute myocardial infarction (AMI) and 478 hospital controls found a multivariate odds ratio (OR) of 0.67 (95% CI, 0.47 to 0.95) for the highest n-3 PUFA intake and 0.68 (95% CI, 0.47 to 0.98) for an intake of >1 portion of fish per week compared with >/=2 portions per week.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+            "location": "Abstract; total_n derived from reported group counts 507 + 478 = 985"
+          },
+          "cases": {
+            "excerpt": "An Italian case-control study including 507 patients with nonfatal acute myocardial infarction (AMI) and 478 hospital controls found a multivariate odds ratio (OR) of 0.67 (95% CI, 0.47 to 0.95) for the highest n-3 PUFA intake and 0.68 (95% CI, 0.47 to 0.98) for an intake of >1 portion of fish per week compared with >/=2 portions per week.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+            "location": "Abstract"
+          },
+          "effect_size": {
+            "excerpt": "An Italian case-control study including 507 patients with nonfatal acute myocardial infarction (AMI) and 478 hospital controls found a multivariate odds ratio (OR) of 0.67 (95% CI, 0.47 to 0.95) for the highest n-3 PUFA intake and 0.68 (95% CI, 0.47 to 0.98) for an intake of >1 portion of fish per week compared with >/=2 portions per week. Small amounts of n-3 PUFAs may be inversely related to AMI risk in this low-risk population.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+            "location": "Abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "An Italian case-control study including 507 patients with nonfatal acute myocardial infarction (AMI) and 478 hospital controls found a multivariate odds ratio (OR) of 0.67 (95% CI, 0.47 to 0.95) for the highest n-3 PUFA intake and 0.68 (95% CI, 0.47 to 0.98) for an intake of >1 portion of fish per week compared with >/=2 portions per week.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+            "location": "Abstract"
+          },
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "An Italian case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+            "location": "Abstract"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "the highest n-3 PUFA intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11696463/",
+            "location": "Abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "aOR",
+        "effect_is_adjusted": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1795260768670775,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 20.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

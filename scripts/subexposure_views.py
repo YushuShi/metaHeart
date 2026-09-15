@@ -115,6 +115,13 @@ def ensure_cache(cache_root, disease, exposure, include=True, use_downstream=Fal
                     stale.write_text(canonical_json(empty)+'\n')
             return target
         packets={name:json.loads(path.read_text()) for name,path in paths.items()}
+        combined=[packet for packet in packets.values() if packet.get('canonical_track')=='combined']
+        if combined:
+            from scripts.reconciled_screening_apply import valid_combined_cache
+            if len(combined)!=len(packets) or not all(valid_combined_cache(packet) for packet in combined):
+                raise ValueError('Subexposure sources contain unverified or mixed reconciliation lineages.')
+            if len({packet['reconciliation_manifest_sha256'] for packet in combined})!=1:
+                raise ValueError('Subexposure sources use different reconciliation snapshots.')
         sources={name:packet.get('studies',[]) for name,packet in packets.items()}
         rows=projection(sources,exposure,hierarchy,include)
         pool=selected_pooling_rows(rows)
@@ -139,6 +146,11 @@ def ensure_cache(cache_root, disease, exposure, include=True, use_downstream=Fal
             screening_stats={'display_records':len(rows),'pooling_records':len(pool),
                 'unique_display_articles':len({r.get('PMID') for r in rows}),
                 'unique_pooling_articles':len({r.get('PMID') for r in pool})})
+        if first.get('canonical_track')=='combined':
+            from scripts.reconciled_screening_apply import digest
+            result['reconciliation_manifest']=first['reconciliation_manifest']
+            result['reconciliation_manifest_sha256']=first['reconciliation_manifest_sha256']
+            result['reconciled_cache_rows_sha256']=digest(rows)
         for suffix in ('core','all'):
             destination=cache_path(cache_root,disease,exposure,include,suffix=='all')
             destination.parent.mkdir(parents=True,exist_ok=True)

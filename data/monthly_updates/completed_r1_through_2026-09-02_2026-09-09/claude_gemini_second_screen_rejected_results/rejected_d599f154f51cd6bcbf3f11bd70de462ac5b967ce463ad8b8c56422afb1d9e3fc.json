@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T08:36:29.766676-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "29499340|Omega-6 fatty acids|Cardiovascular disease",
+    "29500458|Alcohol|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29500458|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "29499340|Omega-6 fatty acids|Cardiovascular disease",
+      "pmid": "29499340",
+      "pmcid": "PMC5971137",
+      "published_date": "2018",
+      "title": "Paradigm shift - Metabolic transformation of docosahexaenoic and eicosapentaenoic acids to bioactives exemplify the promise of fatty acid drug discovery.",
+      "authors": [
+        "Halade GV",
+        "Black LM",
+        "Verma MK"
+      ],
+      "journal": "Biotechnology advances",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29499340/",
+      "exposure": "Omega-6 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of fatty acid drug discovery and metabolic transformation of DHA/EPA, not an original human study of omega-6 intake and cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29500458|Alcohol|Coronary heart disease",
+      "pmid": "29500458",
+      "pmcid": "",
+      "published_date": "2018-12-01",
+      "title": "Interaction of smoking and dietary habits modifying the risk of coronary heart disease in women: results from a case-control study.",
+      "authors": [
+        "Zyriax BC",
+        "Vettorazzi E",
+        "Hamuda A",
+        "Windler E"
+      ],
+      "journal": "European journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reporting an alcohol-intake-specific odds ratio for incident coronary heart disease in women.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.61,
+        "effect_type": "OR",
+        "ci_lower": 0.5,
+        "ci_upper": 0.73,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 455,
+        "cases": 200,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Pre- and postmenopausal women with incident coronary heart disease and age-matched population-based controls",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Coronary Risk for Atherosclerosis Study (CORA) compares dietary, lifestyle, biochemical, and clinical factors in 200 consecutive pre- and postmenopausal women with incident coronary heart disease to those of 255 age-matched population-based controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, methods; total_n derived from reported group counts 200 + 255 = 455"
+          },
+          "cases": {
+            "excerpt": "The Coronary Risk for Atherosclerosis Study (CORA) compares dietary, lifestyle, biochemical, and clinical factors in 200 consecutive pre- and postmenopausal women with incident coronary heart disease to those of 255 age-matched population-based controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "Doubling the intake of alcohol and vegetables was negatively related with coronary risk (alcohol: OR 0.61, 95% CI 0.50-0.73; p < 0.001; vegetables: OR 0.50, 95% CI 0.032-0.080; p = 0.003).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Doubling the intake of alcohol and vegetables was negatively related with coronary risk (alcohol: OR 0.61, 95% CI 0.50-0.73; p < 0.001; vegetables: OR 0.50, 95% CI 0.032-0.080; p = 0.003).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "alcohol: OR 0.61, 95% CI 0.50-0.73; p < 0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "Doubling the intake of alcohol and vegetables was negatively related with coronary risk",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "results from a case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "title"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "200 consecutive pre- and postmenopausal women with incident coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "compares dietary, lifestyle, biochemical, and clinical factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29500458/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

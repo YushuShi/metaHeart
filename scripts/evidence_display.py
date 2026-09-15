@@ -38,4 +38,6 @@ def mark_display_row(row):
 def exclude_fair_from_pooling(frame):
     if frame is None or "Quality Score" not in frame:
         return frame
-    return frame.loc[~frame["Quality Score"].fillna("").astype(str).str.strip().str.lower().eq("fair")].copy()
+    fair = frame["Quality Score"].fillna("").astype(str).str.strip().str.lower().eq("fair")
+    opted_in = frame["fair_quality_opted_in"].eq(True) if "fair_quality_opted_in" in frame else False
+    return frame.loc[~fair | opted_in].copy()

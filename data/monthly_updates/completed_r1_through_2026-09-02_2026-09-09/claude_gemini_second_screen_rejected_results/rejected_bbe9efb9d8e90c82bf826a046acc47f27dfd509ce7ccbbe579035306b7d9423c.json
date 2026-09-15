@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:37:08.615049-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "2082456|Low-fat diet|Coronary heart disease",
+    "2082456|Low-fat diet|Myocardial infarction",
+    "2082456|Low-fat diet|Stroke",
+    "2082457|Alcohol|Cardiovascular disease",
+    "2082460|Alcohol|Coronary heart disease",
+    "20827346|Calcium|Stroke",
+    "20827346|Folic acid|Stroke",
+    "20827346|Potassium|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 20827346|Calcium|Stroke",
+  "results": [
+    {
+      "context_id": "2082456|Low-fat diet|Coronary heart disease",
+      "pmid": "2082456",
+      "pmcid": "",
+      "published_date": "1990",
+      "title": "A study of baseline risk factors for coronary heart disease: results of population screening in a developing country.",
+      "authors": [
+        "Boedhi-Darmojo R",
+        "Setianto B",
+        "Sutedjo",
+        "Kusmana D",
+        "Andradi",
+        "Supari F",
+        "Salan R"
+      ],
+      "journal": "Revue d'epidemiologie et de sante publique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2082456/",
+      "exposure": "Low-fat diet",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The low-fat diet is mentioned only as a public-health recommendation, with no dietary exposure analysis against coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2082456|Low-fat diet|Myocardial infarction",
+      "pmid": "2082456",
+      "pmcid": "",
+      "published_date": "1990",
+      "title": "A study of baseline risk factors for coronary heart disease: results of population screening in a developing country.",
+      "authors": [
+        "Boedhi-Darmojo R",
+        "Setianto B",
+        "Sutedjo",
+        "Kusmana D",
+        "Andradi",
+        "Supari F",
+        "Salan R"
+      ],
+      "journal": "Revue d'epidemiologie et de sante publique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2082456/",
+      "exposure": "Low-fat diet",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Only prevalence of ECG signs of old myocardial infarction is reported, with no low-fat diet exposure measurement or estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2082456|Low-fat diet|Stroke",
+      "pmid": "2082456",
+      "pmcid": "",
+      "published_date": "1990",
+      "title": "A study of baseline risk factors for coronary heart disease: results of population screening in a developing country.",
+      "authors": [
+        "Boedhi-Darmojo R",
+        "Setianto B",
+        "Sutedjo",
+        "Kusmana D",
+        "Andradi",
+        "Supari F",
+        "Salan R"
+      ],
+      "journal": "Revue d'epidemiologie et de sante publique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2082456/",
+      "exposure": "Low-fat diet",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Low-fat diet is only referenced in a closing recommendation and is not analysed in relation to stroke occurrence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2082457|Alcohol|Cardiovascular disease",
+      "pmid": "2082457",
+      "pmcid": "",
+      "published_date": "1990",
+      "title": "Trends in cardiovascular risk factors in treated and untreated hypertensive and normotensive Finnish subjects, 1982-1987.",
+      "authors": [
+        "Salomaa V",
+        "Tuomilehto J",
+        "Kartovaara L",
+        "Marti B",
+        "Nissinen A",
+        "Korhonen HJ",
+        "Pietinen P",
+        "Vartiainen E"
+      ],
+      "journal": "Revue d'epidemiologie et de sante publique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2082457/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The report describes trends in cardiovascular risk factors such as cholesterol and alcohol use, with no incident cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2082460|Alcohol|Coronary heart disease",
+      "pmid": "2082460",
+      "pmcid": "",
+      "published_date": "1990",
+      "title": "Comparison of dietary patterns between population samples in the three French MONICA nutritional surveys.",
+      "authors": [
+        "Jost JP",
+        "Simon C",
+        "Nuttens MC",
+        "Bingham A",
+        "Ruidavets JB",
+        "Cambou JP",
+        "Arveiler D",
+        "Lecerf JM",
+        "Schlienger JL",
+        "Douste-Blazy P"
+      ],
+      "journal": "Revue d'epidemiologie et de sante publique",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2082460/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "This nutritional survey compares dietary and alcohol intake between areas and reports no coronary heart disease incidence result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20827346|Calcium|Stroke",
+      "pmid": "20827346",
+      "pmcid": "PMC2933448",
+      "published_date": "2010-08-01",
+      "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+      "authors": [
+        "Park Y"
+      ],
+      "journal": "Nutrition research and practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever stroke reporting that dietary calcium intake was significantly and negatively associated with stroke risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 138,
+        "cases": 69,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "Korea",
+        "ethnicity": "NA",
+        "population": "Patients with a first event of stroke and age-, sex-, and BMI-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69). Controls (n = 69) were age-, sex-, and body mass index-matched to cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods; total_n derived from reported group counts 69 + 69 = 138"
+          },
+          "cases": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69). Controls (n = 69) were age-, sex-, and body mass index-matched to cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "negatively correlated with risk of stroke in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "negatively correlated with risk of stroke in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Intakes of total fat, plant fat, calcium, potassium, vitamin B(1), vitamin B(2), vitamin B(6), niacin, and folate were significantly and negatively associated with the risk of stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "20827346|Folic acid|Stroke",
+      "pmid": "20827346",
+      "pmcid": "PMC2933448",
+      "published_date": "2010-08-01",
+      "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+      "authors": [
+        "Park Y"
+      ],
+      "journal": "Nutrition research and practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+      "exposure": "Folic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever stroke reporting that folate intake was significantly and negatively associated with stroke risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 138,
+        "cases": 69,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "Korea",
+        "ethnicity": "NA",
+        "population": "Patients with a first event of stroke and age-, sex-, and BMI-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69). Controls (n = 69) were age-, sex-, and body mass index-matched to cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods; total_n derived from reported group counts 69 + 69 = 138"
+          },
+          "cases": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69). Controls (n = 69) were age-, sex-, and body mass index-matched to cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "negatively correlated with risk of stroke in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "negatively correlated with risk of stroke in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Intakes of total fat, plant fat, calcium, potassium, vitamin B(1), vitamin B(2), vitamin B(6), niacin, and folate were significantly and negatively associated with the risk of stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "20827346|Potassium|Stroke",
+      "pmid": "20827346",
+      "pmcid": "PMC2933448",
+      "published_date": "2010-08-01",
+      "title": "Intakes of vegetables and related nutrients such as vitamin B complex, potassium, and calcium, are negatively correlated with risk of stroke in Korea.",
+      "authors": [
+        "Park Y"
+      ],
+      "journal": "Nutrition research and practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+      "exposure": "Potassium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of first-ever stroke reporting that dietary potassium intake was significantly and negatively associated with stroke risk.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 138,
+        "cases": 69,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Asia",
+        "country": "South Korea",
+        "location": "Korea",
+        "ethnicity": "NA",
+        "population": "Patients with a first event of stroke and age-, sex-, and BMI-matched controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69). Controls (n = 69) were age-, sex-, and body mass index-matched to cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods; total_n derived from reported group counts 69 + 69 = 138"
+          },
+          "cases": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Cases consisted of patients diagnosed with first event of stroke (n = 69). Controls (n = 69) were age-, sex-, and body mass index-matched to cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Methods"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "negatively correlated with risk of stroke in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "negatively correlated with risk of stroke in Korea",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Title"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Intakes of total fat, plant fat, calcium, potassium, vitamin B(1), vitamin B(2), vitamin B(6), niacin, and folate were significantly and negatively associated with the risk of stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827346/",
+            "location": "Abstract, Results"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 60.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T12:54:41.268989-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "35263434|N-acetylcysteine|Atrial fibrillation"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 35263434|N-acetylcysteine|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "35263434|N-acetylcysteine|Atrial fibrillation",
+      "pmid": "35263434",
+      "pmcid": "PMC9090984",
+      "published_date": "2022-06-01",
+      "title": "Amiodarone with or without N-Acetylcysteine for the Prevention of Atrial Fibrillation after Thoracic Surgery: A Double-blind, Randomized Trial.",
+      "authors": [
+        "Amar D",
+        "Zhang H",
+        "Chung MK",
+        "Tan KS",
+        "Desiderio D",
+        "Park BJ",
+        "Pedoto A",
+        "Roistacher N",
+        "Isbell JM",
+        "Molena D",
+        "Milne GL",
+        "Meyers BF",
+        "Fischer GW",
+        "Rusch VW",
+        "Jones DR"
+      ],
+      "journal": "Anesthesiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+      "exposure": "N-acetylcysteine",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized double-blind trial of intravenous N-acetylcysteine (plus amiodarone) versus placebo (plus amiodarone) reporting the incidence of new postoperative atrial fibrillation with an odds ratio, confidence interval, and p value, so the requested exposure and the atrial fibrillation incidence endpoint are both present.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.24,
+        "effect_type": "OR",
+        "ci_lower": 0.5339176309412835,
+        "ci_upper": 2.87984496276935,
+        "p_value": 0.615,
+        "ci_confidence_level": 95.0,
+        "total_n": 154,
+        "cases": 28,
+        "comparison_type": "Higher versus lower",
+        "design": "rct",
+        "timing": "Atrial fibrillation within 7 days of surgery, with monthly telephone follow-up during the first year",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients at high risk of postoperative atrial fibrillation scheduled to undergo major thoracic surgery",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "NA",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among 154 patients included, postoperative atrial fibrillation occurred in 15 of 78 who received N-acetylcysteine (19%) and 13 of 76 who received placebo (17%; odds ratio, 1.24; 95.1% CI, 0.53 to 2.88; P = 0.615).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, results"
+          },
+          "cases": {
+            "excerpt": "Of the 28 patients with postoperative atrial fibrillation, 3 (11%) were discharged in atrial fibrillation.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Among 154 patients included, postoperative atrial fibrillation occurred in 15 of 78 who received N-acetylcysteine (19%) and 13 of 76 who received placebo (17%; odds ratio, 1.24; 95.1% CI, 0.53 to 2.88; P = 0.615).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P = 0.615",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "In this double-blind, placebo-controlled trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "symptoms requiring intervention and confirmed by electrocardiography within 7 days of surgery",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "N-acetylcysteine or placebo intravenous bolus (50 mg/kg) and then continuous infusion (100 mg/kg over the course of 48 h)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35263434/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.615",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "ci_original_reported_bounds": [
+          0.53,
+          2.88
+        ],
+        "ci_original_confidence_level": 95.1,
+        "ci_level_conversion": "Two-sided Wald conversion of reported confidence level to 95% on log scale",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

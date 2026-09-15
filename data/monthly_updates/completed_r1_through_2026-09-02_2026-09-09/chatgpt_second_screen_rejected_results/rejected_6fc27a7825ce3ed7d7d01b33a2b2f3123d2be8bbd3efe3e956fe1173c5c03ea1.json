@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T17:37:27.169481-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "36280851|Folic acid|Stroke",
+    "3628142|Alcohol|Coronary heart disease",
+    "36281921|Tea|Cardiovascular disease",
+    "3628201|Dairy|Cardiovascular disease",
+    "3628201|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+    "36282879|Alcohol|Cardiovascular disease",
+    "36282879|Alcohol|Coronary heart disease",
+    "36282879|Alcohol|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 36282879|Alcohol|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "36280851|Folic acid|Stroke",
+      "pmid": "36280851",
+      "pmcid": "PMC9594871",
+      "published_date": "2022-10-25",
+      "title": "Cost-effectiveness of folic acid therapy for primary prevention of stroke in patients with hypertension.",
+      "authors": [
+        "Zhang T",
+        "Liang Z",
+        "Lin T",
+        "Cohen DJ",
+        "Arrieta A",
+        "Wang X",
+        "Qin X",
+        "Wang B",
+        "Huo Y",
+        "Liu GG",
+        "Jiang J",
+        "Zhang Z"
+      ],
+      "journal": "BMC medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36280851/",
+      "exposure": "Folic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "This economic analysis reports costs and quality-adjusted life years rather than an original stroke-incidence result.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3628142|Alcohol|Coronary heart disease",
+      "pmid": "3628142",
+      "pmcid": "PMC2418956",
+      "published_date": "1986-11-01",
+      "title": "Serum uric acid, serum glucose and diabetes: relationships in a population study.",
+      "authors": [
+        "Cook DG",
+        "Shaper AG",
+        "Thelle DS",
+        "Whitehead TP"
+      ],
+      "journal": "Postgraduate medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3628142/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study examines serum uric acid and glucose but does not report coronary heart disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36281921|Tea|Cardiovascular disease",
+      "pmid": "36281921",
+      "pmcid": "",
+      "published_date": "2022-12-01",
+      "title": "Association of Coffee and Tea Consumption with Cardiovascular Disease, Chronic Respiratory Disease, and their Comorbidity.",
+      "authors": [
+        "Chen Y",
+        "Zhang Y",
+        "Yang H",
+        "Ma Y",
+        "Zhou L",
+        "Lin J",
+        "Hou Y",
+        "Yu B",
+        "Wang Y"
+      ],
+      "journal": "Molecular nutrition & food research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+      "exposure": "Tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports incident cardiovascular disease in relation to baseline tea consumption.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 390039,
+        "cases": 31126,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "Median follow-up of 12.1 years",
+        "continent": "Europe",
+        "country": "United Kingdom",
+        "location": "UK Biobank",
+        "ethnicity": "NA",
+        "population": "UK Biobank participants free of cardiovascular and chronic respiratory disease",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Within the UK Biobank, 390 039 participants (56.2 ± 8.1 years) free of CVD and CRD are included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During a median follow-up of 12.1 years, 31126 CVD, 34132 CRD, and 6071 CVD-CRD comorbidity cases are identified.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Within the UK Biobank, 390 039 participants (56.2 ± 8.1 years) free of CVD and CRD are included.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 12.1 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "Within the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Within the UK Biobank",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Coffee and tea consumption are self-reported at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36281921/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "3628201|Dairy|Cardiovascular disease",
+      "pmid": "3628201",
+      "pmcid": "",
+      "published_date": "1987-07-01",
+      "title": "Dietary intervention studies to reduce risk factors related to cardiovascular diseases and cancer.",
+      "authors": [
+        "Iacono JM"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3628201/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review summarizes dietary intervention studies rather than reporting a new cardiovascular disease incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3628201|Polyunsaturated fat (PUFA)|Cardiovascular disease",
+      "pmid": "3628201",
+      "pmcid": "",
+      "published_date": "1987-07-01",
+      "title": "Dietary intervention studies to reduce risk factors related to cardiovascular diseases and cancer.",
+      "authors": [
+        "Iacono JM"
+      ],
+      "journal": "Preventive medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3628201/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review summarizes dietary intervention studies rather than reporting a new cardiovascular disease incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "36282879|Alcohol|Cardiovascular disease",
+      "pmid": "36282879",
+      "pmcid": "PMC9595521",
+      "published_date": "2022",
+      "title": "Risk of cardiovascular disease in patients with alcohol use disorder: A population-based retrospective cohort study.",
+      "authors": [
+        "Sung C",
+        "Chung CH",
+        "Lin FH",
+        "Chien WC",
+        "Sun CA",
+        "Tsao CH",
+        "Weng CE"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort study reports incident cardiovascular disease among patients with versus without alcohol use disorder.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.447,
+        "effect_type": "HR",
+        "ci_lower": 1.372,
+        "ci_upper": 1.525,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 37100,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "population-based retrospective cohort study",
+        "timing": "2000 to 2013",
+        "continent": "Asia",
+        "country": "Taiwan",
+        "location": "Taiwan National Health Insurance Research Database",
+        "ethnicity": "NA",
+        "population": "Patients with alcohol use disorder and age- and sex-matched controls without alcohol use disorder",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 7,420 patients with AUD were included in our study group, and 29,680 age- and sex-matched controls without AUD in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods; total_n derived from reported group counts 7420 + 29680 = 37100"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The AUD group also exhibited a significantly higher incidence of CVD than the control group based on the Cox regression analysis and Fine and Gray's competing risk model (adjusted hazard ratio [AHR] = 1.447, 95% confidence interval [CI] = 1.372-1.52 5, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Patients with AUD in different CVD subgroups, such as those with CVD, ischemic heart disease (IHD), and stroke, were at a significantly higher risk of disease than those without AUD; CVD (AHR = 1.447, 95% CI = 1.372-1.525, P<0.001), IHD (AHR = 1.304, 95% CI = 1.214-1.401, P<0.001), and stroke (AHR = 1.640, 95% CI = 1.519-1.770, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "CVD (AHR = 1.447, 95% CI = 1.372-1.525, P<0.001)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "patients with AUD were included in our study group, and 29,680 age- and sex-matched controls without AUD in the control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "This population-based retrospective cohort study aimed to explore the risk of cardiovascular disease (CVD) in patients with alcohol use disorder (AUD).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Objective"
+          },
+          "timing": {
+            "excerpt": "Data was collected from the Taiwan National Health Insurance Research Database from 2000 to 2013.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Taiwan National Health Insurance Research Database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Data was collected from the Taiwan National Health Insurance Research Database from 2000 to 2013.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "patients with alcohol use disorder (AUD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted hazard ratio",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "36282879|Alcohol|Coronary heart disease",
+      "pmid": "36282879",
+      "pmcid": "PMC9595521",
+      "published_date": "2022",
+      "title": "Risk of cardiovascular disease in patients with alcohol use disorder: A population-based retrospective cohort study.",
+      "authors": [
+        "Sung C",
+        "Chung CH",
+        "Lin FH",
+        "Chien WC",
+        "Sun CA",
+        "Tsao CH",
+        "Weng CE"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort study reports incident ischemic heart disease as the coronary heart disease endpoint among patients with versus without alcohol use disorder.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.304,
+        "effect_type": "HR",
+        "ci_lower": 1.214,
+        "ci_upper": 1.401,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 37100,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "population-based retrospective cohort study",
+        "timing": "2000 to 2013",
+        "continent": "Asia",
+        "country": "Taiwan",
+        "location": "Taiwan National Health Insurance Research Database",
+        "ethnicity": "NA",
+        "population": "Patients with alcohol use disorder and age- and sex-matched controls without alcohol use disorder",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 7,420 patients with AUD were included in our study group, and 29,680 age- and sex-matched controls without AUD in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods; total_n derived from reported group counts 7420 + 29680 = 37100"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Patients with AUD in different CVD subgroups, such as those with CVD, ischemic heart disease (IHD), and stroke, were at a significantly higher risk of disease than those without AUD; CVD (AHR = 1.447, 95% CI = 1.372-1.525, P<0.001), IHD (AHR = 1.304, 95% CI = 1.214-1.401, P<0.001), and stroke (AHR = 1.640, 95% CI = 1.519-1.770, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Patients with AUD in different CVD subgroups, such as those with CVD, ischemic heart disease (IHD), and stroke, were at a significantly higher risk of disease than those without AUD; CVD (AHR = 1.447, 95% CI = 1.372-1.525, P<0.001), IHD (AHR = 1.304, 95% CI = 1.214-1.401, P<0.001), and stroke (AHR = 1.640, 95% CI = 1.519-1.770, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "IHD (AHR = 1.304, 95% CI = 1.214-1.401, P<0.001)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "patients with AUD were included in our study group, and 29,680 age- and sex-matched controls without AUD in the control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "This population-based retrospective cohort study aimed to explore the risk of cardiovascular disease (CVD) in patients with alcohol use disorder (AUD).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Objective"
+          },
+          "timing": {
+            "excerpt": "Data was collected from the Taiwan National Health Insurance Research Database from 2000 to 2013.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Taiwan National Health Insurance Research Database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Data was collected from the Taiwan National Health Insurance Research Database from 2000 to 2013.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "patients with alcohol use disorder (AUD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted hazard ratio",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "36282879|Alcohol|Stroke",
+      "pmid": "36282879",
+      "pmcid": "PMC9595521",
+      "published_date": "2022",
+      "title": "Risk of cardiovascular disease in patients with alcohol use disorder: A population-based retrospective cohort study.",
+      "authors": [
+        "Sung C",
+        "Chung CH",
+        "Lin FH",
+        "Chien WC",
+        "Sun CA",
+        "Tsao CH",
+        "Weng CE"
+      ],
+      "journal": "PloS one",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This retrospective cohort study reports incident stroke among patients with versus without alcohol use disorder.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.64,
+        "effect_type": "HR",
+        "ci_lower": 1.519,
+        "ci_upper": 1.77,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 37100,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "population-based retrospective cohort study",
+        "timing": "2000 to 2013",
+        "continent": "Asia",
+        "country": "Taiwan",
+        "location": "Taiwan National Health Insurance Research Database",
+        "ethnicity": "NA",
+        "population": "Patients with alcohol use disorder and age- and sex-matched controls without alcohol use disorder",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 7,420 patients with AUD were included in our study group, and 29,680 age- and sex-matched controls without AUD in the control group.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods; total_n derived from reported group counts 7420 + 29680 = 37100"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Patients with AUD in different CVD subgroups, such as those with CVD, ischemic heart disease (IHD), and stroke, were at a significantly higher risk of disease than those without AUD; CVD (AHR = 1.447, 95% CI = 1.372-1.525, P<0.001), IHD (AHR = 1.304, 95% CI = 1.214-1.401, P<0.001), and stroke (AHR = 1.640, 95% CI = 1.519-1.770, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Patients with AUD in different CVD subgroups, such as those with CVD, ischemic heart disease (IHD), and stroke, were at a significantly higher risk of disease than those without AUD; CVD (AHR = 1.447, 95% CI = 1.372-1.525, P<0.001), IHD (AHR = 1.304, 95% CI = 1.214-1.401, P<0.001), and stroke (AHR = 1.640, 95% CI = 1.519-1.770, P<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "stroke (AHR = 1.640, 95% CI = 1.519-1.770, P<0.001)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "patients with AUD were included in our study group, and 29,680 age- and sex-matched controls without AUD in the control group",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "design": {
+            "excerpt": "This population-based retrospective cohort study aimed to explore the risk of cardiovascular disease (CVD) in patients with alcohol use disorder (AUD).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Objective"
+          },
+          "timing": {
+            "excerpt": "Data was collected from the Taiwan National Health Insurance Research Database from 2000 to 2013.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "continent": {
+            "excerpt": "Taiwan National Health Insurance Research Database",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Data was collected from the Taiwan National Health Insurance Research Database from 2000 to 2013.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "patients with alcohol use disorder (AUD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36282879/",
+            "location": "Objective"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted hazard ratio",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

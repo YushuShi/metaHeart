@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T01:59:52.461422-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "19625699|Alcohol|Cardiovascular disease",
+    "19625699|Grape|Cardiovascular disease",
+    "19629889|Fish oil|Atrial fibrillation",
+    "19629889|Omega-3 fatty acids|Atrial fibrillation",
+    "19630705|Alcohol|Myocardial infarction",
+    "19630705|Folic acid|Myocardial infarction",
+    "19630705|Vitamin B6|Myocardial infarction",
+    "19630774|Protease|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 19629889|Fish oil|Atrial fibrillation",
+  "results": [
+    {
+      "context_id": "19625699|Alcohol|Cardiovascular disease",
+      "pmid": "19625699",
+      "pmcid": "PMC2728695",
+      "published_date": "2009-09-01",
+      "title": "Grapes and cardiovascular disease.",
+      "authors": [
+        "Dohadwala MM",
+        "Vita JA"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19625699/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of epidemiological and experimental evidence on grapes, wine and cardiovascular disease, not an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19625699|Grape|Cardiovascular disease",
+      "pmid": "19625699",
+      "pmcid": "PMC2728695",
+      "published_date": "2009-09-01",
+      "title": "Grapes and cardiovascular disease.",
+      "authors": [
+        "Dohadwala MM",
+        "Vita JA"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19625699/",
+      "exposure": "Grape",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review summarizing prior studies of grape polyphenols and cardiovascular disease without original incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19629889|Fish oil|Atrial fibrillation",
+      "pmid": "19629889",
+      "pmcid": "",
+      "published_date": "2009-08-01",
+      "title": "Beneficial effects of intravenously administered N-3 fatty acids for the prevention of atrial fibrillation after coronary artery bypass surgery: a prospective randomized study.",
+      "authors": [
+        "Heidt MC",
+        "Vician M",
+        "Stracke SK",
+        "Stadlbauer T",
+        "Grebe MT",
+        "Boening A",
+        "Vogt PR",
+        "Erdogan A"
+      ],
+      "journal": "The Thoracic and cardiovascular surgeon",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+      "exposure": "Fish oil",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized trial of perioperative fish oil (n-3 PUFA) infusion reporting new-onset postoperative atrial fibrillation incidence versus soya oil control.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 102,
+        "cases": 24,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients undergoing coronary artery bypass grafting",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "52 patients were randomized to the interventional group, 50 served as controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, methods; total_n derived from reported group counts 52 + 50 = 102"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "in 9 (17.3 %) in the PUFA group ( P < 0.05)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "In the interventional group PUFA were given at a dosage of 100 mg fish oil/kg body weight/day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "a prospective randomized study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Perioperative intravenous infusion of PUFA reduces the incidence of AF after CABG",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, conclusion"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "PUFA were given intravenously to prevent variation in bioavailability.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Unclear",
+          "q13": "Yes"
+        },
+        "score_percent": 46.2,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "19629889|Omega-3 fatty acids|Atrial fibrillation",
+      "pmid": "19629889",
+      "pmcid": "",
+      "published_date": "2009-08-01",
+      "title": "Beneficial effects of intravenously administered N-3 fatty acids for the prevention of atrial fibrillation after coronary artery bypass surgery: a prospective randomized study.",
+      "authors": [
+        "Heidt MC",
+        "Vician M",
+        "Stracke SK",
+        "Stadlbauer T",
+        "Grebe MT",
+        "Boening A",
+        "Vogt PR",
+        "Erdogan A"
+      ],
+      "journal": "The Thoracic and cardiovascular surgeon",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized trial of n-3 polyunsaturated fatty acid infusion reporting incidence of new postoperative atrial fibrillation compared with control infusion.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.05,
+        "ci_confidence_level": null,
+        "total_n": 102,
+        "cases": 24,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients undergoing coronary artery bypass grafting",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "52 patients were randomized to the interventional group, 50 served as controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, methods; total_n derived from reported group counts 52 + 50 = 102"
+          },
+          "cases": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, results"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "in 9 (17.3 %) in the PUFA group ( P < 0.05)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "In the control group free fatty acids (100 mg soya oil/kg body weight/day) were infused via perfusion pump",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, methods"
+          },
+          "design": {
+            "excerpt": "a prospective randomized study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "Perioperative intravenous infusion of PUFA reduces the incidence of AF after CABG",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, conclusion"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "PUFA were given intravenously to prevent variation in bioavailability.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19629889/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Unclear",
+          "q13": "Yes"
+        },
+        "score_percent": 46.2,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "19630705|Alcohol|Myocardial infarction",
+      "pmid": "19630705",
+      "pmcid": "",
+      "published_date": "2008-01-01",
+      "title": "Alterations in homocysteine metabolism among alcohol dependent patients--clinical, pathobiochemical and genetic aspects.",
+      "authors": [
+        "Lutz UC"
+      ],
+      "journal": "Current drug abuse reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19630705/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of homocysteine metabolism in alcohol dependence without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19630705|Folic acid|Myocardial infarction",
+      "pmid": "19630705",
+      "pmcid": "",
+      "published_date": "2008-01-01",
+      "title": "Alterations in homocysteine metabolism among alcohol dependent patients--clinical, pathobiochemical and genetic aspects.",
+      "authors": [
+        "Lutz UC"
+      ],
+      "journal": "Current drug abuse reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19630705/",
+      "exposure": "Folic acid",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review discussing possible homocysteine-lowering vitamin supplementation, with no original study data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19630705|Vitamin B6|Myocardial infarction",
+      "pmid": "19630705",
+      "pmcid": "",
+      "published_date": "2008-01-01",
+      "title": "Alterations in homocysteine metabolism among alcohol dependent patients--clinical, pathobiochemical and genetic aspects.",
+      "authors": [
+        "Lutz UC"
+      ],
+      "journal": "Current drug abuse reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19630705/",
+      "exposure": "Vitamin B6",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative literature review; no original human analysis of vitamin B6 and myocardial infarction incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "19630774|Protease|Myocardial infarction",
+      "pmid": "19630774",
+      "pmcid": "",
+      "published_date": "2009-07-01",
+      "title": "Factor XI deficiency in animal models.",
+      "authors": [
+        "Renné T",
+        "Oschatz C",
+        "Seifert S",
+        "Müller F",
+        "Antovic J",
+        "Karlman M",
+        "Benz PM"
+      ],
+      "journal": "Journal of thrombosis and haemostasis : JTH",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/19630774/",
+      "exposure": "Protease",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Review of factor XI deficiency in animal models, without original human data on myocardial infarction incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

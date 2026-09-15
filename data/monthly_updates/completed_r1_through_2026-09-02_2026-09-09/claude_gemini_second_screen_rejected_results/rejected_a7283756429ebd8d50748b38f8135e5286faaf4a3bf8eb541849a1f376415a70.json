@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T08:54:29.623826-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "29945915|Linoleic acid|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29945915|Linoleic acid|Stroke",
+  "results": [
+    {
+      "context_id": "29945915|Linoleic acid|Stroke",
+      "pmid": "29945915",
+      "pmcid": "PMC6064919",
+      "published_date": "2018-06-26",
+      "title": "Linoleic Acid in Adipose Tissue and Development of Ischemic Stroke: A Danish Case-Cohort Study.",
+      "authors": [
+        "Venø SK",
+        "Bork CS",
+        "Jakobsen MU",
+        "Lundbye-Christensen S",
+        "Bach FW",
+        "Overvad K",
+        "Schmidt EB"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+      "exposure": "Linoleic acid",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Danish case-cohort study reporting incident ischemic stroke rates by adipose tissue linoleic acid content, with an endpoint-specific hazard ratio for total ischemic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.78,
+        "effect_type": "HR",
+        "ci_lower": 0.65,
+        "ci_upper": 0.93,
+        "p_value": 0.006549530656016852,
+        "ci_confidence_level": 95,
+        "total_n": 4958,
+        "cases": 1755,
+        "comparison_type": "Higher versus lower",
+        "design": "case-cohort",
+        "timing": "13.5 years of follow-up",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Participants aged 50 to 65 years at enrollment in the Diet, Cancer and Health cohort",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "During 13.5 years of follow-up, 1879 ischemic stroke cases were identified, for which 1755 adipose biopsies were available, while adipose biopsies were available for 3203 participants in the subcohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Results; total_n derived from reported group counts 1755 + 3203 = 4958"
+          },
+          "cases": {
+            "excerpt": "During 13.5 years of follow-up, 1879 ischemic stroke cases were identified, for which 1755 adipose biopsies were available, while adipose biopsies were available for 3203 participants in the subcohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "When comparing the highest and the lowest quartiles of adipose tissue content of linoleic acid there was a negative association with the rate of total ischemic stroke (hazard ratio, 0.78; 95% confidence interval, 0.65-0.93) and large artery atherosclerosis (hazard ratio, 0.61; 95% confidence interval, 0.43-0.88), while there was an indication of a negative association with small-vessel occlusion (hazard ratio, 0.87; 95% confidence interval, 0.69-1.11).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "When comparing the highest and the lowest quartiles of adipose tissue content of linoleic acid there was a negative association with the rate of total ischemic stroke (hazard ratio, 0.78; 95% confidence interval, 0.65-0.93) and large artery atherosclerosis (hazard ratio, 0.61; 95% confidence interval, 0.43-0.88), while there was an indication of a negative association with small-vessel occlusion (hazard ratio, 0.87; 95% confidence interval, 0.69-1.11).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "When comparing the highest and the lowest quartiles of adipose tissue content of linoleic acid",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "Linoleic Acid in Adipose Tissue and Development of Ischemic Stroke: A Danish Case-Cohort Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "During 13.5 years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "The Danish cohort study Diet, Cancer and Health",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Cases and a randomly drawn subcohort of 3500 patients had their fatty acid composition in adipose tissue determined by gas chromatography",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29945915/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.09138234837046785,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

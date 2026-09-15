@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T11:44:29.969978-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "27552476|Olive|Stroke",
+    "27552579|Dietary protein intake|Stroke",
+    "27553578|Vitamin D|Cardiovascular disease",
+    "27555638|Alcohol|Coronary heart disease",
+    "27556176|Vitamin D|Atrial fibrillation",
+    "27557656|Dairy|Cardiovascular disease",
+    "27557656|Dairy|Coronary heart disease",
+    "27557656|Dairy|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 27557656|Dairy|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "27552476|Olive|Stroke",
+      "pmid": "27552476",
+      "pmcid": "PMC5902736",
+      "published_date": "2016-11-01",
+      "title": "Mediterranean diet and life expectancy; beyond olive oil, fruits, and vegetables.",
+      "authors": [
+        "Martinez-Gonzalez MA",
+        "Martin-Calvo N"
+      ],
+      "journal": "Current opinion in clinical nutrition and metabolic care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27552476/",
+      "exposure": "Olive",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of Mediterranean diet evidence rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "27552579|Dietary protein intake|Stroke",
+      "pmid": "27552579",
+      "pmcid": "",
+      "published_date": "2016-11-15",
+      "title": "Association between dietary protein intake and risk of stroke: A meta-analysis of prospective studies.",
+      "authors": [
+        "Zhang XW",
+        "Yang Z",
+        "Li M",
+        "Li K",
+        "Deng YQ",
+        "Tang ZY"
+      ],
+      "journal": "International journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27552579/",
+      "exposure": "Dietary protein intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a meta-analysis of prospective studies.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "27553578|Vitamin D|Cardiovascular disease",
+      "pmid": "27553578",
+      "pmcid": "",
+      "published_date": "2016",
+      "title": "Vitamin D and cardiovascular disease in patients with systemic lupus erythematosus.",
+      "authors": [
+        "García-Carrasco M",
+        "Romero-Galvez JL"
+      ],
+      "journal": "Reumatologia clinica",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27553578/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The supplied record presents a general review topic without original incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "27555638|Alcohol|Coronary heart disease",
+      "pmid": "27555638",
+      "pmcid": "",
+      "published_date": "2016-10-01",
+      "title": "Late-life increases in alcohol consumption among postmenopausal women appear associated with greater breast cancer risk and less coronary heart disease risk.",
+      "authors": [
+        "Stockwell TR",
+        "Chikritzhs TN"
+      ],
+      "journal": "Evidence-based medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27555638/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The title reports an original association between changing alcohol consumption and coronary heart disease risk in postmenopausal women.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper",
+        "total_n"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": null,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": null,
+        "timing": "late life",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "postmenopausal women",
+        "gender": "female",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": null,
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Late-life increases in alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27555638/",
+            "location": "title"
+          },
+          "design": null,
+          "timing": {
+            "excerpt": "Late-life increases in alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27555638/",
+            "location": "title"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "among postmenopausal women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27555638/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "alcohol consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27555638/",
+            "location": "title"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Unclear",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 0.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "27556176|Vitamin D|Atrial fibrillation",
+      "pmid": "27556176",
+      "pmcid": "PMC6490727",
+      "published_date": "2016-09-01",
+      "title": "Meta-analysis of Vitamin D Deficiency and Risk of Atrial Fibrillation.",
+      "authors": [
+        "Zhang Z",
+        "Yang Y",
+        "Ng CY",
+        "Wang D",
+        "Wang J",
+        "Li G",
+        "Liu T"
+      ],
+      "journal": "Clinical cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27556176/",
+      "exposure": "Vitamin D",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a meta-analysis rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "27557656|Dairy|Cardiovascular disease",
+      "pmid": "27557656",
+      "pmcid": "PMC5081717",
+      "published_date": "2016-11-01",
+      "title": "Dairy fat and risk of cardiovascular disease in 3 cohorts of US adults.",
+      "authors": [
+        "Chen M",
+        "Li Y",
+        "Sun Q",
+        "Pan A",
+        "Manson JE",
+        "Rexrode KM",
+        "Willett WC",
+        "Rimm EB",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Three prospective US cohorts report dairy-fat intake and incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.02,
+        "effect_type": "RR",
+        "ci_lower": 0.98,
+        "ci_upper": 1.05,
+        "p_value": 0.05,
+        "ci_confidence_level": 95,
+        "total_n": 222234,
+        "cases": 14815,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "1980-2012 across three cohorts",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "US adults",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We followed 43,652 men in the Health Professionals Follow-Up Study (1986-2010), 87,907 women in the Nurses' Health Study (1980-2012), and 90,675 women in the Nurses' Health Study II (1991-2011).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods; total_n derived from reported group counts 43652 + 87907 + 90675 = 222234"
+          },
+          "cases": {
+            "excerpt": "During 5,158,337 person-years of follow-up, we documented 14,815 incident CVD cases including 8974 coronary heart disease cases (nonfatal myocardial infarction or fatal coronary disease) and 5841 stroke cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "In multivariate analyses, compared with an equivalent amount of energy from carbohydrates (excluding fruit and vegetables), dairy fat intake was not significantly related to risk of total CVD (for a 5% increase in energy from dairy fat, the RR was 1.02; 95% CI: 0.98, 1.05), coronary heart disease (RR: 1.03; 95% CI: 0.98, 1.09), or stroke (RR: 0.99; 95% CI: 0.93, 1.05) (P > 0.05 for all).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In multivariate analyses, compared with an equivalent amount of energy from carbohydrates (excluding fruit and vegetables), dairy fat intake was not significantly related to risk of total CVD (for a 5% increase in energy from dairy fat, the RR was 1.02; 95% CI: 0.98, 1.05), coronary heart disease (RR: 1.03; 95% CI: 0.98, 1.09), or stroke (RR: 0.99; 95% CI: 0.93, 1.05) (P > 0.05 for all).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P > 0.05 for all",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "compared with an equivalent amount of energy from carbohydrates (excluding fruit and vegetables)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Few prospective studies have examined dairy fat in relation to cardiovascular disease (CVD).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in US adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "43,652 men in the Health Professionals Follow-Up Study (1986-2010), 87,907 women in the Nurses' Health Study (1980-2012), and 90,675 women in the Nurses' Health Study II (1991-2011)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dairy fat and other fat intakes were assessed every 4 y with the use of validated food-frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": ">0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "27557656|Dairy|Coronary heart disease",
+      "pmid": "27557656",
+      "pmcid": "PMC5081717",
+      "published_date": "2016-11-01",
+      "title": "Dairy fat and risk of cardiovascular disease in 3 cohorts of US adults.",
+      "authors": [
+        "Chen M",
+        "Li Y",
+        "Sun Q",
+        "Pan A",
+        "Manson JE",
+        "Rexrode KM",
+        "Willett WC",
+        "Rimm EB",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+      "exposure": "Dairy",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Three prospective US cohorts report dairy-fat intake and incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.03,
+        "effect_type": "RR",
+        "ci_lower": 0.98,
+        "ci_upper": 1.09,
+        "p_value": 0.05,
+        "ci_confidence_level": 95,
+        "total_n": 222234,
+        "cases": 8974,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "1980-2012 across three cohorts",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "US adults",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We followed 43,652 men in the Health Professionals Follow-Up Study (1986-2010), 87,907 women in the Nurses' Health Study (1980-2012), and 90,675 women in the Nurses' Health Study II (1991-2011).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods; total_n derived from reported group counts 43652 + 87907 + 90675 = 222234"
+          },
+          "cases": {
+            "excerpt": "During 5,158,337 person-years of follow-up, we documented 14,815 incident CVD cases including 8974 coronary heart disease cases (nonfatal myocardial infarction or fatal coronary disease) and 5841 stroke cases.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "In multivariate analyses, compared with an equivalent amount of energy from carbohydrates (excluding fruit and vegetables), dairy fat intake was not significantly related to risk of total CVD (for a 5% increase in energy from dairy fat, the RR was 1.02; 95% CI: 0.98, 1.05), coronary heart disease (RR: 1.03; 95% CI: 0.98, 1.09), or stroke (RR: 0.99; 95% CI: 0.93, 1.05) (P > 0.05 for all).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In multivariate analyses, compared with an equivalent amount of energy from carbohydrates (excluding fruit and vegetables), dairy fat intake was not significantly related to risk of total CVD (for a 5% increase in energy from dairy fat, the RR was 1.02; 95% CI: 0.98, 1.05), coronary heart disease (RR: 1.03; 95% CI: 0.98, 1.09), or stroke (RR: 0.99; 95% CI: 0.93, 1.05) (P > 0.05 for all).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P > 0.05 for all",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "compared with an equivalent amount of energy from carbohydrates (excluding fruit and vegetables)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Few prospective studies have examined dairy fat in relation to cardiovascular disease (CVD).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, background"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "in US adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, objective"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "43,652 men in the Health Professionals Follow-Up Study (1986-2010), 87,907 women in the Nurses' Health Study (1980-2012), and 90,675 women in the Nurses' Health Study II (1991-2011)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dairy fat and other fat intakes were assessed every 4 y with the use of validated food-frequency questionnaires.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": ">0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "27557656|Dairy|Myocardial infarction",
+      "pmid": "27557656",
+      "pmcid": "PMC5081717",
+      "published_date": "2016-11-01",
+      "title": "Dairy fat and risk of cardiovascular disease in 3 cohorts of US adults.",
+      "authors": [
+        "Chen M",
+        "Li Y",
+        "Sun Q",
+        "Pan A",
+        "Manson JE",
+        "Rexrode KM",
+        "Willett WC",
+        "Rimm EB",
+        "Hu FB"
+      ],
+      "journal": "The American journal of clinical nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/27557656/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Myocardial infarction is included within a coronary heart disease composite without a separate incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

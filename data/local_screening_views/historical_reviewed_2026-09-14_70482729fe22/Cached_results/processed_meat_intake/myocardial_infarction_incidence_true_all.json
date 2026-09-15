@@ -1,0 +1,667 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.38,
+    "ci_low": 1.11,
+    "ci_upp": 1.72,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Statistically significant (increased risk/odds)",
+    "i2": 57.43,
+    "tau2": 0.01,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.15,
+    "baseline_risk_percent": 15.0,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an overall effect size of 1.38 (95% CI: 1.11–1.72), suggesting that processed meat intake is associated with a higher risk of myocardial infarction. However, this association should be interpreted with caution, as there was substantial between-study heterogeneity (I² = 57.43%), reflecting considerable variability across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Wang D et al. (2017) [PMID: 28875869]</th>\n      <td>0.2121</td>\n      <td>0.1019</td>\n      <td>0.0124</td>\n      <td>0.4117</td>\n      <td>2131.0</td>\n      <td>4262.0</td>\n    </tr>\n    <tr>\n      <th>Poursafar Z et al. (2019) [PMID: 31089469]</th>\n      <td>0.4353</td>\n      <td>0.1041</td>\n      <td>0.2312</td>\n      <td>0.6393</td>\n      <td>200.0</td>\n      <td>400.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/processed_meat_intake/forest_myocardial_infarction_incidence_primary.png?t=8109",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/processed_meat_intake/funnel_myocardial_infarction_incidence_primary.png?t=465",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Processed meat intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:5b58f7c3316293d9670f62c6",
+      "Direct Exposure": "Processed meat intake",
+      "Displayed Exposure": "Processed meat intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Myocardial infarction",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.15,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Wang D et al. (2017) [PMID: 28875869]",
+      "PMID": "28875869",
+      "PMCID": "",
+      "Effect Size": 1.29,
+      "Lower CI": 1.01,
+      "Upper CI": 1.65,
+      "P Value": 0.04198422858311759,
+      "Population": "middle-income Hispanic/Latino population in Costa Rica",
+      "Location": "Costa Rica",
+      "Gender": "NA",
+      "Ethnicity": "Hispanic/Latino",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Red meat intake is positively associated with non-fatal acute myocardial infarction in the Costa Rica Heart Study.",
+      "Authors": "Wang D, Campos H, Baylin A",
+      "Journal": "The British journal of nutrition",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28875869/",
+      "Effect Type": "OR",
+      "SE": 0.1252127490430656,
+      "Sample Size": 4262,
+      "Cases": 2131,
+      "Estimated Cases": null,
+      "Design": "population-based case-control study",
+      "Timing": "first non-fatal acute myocardial infarction",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 60.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary intake was assessed with a FFQ.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica. The study included 2131 survivors of a first non-fatal acute MI and 2131 controls individually matched by age, sex and area of residence.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "comparison": null,
+        "confidence_interval": {
+          "excerpt": "The OR were 1·31 (95 % CI 1·04, 1·65) and 1·29 (95 % CI 1·01, 1·65) for the highest quintiles of total red meat (median: 110·8 g or 1 serving/d) and processed red meat intake (median: 36·1 g or 5 servings/week), respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "effect_size": {
+          "excerpt": "The OR were 1·31 (95 % CI 1·04, 1·65) and 1·29 (95 % CI 1·01, 1·65) for the highest quintiles of total red meat (median: 110·8 g or 1 serving/d) and processed red meat intake (median: 36·1 g or 5 servings/week), respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "ethnicity": {
+          "excerpt": "The positive association between red meat intake and acute MI in Costa Rica highlights the importance of reducing red meat consumption in middle-income Hispanic/Latino populations.",
+          "location": "Abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "exposure_measurement": {
+          "excerpt": "Dietary intake was assessed with a FFQ.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica. The study included 2131 survivors of a first non-fatal acute MI and 2131 controls individually matched by age, sex and area of residence.",
+          "location": "Abstract, methods; total_n derived from reported group counts 2131 + 2131 = 4262",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        },
+        "timing": {
+          "excerpt": "The study included 2131 survivors of a first non-fatal acute MI",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28875869/",
+      "extraction_supporting_text": {
+        "sample_size": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica. The study included 2131 survivors of a first non-fatal acute MI and 2131 controls individually matched by age, sex and area of residence.",
+        "cases": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica. The study included 2131 survivors of a first non-fatal acute MI and 2131 controls individually matched by age, sex and area of residence.",
+        "effect_size": "The OR were 1·31 (95 % CI 1·04, 1·65) and 1·29 (95 % CI 1·01, 1·65) for the highest quintiles of total red meat (median: 110·8 g or 1 serving/d) and processed red meat intake (median: 36·1 g or 5 servings/week), respectively.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The OR were 1·31 (95 % CI 1·04, 1·65) and 1·29 (95 % CI 1·01, 1·65) for the highest quintiles of total red meat (median: 110·8 g or 1 serving/d) and processed red meat intake (median: 36·1 g or 5 servings/week), respectively.",
+        "outcome_definition": "Incident Myocardial infarction",
+        "exposure_definition": "Higher versus lower",
+        "design": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica.",
+        "timing": "The study included 2131 survivors of a first non-fatal acute MI",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "The positive association between red meat intake and acute MI in Costa Rica highlights the importance of reducing red meat consumption in middle-income Hispanic/Latino populations.",
+        "location": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica."
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28875869|Processed meat intake|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2131,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.01,
+        "ci_scale": "ratio",
+        "ci_upper": 1.65,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Costa Rica",
+        "design": "population-based case-control study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.29,
+        "effect_type": "OR",
+        "ethnicity": "Hispanic/Latino",
+        "evidence": {
+          "cases": {
+            "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica. The study included 2131 survivors of a first non-fatal acute MI and 2131 controls individually matched by age, sex and area of residence.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "comparison": null,
+          "confidence_interval": {
+            "excerpt": "The OR were 1·31 (95 % CI 1·04, 1·65) and 1·29 (95 % CI 1·01, 1·65) for the highest quintiles of total red meat (median: 110·8 g or 1 serving/d) and processed red meat intake (median: 36·1 g or 5 servings/week), respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "effect_size": {
+            "excerpt": "The OR were 1·31 (95 % CI 1·04, 1·65) and 1·29 (95 % CI 1·01, 1·65) for the highest quintiles of total red meat (median: 110·8 g or 1 serving/d) and processed red meat intake (median: 36·1 g or 5 servings/week), respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "ethnicity": {
+            "excerpt": "The positive association between red meat intake and acute MI in Costa Rica highlights the importance of reducing red meat consumption in middle-income Hispanic/Latino populations.",
+            "location": "Abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "exposure_measurement": {
+            "excerpt": "Dietary intake was assessed with a FFQ.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "This population-based case-control study examined the associations between total, processed and unprocessed red meat intakes and non-fatal acute myocardial infarction (MI) in Costa Rica. The study included 2131 survivors of a first non-fatal acute MI and 2131 controls individually matched by age, sex and area of residence.",
+            "location": "Abstract, methods; total_n derived from reported group counts 2131 + 2131 = 4262",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          },
+          "timing": {
+            "excerpt": "The study included 2131 survivors of a first non-fatal acute MI",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28875869/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "Costa Rica",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.04198422858311759,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "middle-income Hispanic/Latino population in Costa Rica",
+        "reported_effect_type": "OR",
+        "standard_error": 0.12521274904306556,
+        "timing": "first non-fatal acute myocardial infarction",
+        "total_n": 4262,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "d107cc30ea49686ca91fd8a34de5d043a21bdbde7d77f9a03f96e81f4599a25c",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "ca5c648ef92d2f086d7a1c271f4828418dd826fc2f786118b6f31f305726ff8c"
+      },
+      "Screening Record ID": "28875869|Processed meat intake|Myocardial infarction#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Processed meat intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "716365b6f359acc531555ac81e141182ecd8415c175fa82bc74c14368f256e8b",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Processed meat intake",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:71e4e02c01353ba3fd02e42d",
+      "Direct Exposure": "Processed meat intake",
+      "Displayed Exposure": "Processed meat intake",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Myocardial infarction",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.15,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Poursafar Z et al. (2019) [PMID: 31089469]",
+      "PMID": "31089469",
+      "PMCID": "PMC6494747",
+      "Effect Size": 1.71,
+      "Lower CI": 1.31,
+      "Upper CI": 2.23,
+      "P Value": 7.71044576201604e-05,
+      "Population": "Adult Iranian population",
+      "Location": "Iran",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "The Associations between Meat Group Consumption and Acute Myocardial Infarction Risks in an Iranian Population: a Case-Control Study.",
+      "Authors": "Poursafar Z, Joukar F, Hasavari F, Atrkar Roushan Z",
+      "Journal": "Clinical nutrition research",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "Effect Type": "OR",
+      "SE": 0.1357102611208966,
+      "Sample Size": 400,
+      "Cases": 200,
+      "Estimated Cases": null,
+      "Design": "case-control study",
+      "Timing": "Usual dietary intake over the previous year",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 80.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year. Data was extracted regarding the meat group-including meat (red and processed), fish, poultry, eggs, nuts, and legumes.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "comparison": {
+          "excerpt": "a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "confidence_interval": {
+          "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "effect_size": {
+          "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year. Data was extracted regarding the meat group-including meat (red and processed), fish, poultry, eggs, nuts, and legumes.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "The aim of the present study was to evaluate the associations between meat group intake levels and AMI risks in an adult Iranian population.",
+          "location": "Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+          "location": "Methods; total_n derived from reported group counts 200 + 200 = 400",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        },
+        "timing": {
+          "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/31089469/",
+      "extraction_supporting_text": {
+        "sample_size": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+        "cases": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+        "effect_size": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+        "effect_direction": "a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+        "outcome_definition": "Incident Myocardial infarction",
+        "exposure_definition": "a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI",
+        "design": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+        "timing": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "The aim of the present study was to evaluate the associations between meat group intake levels and AMI risks in an adult Iranian population."
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "31089469|Processed meat intake|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 200,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.31,
+        "ci_scale": "ratio",
+        "ci_upper": 2.23,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Iran",
+        "design": "case-control study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.71,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "comparison": {
+            "excerpt": "a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for potential confounders, a positive association was found between higher frequency of processed and red meat intake, and increased risk of AMI (processed meat consumption: odds ratio [OR], 1.71; 95% confidence interval [CI], 1.31-2.23 and red meat consumption: OR, 2.51; 95% CI, 1.84-5.11).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year. Data was extracted regarding the meat group-including meat (red and processed), fish, poultry, eggs, nuts, and legumes.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "The aim of the present study was to evaluate the associations between meat group intake levels and AMI risks in an adult Iranian population.",
+            "location": "Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "This case-control study was conducted on 200 first AMI cases and 200 healthy individuals matched by age, sex, and body mass index.",
+            "location": "Methods; total_n derived from reported group counts 200 + 200 = 400",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          },
+          "timing": {
+            "excerpt": "A Food Frequency Questionnaire validated for Iranian populations was used to assess usual dietary intake levels over the previous year.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31089469/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "Iran",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 7.71044576201604e-05,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adult Iranian population",
+        "reported_effect_type": "OR",
+        "standard_error": 0.1357102611208966,
+        "timing": "Usual dietary intake over the previous year",
+        "total_n": 400,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "43dbaa468a54d5ac991c276c73e092b05a98b6a3481ce8289a3e47a7c8c3a548",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "5fceea275f1bfcc88ac0b0dd98b28e8a7658abc351626fca386de761eac227ca"
+      },
+      "Screening Record ID": "31089469|Processed meat intake|Myocardial infarction#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Processed meat intake",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "3cdbecc4407893442878335bc3ecda3cb4f904a7573ef8867116e9b7480f6a8f",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Processed meat intake",
+  "cancer": "Myocardial infarction",
+  "disease": "Myocardial infarction",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 2,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "aee86720c2e1416a5ef7b7138ba0beb56ab515beb0ed05dd10e6cff2f082581f",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

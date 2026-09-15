@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:32:48.825113-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "1342278|Alcohol|Coronary heart disease",
+    "1342289|Polyunsaturated fat (PUFA)|Coronary heart disease",
+    "1342303|Fish oil|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 1342278|Alcohol|Coronary heart disease",
+  "results": [
+    {
+      "context_id": "1342278|Alcohol|Coronary heart disease",
+      "pmid": "1342278",
+      "pmcid": "",
+      "published_date": "1992-05-01",
+      "title": "Do coronary heart disease risk factors measured in the elderly have the same predictive roles as in the middle aged. Comparisons of relative and attributable risks.",
+      "authors": [
+        "Benfante R",
+        "Reed D",
+        "Frank J"
+      ],
+      "journal": "Annals of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort assessed alcohol consumption before 12-year incident coronary heart disease in men.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 4859,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "12 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Men aged 51 to 59 years or 65 to 74 years at baseline",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Risk factors for the 12-year incidence of definite coronary heart disease (CHD) among 3440 men who were middle-aged (51 to 59 years old) and 1419 men who were elderly (65 to 74 years old) at baseline examination were examined for differences in predictive values in terms of both relative risk and attributable (excess) risk of the highest versus the lowest quartile or appropriate categories.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+            "location": "Abstract, sentence 1; total_n derived from reported group counts 3440 + 1419 = 4859"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Alcohol consumption when modeled as drinker versus nondrinker showed a protective effect in both younger and older men.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+            "location": "Abstract, sentence 3"
+          },
+          "design": {
+            "excerpt": "Risk factors for the 12-year incidence of definite coronary heart disease (CHD) among 3440 men who were middle-aged (51 to 59 years old) and 1419 men who were elderly (65 to 74 years old) at baseline examination were examined",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+            "location": "Abstract, sentence 1"
+          },
+          "timing": {
+            "excerpt": "12-year incidence of definite coronary heart disease (CHD)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+            "location": "Abstract, sentence 1"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "3440 men who were middle-aged (51 to 59 years old) and 1419 men who were elderly (65 to 74 years old)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+            "location": "Abstract, sentence 1"
+          },
+          "exposure_measurement": {
+            "excerpt": "Alcohol consumption when modeled as drinker versus nondrinker",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1342278/",
+            "location": "Abstract, sentence 3"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "1342289|Polyunsaturated fat (PUFA)|Coronary heart disease",
+      "pmid": "1342289",
+      "pmcid": "",
+      "published_date": "1992-07-01",
+      "title": "Environmental influences on hemostasis and thrombosis. Diet and smoking.",
+      "authors": [
+        "Miller GJ"
+      ],
+      "journal": "Annals of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1342289/",
+      "exposure": "Polyunsaturated fat (PUFA)",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review discusses hemostatic responses to diet and smoking without original coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "1342303|Fish oil|Coronary heart disease",
+      "pmid": "1342303",
+      "pmcid": "",
+      "published_date": "1992-07-01",
+      "title": "The influence of dietary change on hemostatic risk variables.",
+      "authors": [
+        "Hjermann I"
+      ],
+      "journal": "Annals of epidemiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/1342303/",
+      "exposure": "Fish oil",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review discusses dietary effects on hemostatic variables without original coronary heart disease incidence results for fish oil.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

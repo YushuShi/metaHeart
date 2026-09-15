@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:17:47.541832-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "11479940|Calcium|Coronary heart disease",
+    "11480094|Alcohol|Stroke",
+    "11480965|Alcohol|Stroke",
+    "11481907|Folic acid|Cardiovascular disease",
+    "11481907|Folic acid|Venous thromboembolism",
+    "11502962|Protease|Coronary heart disease",
+    "11503280|Alcohol|Coronary heart disease",
+    "11503280|Alcohol|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 11480094|Alcohol|Stroke",
+  "results": [
+    {
+      "context_id": "11479940|Calcium|Coronary heart disease",
+      "pmid": "11479940",
+      "pmcid": "",
+      "published_date": "2001-06-01",
+      "title": "[Progression of coronary calcium].",
+      "authors": [
+        "Schmermund A"
+      ],
+      "journal": "Herz",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11479940/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Calcium refers to coronary calcification rather than calcium intake, supplementation, or a human calcium biomarker.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11480094|Alcohol|Stroke",
+      "pmid": "11480094",
+      "pmcid": "",
+      "published_date": "2001",
+      "title": "Stroke risk in older men and women: aspirin, estrogen, exercise, vitamins, and other factors.",
+      "authors": [
+        "Paganini-Hill A",
+        "Perez Barreto M"
+      ],
+      "journal": "The journal of gender-specific medicine : JGSM : the official journal of the Partnership for Women's Health at Columbia",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective human cohort measured alcohol intake before follow-up and assessed incident stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 13254,
+        "cases": 1984,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort study",
+        "timing": "Enrollment in 1981, 1983, or 1985 with follow-up through 1998",
+        "continent": null,
+        "country": null,
+        "location": "retirement community in southern California",
+        "ethnicity": "NA",
+        "population": "Adults aged 44 to 101 with no previous history of stroke",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Observational prospective cohort study. Women (N = 8532) and men (N = 4722) between the ages of 44 and 101 (median age, 74) residing in a retirement community in southern California who had no previous history of stroke.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Methods; total_n derived from reported group counts 8532 + 4722 = 13254"
+          },
+          "cases": {
+            "excerpt": "Age-adjusted stroke incidence rates, relative risks, and 2-sided P values were calculated. Between 1981 and 1998, 1211 women and 773 men were hospitalized for cerebrovascular disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Results; cases derived from reported group counts 1211 + 773 = 1984"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Observational prospective cohort study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "Upon entering the study in 1981, 1983, or 1985",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "residing in a retirement community in southern California",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Methods"
+          },
+          "gender": {
+            "excerpt": "Women (N = 8532) and men (N = 4722)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "study participants filled out a detailed health survey questionnaire about their medical history, exercise habits, intake of caffeinated beverages, alcohol, vitamins, and foods containing vitamins A or C",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11480094/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 54.5,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "11480965|Alcohol|Stroke",
+      "pmid": "11480965",
+      "pmcid": "",
+      "published_date": "2001-05-01",
+      "title": "Ethnic differences in behavioural risk factors for stroke: implications for health promotion.",
+      "authors": [
+        "Dundas R",
+        "Morgan M",
+        "Redfern J",
+        "Lemic-Stojcevic N",
+        "Wolfe C"
+      ],
+      "journal": "Ethnicity & health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11480965/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports alcohol-use prevalence and willingness to change behavior rather than incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11481907|Folic acid|Cardiovascular disease",
+      "pmid": "11481907",
+      "pmcid": "",
+      "published_date": "2001-07-08",
+      "title": "[Vascular diseases, spina bifida and schizophrenia in a single family associated with the heterozygote mutation of the heat-sensitive variant of methylenetetrahydrofolate reductase].",
+      "authors": [
+        "Horváth A",
+        "Morava E",
+        "Tóth G",
+        "Czakó M",
+        "Melegh B",
+        "Kosztolányi G"
+      ],
+      "journal": "Orvosi hetilap",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11481907/",
+      "exposure": "Folic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative family case report without an original population-wide folic acid incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11481907|Folic acid|Venous thromboembolism",
+      "pmid": "11481907",
+      "pmcid": "",
+      "published_date": "2001-07-08",
+      "title": "[Vascular diseases, spina bifida and schizophrenia in a single family associated with the heterozygote mutation of the heat-sensitive variant of methylenetetrahydrofolate reductase].",
+      "authors": [
+        "Horváth A",
+        "Morava E",
+        "Tóth G",
+        "Czakó M",
+        "Melegh B",
+        "Kosztolányi G"
+      ],
+      "journal": "Orvosi hetilap",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11481907/",
+      "exposure": "Folic acid",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a non-comparative family case report without an original population-wide folic acid incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11502962|Protease|Coronary heart disease",
+      "pmid": "11502962",
+      "pmcid": "",
+      "published_date": "2001-08-15",
+      "title": "Viral serine proteinase inhibitor (SERP-1) effectively decreases the incidence of graft vasculopathy in heterotopic heart allografts.",
+      "authors": [
+        "Hausen B",
+        "Boeke K",
+        "Berry GJ",
+        "Morris RE"
+      ],
+      "journal": "Transplantation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11502962/",
+      "exposure": "Protease",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "The experiment was conducted exclusively in rat heart-allograft recipients.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "11503280|Alcohol|Coronary heart disease",
+      "pmid": "11503280",
+      "pmcid": "",
+      "published_date": "2001-05-01",
+      "title": "Does alcohol protect against ischaemic heart disease in Bulgaria? A case-control study of non-fatal myocardial infarction in Sofia.",
+      "authors": [
+        "Genchev GD",
+        "Georgieva LM",
+        "Weijenberg MP",
+        "Powles JW"
+      ],
+      "journal": "Central European journal of public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study reports an alcohol-specific estimate for ischemic heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.36,
+        "effect_type": "OR",
+        "ci_lower": 0.18,
+        "ci_upper": 0.73,
+        "p_value": 0.0042311793668598245,
+        "ci_confidence_level": 95,
+        "total_n": 309,
+        "cases": 155,
+        "comparison_type": "18.01-36 g/day versus abstainers",
+        "design": "case-control study",
+        "timing": "Alcohol consumption was interviewed before hospital discharge",
+        "continent": null,
+        "country": "Bulgaria",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Hospital patients aged 45 to 69",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases (n = 155) were admissions to the cardiology unit, Central Clinical Hospital, Sofia, aged 45 to 69, with confirmed diagnoses of ischaemic heart disease. Controls (n = 154) were concurrent admissions for minor elective surgery.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods; total_n derived from reported group counts 155 + 154 = 309"
+          },
+          "cases": {
+            "excerpt": "Cases (n = 155) were admissions to the cardiology unit, Central Clinical Hospital, Sofia, aged 45 to 69, with confirmed diagnoses of ischaemic heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Reported alcohol intake demonstrated a J-shaped association with the risk of IHD. The odds ratio (adjusted only for age and sex) was 0.67 (95% CI 0.34-1.28) for patients reporting 0.01-18 g/d of alcohol consumption daily, and 0.36 (95% CI 0.18-0.73) for 18.01-36 g/d, compared to patients reporting to be abstainers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "The odds ratio (adjusted only for age and sex) was 0.67 (95% CI 0.34-1.28) for patients reporting 0.01-18 g/d of alcohol consumption daily, and 0.36 (95% CI 0.18-0.73) for 18.01-36 g/d, compared to patients reporting to be abstainers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for 18.01-36 g/d, compared to patients reporting to be abstainers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We investigated whether alcohol consumption also presents a U or J-shaped association with IHD risk in a case-control study in Bulgaria.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Background and objective"
+          },
+          "timing": {
+            "excerpt": "Subjects were interviewed before discharge and asked about the type and amount of alcohol they consumed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Subjects were interviewed before discharge and asked about the type and amount of alcohol they consumed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3571717884348743,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "11503280|Alcohol|Myocardial infarction",
+      "pmid": "11503280",
+      "pmcid": "",
+      "published_date": "2001-05-01",
+      "title": "Does alcohol protect against ischaemic heart disease in Bulgaria? A case-control study of non-fatal myocardial infarction in Sofia.",
+      "authors": [
+        "Genchev GD",
+        "Georgieva LM",
+        "Weijenberg MP",
+        "Powles JW"
+      ],
+      "journal": "Central European journal of public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The title identifies a case-control study of non-fatal myocardial infarction and the abstract reports an alcohol-specific estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.36,
+        "effect_type": "OR",
+        "ci_lower": 0.18,
+        "ci_upper": 0.73,
+        "p_value": 0.0042311793668598245,
+        "ci_confidence_level": 95,
+        "total_n": 309,
+        "cases": 155,
+        "comparison_type": "18.01-36 g/day versus abstainers",
+        "design": "case-control study",
+        "timing": "Alcohol consumption was interviewed before hospital discharge",
+        "continent": null,
+        "country": "Bulgaria",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Hospital patients aged 45 to 69",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Cases (n = 155) were admissions to the cardiology unit, Central Clinical Hospital, Sofia, aged 45 to 69, with confirmed diagnoses of ischaemic heart disease. Controls (n = 154) were concurrent admissions for minor elective surgery.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods; total_n derived from reported group counts 155 + 154 = 309"
+          },
+          "cases": {
+            "excerpt": "Cases (n = 155) were admissions to the cardiology unit, Central Clinical Hospital, Sofia, aged 45 to 69, with confirmed diagnoses of ischaemic heart disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods"
+          },
+          "effect_size": {
+            "excerpt": "Reported alcohol intake demonstrated a J-shaped association with the risk of IHD. The odds ratio (adjusted only for age and sex) was 0.67 (95% CI 0.34-1.28) for patients reporting 0.01-18 g/d of alcohol consumption daily, and 0.36 (95% CI 0.18-0.73) for 18.01-36 g/d, compared to patients reporting to be abstainers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "The odds ratio (adjusted only for age and sex) was 0.67 (95% CI 0.34-1.28) for patients reporting 0.01-18 g/d of alcohol consumption daily, and 0.36 (95% CI 0.18-0.73) for 18.01-36 g/d, compared to patients reporting to be abstainers.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "for 18.01-36 g/d, compared to patients reporting to be abstainers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "a case-control study of non-fatal myocardial infarction in Sofia",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Title"
+          },
+          "timing": {
+            "excerpt": "Subjects were interviewed before discharge and asked about the type and amount of alcohol they consumed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Subjects were interviewed before discharge and asked about the type and amount of alcohol they consumed.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11503280/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.3571717884348743,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "No",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 50.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

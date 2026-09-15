@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T18:20:05.585375-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "37658860|Plant-based diet|Cardiovascular disease",
+    "37660602|Olive oil intake|Cardiovascular disease",
+    "37660602|Olive|Cardiovascular disease",
+    "37660674|BCAAs|Coronary heart disease",
+    "37660674|L-valine|Coronary heart disease",
+    "37660951|Glutamine|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 37660951|Glutamine|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "37658860|Plant-based diet|Cardiovascular disease",
+      "pmid": "37658860",
+      "pmcid": "PMC10611858",
+      "published_date": "2023-12-01",
+      "title": "Plant-based dietary indices and biomarkers of chronic low-grade inflammation: a cross-sectional analysis of adults in Ireland.",
+      "authors": [
+        "Kharaty S",
+        "Harrington JM",
+        "Millar SR",
+        "Perry IJ",
+        "Phillips CM"
+      ],
+      "journal": "European journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37658860/",
+      "exposure": "Plant-based diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports inflammatory biomarkers rather than incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37660602|Olive oil intake|Cardiovascular disease",
+      "pmid": "37660602",
+      "pmcid": "",
+      "published_date": "2024-02-01",
+      "title": "Oleacein: A comprehensive review of its extraction, purification, absorption, metabolism, and health effects.",
+      "authors": [
+        "Huang Y",
+        "Guan Q",
+        "Zhang Z",
+        "Wang P",
+        "Li C"
+      ],
+      "journal": "Food chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37660602/",
+      "exposure": "Olive oil intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a comprehensive review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37660602|Olive|Cardiovascular disease",
+      "pmid": "37660602",
+      "pmcid": "",
+      "published_date": "2024-02-01",
+      "title": "Oleacein: A comprehensive review of its extraction, purification, absorption, metabolism, and health effects.",
+      "authors": [
+        "Huang Y",
+        "Guan Q",
+        "Zhang Z",
+        "Wang P",
+        "Li C"
+      ],
+      "journal": "Food chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37660602/",
+      "exposure": "Olive",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This publication is a comprehensive review rather than an original human study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37660674|BCAAs|Coronary heart disease",
+      "pmid": "37660674",
+      "pmcid": "PMC7615055",
+      "published_date": "2023-09-01",
+      "title": "Using genetics to examine the overall and sex-specific associations of branch-chain amino acids and the valine metabolite, 3-hydroxyisobutyrate, with ischemic heart disease and diabetes: A two-sample Mendelian randomization study.",
+      "authors": [
+        "Zhao JV",
+        "Fan B",
+        "Burgess S"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37660674/",
+      "exposure": "BCAAs",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37660674|L-valine|Coronary heart disease",
+      "pmid": "37660674",
+      "pmcid": "PMC7615055",
+      "published_date": "2023-09-01",
+      "title": "Using genetics to examine the overall and sex-specific associations of branch-chain amino acids and the valine metabolite, 3-hydroxyisobutyrate, with ischemic heart disease and diabetes: A two-sample Mendelian randomization study.",
+      "authors": [
+        "Zhao JV",
+        "Fan B",
+        "Burgess S"
+      ],
+      "journal": "Atherosclerosis",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37660674/",
+      "exposure": "L-valine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37660951|Glutamine|Cardiovascular disease",
+      "pmid": "37660951",
+      "pmcid": "PMC10687617",
+      "published_date": "2023-11-01",
+      "title": "Dietary Glutamine and Glutamate in Relation to Cardiovascular Disease Incidence and Mortality in the United States Men and Women with Diabetes Mellitus.",
+      "authors": [
+        "Chen Z",
+        "Hu Y",
+        "Hu FB",
+        "Manson JE",
+        "Rimm EB",
+        "Doria A",
+        "Sun Q"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+      "exposure": "Glutamine",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective cohort study reports dietary glutamine intake and incident cardiovascular disease in adults with type 2 diabetes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.88,
+        "effect_type": "HR",
+        "ci_lower": 0.77,
+        "ci_upper": 0.99,
+        "p_value": 0.05,
+        "ci_confidence_level": 95,
+        "total_n": 15040,
+        "cases": 2927,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "Nurses' Health Study: 1980-2014; Health Professionals Follow-Up Study: 1986-2018",
+        "continent": null,
+        "country": "United States",
+        "location": "United States",
+        "ethnicity": "NA",
+        "population": "Adults with type 2 diabetes",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively followed 15,040 men and women with T2D at baseline or diagnosed during follow-up (Nurses' Health Study: 1980-2014 and Health Professionals Follow-Up Study: 1986-2018).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During 196,955 and 225,371 person-years of follow-up in participants with T2D, there were 2927 incident CVD cases and 4898 deaths, respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Higher intake of glutamine was associated with lower risk of CVD incidence, CVD mortality, and total mortality: comparing extreme quintiles, the hazard ratios (HRs) (95% confidence intervals [CIs]) were 0.88 (0.77, 0.99), 0.78 (0.65, 0.92), and 0.84 (0.76, 0.92), respectively (all P-trend < 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Higher intake of glutamine was associated with lower risk of CVD incidence, CVD mortality, and total mortality: comparing extreme quintiles, the hazard ratios (HRs) (95% confidence intervals [CIs]) were 0.88 (0.77, 0.99), 0.78 (0.65, 0.92), and 0.84 (0.76, 0.92), respectively (all P-trend < 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "all P-trend < 0.05",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "comparing extreme quintiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We prospectively followed 15,040 men and women with T2D",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study: 1980-2014 and Health Professionals Follow-Up Study: 1986-2018",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "in the United States Men and Women with Diabetes Mellitus",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "title"
+          },
+          "gender": {
+            "excerpt": "15,040 men and women with T2D",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Diet was repeatedly assessed using validated food frequency questionnaires every 2-4 y.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37660951/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "P-trend < 0.05",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

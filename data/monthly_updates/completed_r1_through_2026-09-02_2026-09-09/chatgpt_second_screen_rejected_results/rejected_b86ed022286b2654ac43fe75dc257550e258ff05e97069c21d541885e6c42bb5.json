@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T23:08:07.905436-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "18180395|Vitamin D|Cardiovascular disease",
+    "18182865|Caffeine|Coronary heart disease",
+    "18183811|Alcohol|Cardiovascular disease",
+    "18183811|Alcohol|Coronary heart disease",
+    "18183811|Alcohol|Myocardial infarction",
+    "18183811|Alcohol|Stroke",
+    "18198394|Calcium|Stroke",
+    "18200806|Antioxidants|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 18180395|Vitamin D|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "18180395|Vitamin D|Cardiovascular disease",
+      "pmid": "18180395",
+      "pmcid": "PMC2726624",
+      "published_date": "2008-01-29",
+      "title": "Vitamin D deficiency and risk of cardiovascular disease.",
+      "authors": [
+        "Wang TJ",
+        "Pencina MJ",
+        "Booth SL",
+        "Jacques PF",
+        "Ingelsson E",
+        "Lanier K",
+        "Benjamin EJ",
+        "D'Agostino RB",
+        "Wolf M",
+        "Vasan RS"
+      ],
+      "journal": "Circulation",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports incident cardiovascular disease according to measured circulating vitamin D status.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.62,
+        "effect_type": "HR",
+        "ci_lower": 1.11,
+        "ci_upper": 2.36,
+        "p_value": 0.01,
+        "ci_confidence_level": 95,
+        "total_n": 1739,
+        "cases": 120,
+        "comparison_type": "25-OH D <15 ng/mL versus ≥15 ng/mL",
+        "design": "prospective cohort study",
+        "timing": "mean follow-up of 5.4 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "white",
+        "population": "Framingham Offspring Study participants without prior cardiovascular disease",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": true,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We studied 1739 Framingham Offspring Study participants (mean age 59 years; 55% women; all white) without prior cardiovascular disease.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, methods"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 5.4 years, 120 individuals developed a first cardiovascular event.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "Individuals with 25-OH D < 15 ng/mL had a multivariable-adjusted hazard ratio of 1.62 (95% confidence interval 1.11 to 2.36, P=0.01) for incident cardiovascular events compared with those with 25-OH D > or = 15 ng/mL.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Individuals with 25-OH D < 15 ng/mL had a multivariable-adjusted hazard ratio of 1.62 (95% confidence interval 1.11 to 2.36, P=0.01) for incident cardiovascular events compared with those with 25-OH D > or = 15 ng/mL.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "P=0.01",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "25-OH D < 15 ng/mL had a multivariable-adjusted hazard ratio of 1.62 (95% confidence interval 1.11 to 2.36, P=0.01) for incident cardiovascular events compared with those with 25-OH D > or = 15 ng/mL",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "data from longitudinal studies",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, background"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 5.4 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, results"
+          },
+          "continent": null,
+          "ethnicity": {
+            "excerpt": "all white",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, methods"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Vitamin D status was assessed by measuring 25-dihydroxyvitamin D (25-OH D) levels.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18180395/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "adjusted HR",
+        "effect_is_adjusted": true,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "18182865|Caffeine|Coronary heart disease",
+      "pmid": "18182865",
+      "pmcid": "",
+      "published_date": "2007-12-01",
+      "title": "[Predictors of coronary heart disease risk in healthy men and women].",
+      "authors": [
+        "Kim KA",
+        "Kim JS",
+        "Kim MS"
+      ],
+      "journal": "Taehan Kanho Hakhoe chi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18182865/",
+      "exposure": "Caffeine",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study analyzes a predicted Framingham coronary risk score rather than incident coronary heart disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "18183811|Alcohol|Cardiovascular disease",
+      "pmid": "18183811",
+      "pmcid": "",
+      "published_date": "2007-12-05",
+      "title": "[Erectile dysfunction: physical exercise, losing weight, stop smoking, reducing alcohol, relaxing, it could also work!].",
+      "authors": [
+        "Wisard M"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18183811/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a nonprimary discussion of lifestyle modification without original cardiovascular incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "18183811|Alcohol|Coronary heart disease",
+      "pmid": "18183811",
+      "pmcid": "",
+      "published_date": "2007-12-05",
+      "title": "[Erectile dysfunction: physical exercise, losing weight, stop smoking, reducing alcohol, relaxing, it could also work!].",
+      "authors": [
+        "Wisard M"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18183811/",
+      "exposure": "Alcohol",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a nonprimary discussion of lifestyle modification without original coronary heart disease incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "18183811|Alcohol|Myocardial infarction",
+      "pmid": "18183811",
+      "pmcid": "",
+      "published_date": "2007-12-05",
+      "title": "[Erectile dysfunction: physical exercise, losing weight, stop smoking, reducing alcohol, relaxing, it could also work!].",
+      "authors": [
+        "Wisard M"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18183811/",
+      "exposure": "Alcohol",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a nonprimary discussion of lifestyle modification without original myocardial infarction incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "18183811|Alcohol|Stroke",
+      "pmid": "18183811",
+      "pmcid": "",
+      "published_date": "2007-12-05",
+      "title": "[Erectile dysfunction: physical exercise, losing weight, stop smoking, reducing alcohol, relaxing, it could also work!].",
+      "authors": [
+        "Wisard M"
+      ],
+      "journal": "Revue medicale suisse",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18183811/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is a nonprimary discussion of lifestyle modification without original stroke incidence results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "18198394|Calcium|Stroke",
+      "pmid": "18198394",
+      "pmcid": "PMC2222999",
+      "published_date": "2008-02-02",
+      "title": "Vascular events in healthy older women receiving calcium supplementation: randomised controlled trial.",
+      "authors": [
+        "Bolland MJ",
+        "Barber PA",
+        "Doughty RN",
+        "Mason B",
+        "Horne A",
+        "Ames R",
+        "Gamble GD",
+        "Grey A",
+        "Reid IR"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+      "exposure": "Calcium",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This randomized placebo-controlled trial reports incident stroke associated with calcium supplementation.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.37,
+        "effect_type": "RR",
+        "ci_lower": 0.83,
+        "ci_upper": 2.28,
+        "p_value": 0.22200779737848775,
+        "ci_confidence_level": 95.0,
+        "total_n": 1471,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "randomized placebo-controlled trial",
+        "timing": "five years",
+        "continent": null,
+        "country": "New Zealand",
+        "location": "academic medical centre in an urban setting in New Zealand",
+        "ethnicity": "NA",
+        "population": "healthy postmenopausal women",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "unclear",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "1471 postmenopausal women (mean age 74): 732 were randomised to calcium supplementation and 739 to placebo.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "For stroke (including unreported events) the relative risk was 1.37 (0.83 to 2.28) and the rate ratio was 1.45 (0.88 to 2.49).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "The respective rate ratios were 1.67 (95% confidence intervals 0.98 to 2.87) and 1.43 (1.01 to 2.04); event rates: placebo 16.3/1000 person years, calcium 23.3/1000 person years. For stroke (including unreported events) the relative risk was 1.37 (0.83 to 2.28) and the rate ratio was 1.45 (0.88 to 2.49).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "732 were randomised to calcium supplementation and 739 to placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, methods"
+          },
+          "design": {
+            "excerpt": "Randomised, placebo controlled trial.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, design"
+          },
+          "timing": {
+            "excerpt": "Adverse cardiovascular events over five years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Academic medical centre in an urban setting in New Zealand.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, setting"
+          },
+          "gender": {
+            "excerpt": "1471 postmenopausal women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, participants"
+          },
+          "exposure_measurement": {
+            "excerpt": "732 were randomised to calcium supplementation and 739 to placebo",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18198394/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "ci_level_assumed": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.2577866300423319,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 46.2,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "18200806|Antioxidants|Cardiovascular disease",
+      "pmid": "18200806",
+      "pmcid": "PMC2350146",
+      "published_date": "2007",
+      "title": "Endothelial dysfunction in diabetes mellitus.",
+      "authors": [
+        "Hadi HA",
+        "Suwaidi JA"
+      ],
+      "journal": "Vascular health and risk management",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/18200806/",
+      "exposure": "Antioxidants",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "The publication explicitly identifies itself as a review and provides no original incidence analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

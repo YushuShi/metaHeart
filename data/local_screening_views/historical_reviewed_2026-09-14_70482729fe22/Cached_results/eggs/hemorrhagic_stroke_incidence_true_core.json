@@ -1,0 +1,1598 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.98,
+    "ci_low": 0.81,
+    "ci_upp": 1.19,
+    "pi_low": 0.5,
+    "pi_upp": 1.92,
+    "interpretation": "Not statistically significant",
+    "i2": 90.25,
+    "tau2": 0.04,
+    "eggers_p": 0.8063113841811799,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Qin C et al. (2018) [PMID: 29785957]",
+        "pooled_es": 1.074318993647205,
+        "ci_low": 0.9087957832294685,
+        "ci_upp": 1.269989717612632,
+        "is_significant": false
+      },
+      {
+        "omitted": "Abdollahi AM et al. (2019) [PMID: 31095282]",
+        "pooled_es": 0.9897558704402871,
+        "ci_low": 0.7880166090319555,
+        "ci_upp": 1.2431421772625166,
+        "is_significant": false
+      },
+      {
+        "omitted": "Lyskjær L et al. (2020) [PMID: 31826737]",
+        "pooled_es": 0.9862643816055644,
+        "ci_low": 0.7542085610270403,
+        "ci_upp": 1.2897194233637608,
+        "is_significant": false
+      },
+      {
+        "omitted": "Al-Ramady O et al. (2022) [PMID: 35871921]",
+        "pooled_es": 0.9393107530044676,
+        "ci_low": 0.7457629389407582,
+        "ci_upp": 1.183090020486937,
+        "is_significant": false
+      },
+      {
+        "omitted": "Tong TYN et al. (2020) [PMID: 32090257]",
+        "pooled_es": 0.9002731550143713,
+        "ci_low": 0.7402577633711428,
+        "ci_upp": 1.0948777489999442,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.082,
+    "baseline_risk_percent": 8.2,
+    "results_interpretation": "The pooled analysis of 5 studies yielded an effect size of 0.98 (95% CI: 0.81–1.19), indicating no statistically significant association between eggs and hemorrhagic stroke. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 90.25%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Qin C et al. (2018) [PMID: 29785957]</th>\n      <td>-0.2901</td>\n      <td>0.0499</td>\n      <td>-0.3880</td>\n      <td>-0.1923</td>\n      <td>-</td>\n      <td>461213.0</td>\n    </tr>\n    <tr>\n      <th>Abdollahi AM et al. (2019) [PMID: 31095282]</th>\n      <td>-0.2771</td>\n      <td>0.4207</td>\n      <td>-1.1018</td>\n      <td>0.5475</td>\n      <td>55.0</td>\n      <td>1950.0</td>\n    </tr>\n    <tr>\n      <th>Lyskjær L et al. (2020) [PMID: 31826737]</th>\n      <td>-0.0593</td>\n      <td>0.0261</td>\n      <td>-0.1105</td>\n      <td>-0.0082</td>\n      <td>-</td>\n      <td>55095.0</td>\n    </tr>\n    <tr>\n      <th>Al-Ramady O et al. (2022) [PMID: 35871921]</th>\n      <td>0.1660</td>\n      <td>0.1463</td>\n      <td>-0.1207</td>\n      <td>0.4526</td>\n      <td>423.0</td>\n      <td>233792.0</td>\n    </tr>\n    <tr>\n      <th>Tong TYN et al. (2020) [PMID: 32090257]</th>\n      <td>0.2126</td>\n      <td>0.0656</td>\n      <td>0.0840</td>\n      <td>0.3412</td>\n      <td>1430.0</td>\n      <td>418329.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/eggs/forest_hemorrhagic_stroke_incidence_primary.png?t=2200",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/eggs/funnel_hemorrhagic_stroke_incidence_primary.png?t=5798",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/eggs/baujat_hemorrhagic_stroke_incidence_primary.png?t=86",
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:e1d317e75ca4512341d42ff2",
+      "Direct Exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Qin C et al. (2018) [PMID: 29785957]",
+      "PMID": "29785957",
+      "PMCID": "PMC6241631",
+      "Effect Size": 0.74,
+      "Lower CI": 0.67,
+      "Upper CI": 0.82,
+      "P Value": 5.146951673455953e-09,
+      "Population": "adults aged 30-79 years free of prior cancer, cardiovascular disease, and diabetes",
+      "Location": "10 diverse survey sites in China",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Associations of egg consumption with cardiovascular disease in a cohort study of 0.5 million Chinese adults.",
+      "Authors": "Qin C, Lv J, Guo Y, Bian Z, Si J, Yang L, Chen Y, Zhou Y, Zhang H, Liu J, Chen J, Chen Z, Yu C, Li L, China Kadoorie Biobank Collaborative Group",
+      "Journal": "Heart (British Cardiac Society)",
+      "Year": "2018",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/29785957/",
+      "Effect Type": "HR",
+      "SE": 0.0515383520990302,
+      "Sample Size": 461213,
+      "Cases": null,
+      "Estimated Cases": 37819,
+      "Design": "cohort",
+      "Timing": "baseline egg consumption followed by incident outcome ascertainment",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Participants were asked about the frequency of egg consumption",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "Compared with non-consumers, daily egg consumption",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "confidence_interval": {
+          "excerpt": "Corresponding multivariate-adjusted HRs (95% CI) for IHD, MCE, haemorrhagic stroke and ischaemic stroke were 0.88 (0.84 to 0.93), 0.86 (0.76 to 0.97), 0.74 (0.67 to 0.82) and 0.90 (0.85 to 0.95), respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Participants were asked about the frequency of egg consumption and were followed up via linkages to multiple registries and active investigation.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "effect_size": {
+          "excerpt": "Compared with non-consumers, daily egg consumption was associated with lower risk of CVD (HR 0.89, 95% CI 0.87 to 0.92). Corresponding multivariate-adjusted HRs (95% CI) for IHD, MCE, haemorrhagic stroke and ischaemic stroke were 0.88 (0.84 to 0.93), 0.86 (0.76 to 0.97), 0.74 (0.67 to 0.82) and 0.90 (0.85 to 0.95), respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Participants were asked about the frequency of egg consumption",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "over 0.5 million adults aged 30-79 years were recruited from 10 diverse survey sites in China",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Participants were asked about the frequency of egg consumption and were followed up via linkages to multiple registries and active investigation. Among 461 213 participants free of prior cancer, CVD and diabetes, a total of 83 977 CVD incident cases and 9985 CVD deaths were documented, as well as 5103 MCE.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        },
+        "timing": {
+          "excerpt": "At baseline, 13.1% of participants reported daily consumption",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/29785957/",
+      "extraction_supporting_text": {
+        "sample_size": "Participants were asked about the frequency of egg consumption and were followed up via linkages to multiple registries and active investigation. Among 461 213 participants free of prior cancer, CVD and diabetes, a total of 83 977 CVD incident cases and 9985 CVD deaths were documented, as well as 5103 MCE.",
+        "cases": "",
+        "effect_size": "Compared with non-consumers, daily egg consumption was associated with lower risk of CVD (HR 0.89, 95% CI 0.87 to 0.92). Corresponding multivariate-adjusted HRs (95% CI) for IHD, MCE, haemorrhagic stroke and ischaemic stroke were 0.88 (0.84 to 0.93), 0.86 (0.76 to 0.97), 0.74 (0.67 to 0.82) and 0.90 (0.85 to 0.95), respectively.",
+        "effect_direction": "Compared with non-consumers, daily egg consumption",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Corresponding multivariate-adjusted HRs (95% CI) for IHD, MCE, haemorrhagic stroke and ischaemic stroke were 0.88 (0.84 to 0.93), 0.86 (0.76 to 0.97), 0.74 (0.67 to 0.82) and 0.90 (0.85 to 0.95), respectively.",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Compared with non-consumers, daily egg consumption",
+        "design": "Participants were asked about the frequency of egg consumption and were followed up via linkages to multiple registries and active investigation.",
+        "timing": "At baseline, 13.1% of participants reported daily consumption",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "over 0.5 million adults aged 30-79 years were recruited from 10 diverse survey sites in China"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 37819,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 461213,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 461213,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "29785957|Eggs|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.67,
+        "ci_scale": "ratio",
+        "ci_upper": 0.82,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "China",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.74,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "Compared with non-consumers, daily egg consumption",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "confidence_interval": {
+            "excerpt": "Corresponding multivariate-adjusted HRs (95% CI) for IHD, MCE, haemorrhagic stroke and ischaemic stroke were 0.88 (0.84 to 0.93), 0.86 (0.76 to 0.97), 0.74 (0.67 to 0.82) and 0.90 (0.85 to 0.95), respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Participants were asked about the frequency of egg consumption and were followed up via linkages to multiple registries and active investigation.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "effect_size": {
+            "excerpt": "Compared with non-consumers, daily egg consumption was associated with lower risk of CVD (HR 0.89, 95% CI 0.87 to 0.92). Corresponding multivariate-adjusted HRs (95% CI) for IHD, MCE, haemorrhagic stroke and ischaemic stroke were 0.88 (0.84 to 0.93), 0.86 (0.76 to 0.97), 0.74 (0.67 to 0.82) and 0.90 (0.85 to 0.95), respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Participants were asked about the frequency of egg consumption",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "over 0.5 million adults aged 30-79 years were recruited from 10 diverse survey sites in China",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Participants were asked about the frequency of egg consumption and were followed up via linkages to multiple registries and active investigation. Among 461 213 participants free of prior cancer, CVD and diabetes, a total of 83 977 CVD incident cases and 9985 CVD deaths were documented, as well as 5103 MCE.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          },
+          "timing": {
+            "excerpt": "At baseline, 13.1% of participants reported daily consumption",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29785957/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "10 diverse survey sites in China",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 5.146951673455953e-09,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "adults aged 30-79 years free of prior cancer, cardiovascular disease, and diabetes",
+        "reported_effect_type": "HR",
+        "standard_error": 0.0515383520990302,
+        "timing": "baseline egg consumption followed by incident outcome ascertainment",
+        "total_n": 461213,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "4d0d9d0a2d60433e40ffa60e44ff7aeca6cf10bf01913cf5513864593da628db",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "fc85ed8e391809b7fc6418c5ca1dad5d0fd560888db7be5f7346b8162d008898"
+      },
+      "Screening Record ID": "29785957|Eggs|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "37b244b52c24fd45239feddbac8018f16f8c39ac5dffefabfcbf6e2828441376",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:f2edba3c84985f21a43707e4",
+      "Direct Exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Abdollahi AM et al. (2019) [PMID: 31095282]",
+      "PMID": "31095282",
+      "PMCID": "",
+      "Effect Size": 0.75,
+      "Lower CI": 0.32,
+      "Upper CI": 1.77,
+      "P Value": 0.5096966997124002,
+      "Population": "middle-aged and older men aged 42–60 years at baseline",
+      "Location": "eastern Finland",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Egg consumption, cholesterol intake, and risk of incident stroke in men: the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "Authors": "Abdollahi AM, Virtanen HEK, Voutilainen S, Kurl S, Tuomainen TP, Salonen JT, Virtanen JK",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/31095282/",
+      "Effect Type": "HR",
+      "SE": 0.4363380764303909,
+      "Sample Size": 1950,
+      "Cases": 55,
+      "Estimated Cases": null,
+      "Design": "prospective population-based cohort study",
+      "Timing": "mean follow-up of 21.2 ± 7.2 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary intakes were assessed with 4-d food records at baseline",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During the mean ± SD follow-up of 21.2 ± 7.2 y, there were 217 incidences of any stroke: 166 of ischemic stroke and 55 of hemorrhagic stroke.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "comparison": {
+          "excerpt": "Comparing the highest egg intake quartile with the lowest",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "confidence_interval": {
+          "excerpt": "Comparing the highest egg intake quartile with the lowest, the multivariable-adjusted HRs were 0.81 for total stroke (95% CI: 0.54, 1.23; P-trend = 0.32), 0.84 for ischemic stroke (95% CI: 0.53, 1.34; P-trend = 0.44), and 0.75 for hemorrhagic stroke (95% CI: 0.32, 1.77; P-trend = 0.40).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "prospective population-based Kuopio Ischaemic Heart Disease Risk Factor Study",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "effect_size": {
+          "excerpt": "The respective HRs for the highest cholesterol intake quartile compared with the lowest were 0.86 (95% CI: 0.57, 1.32; P-trend = 0.42), 0.74 (95% CI: 0.46, 1.20; P-trend = 0.32), and 1.10 (95% CI: 0.45, 2.66; P-trend = 0.75). Diastolic blood pressure was 1.6 mm Hg (P-trend = 0.04) lower in the highest egg intake quartile compared with the lowest, but there were no associations with systolic blood pressure or with cholesterol intake.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary intakes were assessed with 4-d food records at baseline",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "gender": {
+          "excerpt": "A total of 1950 men aged 42-60 y",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "location": {
+          "excerpt": "middle-aged and older men from eastern Finland",
+          "location": "Abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 1950 men aged 42-60 y in 1984-1989 were included at the baseline examinations of the prospective population-based Kuopio Ischaemic Heart Disease Risk Factor Study.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        },
+        "timing": {
+          "excerpt": "During the mean ± SD follow-up of 21.2 ± 7.2 y",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/31095282/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 1950 men aged 42-60 y in 1984-1989 were included at the baseline examinations of the prospective population-based Kuopio Ischaemic Heart Disease Risk Factor Study.",
+        "cases": "During the mean ± SD follow-up of 21.2 ± 7.2 y, there were 217 incidences of any stroke: 166 of ischemic stroke and 55 of hemorrhagic stroke.",
+        "effect_size": "The respective HRs for the highest cholesterol intake quartile compared with the lowest were 0.86 (95% CI: 0.57, 1.32; P-trend = 0.42), 0.74 (95% CI: 0.46, 1.20; P-trend = 0.32), and 1.10 (95% CI: 0.45, 2.66; P-trend = 0.75). Diastolic blood pressure was 1.6 mm Hg (P-trend = 0.04) lower in the highest egg intake quartile compared with the lowest, but there were no associations with systolic blood pressure or with cholesterol intake.",
+        "effect_direction": "Comparing the highest egg intake quartile with the lowest",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Comparing the highest egg intake quartile with the lowest, the multivariable-adjusted HRs were 0.81 for total stroke (95% CI: 0.54, 1.23; P-trend = 0.32), 0.84 for ischemic stroke (95% CI: 0.53, 1.34; P-trend = 0.44), and 0.75 for hemorrhagic stroke (95% CI: 0.32, 1.77; P-trend = 0.40).",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Comparing the highest egg intake quartile with the lowest",
+        "design": "prospective population-based Kuopio Ischaemic Heart Disease Risk Factor Study",
+        "timing": "During the mean ± SD follow-up of 21.2 ± 7.2 y",
+        "continent": "",
+        "gender": "A total of 1950 men aged 42-60 y",
+        "ethnicity": "",
+        "location": "middle-aged and older men from eastern Finland"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "31095282|Eggs|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 55,
+        "ci_confidence_level": 95.0,
+        "ci_confidence_level_source": "Explicit confidence interval evidence",
+        "ci_lower": 0.32,
+        "ci_scale": "ratio",
+        "ci_upper": 1.77,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Finland",
+        "design": "prospective population-based cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.75,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During the mean ± SD follow-up of 21.2 ± 7.2 y, there were 217 incidences of any stroke: 166 of ischemic stroke and 55 of hemorrhagic stroke.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "comparison": {
+            "excerpt": "Comparing the highest egg intake quartile with the lowest",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "confidence_interval": {
+            "excerpt": "Comparing the highest egg intake quartile with the lowest, the multivariable-adjusted HRs were 0.81 for total stroke (95% CI: 0.54, 1.23; P-trend = 0.32), 0.84 for ischemic stroke (95% CI: 0.53, 1.34; P-trend = 0.44), and 0.75 for hemorrhagic stroke (95% CI: 0.32, 1.77; P-trend = 0.40).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "prospective population-based Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "effect_size": {
+            "excerpt": "The respective HRs for the highest cholesterol intake quartile compared with the lowest were 0.86 (95% CI: 0.57, 1.32; P-trend = 0.42), 0.74 (95% CI: 0.46, 1.20; P-trend = 0.32), and 1.10 (95% CI: 0.45, 2.66; P-trend = 0.75). Diastolic blood pressure was 1.6 mm Hg (P-trend = 0.04) lower in the highest egg intake quartile compared with the lowest, but there were no associations with systolic blood pressure or with cholesterol intake.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary intakes were assessed with 4-d food records at baseline",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "gender": {
+            "excerpt": "A total of 1950 men aged 42-60 y",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "location": {
+            "excerpt": "middle-aged and older men from eastern Finland",
+            "location": "Abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 1950 men aged 42-60 y in 1984-1989 were included at the baseline examinations of the prospective population-based Kuopio Ischaemic Heart Disease Risk Factor Study.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          },
+          "timing": {
+            "excerpt": "During the mean ± SD follow-up of 21.2 ± 7.2 y",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31095282/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "male",
+        "location": "eastern Finland",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.5096966997124002,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "middle-aged and older men aged 42–60 years at baseline",
+        "reported_effect_type": "HR",
+        "standard_error": 0.4363380764303909,
+        "timing": "mean follow-up of 21.2 ± 7.2 years",
+        "total_n": 1950,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "bbd69b8460f1463e322ddbff42765bd088df4f7131b279aaa4b801dfd439f7c9",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "ee69584dd4055c19e33a47bae1cb567115a45d9fa3e7f6a0b43fb34b2f772afa"
+      },
+      "Screening Record ID": "31095282|Eggs|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "1fe0f297bcacedf415d3be79bcfb395eafa117c4907e2f9483b32f80e3915beb",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:b341a71af6cc9e4ed73d2605",
+      "Direct Exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Lyskjær L et al. (2020) [PMID: 31826737]",
+      "PMID": "31826737",
+      "PMCID": "",
+      "Effect Size": 0.94,
+      "Lower CI": 0.89,
+      "Upper CI": 0.99,
+      "P Value": 0.022739025909346088,
+      "Population": "Participants from the Diet, Cancer and Health cohort",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Substitutions of Oatmeal and Breakfast Food Alternatives and the Rate of Stroke.",
+      "Authors": "Lyskjær L, Overvad K, Tjønneland A, Dahm CC",
+      "Journal": "Stroke",
+      "Year": "2020",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/31826737/",
+      "Effect Type": "HR",
+      "SE": 0.0271646523207514,
+      "Sample Size": 55095,
+      "Cases": null,
+      "Estimated Cases": 4518,
+      "Design": "prospective cohort study",
+      "Timing": "13.4 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Breakfast foods were assessed using a validated 192-item food-frequency questionnaire at baseline.",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "modeling replacement of eggs with oatmeal",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        },
+        "confidence_interval": {
+          "excerpt": "Furthermore, modeling replacement of eggs with oatmeal was associated with a lower rate of total hemorrhagic stroke (HR=0.94 [95% CI, 0.89-0.99]).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Participants from the Danish cohort study (Diet, Cancer and Health; n=55 095) were followed",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        },
+        "effect_size": {
+          "excerpt": "Results- Modeling replacement of white bread or eggs with oatmeal was associated with a lower rate of total stroke (hazard ratio [HR]=0.96 [95% CI, 0.95-0.98]; HR=0.96 [95% CI, 0.93-0.98], respectively), total ischemic stroke (HR=0.96 [95% CI, 0.94-0.98]; HR=0.96 [95% CI, 0.94-0.99], respectively), and ischemic stroke due to small-artery occlusion (HR=0.95 [95% CI, 0.93-0.98]; HR=0.95 [95% CI, 0.91-0.99], respectively). Furthermore, modeling replacement of eggs with oatmeal was associated with a lower rate of total hemorrhagic stroke (HR=0.94 [95% CI, 0.89-0.99]).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Breakfast foods were assessed using a validated 192-item food-frequency questionnaire at baseline.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Methods- Participants from the Danish cohort study (Diet, Cancer and Health; n=55 095) were followed for 13.4 years, during which 2260 subjects experienced a first-ever stroke.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        },
+        "timing": {
+          "excerpt": "were followed for 13.4 years",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/31826737/",
+      "extraction_supporting_text": {
+        "sample_size": "Methods- Participants from the Danish cohort study (Diet, Cancer and Health; n=55 095) were followed for 13.4 years, during which 2260 subjects experienced a first-ever stroke.",
+        "cases": "",
+        "effect_size": "Results- Modeling replacement of white bread or eggs with oatmeal was associated with a lower rate of total stroke (hazard ratio [HR]=0.96 [95% CI, 0.95-0.98]; HR=0.96 [95% CI, 0.93-0.98], respectively), total ischemic stroke (HR=0.96 [95% CI, 0.94-0.98]; HR=0.96 [95% CI, 0.94-0.99], respectively), and ischemic stroke due to small-artery occlusion (HR=0.95 [95% CI, 0.93-0.98]; HR=0.95 [95% CI, 0.91-0.99], respectively). Furthermore, modeling replacement of eggs with oatmeal was associated with a lower rate of total hemorrhagic stroke (HR=0.94 [95% CI, 0.89-0.99]).",
+        "effect_direction": "modeling replacement of eggs with oatmeal",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Furthermore, modeling replacement of eggs with oatmeal was associated with a lower rate of total hemorrhagic stroke (HR=0.94 [95% CI, 0.89-0.99]).",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "modeling replacement of eggs with oatmeal",
+        "design": "Participants from the Danish cohort study (Diet, Cancer and Health; n=55 095) were followed",
+        "timing": "were followed for 13.4 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 4518,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 55095,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 55095,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "31826737|Eggs|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.89,
+        "ci_scale": "ratio",
+        "ci_upper": 0.99,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Denmark",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.94,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "modeling replacement of eggs with oatmeal",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          },
+          "confidence_interval": {
+            "excerpt": "Furthermore, modeling replacement of eggs with oatmeal was associated with a lower rate of total hemorrhagic stroke (HR=0.94 [95% CI, 0.89-0.99]).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Participants from the Danish cohort study (Diet, Cancer and Health; n=55 095) were followed",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          },
+          "effect_size": {
+            "excerpt": "Results- Modeling replacement of white bread or eggs with oatmeal was associated with a lower rate of total stroke (hazard ratio [HR]=0.96 [95% CI, 0.95-0.98]; HR=0.96 [95% CI, 0.93-0.98], respectively), total ischemic stroke (HR=0.96 [95% CI, 0.94-0.98]; HR=0.96 [95% CI, 0.94-0.99], respectively), and ischemic stroke due to small-artery occlusion (HR=0.95 [95% CI, 0.93-0.98]; HR=0.95 [95% CI, 0.91-0.99], respectively). Furthermore, modeling replacement of eggs with oatmeal was associated with a lower rate of total hemorrhagic stroke (HR=0.94 [95% CI, 0.89-0.99]).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Breakfast foods were assessed using a validated 192-item food-frequency questionnaire at baseline.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Methods- Participants from the Danish cohort study (Diet, Cancer and Health; n=55 095) were followed for 13.4 years, during which 2260 subjects experienced a first-ever stroke.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          },
+          "timing": {
+            "excerpt": "were followed for 13.4 years",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31826737/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.022739025909346088,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Participants from the Diet, Cancer and Health cohort",
+        "reported_effect_type": "HR",
+        "standard_error": 0.027164652320751353,
+        "timing": "13.4 years",
+        "total_n": 55095,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "6dedff63d5d85982652aae1a3e9c446c29ddfab5ab9449d7ad4a9bb41c426cee",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "a973d3a5350501de8fb7e1b08582c50df7ef58322c25094458d9628c9ded9dbd"
+      },
+      "Screening Record ID": "31826737|Eggs|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "2273ab1272da3995012d80dad851a007f8c4457030c0cdb04b62447098c3ed11",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:54e9e04090438f5934ed0fe1",
+      "Direct Exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Tong TYN et al. (2020) [PMID: 32090257]",
+      "PMID": "32090257",
+      "PMCID": "PMC7377582",
+      "Effect Size": 1.25,
+      "Lower CI": 1.09,
+      "Upper CI": 1.43,
+      "P Value": 0.002,
+      "Population": "EPIC cohort participants",
+      "Location": "nine European countries",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+      "Authors": "Tong TYN, Appleby PN, Key TJ, Dahm CC, Overvad K, Olsen A, Tjønneland A, Katzke V, Kühn T, Boeing H, Karakatsani A, Peppa E, Trichopoulou A, Weiderpass E, Masala G, Grioni S, Panico S, Tumino R, Boer JMA, Verschuren WMM, Quirós JR, Agudo A, Rodríguez-Barranco M, Imaz L, Chirlaque MD, Moreno-Iribas C, Engström G, Sonestedt E, Lind M, Otten J, Khaw KT, Aune D, Riboli E, Wareham NJ, Imamura F, Forouhi NG, di Angelantonio E, Wood AM, Butterworth AS, Perez-Cornago A",
+      "Journal": "European heart journal",
+      "Year": "2020",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/32090257/",
+      "Effect Type": "HR",
+      "SE": 0.0692606471782888,
+      "Sample Size": 418329,
+      "Cases": 1430,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "average 12.7 years of follow-up",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "per 20 g/day higher egg intake",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Diet was assessed using validated country-specific questionnaires which asked about habitual intake over the past year, calibrated using 24-h recalls.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "comparison": {
+          "excerpt": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "confidence_interval": {
+          "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20). For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "continent": {
+          "excerpt": "from nine European countries",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "design": {
+          "excerpt": "To investigate the associations between major foods and dietary fibre with subtypes of stroke in a large prospective cohort.",
+          "location": "Abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "effect_size": {
+          "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20). For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Diet was assessed using validated country-specific questionnaires which asked about habitual intake over the past year, calibrated using 24-h recalls.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "gender": {
+          "excerpt": "418 329 men and women",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "location": {
+          "excerpt": "from nine European countries",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "p_value": {
+          "excerpt": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "sample_size": {
+          "excerpt": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        },
+        "timing": {
+          "excerpt": "with an average of 12.7 years of follow-up",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/32090257/",
+      "extraction_supporting_text": {
+        "sample_size": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+        "cases": "For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+        "effect_size": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20). For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+        "effect_direction": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+        "p_value": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+        "confidence_interval": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20). For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+        "design": "To investigate the associations between major foods and dietary fibre with subtypes of stroke in a large prospective cohort.",
+        "timing": "with an average of 12.7 years of follow-up",
+        "continent": "from nine European countries",
+        "gender": "418 329 men and women",
+        "ethnicity": "",
+        "location": "from nine European countries"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "32090257|Eggs|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1430,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.09,
+        "ci_scale": "ratio",
+        "ci_upper": 1.43,
+        "comparison_type": "per 20 g/day higher egg intake",
+        "continent": "Europe",
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.25,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "comparison": {
+            "excerpt": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "confidence_interval": {
+            "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20). For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "continent": {
+            "excerpt": "from nine European countries",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "design": {
+            "excerpt": "To investigate the associations between major foods and dietary fibre with subtypes of stroke in a large prospective cohort.",
+            "location": "Abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "effect_size": {
+            "excerpt": "For ischaemic stroke (4281 cases), lower risks were observed with higher consumption of fruit and vegetables combined (HR; 95% CI per 200 g/day higher intake, 0.87; 0.82-0.93, P-trend < 0.001), dietary fibre (per 10 g/day, 0.77; 0.69-0.86, P-trend < 0.001), milk (per 200 g/day, 0.95; 0.91-0.99, P-trend = 0.02), yogurt (per 100 g/day, 0.91; 0.85-0.97, P-trend = 0.004), and cheese (per 30 g/day, 0.88; 0.81-0.97, P-trend = 0.008), while higher risk was observed with higher red meat consumption which attenuated when adjusted for the other statistically significant foods (per 50 g/day, 1.07; 0.96-1.20, P-trend = 0.20). For haemorrhagic stroke (1430 cases), higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Diet was assessed using validated country-specific questionnaires which asked about habitual intake over the past year, calibrated using 24-h recalls.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "gender": {
+            "excerpt": "418 329 men and women",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "location": {
+            "excerpt": "from nine European countries",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "p_value": {
+            "excerpt": "higher risk was associated with higher egg consumption (per 20 g/day, 1.25; 1.09-1.43, P-trend = 0.002)",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "sample_size": {
+            "excerpt": "The associations of major foods and fibre with risks of ischaemic and haemorrhagic stroke: a prospective study of 418 329 participants in the EPIC cohort across nine European countries.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          },
+          "timing": {
+            "excerpt": "with an average of 12.7 years of follow-up",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32090257/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "nine European countries",
+        "needs_inversion": false,
+        "p_value": 0.002,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "P-trend = 0.002",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "EPIC cohort participants",
+        "reported_effect_type": "HR",
+        "timing": "average 12.7 years of follow-up",
+        "total_n": 418329,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "d9edff5c93c7dcd0af7a690f2958232c0858aa8030227e0050fbc8dd8c49539e",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "7a5dfe1f94f393acba3bcd1a86f6c503f999842cc808cae280638c12764f7bfc"
+      },
+      "Screening Record ID": "32090257|Eggs|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "bf259ad41df510084cf6eea71f68b6eff2f90c67a9066068fd3a1689b9f94bea",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Eggs",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:458688733acb276f4d1a1630",
+      "Direct Exposure": "Eggs",
+      "Displayed Exposure": "Eggs",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Al-Ramady O et al. (2022) [PMID: 35871921]",
+      "PMID": "35871921",
+      "PMCID": "PMC11863351",
+      "Effect Size": 1.19,
+      "Lower CI": 0.88,
+      "Upper CI": 1.61,
+      "P Value": 0.2589731441929219,
+      "Population": "US veterans from the Million Veteran Program",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Egg consumption and risk of acute stroke in the Million Veteran Program.",
+      "Authors": "Al-Ramady O, Latifi AN, Treu T, Ho YL, Seshadri S, Aparicio HJ, Cho K, Wilson PW, Gaziano JM, Djoussé L",
+      "Journal": "Clinical nutrition ESPEN",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35871921/",
+      "Effect Type": "HR",
+      "SE": 0.1541016965799026,
+      "Sample Size": 233792,
+      "Cases": 423,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Baseline egg intake with a mean follow-up of 3.3 years",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "egg intake was collected through a self-reported food frequency questionnaire at baseline",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 3.3 years, a total of 5740 cases of fatal and non-fatal ischemic stroke and 423 cases of fatal and non-fatal hemorrhagic stroke occurred.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "comparison": {
+          "excerpt": "1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "confidence_interval": {
+          "excerpt": "For hemorrhagic stroke, multivariable adjusted hazard ratios (95% CI) after controlling for age, sex, ethnicity, body mass index, modified DASH score, and level of education were 1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "continent": {
+          "excerpt": "US veterans",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "design": {
+          "excerpt": "In a prospective cohort study of US veterans from the Million Veteran Program (MVP)",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "effect_size": {
+          "excerpt": "For hemorrhagic stroke, multivariable adjusted hazard ratios (95% CI) after controlling for age, sex, ethnicity, body mass index, modified DASH score, and level of education were 1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively. Our data are consistent with a positive association of egg consumption with acute ischemic stroke but not hemorrhagic stroke among veterans.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "egg intake was collected through a self-reported food frequency questionnaire at baseline",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 233,792 veterans (91.6% men) were studied with a mean age of 65.6 ± 11.7 years. During a mean follow-up of 3.3 years, a total of 5740 cases of fatal and non-fatal ischemic stroke and 423 cases of fatal and non-fatal hemorrhagic stroke occurred.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 3.3 years",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/35871921/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 233,792 veterans (91.6% men) were studied with a mean age of 65.6 ± 11.7 years. During a mean follow-up of 3.3 years, a total of 5740 cases of fatal and non-fatal ischemic stroke and 423 cases of fatal and non-fatal hemorrhagic stroke occurred.",
+        "cases": "During a mean follow-up of 3.3 years, a total of 5740 cases of fatal and non-fatal ischemic stroke and 423 cases of fatal and non-fatal hemorrhagic stroke occurred.",
+        "effect_size": "For hemorrhagic stroke, multivariable adjusted hazard ratios (95% CI) after controlling for age, sex, ethnicity, body mass index, modified DASH score, and level of education were 1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively. Our data are consistent with a positive association of egg consumption with acute ischemic stroke but not hemorrhagic stroke among veterans.",
+        "effect_direction": "1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "For hemorrhagic stroke, multivariable adjusted hazard ratios (95% CI) after controlling for age, sex, ethnicity, body mass index, modified DASH score, and level of education were 1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively.",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively",
+        "design": "In a prospective cohort study of US veterans from the Million Veteran Program (MVP)",
+        "timing": "During a mean follow-up of 3.3 years",
+        "continent": "US veterans",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "35871921|Eggs|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 423,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.88,
+        "ci_scale": "ratio",
+        "ci_upper": 1.61,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.19,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 3.3 years, a total of 5740 cases of fatal and non-fatal ischemic stroke and 423 cases of fatal and non-fatal hemorrhagic stroke occurred.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "comparison": {
+            "excerpt": "1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "confidence_interval": {
+            "excerpt": "For hemorrhagic stroke, multivariable adjusted hazard ratios (95% CI) after controlling for age, sex, ethnicity, body mass index, modified DASH score, and level of education were 1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "continent": {
+            "excerpt": "US veterans",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "design": {
+            "excerpt": "In a prospective cohort study of US veterans from the Million Veteran Program (MVP)",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "effect_size": {
+            "excerpt": "For hemorrhagic stroke, multivariable adjusted hazard ratios (95% CI) after controlling for age, sex, ethnicity, body mass index, modified DASH score, and level of education were 1.00 (ref), 1.28 (0.96-1.72), 1.22 (0.93-1.61), and 1.19 (0.88-1.61) for egg consumption of <1/week, 1/week, 2-4/week, 5+/week, respectively. Our data are consistent with a positive association of egg consumption with acute ischemic stroke but not hemorrhagic stroke among veterans.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "egg intake was collected through a self-reported food frequency questionnaire at baseline",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 233,792 veterans (91.6% men) were studied with a mean age of 65.6 ± 11.7 years. During a mean follow-up of 3.3 years, a total of 5740 cases of fatal and non-fatal ischemic stroke and 423 cases of fatal and non-fatal hemorrhagic stroke occurred.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 3.3 years",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35871921/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.2589731441929219,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "US veterans from the Million Veteran Program",
+        "reported_effect_type": "HR",
+        "standard_error": 0.15410169657990264,
+        "timing": "Baseline egg intake with a mean follow-up of 3.3 years",
+        "total_n": 233792,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "81eadae74fe8c2850e369b44506726c8a2806c80bf45f1d1be5ddcd711835143",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "a863a1513b25f6ca1aab253181f1cb6f760edfdebc03c3264683eb092da50282"
+      },
+      "Screening Record ID": "35871921|Eggs|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Eggs",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "8c07506887aee0265279e9a83f647f9355c6ca2d039e1645b1a8f233ecb3f487",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Eggs",
+  "cancer": "Hemorrhagic stroke",
+  "disease": "Hemorrhagic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 5,
+    "canonical_track": "combined",
+    "pooling_records": 5
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "65e79387547f027a5e0d10597ae665419ba8d5cfd4148c6538d19f5ac9b76489",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

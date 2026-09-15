@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T09:09:42.056768-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "30258259|Alcohol|Hemorrhagic stroke",
+    "30258259|Alcohol|Ischemic stroke",
+    "30258259|Alcohol|Stroke",
+    "3025932|Eicosapentaenoic acid|Cardiovascular disease",
+    "30261698|Mediterranean diet|Cardiovascular disease",
+    "30261957|Docosahexaenoic acid|Peripheral artery disease",
+    "30261957|Eicosapentaenoic acid|Peripheral artery disease",
+    "30261958|Docosahexaenoic acid|Peripheral artery disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 30261957|Docosahexaenoic acid|Peripheral artery disease",
+  "results": [
+    {
+      "context_id": "30258259|Alcohol|Hemorrhagic stroke",
+      "pmid": "30258259",
+      "pmcid": "PMC6137636",
+      "published_date": "2018",
+      "title": "A Hospital-Based Study of Stroke in Young from North East India.",
+      "authors": [
+        "Hussain M",
+        "Sharma SR",
+        "Jamil MD"
+      ],
+      "journal": "Annals of Indian Academy of Neurology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30258259/",
+      "exposure": "Alcohol",
+      "cancer": "Hemorrhagic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Hospital-based retrospective series reports only the prevalence of risk factors such as alcohol among young stroke patients, with no incidence estimate for hemorrhagic stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30258259|Alcohol|Ischemic stroke",
+      "pmid": "30258259",
+      "pmcid": "PMC6137636",
+      "published_date": "2018",
+      "title": "A Hospital-Based Study of Stroke in Young from North East India.",
+      "authors": [
+        "Hussain M",
+        "Sharma SR",
+        "Jamil MD"
+      ],
+      "journal": "Annals of Indian Academy of Neurology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30258259/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "The study describes the proportional distribution and risk-factor prevalence in hospitalised young stroke cases, not incident ischemic stroke risk associated with alcohol.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30258259|Alcohol|Stroke",
+      "pmid": "30258259",
+      "pmcid": "PMC6137636",
+      "published_date": "2018",
+      "title": "A Hospital-Based Study of Stroke in Young from North East India.",
+      "authors": [
+        "Hussain M",
+        "Sharma SR",
+        "Jamil MD"
+      ],
+      "journal": "Annals of Indian Academy of Neurology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30258259/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-WRONG-OUTCOME",
+      "reason": "Only prevalence of alcohol consumption among young stroke patients is reported; no incidence measure or comparative risk estimate for stroke is given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "3025932|Eicosapentaenoic acid|Cardiovascular disease",
+      "pmid": "3025932",
+      "pmcid": "",
+      "published_date": "1986-08-01",
+      "title": "The prostacyclin/thromboxane balance is favourably shifted in Greenland Eskimos.",
+      "authors": [
+        "Fischer S",
+        "Weber PC",
+        "Dyerberg J"
+      ],
+      "journal": "Prostaglandins",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/3025932/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DIAGNOSTIC-MECHANISTIC",
+      "reason": "This is a mechanistic comparison of urinary prostacyclin and thromboxane metabolites between Eskimos and Danish controls, without any measurement of incident cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30261698|Mediterranean diet|Cardiovascular disease",
+      "pmid": "30261698",
+      "pmcid": "PMC6210311",
+      "published_date": "2018-09-27",
+      "title": "Associations between Adherence to the Mediterranean Diet and Lifestyle Assessed with the MEDLIFE Index among the Working Population.",
+      "authors": [
+        "Pavičić Žeželj S",
+        "Kenđel Jovanović G",
+        "Dragaš Zubalj N",
+        "Mićović V",
+        "Sesar Ž"
+      ],
+      "journal": "International journal of environmental research and public health",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30261698/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The cross-sectional analysis relates Mediterranean lifestyle adherence to cardiovascular risk factors such as body fat and lipids, with no incident cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30261957|Docosahexaenoic acid|Peripheral artery disease",
+      "pmid": "30261957",
+      "pmcid": "",
+      "published_date": "2018-10-02",
+      "title": "Marine n-3 Fatty Acids and the Risk of Peripheral Arterial Disease.",
+      "authors": [
+        "Lasota AN",
+        "Grønholdt MM",
+        "Bork CS",
+        "Lundbye-Christensen S",
+        "Overvad K",
+        "Schmidt EB"
+      ],
+      "journal": "Journal of the American College of Cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Danish case-cohort study reports an adjusted hazard ratio for incident peripheral arterial disease by adipose tissue docosahexaenoic acid content.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.79,
+        "effect_type": "HR",
+        "ci_lower": 0.59,
+        "ci_upper": 1.06,
+        "p_value": 0.11477680688191844,
+        "ci_confidence_level": 95,
+        "total_n": 4074,
+        "cases": 870,
+        "comparison_type": "Higher versus lower",
+        "design": "case-cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "Danish Diet, Cancer and Health cohort",
+        "ethnicity": "NA",
+        "population": "Adults from the Danish Diet, Cancer and Health cohort",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "After a median follow-up of 13.5 years, 870 validated cases of PAD were identified and included together with a randomly drawn subcohort of 3,204 participants using weighted Cox regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods; total_n derived from reported group counts 870 + 3204 = 4074"
+          },
+          "cases": {
+            "excerpt": "After a median follow-up of 13.5 years, 870 validated cases of PAD were identified and included together with a randomly drawn subcohort of 3,204 participants using weighted Cox regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "In multivariable analyses using the lowest quintile as the reference and adjusting for established risk factors for PAD, we found a statistically significant lower rate of PAD in the highest quintile of eicosapentaenoic acid (EPA) (hazard ratio [HR]: 0.55; 95% confidence interval [CI]: 0.41 to 0.74) and a nonsignificant lower rate for docosahexaenoic acid (HR: 0.79; 95% CI: 0.59 to 1.06).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In multivariable analyses using the lowest quintile as the reference and adjusting for established risk factors for PAD, we found a statistically significant lower rate of PAD in the highest quintile of eicosapentaenoic acid (EPA) (hazard ratio [HR]: 0.55; 95% confidence interval [CI]: 0.41 to 0.74) and a nonsignificant lower rate for docosahexaenoic acid (HR: 0.79; 95% CI: 0.59 to 1.06).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "using the lowest quintile as the reference",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In this case-cohort study based on data from the Danish Diet, Cancer and Health cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "adipose tissue biopsies were taken from the buttocks of all participants at baseline. After a median follow-up of 13.5 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Danish Diet, Cancer and Health cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Danish Diet, Cancer and Health cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Adipose tissue samples were analyzed by gas chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.1494674531848201,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "30261957|Eicosapentaenoic acid|Peripheral artery disease",
+      "pmid": "30261957",
+      "pmcid": "",
+      "published_date": "2018-10-02",
+      "title": "Marine n-3 Fatty Acids and the Risk of Peripheral Arterial Disease.",
+      "authors": [
+        "Lasota AN",
+        "Grønholdt MM",
+        "Bork CS",
+        "Lundbye-Christensen S",
+        "Overvad K",
+        "Schmidt EB"
+      ],
+      "journal": "Journal of the American College of Cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+      "exposure": "Eicosapentaenoic acid",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Danish case-cohort study reports an adjusted hazard ratio for incident peripheral arterial disease by adipose tissue eicosapentaenoic acid content.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.55,
+        "effect_type": "HR",
+        "ci_lower": 0.41,
+        "ci_upper": 0.74,
+        "p_value": 7.227179607084144e-05,
+        "ci_confidence_level": 95,
+        "total_n": 4074,
+        "cases": 870,
+        "comparison_type": "Higher versus lower",
+        "design": "case-cohort",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "Danish Diet, Cancer and Health cohort",
+        "ethnicity": "NA",
+        "population": "Adults from the Danish Diet, Cancer and Health cohort",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "After a median follow-up of 13.5 years, 870 validated cases of PAD were identified and included together with a randomly drawn subcohort of 3,204 participants using weighted Cox regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods; total_n derived from reported group counts 870 + 3204 = 4074"
+          },
+          "cases": {
+            "excerpt": "After a median follow-up of 13.5 years, 870 validated cases of PAD were identified and included together with a randomly drawn subcohort of 3,204 participants using weighted Cox regression.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "In multivariable analyses using the lowest quintile as the reference and adjusting for established risk factors for PAD, we found a statistically significant lower rate of PAD in the highest quintile of eicosapentaenoic acid (EPA) (hazard ratio [HR]: 0.55; 95% confidence interval [CI]: 0.41 to 0.74) and a nonsignificant lower rate for docosahexaenoic acid (HR: 0.79; 95% CI: 0.59 to 1.06).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In multivariable analyses using the lowest quintile as the reference and adjusting for established risk factors for PAD, we found a statistically significant lower rate of PAD in the highest quintile of eicosapentaenoic acid (EPA) (hazard ratio [HR]: 0.55; 95% confidence interval [CI]: 0.41 to 0.74) and a nonsignificant lower rate for docosahexaenoic acid (HR: 0.79; 95% CI: 0.59 to 1.06).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "In multivariable analyses using the lowest quintile as the reference",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "In this case-cohort study based on data from the Danish Diet, Cancer and Health cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "After a median follow-up of 13.5 years, 870 validated cases of PAD were identified",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "Danish Diet, Cancer and Health cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "Danish Diet, Cancer and Health cohort",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Adipose tissue samples were analyzed by gas chromatography.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30261957/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.15063874417019799,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 81.8,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "30261958|Docosahexaenoic acid|Peripheral artery disease",
+      "pmid": "30261958",
+      "pmcid": "",
+      "published_date": "2018-10-02",
+      "title": "Marine n-3 Fatty Acids and Vascular Disease: Solid Evidence in a Sea of Uncertainties.",
+      "authors": [
+        "De Caterina R",
+        "Madonna R"
+      ],
+      "journal": "Journal of the American College of Cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30261958/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Peripheral artery disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "This is an editorial commentary without original data on docosahexaenoic acid and incident peripheral arterial disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

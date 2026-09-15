@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T04:14:20.749279-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "2322737|Dairy|Myocardial infarction",
+    "2322737|Processed meat intake|Cardiovascular disease",
+    "2322737|Processed meat intake|Coronary heart disease",
+    "2322737|Processed meat intake|Myocardial infarction",
+    "23230101|Calcium|Cardiovascular disease",
+    "23232539|Soy|Cardiovascular disease",
+    "23232985|Calcium|Cardiovascular disease",
+    "23232985|Mineral supplements|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 2322737|Dairy|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "2322737|Dairy|Myocardial infarction",
+      "pmid": "2322737",
+      "pmcid": "PMC1662535",
+      "published_date": "1990-03-24",
+      "title": "Association between certain foods and risk of acute myocardial infarction in women.",
+      "authors": [
+        "Gramenzi A",
+        "Gentile A",
+        "Fasoli M",
+        "Negri E",
+        "Parazzini F",
+        "La Vecchia C"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+      "exposure": "Dairy",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study of food consumption and incident acute myocardial infarction in women reports an odds ratio for butter, a dairy food, allowing a dairy-related MI estimate.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 2.3,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 936,
+        "cases": 287,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "30 hospitals with coronary care units in northern Italy",
+        "ethnicity": "NA",
+        "population": "Women hospitalised with acute myocardial infarction and hospital controls with acute disorders unrelated to ischaemic heart disease",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "287 Women who had had an acute myocardial infarction (median age 49, range 22-69 years) and 649 controls with acute disorders unrelated to ischaemic heart disease (median age 50, range 21-69 years) admitted to hospital during 1983-9.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods; total_n derived from reported group counts 287 + 649 = 936"
+          },
+          "cases": {
+            "excerpt": "287 Women who had had an acute myocardial infarction (median age 49, range 22-69 years) and 649 controls with acute disorders unrelated to ischaemic heart disease (median age 50, range 21-69 years) admitted to hospital during 1983-9.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The risk of acute myocardial infarction was directly associated with frequency of consumption of meat (odds ratio 1.5 for upper v lower thirds of consumption), ham and salami (1.4), butter (2.3), total fat added to food (1.6), and coffee (2.8).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "odds ratio 1.5 for upper v lower thirds of consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Case-control study conducted over five years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "admitted to hospital during 1983-9",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "30 Hospitals with coronary care units in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "30 Hospitals with coronary care units in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, setting"
+          },
+          "gender": {
+            "excerpt": "Association between certain foods and risk of acute myocardial infarction in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "Frequency of consumption of various foods and odds ratios of risks associated with these foods.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, main outcome measures"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "2322737|Processed meat intake|Cardiovascular disease",
+      "pmid": "2322737",
+      "pmcid": "PMC1662535",
+      "published_date": "1990-03-24",
+      "title": "Association between certain foods and risk of acute myocardial infarction in women.",
+      "authors": [
+        "Gramenzi A",
+        "Gentile A",
+        "Fasoli M",
+        "Negri E",
+        "Parazzini F",
+        "La Vecchia C"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+      "exposure": "Processed meat intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study endpoint is acute myocardial infarction only, not a composite cardiovascular disease incidence endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2322737|Processed meat intake|Coronary heart disease",
+      "pmid": "2322737",
+      "pmcid": "PMC1662535",
+      "published_date": "1990-03-24",
+      "title": "Association between certain foods and risk of acute myocardial infarction in women.",
+      "authors": [
+        "Gramenzi A",
+        "Gentile A",
+        "Fasoli M",
+        "Negri E",
+        "Parazzini F",
+        "La Vecchia C"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+      "exposure": "Processed meat intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Results are reported for acute myocardial infarction only, with no coronary heart disease incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "2322737|Processed meat intake|Myocardial infarction",
+      "pmid": "2322737",
+      "pmcid": "PMC1662535",
+      "published_date": "1990-03-24",
+      "title": "Association between certain foods and risk of acute myocardial infarction in women.",
+      "authors": [
+        "Gramenzi A",
+        "Gentile A",
+        "Fasoli M",
+        "Negri E",
+        "Parazzini F",
+        "La Vecchia C"
+      ],
+      "journal": "BMJ (Clinical research ed.)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+      "exposure": "Processed meat intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control study reports an odds ratio for ham and salami consumption, a processed meat exposure, and incident acute myocardial infarction in women.",
+      "missing_key_fields": [
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.4,
+        "effect_type": "OR",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 936,
+        "cases": 287,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Italy",
+        "location": "30 hospitals with coronary care units in northern Italy",
+        "ethnicity": "NA",
+        "population": "Women hospitalised with acute myocardial infarction and hospital controls with acute disorders unrelated to ischaemic heart disease",
+        "gender": "female",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "287 Women who had had an acute myocardial infarction (median age 49, range 22-69 years) and 649 controls with acute disorders unrelated to ischaemic heart disease (median age 50, range 21-69 years) admitted to hospital during 1983-9.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods; total_n derived from reported group counts 287 + 649 = 936"
+          },
+          "cases": {
+            "excerpt": "287 Women who had had an acute myocardial infarction (median age 49, range 22-69 years) and 649 controls with acute disorders unrelated to ischaemic heart disease (median age 50, range 21-69 years) admitted to hospital during 1983-9.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "The risk of acute myocardial infarction was directly associated with frequency of consumption of meat (odds ratio 1.5 for upper v lower thirds of consumption), ham and salami (1.4), butter (2.3), total fat added to food (1.6), and coffee (2.8).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "odds ratio 1.5 for upper v lower thirds of consumption",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "Case-control study conducted over five years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "admitted to hospital during 1983-9",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "30 Hospitals with coronary care units in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, setting"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "30 Hospitals with coronary care units in northern Italy",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, setting"
+          },
+          "gender": {
+            "excerpt": "Association between certain foods and risk of acute myocardial infarction in women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "title"
+          },
+          "exposure_measurement": {
+            "excerpt": "Frequency of consumption of various foods and odds ratios of risks associated with these foods.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2322737/",
+            "location": "abstract, main outcome measures"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "23230101|Calcium|Cardiovascular disease",
+      "pmid": "23230101",
+      "pmcid": "PMC3609509",
+      "published_date": "2013-04-01",
+      "title": "Coronary calcium score predicts cardiovascular mortality in diabetes: diabetes heart study.",
+      "authors": [
+        "Agarwal S",
+        "Cox AJ",
+        "Herrington DM",
+        "Jorgensen NW",
+        "Xu J",
+        "Freedman BI",
+        "Carr JJ",
+        "Bowden DW"
+      ],
+      "journal": "Diabetes care",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23230101/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure is coronary artery calcium score on imaging, not dietary or circulating calcium, and the outcome is cardiovascular mortality.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23232539|Soy|Cardiovascular disease",
+      "pmid": "23232539",
+      "pmcid": "",
+      "published_date": "2013-02-01",
+      "title": "[Dietary isolated isoflavone supplements for peri- and postmenopausal women: risks and questionable benefits].",
+      "authors": [
+        "Andres S",
+        "Lampen A"
+      ],
+      "journal": "Bundesgesundheitsblatt, Gesundheitsforschung, Gesundheitsschutz",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23232539/",
+      "exposure": "Soy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review and risk assessment of isolated isoflavone supplements without original study results.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23232985|Calcium|Cardiovascular disease",
+      "pmid": "23232985",
+      "pmcid": "PMC3531793",
+      "published_date": "2013-01-01",
+      "title": "Vitamin D, calcium, and atherosclerotic risk: evidence from serum levels and supplementation studies.",
+      "authors": [
+        "Lutsey PL",
+        "Michos ED"
+      ],
+      "journal": "Current atherosclerosis reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23232985/",
+      "exposure": "Calcium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review summarising evidence on vitamin D and calcium and cardiovascular risk, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "23232985|Mineral supplements|Cardiovascular disease",
+      "pmid": "23232985",
+      "pmcid": "PMC3531793",
+      "published_date": "2013-01-01",
+      "title": "Vitamin D, calcium, and atherosclerotic risk: evidence from serum levels and supplementation studies.",
+      "authors": [
+        "Lutsey PL",
+        "Michos ED"
+      ],
+      "journal": "Current atherosclerosis reports",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/23232985/",
+      "exposure": "Mineral supplements",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of serum levels and supplementation studies without original primary data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

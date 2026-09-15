@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-14T02:39:06.234307-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "32433046|Dairy|Cardiovascular disease",
+    "32433046|Dairy|Stroke",
+    "32433733|Beta-carotene|Atherosclerotic cardiovascular disease",
+    "32433733|Beta-carotene|Cardiovascular disease",
+    "32809893|Protease|Stroke",
+    "33183526|Caffeine|Heart failure"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 32809893|Protease|Stroke",
+  "results": [
+    {
+      "context_id": "32433046|Dairy|Cardiovascular disease",
+      "pmid": "32433046",
+      "pmcid": "PMC7249710",
+      "published_date": "2020-05-20",
+      "title": "Association of cardiovascular diseases with milk intake among general Chinese adults.",
+      "authors": [
+        "Wang XY",
+        "Liu FC",
+        "Yang XL",
+        "Li JX",
+        "Cao J",
+        "Lu XF",
+        "Huang JF",
+        "Li Y",
+        "Chen JC",
+        "Zhao LC",
+        "Shen C",
+        "Hu DS",
+        "Zhao YX",
+        "Yu L",
+        "Liu XQ",
+        "Wu XP",
+        "Gu DF"
+      ],
+      "journal": "Chinese medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+      "exposure": "Dairy",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective Chinese cohort reporting adjusted hazard ratios for incident cardiovascular disease per increment of daily milk (dairy) intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.89,
+        "effect_type": "HR",
+        "ci_lower": 0.85,
+        "ci_upper": 0.94,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 91757,
+        "cases": 3877,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "NA",
+        "ethnicity": "Chinese",
+        "population": "General Chinese adults",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among the 91,757 participants with a median follow-up period of 5.8 years, we documented 3877 CVD cases and 4091 all-cause deaths.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "cases": {
+            "excerpt": "Among the 91,757 participants with a median follow-up period of 5.8 years, we documented 3877 CVD cases and 4091 all-cause deaths.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "Compared with participants who never consumed milk, the multivariate-adjusted HRs (95% CIs) of CVD incidence for 1 to 150 g/day, 151 to 299 g/day, and ≥300 g/day were 0.94 (0.86-1.03) (P > 0.05), 0.77 (0.66-0.89) (P < 0.05), and 0.59 (0.40-0.89) (P < 0.05), respectively; each 100 g increase of daily milk intake was associated with 11% lower risk of CVD incidence (HR, 0.89; 95% CI: 0.85-0.94; P < 0.001), and 11% lower risk of CVD mortality (HR, 0.89; 95% CI: 0.82-0.97; P = 0.008) after adjustment for age, sex, residential area, geographic region, education level, family history of CVD, smoking, alcohol drinking, physical activity level, body mass index, and healthy diet status (ideal or not).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with participants who never consumed milk, the multivariate-adjusted HRs (95% CIs) of CVD incidence for 1 to 150 g/day, 151 to 299 g/day, and ≥300 g/day were 0.94 (0.86-1.03) (P > 0.05), 0.77 (0.66-0.89) (P < 0.05), and 0.59 (0.40-0.89) (P < 0.05), respectively; each 100 g increase of daily milk intake was associated with 11% lower risk of CVD incidence (HR, 0.89; 95% CI: 0.85-0.94; P < 0.001), and 11% lower risk of CVD mortality (HR, 0.89; 95% CI: 0.82-0.97; P = 0.008) after adjustment for age, sex, residential area, geographic region, education level, family history of CVD, smoking, alcohol drinking, physical activity level, body mass index, and healthy diet status (ideal or not).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "95% CI: 0.85-0.94; P < 0.001",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "each 100 g increase of daily milk intake",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "Cox proportional hazard regression models were used to calculate hazard ratios (HRs)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "median follow-up period of 5.8 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "among general Chinese adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Title/Objective"
+          },
+          "ethnicity": {
+            "excerpt": "evidence among the Chinese population was limited",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Background"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "their information on milk intake were collected through standardized questionnaires",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "32433046|Dairy|Stroke",
+      "pmid": "32433046",
+      "pmcid": "PMC7249710",
+      "published_date": "2020-05-20",
+      "title": "Association of cardiovascular diseases with milk intake among general Chinese adults.",
+      "authors": [
+        "Wang XY",
+        "Liu FC",
+        "Yang XL",
+        "Li JX",
+        "Cao J",
+        "Lu XF",
+        "Huang JF",
+        "Li Y",
+        "Chen JC",
+        "Zhao LC",
+        "Shen C",
+        "Hu DS",
+        "Zhao YX",
+        "Yu L",
+        "Liu XQ",
+        "Wu XP",
+        "Gu DF"
+      ],
+      "journal": "Chinese medical journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+      "exposure": "Dairy",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same prospective Chinese cohort separately reports incident stroke in relation to daily milk intake, although only spline significance values are given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 91757,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "Asia",
+        "country": "China",
+        "location": "NA",
+        "ethnicity": "Chinese",
+        "population": "General Chinese adults",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Among the 91,757 participants with a median follow-up period of 5.8 years, we documented 3877 CVD cases and 4091 all-cause deaths.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "Cox proportional hazard regression models were used to calculate hazard ratios (HRs)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "median follow-up period of 5.8 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "among general Chinese adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Title/Objective"
+          },
+          "ethnicity": {
+            "excerpt": "evidence among the Chinese population was limited",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Background"
+          },
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "their information on milk intake were collected through standardized questionnaires",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32433046/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "32433733|Beta-carotene|Atherosclerotic cardiovascular disease",
+      "pmid": "32433733",
+      "pmcid": "PMC7398780",
+      "published_date": "2020-08-01",
+      "title": "β-Carotene Oxygenase 1 Activity Modulates Circulating Cholesterol Concentrations in Mice and Humans.",
+      "authors": [
+        "Amengual J",
+        "Coronel J",
+        "Marques C",
+        "Aradillas-García C",
+        "Morales JMV",
+        "Andrade FCD",
+        "Erdman JW",
+        "Teran-Garcia M"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32433733/",
+      "exposure": "Beta-carotene",
+      "cancer": "Atherosclerotic cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "Outcomes are circulating cholesterol concentrations in mice and young adults, with no incident atherosclerotic cardiovascular disease endpoint.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "32433733|Beta-carotene|Cardiovascular disease",
+      "pmid": "32433733",
+      "pmcid": "PMC7398780",
+      "published_date": "2020-08-01",
+      "title": "β-Carotene Oxygenase 1 Activity Modulates Circulating Cholesterol Concentrations in Mice and Humans.",
+      "authors": [
+        "Amengual J",
+        "Coronel J",
+        "Marques C",
+        "Aradillas-García C",
+        "Morales JMV",
+        "Andrade FCD",
+        "Erdman JW",
+        "Teran-Garcia M"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32433733/",
+      "exposure": "Beta-carotene",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The study reports cholesterol concentrations and BCO1 genotype effects, not incidence of cardiovascular disease.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "32809893|Protease|Stroke",
+      "pmid": "32809893",
+      "pmcid": "PMC7660754",
+      "published_date": "2020-09-01",
+      "title": "Legumain in Acute Coronary Syndromes: A Substudy of the PLATO (Platelet Inhibition and Patient Outcomes) Trial.",
+      "authors": [
+        "Gregersen I",
+        "Michelsen AE",
+        "Lunde NN",
+        "Åkerblom A",
+        "Lakic TG",
+        "Skjelland M",
+        "Ryeng Skagen K",
+        "Becker RC",
+        "Lindbäck J",
+        "Himmelmann A",
+        "Solberg R",
+        "Johansen HT",
+        "James SK",
+        "Siegbahn A",
+        "Storey RF",
+        "Kontny F",
+        "Aukrust P",
+        "Ueland T",
+        "Wallentin L",
+        "Halvorsen B"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+      "exposure": "Protease",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective substudy relating serum levels of the cysteine protease legumain to subsequent incident stroke with endpoint-specific hazard ratios.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.57,
+        "effect_type": "HR",
+        "ci_lower": 0.37,
+        "ci_upper": 0.88,
+        "p_value": 0.0114,
+        "ci_confidence_level": 95,
+        "total_n": 4883,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients with acute coronary syndrome in the PLATO trial",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The aim of the study was to investigate the association of legumain with clinical outcome in a large cohort of patients with acute coronary syndrome. Methods and Results Serum levels of legumain were analyzed in 4883 patients with acute coronary syndrome from a substudy of the PLATO (Platelet Inhibition and Patient Outcomes) trial.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Methods and Results"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "The association remained significant after adjustment for important clinical and demographic variables (HR, 1.10; 95% CI, 1.02-1.19; <i>P</i>=0.013) but not in the fully adjusted model. Legumain levels at 1 month were not associated with the composite end point but were negatively associated with stroke (HR, 0.62; 95% CI, 0.44-0.88; <i>P</i>=0.0069), including in the fully adjusted model (HR, 0.57; 95% CI, 0.37-0.88; <i>P</i>=0.0114).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "Legumain levels at 1 month were not associated with the composite end point but were negatively associated with stroke (HR, 0.62; 95% CI, 0.44-0.88; <i>P</i>=0.0069), including in the fully adjusted model (HR, 0.57; 95% CI, 0.37-0.88; <i>P</i>=0.0114).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Results"
+          },
+          "p_value": {
+            "excerpt": "Legumain levels at 1 month were not associated with the composite end point but were negatively associated with stroke (HR, 0.62; 95% CI, 0.44-0.88; <i>P</i>=0.0069), including in the fully adjusted model (HR, 0.57; 95% CI, 0.37-0.88; <i>P</i>=0.0114).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Results"
+          },
+          "comparison": {
+            "excerpt": "high levels of legumain at 1 month and decreased occurrence of stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Conclusions"
+          },
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Methods and Results"
+          },
+          "timing": {
+            "excerpt": "Levels were analyzed at admission and after 1 month follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Methods and Results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Serum levels of legumain were analyzed",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32809893/",
+            "location": "Methods and Results"
+          }
+        },
+        "p_value_reported_as": "0.0114",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "33183526|Caffeine|Heart failure",
+      "pmid": "33183526",
+      "pmcid": "",
+      "published_date": "2020-12-01",
+      "title": "Coffee consumption and risk of heart failure in the Physicians' Health Study.",
+      "authors": [
+        "Bodar V",
+        "Chen J",
+        "Sesso HD",
+        "Gaziano JM",
+        "Djoussé L"
+      ],
+      "journal": "Clinical nutrition ESPEN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+      "exposure": "Caffeine",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Prospective cohort of male physicians reporting hazard ratios for incident heart failure across quintiles of dietary caffeine intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.15,
+        "effect_type": "HR",
+        "ci_lower": 0.92,
+        "ci_upper": 1.44,
+        "p_value": 0.22139502876591655,
+        "ci_confidence_level": 95,
+        "total_n": 20433,
+        "cases": 901,
+        "comparison_type": "Higher versus lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Middle-aged and older male physicians in the Physicians' Health Study",
+        "gender": "male",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We prospectively studied 20,433 middle-aged and older men from the Physicians' Health Study (PHS).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Methods"
+          },
+          "cases": {
+            "excerpt": "During a mean follow-up of 9.3 years, 901 new cases of HF were reported.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Results"
+          },
+          "effect_size": {
+            "excerpt": "In a secondary analysis, dietary caffeine intake was not associated with HF risk: multivariable adjusted HR (95% CI) were 1.00 (reference), 1.07 (0.87-1.31), 0.95 (0.77-1.18), 1.06 (0.86-1.31), and 1.15 (0.92-1.44) across consecutive quintiles of dietary caffeine (P for linear trend - 0.34). We found no association between either coffee consumption or dietary caffeine intake with HF risk among US male physicians.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Results"
+          },
+          "confidence_interval": {
+            "excerpt": "In a secondary analysis, dietary caffeine intake was not associated with HF risk: multivariable adjusted HR (95% CI) were 1.00 (reference), 1.07 (0.87-1.31), 0.95 (0.77-1.18), 1.06 (0.86-1.31), and 1.15 (0.92-1.44) across consecutive quintiles of dietary caffeine (P for linear trend - 0.34).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "across consecutive quintiles of dietary caffeine (P for linear trend - 0.34)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Results"
+          },
+          "design": {
+            "excerpt": "We used Cox proportional hazard models to compute the hazard ratios (HR)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Methods"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 9.3 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Results"
+          },
+          "continent": {
+            "excerpt": "among US male physicians",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Conclusion"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "We prospectively studied 20,433 middle-aged and older men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Coffee consumption was assessed using a semi-quantitative food frequency questionnaire.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33183526/",
+            "location": "Methods"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11429412123409467,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

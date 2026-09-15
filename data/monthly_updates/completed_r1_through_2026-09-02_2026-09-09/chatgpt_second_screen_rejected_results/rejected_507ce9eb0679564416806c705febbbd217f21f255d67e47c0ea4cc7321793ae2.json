@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T15:52:04.781708-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "33626384|Choline|Coronary heart disease",
+    "33626539|Vitamin D|Cardiovascular disease",
+    "33628345|Mediterranean diet|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 33628345|Mediterranean diet|Stroke",
+  "results": [
+    {
+      "context_id": "33626384|Choline|Coronary heart disease",
+      "pmid": "33626384",
+      "pmcid": "PMC8085024",
+      "published_date": "2021-06-01",
+      "title": "Plasma trimethylamine N-oxide (TMAO) levels predict future risk of coronary artery disease in apparently healthy individuals in the EPIC-Norfolk prospective population study.",
+      "authors": [
+        "Tang WHW",
+        "Li XS",
+        "Wu Y",
+        "Wang Z",
+        "Khaw KT",
+        "Wareham NJ",
+        "Nieuwdorp M",
+        "Boekholdt SM",
+        "Hazen SL"
+      ],
+      "journal": "American heart journal",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33626384/",
+      "exposure": "Choline",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The abstract reports incident composite cardiovascular disease rather than a separate coronary heart disease incidence estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33626539|Vitamin D|Cardiovascular disease",
+      "pmid": "33626539",
+      "pmcid": "",
+      "published_date": "2020",
+      "title": "Impact of Vitamin D and Vitamin D Receptor on Risk of Cardiovascular Diseases in Children and Adolescents with Obesity in Sichuan, China: A Cross-Sectional Study.",
+      "authors": [
+        "Xie H",
+        "Min M",
+        "Guo S",
+        "Xian Y",
+        "Yang F",
+        "Wang X",
+        "Cui Y",
+        "Li Y",
+        "Liu X"
+      ],
+      "journal": "Annals of nutrition & metabolism",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33626539/",
+      "exposure": "Vitamin D",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The cross-sectional study reports lipid biomarkers of cardiovascular risk rather than cardiovascular disease incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "33628345|Mediterranean diet|Stroke",
+      "pmid": "33628345",
+      "pmcid": "PMC7886311",
+      "published_date": "2021",
+      "title": "Adherence to the Mediterranean diet decreases the risk of stroke in the Lebanese population: a case-control study.",
+      "authors": [
+        "El-Hajj M",
+        "Salameh P",
+        "Rachidi S",
+        "Al-Hajje A",
+        "Hosseini H"
+      ],
+      "journal": "Pharmacy practice",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This human case-control study reports the association between Mediterranean diet adherence and incident stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 0.1,
+        "effect_type": "OR",
+        "ci_lower": 0.04,
+        "ci_upper": 0.24,
+        "p_value": 0.001,
+        "ci_confidence_level": 95,
+        "total_n": 650,
+        "cases": 205,
+        "comparison_type": "Higher versus lower",
+        "design": "hospital-based case-control study",
+        "timing": "January 1, 2015 to December 31, 2016",
+        "continent": null,
+        "country": "Lebanon",
+        "location": "Lebanon",
+        "ethnicity": "NA",
+        "population": "Lebanese hospital patients with stroke and hospitalized stroke-free controls",
+        "gender": "NA",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Around 205 stroke cases and 445 hospitalized stroke-free patients were included in this study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, results; total_n derived from reported group counts 205 + 445 = 650"
+          },
+          "cases": {
+            "excerpt": "Around 205 stroke cases and 445 hospitalized stroke-free patients were included in this study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, results"
+          },
+          "effect_size": {
+            "excerpt": "High adherence to MeD was associated with a decreased risk of stroke, OR 0.1 (95%CI, 0.04-0.24; p<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "High adherence to MeD was associated with a decreased risk of stroke, OR 0.1 (95%CI, 0.04-0.24; p<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "High adherence to MeD was associated with a decreased risk of stroke, OR 0.1 (95%CI, 0.04-0.24; p<0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, methods"
+          },
+          "timing": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": {
+            "excerpt": "A hospital based case-control study was conducted in Lebanon",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, methods"
+          },
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "Data were collected prospectively using a standardized questionnaire. Adherence to the MeD was assessed based on the total number of points a patient can have on the MeD scale.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33628345/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "<0.001",
+        "p_value_is_exact": false,
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 30.0,
+        "grade": "Fair"
+      }
+    }
+  ]
+}

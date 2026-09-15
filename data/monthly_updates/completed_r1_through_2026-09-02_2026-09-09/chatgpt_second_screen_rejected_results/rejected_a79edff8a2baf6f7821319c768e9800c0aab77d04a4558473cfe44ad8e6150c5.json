@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T18:02:17.000717-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "37162926|Sugar-sweetened beverage intake|Cardiovascular disease",
+    "37162926|Sugar-sweetened beverage intake|Coronary heart disease",
+    "37162926|Sugar-sweetened beverage intake|Stroke",
+    "37164634|Blueberry|Cardiovascular disease",
+    "37164634|Cranberry|Cardiovascular disease",
+    "37165232|Alcohol|Cardiovascular disease",
+    "37165232|Nitric oxide|Cardiovascular disease",
+    "37165232|Resveratrol|Cardiovascular disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 37162926|Sugar-sweetened beverage intake|Cardiovascular disease",
+  "results": [
+    {
+      "context_id": "37162926|Sugar-sweetened beverage intake|Cardiovascular disease",
+      "pmid": "37162926",
+      "pmcid": "PMC10168425",
+      "published_date": "2023-04-24",
+      "title": "Sugar- or artificially-sweetened beverage consumption, physical activity, and risk of cardiovascular disease in US adults.",
+      "authors": [
+        "Pacheco LS",
+        "Tobias DK",
+        "Li Y",
+        "Bhupathiraju SN",
+        "Willett WC",
+        "Ludwig DS",
+        "Ebbeling CB",
+        "Haslam DE",
+        "Drouin-Chartier JP",
+        "Hu FB",
+        "Guasch-Ferré M"
+      ],
+      "journal": "medRxiv : the preprint server for health sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+      "exposure": "Sugar-sweetened beverage intake",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports incident cardiovascular disease associated with sugar-sweetened beverage intake.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": 1.21,
+        "effect_type": "HR",
+        "ci_lower": 1.12,
+        "ci_upper": 1.32,
+        "p_value": 5.4208576136486895e-06,
+        "ci_confidence_level": 95,
+        "total_n": 105148,
+        "cases": 13269,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "Nurses' Health Study 1980-2016 and Health Professional's Follow-up Study 1986-2016",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Women in the Nurses' Health Study and men in the Health Professional's Follow-up Study who were free from chronic diseases at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016), who were free from chronic diseases at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence; total_n derived from reported group counts 65730 + 39418 = 105148"
+          },
+          "cases": {
+            "excerpt": "A total of 13,269 cardiovascular events were ascertained during 3,001,213 person-years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, results sentence"
+          },
+          "effect_size": {
+            "excerpt": "Compared with those that never/rarely consumed SSBs or ASBs, HR and 95% CI for cardiovascular disease for participants consuming ≥2 servings/day were 1.21 (95% CI,1.12 to 1.32; <i>P</i>-trend<0.001) and 1.03 (95% CI, 0.97 to 1.09; <i>P</i>-trend=0.06), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, results sentence"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with those that never/rarely consumed SSBs or ASBs, HR and 95% CI for cardiovascular disease for participants consuming ≥2 servings/day were 1.21 (95% CI,1.12 to 1.32; <i>P</i>-trend<0.001) and 1.03 (95% CI, 0.97 to 1.09; <i>P</i>-trend=0.06), respectively.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, results sentence"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "Compared with those that never/rarely consumed SSBs or ASBs, HR and 95% CI for cardiovascular disease for participants consuming ≥2 servings/day",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, results sentence"
+          },
+          "design": {
+            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "risk of cardiovascular disease in US adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "SSBs and ASBs were assessed every 4-years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.041914813891295415,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "37162926|Sugar-sweetened beverage intake|Coronary heart disease",
+      "pmid": "37162926",
+      "pmcid": "PMC10168425",
+      "published_date": "2023-04-24",
+      "title": "Sugar- or artificially-sweetened beverage consumption, physical activity, and risk of cardiovascular disease in US adults.",
+      "authors": [
+        "Pacheco LS",
+        "Tobias DK",
+        "Li Y",
+        "Bhupathiraju SN",
+        "Willett WC",
+        "Ludwig DS",
+        "Ebbeling CB",
+        "Haslam DE",
+        "Drouin-Chartier JP",
+        "Hu FB",
+        "Guasch-Ferré M"
+      ],
+      "journal": "medRxiv : the preprint server for health sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+      "exposure": "Sugar-sweetened beverage intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports a qualitative endpoint-specific coronary heart disease incidence result for sugar-sweetened beverage intake.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 105148,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "Nurses' Health Study 1980-2016 and Health Professional's Follow-up Study 1986-2016",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Women in the Nurses' Health Study and men in the Health Professional's Follow-up Study who were free from chronic diseases at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016), who were free from chronic diseases at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence; total_n derived from reported group counts 65730 + 39418 = 105148"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "risk of cardiovascular disease in US adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "SSBs and ASBs were assessed every 4-years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "37162926|Sugar-sweetened beverage intake|Stroke",
+      "pmid": "37162926",
+      "pmcid": "PMC10168425",
+      "published_date": "2023-04-24",
+      "title": "Sugar- or artificially-sweetened beverage consumption, physical activity, and risk of cardiovascular disease in US adults.",
+      "authors": [
+        "Pacheco LS",
+        "Tobias DK",
+        "Li Y",
+        "Bhupathiraju SN",
+        "Willett WC",
+        "Ludwig DS",
+        "Ebbeling CB",
+        "Haslam DE",
+        "Drouin-Chartier JP",
+        "Hu FB",
+        "Guasch-Ferré M"
+      ],
+      "journal": "medRxiv : the preprint server for health sciences",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+      "exposure": "Sugar-sweetened beverage intake",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This cohort study reports a qualitative endpoint-specific stroke incidence result for sugar-sweetened beverage intake.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 105148,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort",
+        "timing": "Nurses' Health Study 1980-2016 and Health Professional's Follow-up Study 1986-2016",
+        "continent": "North America",
+        "country": "United States",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Women in the Nurses' Health Study and men in the Health Professional's Follow-up Study who were free from chronic diseases at baseline",
+        "gender": "mixed",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016), who were free from chronic diseases at baseline.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence; total_n derived from reported group counts 65730 + 39418 = 105148"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "timing": {
+            "excerpt": "Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "continent": {
+            "excerpt": "risk of cardiovascular disease in US adults",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Title"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "SSBs and ASBs were assessed every 4-years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
+            "location": "Abstract, methods sentence"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Yes",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "37164634|Blueberry|Cardiovascular disease",
+      "pmid": "37164634",
+      "pmcid": "",
+      "published_date": "2024-01-10",
+      "title": "Blueberry, cranberry, raspberry, and strawberry as modulators of the gut microbiota: target for treatment of gut dysbiosis in chronic kidney disease? From current evidence to future possibilities.",
+      "authors": [
+        "Coutinho-Wolino KS",
+        "Melo MFS",
+        "Mota JC",
+        "Mafra D",
+        "Guimarães JT",
+        "Stockler-Pinto MB"
+      ],
+      "journal": "Nutrition reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37164634/",
+      "exposure": "Blueberry",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of berries and gut microbiota rather than an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37164634|Cranberry|Cardiovascular disease",
+      "pmid": "37164634",
+      "pmcid": "",
+      "published_date": "2024-01-10",
+      "title": "Blueberry, cranberry, raspberry, and strawberry as modulators of the gut microbiota: target for treatment of gut dysbiosis in chronic kidney disease? From current evidence to future possibilities.",
+      "authors": [
+        "Coutinho-Wolino KS",
+        "Melo MFS",
+        "Mota JC",
+        "Mafra D",
+        "Guimarães JT",
+        "Stockler-Pinto MB"
+      ],
+      "journal": "Nutrition reviews",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37164634/",
+      "exposure": "Cranberry",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of berries and gut microbiota rather than an original human incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37165232|Alcohol|Cardiovascular disease",
+      "pmid": "37165232",
+      "pmcid": "PMC10264472",
+      "published_date": "2023-07-01",
+      "title": "Alcohol and the vasculature: a love-hate relationship?",
+      "authors": [
+        "Li H",
+        "Xia N"
+      ],
+      "journal": "Pflugers Archiv : European journal of physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37165232/",
+      "exposure": "Alcohol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37165232|Nitric oxide|Cardiovascular disease",
+      "pmid": "37165232",
+      "pmcid": "PMC10264472",
+      "published_date": "2023-07-01",
+      "title": "Alcohol and the vasculature: a love-hate relationship?",
+      "authors": [
+        "Li H",
+        "Xia N"
+      ],
+      "journal": "Pflugers Archiv : European journal of physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37165232/",
+      "exposure": "Nitric oxide",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "37165232|Resveratrol|Cardiovascular disease",
+      "pmid": "37165232",
+      "pmcid": "PMC10264472",
+      "published_date": "2023-07-01",
+      "title": "Alcohol and the vasculature: a love-hate relationship?",
+      "authors": [
+        "Li H",
+        "Xia N"
+      ],
+      "journal": "Pflugers Archiv : European journal of physiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37165232/",
+      "exposure": "Resveratrol",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-MENDELIAN-RANDOMIZATION",
+      "reason": "The report uses Mendelian randomization or genetic instruments, which this protocol excludes.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

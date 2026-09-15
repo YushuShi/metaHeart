@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-09T22:39:41.145862-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "12885683|Alcohol|Ischemic stroke",
+    "12885683|Alcohol|Stroke",
+    "12888653|Multivitamin|Cardiovascular disease",
+    "12888653|Multivitamin|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 12888653|Multivitamin|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "12885683|Alcohol|Ischemic stroke",
+      "pmid": "12885683",
+      "pmcid": "",
+      "published_date": "2003-07-28",
+      "title": "Cardiorespiratory fitness and the risk for stroke in men.",
+      "authors": [
+        "Kurl S",
+        "Laukkanen JA",
+        "Rauramaa R",
+        "Lakka TA",
+        "Sivenius J",
+        "Salonen JT"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12885683/",
+      "exposure": "Alcohol",
+      "cancer": "Ischemic stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The studied exposure is cardiorespiratory fitness (VO2max); alcohol appears only as a covariate and comparator risk factor, with no alcohol-specific ischemic stroke estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12885683|Alcohol|Stroke",
+      "pmid": "12885683",
+      "pmcid": "",
+      "published_date": "2003-07-28",
+      "title": "Cardiorespiratory fitness and the risk for stroke in men.",
+      "authors": [
+        "Kurl S",
+        "Laukkanen JA",
+        "Rauramaa R",
+        "Lakka TA",
+        "Sivenius J",
+        "Salonen JT"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12885683/",
+      "exposure": "Alcohol",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "The exposure examined is cardiorespiratory fitness, not alcohol consumption, which is only an adjustment variable in the stroke analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12888653|Multivitamin|Cardiovascular disease",
+      "pmid": "12888653",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Multivitamin supplements are inversely associated with risk of myocardial infarction in men and women--Stockholm Heart Epidemiology Program (SHEEP).",
+      "authors": [
+        "Holmquist C",
+        "Larsson S",
+        "Wolk A",
+        "de Faire U"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+      "exposure": "Multivitamin",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "The reported incidence endpoint is first nonfatal myocardial infarction only; no composite cardiovascular disease incidence result is provided.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "12888653|Multivitamin|Myocardial infarction",
+      "pmid": "12888653",
+      "pmcid": "",
+      "published_date": "2003-08-01",
+      "title": "Multivitamin supplements are inversely associated with risk of myocardial infarction in men and women--Stockholm Heart Epidemiology Program (SHEEP).",
+      "authors": [
+        "Holmquist C",
+        "Larsson S",
+        "Wolk A",
+        "de Faire U"
+      ],
+      "journal": "The Journal of nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+      "exposure": "Multivitamin",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Population-based case-control study reporting adjusted odds ratios for multivitamin/dietary supplement use and first nonfatal myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.79,
+        "effect_type": "OR",
+        "ci_lower": 0.63,
+        "ci_upper": 0.98,
+        "p_value": 0.03649920636270416,
+        "ci_confidence_level": 95,
+        "total_n": 2053,
+        "cases": 910,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": "retrospective",
+        "continent": "Europe",
+        "country": "Sweden",
+        "location": "Sweden",
+        "ethnicity": "NA",
+        "population": "Subjects aged 45-70 y residing in Sweden with first nonfatal myocardial infarction and frequency-matched controls (men)",
+        "gender": "male",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The study included 1296 cases (910 men, 386 women) with a first nonfatal MI and 1685 controls (1143 men, 542 women) frequency-matched to the cases by sex, age and hospital catchment area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, methods; total_n derived from reported group counts 910 + 1143 = 2053"
+          },
+          "cases": {
+            "excerpt": "The study included 1296 cases (910 men, 386 women) with a first nonfatal MI and 1685 controls (1143 men, 542 women) frequency-matched to the cases by sex, age and hospital catchment area.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for major cardiovascular risk factors, the OR of MI comparing regular users of supplements with nonusers were 0.79 (95% CI 0.63-0.98) for men and 0.66 (95% CI 0.48-0.91) for women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for major cardiovascular risk factors, the OR of MI comparing regular users of supplements with nonusers were 0.79 (95% CI 0.63-0.98) for men and 0.66 (95% CI 0.48-0.91) for women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, results"
+          },
+          "p_value": null,
+          "comparison": {
+            "excerpt": "comparing regular users of supplements with nonusers",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "data from a large population-based, case-control study of subjects aged 45-70 y residing in Sweden",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "population-based, case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "residing in Sweden, a country in which consumption of fruits and vegetables is relatively low",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": {
+            "excerpt": "subjects aged 45-70 y residing in Sweden",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, methods"
+          },
+          "gender": {
+            "excerpt": "0.79 (95% CI 0.63-0.98) for men",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, results"
+          },
+          "exposure_measurement": {
+            "excerpt": "self-selected use of low dose multivitamin supplements",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12888653/",
+            "location": "abstract, objective"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value_imputed": true,
+        "standard_error": 0.11271450796141148,
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 80.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

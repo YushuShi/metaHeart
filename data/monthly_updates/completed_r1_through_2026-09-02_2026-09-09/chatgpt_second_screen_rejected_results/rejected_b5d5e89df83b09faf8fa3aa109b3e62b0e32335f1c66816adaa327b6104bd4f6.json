@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-14T01:34:05.968784-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "29562428|Potassium|Cardiovascular disease",
+    "29728014|Ceramides|Heart failure",
+    "30378449|Potassium|Atrial fibrillation",
+    "30459161|Iron|Atrial fibrillation",
+    "30459161|Iron|Heart failure",
+    "30571496|Carnitine|Venous thromboembolism"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 29728014|Ceramides|Heart failure",
+  "results": [
+    {
+      "context_id": "29562428|Potassium|Cardiovascular disease",
+      "pmid": "29562428",
+      "pmcid": "",
+      "published_date": "2018-03-24",
+      "title": "[Relationship between overnight urinary sodium to potassium ratio and the risk of cardiovascular disease].",
+      "authors": [
+        "Liu HH",
+        "Gao XM",
+        "Li Y",
+        "Wu Y",
+        "Zhou L",
+        "Mai JZ",
+        "Guo M",
+        "Nie ZQ",
+        "Ou YQ",
+        "Wu YF",
+        "Liu XQ",
+        "Zhao LC"
+      ],
+      "journal": "Zhonghua xin xue guan bing za zhi",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29562428/",
+      "exposure": "Potassium",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-COMPOUND",
+      "reason": "Potassium is assessed only within sodium-to-potassium ratios or combined sodium-potassium groups without a potassium-specific estimate.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "29728014|Ceramides|Heart failure",
+      "pmid": "29728014",
+      "pmcid": "PMC6015315",
+      "published_date": "2018-05-03",
+      "title": "Ceramide Remodeling and Risk of Cardiovascular Events and Mortality.",
+      "authors": [
+        "Peterson LR",
+        "Xanthakis V",
+        "Duncan MS",
+        "Gross S",
+        "Friedrich N",
+        "Völzke H",
+        "Felix SB",
+        "Jiang H",
+        "Sidhu R",
+        "Nauck M",
+        "Jiang X",
+        "Ory DS",
+        "Dörr M",
+        "Vasan RS",
+        "Schaffer JE"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+      "exposure": "Ceramides",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This original cohort analysis reports plasma ceramide ratios in relation to incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.78,
+        "effect_type": "HR",
+        "ci_lower": 0.61,
+        "ci_upper": 1,
+        "p_value": 0.046,
+        "ci_confidence_level": 95,
+        "total_n": 5776,
+        "cases": 236,
+        "comparison_type": "Higher versus lower",
+        "design": "prospective cohort analysis with meta-analysis of two cohorts",
+        "timing": "mean 6 years in FHS and median 5.75 years in SHIP",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "community-based samples from FHS and SHIP",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We developed a liquid chromatography/mass spectrometry assay to quantify plasma C24:0, C22:0, and C16:0 ceramides and ratios of these very-long-chain/long-chain ceramides in 2642 FHS (Framingham Heart Study) participants and in 3134 SHIP (Study of Health in Pomerania) participants.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, methods; total_n derived from reported group counts 2642 + 3134 = 5776"
+          },
+          "cases": {
+            "excerpt": "Over a mean follow-up of 6 years in FHS, there were 88 CHD and 90 heart failure (HF) events and 239 deaths. Over a median follow-up time in SHIP of 5.75 years for CHD and HF and 8.24 years for mortality, there were 209 CHD and 146 HF events and 377 deaths.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results; cases derived from reported group counts 90 + 146 = 236"
+          },
+          "effect_size": {
+            "excerpt": "In meta-analysis of the 2 cohorts and adjusting for standard CHD risk factors, C24:0/C16:0 ceramide ratios were inversely associated with incident CHD (hazard ratio per average SD increment, 0.79; 95% confidence interval, 0.71-0.89; <i>P</i><0.0001) and inversely associated with incident HF (hazard ratio, 0.78; 95% confidence interval, 0.61-1.00; <i>P</i>=0.046).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "In meta-analysis of the 2 cohorts and adjusting for standard CHD risk factors, C24:0/C16:0 ceramide ratios were inversely associated with incident CHD (hazard ratio per average SD increment, 0.79; 95% confidence interval, 0.71-0.89; <i>P</i><0.0001) and inversely associated with incident HF (hazard ratio, 0.78; 95% confidence interval, 0.61-1.00; <i>P</i>=0.046).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "In meta-analysis of the 2 cohorts and adjusting for standard CHD risk factors, C24:0/C16:0 ceramide ratios were inversely associated with incident CHD (hazard ratio per average SD increment, 0.79; 95% confidence interval, 0.71-0.89; <i>P</i><0.0001) and inversely associated with incident HF (hazard ratio, 0.78; 95% confidence interval, 0.61-1.00; <i>P</i>=0.046).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "hazard ratio per average SD increment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "In meta-analysis of the 2 cohorts and adjusting for standard CHD risk factors",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results"
+          },
+          "timing": {
+            "excerpt": "Over a mean follow-up of 6 years in FHS",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, results"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "We developed a liquid chromatography/mass spectrometry assay to quantify plasma C24:0, C22:0, and C16:0 ceramides and ratios",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29728014/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.046",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 63.6,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "30378449|Potassium|Atrial fibrillation",
+      "pmid": "30378449",
+      "pmcid": "",
+      "published_date": "2020-11-01",
+      "title": "Predictors Affecting Postoperative Atrial Fibrillation in Patients After Coronary Artery Bypass Graft.",
+      "authors": [
+        "Lee J",
+        "Jang I"
+      ],
+      "journal": "Clinical nursing research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30378449/",
+      "exposure": "Potassium",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-POSTDIAGNOSIS",
+      "reason": "The potassium level was measured after coronary artery bypass surgery in a postoperative atrial fibrillation analysis.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "30459161|Iron|Atrial fibrillation",
+      "pmid": "30459161",
+      "pmcid": "",
+      "published_date": "2019-01-01",
+      "title": "Increased Ferritin Concentration and Risk of Atrial Fibrillation and Heart Failure in Men and Women: Three Studies of the Danish General Population Including 35799 Individuals.",
+      "authors": [
+        "Mikkelsen LF",
+        "Nordestgaard BG",
+        "Schnohr P",
+        "Ellervik C"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+      "exposure": "Iron",
+      "cancer": "Atrial fibrillation",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This original general-population analysis reports plasma ferritin as an iron-overload biomarker in relation to atrial fibrillation risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.19,
+        "effect_type": "OR",
+        "ci_lower": 1.06,
+        "ci_upper": 1.35,
+        "p_value": 0.005,
+        "ci_confidence_level": 95,
+        "total_n": 35799,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "meta-analysis of three general-population studies",
+        "timing": null,
+        "continent": null,
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Danish general population",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Increased Ferritin Concentration and Risk of Atrial Fibrillation and Heart Failure in Men and Women: Three Studies of the Danish General Population Including 35799 Individuals.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "We examined the association of plasma ferritin concentrations with risk of atrial fibrillation and heart failure in metaanalyses of 35799 men and women from 3 studies of the Danish general population: the Copenhagen City Heart Study, the Danish General Suburban Population Study, and the Copenhagen General Population Study. Multivariable adjusted fixed effects odds ratios for atrial fibrillation were 1.23 (95% CI, 1.05-1.44; <i>P</i> = 0.005) in men for ferritin concentration ≥300 μg/L vs <300 μg/L, 1.13 (95% CI, 0.93-1.38; <i>P</i> = 0.22) in women for ≥200 μg/L vs <200 μg/L, and 1.19 (95% CI, 1.06-1.35; <i>P</i> = 0.005) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.52).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Multivariable adjusted fixed effects odds ratios for atrial fibrillation were 1.23 (95% CI, 1.05-1.44; <i>P</i> = 0.005) in men for ferritin concentration ≥300 μg/L vs <300 μg/L, 1.13 (95% CI, 0.93-1.38; <i>P</i> = 0.22) in women for ≥200 μg/L vs <200 μg/L, and 1.19 (95% CI, 1.06-1.35; <i>P</i> = 0.005) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.52).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "Multivariable adjusted fixed effects odds ratios for atrial fibrillation were 1.23 (95% CI, 1.05-1.44; <i>P</i> = 0.005) in men for ferritin concentration ≥300 μg/L vs <300 μg/L, 1.13 (95% CI, 0.93-1.38; <i>P</i> = 0.22) in women for ≥200 μg/L vs <200 μg/L, and 1.19 (95% CI, 1.06-1.35; <i>P</i> = 0.005) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.52).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "metaanalyses of 35799 men and women from 3 studies of the Danish general population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "35799 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "plasma ferritin, as a biomarker of iron overload",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, background"
+          }
+        },
+        "p_value_reported_as": "0.005",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30459161|Iron|Heart failure",
+      "pmid": "30459161",
+      "pmcid": "",
+      "published_date": "2019-01-01",
+      "title": "Increased Ferritin Concentration and Risk of Atrial Fibrillation and Heart Failure in Men and Women: Three Studies of the Danish General Population Including 35799 Individuals.",
+      "authors": [
+        "Mikkelsen LF",
+        "Nordestgaard BG",
+        "Schnohr P",
+        "Ellervik C"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+      "exposure": "Iron",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This original general-population analysis reports plasma ferritin as an iron-overload biomarker in relation to heart failure risk.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.05,
+        "effect_type": "OR",
+        "ci_lower": 0.91,
+        "ci_upper": 1.21,
+        "p_value": 0.45,
+        "ci_confidence_level": 95,
+        "total_n": 35799,
+        "cases": null,
+        "comparison_type": "Higher versus lower",
+        "design": "meta-analysis of three general-population studies",
+        "timing": null,
+        "continent": null,
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Danish general population",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "Increased Ferritin Concentration and Risk of Atrial Fibrillation and Heart Failure in Men and Women: Three Studies of the Danish General Population Including 35799 Individuals.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Corresponding fixed effects odds ratios for heart failure were 1.16 (95% CI, 0.98-1.37; <i>P</i> = 0.08) in men, 0.86 (95% CI, 0.67-1.10; <i>P</i> = 0.23) in women, and 1.05 (95% CI, 0.91-1.21; <i>P</i> = 0.45) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.05). Multivariable adjusted fixed effects odds ratio for atrial fibrillation per step increase in ferritin concentrations was 1.13 (95% CI, 1.06-1.21; <i>P</i> <sub>trend</sub> = 0.0005) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.59); the corresponding value for heart failure was 1.03 (95% CI, 0.95-1.11; <i>P</i> <sub>trend</sub> = 0.47) (<i>P</i> <sub>sex interaction</sub> = 0.08).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Corresponding fixed effects odds ratios for heart failure were 1.16 (95% CI, 0.98-1.37; <i>P</i> = 0.08) in men, 0.86 (95% CI, 0.67-1.10; <i>P</i> = 0.23) in women, and 1.05 (95% CI, 0.91-1.21; <i>P</i> = 0.45) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "Corresponding fixed effects odds ratios for heart failure were 1.16 (95% CI, 0.98-1.37; <i>P</i> = 0.08) in men, 0.86 (95% CI, 0.67-1.10; <i>P</i> = 0.23) in women, and 1.05 (95% CI, 0.91-1.21; <i>P</i> = 0.45) in both sexes combined (<i>P</i> <sub>sex interaction</sub> = 0.05).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "comparison": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, results"
+          },
+          "design": {
+            "excerpt": "metaanalyses of 35799 men and women from 3 studies of the Danish general population",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, methods"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "35799 men and women",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "plasma ferritin, as a biomarker of iron overload",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30459161/",
+            "location": "Abstract, background"
+          }
+        },
+        "p_value_reported_as": "0.45",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 45.5,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "30571496|Carnitine|Venous thromboembolism",
+      "pmid": "30571496",
+      "pmcid": "PMC6404443",
+      "published_date": "2018-11-20",
+      "title": "Metabolites Associated With the Risk of Incident Venous Thromboembolism: A Metabolomic Analysis.",
+      "authors": [
+        "Jiang X",
+        "Zeleznik OA",
+        "Lindström S",
+        "Lasky-Su J",
+        "Hagan K",
+        "Clish CB",
+        "Eliassen AH",
+        "Kraft P",
+        "Kabrhel C"
+      ],
+      "journal": "Journal of the American Heart Association",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+      "exposure": "Carnitine",
+      "cancer": "Venous thromboembolism",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This nested case-control study reports circulating C5 carnitine in relation to incident venous thromboembolism.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.25,
+        "effect_type": "OR",
+        "ci_lower": 1.1,
+        "ci_upper": 1.41,
+        "p_value": 0.03,
+        "ci_confidence_level": 95,
+        "total_n": 7203,
+        "cases": 240,
+        "comparison_type": "Higher versus lower",
+        "design": "nested case-control study within prospective population-based cohorts",
+        "timing": null,
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "participants from the Nurses' Health Study, Nurses' Health Study II, and Health Professionals Follow-Up Study",
+        "gender": "NA",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "To improve understanding of the cause of VTE , we conducted a metabolomic analysis in a case-control study including 240 incident VTE cases and 6963 controls nested within 3 large prospective population-based cohorts, the Nurses' Health Study, the Nurses' Health Study II , and the Health Professionals Follow-Up Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, background; total_n derived from reported group counts 240 + 6963 = 7203"
+          },
+          "cases": {
+            "excerpt": "To improve understanding of the cause of VTE , we conducted a metabolomic analysis in a case-control study including 240 incident VTE cases and 6963 controls nested within 3 large prospective population-based cohorts, the Nurses' Health Study, the Nurses' Health Study II , and the Health Professionals Follow-Up Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, background"
+          },
+          "effect_size": {
+            "excerpt": "However, after controlling for multiple testing, only 1 metabolite (C5 carnitine; odds ratio, 1.25; 95% confidence interval, 1.10-1.41; P<sub>corrected</sub>=0.03) remained significantly associated with VTE .",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "However, after controlling for multiple testing, only 1 metabolite (C5 carnitine; odds ratio, 1.25; 95% confidence interval, 1.10-1.41; P<sub>corrected</sub>=0.03) remained significantly associated with VTE .",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, results"
+          },
+          "p_value": {
+            "excerpt": "However, after controlling for multiple testing, only 1 metabolite (C5 carnitine; odds ratio, 1.25; 95% confidence interval, 1.10-1.41; P<sub>corrected</sub>=0.03) remained significantly associated with VTE .",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, results"
+          },
+          "comparison": null,
+          "design": {
+            "excerpt": "a case-control study including 240 incident VTE cases and 6963 controls nested within 3 large prospective population-based cohorts",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, background"
+          },
+          "timing": null,
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "For each individual, we measured 211 metabolites",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30571496/",
+            "location": "Abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.03",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Yes",
+          "q4": "Unclear",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 70.0,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

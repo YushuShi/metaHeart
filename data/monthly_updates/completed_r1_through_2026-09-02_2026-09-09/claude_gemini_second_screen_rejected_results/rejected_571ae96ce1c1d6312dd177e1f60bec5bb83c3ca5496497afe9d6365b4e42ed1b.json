@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:48:34.828055-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "17698683|Vitamin E|Cardiovascular disease",
+    "17698683|Vitamin E|Myocardial infarction",
+    "17698683|Vitamin E|Stroke",
+    "17699207|Omega-3 fatty acids|Cardiovascular disease",
+    "17699287|Omega-3 fatty acids|Cardiovascular disease",
+    "17699287|Omega-3 fatty acids|Myocardial infarction"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 17699287|Omega-3 fatty acids|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "17698683|Vitamin E|Cardiovascular disease",
+      "pmid": "17698683",
+      "pmcid": "PMC2034519",
+      "published_date": "2007",
+      "title": "A randomized factorial trial of vitamins C and E and beta carotene in the secondary prevention of cardiovascular events in women: results from the Women's Antioxidant Cardiovascular Study.",
+      "authors": [
+        "Cook NR",
+        "Albert CM",
+        "Gaziano JM",
+        "Zaharris E",
+        "MacFadyen J",
+        "Danielson E",
+        "Buring JE",
+        "Manson JE"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+      "exposure": "Vitamin E",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized trial of vitamin E supplementation reporting the combined cardiovascular disease endpoint with an effect estimate, confidence interval and p value.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.94,
+        "effect_type": "RR",
+        "ci_lower": 0.85,
+        "ci_upper": 1.04,
+        "p_value": 0.23,
+        "ci_confidence_level": 95,
+        "total_n": 8171,
+        "cases": 1450,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "Mean follow-up 9.4 years, 1995-1996 to 2005",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Female health professionals aged 40 years or older with a history of CVD or 3 or more CVD risk factors",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Women's Antioxidant Cardiovascular Study tested the effects of ascorbic acid (500 mg/d), vitamin E (600 IU every other day), and beta carotene (50 mg every other day) on the combined outcome of myocardial infarction, stroke, coronary revascularization, or CVD death among 8171 female health professionals at increased risk in a 2 x 2 x 2 factorial design. Participants were 40 years or older with a history of CVD or 3 or more CVD risk factors and were followed up for a mean duration of 9.4 years, from 1995-1996 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "A total of 1450 women experienced 1 or more CVD outcomes.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "There was no overall effect of ascorbic acid (relative risk [RR], 1.02; 95% CI, 0.92-1.13 [P = .71]), vitamin E (RR, 0.94; 95% CI, 0.85-1.04 [P = .23]), or beta carotene (RR, 1.02; 95% CI, 0.92-1.13 [P = .71]) on the primary combined end point or on the individual secondary outcomes of myocardial infarction, stroke, coronary revascularization, or CVD death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "confidence_interval": {
+            "excerpt": "There was no overall effect of ascorbic acid (relative risk [RR], 1.02; 95% CI, 0.92-1.13 [P = .71]), vitamin E (RR, 0.94; 95% CI, 0.85-1.04 [P = .23]), or beta carotene (RR, 1.02; 95% CI, 0.92-1.13 [P = .71]) on the primary combined end point or on the individual secondary outcomes of myocardial infarction, stroke, coronary revascularization, or CVD death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "p_value": {
+            "excerpt": "[P = .23]",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "tested the effects of ascorbic acid (500 mg/d), vitamin E (600 IU every other day), and beta carotene",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A randomized factorial trial of vitamins C and E and beta carotene",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "followed up for a mean duration of 9.4 years, from 1995-1996 to 2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "8171 female health professionals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "vitamin E (600 IU every other day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "0.23",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "RR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17698683|Vitamin E|Myocardial infarction",
+      "pmid": "17698683",
+      "pmcid": "PMC2034519",
+      "published_date": "2007",
+      "title": "A randomized factorial trial of vitamins C and E and beta carotene in the secondary prevention of cardiovascular events in women: results from the Women's Antioxidant Cardiovascular Study.",
+      "authors": [
+        "Cook NR",
+        "Albert CM",
+        "Gaziano JM",
+        "Zaharris E",
+        "MacFadyen J",
+        "Danielson E",
+        "Buring JE",
+        "Manson JE"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+      "exposure": "Vitamin E",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Trial reports myocardial infarction as a separate secondary outcome for vitamin E, though no endpoint-specific numbers are given in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 8171,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "Mean follow-up 9.4 years, 1995-1996 to 2005",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Female health professionals aged 40 years or older with a history of CVD or 3 or more CVD risk factors",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Women's Antioxidant Cardiovascular Study tested the effects of ascorbic acid (500 mg/d), vitamin E (600 IU every other day), and beta carotene (50 mg every other day) on the combined outcome of myocardial infarction, stroke, coronary revascularization, or CVD death among 8171 female health professionals at increased risk in a 2 x 2 x 2 factorial design. Participants were 40 years or older with a history of CVD or 3 or more CVD risk factors and were followed up for a mean duration of 9.4 years, from 1995-1996 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "vitamin E (600 IU every other day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A randomized factorial trial of vitamins C and E and beta carotene",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "followed up for a mean duration of 9.4 years, from 1995-1996 to 2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "8171 female health professionals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "vitamin E (600 IU every other day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17698683|Vitamin E|Stroke",
+      "pmid": "17698683",
+      "pmcid": "PMC2034519",
+      "published_date": "2007",
+      "title": "A randomized factorial trial of vitamins C and E and beta carotene in the secondary prevention of cardiovascular events in women: results from the Women's Antioxidant Cardiovascular Study.",
+      "authors": [
+        "Cook NR",
+        "Albert CM",
+        "Gaziano JM",
+        "Zaharris E",
+        "MacFadyen J",
+        "Danielson E",
+        "Buring JE",
+        "Manson JE"
+      ],
+      "journal": "Archives of internal medicine",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+      "exposure": "Vitamin E",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Trial reports stroke as a separate secondary outcome for vitamin E, though only an interaction p value and no stroke-specific estimate appear in the abstract.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": true,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 8171,
+        "cases": null,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "Mean follow-up 9.4 years, 1995-1996 to 2005",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Female health professionals aged 40 years or older with a history of CVD or 3 or more CVD risk factors",
+        "gender": "female",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The Women's Antioxidant Cardiovascular Study tested the effects of ascorbic acid (500 mg/d), vitamin E (600 IU every other day), and beta carotene (50 mg every other day) on the combined outcome of myocardial infarction, stroke, coronary revascularization, or CVD death among 8171 female health professionals at increased risk in a 2 x 2 x 2 factorial design. Participants were 40 years or older with a history of CVD or 3 or more CVD risk factors and were followed up for a mean duration of 9.4 years, from 1995-1996 to 2005.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "cases": null,
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "vitamin E (600 IU every other day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A randomized factorial trial of vitamins C and E and beta carotene",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "title"
+          },
+          "timing": {
+            "excerpt": "followed up for a mean duration of 9.4 years, from 1995-1996 to 2005",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "8171 female health professionals",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          },
+          "exposure_measurement": {
+            "excerpt": "vitamin E (600 IU every other day)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17698683/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17699207|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "17699207",
+      "pmcid": "",
+      "published_date": "2006-03-01",
+      "title": "Review of the effects of omega-3 supplementation in dialysis patients.",
+      "authors": [
+        "Friedman A",
+        "Moe S"
+      ],
+      "journal": "Clinical journal of the American Society of Nephrology : CJASN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17699207/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of omega-3 supplementation effects in dialysis patients, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "17699287|Omega-3 fatty acids|Cardiovascular disease",
+      "pmid": "17699287",
+      "pmcid": "",
+      "published_date": "2006-07-01",
+      "title": "N-3 fatty acids as secondary prevention against cardiovascular events in patients who undergo chronic hemodialysis: a randomized, placebo-controlled intervention trial.",
+      "authors": [
+        "Svensson M",
+        "Schmidt EB",
+        "Jørgensen KA",
+        "Christensen JH",
+        "OPACH Study Group"
+      ],
+      "journal": "Clinical journal of the American Society of Nephrology : CJASN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Randomized placebo-controlled trial of n-3 PUFA reporting the composite cardiovascular event endpoint with event counts and total participants.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 206,
+        "cases": 121,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "Followed for 2 years or until reaching a predefined end point",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients treated with chronic hemodialysis",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 206 patients were randomly assigned to treatment with n-3 PUFA or control treatment and followed for 2 yr or until reaching a predefined end point. During the trial, 121 (59%) of 206 patients reached a primary end point.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "During the trial, 121 (59%) of 206 patients reached a primary end point. N-3 PUFA had no significant effect on the primary composite end point of cardiovascular events and death (62 versus 59; NS).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "effect_size": {
+            "excerpt": "N-3 PUFA had no significant effect on the primary composite end point of cardiovascular events and death (62 versus 59; NS)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": {
+            "excerpt": "randomly assigned to treatment with n-3 PUFA or control treatment",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A randomized, double-blind, placebo-controlled intervention trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "followed for 2 yr or until reaching a predefined end point",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "treatment with n-3 PUFA",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "No",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "17699287|Omega-3 fatty acids|Myocardial infarction",
+      "pmid": "17699287",
+      "pmcid": "",
+      "published_date": "2006-07-01",
+      "title": "N-3 fatty acids as secondary prevention against cardiovascular events in patients who undergo chronic hemodialysis: a randomized, placebo-controlled intervention trial.",
+      "authors": [
+        "Svensson M",
+        "Schmidt EB",
+        "Jørgensen KA",
+        "Christensen JH",
+        "OPACH Study Group"
+      ],
+      "journal": "Clinical journal of the American Society of Nephrology : CJASN",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+      "exposure": "Omega-3 fatty acids",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Trial reports a separate myocardial infarction outcome for n-3 PUFA versus control with event counts and an exact p value.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.036,
+        "ci_confidence_level": null,
+        "total_n": 206,
+        "cases": 17,
+        "comparison_type": "Yes versus no",
+        "design": "rct",
+        "timing": "Followed for 2 years or until reaching a predefined end point",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Patients treated with chronic hemodialysis",
+        "gender": "NA",
+        "exposure_subtype": "supplement",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "A total of 206 patients were randomly assigned to treatment with n-3 PUFA or control treatment and followed for 2 yr or until reaching a predefined end point.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "cases": {
+            "excerpt": "N-3 PUFA had no significant effect on the primary composite end point of cardiovascular events and death (62 versus 59; NS). In the n-3 PUFA group, a significant reduction was seen in the number of myocardial infarctions (four versus 13; P = 0.036).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract; cases derived from reported group counts 13 + 4 = 17"
+          },
+          "effect_size": {
+            "excerpt": "reduction was seen in the number of myocardial infarctions (four versus 13; P = 0.036)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "P = 0.036",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "comparison": {
+            "excerpt": "In the n-3 PUFA group, a significant reduction was seen in the number of myocardial infarctions",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "design": {
+            "excerpt": "A randomized, double-blind, placebo-controlled intervention trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "timing": {
+            "excerpt": "followed for 2 yr or until reaching a predefined end point",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "treatment with n-3 PUFA",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17699287/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "0.036",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no."
+      },
+      "jbi": {
+        "checklist_type": "rct",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Unclear",
+          "q3": "Unclear",
+          "q4": "Yes",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "No",
+          "q9": "Unclear",
+          "q10": "Yes",
+          "q11": "Yes",
+          "q12": "Yes",
+          "q13": "Yes"
+        },
+        "score_percent": 53.8,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

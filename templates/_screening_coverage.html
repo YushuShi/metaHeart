@@ -1,0 +1,7 @@
+{% if screening_coverage %}
+<aside role="status" aria-label="Screening coverage" class="screening-coverage">
+    <strong>{{ screening_coverage.title }}</strong>
+    <span>{{ screening_coverage.notice }}</span>
+    <div>{{ "{:,}".format(screening_coverage.paired_reconciled_contexts) }} of {{ "{:,}".format(screening_coverage.original_r1_pass_contexts) }} screening records that passed first-round screening have completed paired review. These records are study–exposure–disease contexts, not article counts.</div>
+</aside>
+{% endif %}

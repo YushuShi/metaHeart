@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T00:07:21.331561-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "16512960|Mediterranean diet|Coronary heart disease",
+    "16512960|Mediterranean diet|Myocardial infarction",
+    "16512960|Olive oil intake|Coronary heart disease",
+    "16512960|Olive oil intake|Myocardial infarction",
+    "16512960|Olive|Coronary heart disease",
+    "16512960|Olive|Myocardial infarction",
+    "16512961|Mediterranean diet|Cardiovascular disease",
+    "16514067|Docosahexaenoic acid|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 16512960|Mediterranean diet|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "16512960|Mediterranean diet|Coronary heart disease",
+      "pmid": "16512960",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The SUN cohort study (Seguimiento University of Navarra).",
+      "authors": [
+        "Martínez-González MA"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No coronary heart disease incidence result is reported; only myocardial infarction and hypertension findings are given.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16512960|Mediterranean diet|Myocardial infarction",
+      "pmid": "16512960",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The SUN cohort study (Seguimiento University of Navarra).",
+      "authors": [
+        "Martínez-González MA"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Case-control analysis within the SUN project reports an inverse association between adherence to a Mediterranean food pattern and incident myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 342,
+        "cases": 171,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Spain",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Incident myocardial infarction cases and matched hospital controls in three tertiary hospitals",
+        "gender": "NA",
+        "exposure_subtype": "mixed_or_unclear",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The case-control study included 171 cases and 171 controls. We have currently enrolled more than 17,500 participants in the SUN cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract; total_n derived from reported group counts 171 + 171 = 342"
+          },
+          "cases": {
+            "excerpt": "The case-control study included 171 cases and 171 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A preliminary case-control study of myocardial infarction was also conducted, selecting incident cases of myocardial infarction and matched hospital controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "The case-control study was conducted in three tertiary hospitals in the city of Pamplona (Spain).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "inverse associations between olive oil (or adherence to a Mediterranean food pattern) and myocardial infarction",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 10.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "16512960|Olive oil intake|Coronary heart disease",
+      "pmid": "16512960",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The SUN cohort study (Seguimiento University of Navarra).",
+      "authors": [
+        "Martínez-González MA"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+      "exposure": "Olive oil intake",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No coronary heart disease incidence result is reported for olive oil; only myocardial infarction and hypertension outcomes appear.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16512960|Olive oil intake|Myocardial infarction",
+      "pmid": "16512960",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The SUN cohort study (Seguimiento University of Navarra).",
+      "authors": [
+        "Martínez-González MA"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+      "exposure": "Olive oil intake",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "The case-control analysis reports an inverse association between olive oil intake and incident myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "ci_confidence_level": null,
+        "total_n": 342,
+        "cases": 171,
+        "comparison_type": "Higher versus lower",
+        "design": "case_control",
+        "timing": null,
+        "continent": "Europe",
+        "country": "Spain",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Incident myocardial infarction cases and matched hospital controls in three tertiary hospitals",
+        "gender": "NA",
+        "exposure_subtype": "whole_food",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": true,
+        "wald_inputs_same_estimate": false,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "The case-control study included 171 cases and 171 controls. We have currently enrolled more than 17,500 participants in the SUN cohort.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract; total_n derived from reported group counts 171 + 171 = 342"
+          },
+          "cases": {
+            "excerpt": "The case-control study included 171 cases and 171 controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": null,
+          "comparison": null,
+          "design": {
+            "excerpt": "A preliminary case-control study of myocardial infarction was also conducted, selecting incident cases of myocardial infarction and matched hospital controls.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          },
+          "timing": null,
+          "continent": {
+            "excerpt": "The case-control study was conducted in three tertiary hospitals in the city of Pamplona (Spain).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": null,
+          "exposure_measurement": {
+            "excerpt": "The case-control study found inverse associations between olive oil (or adherence to a Mediterranean food pattern) and myocardial infarction.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+            "location": "abstract"
+          }
+        },
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": false,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Unclear",
+          "q2": "Yes",
+          "q3": "Unclear",
+          "q4": "Unclear",
+          "q5": "Unclear",
+          "q6": "Unclear",
+          "q7": "Unclear",
+          "q8": "Unclear",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 10.0,
+        "grade": "Fair"
+      }
+    },
+    {
+      "context_id": "16512960|Olive|Coronary heart disease",
+      "pmid": "16512960",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The SUN cohort study (Seguimiento University of Navarra).",
+      "authors": [
+        "Martínez-González MA"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+      "exposure": "Olive",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-DISEASE-MISMATCH",
+      "reason": "No coronary heart disease incidence result is reported in this abstract.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16512960|Olive|Myocardial infarction",
+      "pmid": "16512960",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The SUN cohort study (Seguimiento University of Navarra).",
+      "authors": [
+        "Martínez-González MA"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512960/",
+      "exposure": "Olive",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Only olive oil intake is studied, not olive fruit intake as the requested exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16512961|Mediterranean diet|Cardiovascular disease",
+      "pmid": "16512961",
+      "pmcid": "",
+      "published_date": "2006-02-01",
+      "title": "The use of indexes evaluating the adherence to the Mediterranean diet in epidemiological studies: a review.",
+      "authors": [
+        "Bach A",
+        "Serra-Majem L",
+        "Carrasco JL",
+        "Roman B",
+        "Ngo J",
+        "Bertomeu I",
+        "Obrador B"
+      ],
+      "journal": "Public health nutrition",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16512961/",
+      "exposure": "Mediterranean diet",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review of Mediterranean diet adherence indexes, not an original study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "16514067|Docosahexaenoic acid|Coronary heart disease",
+      "pmid": "16514067",
+      "pmcid": "",
+      "published_date": "2006-03-31",
+      "title": "N-3 fatty acids inhibit vascular calcification via the p38-mitogen-activated protein kinase and peroxisome proliferator-activated receptor-gamma pathways.",
+      "authors": [
+        "Abedin M",
+        "Lim J",
+        "Tang TB",
+        "Park D",
+        "Demer LL",
+        "Tintut Y"
+      ],
+      "journal": "Circulation research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/16514067/",
+      "exposure": "Docosahexaenoic acid",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-ANIMAL",
+      "reason": "Experiments were done only in cultured bovine vascular cells, with no human incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    }
+  ]
+}

@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T22:48:52.473636-04:00",
+  "track": "chatgpt",
+  "stage": "second",
+  "model": "gpt-5.6-sol",
+  "input_digest": "9c4f899cd003fe2c8223a4790fc09e0e983417b0749de6dd0755717cc9ae5297",
+  "context_ids": [
+    "15952673|Tea|Cardiovascular disease",
+    "15955243|Protease|Coronary heart disease",
+    "15955467|Iron|Myocardial infarction",
+    "15955467|Iron|Stroke",
+    "15955467|Luteolin|Myocardial infarction",
+    "15955467|Luteolin|Stroke",
+    "15955467|Vitamin D|Myocardial infarction",
+    "15955467|Vitamin D|Stroke"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 15955467|Iron|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "15952673|Tea|Cardiovascular disease",
+      "pmid": "15952673",
+      "pmcid": "",
+      "published_date": "2005-03-01",
+      "title": "[Studies on the antioxidant properties of tea].",
+      "authors": [
+        "Han C"
+      ],
+      "journal": "Wei sheng yan jiu = Journal of hygiene research",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15952673/",
+      "exposure": "Tea",
+      "cancer": "Cardiovascular disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This narrative review discusses mechanisms without reporting an original incidence study.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15955243|Protease|Coronary heart disease",
+      "pmid": "15955243",
+      "pmcid": "PMC1180436",
+      "published_date": "2005-06-14",
+      "title": "High frequency of Fredrickson's phenotypes IV and IIb in Brazilians infected by human immunodeficiency virus.",
+      "authors": [
+        "Albuquerque EM",
+        "de Faria EC",
+        "Oliveira HC",
+        "Magro DO",
+        "Castilho LN"
+      ],
+      "journal": "BMC infectious diseases",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955243/",
+      "exposure": "Protease",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-EXPOSURE-MISMATCH",
+      "reason": "Protease inhibitors are medical treatments rather than the requested dietary or biomarker exposure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15955467|Iron|Myocardial infarction",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective human study reports serum iron as a predictor of incident acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.013,
+        "ci_confidence_level": null,
+        "total_n": 755,
+        "cases": 130,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based prospective cohort study",
+        "timing": "up to 10 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "subjects aged 65-99 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years. The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence; total_n derived from reported group counts 361 + 394 = 755"
+          },
+          "cases": {
+            "excerpt": "Prediction analyses were based on 130 cases accumulated in the AMI group, 70 subjects in the stroke group, and corresponding control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, seventh sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Furthermore, low serum levels of iron predicted both AMI (p = 0.013) and stroke (p = 0.019).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, eleventh sentence"
+          },
+          "comparison": {
+            "excerpt": "low serum levels of iron predicted both AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, eleventh sentence"
+          },
+          "design": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "followed up for up to 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum vitamins and mineral elements were analysed utilizing commonly applied biochemical methods.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, sixth sentence"
+          }
+        },
+        "p_value_reported_as": "0.013",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15955467|Iron|Stroke",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Iron",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective human study reports serum iron as a predictor of incident stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.019,
+        "ci_confidence_level": null,
+        "total_n": 755,
+        "cases": 70,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based prospective cohort study",
+        "timing": "up to 10 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "subjects aged 65-99 years",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years. The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence; total_n derived from reported group counts 361 + 394 = 755"
+          },
+          "cases": {
+            "excerpt": "Prediction analyses were based on 130 cases accumulated in the AMI group, 70 subjects in the stroke group, and corresponding control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, seventh sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Furthermore, low serum levels of iron predicted both AMI (p = 0.013) and stroke (p = 0.019).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, eleventh sentence"
+          },
+          "comparison": {
+            "excerpt": "low serum levels of iron predicted both AMI (p = 0.013) and stroke",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, eleventh sentence"
+          },
+          "design": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "followed up for up to 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Serum vitamins and mineral elements were analysed utilizing commonly applied biochemical methods.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, sixth sentence"
+          }
+        },
+        "p_value_reported_as": "0.019",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15955467|Luteolin|Myocardial infarction",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Luteolin",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective human study reports dietary luteolin intake in relation to incident acute myocardial infarction.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0096,
+        "ci_confidence_level": null,
+        "total_n": 755,
+        "cases": 130,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based prospective cohort study",
+        "timing": "up to 10 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "subjects aged 65-99 years",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years. The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence; total_n derived from reported group counts 361 + 394 = 755"
+          },
+          "cases": {
+            "excerpt": "Prediction analyses were based on 130 cases accumulated in the AMI group, 70 subjects in the stroke group, and corresponding control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, seventh sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "On the other hand, high dietary intakes of two flavonoids, luteolin (p = 0.0096) and kaempferol (p = 0.002) were associated with lowered risk of AMI.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, tenth sentence"
+          },
+          "comparison": {
+            "excerpt": "high dietary intakes of two flavonoids, luteolin (p = 0.0096) and kaempferol (p = 0.002) were associated with lowered risk of AMI",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, tenth sentence"
+          },
+          "design": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "followed up for up to 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on individual food consumption was elicited by means of dietary history interviews.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fifth sentence"
+          }
+        },
+        "p_value_reported_as": "0.0096",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "15955467|Luteolin|Stroke",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Luteolin",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract reports a luteolin estimate for myocardial infarction but not for stroke.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15955467|Vitamin D|Myocardial infarction",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Vitamin D",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NO-TARGET-ESTIMATE",
+      "reason": "The abstract reports vitamin D estimates for stroke but not for myocardial infarction.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "15955467|Vitamin D|Stroke",
+      "pmid": "15955467",
+      "pmcid": "",
+      "published_date": "2005-06-01",
+      "title": "Dietary and serum vitamins and minerals as predictors of myocardial infarction and stroke in elderly subjects.",
+      "authors": [
+        "Marniemi J",
+        "Alanen E",
+        "Impivaara O",
+        "Seppänen R",
+        "Hakala P",
+        "Rajala T",
+        "Rönnemaa T"
+      ],
+      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+      "exposure": "Vitamin D",
+      "cancer": "Stroke",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "This prospective human study reports dietary vitamin D intake as a predictor of incident stroke.",
+      "missing_key_fields": [
+        "effect_size",
+        "effect_type",
+        "ci_lower",
+        "ci_upper"
+      ],
+      "invalid_key_fields": [
+        "effect_type"
+      ],
+      "needs_full_text": true,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": null,
+        "effect_type": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.011,
+        "ci_confidence_level": null,
+        "total_n": 755,
+        "cases": 70,
+        "comparison_type": "Higher versus lower",
+        "design": "population-based prospective cohort study",
+        "timing": "up to 10 years",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "subjects aged 65-99 years",
+        "gender": "mixed",
+        "exposure_subtype": "dietary_component",
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": null,
+        "effect_scale": null,
+        "evidence": {
+          "sample_size": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years. The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence; total_n derived from reported group counts 361 + 394 = 755"
+          },
+          "cases": {
+            "excerpt": "Prediction analyses were based on 130 cases accumulated in the AMI group, 70 subjects in the stroke group, and corresponding control subjects.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, seventh sentence"
+          },
+          "effect_size": null,
+          "confidence_interval": null,
+          "p_value": {
+            "excerpt": "Low intake of vitamin D (p = 0.011) and low serum levels of 1,25-dihydroxy-vitamin D (p = 0.0053) were significantly predictive of stroke when adjusted for age, gender, smoking and functional capacity.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, ninth sentence"
+          },
+          "comparison": {
+            "excerpt": "Low intake of vitamin D (p = 0.011)",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, ninth sentence"
+          },
+          "design": {
+            "excerpt": "In a population-based health survey with special emphasis on the diet, subjects aged 65-99 years were followed up for up to 10 years.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "timing": {
+            "excerpt": "followed up for up to 10 years",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, third sentence"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "The study population consisted of 361 men and 394 women.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fourth sentence"
+          },
+          "exposure_measurement": {
+            "excerpt": "Information on individual food consumption was elicited by means of dietary history interviews.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15955467/",
+            "location": "Abstract, fifth sentence"
+          }
+        },
+        "p_value_reported_as": "0.011",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": true,
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower."
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

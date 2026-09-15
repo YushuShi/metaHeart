@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "status": "rejected_pending_review",
+  "created_at": "2026-09-10T02:18:37.536317-04:00",
+  "track": "claude_gemini",
+  "stage": "second",
+  "model": "claude-opus-5",
+  "input_digest": "91edfaa853f07f90eb959cabd52ee2394170bc3fb51894c7ea8fd82ecc2f861c",
+  "context_ids": [
+    "20184602|Calcium|Myocardial infarction",
+    "20184602|Mineral supplements|Myocardial infarction",
+    "20185255|Iron|Coronary heart disease",
+    "20185621|Iron|Myocardial infarction",
+    "20187732|Dehydroepiandrosterone|Heart failure",
+    "20189027|Alcohol|Heart failure",
+    "20189664|Calcium|Coronary heart disease",
+    "20189664|Phosphorus|Coronary heart disease"
+  ],
+  "error": "Durable second-screen extraction audit is invalid for 20185621|Iron|Myocardial infarction",
+  "results": [
+    {
+      "context_id": "20184602|Calcium|Myocardial infarction",
+      "pmid": "20184602",
+      "pmcid": "",
+      "published_date": "2010-12-01",
+      "title": "Does calcium supplementation increase cardiovascular risk?",
+      "authors": [
+        "Reid IR",
+        "Bolland MJ",
+        "Grey A"
+      ],
+      "journal": "Clinical endocrinology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20184602/",
+      "exposure": "Calcium",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "This is a narrative review/opinion piece discussing calcium supplement trials and vascular risk, with no original myocardial infarction incidence data.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20184602|Mineral supplements|Myocardial infarction",
+      "pmid": "20184602",
+      "pmcid": "",
+      "published_date": "2010-12-01",
+      "title": "Does calcium supplementation increase cardiovascular risk?",
+      "authors": [
+        "Reid IR",
+        "Bolland MJ",
+        "Grey A"
+      ],
+      "journal": "Clinical endocrinology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20184602/",
+      "exposure": "Mineral supplements",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of calcium supplementation safety; it reports no original study results for myocardial infarction incidence.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20185255|Iron|Coronary heart disease",
+      "pmid": "20185255",
+      "pmcid": "",
+      "published_date": "2010-05-01",
+      "title": "Body iron stores and gender differences in risk factors for coronary heart disease.",
+      "authors": [
+        "Mascitelli L",
+        "Pezzetta F",
+        "Goldstein MR"
+      ],
+      "journal": "Maturitas",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20185255/",
+      "exposure": "Iron",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-NONPRIMARY",
+      "reason": "The record is a short non-primary commentary-style article with no abstract and no original coronary heart disease incidence results for body iron stores.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20185621|Iron|Myocardial infarction",
+      "pmid": "20185621",
+      "pmcid": "",
+      "published_date": "2010-04-01",
+      "title": "Risk factors for near-term myocardial infarction in apparently healthy men and women.",
+      "authors": [
+        "Nordestgaard BG",
+        "Adourian AS",
+        "Freiberg JJ",
+        "Guo Y",
+        "Muntendam P",
+        "Falk E"
+      ],
+      "journal": "Clinical chemistry",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+      "exposure": "Iron",
+      "cancer": "Myocardial infarction",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Nested case-control study within Danish population cohorts reporting an adjusted odds ratio for near-term incident myocardial infarction by circulating iron quintiles.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.37,
+        "effect_type": "OR",
+        "ci_lower": 0.19,
+        "ci_upper": 0.73,
+        "p_value": 0.004,
+        "ci_confidence_level": 95,
+        "total_n": 751,
+        "cases": 252,
+        "comparison_type": "higher_vs_lower",
+        "design": "case_control",
+        "timing": "prospective",
+        "continent": "Europe",
+        "country": "Denmark",
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Apparently healthy men and women from the Copenhagen City Heart Study and Copenhagen General Population Study",
+        "gender": "mixed",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We conducted a matched, nested case-control study (252 cases and 499 controls) drawing on 45 735 men and women participating in the Copenhagen City Heart Study and the Copenhagen General Population Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods; total_n derived from reported group counts 252 + 499 = 751"
+          },
+          "cases": {
+            "excerpt": "We conducted a matched, nested case-control study (252 cases and 499 controls) drawing on 45 735 men and women participating in the Copenhagen City Heart Study and the Copenhagen General Population Study.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods"
+          },
+          "effect_size": {
+            "excerpt": "After adjustment for established risk factors, odds ratios for near-term MI, which compared highest to lowest quintiles, were 2.87(95% CI 1.51-5.48; P = 0.001) for alpha(l)-antitrypsin, 2.84(1.42-5.67; P = 0.003) for C-reactive protein, 1.97(1.09-3.57; P = 0.03) for creatinine, 1.99(1.09-3.65; P = 0.03) for fibrinogen, and 0.37(0.19-0.73; P = 0.004) for iron. The corresponding odds ratio for all biomarkers combined was 7.24 (3.28-16.0; P < 0.001).",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjustment for established risk factors, odds ratios for near-term MI, which compared highest to lowest quintiles, were 2.87(95% CI 1.51-5.48; P = 0.001) for alpha(l)-antitrypsin, 2.84(1.42-5.67; P = 0.003) for C-reactive protein, 1.97(1.09-3.57; P = 0.03) for creatinine, 1.99(1.09-3.65; P = 0.03) for fibrinogen, and 0.37(0.19-0.73; P = 0.004) for iron.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "0.37(0.19-0.73; P = 0.004) for iron",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "odds ratios for near-term MI, which compared highest to lowest quintiles",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We conducted a matched, nested case-control study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "as predictors for MI within 4 years of measurement",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods"
+          },
+          "continent": {
+            "excerpt": "participating in the Copenhagen City Heart Study and the Copenhagen General Population Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods"
+          },
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "45 735 men and women participating in the Copenhagen City Heart Study",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20185621/",
+            "location": "abstract, methods"
+          }
+        },
+        "p_value_reported_as": "0.004",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "OR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "case_control",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Yes",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Yes",
+          "q10": "Yes",
+          "q11": "NA",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 100.0,
+        "grade": "Good"
+      }
+    },
+    {
+      "context_id": "20187732|Dehydroepiandrosterone|Heart failure",
+      "pmid": "20187732",
+      "pmcid": "PMC2853883",
+      "published_date": "2010-03-01",
+      "title": "Development of pulmonary arterial hypertension in women: interplay of sex hormones and pulmonary vascular disease.",
+      "authors": [
+        "Pugh ME",
+        "Hemnes AR"
+      ],
+      "journal": "Women's health (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20187732/",
+      "exposure": "Dehydroepiandrosterone",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of sex hormones in pulmonary arterial hypertension with no original data on incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20189027|Alcohol|Heart failure",
+      "pmid": "20189027",
+      "pmcid": "",
+      "published_date": "2010-02-27",
+      "title": "Dilated cardiomyopathy.",
+      "authors": [
+        "Jefferies JL",
+        "Towbin JA"
+      ],
+      "journal": "Lancet (London, England)",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20189027/",
+      "exposure": "Alcohol",
+      "cancer": "Heart failure",
+      "outcome": "Incidence",
+      "eligibility": "EXCLUDE",
+      "exclusion_code": "S2-REVIEW",
+      "reason": "Narrative review of dilated cardiomyopathy; it provides no original analysis of alcohol and incident heart failure.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": null,
+      "jbi": null
+    },
+    {
+      "context_id": "20189664|Calcium|Coronary heart disease",
+      "pmid": "20189664",
+      "pmcid": "",
+      "published_date": "2011-06-16",
+      "title": "Serum calcium, phosphorus and cardiovascular events in post-menopausal women.",
+      "authors": [
+        "Slinin Y",
+        "Blackwell T",
+        "Ishani A",
+        "Cummings SR",
+        "Ensrud KE",
+        "MORE Investigators"
+      ],
+      "journal": "International journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+      "exposure": "Calcium",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Post hoc prospective analysis of the MORE trial cohort reports an adjusted hazard ratio for incident coronary heart disease per SD of baseline serum calcium.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 1.12,
+        "effect_type": "HR",
+        "ci_lower": 0.92,
+        "ci_upper": 1.37,
+        "p_value": 0.25,
+        "ci_confidence_level": 95,
+        "total_n": 7259,
+        "cases": null,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Postmenopausal women with osteoporosis in the MORE trial",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We performed a post hoc data analysis from the Multiple Outcomes of Raloxifene Evaluation (MORE) trial of raloxifene treatment in 7259 postmenopausal women with osteoporosis to test the hypothesis that higher baseline calcium and phosphorus levels are associated with a higher risk of incident cardiovascular events during 4years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Adjusted for multiple covariates including 25(OH)D, parathyroid hormone, and phosphorus, adjusted hazard ratios (AHR) (95% confidence interval (CI)) per SD of calcium were: 1.17(1.01-1.35), p=0.03 for combined cardiovascular outcome, 1.22(0.99-1.49), p=0.06 for cerebrovascular events, 1.12(0.92-1.37), p=0.25 for coronary heart disease, and 1.18(0.94-1.48), p=0.16 for death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Adjusted for multiple covariates including 25(OH)D, parathyroid hormone, and phosphorus, adjusted hazard ratios (AHR) (95% confidence interval (CI)) per SD of calcium were: 1.17(1.01-1.35), p=0.03 for combined cardiovascular outcome, 1.22(0.99-1.49), p=0.06 for cerebrovascular events, 1.12(0.92-1.37), p=0.25 for coronary heart disease, and 1.18(0.94-1.48), p=0.16 for death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "1.12(0.92-1.37), p=0.25 for coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "adjusted hazard ratios (AHR) (95% confidence interval (CI)) per SD of calcium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We performed a post hoc data analysis from the Multiple Outcomes of Raloxifene Evaluation (MORE) trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "associated with a higher risk of incident cardiovascular events during 4years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "7259 postmenopausal women with osteoporosis",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "Baseline mean (SD) values were 2.3 (0.1)mmol/L for serum calcium",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "0.25",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    },
+    {
+      "context_id": "20189664|Phosphorus|Coronary heart disease",
+      "pmid": "20189664",
+      "pmcid": "",
+      "published_date": "2011-06-16",
+      "title": "Serum calcium, phosphorus and cardiovascular events in post-menopausal women.",
+      "authors": [
+        "Slinin Y",
+        "Blackwell T",
+        "Ishani A",
+        "Cummings SR",
+        "Ensrud KE",
+        "MORE Investigators"
+      ],
+      "journal": "International journal of cardiology",
+      "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+      "exposure": "Phosphorus",
+      "cancer": "Coronary heart disease",
+      "outcome": "Incidence",
+      "eligibility": "INCLUDE",
+      "exclusion_code": null,
+      "reason": "Same prospective post hoc cohort analysis reports an adjusted hazard ratio for incident coronary heart disease per SD of baseline serum phosphorus.",
+      "missing_key_fields": [],
+      "invalid_key_fields": [],
+      "needs_full_text": false,
+      "full_text_eligible": false,
+      "extraction": {
+        "effect_size": 0.92,
+        "effect_type": "HR",
+        "ci_lower": 0.76,
+        "ci_upper": 1.1,
+        "p_value": 0.35,
+        "ci_confidence_level": 95,
+        "total_n": 7259,
+        "cases": null,
+        "comparison_type": "higher_vs_lower",
+        "design": "cohort",
+        "timing": "prospective",
+        "continent": null,
+        "country": null,
+        "location": "NA",
+        "ethnicity": "NA",
+        "population": "Postmenopausal women with osteoporosis in the MORE trial",
+        "gender": "female",
+        "exposure_subtype": "human_biomarker",
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_classification_ambiguous": false,
+        "wald_inputs_same_estimate": true,
+        "needs_inversion": false,
+        "ci_scale": "ratio",
+        "effect_scale": "ratio",
+        "evidence": {
+          "sample_size": {
+            "excerpt": "We performed a post hoc data analysis from the Multiple Outcomes of Raloxifene Evaluation (MORE) trial of raloxifene treatment in 7259 postmenopausal women with osteoporosis to test the hypothesis that higher baseline calcium and phosphorus levels are associated with a higher risk of incident cardiovascular events during 4years of follow-up.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "cases": null,
+          "effect_size": {
+            "excerpt": "Adjusted for multiple covariates including 25(OH)D, parathyroid hormone, and calcium, AHR(95% CI) per SD of phosphorus were 0.88(0.77-1.01), p=0.07 for combined cardiovascular outcome, 0.86(0.70-1.06), p=0.15 for ceverbrovascular events, 0.92(0.76-1.10), p=0.35 for coronary heart disease, and 1.00(0.80-1.25) for death. We found an independent association between higher baseline serum calcium levels and higher rate of cardiovascular events.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "confidence_interval": {
+            "excerpt": "Adjusted for multiple covariates including 25(OH)D, parathyroid hormone, and calcium, AHR(95% CI) per SD of phosphorus were 0.88(0.77-1.01), p=0.07 for combined cardiovascular outcome, 0.86(0.70-1.06), p=0.15 for ceverbrovascular events, 0.92(0.76-1.10), p=0.35 for coronary heart disease, and 1.00(0.80-1.25) for death.",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "p_value": {
+            "excerpt": "0.92(0.76-1.10), p=0.35 for coronary heart disease",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "comparison": {
+            "excerpt": "AHR(95% CI) per SD of phosphorus",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          },
+          "design": {
+            "excerpt": "We performed a post hoc data analysis from the Multiple Outcomes of Raloxifene Evaluation (MORE) trial",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "timing": {
+            "excerpt": "incident cardiovascular events during 4years of follow-up",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "continent": null,
+          "ethnicity": null,
+          "location": null,
+          "gender": {
+            "excerpt": "7259 postmenopausal women with osteoporosis",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, methods"
+          },
+          "exposure_measurement": {
+            "excerpt": "1.2 (0.2)mmol/L for serum phosphorus",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20189664/",
+            "location": "abstract, results"
+          }
+        },
+        "p_value_reported_as": "0.35",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "reported_effect_type": "HR",
+        "p_value_is_exact": true,
+        "effect_direction_imputed": false,
+        "effect_direction_imputation_reason": ""
+      },
+      "jbi": {
+        "checklist_type": "cohort",
+        "answers": {
+          "q1": "Yes",
+          "q2": "Yes",
+          "q3": "Yes",
+          "q4": "Yes",
+          "q5": "Yes",
+          "q6": "Unclear",
+          "q7": "Yes",
+          "q8": "Yes",
+          "q9": "Unclear",
+          "q10": "Unclear",
+          "q11": "Yes",
+          "q12": "NA",
+          "q13": "NA"
+        },
+        "score_percent": 72.7,
+        "grade": "Moderate"
+      }
+    }
+  ]
+}

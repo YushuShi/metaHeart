@@ -1,0 +1,1706 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.94,
+    "ci_low": 0.88,
+    "ci_upp": 1.01,
+    "pi_low": 0.71,
+    "pi_upp": 1.25,
+    "interpretation": "Not statistically significant",
+    "i2": 62.28,
+    "tau2": 0.0,
+    "eggers_p": 0.6400661104741223,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Prentice RL et al. (2017) [PMID: 28515068]",
+        "pooled_es": 0.9389969314677693,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      },
+      {
+        "omitted": "Wu Z et al. (2026) [PMID: 41670561]",
+        "pooled_es": 0.9209376249810903,
+        "ci_low": 0.77544310714636,
+        "ci_upp": 1.0937309278909264,
+        "is_significant": false
+      },
+      {
+        "omitted": "Prentice RL et al. (2019) [PMID: 31175807]",
+        "pooled_es": 0.9178907773667278,
+        "ci_low": 0.787434501529184,
+        "ci_upp": 1.0699600760936052,
+        "is_significant": false
+      },
+      {
+        "omitted": "Prentice RL et al. (2023) [PMID: 37245660]",
+        "pooled_es": 0.9183958694888134,
+        "ci_low": 0.8027343840416438,
+        "ci_upp": 1.0507223682726383,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.4015,
+    "baseline_risk_percent": 40.15,
+    "results_interpretation": "The pooled analysis of 4 studies yielded an effect size of 0.94 (95% CI: 0.88–1.01), indicating no statistically significant association between low-fat diet and coronary heart disease. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by substantial heterogeneity (I² = 62.28%), reflecting considerable variability across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Prentice RL et al. (2017) [PMID: 28515068]</th>\n      <td>-0.3026</td>\n      <td>0.0980</td>\n      <td>-0.4946</td>\n      <td>-0.1105</td>\n      <td>-</td>\n      <td>48835.0</td>\n    </tr>\n    <tr>\n      <th>Wu Z et al. (2026) [PMID: 41670561]</th>\n      <td>-0.0561</td>\n      <td>0.0192</td>\n      <td>-0.0936</td>\n      <td>-0.0185</td>\n      <td>20033.0</td>\n      <td>198473.0</td>\n    </tr>\n    <tr>\n      <th>Prentice RL et al. (2019) [PMID: 31175807]</th>\n      <td>-0.0251</td>\n      <td>0.0431</td>\n      <td>-0.1096</td>\n      <td>0.0594</td>\n      <td>-</td>\n      <td>48835.0</td>\n    </tr>\n    <tr>\n      <th>Prentice RL et al. (2023) [PMID: 37245660]</th>\n      <td>0.0000</td>\n      <td>0.0524</td>\n      <td>-0.1027</td>\n      <td>0.1027</td>\n      <td>-</td>\n      <td>81954.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/low_fat_diet/forest_coronary_heart_disease_incidence_primary.png?t=6917",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/low_fat_diet/funnel_coronary_heart_disease_incidence_primary.png?t=9311",
+  "baujat_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/low_fat_diet/baujat_coronary_heart_disease_incidence_primary.png?t=6706",
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Low-fat diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:27c45c7f65a4c241c2db1c08",
+      "Direct Exposure": "Low-fat diet",
+      "Displayed Exposure": "Low-fat diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.317,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Prentice RL et al. (2017) [PMID: 28515068]",
+      "PMID": "28515068",
+      "PMCID": "PMC5486201",
+      "Effect Size": 0.7,
+      "Lower CI": 0.56,
+      "Upper CI": 0.87,
+      "P Value": 0.0015057255410880256,
+      "Population": "Postmenopausal women aged 50–79 years without prior cardiovascular disease and normotensive at baseline",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Low-fat dietary pattern and cardiovascular disease: results from the Women's Health Initiative randomized controlled trial.",
+      "Authors": "Prentice RL, Aragaki AK, Van Horn L, Thomson CA, Beresford SA, Robinson J, Snetselaar L, Anderson GL, Manson JE, Allison MA, Rossouw JE, Howard BV",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28515068/",
+      "Effect Type": "HR",
+      "SE": 0.1123889090295759,
+      "Sample Size": 48835,
+      "Cases": null,
+      "Estimated Cases": 15481,
+      "Design": "Randomized controlled trial",
+      "Timing": "Intervention period",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 53.8,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Low-fat dietary pattern intervention versus usual diet comparison among participants without prior cardiovascular disease who were normotensive at baseline",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "Yes",
+        "q13": "Yes",
+        "q2": "Unclear",
+        "q3": "Unclear",
+        "q4": "No",
+        "q5": "No",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "low-fat dietary pattern intervention (target of 20% of energy from fat)",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group.",
+          "location": "Abstract, Design",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "confidence_interval": {
+          "excerpt": "Participants without prior CVD had an intervention period CHD HR of 0.70 (95% CI: 0.56, 0.87) or 1.04 (95% CI: 0.90, 1.19) if they were normotensive or hypertensive, respectively (<i>P</i>-interaction = 0.003).",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Women's Health Initiative randomized controlled trial.",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "effect_size": {
+          "excerpt": "Participants without prior CVD had an intervention period CHD HR of 0.70 (95% CI: 0.56, 0.87) or 1.04 (95% CI: 0.90, 1.19) if they were normotensive or hypertensive, respectively (<i>P</i>-interaction = 0.003). The CHD benefit among healthy normotensive women was partially offset by an increase in ischemic stroke risk.",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "low-fat dietary pattern intervention (target of 20% of energy from fat)",
+          "location": "Abstract, Design",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "gender": {
+          "excerpt": "Participants comprised 48,835 postmenopausal women aged 50-79 y",
+          "location": "Abstract, Design",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "<b>Background:</b> The influence of a low-fat dietary pattern on the cardiovascular health of postmenopausal women continues to be of public health interest.<b>Objective:</b> This report evaluates low-fat dietary pattern influences on cardiovascular disease (CVD) incidence and mortality during the intervention and postintervention phases of the Women's Health Initiative Dietary Modification Trial.<b>Design:</b> Participants comprised 48,835 postmenopausal women aged 50-79 y; 40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group. The 8.3-y intervention period ended in March 2005, after which >80% of surviving participants consented to additional active follow-up through September 2010; all participants were followed for mortality through 2013.",
+          "location": "Abstract, Design",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        },
+        "timing": {
+          "excerpt": "The 8.3-y intervention period ended in March 2005",
+          "location": "Abstract, Design",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28515068/",
+      "extraction_supporting_text": {
+        "sample_size": "<b>Background:</b> The influence of a low-fat dietary pattern on the cardiovascular health of postmenopausal women continues to be of public health interest.<b>Objective:</b> This report evaluates low-fat dietary pattern influences on cardiovascular disease (CVD) incidence and mortality during the intervention and postintervention phases of the Women's Health Initiative Dietary Modification Trial.<b>Design:</b> Participants comprised 48,835 postmenopausal women aged 50-79 y; 40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group. The 8.3-y intervention period ended in March 2005, after which >80% of surviving participants consented to additional active follow-up through September 2010; all participants were followed for mortality through 2013.",
+        "cases": "",
+        "effect_size": "Participants without prior CVD had an intervention period CHD HR of 0.70 (95% CI: 0.56, 0.87) or 1.04 (95% CI: 0.90, 1.19) if they were normotensive or hypertensive, respectively (<i>P</i>-interaction = 0.003). The CHD benefit among healthy normotensive women was partially offset by an increase in ischemic stroke risk.",
+        "effect_direction": "40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Participants without prior CVD had an intervention period CHD HR of 0.70 (95% CI: 0.56, 0.87) or 1.04 (95% CI: 0.90, 1.19) if they were normotensive or hypertensive, respectively (<i>P</i>-interaction = 0.003).",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group.",
+        "design": "Women's Health Initiative randomized controlled trial.",
+        "timing": "The 8.3-y intervention period ended in March 2005",
+        "continent": "",
+        "gender": "Participants comprised 48,835 postmenopausal women aged 50-79 y",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": 15481,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 48835,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 48835,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "28515068|Low-fat diet|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.56,
+        "ci_scale": "ratio",
+        "ci_upper": 0.87,
+        "comparison_type": "Low-fat dietary pattern intervention versus usual diet comparison among participants without prior cardiovascular disease who were normotensive at baseline",
+        "continent": null,
+        "country": null,
+        "design": "Randomized controlled trial",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.7,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group.",
+            "location": "Abstract, Design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "confidence_interval": {
+            "excerpt": "Participants without prior CVD had an intervention period CHD HR of 0.70 (95% CI: 0.56, 0.87) or 1.04 (95% CI: 0.90, 1.19) if they were normotensive or hypertensive, respectively (<i>P</i>-interaction = 0.003).",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Women's Health Initiative randomized controlled trial.",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "effect_size": {
+            "excerpt": "Participants without prior CVD had an intervention period CHD HR of 0.70 (95% CI: 0.56, 0.87) or 1.04 (95% CI: 0.90, 1.19) if they were normotensive or hypertensive, respectively (<i>P</i>-interaction = 0.003). The CHD benefit among healthy normotensive women was partially offset by an increase in ischemic stroke risk.",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "low-fat dietary pattern intervention (target of 20% of energy from fat)",
+            "location": "Abstract, Design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "gender": {
+            "excerpt": "Participants comprised 48,835 postmenopausal women aged 50-79 y",
+            "location": "Abstract, Design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "<b>Background:</b> The influence of a low-fat dietary pattern on the cardiovascular health of postmenopausal women continues to be of public health interest.<b>Objective:</b> This report evaluates low-fat dietary pattern influences on cardiovascular disease (CVD) incidence and mortality during the intervention and postintervention phases of the Women's Health Initiative Dietary Modification Trial.<b>Design:</b> Participants comprised 48,835 postmenopausal women aged 50-79 y; 40% were randomly assigned to a low-fat dietary pattern intervention (target of 20% of energy from fat), and 60% were randomly assigned to a usual diet comparison group. The 8.3-y intervention period ended in March 2005, after which >80% of surviving participants consented to additional active follow-up through September 2010; all participants were followed for mortality through 2013.",
+            "location": "Abstract, Design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          },
+          "timing": {
+            "excerpt": "The 8.3-y intervention period ended in March 2005",
+            "location": "Abstract, Design",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28515068/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0015057255410880256,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women aged 50–79 years without prior cardiovascular disease and normotensive at baseline",
+        "reported_effect_type": "HR",
+        "standard_error": 0.11238890902957592,
+        "timing": "Intervention period",
+        "total_n": 48835,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "e28ba364b23edad4a83536a777ddffd832f88c3c28d3cf7c1ab82aa0f4d38449",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "24c40a1e399a80cb556c8e8090ae58feae023f3c427e0e1dcdf244d28480424f"
+      },
+      "Screening Record ID": "28515068|Low-fat diet|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Low-fat diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "1def950e4d086d76b466dc1c5aa18a2091993078bacdb9b911a458be3f5d6423",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Low-fat diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:28379d66a1b3e7e45e4bdaee",
+      "Direct Exposure": "Low-fat diet",
+      "Displayed Exposure": "Low-fat diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.317,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Prentice RL et al. (2019) [PMID: 31175807]",
+      "PMID": "31175807",
+      "PMCID": "PMC6736441",
+      "Effect Size": 0.97,
+      "Lower CI": 0.88,
+      "Upper CI": 1.08,
+      "P Value": 0.5598842384403274,
+      "Population": "Postmenopausal women aged 50–79 years with baseline dietary fat intake of at least 32% of energy",
+      "Location": "40 centers in the US",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Low-Fat Dietary Pattern among Postmenopausal Women Influences Long-Term Cancer, Cardiovascular Disease, and Diabetes Outcomes.",
+      "Authors": "Prentice RL, Aragaki AK, Howard BV, Chlebowski RT, Thomson CA, Van Horn L, Tinker LF, Manson JE, Anderson GL, Kuller LE, Neuhouser ML, Johnson KC, Snetselaar L, Rossouw JE",
+      "Journal": "The Journal of nutrition",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/31175807/",
+      "Effect Type": "HR",
+      "SE": 0.0522444326174883,
+      "Sample Size": 48835,
+      "Cases": null,
+      "Estimated Cases": 15481,
+      "Design": "randomized controlled trial",
+      "Timing": "8.5-year median intervention period",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 61.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "Yes",
+        "q13": "Yes",
+        "q2": "Unclear",
+        "q3": "Yes",
+        "q4": "No",
+        "q5": "No",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "Forty percent of participants were randomly assigned to a low-fat dietary pattern intervention, whereas the remaining 60% were assigned to a usual-diet comparison group.",
+          "location": "Methods, Trial design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        },
+        "confidence_interval": {
+          "excerpt": "After a median 8.5 y of intervention through 31 March, 2005, intervention and comparison contrasts between randomized groups included HRs (95% CI) of 0.91 (0.83, 1.01) for invasive breast cancer ( 1 ) and 1.08 (0.90, 1.29) for colorectal cancer ( 2 ), the dual primary trial outcomes—and 0.97 (0.88, 1.08) for coronary heart disease (CHD) ( 3 ), the designated secondary trial outcome.",
+          "location": "Introduction, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        },
+        "continent": {
+          "excerpt": "conducted at 40 centers in the US",
+          "location": "Abstract, Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Abstract, Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        },
+        "effect_size": {
+          "excerpt": "After a median 8.5 y of intervention through 31 March, 2005, intervention and comparison contrasts between randomized groups included HRs (95% CI) of 0.91 (0.83, 1.01) for invasive breast cancer ( 1 ) and 1.08 (0.90, 1.29) for colorectal cancer ( 2 ), the dual primary trial outcomes—and 0.97 (0.88, 1.08) for coronary heart disease (CHD) ( 3 ), the designated secondary trial outcome. The breast cancer HR differed ( P = 0.04) by tumor receptor status, with an HR (95% CI) of 0.64 (0.49, 0.84) for estrogen receptor positive, progesterone receptor negative tumor incidence ( 1 ).",
+          "location": "Introduction, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Trial design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        },
+        "gender": {
+          "excerpt": "among 48,835 postmenopausal women aged 50-79 y",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31175807/"
+        },
+        "location": {
+          "excerpt": "conducted at 40 centers in the US",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31175807/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The DM trial is a randomized controlled trial conducted at 40 centers in the US, among 48,835 postmenopausal women aged 50-79 y with baseline intake of ≥32% energy from fat.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31175807/"
+        },
+        "timing": {
+          "excerpt": "After a median 8.5 y of intervention through 31 March, 2005",
+          "location": "Introduction, paragraph 2",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/",
+      "extraction_supporting_text": {
+        "sample_size": "The DM trial is a randomized controlled trial conducted at 40 centers in the US, among 48,835 postmenopausal women aged 50-79 y with baseline intake of ≥32% energy from fat.",
+        "cases": "",
+        "effect_size": "After a median 8.5 y of intervention through 31 March, 2005, intervention and comparison contrasts between randomized groups included HRs (95% CI) of 0.91 (0.83, 1.01) for invasive breast cancer ( 1 ) and 1.08 (0.90, 1.29) for colorectal cancer ( 2 ), the dual primary trial outcomes—and 0.97 (0.88, 1.08) for coronary heart disease (CHD) ( 3 ), the designated secondary trial outcome. The breast cancer HR differed ( P = 0.04) by tumor receptor status, with an HR (95% CI) of 0.64 (0.49, 0.84) for estrogen receptor positive, progesterone receptor negative tumor incidence ( 1 ).",
+        "effect_direction": "Forty percent of participants were randomly assigned to a low-fat dietary pattern intervention, whereas the remaining 60% were assigned to a usual-diet comparison group.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "After a median 8.5 y of intervention through 31 March, 2005, intervention and comparison contrasts between randomized groups included HRs (95% CI) of 0.91 (0.83, 1.01) for invasive breast cancer ( 1 ) and 1.08 (0.90, 1.29) for colorectal cancer ( 2 ), the dual primary trial outcomes—and 0.97 (0.88, 1.08) for coronary heart disease (CHD) ( 3 ), the designated secondary trial outcome.",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "Forty percent of participants were randomly assigned to a low-fat dietary pattern intervention, whereas the remaining 60% were assigned to a usual-diet comparison group.",
+        "design": "",
+        "timing": "After a median 8.5 y of intervention through 31 March, 2005",
+        "continent": "conducted at 40 centers in the US",
+        "gender": "among 48,835 postmenopausal women aged 50-79 y",
+        "ethnicity": "",
+        "location": "conducted at 40 centers in the US"
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": 15481,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 48835,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 48835,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "31175807|Low-fat diet|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.88,
+        "ci_scale": null,
+        "ci_upper": 1.08,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "randomized controlled trial",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 0.97,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "Forty percent of participants were randomly assigned to a low-fat dietary pattern intervention, whereas the remaining 60% were assigned to a usual-diet comparison group.",
+            "location": "Methods, Trial design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          },
+          "confidence_interval": {
+            "excerpt": "After a median 8.5 y of intervention through 31 March, 2005, intervention and comparison contrasts between randomized groups included HRs (95% CI) of 0.91 (0.83, 1.01) for invasive breast cancer ( 1 ) and 1.08 (0.90, 1.29) for colorectal cancer ( 2 ), the dual primary trial outcomes—and 0.97 (0.88, 1.08) for coronary heart disease (CHD) ( 3 ), the designated secondary trial outcome.",
+            "location": "Introduction, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          },
+          "continent": {
+            "excerpt": "conducted at 40 centers in the US",
+            "location": "Abstract, Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Abstract, Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          },
+          "effect_size": {
+            "excerpt": "After a median 8.5 y of intervention through 31 March, 2005, intervention and comparison contrasts between randomized groups included HRs (95% CI) of 0.91 (0.83, 1.01) for invasive breast cancer ( 1 ) and 1.08 (0.90, 1.29) for colorectal cancer ( 2 ), the dual primary trial outcomes—and 0.97 (0.88, 1.08) for coronary heart disease (CHD) ( 3 ), the designated secondary trial outcome. The breast cancer HR differed ( P = 0.04) by tumor receptor status, with an HR (95% CI) of 0.64 (0.49, 0.84) for estrogen receptor positive, progesterone receptor negative tumor incidence ( 1 ).",
+            "location": "Introduction, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Trial design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          },
+          "gender": {
+            "excerpt": "among 48,835 postmenopausal women aged 50-79 y",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31175807/"
+          },
+          "location": {
+            "excerpt": "conducted at 40 centers in the US",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31175807/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The DM trial is a randomized controlled trial conducted at 40 centers in the US, among 48,835 postmenopausal women aged 50-79 y with baseline intake of ≥32% energy from fat.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31175807/"
+          },
+          "timing": {
+            "excerpt": "After a median 8.5 y of intervention through 31 March, 2005",
+            "location": "Introduction, paragraph 2",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6736441/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "40 centers in the US",
+        "needs_inversion": false,
+        "p_value": 0.5598842384403274,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women aged 50–79 years with baseline dietary fat intake of at least 32% of energy",
+        "reported_effect_type": "HR",
+        "timing": "8.5-year median intervention period",
+        "total_n": 48835,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "9ead5d546dad33ac94c9d4e16409149bf5b98a4139f8b45fd6b11e64984f3f93",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "9c585429725f57e90048561af7969a59cb14b37aad1103123774ee48bb761954"
+      },
+      "Screening Record ID": "31175807|Low-fat diet|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Low-fat diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "fdc6fa26272829ed8886eafe4aecac3e93480f12bf3bdb88b1acf5aca0164d25",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Low-fat diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:c4daab145c44423958fa5cfa",
+      "Direct Exposure": "Low-fat diet",
+      "Displayed Exposure": "Low-fat diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.317,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Van Horn L et al. (2020) [PMID: 32159070]",
+      "PMID": "32159070",
+      "PMCID": "PMC7056819",
+      "Effect Size": 0.67,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Postmenopausal women aged 50–79 years who were normotensive, free of cardiovascular disease at baseline, and had baseline fat intake at or above the median",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Eating Pattern Response to a Low-Fat Diet Intervention and Cardiovascular Outcomes in Normotensive Women: The Women's Health Initiative.",
+      "Authors": "Van Horn L, Aragaki AK, Howard BV, Allison MA, Isasi CR, Manson JE, Neuhouser ML, Mossavar-Rahmani Y, Thomson CA, Vitolin MZ, Wallace RB, Prentice RL, WHI Investigators",
+      "Journal": "Current developments in nutrition",
+      "Year": "2020",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/32159070/",
+      "Effect Type": "HR",
+      "SE": null,
+      "Sample Size": 10371,
+      "Cases": null,
+      "Estimated Cases": 3288,
+      "Design": "Randomized controlled trial",
+      "Timing": "Follow-up began at the year 1 FFQ after randomization",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 46.2,
+      "Quality Score": "Fair",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "Yes",
+        "q13": "Unclear",
+        "q2": "Unclear",
+        "q3": "Yes",
+        "q4": "No",
+        "q5": "No",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "",
+          "location": "Figure 3 legend",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+        },
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "",
+          "location": "Introduction, paragraph 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+        },
+        "effect_size": {
+          "excerpt": "These analyses examined the self-selected dietary changes made by normotensive intervention participants that were accompanied by significant reductions in their risk of CHD ( 1 ). In the full normotensive cohort (HR = 0.70; n = 23,348) and those above the median intake of percentage energy from total fat (HR = 0.67; n = 10,371), the significant reduction in CHD was associated with an eating pattern that replaced energy from total fat with total carbohydrate and a small increase in plant-based vegetable protein, primarily derived from beans and legumes.",
+          "location": "Results, paragraph beginning “The CHD HR for this analytic cohort”",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Analytical sample",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+        },
+        "gender": {
+          "excerpt": "Normotensive Women: The Women's Health Initiative",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data in women (<i>n</i> = 10,371) without hypertension or CVD at baseline with intake of total fat above the median to minimize biases due to use of the FFQ in trial eligibility screening.",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+        },
+        "timing": {
+          "excerpt": "Time-origin for Cox regression models began at year 1.",
+          "location": "Participant flow diagram footnote 3",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/",
+      "extraction_supporting_text": {
+        "sample_size": "Dietary change was assessed by comparing baseline with year 1 FFQ data in women (<i>n</i> = 10,371) without hypertension or CVD at baseline with intake of total fat above the median to minimize biases due to use of the FFQ in trial eligibility screening.",
+        "cases": "",
+        "effect_size": "These analyses examined the self-selected dietary changes made by normotensive intervention participants that were accompanied by significant reductions in their risk of CHD ( 1 ). In the full normotensive cohort (HR = 0.70; n = 23,348) and those above the median intake of percentage energy from total fat (HR = 0.67; n = 10,371), the significant reduction in CHD was associated with an eating pattern that replaced energy from total fat with total carbohydrate and a small increase in plant-based vegetable protein, primarily derived from beans and legumes.",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "Higher versus lower",
+        "design": "",
+        "timing": "Time-origin for Cox regression models began at year 1.",
+        "continent": "",
+        "gender": "Normotensive Women: The Women's Health Initiative",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": 3288,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 10371,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 10371,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "32159070|Low-fat diet|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "Randomized controlled trial",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.67,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "",
+            "location": "Figure 3 legend",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+          },
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "",
+            "location": "Introduction, paragraph 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+          },
+          "effect_size": {
+            "excerpt": "These analyses examined the self-selected dietary changes made by normotensive intervention participants that were accompanied by significant reductions in their risk of CHD ( 1 ). In the full normotensive cohort (HR = 0.70; n = 23,348) and those above the median intake of percentage energy from total fat (HR = 0.67; n = 10,371), the significant reduction in CHD was associated with an eating pattern that replaced energy from total fat with total carbohydrate and a small increase in plant-based vegetable protein, primarily derived from beans and legumes.",
+            "location": "Results, paragraph beginning “The CHD HR for this analytic cohort”",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Analytical sample",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+          },
+          "gender": {
+            "excerpt": "Normotensive Women: The Women's Health Initiative",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Dietary change was assessed by comparing baseline with year 1 FFQ data in women (<i>n</i> = 10,371) without hypertension or CVD at baseline with intake of total fat above the median to minimize biases due to use of the FFQ in trial eligibility screening.",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32159070/"
+          },
+          "timing": {
+            "excerpt": "Time-origin for Cox regression models began at year 1.",
+            "location": "Participant flow diagram footnote 3",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056819/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women aged 50–79 years who were normotensive, free of cardiovascular disease at baseline, and had baseline fat intake at or above the median",
+        "reported_effect_type": "HR",
+        "timing": "Follow-up began at the year 1 FFQ after randomization",
+        "total_n": 10371,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": true,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 17,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_size",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 17,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "72838cff247321ce0aad4a54e290ff12eb30364564ebc4380db804f15951b215",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "e07744804fc633451578471a8ba81826f898b65b82e0fe3c50e8b4bebe3652ac"
+      },
+      "Screening Record ID": "32159070|Low-fat diet|Coronary heart disease#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Low-fat diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "2b0373269b20553a2097ee9e7b6a12f3f4bfcbc1f58fe3ef8c4cdefaf9864421"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Low-fat diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:8afb896411491004e8e2423f",
+      "Direct Exposure": "Low-fat diet",
+      "Displayed Exposure": "Low-fat diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.317,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Prentice RL et al. (2023) [PMID: 37245660]",
+      "PMID": "37245660",
+      "PMCID": "PMC10517226",
+      "Effect Size": 1.0,
+      "Lower CI": 0.88,
+      "Upper CI": 1.13,
+      "P Value": 1.0,
+      "Population": "Postmenopausal women aged 50-79 years in Women's Health Initiative cohorts",
+      "Location": "40 United States clinical centers",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Metabolomics-Based Biomarker for Dietary Fat and Associations with Chronic Disease Risk in Postmenopausal Women.",
+      "Authors": "Prentice RL, Vasan S, Tinker LF, Neuhouser ML, Navarro SL, Raftery D, Gowda GN, Pettinger M, Aragaki AK, Lampe JW, Huang Y, Van Horn L, Manson JE, Wallace R, Mossavar-Rahmani Y, Wactawski-Wende J, Liu S, Snetselaar L, Howard BV, Chlebowski RT, Zheng C",
+      "Journal": "The Journal of nutrition",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/37245660/",
+      "Effect Type": "HR",
+      "SE": 0.0637896936388894,
+      "Sample Size": 81954,
+      "Cases": null,
+      "Estimated Cases": 25979,
+      "Design": "prospective cohort",
+      "Timing": "approximately 20 years of follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "to use the resulting biomarker to develop calibration equations that adjusts self-reported fat intake for measurement error, and to study associations of biomarker-calibrated fat intake with chronic disease risk in WHI cohorts",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "Hazard ratios (95% confidence intervals) for 20% higher fat density were 1.16 (1.06, 1.27) for breast cancer, 1.13 (1.02, 1.26) for CHD, and 1.19 (1.13, 1.26) for diabetes",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "confidence_interval": {
+          "excerpt": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "continent": {
+          "excerpt": "40 United States clinical centers",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "design": {
+          "excerpt": "Prospective disease association results are presented using WHI cohorts of postmenopausal women",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "effect_size": {
+          "excerpt": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "to use the resulting biomarker to develop calibration equations that adjusts self-reported fat intake for measurement error, and to study associations of biomarker-calibrated fat intake with chronic disease risk in WHI cohorts",
+          "location": "Abstract, objectives",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "gender": {
+          "excerpt": "WHI cohorts of postmenopausal women, aged 50-79 y",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "location": {
+          "excerpt": "aged 50-79 y when enrolled at 40 United States clinical centers",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Calibrated intakes were associated with cancer, cardiovascular diseases, and diabetes incidence in WHI cohorts (n = 81,954) over an approximate 20-y follow-up period.",
+          "location": "Abstract, prospective disease association results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        },
+        "timing": {
+          "excerpt": "over an approximate 20-y follow-up period",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/37245660/",
+      "extraction_supporting_text": {
+        "sample_size": "Calibrated intakes were associated with cancer, cardiovascular diseases, and diabetes incidence in WHI cohorts (n = 81,954) over an approximate 20-y follow-up period.",
+        "cases": "",
+        "effect_size": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+        "effect_direction": "Hazard ratios (95% confidence intervals) for 20% higher fat density were 1.16 (1.06, 1.27) for breast cancer, 1.13 (1.02, 1.26) for CHD, and 1.19 (1.13, 1.26) for diabetes",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "Hazard ratios (95% confidence intervals) for 20% higher fat density were 1.16 (1.06, 1.27) for breast cancer, 1.13 (1.02, 1.26) for CHD, and 1.19 (1.13, 1.26) for diabetes",
+        "design": "Prospective disease association results are presented using WHI cohorts of postmenopausal women",
+        "timing": "over an approximate 20-y follow-up period",
+        "continent": "40 United States clinical centers",
+        "gender": "WHI cohorts of postmenopausal women, aged 50-79 y",
+        "ethnicity": "",
+        "location": "aged 50-79 y when enrolled at 40 United States clinical centers"
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": 25979,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 81954,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 81954,
+        "risk": 0.317,
+        "risk_percent": 31.7,
+        "basis": "reported_female",
+        "gender": "female",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "37245660|Low-fat diet|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.88,
+        "ci_scale": "ratio",
+        "ci_upper": 1.13,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "Hazard ratios (95% confidence intervals) for 20% higher fat density were 1.16 (1.06, 1.27) for breast cancer, 1.13 (1.02, 1.26) for CHD, and 1.19 (1.13, 1.26) for diabetes",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "confidence_interval": {
+            "excerpt": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "continent": {
+            "excerpt": "40 United States clinical centers",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "design": {
+            "excerpt": "Prospective disease association results are presented using WHI cohorts of postmenopausal women",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "effect_size": {
+            "excerpt": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "to use the resulting biomarker to develop calibration equations that adjusts self-reported fat intake for measurement error, and to study associations of biomarker-calibrated fat intake with chronic disease risk in WHI cohorts",
+            "location": "Abstract, objectives",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "gender": {
+            "excerpt": "WHI cohorts of postmenopausal women, aged 50-79 y",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "location": {
+            "excerpt": "aged 50-79 y when enrolled at 40 United States clinical centers",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Calibrated intakes were associated with cancer, cardiovascular diseases, and diabetes incidence in WHI cohorts (n = 81,954) over an approximate 20-y follow-up period.",
+            "location": "Abstract, prospective disease association results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          },
+          "timing": {
+            "excerpt": "over an approximate 20-y follow-up period",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37245660/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "female",
+        "location": "40 United States clinical centers",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 1.0,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Postmenopausal women aged 50-79 years in Women's Health Initiative cohorts",
+        "reported_effect_type": "HR",
+        "standard_error": 0.06378969363888942,
+        "timing": "approximately 20 years of follow-up",
+        "total_n": 81954,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "37245660|Low-fat diet|Coronary heart disease",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "effect_size",
+            "quote": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+            "source_field": "abstract"
+          },
+          {
+            "field": "ci_or_p_value",
+            "quote": "With control for additional dietary variables, especially fiber, fat density was no longer associated with CHD, with hazard ratio (95% confidence interval) of 1.00 (0.88, 1.13), whereas that for breast cancer was 1.11 (1.00, 1.24).",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "The chatgpt record matches the explicitly reported CHD estimate after adjustment for additional dietary variables, including fiber: HR 1.00, 95% CI 0.88–1.13. Its p=1.0 is consistent with a same-estimate Wald representation of the displayed null HR, although no p-value is directly reported. The competing HR 1.13 (1.02–1.26) is also reported but represents the model before this additional dietary adjustment; the two estimates should not be combined. The contrast remains 20% higher fat density, not a low-fat-versus-high-fat intervention comparison.",
+        "source_sufficient": true,
+        "verdict": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "7a5a14b504b3f0b79e63ae8abc414f3e6b6d5feaa1c3a968fe33e6c5218d87d9",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "abea93f7b56268748c1e06f5a0e349de6e8747d91bfb6b82257223386565190c",
+        "selected_source_sha256": "7e9d1de2034f1fd790158403a8932997af6421f9627197e575316a47401f69df",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "9c4d6fda9b5b5362220db94b25a7ba990b852cffd1acd1474c39ca2604ae40d4",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "37245660|Low-fat diet|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Low-fat diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "27636c6268f144f2913790e0baafaa9aba7e47e0da284f47352dcf4fd70a1021",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Low-fat diet",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:e360e9cda5f7458f60923151",
+      "Direct Exposure": "Low-fat diet",
+      "Displayed Exposure": "Low-fat diet",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.4015,
+      "Baseline Risk Basis": "equal_weight_male_female",
+      "Study": "Wu Z et al. (2026) [PMID: 41670561]",
+      "PMID": "41670561",
+      "PMCID": "PMC13464091",
+      "Effect Size": 0.93,
+      "Lower CI": 0.89,
+      "Upper CI": 0.98,
+      "P Value": 0.0031463716075098417,
+      "Population": "Participants in the Health Professionals Follow-Up Study, Nurses' Health Study, and Nurses' Health Study II",
+      "Location": "United States",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Effect of Low-Carbohydrate and Low-Fat Diets on Metabolomic Indices and Coronary Heart Disease in U.S. Individuals.",
+      "Authors": "Wu Z, Liu B, Wang X, Alessa H, Zeleznik OA, Eliassen AH, Clish C, Wang M, Mukamal KJ, Rimm EB, Hu Y, Hu FB, Sun Q",
+      "Journal": "Journal of the American College of Cardiology",
+      "Year": "2026",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/41670561/",
+      "Effect Type": "HR",
+      "SE": 0.0245747140504314,
+      "Sample Size": 198473,
+      "Cases": 20033,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": "HPFS 1986-2016; NHS 1986-2018; NHSII 1991-2019",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Five LCD and 5 LFD indices were derived based on food frequency questionnaire (FFQ) assessments",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Multimetabolite scores of LCD and LFD indices assessed using FFQ assessments were developed through elastic net regressions among 1,146 healthy participants in the lifestyle validation studies (LVS), substudies embedded in the NHS/NHSII/HPFS. During 5,248,916 person-years of follow-up, we documented 20,033 CHD cases.",
+          "location": "Abstract, sixth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "comparison": {
+          "excerpt": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD",
+          "location": "Abstract, seventh and eighth sentences",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "confidence_interval": {
+          "excerpt": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD, 0.94 (0.90-0.98) for animal LFD, 0.87 (0.83-0.91) for vegetable LFD, 1.12 (1.07-1.17) for unhealthy LFD, and 0.87 (0.83-0.91) for healthy LFD.",
+          "location": "Abstract, eighth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "This study aimed to prospectively examine the associations of these diets",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "effect_size": {
+          "excerpt": "These estimates were 0.93 (0.89-0.98) for overall LFD, 0.94 (0.90-0.98) for animal LFD, 0.87 (0.83-0.91) for vegetable LFD, 1.12 (1.07-1.17) for unhealthy LFD, and 0.87 (0.83-0.91) for healthy LFD.",
+          "location": "Abstract, eighth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Five LCD and 5 LFD indices were derived based on food frequency questionnaire (FFQ) assessments",
+          "location": "Abstract, fourth sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "gender": {
+          "excerpt": "42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "location": {
+          "excerpt": "Low-carbohydrate diet (LCD) and low-fat diet (LFD) patterns are practiced by many in the United States",
+          "location": "Abstract, first sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We followed 42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII (1991-2019) for CHD incidence.",
+          "location": "Abstract, third sentence; total_n derived from reported group counts 42720 + 64164 + 91589 = 198473",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        },
+        "timing": {
+          "excerpt": "We followed 42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII (1991-2019) for CHD incidence.",
+          "location": "Abstract, third sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/41670561/",
+      "extraction_supporting_text": {
+        "sample_size": "We followed 42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII (1991-2019) for CHD incidence.",
+        "cases": "Multimetabolite scores of LCD and LFD indices assessed using FFQ assessments were developed through elastic net regressions among 1,146 healthy participants in the lifestyle validation studies (LVS), substudies embedded in the NHS/NHSII/HPFS. During 5,248,916 person-years of follow-up, we documented 20,033 CHD cases.",
+        "effect_size": "These estimates were 0.93 (0.89-0.98) for overall LFD, 0.94 (0.90-0.98) for animal LFD, 0.87 (0.83-0.91) for vegetable LFD, 1.12 (1.07-1.17) for unhealthy LFD, and 0.87 (0.83-0.91) for healthy LFD.",
+        "effect_direction": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD, 0.94 (0.90-0.98) for animal LFD, 0.87 (0.83-0.91) for vegetable LFD, 1.12 (1.07-1.17) for unhealthy LFD, and 0.87 (0.83-0.91) for healthy LFD.",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD",
+        "design": "This study aimed to prospectively examine the associations of these diets",
+        "timing": "We followed 42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII (1991-2019) for CHD incidence.",
+        "continent": "",
+        "gender": "42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII",
+        "ethnicity": "",
+        "location": "Low-carbohydrate diet (LCD) and low-fat diet (LFD) patterns are practiced by many in the United States"
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "41670561|Low-fat diet|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 20033,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.89,
+        "ci_scale": "ratio",
+        "ci_upper": 0.98,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "United States",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.93,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Multimetabolite scores of LCD and LFD indices assessed using FFQ assessments were developed through elastic net regressions among 1,146 healthy participants in the lifestyle validation studies (LVS), substudies embedded in the NHS/NHSII/HPFS. During 5,248,916 person-years of follow-up, we documented 20,033 CHD cases.",
+            "location": "Abstract, sixth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "comparison": {
+            "excerpt": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD",
+            "location": "Abstract, seventh and eighth sentences",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "confidence_interval": {
+            "excerpt": "When comparing individuals with the highest LCD scores (emphasizing lower carbohydrate contents) and those with the lowest, the pooled multivariable-adjusted hazard ratios (95% CIs) for CHD were 1.05 (1.01-1.10) for overall LCD, 1.07 (1.02-1.12) for animal LCD, 0.94 (0.90-0.99) for vegetable LCD, 1.14 (1.09-1.20) for unhealthy LCD, and 0.85 (0.82-0.89) for healthy LCD. These estimates were 0.93 (0.89-0.98) for overall LFD, 0.94 (0.90-0.98) for animal LFD, 0.87 (0.83-0.91) for vegetable LFD, 1.12 (1.07-1.17) for unhealthy LFD, and 0.87 (0.83-0.91) for healthy LFD.",
+            "location": "Abstract, eighth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "This study aimed to prospectively examine the associations of these diets",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "effect_size": {
+            "excerpt": "These estimates were 0.93 (0.89-0.98) for overall LFD, 0.94 (0.90-0.98) for animal LFD, 0.87 (0.83-0.91) for vegetable LFD, 1.12 (1.07-1.17) for unhealthy LFD, and 0.87 (0.83-0.91) for healthy LFD.",
+            "location": "Abstract, eighth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Five LCD and 5 LFD indices were derived based on food frequency questionnaire (FFQ) assessments",
+            "location": "Abstract, fourth sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "gender": {
+            "excerpt": "42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "location": {
+            "excerpt": "Low-carbohydrate diet (LCD) and low-fat diet (LFD) patterns are practiced by many in the United States",
+            "location": "Abstract, first sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We followed 42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII (1991-2019) for CHD incidence.",
+            "location": "Abstract, third sentence; total_n derived from reported group counts 42720 + 64164 + 91589 = 198473",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          },
+          "timing": {
+            "excerpt": "We followed 42,720 men in the Health Professionals Follow-Up Study (HPFS) (1986-2016), 64,164 women in the Nurses' Health Study (NHS) (1986-2018), and 91,589 women in NHSII (1991-2019) for CHD incidence.",
+            "location": "Abstract, third sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41670561/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "mixed",
+        "location": "United States",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.0031463716075098417,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Participants in the Health Professionals Follow-Up Study, Nurses' Health Study, and Nurses' Health Study II",
+        "reported_effect_type": "HR",
+        "standard_error": 0.02457471405043143,
+        "timing": "HPFS 1986-2016; NHS 1986-2018; NHSII 1991-2019",
+        "total_n": 198473,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "205aeba3f8df1b3995e3b0349e614baf52282523afdba21369bd4447c5668899",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "803a1eaee12330a6c61860b5660286c7d68f642d53108243bbc943f3f18c0525"
+      },
+      "Screening Record ID": "41670561|Low-fat diet|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Low-fat diet",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "e9eb7c7597c9868a004bcd7c71e6451c5f60070ecb2a7e5d07b7fcdb9c475415",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Low-fat diet",
+  "cancer": "Coronary heart disease",
+  "disease": "Coronary heart disease",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 5,
+    "canonical_track": "combined",
+    "pooling_records": 4
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "93b4350f7a2342f4acba634eeae118307b544600badcf5cddcda0d5c5c17da80",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

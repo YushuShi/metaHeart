@@ -1,0 +1,652 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.26,
+    "ci_low": 0.57,
+    "ci_upp": 2.76,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Not statistically significant",
+    "i2": 95.1,
+    "tau2": 0.31,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.4015,
+    "baseline_risk_percent": 40.15,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an effect size of 1.26 (95% CI: 0.57–2.76), indicating no statistically significant association between lipase and coronary heart disease. Although the point estimate suggests a potential positive relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 95.10%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Rip J et al. (2006) [PMID: 16373616]</th>\n      <td>-0.1645</td>\n      <td>0.0841</td>\n      <td>-0.3293</td>\n      <td>0.0004</td>\n      <td>1006.0</td>\n      <td>3018.0</td>\n    </tr>\n    <tr>\n      <th>Hitsumoto T et al. (2026) [PMID: 41822820]</th>\n      <td>0.6413</td>\n      <td>0.1572</td>\n      <td>0.3332</td>\n      <td>0.9495</td>\n      <td>42.0</td>\n      <td>480.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/lipase/forest_coronary_heart_disease_incidence_primary.png?t=3841",
+  "funnel_plot_url": "static/local_screening/historical_reviewed_2026-09-14_70482729fe22/lipase/funnel_coronary_heart_disease_incidence_primary.png?t=7181",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:40d21a83de187b5ff62cbee0",
+      "Direct Exposure": "Lipase",
+      "Displayed Exposure": "Lipase",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.4015,
+      "Baseline Risk Basis": "equal_weight_male_female",
+      "Study": "Rip J et al. (2006) [PMID: 16373616]",
+      "PMID": "16373616",
+      "PMCID": "",
+      "Effect Size": 0.77,
+      "Lower CI": 0.6,
+      "Upper CI": 0.99,
+      "P Value": 0.02,
+      "Population": "EPIC-Norfolk population cohort",
+      "Location": "Norfolk",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Serum lipoprotein lipase concentration and risk for future coronary artery disease: the EPIC-Norfolk prospective population study.",
+      "Authors": "Rip J, Nierman MC, Wareham NJ, Luben R, Bingham SA, Day NE, van Miert JN, Hutten BA, Kastelein JJ, Kuivenhoven JA, Khaw KT, Boekholdt SM",
+      "Journal": "Arteriosclerosis, thrombosis, and vascular biology",
+      "Year": "2006",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/16373616/",
+      "Effect Type": "OR",
+      "SE": 0.1277511453941351,
+      "Sample Size": 3018,
+      "Cases": 1006,
+      "Estimated Cases": null,
+      "Design": "Nested case-control study within a prospective population cohort",
+      "Timing": "7 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 80.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest versus lowest serum LPL concentration quartile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "LPL concentration was determined in serum samples",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "LPL concentration was determined in serum samples of men and women in the EPIC-Norfolk population cohort who developed fatal or nonfatal CAD during 7 years of follow-up. For each case (n=1006), 2 controls, matched for age, sex, and enrollment time, were identified.",
+          "location": "Abstract, methods/results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "comparison": {
+          "excerpt": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "confidence_interval": {
+          "excerpt": "This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "For each case (n=1006), 2 controls, matched for age, sex, and enrollment time, were identified.",
+          "location": "Abstract, methods/results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "effect_size": {
+          "excerpt": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile (odds ratio [OR] 0.66; confidence interval [CI], 0.53 to 0.83; P<0.0001). This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "LPL concentration was determined in serum samples",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "gender": {
+          "excerpt": "men and women in the EPIC-Norfolk population cohort",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "location": {
+          "excerpt": "EPIC-Norfolk population cohort",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "p_value": {
+          "excerpt": "This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "sample_size": {
+          "excerpt": "",
+          "location": "Abstract, methods/results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        },
+        "timing": {
+          "excerpt": "developed fatal or nonfatal CAD during 7 years of follow-up",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/16373616/",
+      "extraction_supporting_text": {
+        "sample_size": "",
+        "cases": "LPL concentration was determined in serum samples of men and women in the EPIC-Norfolk population cohort who developed fatal or nonfatal CAD during 7 years of follow-up. For each case (n=1006), 2 controls, matched for age, sex, and enrollment time, were identified.",
+        "effect_size": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile (odds ratio [OR] 0.66; confidence interval [CI], 0.53 to 0.83; P<0.0001). This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+        "effect_direction": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile",
+        "p_value": "This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+        "confidence_interval": "This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile",
+        "design": "For each case (n=1006), 2 controls, matched for age, sex, and enrollment time, were identified.",
+        "timing": "developed fatal or nonfatal CAD during 7 years of follow-up",
+        "continent": "",
+        "gender": "men and women in the EPIC-Norfolk population cohort",
+        "ethnicity": "",
+        "location": "EPIC-Norfolk population cohort"
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "16373616|Lipase|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1006,
+        "ci_confidence_level": 95.0,
+        "ci_level_assumed": true,
+        "ci_lower": 0.6,
+        "ci_scale": "ratio",
+        "ci_upper": 0.99,
+        "comparison_type": "highest versus lowest serum LPL concentration quartile",
+        "continent": null,
+        "country": null,
+        "design": "Nested case-control study within a prospective population cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.77,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "LPL concentration was determined in serum samples of men and women in the EPIC-Norfolk population cohort who developed fatal or nonfatal CAD during 7 years of follow-up. For each case (n=1006), 2 controls, matched for age, sex, and enrollment time, were identified.",
+            "location": "Abstract, methods/results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "comparison": {
+            "excerpt": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "confidence_interval": {
+            "excerpt": "This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "For each case (n=1006), 2 controls, matched for age, sex, and enrollment time, were identified.",
+            "location": "Abstract, methods/results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "effect_size": {
+            "excerpt": "Those in the highest LPL concentration quartile had a 34% lower risk for future CAD compared with those in the lowest quartile (odds ratio [OR] 0.66; confidence interval [CI], 0.53 to 0.83; P<0.0001). This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "LPL concentration was determined in serum samples",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "gender": {
+            "excerpt": "men and women in the EPIC-Norfolk population cohort",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "location": {
+            "excerpt": "EPIC-Norfolk population cohort",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "p_value": {
+            "excerpt": "This effect remained significant after adjustment for blood pressure, diabetes, smoking, body mass index, and low-density lipoprotein (LDL) cholesterol (OR, 0.77; CI, 0.60-0.99; P=0.02).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "sample_size": {
+            "excerpt": "",
+            "location": "Abstract, methods/results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          },
+          "timing": {
+            "excerpt": "developed fatal or nonfatal CAD during 7 years of follow-up",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16373616/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "mixed",
+        "location": "Norfolk",
+        "needs_inversion": false,
+        "p_value": 0.02,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.02",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "EPIC-Norfolk population cohort",
+        "reported_effect_type": "OR",
+        "timing": "7 years of follow-up",
+        "total_n": 3018,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "07933d022171cee7d4c626f3c596b02e0a777fcff2b3db55bd15d9569c8d42d0",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "8c627b03e7a1c0d43f23d4b028332eac6584c2c70996db0b53bb842da2052647"
+      },
+      "Screening Record ID": "16373616|Lipase|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Lipase",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "cdce8e7a4f365787badd98161f8acd4d6721f34762d10817a6f503d0aeac209f",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:fc643cb119bc9ca8599ed46b",
+      "Direct Exposure": "Lipase",
+      "Displayed Exposure": "Lipase",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.4015,
+      "Baseline Risk Basis": "equal_weight_male_female",
+      "Study": "Hitsumoto T et al. (2026) [PMID: 41822820]",
+      "PMID": "41822820",
+      "PMCID": "PMC12978400",
+      "Effect Size": 2.8,
+      "Lower CI": 1.39,
+      "Upper CI": 5.64,
+      "P Value": 0.003,
+      "Population": "outpatients with chronic kidney disease who had not developed coronary artery disease",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Preheparin Serum Lipoprotein Lipase Mass as a Coronary Risk Factor in Patients With Chronic Kidney Disease.",
+      "Authors": "Hitsumoto T",
+      "Journal": "Cardiology research",
+      "Year": "2026",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/41822820/",
+      "Effect Type": "HR",
+      "SE": 0.3572974629674235,
+      "Sample Size": 480,
+      "Cases": 42,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "median observation period of 107 months",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "participants were divided into two groups (low pre-LpL mass (group L, n = 211) or high pre-LpL mass (group H, n = 269)) by pre-LpL mass",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During the median observation period of 107 months, 42 patients experienced a CAD event (group L: n = 31 (14.7%) vs.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "comparison": {
+          "excerpt": "patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "confidence_interval": {
+          "excerpt": "Furthermore, patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H based on the multivariate Cox regression analysis (hazard ratio: 2.80; 95% confidence interval, 1.39-5.64; P = 0.003).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "This prospective study aimed to investigate the clinical significance of a pre-LpL mass as a predictor of primary CAD events in patients with CKD.",
+          "location": "Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "effect_size": {
+          "excerpt": "Furthermore, patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H based on the multivariate Cox regression analysis (hazard ratio: 2.80; 95% confidence interval, 1.39-5.64; P = 0.003).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "participants were divided into two groups (low pre-LpL mass (group L, n = 211) or high pre-LpL mass (group H, n = 269)) by pre-LpL mass",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "P = 0.003",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "sample_size": {
+          "excerpt": "A total of 480 CKD patients who did not develop CAD among outpatients who visited the clinic were enrolled.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        },
+        "timing": {
+          "excerpt": "During the median observation period of 107 months",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/41822820/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 480 CKD patients who did not develop CAD among outpatients who visited the clinic were enrolled.",
+        "cases": "During the median observation period of 107 months, 42 patients experienced a CAD event (group L: n = 31 (14.7%) vs.",
+        "effect_size": "Furthermore, patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H based on the multivariate Cox regression analysis (hazard ratio: 2.80; 95% confidence interval, 1.39-5.64; P = 0.003).",
+        "effect_direction": "patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H",
+        "p_value": "P = 0.003",
+        "confidence_interval": "Furthermore, patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H based on the multivariate Cox regression analysis (hazard ratio: 2.80; 95% confidence interval, 1.39-5.64; P = 0.003).",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H",
+        "design": "This prospective study aimed to investigate the clinical significance of a pre-LpL mass as a predictor of primary CAD events in patients with CKD.",
+        "timing": "During the median observation period of 107 months",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "41822820|Lipase|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 42,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.39,
+        "ci_scale": "ratio",
+        "ci_upper": 5.64,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 2.8,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During the median observation period of 107 months, 42 patients experienced a CAD event (group L: n = 31 (14.7%) vs.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "comparison": {
+            "excerpt": "patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "confidence_interval": {
+            "excerpt": "Furthermore, patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H based on the multivariate Cox regression analysis (hazard ratio: 2.80; 95% confidence interval, 1.39-5.64; P = 0.003).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "This prospective study aimed to investigate the clinical significance of a pre-LpL mass as a predictor of primary CAD events in patients with CKD.",
+            "location": "Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "effect_size": {
+            "excerpt": "Furthermore, patients in group L were at a significantly higher risk of developing a primary CAD event than those in group H based on the multivariate Cox regression analysis (hazard ratio: 2.80; 95% confidence interval, 1.39-5.64; P = 0.003).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "participants were divided into two groups (low pre-LpL mass (group L, n = 211) or high pre-LpL mass (group H, n = 269)) by pre-LpL mass",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "P = 0.003",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "sample_size": {
+            "excerpt": "A total of 480 CKD patients who did not develop CAD among outpatients who visited the clinic were enrolled.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          },
+          "timing": {
+            "excerpt": "During the median observation period of 107 months",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41822820/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.003,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.003",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "outpatients with chronic kidney disease who had not developed coronary artery disease",
+        "reported_effect_type": "HR",
+        "timing": "median observation period of 107 months",
+        "total_n": 480,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "97b28568168cce3ad68e2550b755db6a69a92b328f9af623e06bb75b73280a0d",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "d12cbc339f20e4ec0201b1e80c3d26be15be7c09b596ed5fa62385f2b6e1e95f"
+      },
+      "Screening Record ID": "41822820|Lipase|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Lipase",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "19024664aeb339287e445eee983dfbd7256555bc287f2db609889d640d3c01fb",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Lipase",
+  "cancer": "Coronary heart disease",
+  "disease": "Coronary heart disease",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 2,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "15d0eafbc22a6d44b117ef614e3620122336d61994c5ce359464c281614945bb",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}
