@@ -43,6 +43,12 @@ EXPECTED_CARDIOVASCULAR_DISEASES = (
 
 
 class SummaryPlotLocalizationTests(unittest.TestCase):
+    def test_checkout_directory_name_does_not_control_localization(self):
+        with tempfile.TemporaryDirectory(prefix='renamed-checkout-') as temporary:
+            root = Path(temporary)
+            (root / 'CVDcombined.csv').write_bytes((REPO_ROOT / 'CVDcombined.csv').read_bytes())
+            self.assertEqual(supported_languages(root), supported_languages(REPO_ROOT))
+
     @classmethod
     def setUpClass(cls):
         cls.inventory = build_summary_plots.inventory(REPO_ROOT / "Cached_results")

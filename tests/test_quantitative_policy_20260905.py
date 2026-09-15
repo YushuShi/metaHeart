@@ -1,4 +1,4 @@
-import copy,importlib.util,math,sys,unittest
+import copy,json,math,unittest
 from pathlib import Path
 from scripts import dual_screening as ds
 from scripts.relaxed_poolability import complete
@@ -21,12 +21,12 @@ class CurrentPolicyTests(unittest.TestCase):
   self.assertTrue(ds.is_poolable(r,{'grade':'Good'}))
   self.assertTrue(r['ci_imputed'])
  def test_first_stage_digest_is_unchanged(self):
-  p=Path(__file__).resolve().parents[1]/'data/quantitative_policy_2026-09-05/original_code/scripts/dual_screening.py'
-  spec=importlib.util.spec_from_file_location('heart_policy_prior',p);old=importlib.util.module_from_spec(spec);sys.modules[spec.name]=old;spec.loader.exec_module(old)
-  self.assertEqual(ds.FIRST_SCREEN_PROTOCOL_VERSION,old.FIRST_SCREEN_PROTOCOL_VERSION)
-  payload={'articles':[{'pmid':'123','title':'Coffee and incidence'}]}
-  self.assertEqual(ds.screening_input_digest('first',ds.CHATGPT_FIRST_MODEL,payload),old.screening_input_digest('first',old.CHATGPT_FIRST_MODEL,payload))
-  self.assertNotEqual(ds.screening_input_digest('second',ds.CHATGPT_SECOND_MODEL,payload),old.screening_input_digest('second',old.CHATGPT_SECOND_MODEL,payload))
+  p=Path(__file__).parent/'fixtures/first_screen_protocol_20260905.json'
+  baseline=json.loads(p.read_text())
+  self.assertEqual(ds.FIRST_SCREEN_PROTOCOL_VERSION,baseline['first_protocol_version'])
+  payload=baseline['payload']
+  self.assertEqual(ds.screening_input_digest('first',ds.CHATGPT_FIRST_MODEL,payload),baseline['first_digest'])
+  self.assertNotEqual(ds.screening_input_digest('second',ds.CHATGPT_SECOND_MODEL,payload),baseline['second_digest'])
 
  def test_explicit_inverse_numeric_dose_is_not_overwritten(self):
   r={'comparison_type':'0 g/day versus 30 g/day','needs_inversion':True,'evidence':{'comparison':{'excerpt':'We compared participants consuming 0 g/day versus 30 g/day.'}}}

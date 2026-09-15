@@ -227,6 +227,9 @@ def normalize_key(value: str) -> str:
 
 
 def site_key(repo_root: Path) -> str:
+    # Hosting providers may choose a checkout name such as /opt/render/project/src.
+    if (repo_root / "CVDcombined.csv").is_file():
+        return "metaheart"
     if (repo_root / "digestive_cancer_types.csv").is_file():
         return "metagut"
     repository_name = repo_root.name.casefold()
