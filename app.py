@@ -22,6 +22,7 @@ from effect_measure import (
 from email.message import EmailMessage
 from functools import partial
 from datetime import datetime
+from incidence_settings import SOURCE_PATH as INCIDENCE_SOURCE_PATH, incidence_catalog, normalize_settings, resolve_incidence
 from itsdangerous import BadSignature, URLSafeSerializer
 from urllib.parse import urlsplit
 
@@ -237,6 +238,54 @@ def quality_request_rows(studies, data, exposure):
             (str(row.get('Quality Score') or '').strip().lower() == 'good')
             or (quality != 'Good' and str(row.get('Quality Score') or '').strip().lower() == 'moderate')
             or (is_fair_opt_in(data) and row.get('fair_quality_opted_in') is True)]
+
+
+def requested_incidence(data, disease):
+    """Settings are explicit, so offline and legacy API calls keep their protocol."""
+    if 'analysis_settings' not in data:
+        return None, None
+    settings = normalize_settings(data['analysis_settings'])
+    return settings, resolve_incidence(disease, settings)
+
+
+def attach_incidence(result, settings, baseline):
+    if settings is not None:
+        result.update(analysis_settings=settings, baseline=baseline,
+                      baseline_risk=baseline['p0'], baseline_risk_percent=baseline['risk_percent'],
+                      baseline_risk_basis='selected_interval_cumulative_incidence')
+    return result
+
+
+_INTERACTIVE_PLOT_LOCK = threading.RLock()
+
+
+def interactive_meta_analysis(*args, **kwargs):
+    # Pyplot uses process-wide figures. Concurrent setting changes must not mix
+    # one request's plots with another reference population's results.
+    with _INTERACTIVE_PLOT_LOCK:
+        return meta_analysis.perform_meta_analysis(*args, **kwargs)
+
+
+@app.route('/api/incidence-catalog')
+def get_incidence_catalog():
+    return jsonify(incidence_catalog())
+
+
+@app.route('/api/incidence', methods=['POST'])
+def get_incidence():
+    data = request.get_json(silent=True) or {}
+    try:
+        settings = normalize_settings(data.get('analysis_settings', {}))
+        baseline = resolve_incidence(data.get('disease', DEFAULT_DISEASE), settings)
+    except (TypeError, ValueError, KeyError) as exc:
+        return jsonify(error=str(exc)), 400
+    return jsonify(analysis_settings=settings, baseline=baseline)
+
+
+@app.route('/api/incidence-source')
+def get_incidence_source():
+    return send_from_directory(INCIDENCE_SOURCE_PATH.parent, INCIDENCE_SOURCE_PATH.name,
+                               mimetype='text/csv', as_attachment=True)
 
 
 @app.context_processor
@@ -902,6 +951,10 @@ def analyze():
     outcome = "Incidence"
     selected_scope = scopes[major_key]
     disease = selected_scope['disease']
+    try:
+        incidence_settings, reference_baseline = requested_incidence(data, disease)
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
 
     started_at = time.time()
     log_event(
@@ -1064,6 +1117,26 @@ def analyze():
         f"[MetaHeart] Analyze complete in {time.time() - started_at:.1f}s: "
         f"studies={len(result.get('studies', []))}, error={result.get('error')}"
     )
+    if incidence_settings is not None:
+        # Recompute from the saved original ratios. Never reuse pooled lifetime
+        # results or modify authoritative evidence under a visitor's settings.
+        studies = result.get('studies', [])
+        selected = quality_request_rows(studies, data, exposure)
+        projection = interactive_meta_analysis(
+            pd.DataFrame(selected), disease, exposure, outcome=outcome,
+            exclude_meta=exclude_meta, df_all=pd.DataFrame(studies),
+            screening_stats=result.get('screening_stats'),
+            plot_namespace=interactive_plot_namespace(data),
+            reference_baseline=reference_baseline,
+        )
+        if projection.get('error'):
+            if not projection['error'].startswith('No studies with eligible'):
+                return jsonify(sanitize_data(projection)), 422
+            projection = {'headline': None, 'plot_url': None, 'funnel_plot_url': None,
+                          'baujat_plot_url': None, 'summary_html': '<p>No studies meet the selected pooling criteria.</p>'}
+        # Keep the full saved study metadata, including review and source fields.
+        result.update({k: v for k, v in projection.items() if k != 'studies'})
+        attach_incidence(result, incidence_settings, reference_baseline)
     if isinstance(result, dict):
         result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
     return jsonify(sanitize_data(result))
@@ -1328,6 +1401,10 @@ def reanalyze():
         return jsonify({"error": "MetaHeart supports cardiovascular disease incidence only."}), 400
     disease = scopes[major_key]['disease']
     exposure = data.get('exposure', 'Custom Exposure')
+    try:
+        incidence_settings, reference_baseline = requested_incidence(data, disease)
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
     if is_removed_exposure(exposure):
         return jsonify({"error": "This exposure has been removed from MetaHeart."}), 400
     # A hierarchy-mode selection must resolve to this mode's saved source rows.
@@ -1376,13 +1453,15 @@ def reanalyze():
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors='coerce')
 
-    result = meta_analysis.perform_meta_analysis(
+    result = interactive_meta_analysis(
         df, disease, exposure, outcome="Incidence",
         exclude_meta=data.get('exclude_meta', False),
         plot_namespace=interactive_plot_namespace(data),
+        reference_baseline=reference_baseline,
     )
     if isinstance(result, dict):
         result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
+        attach_incidence(result, incidence_settings, reference_baseline)
     return jsonify(sanitize_data(result))
 
 def get_last_updated_time():

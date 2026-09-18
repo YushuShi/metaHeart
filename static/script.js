@@ -820,7 +820,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             'Cases Estimated', 'Case Estimation', 'Effect Direction Imputed', 'Effect Direction Imputation Reason',
             'Include subexposures', 'Source exposure', 'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
             'Direct Disease', 'Displayed Disease', 'Disease Hierarchy Inherited',
-            'Design', 'Timing', 'Continent', 'Gender', 'Ethnicity', 'Exposure Measurement', 'Original Exposure Measurement', 'Exposure Measurement Override', 'Exposure Measurement Policy', 'Journal', 'Year', 'Link'
+            'Design', 'Timing', 'Continent', 'Gender', 'Ethnicity', 'Exposure Measurement', 'Original Exposure Measurement', 'Exposure Measurement Override', 'Exposure Measurement Policy', 'Journal', 'Year', 'Link',
+            'Reference cumulative incidence (%)', 'Reference sex', 'Reference starting age', 'Reference observation years', 'Reference risk source', 'Reference disease definition'
         ].map(column => uiText(column));
         const rows = currentStudies.map((study, index) => {
             refreshEstimatedCaseMetadata(study);
@@ -864,7 +865,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 study.exposure_measurement_policy ? JSON.stringify(study.exposure_measurement_policy) : '',
                 study.Journal,
                 study.Year,
-                study.Link
+                study.Link,
+                window.AnalysisSettings.baseline().risk_percent ?? '',
+                window.AnalysisSettings.get().sex,
+                window.AnalysisSettings.get().age,
+                window.AnalysisSettings.get().years,
+                window.AnalysisSettings.get().baseline_source,
+                window.AnalysisSettings.baseline().source_disease || ''
             ];
         });
         const csv = [columns, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
@@ -990,6 +997,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function selectedBaselineRisk() {
+        if (window.AnalysisSettings) return window.AnalysisSettings.p0();
         const option = selectedDiseaseOption();
         const risk = Number(option && option.dataset.baselineRisk);
         return Number.isFinite(risk) && risk > 0 && risk < 1 ? risk : NaN;
@@ -997,21 +1005,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function studyBaselineRisk(study) {
         const risk = Number(study && (study['Baseline Risk'] ?? study.baseline_risk));
+        // Preserve the provenance of historical estimated study counts. The
+        // visitor's reference population is only used for effect conversion/planning.
+        const legacyRisk = Number(selectedDiseaseOption()?.dataset.baselineRisk);
         return Number.isFinite(risk) && risk > 0 && risk < 1
             ? risk
-            : selectedBaselineRisk();
+            : legacyRisk;
     }
 
     function updateBaselineIncidence() {
         if (!elements.disease || !elements.pooledIncidence) return;
         const risk = selectedBaselineRisk();
-        if (!Number.isFinite(risk)) return;
         const option = selectedDiseaseOption();
-        const configuredPercent = Number(option && option.dataset.baselineRiskPercent);
+        const configuredPercent = window.AnalysisSettings ? risk * 100 : Number(option && option.dataset.baselineRiskPercent);
         const percent = Number.isFinite(configuredPercent) ? configuredPercent : risk * 100;
-        const displayPercent = String(Number(percent.toFixed(10)));
+        const displayPercent = Number.isFinite(percent) ? String(Number(percent.toFixed(10))) : '';
         elements.pooledIncidence.value = displayPercent;
-        if (elements.baselineRiskLabel) elements.baselineRiskLabel.textContent = displayPercent;
+        if (elements.baselineRiskLabel) elements.baselineRiskLabel.textContent = displayPercent || 'Unavailable';
         if (elements.diseaseHierarchyPath) {
             elements.diseaseHierarchyPath.textContent = String(
                 option && option.dataset.hierarchyPath || selectedDiseaseValue()
@@ -1020,8 +1030,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         updatePooledPowerAnalysis();
     }
 
+    window.addEventListener('analysissettingsready', updateBaselineIncidence);
+    window.addEventListener('analysissettingschange', () => {
+        updateBaselineIncidence();
+        const hadAnalysis = allStudies.length || lastAnalysisContext || !elements.loading.classList.contains('hidden');
+        ++subexposureRequestSequence;
+        elements.results.classList.add('hidden');
+        lastHeadlineData = null;
+        if (hadAnalysis) runAnalysis();
+    });
+
     if (elements.disease) {
         elements.disease.addEventListener('change', () => {
+            ++subexposureRequestSequence;
+            elements.loading.classList.add('hidden');
             updateBaselineIncidence();
             if (elements.results) elements.results.classList.add('hidden');
             lastHeadlineData = null;
@@ -1054,6 +1076,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+                analysis_settings: window.AnalysisSettings.get(),
                 include_subexposures: window.metaIncludeSubexposures ? window.metaIncludeSubexposures() : true,
                 studies: selectedStudies,
                 disease: context.disease,
@@ -1084,6 +1107,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     async function runAnalysis() {
         const requestSequence = ++subexposureRequestSequence;
+        await window.AnalysisSettings.ready;
+        if (requestSequence !== subexposureRequestSequence) return;
         const disease = selectedDiseaseValue();
         const exposure = selectedExposureValue();
         const outcome = elements.outcome.value;
@@ -1103,6 +1128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                analysis_settings: window.AnalysisSettings.get(),
                 quality_filter: selectedQualityFilter(), allow_fair_quality: fairQualityRequested(),
                 include_subexposures: window.metaIncludeSubexposures ? window.metaIncludeSubexposures() : true,
                     disease,
@@ -1220,7 +1246,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const estCasesVal = parseInt(study['Estimated Cases']);
             const finalCasesVal = !isNaN(casesVal) ? casesVal : (!isNaN(estCasesVal) ? estCasesVal : NaN);
             const eligibleEffectMeasurement = hasEligibleEffectMeasurement(study);
-            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 50;
+            const minCases = elements.filterMinCases ? (parseInt(elements.filterMinCases.value) || 0) : 0;
             const qualityScore = String(study['Quality Score'] || 'Fair');
             const qualityIsEligible = matchesQualitySelection(study);
             const isFair = qualityScore.trim().toLowerCase() === 'fair';
@@ -1296,7 +1322,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                             const es = parseFloat(study['Effect Size']);
                             const type = (study['Effect Type'] || '').toUpperCase();
                             if (!isNaN(es)) {
-                                const p0 = studyBaselineRisk(study);
+                                const directDisease = study['Direct Disease'];
+                                if (directDisease && directDisease !== '-' && directDisease !== selectedDiseaseValue()) return '';
+                                const p0 = selectedBaselineRisk();
+                                if (!Number.isFinite(p0) || p0 <= 0 || p0 >= 1) return '';
                                 const pctText = (p0 * 100).toFixed(1).replace('.0', '') + '%';
                                 if (type === 'OR' || type === 'ODDS RATIO') {
                                     const rr = es / (1 - p0 + (p0 * es));
@@ -1666,7 +1695,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             lastHeadlineStudyCount = null;
         }
         const noPoolingNote = document.getElementById('no-pooling-note');
-        if (noPoolingNote) noPoolingNote.classList.toggle('hidden', !!data.headline);
+        if (noPoolingNote) {
+            noPoolingNote.classList.toggle('hidden', !!data.headline);
+            noPoolingNote.textContent = data.baseline && (!data.baseline.available || data.baseline.p0 === 0)
+                ? 'A matching positive cumulative incidence is unavailable. Evidence is listed below; select a manual reference risk in Settings to convert and pool estimates.'
+                : 'Screened evidence is listed for review. No studies currently meet the pooling criteria for this category.';
+        }
         if (elements.forestPlot && data.plot_url) elements.forestPlot.src = `/${data.plot_url}?t=${Date.now()}`;
         if (elements.funnelPlot && data.funnel_plot_url) elements.funnelPlot.src = `/${data.funnel_plot_url}?t=${Date.now()}`;
 
@@ -1692,7 +1726,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 || (Array.isArray(data.studies) ? data.studies.length : null);
             if (elements.displayMeasure) {
                 // Reset to RR whenever new data is loaded
-                elements.displayMeasure.value = 'RR';
+                elements.displayMeasure.value = window.AnalysisSettings?.measure() || 'RR';
             }
             applyResultMeasureTransformation();
 
@@ -1787,21 +1821,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         let pi_upp = lastHeadlineData.pi_upp !== undefined && lastHeadlineData.pi_upp !== null ? parseFloat(lastHeadlineData.pi_upp) : null;
 
         let label = uiText('Pooled Relative Risk (RR)');
+        const displayRatio = rr => {
+            if (!Number.isFinite(p0) || p0 <= 0 || p0 >= 1 || !Number.isFinite(rr) || rr <= 0 || p0 * rr >= 1) return NaN;
+            return measure === 'OR' ? rr * (1 - p0) / (1 - rr * p0)
+                : Math.log1p(-p0 * rr) / Math.log1p(-p0);
+        };
 
         if (measure === 'OR') {
             label = uiText('Pooled Odds Ratio (OR)');
-            es = (es * (1 - p0)) / (1 - es * p0);
-            low = (low * (1 - p0)) / (1 - low * p0);
-            upp = (upp * (1 - p0)) / (1 - upp * p0);
-            if (pi_low !== null) pi_low = (pi_low * (1 - p0)) / (1 - pi_low * p0);
-            if (pi_upp !== null) pi_upp = (pi_upp * (1 - p0)) / (1 - pi_upp * p0);
         } else if (measure === 'HR') {
             label = uiText('Pooled Hazard Ratio (HR)');
-            es = Math.log(1 - p0 * es) / Math.log(1 - p0);
-            low = Math.log(1 - p0 * low) / Math.log(1 - p0);
-            upp = Math.log(1 - p0 * upp) / Math.log(1 - p0);
-            if (pi_low !== null) pi_low = Math.log(1 - p0 * pi_low) / Math.log(1 - p0);
-            if (pi_upp !== null) pi_upp = Math.log(1 - p0 * pi_upp) / Math.log(1 - p0);
+        }
+        if (measure === 'OR' || measure === 'HR') {
+            [es, low, upp] = [es, low, upp].map(displayRatio);
+            if (pi_low !== null) pi_low = displayRatio(pi_low);
+            if (pi_upp !== null) pi_upp = displayRatio(pi_upp);
         }
 
         // Update UI
@@ -1817,8 +1851,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
-        renderHeadlineInterpretation(measure, es, low, upp);
-        renderResultsInterpretation(measure, es, low, upp);
+        if ([es, low, upp].every(Number.isFinite)) {
+            renderHeadlineInterpretation(measure, es, low, upp);
+            renderResultsInterpretation(measure, es, low, upp);
+        } else {
+            const unavailable = uiText('The estimate or an interval limit cannot be converted at this reference incidence. Choose another reference risk or display RR.');
+            if (elements.interpretation) elements.interpretation.textContent = unavailable;
+            if (elements.resultsInterpretation) elements.resultsInterpretation.textContent = unavailable;
+        }
         renderFunnelInterpretation();
 
         // Keep pooled power analysis in sync

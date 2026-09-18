@@ -1,0 +1,81 @@
+{
+  "pmid": "15998891",
+  "doi": "10.1001/jama.294.1.56",
+  "reviewed_date": "2026-09-16",
+  "extraction_method": "Direct assistant extraction from the PubMed abstract, authorized by the user; no model-pipeline calls.",
+  "abstract_source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15998891&retmode=xml",
+  "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/15998891/",
+  "total_n": 39876,
+  "intervention": "600 IU natural-source vitamin E every other day versus placebo",
+  "follow_up": "Mean 10.1 years",
+  "outcomes": {
+    "Breast cancer": {
+      "effect_type": "RR",
+      "effect_size": 1.0,
+      "ci_lower": 0.9,
+      "ci_upper": 1.12,
+      "p_value": 0.95,
+      "cases": 1230,
+      "arm_cases": [
+        616,
+        614
+      ]
+    },
+    "Myocardial infarction": {
+      "effect_type": "RR",
+      "effect_size": 1.01,
+      "ci_lower": 0.82,
+      "ci_upper": 1.23,
+      "p_value": 0.96,
+      "cases": 391,
+      "arm_cases": [
+        196,
+        195
+      ]
+    },
+    "Stroke": {
+      "effect_type": "RR",
+      "effect_size": 0.98,
+      "ci_lower": 0.82,
+      "ci_upper": 1.17,
+      "p_value": 0.82,
+      "cases": 487,
+      "arm_cases": [
+        241,
+        246
+      ]
+    },
+    "Colon cancer": {
+      "effect_type": "RR",
+      "effect_size": 1.0,
+      "ci_lower": 0.77,
+      "ci_upper": 1.31,
+      "p_value": 0.99,
+      "cases": 214,
+      "arm_cases": [
+        107,
+        107
+      ]
+    },
+    "Lung cancer": {
+      "effect_type": "RR",
+      "effect_size": 1.09,
+      "ci_lower": 0.83,
+      "ci_upper": 1.44,
+      "p_value": 0.52,
+      "cases": 205,
+      "arm_cases": [
+        107,
+        98
+      ]
+    }
+  },
+  "case_count_source": {
+    "url": "https://jamanetwork.com/journals/jama/fullarticle/201172",
+    "location": "Table 2",
+    "access_method": "Already observed in the rendered JAMA article before the user clarified that abstract extraction is sufficient. No further full-text retrieval or model screening performed.",
+    "method": "Sum of reported cases in the two disjoint randomized arms; not imputed."
+  },
+  "scope_note": "Colon cancer is mapped to the existing Colorectal cancer parent scope; no colon adenocarcinoma or rectal cancer effect is inferred. Lung cancer is mapped to Lung and bronchus cancer; no lung histology is inferred.",
+  "jbi_source": "Prior source appraisal saved in metaFemina on 2026-09-15; Moderate (76.9%); trial-wide design and methods were confirmed in the article already viewed. This is an assistant appraisal, not a claim of two automated screening rounds."
+}

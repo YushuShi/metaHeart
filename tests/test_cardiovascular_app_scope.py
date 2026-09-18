@@ -35,7 +35,8 @@ class CardiovascularAppScopeTests(unittest.TestCase):
             [record['baseline_risk'] for record in self.registry],
         )
         self.assertEqual(len(options), 16)
-        self.assertIn('value="57.95"', html)
+        self.assertIn('id="pooled-incidence" value="" readonly', html)
+        self.assertIn('id="settings-sex"', html)
         self.assertIn('data-baseline-risk-percent="3.69"', html)
         self.assertNotIn('Prostate cancer', html)
 

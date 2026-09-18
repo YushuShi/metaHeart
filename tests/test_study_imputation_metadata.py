@@ -145,7 +145,10 @@ class StudyImputationMetadataTests(unittest.TestCase):
             functions.append(match.group(0))
         script = '\n'.join(functions) + r'''
 const uiText = (value, variables = {}) => value.replace(/\{(\w+)\}/g, (_, key) => variables[key] ?? '');
-const window = {metaIncludeSubexposures: () => true};
+const window = {metaIncludeSubexposures: () => true, AnalysisSettings: {
+    get: () => ({sex: 'female', age: 60, years: 10, baseline_source: 'csv'}),
+    baseline: () => ({risk_percent: 4.0127, source_disease: 'Cardiovascular diseases'})
+}};
 const selectedDiseaseValue = () => 'Stroke';
 const selectedExposureValue = () => 'Coffee';
 const studyBaselineRisk = study => Number(study['Baseline Risk']);

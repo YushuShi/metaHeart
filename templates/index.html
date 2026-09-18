@@ -41,6 +41,7 @@
             <section class="hero">
             <h1>Synthesize Evidence on Cardiovascular Disease & Nutrition</h1>
             <p>Explore associations between nutritional exposures and cardiovascular disease incidence</p>
+            <p id="analysis-baseline-notice" class="analysis-baseline-notice" aria-live="polite"></p>
 
             <div class="search-box">
                 <div class="input-group">
@@ -129,7 +130,7 @@
                     <div class="filter-group">
                         <label for="filter-min-cases"
                             style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Min. Cases</label>
-                        <input type="number" id="filter-min-cases" value="50" min="0" step="50"
+                        <input type="number" id="filter-min-cases" value="0" min="0" step="1"
                             style="padding: 0.4rem; border-radius: 4px; border: 1px solid #ccc; width: 90px;" title="Studies with fewer cases than this are auto-deselected">
                     </div>
                     <div class="filter-group">
@@ -237,7 +238,7 @@
                                 id="pooled-ci"></span><span id="pi-container" style="display: none;"> | 95% PI: <span id="pooled-pi"></span></span>)</span>
                     </div>
                     <div id="estimated-rr-container" style="font-size: 1.1rem; color: var(--primary-hover); margin-top: 0.3rem; font-weight: 600; display: none;">
-                        Estimated Relative Risk <span style="font-size: 0.85em; font-weight: 400; opacity: 0.8;">(assuming <span id="baseline-risk-label">{{ default_scope.baseline_risk_percent }}</span>% lifetime risk):</span>
+                        Estimated Relative Risk <span style="font-size: 0.85em; font-weight: 400; opacity: 0.8;">(assuming <span id="baseline-risk-label">—</span>% cumulative incidence):</span>
                         <div id="estimated-rr" style="font-size: 0.9em; margin-top: 0.3rem; margin-left: 0.5rem; font-weight: 400; color: #555;"></div>
                     </div>
                     <div id="interpretation"
@@ -264,8 +265,8 @@
                         </h4>
                         <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
                             <div class="input-group" style="margin-bottom: 0;">
-                                <label for="pooled-incidence" style="font-size: 0.8rem; font-weight: 700; color: #666;">Baseline Incidence (%)</label>
-                                <input type="number" id="pooled-incidence" value="{{ default_scope.baseline_risk_percent }}" step="0.001" min="0.01" max="99.9" style="width: 80px; padding: 0.3rem; border-radius: 4px; border: 1px solid #ccc; font-size: 0.9rem;">
+                                <label for="pooled-incidence" style="font-size: 0.8rem; font-weight: 700; color: #666;">Reference cumulative incidence (%)</label>
+                                <input type="number" id="pooled-incidence" value="" readonly step="any" min="0" max="100" style="width: 100px; padding: 0.3rem; border-radius: 4px; border: 1px solid #ccc; font-size: 0.9rem;">
                             </div>
                             <div class="input-group" style="margin-bottom: 0;">
                                 <label for="power-alpha" style="font-size: 0.8rem; font-weight: 700; color: #666;">Type I Error (α)</label>
@@ -367,7 +368,7 @@
         </div> <!-- End of tab-meta -->
     </main>
 
-    <script src="/static/script.js?v=brick-red-20260915"></script>
+    <script src="/static/script.js?v=incidence-20260917"></script>
     <script src="/static/plot_controls.js?v=forest-download-20260915"></script>
 </body>
 

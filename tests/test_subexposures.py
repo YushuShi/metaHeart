@@ -76,7 +76,7 @@ class SubexposureTests(unittest.TestCase):
         harness='''
 const assert=require('node:assert/strict');
 let subexposureRequestSequence=1, finish;
-const window={metaIncludeSubexposures:()=>false};
+const window={metaIncludeSubexposures:()=>false,AnalysisSettings:{get:()=>({age:60,years:10,sex:'both'})}};
 const elements={outcome:{value:'Incidence'}};
 const uiText=x=>x;
 const selectedQualityFilter=()=>'Moderate+';

@@ -51,6 +51,31 @@ and `A.muciniphila`). `Diet pill` and `Diet pills` are explicitly excluded.
 
 ## Effect-measure harmonization
 
+The interactive evidence tool uses **Settings** to select sex (overall, male,
+female), starting age (30–80), and observation period (5–30 years), in five-year
+steps with intervals ending by age 90. Defaults are overall, age 60, and 10 years.
+Exact cumulative-incidence percentages come from
+[`metaHeart_age_sex_cumulative_incidence_updated.csv`](metaHeart_age_sex_cumulative_incidence_updated.csv).
+They are interval probabilities, not person-time incidence rates. The overall
+column is used directly, without averaging male and female values.
+
+The matching scopes are CVD, CHD (ischemic heart disease), stroke, ischemic
+stroke, and PAD (lower-extremity PAD). The other eleven scopes show unavailable;
+broader composites, narrower subtypes, and sums of subtype probabilities are
+not substituted. An explicit manual cumulative risk can be entered in Settings.
+The 16 evidence scopes remain unchanged.
+
+The selected reference population is used for OR/HR/IRR-to-RR conversion and
+sample-size planning, not to filter studies. `/analyze` and `/reanalyze` accept
+an `analysis_settings` object and recompute from the original study ratios.
+Unavailable reference risks suppress converted pooled results while retaining
+the study inventory. Settings persist in the browser; source records and saved
+evidence are not rewritten. `/api/incidence-catalog`, `/api/incidence`, and
+`/api/incidence-source` expose the catalog, exact lookup, and original CSV.
+
+The saved summary plots, offline workflow, and API calls without an
+`analysis_settings` object retain the lifetime-risk protocol below.
+
 Eligible OR, HR, and IRR estimates are converted to RR using the disease's
 lifetime incidence in the CSV registry. A male- or female-only study uses the
 matching gender-specific risk when it is available and otherwise uses the

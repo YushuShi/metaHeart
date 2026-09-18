@@ -2,7 +2,8 @@
     aria-haspopup="dialog" aria-controls="analysis-settings-dialog"><span aria-hidden="true">⚙</span>&nbsp; Settings</button>
 <dialog id="analysis-settings-dialog" class="analysis-settings-dialog" aria-labelledby="analysis-settings-title">
     <div class="settings-dialog-header">
-        <h2 id="analysis-settings-title">Analysis settings</h2>
+        <div><h2 id="analysis-settings-title">Analysis settings</h2>
+            <p class="settings-note">Changes apply automatically and are saved in this browser.</p></div>
         <button type="button" id="close-analysis-settings" class="header-action">Done</button>
     </div>
     <div class="settings-body">
@@ -16,6 +17,47 @@
 </button>
             <p class="settings-note">Changes apply automatically. Your selection is kept as you move between the evidence tool and summary.</p>
         </section>
+        <section class="settings-section" aria-labelledby="settings-incidence-title">
+            <h3 id="settings-incidence-title">Reference cumulative incidence</h3>
+            <div id="settings-disease-name" class="settings-disease-name">Selected disease</div>
+            <p id="settings-disease-definition" class="settings-note"></p>
+            <div class="settings-grid">
+                <label class="settings-field" for="settings-baseline-source">Reference risk source
+                    <select id="settings-baseline-source"><option value="csv">Age- and sex-specific table</option><option value="manual">Manual risk</option></select>
+                </label>
+                <label class="settings-field" for="settings-age">Starting age
+                    <select id="settings-age" disabled></select>
+                </label>
+                <label class="settings-field" for="settings-years">Observation period (years)
+                    <select id="settings-years" disabled></select>
+                </label>
+                <label class="settings-field" for="settings-sex">Sex
+                    <select id="settings-sex"><option value="both">Overall (both sexes)</option><option value="male">Male</option><option value="female">Female</option></select>
+                </label>
+                <label id="settings-manual-field" class="settings-field" for="settings-manual-risk" hidden>Manual cumulative incidence (%)
+                    <input id="settings-manual-risk" type="number" min="0.000001" max="99.999999" step="any" placeholder="e.g. 3.5">
+                </label>
+            </div>
+            <div class="settings-risk-preview" aria-live="polite">
+                <output id="settings-risk-value">Loading…</output><p id="settings-risk-context"></p>
+            </div>
+            <p id="settings-baseline-note" class="settings-note" role="status"></p>
+            <p class="settings-note">Cumulative incidence is the probability of developing the disease during the selected period. The overall column uses the table’s overall estimate.</p>
+            <a href="/api/incidence-source" class="settings-source-link">Download incidence source table</a>
+        </section>
+        <section class="settings-section">
+            <h3>Effect measures</h3>
+            <label class="settings-field" for="settings-effect-measure">Pooled effect display
+                <select id="settings-effect-measure"><option value="RR">Relative risk (RR)</option><option value="HR">Hazard ratio (HR)</option><option value="OR">Odds ratio (OR)</option></select>
+            </label>
+            <p class="settings-note">The selected cumulative incidence supplies p₀ for effect conversion and sample-size calculations in the evidence tool. Sex, age and period specify the reference population; they do not filter studies. Forest plots show relative risks.</p>
+            <details class="settings-method"><summary>Conversion formulas</summary>
+                <p>OR → RR: OR / (1 − p₀ + p₀ × OR)<br>HR → RR: [1 − (1 − p₀)<sup>HR</sup>] / p₀</p>
+                <p class="settings-note">HR and incidence-rate-ratio conversion assumes proportional hazards or a constant-rate model over the selected interval.</p>
+            </details>
+        </section>
     </div>
 </dialog>
+<link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}?v=20260917">
+<script src="{{ url_for('static', filename='settings.js') }}?v=20260917" defer></script>
 <script src="{{ url_for('static', filename='subexposures.js') }}?v=settings-20260915" defer></script>

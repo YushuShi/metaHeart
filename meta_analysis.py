@@ -525,12 +525,22 @@ def perform_meta_analysis(
     screening_stats=None,
     generate_plots=True,
     plot_namespace=None,
+    reference_baseline=None,
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
     if df_all is None:
         df_all = df_clean
+
+    if reference_baseline is not None and (
+            not reference_baseline['available'] or reference_baseline['p0'] == 0):
+        return {
+            'success': True, 'studies': df_all.to_dict(orient='records'),
+            'headline': None, 'plot_url': None, 'funnel_plot_url': None,
+            'baujat_plot_url': None, 'baseline': reference_baseline,
+            'summary_html': '<p>A positive matching cumulative incidence is required to convert and pool estimates. Select a manual reference risk in Settings when no matching value is available.</p>',
+        }
 
     # Curator-approved context exclusions are removed here; otherwise keep every
     # saved article in the returned list. All eligible ratio measures are
@@ -575,9 +585,12 @@ def perform_meta_analysis(
     # Meta-Analysis
     # Convert every eligible ratio to a cumulative RR using the baseline risk
     # for the selected cardiovascular endpoint, then compute heterogeneity on log(RR).
-    p0 = baseline_risk_for_disease(disease)
+    p0 = (reference_baseline['p0'] if reference_baseline is not None
+          else baseline_risk_for_disease(disease))
 
     def row_baseline(row):
+        if reference_baseline is not None:
+            return p0
         direct_disease = row.get('Direct Disease')
         if not direct_disease or str(direct_disease).strip() in {'-', 'None', 'nan'}:
             direct_disease = disease

@@ -128,6 +128,13 @@
         </p>
 
         <h2>Supported Conditions and Baseline Incidence</h2>
+        <p>The evidence tool’s Settings select sex, starting age and observation period from the supplied
+            <a href="/api/incidence-source">cumulative-incidence table</a>. Values describe the probability of
+            developing the selected disease over that interval. Exact matching definitions are available for CVD,
+            coronary heart disease, stroke, ischemic stroke and peripheral artery disease. Other scopes show
+            unavailable, with an option to enter a manual reference risk. These settings update effect conversions
+            and sample-size calculations; they do not filter the study population.</p>
+        <h3>Baseline risks used for saved summary estimates</h3>
         <p>
             Odds ratios and hazard ratios are converted to relative risks using the matching male or female risk when
             the study population is sex-specific. If that value is unavailable, MetaHeart uses the overall risk. For
