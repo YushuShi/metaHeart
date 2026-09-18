@@ -1,5 +1,13 @@
 # MetaHeart
 
+The **Minimum cases** control defaults to **0** (no case-count cutoff). A positive
+cutoff uses reported cases, or a labelled estimate of `round(N × selected baseline
+risk)` when cases are unreported. Estimates update with the applicable sex,
+race/ethnicity, starting-age and observation-period settings. Missing N or an
+unavailable baseline leaves the estimate unknown; a cutoff of 0 still passes the
+case-count filter. Other study eligibility rules continue to apply. Visitor
+estimates do not overwrite reported counts or saved evidence caches.
+
 MetaHeart is a cardiovascular-disease nutrition evidence platform. It searches
 and screens human epidemiologic evidence for nutritional exposures, converts
 eligible ratio measures to a common relative-risk scale, performs
@@ -66,15 +74,16 @@ not substituted. An explicit manual cumulative risk can be entered in Settings.
 The 16 evidence scopes remain unchanged.
 
 The selected reference population is used for OR/HR/IRR-to-RR conversion and
-sample-size planning, not to filter studies. `/analyze` and `/reanalyze` accept
+sample-size planning and missing-case estimation. The optional minimum-case
+filter uses those estimates when reported counts are absent. `/analyze` and `/reanalyze` accept
 an `analysis_settings` object and recompute from the original study ratios.
 Unavailable reference risks suppress converted pooled results while retaining
 the study inventory. Settings persist in the browser; source records and saved
 evidence are not rewritten. `/api/incidence-catalog`, `/api/incidence`, and
 `/api/incidence-source` expose the catalog, exact lookup, and original CSV.
 
-The saved summary plots, offline workflow, and API calls without an
-`analysis_settings` object retain the lifetime-risk protocol below.
+The saved summary plots and offline workflow retain the lifetime-risk protocol
+below. Interactive API calls without settings use the default finite interval.
 
 Eligible OR, HR, and IRR estimates are converted to RR using the disease's
 lifetime incidence in the CSV registry. A male- or female-only study uses the
@@ -106,7 +115,8 @@ completion. Pooling requires total sample size, a ratio effect and its confidenc
 interval (reported or computed from an exact two-sided p value), and Moderate or
 Good JBI. Case counts, units/scale, adjustment model, subgroup/stratum, direct
 measurement and exposure classification may be unavailable. Missing cases are
-estimated from total N and cardiovascular lifetime risk, labeled as estimated.
+estimated in the live app from total N and the selected cumulative incidence,
+labelled as estimated. The supplied table has no race-specific breakdown.
 Unstated directions default to higher versus lower or yes versus no and are
 labeled as imputed in the app and exports.
 

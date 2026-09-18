@@ -23,6 +23,7 @@ from email.message import EmailMessage
 from functools import partial
 from datetime import datetime
 from incidence_settings import SOURCE_PATH as INCIDENCE_SOURCE_PATH, incidence_catalog, normalize_settings, resolve_incidence
+from case_counts import minimum_cases, project_cases
 from itsdangerous import BadSignature, URLSafeSerializer
 from urllib.parse import urlsplit
 
@@ -241,18 +242,18 @@ def quality_request_rows(studies, data, exposure):
 
 
 def requested_incidence(data, disease):
-    """Settings are explicit, so offline and legacy API calls keep their protocol."""
-    if 'analysis_settings' not in data:
-        return None, None
-    settings = normalize_settings(data['analysis_settings'])
+    """Every interactive request uses the selected or default finite interval."""
+    settings = normalize_settings(data.get('analysis_settings', {}))
     return settings, resolve_incidence(disease, settings)
 
 
-def attach_incidence(result, settings, baseline):
+def attach_incidence(result, settings, baseline, min_cases=0):
     if settings is not None:
-        result.update(analysis_settings=settings, baseline=baseline,
+        result.update(analysis_settings=settings, baseline=baseline, min_cases=min_cases,
                       baseline_risk=baseline['p0'], baseline_risk_percent=baseline['risk_percent'],
                       baseline_risk_basis='selected_interval_cumulative_incidence')
+        if isinstance(result.get('studies'), list):
+            result['studies'] = [project_cases(row, baseline) for row in result['studies']]
     return result
 
 
@@ -953,6 +954,7 @@ def analyze():
     disease = selected_scope['disease']
     try:
         incidence_settings, reference_baseline = requested_incidence(data, disease)
+        min_cases = minimum_cases(data.get('min_cases', 0))
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
 
@@ -1127,7 +1129,7 @@ def analyze():
             exclude_meta=exclude_meta, df_all=pd.DataFrame(studies),
             screening_stats=result.get('screening_stats'),
             plot_namespace=interactive_plot_namespace(data),
-            reference_baseline=reference_baseline,
+            reference_baseline=reference_baseline, min_cases=min_cases,
         )
         if projection.get('error'):
             if not projection['error'].startswith('No studies with eligible'):
@@ -1136,7 +1138,7 @@ def analyze():
                           'baujat_plot_url': None, 'summary_html': '<p>No studies meet the selected pooling criteria.</p>'}
         # Keep the full saved study metadata, including review and source fields.
         result.update({k: v for k, v in projection.items() if k != 'studies'})
-        attach_incidence(result, incidence_settings, reference_baseline)
+        attach_incidence(result, incidence_settings, reference_baseline, min_cases)
     if isinstance(result, dict):
         result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
     return jsonify(sanitize_data(result))
@@ -1403,6 +1405,7 @@ def reanalyze():
     exposure = data.get('exposure', 'Custom Exposure')
     try:
         incidence_settings, reference_baseline = requested_incidence(data, disease)
+        min_cases = minimum_cases(data.get('min_cases', 0))
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
     if is_removed_exposure(exposure):
@@ -1457,11 +1460,11 @@ def reanalyze():
         df, disease, exposure, outcome="Incidence",
         exclude_meta=data.get('exclude_meta', False),
         plot_namespace=interactive_plot_namespace(data),
-        reference_baseline=reference_baseline,
+        reference_baseline=reference_baseline, min_cases=min_cases,
     )
     if isinstance(result, dict):
         result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
-        attach_incidence(result, incidence_settings, reference_baseline)
+        attach_incidence(result, incidence_settings, reference_baseline, min_cases)
     return jsonify(sanitize_data(result))
 
 def get_last_updated_time():

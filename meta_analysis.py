@@ -254,8 +254,11 @@ def get_canonical_name(exposure):
     return alias_by_key.get(exposure_lower, exposure_lower)
 
 
-def add_estimated_cases_to_row(row, disease_keyword):
-    """Keep reported cases separate from a traceable lifetime-risk estimate."""
+def add_estimated_cases_to_row(row, disease_keyword, reference_baseline=None):
+    """Keep reported cases separate from the selected reference-risk estimate."""
+    if reference_baseline is not None:
+        from case_counts import project_cases
+        return project_cases(row, reference_baseline)
     def count(value, *, allow_zero=False):
         if value is None or isinstance(value, (bool, np.bool_)):
             return None
@@ -526,12 +529,25 @@ def perform_meta_analysis(
     generate_plots=True,
     plot_namespace=None,
     reference_baseline=None,
+    min_cases=0,
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
     if df_all is None:
         df_all = df_clean
+
+    from case_counts import project_frame, filter_frame, minimum_cases
+    min_cases = minimum_cases(min_cases)
+    if reference_baseline is not None:
+        df_clean = project_frame(df_clean, reference_baseline)
+        df_all = project_frame(df_all, reference_baseline)
+    df_clean = filter_frame(df_clean, min_cases)
+    if min_cases > 0 and df_clean.empty:
+        return {'success': True, 'studies': df_all.to_dict(orient='records'),
+                'headline': None, 'plot_url': None, 'funnel_plot_url': None,
+                'baujat_plot_url': None, 'min_cases': min_cases,
+                'summary_html': '<p>No studies meet the selected pooling criteria.</p>'}
 
     if reference_baseline is not None and (
             not reference_baseline['available'] or reference_baseline['p0'] == 0):
@@ -692,6 +708,7 @@ def perform_meta_analysis(
                     return None
 
             headline = {
+                 "n_studies": len(df_clean),
                  "pooled_es": sanitize(pooled_es),
                  "ci_low": sanitize(pooled_lower),
                  "ci_upp": sanitize(pooled_upper),
@@ -856,6 +873,7 @@ def perform_meta_analysis(
                         return None
 
                 headline = {
+                    "n_studies": len(df_clean),
                     "pooled_es": sanitize(pooled_es),
                     "ci_low": sanitize(pooled_lower),
                     "ci_upp": sanitize(pooled_upper),
@@ -1074,7 +1092,7 @@ def perform_meta_analysis(
         ).fillna('NA')
 
         studies_data = [
-            normalize_study_imputation_fields(add_estimated_cases_to_row(row, disease))
+            normalize_study_imputation_fields(add_estimated_cases_to_row(row, disease, reference_baseline))
             for row in df_all[cols_to_keep].to_dict(orient='records')
         ]
 
