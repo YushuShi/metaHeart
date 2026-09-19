@@ -62,31 +62,66 @@ and `A.muciniphila`). `Diet pill` and `Diet pills` are explicitly excluded.
 The interactive evidence tool uses **Settings** to select sex (overall, male,
 female), starting age (30–80), and observation period (5–30 years), in five-year
 steps with intervals ending by age 90. Defaults are overall, age 60, and 10 years.
-Exact cumulative-incidence percentages come from
-[`metaHeart_age_sex_cumulative_incidence_updated.csv`](metaHeart_age_sex_cumulative_incidence_updated.csv).
-They are interval probabilities, not person-time incidence rates. The overall
-column is used directly, without averaging male and female values.
+The five primary IHME-backed scopes (CVD, CHD, stroke, ischemic stroke and PAD) use
+[`metaHeart_IHME_2023_rate_based_cumulative_incidence.csv`](metaHeart_IHME_2023_rate_based_cumulative_incidence.csv).
+The other eleven scopes are matched to
+[`metaHeart_additional_11_diseases_age_window_incidence.csv`](metaHeart_additional_11_diseases_age_window_incidence.csv).
+Values are cumulative probabilities over the selected interval. The supplied
+age-window percentages are used directly, without annualizing or extrapolating.
+The overall column is used directly, without averaging male and female values.
 
-The matching scopes are CVD, CHD (ischemic heart disease), stroke, ischemic
-stroke, and PAD (lower-extremity PAD). The other eleven scopes show unavailable;
-broader composites, narrower subtypes, and sums of subtype probabilities are
-not substituted. An explicit manual cumulative risk can be entered in Settings.
-The 16 evidence scopes remain unchanged.
+**Hemorrhagic stroke** uses the sum of intracerebral and subarachnoid hemorrhage
+cumulative-incidence percentages from the IHME table, matched on sex,
+starting age and observation period. This overrides the hemorrhagic-stroke rows
+in the additional table. Both component values and source rows are retained in
+the API response. For men starting at 60 over 10 years, the result is
+0.319126% + 0.109863% = **0.428989%**.
+
+Unsupported combinations remain unavailable. Heart failure and VTE have male
+and female estimates but no overall estimate. ASCVD, NSTEMI and STEMI have only
+overall estimates. HFrEF and HFpEF have only overall estimates beginning at age
+65; aortic stenosis has overall and sex-specific estimates beginning at age 65;
+atrial fibrillation begins at age 45. Settings explains the selected source and
+available combinations. A manual cumulative risk can also be entered.
+
+The additional estimates were derived from published age-specific rates using
+piecewise-constant hazards across the observation window. Their source
+populations, periods and endpoint definitions differ, and they do not add a
+competing-mortality adjustment. The aortic-stenosis source covers severe,
+clinically recognized disease requiring hospitalization or intervention.
+Source methods and limitations accompany each lookup. The derivation notes and
+complete citations are in
+[`metaHeart_additional_11_diseases_incidence_sources.tex`](metaHeart_additional_11_diseases_incidence_sources.tex)
+and [`metaHeart_incidence_sources.bib`](metaHeart_incidence_sources.bib); API
+records also include a citation and a direct publication or data-source URL.
 
 The selected reference population is used for OR/HR/IRR-to-RR conversion and
 sample-size planning and missing-case estimation. The optional minimum-case
 filter uses those estimates when reported counts are absent. `/analyze` and `/reanalyze` accept
 an `analysis_settings` object and recompute from the original study ratios.
-Unavailable reference risks suppress converted pooled results while retaining
-the study inventory. Settings persist in the browser; source records and saved
-evidence are not rewritten. `/api/incidence-catalog`, `/api/incidence`, and
-`/api/incidence-source` expose the catalog, exact lookup, and original CSV.
+**Aortic stenosis uses HR = RR = OR under the rare-event approximation.** Its
+point estimates and confidence limits are pooled unchanged, and switching the
+pooled display between HR, RR and OR retains the same values. This allows
+pooling even when the selected window lacks a baseline. Estimated case counts
+and sample-size calculations still require an available baseline; IRR retains
+its usual baseline-dependent conversion and is excluded from pooling when the
+baseline is missing or zero.
 
-The saved summary plots and offline workflow retain the lifetime-risk protocol
-below. Interactive API calls without settings use the default finite interval.
+For other diseases, unavailable reference risks suppress converted pooled
+results while retaining the study inventory. Settings persist in the browser;
+source records and saved evidence are not rewritten. `/api/incidence-catalog`
+exposes both source files and the combined lookup catalog. `/api/incidence`
+returns the selected risk and provenance. `/api/incidence-source` downloads the
+primary IHME CSV; `?source=additional` downloads the additional CSV.
 
-Eligible OR, HR, and IRR estimates are converted to RR using the disease's
-lifetime incidence in the CSV registry. A male- or female-only study uses the
+The disease-specific saved Summary plots and offline workflow retain the
+lifetime-risk protocol below. Interactive evidence analyses and Summary across
+CVDs use the finite-interval settings; requests without settings default to
+both sexes, starting age 60, observed for 10 years.
+
+Offline OR, HR, and IRR estimates use the disease's lifetime incidence in the
+CSV registry, with the same aortic-stenosis HR = RR = OR exception for newly
+computed results. A male- or female-only study uses the
 matching gender-specific risk when it is available and otherwise uses the
 overall risk. A mixed or `NA` study uses the overall risk; if the overall value
 is absent, the protocol estimates it with a 50% male / 50% female average.
@@ -97,6 +132,41 @@ overall fallback is the source-backed
 the table's 3.2% lifetime incidence remains the male-study value. The same
 disease- and gender-specific baseline selection is used when a saved row must
 estimate cases from a reported total sample size.
+
+## Summary across CVDs
+
+`/summary-across-cvds` presents an exposure-by-CVD dot matrix. It does not copy
+the lifetime-baseline values from the disease-specific Summary workbooks.
+Instead, every disease/exposure cell is recomputed from the exact selected rows
+in its immutable evidence cache. Eligible OR, HR, and IRR estimates are first
+converted to RR with that disease's active cumulative incidence and then pooled.
+The default is the table's overall (both-sex) incidence from starting age 60
+through 10 years of observation; Settings can select another supported sex,
+age and period or one manual incidence applied across columns. The page offers
+combined-measurement and dietary-intake views,
+exposure search and category filters, keyboard-accessible result details, and
+the same subexposure-inclusive or subexposure-exclusive modes as the rest of
+the application.
+
+Each dot requires a valid directional RR and 95% CI plus at least three selected
+evidence estimates. Dot color encodes direction and whether the CI excludes 1;
+dot area scales logarithmically with the number of distinct contributing PMIDs
+and is capped at 100 studies. CVD columns require at least three eligible
+exposures in the complete combined matrix. Those columns and the union of
+exposure rows stay fixed when switching to dietary-only results, so the two
+views remain directly comparable. Neutral RRs and other omitted cells remain
+available in the numeric downloads.
+
+The JSON API and CSV/JSON downloads are served from
+`/api/summary-across-cvds` and `/summary-across-cvds/downloads/<format>`.
+Localized SVG and paginated PDF plot exports are available from
+`/summary-across-cvds/plots/<dataset>.<format>`. Every endpoint accepts the same
+baseline-setting query fields and serves the same settings-specific snapshot.
+JSON and CSV include normalized settings, disease-specific baseline provenance,
+source-cache hashes, and exact source-record numbers. The invariant record
+selection is cached in memory and invalidated when its manifest, exposure
+taxonomy, review exclusions, or corresponding `Subexposure_views/yes` or
+`Subexposure_views/no` evidence cache changes.
 
 ## Evidence screening
 

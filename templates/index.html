@@ -8,19 +8,19 @@
     <title>MetaHeart: Cardiovascular Disease & Nutrition</title>
     <link rel="stylesheet" href="/static/style.css?v=brick-red-20260915">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="/static/i18n.js?v=1.4" defer></script>
+    <script src="/static/i18n.js?v=1.5" defer></script>
 </head>
 
 <body>
 
     <header style="position: relative;">
         <div class="logo">MetaHeart</div>
-        <p>Advanced Meta-Analysis & Evidence Synthesis</p>
         <div class="last-updated">Last updated: <span id="last-updated">—</span></div>
         <nav class="header-actions" aria-label="Site navigation">
             {% include '_language_picker.html' %}
             {% include '_subexposure_toggle.html' %}
             <a href="{{ url_for('summary') }}" class="header-action">Summary</a>
+            <a href="{{ url_for('summary_across_cvds') }}" class="header-action">Summary across CVDs</a>
             <a href="/about" class="header-action header-action--primary">
                 <svg class="header-action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -33,7 +33,6 @@
             </a>
         </nav>
     </header>
-    {% include '_screening_coverage.html' %}
 
     <main>
         <!-- Main Content -->
@@ -41,7 +40,6 @@
             <section class="hero">
             <h1>Synthesize Evidence on Cardiovascular Disease & Nutrition</h1>
             <p>Explore associations between nutritional exposures and cardiovascular disease incidence</p>
-            <p id="analysis-baseline-notice" class="analysis-baseline-notice" aria-live="polite"></p>
 
             <div class="search-box">
                 <div class="input-group">
@@ -67,9 +65,6 @@
                             {% if scope.disease == default_disease %}selected{% endif %}>{{ scope.label }}</option>
                         {% endfor %}
                     </select>
-                    <small id="disease-hierarchy-path" style="display:block; margin-top:0.35rem; color:var(--text-muted);">
-                        {{ default_scope.hierarchy_path }}
-                    </small>
                 </div>
                 <button id="analyze-btn">Analyze Evidence</button>
             </div>
@@ -369,7 +364,7 @@
     </main>
 
     <script src="/static/case-counts.js?v=20260918"></script>
-    <script src="/static/script.js?v=selected-case-counts-20260918"></script>
+    <script src="/static/script.js?v=homepage-ui-20260919"></script>
     <script src="/static/plot_controls.js?v=forest-download-20260915"></script>
 </body>
 

@@ -20,9 +20,14 @@ class MultiLanguagePageTests(unittest.TestCase):
         html = response.get_data(as_text=True)
         picker_position = html.index('data-language-picker')
         summary_position = html.index('href="/summary?include_subexposures=yes"', picker_position)
+        cvd_position = html.index(
+            'href="/summary-across-cvds?include_subexposures=yes"',
+            summary_position,
+        )
         about_position = html.index('href="/about"', picker_position)
         self.assertLess(picker_position, summary_position)
-        self.assertLess(summary_position, about_position)
+        self.assertLess(summary_position, cvd_position)
+        self.assertLess(cvd_position, about_position)
 
     def test_picker_offers_requested_languages_and_english_reset(self):
         response = self.client.get('/')
@@ -46,9 +51,26 @@ class MultiLanguagePageTests(unittest.TestCase):
         self.assertNotIn('Public Cached Demonstration Mode', html)
         self.assertNotIn('Live PubMed searches and LLM extraction are locked.', html)
         self.assertNotIn('id="read-only-banner"', html)
+        self.assertNotIn('Advanced Meta-Analysis & Evidence Synthesis', html)
+
+    def test_homepage_omits_operational_notices_and_aligns_primary_controls(self):
+        html = self.client.get('/').get_data(as_text=True)
+
+        self.assertNotIn('id="analysis-baseline-notice"', html)
+        self.assertNotIn('id="disease-hierarchy-path"', html)
+        self.assertIn('for="exposure">Nutritional Exposure', html)
+        self.assertIn('for="disease">Disease Scope', html)
+        self.assertIn('id="analyze-btn"', html)
+
+    def test_screening_coverage_banner_is_hidden_on_public_pages(self):
+        for url in ('/', '/summary', '/summary-across-cvds', '/about'):
+            html = self.client.get(url).get_data(as_text=True)
+            self.assertNotIn('class="screening-coverage"', html, url)
+            self.assertNotIn('Screening incomplete', html, url)
+            self.assertNotIn('completed paired review', html, url)
 
     def test_language_picker_and_engine_are_available_on_all_pages(self):
-        for url in ('/', '/summary', '/about'):
+        for url in ('/', '/summary', '/summary-across-cvds', '/about'):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200)
             self.assertIn(b'data-language-picker', response.data)
@@ -137,12 +159,19 @@ class MultiLanguagePageTests(unittest.TestCase):
 
     def test_localized_exposure_display_keeps_canonical_analysis_value(self):
         script = (ROOT / 'static' / 'script.js').read_text()
+        i18n = (ROOT / 'static' / 'i18n.js').read_text()
+        additional = json.loads((ROOT / 'data' / 'additionalExposure.json').read_text())
 
         self.assertIn('function selectedExposureValue()', script)
         self.assertIn('elements.exposure.dataset.canonicalExposure = canonical;', script)
         self.assertIn('elements.exposure.value = uiText(canonical);', script)
         self.assertIn('const exposure = selectedExposureValue();', script)
         self.assertNotIn('const exposure = elements.exposure.value;', script)
+        self.assertIn("'Olive oil intake': 'Olive oil'", i18n)
+        self.assertIn('const canonicalVal = val.trim();', script)
+        self.assertIn('const primaryVal = uiText(canonicalVal);', script)
+        self.assertIn('Olive oil intake', additional)
+        self.assertNotIn('Olive oil', additional)
 
     def test_cross_exposure_summary_supports_each_cardiovascular_scope(self):
         response = self.client.get('/summary')

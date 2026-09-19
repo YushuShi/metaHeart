@@ -3,6 +3,9 @@
 
     const STORAGE_KEY = 'metaheart.language';
     const DEFAULT_LANGUAGE = 'en';
+    const ENGLISH_DISPLAY_LABELS = Object.freeze({
+        'Olive oil intake': 'Olive oil'
+    });
     const localizedPlotSources = new WeakMap();
     let localizedPlotReloadSequence = 0;
     const SUPPORTED_LANGUAGES = new Set(['en', 'zh-CN', 'zh-TW', 'nl', 'ko']);
@@ -83,7 +86,8 @@
         const normalizedSource = normalize(rawSource);
         if (!normalizedSource) return rawSource;
         if (locale === DEFAULT_LANGUAGE) {
-            return leading + interpolate(normalizedSource, variables || {}) + trailing;
+            const displaySource = ENGLISH_DISPLAY_LABELS[normalizedSource] || normalizedSource;
+            return leading + interpolate(displaySource, variables || {}) + trailing;
         }
         const match = findTranslation(normalizedSource, locale);
         const mergedVariables = Object.assign({}, match ? match.variables : {}, variables || {});
@@ -288,7 +292,7 @@
 
     async function initialize() {
         try {
-            const response = await fetch('/static/i18n-translations.json?v=1.4');
+            const response = await fetch('/static/i18n-translations.json?v=1.5');
             if (!response.ok) throw new Error('Translation catalogue could not be loaded.');
             translations = await response.json();
             prepareTranslationTemplates();

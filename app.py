@@ -22,7 +22,11 @@ from effect_measure import (
 from email.message import EmailMessage
 from functools import partial
 from datetime import datetime
-from incidence_settings import SOURCE_PATH as INCIDENCE_SOURCE_PATH, incidence_catalog, normalize_settings, resolve_incidence
+from incidence_settings import (
+    SOURCE_PATH as INCIDENCE_SOURCE_PATH,
+    ADDITIONAL_SOURCE_PATH as ADDITIONAL_INCIDENCE_SOURCE_PATH,
+    incidence_catalog, normalize_settings, resolve_incidence,
+)
 from case_counts import minimum_cases, project_cases
 from itsdangerous import BadSignature, URLSafeSerializer
 from urllib.parse import urlsplit
@@ -285,7 +289,11 @@ def get_incidence():
 
 @app.route('/api/incidence-source')
 def get_incidence_source():
-    return send_from_directory(INCIDENCE_SOURCE_PATH.parent, INCIDENCE_SOURCE_PATH.name,
+    sources = {'primary': INCIDENCE_SOURCE_PATH, 'additional': ADDITIONAL_INCIDENCE_SOURCE_PATH}
+    path = sources.get(request.args.get('source', 'primary'))
+    if path is None:
+        return jsonify(error='Unknown incidence source.'), 400
+    return send_from_directory(path.parent, path.name,
                                mimetype='text/csv', as_attachment=True)
 
 
@@ -293,7 +301,8 @@ def get_incidence_source():
 def subexposure_template_context():
     mode = current_subexposure_mode()
     def mode_url(endpoint, **values):
-        if endpoint in {'index', 'summary', 'summary_plot', 'summary_workbook', 'about'}:
+        if endpoint in {'index', 'summary', 'summary_plot', 'summary_workbook', 'about',
+                        'summary_across_cvds', 'cvd_summary_data', 'cvd_summary_download', 'cvd_summary_plot'}:
             values.setdefault('include_subexposures', 'yes' if mode else 'no')
         return url_for(endpoint, **values)
     return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'url_for': mode_url}
@@ -908,6 +917,101 @@ def summary_plot(scope_key, plot_name):
     response = send_from_directory(current_summary_root(), filename, mimetype='application/pdf')
     response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
+    return response
+
+
+@app.get('/summary-across-cvds')
+def summary_across_cvds():
+    return render_template('summary_across_cvds.html')
+
+
+def current_cvd_summary(settings=None):
+    from cvd_summary import load_snapshot
+    if settings is None:
+        settings = requested_cvd_summary_settings()
+    return load_snapshot(current_summary_root(), current_summary_manifest_file(),
+                         CACHE_DIR, current_subexposure_mode(), settings)
+
+
+def requested_cvd_summary_settings():
+    """Normalize the finite-interval settings carried by Summary GET requests."""
+    fields = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent')
+    values = {field: request.args[field] for field in fields if field in request.args}
+    return normalize_settings(values)
+
+
+def cvd_summary_response():
+    from cvd_summary import SummaryDataError
+    try:
+        settings = requested_cvd_summary_settings()
+    except (TypeError, ValueError, KeyError) as exc:
+        return None, (jsonify(error=str(exc)), 400)
+    try:
+        return current_cvd_summary(settings), None
+    except (SummaryDataError, OSError, ValueError) as exc:
+        app.logger.warning('Across-CVD summary unavailable: %s', exc)
+        return None, (jsonify(error='The saved summary data could not be loaded. Please retry after the summary tables are rebuilt.'), 503)
+
+
+def cvd_summary_settings_slug(payload):
+    settings = payload['analysis_settings']
+    if settings['baseline_source'] == 'manual':
+        risk = str(settings['manual_risk_percent']).replace('.', 'p')
+        return f"manual_{risk}pct_age{settings['age']}_{settings['years']}y_{settings['sex']}"
+    return f"{settings['sex']}_age{settings['age']}_{settings['years']}y"
+
+
+@app.get('/api/summary-across-cvds')
+def cvd_summary_data():
+    payload, error = cvd_summary_response()
+    if error:
+        return error
+    response = jsonify(payload)
+    response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
+    return response
+
+
+@app.get('/summary-across-cvds/downloads/<format>')
+def cvd_summary_download(format):
+    if format not in {'csv', 'json'}:
+        return jsonify(error='Summary download not found.'), 404
+    payload, error = cvd_summary_response()
+    if error:
+        return error
+    if format == 'json':
+        response = jsonify(payload)
+    else:
+        from cvd_summary import as_csv
+        response = app.response_class(as_csv(payload), mimetype='text/csv')
+    mode = payload['include_subexposures']
+    settings_slug = cvd_summary_settings_slug(payload)
+    response.headers['Content-Disposition'] = f'attachment; filename="metaheart_across_cvds_{settings_slug}_subexposures_{mode}.{format}"'
+    response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
+    return response
+
+
+@app.get('/summary-across-cvds/plots/<dataset>.<format>')
+def cvd_summary_plot(dataset, format):
+    if dataset not in {'combined', 'dietary'} or format not in {'svg', 'pdf'}:
+        return jsonify(error='Summary plot not found.'), 404
+    language = request.args.get('lang', 'en')
+    if language not in {'en', *SUMMARY_PLOT_LANGUAGES}:
+        return jsonify(error='Unsupported plot language.'), 400
+    payload, error = cvd_summary_response()
+    if error:
+        return error
+    if not payload['matrix']['exposure_ids']:
+        return jsonify(error='No eligible exposure estimates are available for this matrix.'), 404
+    from scripts.plot_cvd_summary import render_plot
+    # Use the existing plot lock: matplotlib has process-wide font/figure state.
+    with _INTERACTIVE_PLOT_LOCK:
+        content = render_plot(payload, dataset, format, language)
+    response = app.response_class(content, mimetype='image/svg+xml' if format == 'svg' else 'application/pdf')
+    mode = payload['include_subexposures']
+    settings_slug = cvd_summary_settings_slug(payload)
+    response.headers['Content-Disposition'] = f'attachment; filename="metaheart_across_cvds_{dataset}_{settings_slug}_subexposures_{mode}_{language}.{format}"'
+    response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
+    response.headers['Content-Language'] = language
     return response
 
 

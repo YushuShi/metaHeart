@@ -26,6 +26,7 @@ from effect_measure import (
     convert_ratio_to_rr,
     is_eligible_effect_type,
     normalize_effect_type,
+    uses_rare_event_approximation,
 )
 
 matplotlib.use("Agg")
@@ -549,8 +550,10 @@ def perform_meta_analysis(
                 'baujat_plot_url': None, 'min_cases': min_cases,
                 'summary_html': '<p>No studies meet the selected pooling criteria.</p>'}
 
-    if reference_baseline is not None and (
-            not reference_baseline['available'] or reference_baseline['p0'] == 0):
+    rare_event_approximation = uses_rare_event_approximation(disease)
+    missing_baseline = reference_baseline is not None and (
+        not reference_baseline['available'] or reference_baseline['p0'] == 0)
+    if missing_baseline and not rare_event_approximation:
         return {
             'success': True, 'studies': df_all.to_dict(orient='records'),
             'headline': None, 'plot_url': None, 'funnel_plot_url': None,
@@ -572,6 +575,9 @@ def perform_meta_analysis(
     df_clean = poolable_meta_analysis_rows(df_clean)
     if 'Effect Type' in df_clean.columns:
         eligible_effect = df_clean['Effect Type'].map(is_eligible_effect_type)
+        if missing_baseline:
+            # Only HR, RR and OR share the requested aortic-stenosis exception.
+            eligible_effect &= df_clean['Effect Type'].map(normalize_effect_type).isin({'HR', 'RR', 'OR'})
         df_clean = df_clean.loc[eligible_effect].copy()
     else:
         df_clean = df_clean.iloc[0:0].copy()
@@ -588,7 +594,23 @@ def perform_meta_analysis(
         ].copy()
 
     if df_clean.empty:
-        return {"error": "No studies with eligible RR, IRR, OR, or HR measurements were available for meta-analysis."}
+        if missing_baseline and rare_event_approximation:
+            summary = (
+                '<p>A positive matching cumulative incidence is required to convert IRR estimates. '
+                'Aortic-stenosis HR, RR and OR estimates remain eligible under the rare-event '
+                'approximation, but none were available for pooling.</p>'
+            )
+        else:
+            summary = '<p>No studies meet the selected pooling criteria.</p>'
+        result = {
+            'success': True, 'studies': df_all.to_dict(orient='records'),
+            'headline': None, 'plot_url': None, 'funnel_plot_url': None,
+            'baujat_plot_url': None, 'min_cases': min_cases,
+            'summary_html': summary,
+        }
+        if reference_baseline is not None:
+            result['baseline'] = reference_baseline
+        return result
 
     safe_disease = re.sub(r'[^a-zA-Z0-9]+', '_', disease.lower()).strip('_')
     safe_exposure = re.sub(r'[^a-zA-Z0-9]+', '_', exposure.lower()).strip('_')
@@ -599,10 +621,11 @@ def perform_meta_analysis(
     df_clean = df_clean.sort_values(by='Effect Size', ascending=True)
 
     # Meta-Analysis
-    # Convert every eligible ratio to a cumulative RR using the baseline risk
-    # for the selected cardiovascular endpoint, then compute heterogeneity on log(RR).
+    # Aortic-stenosis HRs and ORs are retained as RRs. Other conversions use
+    # the selected baseline risk; heterogeneity is computed on log(RR).
     p0 = (reference_baseline['p0'] if reference_baseline is not None
           else baseline_risk_for_disease(disease))
+    baseline_risk_percent = round(p0 * 100, 10) if p0 is not None else None
 
     def row_baseline(row):
         if reference_baseline is not None:
@@ -619,7 +642,8 @@ def perform_meta_analysis(
 
     def convert_to_rr(row, column):
         return convert_ratio_to_rr(
-            row[column], row['Effect Type'], row['conversion_baseline_risk']
+            row[column], row['Effect Type'], row['conversion_baseline_risk'],
+            rare_event_approximation=rare_event_approximation,
         )
 
     df_clean['converted_ES'] = df_clean.apply(
@@ -714,7 +738,8 @@ def perform_meta_analysis(
                  "ci_upp": sanitize(pooled_upper),
                  "interpretation": interpretation,
                  "baseline_risk": p0,
-                 "baseline_risk_percent": round(p0 * 100, 10),
+                 "baseline_risk_percent": baseline_risk_percent,
+                 "rare_event_approximation": rare_event_approximation,
             }
 
         else:
@@ -886,7 +911,8 @@ def perform_meta_analysis(
                     "funnel_interpretation": funnel_interpretation,
                     "loo_results": loo_results,
                     "baseline_risk": p0,
-                    "baseline_risk_percent": round(p0 * 100, 10),
+                    "baseline_risk_percent": baseline_risk_percent,
+                    "rare_event_approximation": rare_event_approximation,
                 }
 
                 # Generate a rule-based narrative interpretation (non-fatal).

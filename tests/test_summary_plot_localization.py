@@ -90,7 +90,8 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
                 slug = build_summary_plots.safe_component(canonical_name)
                 with self.subTest(catalog=str(relative_path), exposure=canonical_name):
                     self.assertEqual(
-                        exposure_label(REPO_ROOT, slug, "en"), canonical_name
+                        exposure_label(REPO_ROOT, slug, "en"),
+                        "Olive oil" if canonical_name == "Olive oil intake" else canonical_name,
                     )
 
     def test_untranslated_additional_exposure_uses_canonical_english_fallback(self):
@@ -289,6 +290,8 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             "eicosapentaenoic_acid": "Fatty Acids & Lipids",
             "monounsaturated_fat_mufa": "Fatty Acids & Lipids",
             "polyunsaturated_fat_pufa": "Fatty Acids & Lipids",
+            "olive_oil_intake": "Fatty Acids & Lipids",
+            "olive_oil": "Fatty Acids & Lipids",
             "genistein": "Phytoestrogens",
             "ginkgo_biloba": "Herbal & Botanical",
             "animal_protein_intake": "Metabolites & Amino Acids",
@@ -299,14 +302,18 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             {slug: build_summary_plots.exposure_category(slug) for slug in expected},
             expected,
         )
+        self.assertEqual(build_summary_plots.exposure_category("olive"), "Fruits & Vegetables")
+        self.assertEqual(exposure_label(REPO_ROOT, "olive_oil_intake", "en"), "Olive oil")
 
     def test_heterogeneity_plot_uses_direct_colored_exposure_labels(self):
         source = inspect.getsource(build_summary_plots.heterogeneity_plot)
         self.assertIn("ax.annotate", source)
         self.assertIn("exposure_label", source)
         self.assertIn('color=label["color"]', source)
+        self.assertIn('color = CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])', source)
+        self.assertIn("point and label colors identify exposure groups", plot_text("effect_diagnostic_caption", "en"))
         self.assertIn('textcoords="offset points"', source)
-        self.assertIn("_place_close_labels", source)
+        self.assertIn("finish_diagnostic", source)
         self.assertNotIn("arrowprops", source)
         self.assertNotIn('textcoords="axes fraction"', source)
 

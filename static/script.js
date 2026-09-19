@@ -72,7 +72,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         pooledPowerAnalysis: document.getElementById('pooled-power-analysis'),
         pooledIncidence: document.getElementById('pooled-incidence'),
         baselineRiskLabel: document.getElementById('baseline-risk-label'),
-        diseaseHierarchyPath: document.getElementById('disease-hierarchy-path'),
         pooledPowerEsText: document.getElementById('pooled-power-es-text'),
         pooledPowerNTotal: document.getElementById('pooled-power-n-total'),
         pooledPowerCases: document.getElementById('pooled-power-cases'),
@@ -557,13 +556,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return;
             }
 
-            const primaryVal = val.trim();
+            const canonicalVal = val.trim();
+            const primaryVal = uiText(canonicalVal);
             const rawSynonyms = entry && entry.core ? entry.core.split(',') : [];
-            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, primaryVal);
+            const cleanedSynonyms = cleanAndNormalizeTerms(rawSynonyms, canonicalVal)
+                .filter(term => term.toLocaleLowerCase() !== primaryVal.toLocaleLowerCase());
             const coreTerms = [primaryVal].concat(cleanedSynonyms);
 
             const rawDownstream = entry && entry.downstream ? entry.downstream.split(',') : [];
-            const downstreamTerms = cleanAndNormalizeTerms(rawDownstream, primaryVal);
+            const downstreamTerms = cleanAndNormalizeTerms(rawDownstream, canonicalVal);
 
             const corePills = coreTerms.map((t, i) => `<span style="
                 display:inline-block; padding: 3px 10px; border-radius: 20px;
@@ -994,11 +995,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         const displayPercent = Number.isFinite(percent) ? String(Number(percent.toFixed(10))) : '';
         elements.pooledIncidence.value = displayPercent;
         if (elements.baselineRiskLabel) elements.baselineRiskLabel.textContent = displayPercent || 'Unavailable';
-        if (elements.diseaseHierarchyPath) {
-            elements.diseaseHierarchyPath.textContent = String(
-                option && option.dataset.hierarchyPath || selectedDiseaseValue()
-            ).split(' > ').map(part => uiText(part)).join(' › ');
-        }
         updatePooledPowerAnalysis();
     }
 
@@ -1294,10 +1290,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </div>
                         ${(() => {
                             const es = parseFloat(study['Effect Size']);
-                            const type = (study['Effect Type'] || '').toUpperCase();
+                            const type = canonicalEffectMeasure(study['Effect Type']);
                             if (!isNaN(es)) {
                                 const directDisease = study['Direct Disease'];
                                 if (directDisease && directDisease !== '-' && directDisease !== selectedDiseaseValue()) return '';
+                                if (window.AnalysisSettings?.baseline().rare_event_approximation && ['OR', 'HR'].includes(type)) {
+                                    return `<div style="font-size: 0.65em; color: #777; padding-left: 2px;" title="${uiText('Aortic stenosis: HR = RR = OR under the rare-event approximation.')}">${uiText('Est. RR:')} <span class="notranslate" translate="no">${es.toFixed(3)}</span></div>`;
+                                }
                                 const p0 = selectedBaselineRisk();
                                 if (!Number.isFinite(p0) || p0 <= 0 || p0 >= 1) return '';
                                 const pctText = (p0 * 100).toFixed(1).replace('.0', '') + '%';
@@ -1671,7 +1670,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const noPoolingNote = document.getElementById('no-pooling-note');
         if (noPoolingNote) {
             noPoolingNote.classList.toggle('hidden', !!data.headline);
-            noPoolingNote.textContent = data.baseline && (!data.baseline.available || data.baseline.p0 === 0)
+            noPoolingNote.textContent = data.baseline && !data.baseline.rare_event_approximation && (!data.baseline.available || data.baseline.p0 === 0)
                 ? 'A matching positive cumulative incidence is unavailable. Evidence is listed below; select a manual reference risk in Settings to convert and pool estimates.'
                 : 'Screened evidence is listed for review. No studies currently meet the pooling criteria for this category.';
         }
@@ -1796,6 +1795,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         let label = uiText('Pooled Relative Risk (RR)');
         const displayRatio = rr => {
+            if (lastHeadlineData.rare_event_approximation === true) return Number.isFinite(rr) && rr > 0 ? rr : NaN;
             if (!Number.isFinite(p0) || p0 <= 0 || p0 >= 1 || !Number.isFinite(rr) || rr <= 0 || p0 * rr >= 1) return NaN;
             return measure === 'OR' ? rr * (1 - p0) / (1 - rr * p0)
                 : Math.log1p(-p0 * rr) / Math.log1p(-p0);

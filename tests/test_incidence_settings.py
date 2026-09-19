@@ -1,5 +1,10 @@
 import copy
 import csv
+import json
+import shutil
+import subprocess
+from decimal import Decimal
+from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
@@ -7,8 +12,11 @@ import pytest
 
 import app as web
 import meta_analysis
+from effect_measure import convert_ratio_to_rr, uses_rare_event_approximation
 from incidence_settings import (
-    MATCHES, SEX_COLUMNS, SOURCE_PATH, incidence_catalog, normalize_settings, resolve_incidence,
+    ADDITIONAL_MATCHES, ADDITIONAL_SOURCE_PATH, HEMORRHAGIC_COMPONENTS,
+    MATCHES, SEX_COLUMNS, SOURCE_PATH, SOURCE_REFERENCES, incidence_catalog,
+    normalize_settings, resolve_incidence,
 )
 
 
@@ -32,15 +40,80 @@ def test_all_matching_source_cells_are_used_without_averaging_or_annualizing():
 
 def test_overall_is_source_estimate_and_not_average_of_sexes():
     actual = resolve_incidence('CVD', normalize_settings({}))
-    assert actual['risk_percent'] == 5.2146
-    assert actual['risk_percent'] != (6.5736 + 4.0127) / 2
+    assert actual['risk_percent'] == 24.308319
+    assert actual['risk_percent'] != (28.969040 + 19.699826) / 2
     assert actual['source_details']['filename'] == SOURCE_PATH.name
+    assert actual['source_details']['source_citation'] == SOURCE_REFERENCES['GBD2023']['source_citation']
+    assert actual['source_details']['source_url'] == SOURCE_REFERENCES['GBD2023']['source_url']
+    assert actual['source_key'] == 'GBD2023'
+    assert actual['source_citation'] == SOURCE_REFERENCES['GBD2023']['source_citation']
+    assert actual['source_url'] == SOURCE_REFERENCES['GBD2023']['source_url']
+    assert actual['source_measure'] == 'IHME 2023 rate-based cumulative incidence (supplied table)'
     assert actual['source_row'] == 39
 
 
-@pytest.mark.parametrize('disease', [d['label'] for d in incidence_catalog()['diseases'] if not d['source_disease']])
-def test_no_parent_proxy_or_subtype_sum(disease):
-    baseline = resolve_incidence(disease, normalize_settings({}))
+def test_all_additional_source_cells_preserve_values_availability_and_provenance():
+    inverse = {source: target for target, source in ADDITIONAL_MATCHES.items()}
+    count = 0
+    with ADDITIONAL_SOURCE_PATH.open(newline='', encoding='utf-8-sig') as handle:
+        for line, row in enumerate(csv.DictReader(handle), start=2):
+            if row['disease'] == 'Hemorrhagic stroke':
+                continue
+            for sex in SEX_COLUMNS:
+                prefix = 'overall' if sex == 'both' else sex
+                settings = normalize_settings({'age': row['start_age'],
+                                               'years': row['observation_years'], 'sex': sex})
+                result = resolve_incidence(inverse[row['disease']], settings)
+                available = row[f'{prefix}_available'] == 'Yes'
+                expected = float(row[f'{prefix}_cumulative_incidence_percent']) if available else None
+                assert result['available'] is available
+                assert result['risk_percent'] == expected
+                assert result['p0'] == (expected / 100 if available else None)
+                assert result['source_details']['filename'] == ADDITIONAL_SOURCE_PATH.name
+                assert result['source_row'] == line
+                assert result['source_key'] == row['source_key']
+                assert result['source_citation']
+                assert result['source_url'] == SOURCE_REFERENCES[row['source_key']]['source_url']
+                assert result['source_population'] == row['source_population']
+                assert result['end_age'] == int(row['end_age'])
+                count += 1
+    assert count == 10 * 56 * 3
+
+
+def test_hemorrhagic_stroke_is_the_sum_of_matching_primary_ihme_csv_cells():
+    with SOURCE_PATH.open(newline='', encoding='utf-8-sig') as handle:
+        rows = {(row['Disease'], int(row['Start age']), int(row['Observation period (years)'])): (line, row)
+                for line, row in enumerate(csv.DictReader(handle), start=2)}
+    for age, years in incidence_catalog()['intervals']:
+        components = [rows[(name, age, years)] for name in HEMORRHAGIC_COMPONENTS]
+        for sex, column in SEX_COLUMNS.items():
+            expected = float(sum(Decimal(row[column]) for _, row in components))
+            result = resolve_incidence('Hemorrhagic stroke', normalize_settings({'age': age, 'years': years, 'sex': sex}))
+            assert result['risk_percent'] == expected
+            assert result['p0'] == expected / 100
+            assert result['source_details']['filename'] == SOURCE_PATH.name
+            assert result['source_key'] == 'GBD2023'
+            assert result['source_url'] == SOURCE_REFERENCES['GBD2023']['source_url']
+            assert result['source_measure'] == (
+                'IHME 2023 rate-based cumulative incidence; '
+                'intracerebral hemorrhage + subarachnoid hemorrhage'
+            )
+            assert 'source_population' not in result
+            assert result['source_rows'] == [line for line, _ in components]
+            assert [entry['risk_percent'] for entry in result['components']] == [float(row[column]) for _, row in components]
+    # The new rate-based primary components supersede the older additional-table values.
+    assert resolve_incidence('Hemorrhagic stroke', normalize_settings({'sex': 'male'}))['risk_percent'] == .428989
+    assert resolve_incidence('Hemorrhagic stroke', normalize_settings({'sex': 'female'}))['risk_percent'] == .357334
+
+
+@pytest.mark.parametrize('disease,values', [
+    ('Heart failure', {}), ('VTE', {}), ('ASCVD', {'sex': 'male'}),
+    ('NSTEMI', {'sex': 'female'}), ('STEMI', {'sex': 'male'}),
+    ('HFrEF', {}), ('HFpEF', {}), ('HFrEF', {'age': 65, 'sex': 'male'}),
+    ('Atrial fibrillation', {'age': 40}), ('Aortic stenosis', {}),
+])
+def test_unsupported_age_or_sex_has_no_parent_proxy_extrapolation_or_sex_average(disease, values):
+    baseline = resolve_incidence(disease, normalize_settings(values))
     assert baseline['available'] is False
     assert baseline['p0'] is None
     assert baseline['risk_percent'] is None
@@ -83,7 +156,7 @@ def test_pooling_recomputes_original_ratio_with_selected_interval(kind):
     frame = pd.DataFrame([study(kind)])
     result = meta_analysis.perform_meta_analysis(frame.copy(), 'Cardiovascular disease', 'Coffee',
                                                  generate_plots=False, reference_baseline=baseline)
-    p0 = .040127
+    p0 = .19699826
     expected = {'OR': 2 / (1 - p0 + 2 * p0),
                 'HR': (1 - (1 - p0) ** 2) / p0,
                 'IRR': (1 - (1 - p0) ** 2) / p0, 'RR': 2}[kind]
@@ -94,7 +167,7 @@ def test_pooling_recomputes_original_ratio_with_selected_interval(kind):
 
 
 def test_unavailable_returns_evidence_without_stale_headline_or_plots():
-    baseline = resolve_incidence('Atrial fibrillation', normalize_settings({}))
+    baseline = resolve_incidence('Atrial fibrillation', normalize_settings({'age': 40}))
     result = meta_analysis.perform_meta_analysis(pd.DataFrame([study()]), 'Atrial fibrillation',
                                                  'Coffee', reference_baseline=baseline)
     assert len(result['studies']) == 1
@@ -111,18 +184,34 @@ def test_api_preview_and_invalid_settings():
     for route in ['/analyze', '/reanalyze']:
         assert client.post(route, json={'analysis_settings': {'sex': 'bogus'}}).status_code == 400
     catalog = client.get('/api/incidence-catalog').json
+    assert SOURCE_PATH.name == 'metaHeart_IHME_2023_rate_based_cumulative_incidence.csv'
+    assert catalog['source']['filename'] == SOURCE_PATH.name
+    assert catalog['source']['sha256'] == '1d676d0cb5a2f6a0d4a84bebaef48b4a836494a731284c93b9c2da9f64f76d58'
+    assert 'IHME 2023 rate-based' in catalog['source']['label']
     assert len(catalog['diseases']) == 16
-    assert len(catalog['records']) == 896
+    assert len(catalog['records']) == 1512
+    assert all(disease['source_disease'] for disease in catalog['diseases'])
     assert client.get('/api/incidence-source').data == SOURCE_PATH.read_bytes()
+    assert client.get('/api/incidence-source?source=additional').data == ADDITIONAL_SOURCE_PATH.read_bytes()
+    assert client.get('/api/incidence-source?source=../../app.py').status_code == 400
+    assert {source['filename'] for source in catalog['sources']} == {SOURCE_PATH.name, ADDITIONAL_SOURCE_PATH.name}
 
 
-def test_analyze_reanalyze_match_and_never_rewrite_cached_studies():
+@pytest.mark.parametrize('disease,values,expected_p0', [
+    ('Cardiovascular disease', {'sex': 'male'}, .2896904),
+    ('Myocardial infarction', {'sex': 'female'}, .012916),
+    ('Hemorrhagic stroke', {'sex': 'male'}, .00428989),
+    ('Heart failure', {'sex': 'female'}, .099901),
+    ('Aortic stenosis', {}, None),
+    ('Aortic stenosis', {'age': 65}, .012022),
+])
+def test_analyze_reanalyze_match_and_never_rewrite_cached_studies(disease, values, expected_p0):
     packet = {'canonical_track': 'chatgpt', 'studies': [study()],
               'headline': {'pooled_es': 99}, 'plot_url': 'old.png'}
     original = copy.deepcopy(packet)
     client = web.app.test_client()
-    data = {'disease': 'Cardiovascular disease', 'exposure': 'Coffee',
-            'analysis_settings': {'age': 60, 'years': 10, 'sex': 'male'}}
+    data = {'disease': disease, 'exposure': 'Coffee',
+            'analysis_settings': {'age': 60, 'years': 10, **values}}
     real_analysis = meta_analysis.perform_meta_analysis
     def without_plots(*args, **kwargs):
         return real_analysis(*args, **{**kwargs, 'generate_plots': False})
@@ -134,6 +223,107 @@ def test_analyze_reanalyze_match_and_never_rewrite_cached_studies():
         reanalyzed = client.post('/reanalyze', json={**data, 'studies': [study()]})
     assert analyzed.status_code == reanalyzed.status_code == 200
     assert analyzed.json['headline']['pooled_es'] == reanalyzed.json['headline']['pooled_es']
-    assert analyzed.json['baseline']['p0'] == .065736
+    assert analyzed.json['baseline']['p0'] == expected_p0
+    if disease == 'Aortic stenosis':
+        assert analyzed.json['headline']['pooled_es'] == 2
+        assert analyzed.json['headline']['rare_event_approximation'] is True
     assert analyzed.json['plot_url'] is None
     assert packet == original
+
+
+@pytest.mark.parametrize('kind', ['HR', 'OR', 'RR', 'adjusted HR', 'AOR'])
+@pytest.mark.parametrize('values', [{}, {'age': 65}, {'baseline_source': 'manual', 'manual_risk_percent': 10}])
+def test_aortic_stenosis_retains_ratio_and_ci_with_or_without_baseline(kind, values):
+    baseline = resolve_incidence('Aortic stenosis', normalize_settings(values))
+    source = {**study(kind), 'Cases': None}
+    result = meta_analysis.perform_meta_analysis(pd.DataFrame([source]), 'Aortic stenosis',
+        'Coffee', reference_baseline=baseline, generate_plots=False)
+    assert result['success'], result
+    assert result['headline']['pooled_es'] == 2
+    assert result['headline']['ci_low'] == 1.5
+    assert result['headline']['ci_upp'] == 2.5
+    assert result['headline']['rare_event_approximation'] is True
+    assert result['headline']['baseline_risk'] == baseline['p0']
+    expected_cases = round(1000 * baseline['p0']) if baseline['available'] else None
+    assert result['studies'][0]['Estimated Cases'] == expected_cases
+    assert source['Cases'] is None
+
+
+def test_aortic_stenosis_mixed_ratio_pool_uses_unchanged_ci_weights():
+    baseline = resolve_incidence('Aortic stenosis', normalize_settings({}))
+    rows = [{**study(kind), 'Study': f'Study {i}', 'Effect Size': effect,
+             'Lower CI': effect * .7, 'Upper CI': effect * 1.5}
+            for i, (kind, effect) in enumerate([('OR', .8), ('HR', 1.3), ('RR', 1.8)])]
+    mixed = meta_analysis.perform_meta_analysis(pd.DataFrame(rows), 'Aortic stenosis',
+        'Coffee', reference_baseline=baseline, generate_plots=False)
+    all_rr = meta_analysis.perform_meta_analysis(pd.DataFrame([{**row, 'Effect Type': 'RR'} for row in rows]),
+        'Aortic stenosis', 'Coffee', reference_baseline=baseline, generate_plots=False)
+    for field in ['pooled_es', 'ci_low', 'ci_upp', 'pi_low', 'pi_upp', 'i2', 'tau2', 'n_studies']:
+        assert mixed['headline'][field] == all_rr['headline'][field]
+
+
+def test_irr_requires_a_baseline_and_is_not_part_of_the_requested_equivalence():
+    assert uses_rare_event_approximation('AS')
+    assert not uses_rare_event_approximation('Atrial fibrillation')
+    assert convert_ratio_to_rr(2, 'IRR', .2, rare_event_approximation=True) == pytest.approx(1.8)
+    with pytest.raises(ValueError):
+        convert_ratio_to_rr(2, 'IRR', None, rare_event_approximation=True)
+    for value in [0, -1, float('inf'), float('nan')]:
+        with pytest.raises(ValueError):
+            convert_ratio_to_rr(value, 'OR', None, rare_event_approximation=True)
+    baseline = resolve_incidence('Aortic stenosis', normalize_settings({}))
+    result = meta_analysis.perform_meta_analysis(pd.DataFrame([study('OR'), study('IRR')]),
+        'Aortic stenosis', 'Coffee', reference_baseline=baseline, generate_plots=False)
+    assert result['headline']['n_studies'] == 1
+    assert result['headline']['pooled_es'] == 2
+    assert len(result['studies']) == 2
+
+
+def test_aortic_stenosis_irr_only_without_baseline_is_a_normal_no_pooling_result():
+    baseline = resolve_incidence('Aortic stenosis', normalize_settings({}))
+    assert baseline['available'] is False
+    result = meta_analysis.perform_meta_analysis(
+        pd.DataFrame([study('IRR')]), 'Aortic stenosis', 'Coffee',
+        reference_baseline=baseline, generate_plots=False,
+    )
+    assert result['success'] is True
+    assert result['headline'] is None
+    assert result['studies'][0]['Effect Type'] == 'IRR'
+    assert result['baseline'] == baseline
+    assert 'required to convert IRR' in result['summary_html']
+    assert 'error' not in result
+
+
+def test_reanalyze_aortic_stenosis_irr_only_without_baseline_has_stable_shape():
+    payload = {
+        'disease': 'Aortic stenosis', 'exposure': 'Coffee',
+        'analysis_settings': {'age': 60, 'years': 10, 'sex': 'both'},
+        'studies': [study('IRR')],
+    }
+    response = web.app.test_client().post('/reanalyze', json=payload)
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result['headline'] is None
+    assert result['baseline']['available'] is False
+    assert result['studies'][0]['Effect Type'] == 'IRR'
+    assert 'required to convert IRR' in result['summary_html']
+    assert 'error' not in result
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='Node is required for browser incidence behavior')
+def test_browser_and_api_incidence_match_for_every_disease_sex_and_interval():
+    catalog = incidence_catalog()
+    expected = []
+    for disease in catalog['diseases']:
+        for age, years in catalog['intervals']:
+            for sex in SEX_COLUMNS:
+                settings = normalize_settings({'age': age, 'years': years, 'sex': sex})
+                baseline = resolve_incidence(disease['label'], settings)
+                expected.append({key: baseline[key] for key in
+                                 ('disease', 'age', 'years', 'sex', 'available', 'risk_percent',
+                                  'p0', 'rare_event_approximation', 'source_details')})
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(['node', 'tests/incidence_settings_runtime.cjs'], cwd=root,
+                            input=json.dumps({'catalog': catalog, 'expected': expected}),
+                            text=True, capture_output=True)
+    assert result.returncode == 0, result.stdout + result.stderr

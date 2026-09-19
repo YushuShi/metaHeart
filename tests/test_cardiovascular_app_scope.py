@@ -154,8 +154,10 @@ class CardiovascularAppScopeTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         payload = response.get_json()
         self.assertEqual(payload['disease'], 'Peripheral artery disease')
-        self.assertEqual(payload['baseline_risk'], 0.20)
-        self.assertEqual(payload['headline']['baseline_risk'], 0.20)
+        self.assertEqual(payload['baseline_risk'], 0.07900887)
+        self.assertEqual(payload['analysis_settings']['age'], 60)
+        self.assertEqual(payload['analysis_settings']['years'], 10)
+        self.assertIsNone(payload['headline'])  # The fixture has no poolable ratios.
         self.assertEqual(payload['studies'][0]['Gender'], 'NA')
         self.assertEqual(payload['studies'][0]['Ethnicity'], 'NA')
         self.assertEqual(payload['studies'][1]['Gender'], 'female')

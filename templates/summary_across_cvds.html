@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#a44336">
+    <title>Summary across CVDs | MetaHeart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=cvd-summary-20260919">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cvd-summary.css') }}?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=1.5" defer></script>
+    <script src="{{ url_for('static', filename='cvd-summary.js') }}?v=2" defer></script>
+</head>
+<body class="cvd-summary-page">
+    <header class="summary-header">
+        <a class="logo" href="{{ url_for('index') }}">MetaHeart</a>
+        <p>Evidence Summary</p>
+        <nav class="header-actions" aria-label="Site navigation">
+            {% include '_language_picker.html' %}
+            {% include '_subexposure_toggle.html' %}
+            <a href="{{ url_for('summary') }}" class="header-action">Summary</a>
+            <a href="{{ url_for('summary_across_cvds') }}" class="header-action" aria-current="page">Summary across CVDs</a>
+            <a href="{{ url_for('about') }}" class="header-action header-action--primary">About</a>
+        </nav>
+    </header>
+    <main class="cvd-main" id="cvd-summary" data-source="{{ url_for('cvd_summary_data') }}" data-subexposures="{{ subexposure_mode }}">
+        <a href="{{ url_for('index') }}" class="summary-back-link">← Back to evidence tool</a>
+        <section class="cvd-intro" aria-labelledby="cvd-title">
+            <div>
+                <p class="summary-eyebrow">Across cardiovascular diseases</p>
+                <h1 id="cvd-title">Summary across CVDs</h1>
+                <p>Exposures in rows. CVDs in columns. Each dot is recomputed from its exact saved evidence rows.</p>
+            </div>
+            <div class="cvd-data-links">
+                <a class="header-action" data-cvd-download href="{{ url_for('cvd_summary_download', format='csv') }}">Download data (CSV)</a>
+                <a data-cvd-download href="{{ url_for('cvd_summary_download', format='json') }}">JSON</a>
+            </div>
+        </section>
+        <p class="cvd-saved-note">The active Settings apply to these matrices, their data downloads and PDF/SVG exports. By default, each CVD uses its matching overall (both-sex) cumulative incidence from starting age 60 over 10 years. Changing sex, starting age, observation period or manual risk recomputes OR, HR and IRR conversions before pooling.</p>
+        <div class="cvd-toolbar">
+            <div class="cvd-measurements" role="group" aria-label="Exposure measurements">
+                <button type="button" data-measurement="combined" aria-pressed="true">All measurements</button>
+                <button type="button" data-measurement="dietary" aria-pressed="false">Dietary intakes only</button>
+            </div>
+            <p id="cvd-snapshot" class="cvd-muted" translate="no"></p>
+        </div>
+        <form class="cvd-filters" id="cvd-filters" role="search">
+            <label for="cvd-search">Find an exposure
+                <input id="cvd-search" type="search" placeholder="Filter exposure rows…" autocomplete="off">
+            </label>
+            <label for="cvd-category">Exposure category
+                <select id="cvd-category"><option value="all">All categories</option></select>
+            </label>
+            <button id="cvd-reset" class="cvd-text-button" type="reset">Reset filters</button>
+            <output id="cvd-coverage" class="cvd-muted" translate="no" aria-live="polite"></output>
+        </form>
+        <section class="cvd-legend" aria-label="Dot plot legend">
+            <div class="cvd-effect-legend">
+                <span><i style="--dot:#8DC9E8"></i>Lower risk association</span>
+                <span><i style="--dot:#2475C0"></i>Lower risk association, 95% CI excludes 1</span>
+                <span><i style="--dot:#EEA4BC"></i>Higher risk association</span>
+                <span><i style="--dot:#C9354C"></i>Higher risk association, 95% CI excludes 1</span>
+            </div>
+            <div id="cvd-size-legend" class="cvd-size-legend" translate="no"></div>
+            <p>Dots require at least 3 evidence estimates. Size shows distinct studies, with logarithmic area capped at 100 studies. Hover or select a dot for details.</p>
+        </section>
+        <p id="cvd-status" class="cvd-status" role="status" translate="no">Loading summary matrices…</p>
+        <noscript><p class="cvd-status">Enable JavaScript to explore the matrices, or download the data above.</p></noscript>
+        <section id="cvd-panel" class="cvd-panel" aria-labelledby="cvd-matrix-title" hidden>
+            <div class="cvd-panel-heading">
+                <div><h2 id="cvd-matrix-title" translate="no">All exposure measurements</h2>
+                    <p id="cvd-measurement-note" class="cvd-muted" translate="no"></p></div>
+                {% for dataset in ['combined', 'dietary'] %}
+                <div class="cvd-plot-links" data-download-mode="{{ dataset }}" {% if dataset != 'combined' %}hidden{% endif %}>
+                    <a href="{{ url_for('cvd_summary_plot', dataset=dataset, format='pdf') }}" data-cvd-download data-localized-plot>PDF</a>
+                    <a href="{{ url_for('cvd_summary_plot', dataset=dataset, format='svg') }}" data-cvd-download data-localized-plot>SVG</a>
+                </div>
+                {% endfor %}
+            </div>
+            <div id="cvd-matrix" class="cvd-matrix-scroll" role="region" aria-label="Exposure by CVD dot plot" tabindex="0" translate="no"></div>
+            <p id="cvd-matrix-count" class="cvd-matrix-caption" translate="no"></p>
+        </section>
+        <details class="cvd-method" open>
+            <summary>Scope and interpretation</summary>
+            <p>Both views use CVD columns with at least 3 eligible exposures in the complete combined results. Search and category filters keep these columns fixed. Rows are shared between the two measurement views.</p>
+            <p>Blank cells indicate no eligible directional dot, including insufficient evidence, an unavailable matching incidence or a recomputed RR equal to 1. Numeric results, including unplotted estimates, remain in the data download.</p>
+            <p>Each estimate and confidence interval is pooled at request time from the exact saved source records after conversion with that disease column’s selected cumulative incidence. Quality criteria and hierarchy exclusions are retained. These are associations, and exposure contrasts can differ across studies. Parent CVDs and their subtypes can share studies and should not be added together.</p>
+            <p>Plot downloads include the full matrix for the selected measurements. PDFs are split into readable pages. Data downloads include both measurement views.</p>
+            <p id="cvd-omitted" class="cvd-muted" translate="no"></p>
+        </details>
+    </main>
+    <div id="cvd-tooltip" class="cvd-tooltip" role="tooltip" translate="no" hidden></div>
+    <dialog id="cvd-result-dialog" class="cvd-result-dialog" aria-labelledby="cvd-detail-title" translate="no">
+        <button type="button" id="cvd-close-detail" class="cvd-close-detail" aria-label="Close result details">×</button>
+        <div id="cvd-detail-content"></div>
+    </dialog>
+</body>
+</html>

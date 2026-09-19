@@ -125,7 +125,8 @@ class StudyImputationMetadataTests(unittest.TestCase):
                 })
         self.assertEqual(response.status_code, 200)
         study = response.get_json()['studies'][0]
-        self.assertEqual(study['Estimated Cases'], 116)
+        self.assertEqual(study['Estimated Cases'], 243)
+        self.assertAlmostEqual(study['Case Estimation']['risk'], .24308319)
         self.assertTrue(study['Cases Estimated'])
         self.assertTrue(study['Effect Direction Imputed'])
         self.assertEqual(study['exposure_measurement_type'], 'NA')
@@ -137,7 +138,7 @@ class StudyImputationMetadataTests(unittest.TestCase):
         for name in [
             'firstStudyValue', 'demographicValue', 'studyIdentifier', 'csvCell',
             'escapeStudyHtml', 'studyFlag', 'caseEstimationBadge',
-            'directionImputationBadge', 'studyCount', 'refreshEstimatedCaseMetadata',
+            'directionImputationBadge', 'studyCount', 'selectedCaseBaseline', 'refreshEstimatedCaseMetadata',
             'exportStudiesToCsv',
         ]:
             match = re.search(r'    function ' + name + r'\([^\n]*\) \{.*?\n    \}', source, re.S)
@@ -145,11 +146,14 @@ class StudyImputationMetadataTests(unittest.TestCase):
             functions.append(match.group(0))
         script = '\n'.join(functions) + r'''
 const uiText = (value, variables = {}) => value.replace(/\{(\w+)\}/g, (_, key) => variables[key] ?? '');
+const elements = {filterMinCases: {value: 0}};
 const window = {metaIncludeSubexposures: () => true, AnalysisSettings: {
     get: () => ({sex: 'female', age: 60, years: 10, baseline_source: 'csv'}),
-    baseline: () => ({risk_percent: 4.0127, source_disease: 'Cardiovascular diseases'})
+    baseline: () => ({p0: .19699826, risk_percent: 19.699826, source_disease: 'Cardiovascular diseases',
+        disease: 'Cardiovascular disease', source: 'csv'})
 }};
-const selectedDiseaseValue = () => 'Stroke';
+window.CaseCounts = require('./static/case-counts.js');
+const selectedDiseaseValue = () => 'Cardiovascular disease';
 const selectedExposureValue = () => 'Coffee';
 const studyBaselineRisk = study => Number(study['Baseline Risk']);
 const currentStudies = [{
@@ -179,24 +183,26 @@ currentStudies[0]['Sample Size'] = 1000;
 exportStudiesToCsv();
 captured.text().then(csv => process.stdout.write(JSON.stringify({first, exact, caseBadge, directionBadge, csv})));
 '''
-        completed = subprocess.run(['node', '-e', script], text=True, capture_output=True, check=True)
+        completed = subprocess.run(['node', '-e', script], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
         result = json.loads(completed.stdout)
-        self.assertEqual(result['first']['Estimated Cases'], 124)
+        self.assertEqual(result['first']['Estimated Cases'], 98)
         self.assertIn('Cases estimated', result['caseBadge'])
         self.assertIn('Direction imputed', result['directionBadge'])
         self.assertNotIn('<script>', result['directionBadge'])
         self.assertIn('&lt;script&gt;', result['directionBadge'])
-        self.assertEqual(result['exact']['Cases'], 100)
+        self.assertEqual(result['exact']['Cases'], '100.0')
         self.assertFalse(result['exact']['Cases Estimated'])
         self.assertIsNone(result['exact']['Estimated Cases'])
         exported = list(csv.DictReader(io.StringIO(result['csv'].lstrip('\ufeff'))))[0]
         self.assertEqual(exported['PMID'], '123')
         self.assertEqual(exported['P Value'], '0.04')
         self.assertEqual(exported['Cases'], '')
-        self.assertEqual(exported['Estimated Cases'], '249')
+        self.assertEqual(exported['Estimated Cases'], '197')
         self.assertEqual(exported['Cases Estimated'], 'true')
         self.assertEqual(exported['Effect Direction Imputed'], 'true')
         self.assertEqual(json.loads(exported['Case Estimation'])['total_n'], 1000)
+        self.assertAlmostEqual(json.loads(exported['Case Estimation'])['risk'], .19699826)
 
 
 if __name__ == '__main__':

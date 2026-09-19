@@ -137,58 +137,61 @@ def eligible_effect_type(value: Any) -> bool:
     return str(normalized or "").upper() in {"OR", "RR", "IRR", "HR"}
 
 
-def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+def selected_summary_rows(payload: dict[str, Any], dietary: bool) -> pd.DataFrame:
+    """The saved summary's pre-pooling selection, also used to audit dot counts."""
     frame = pd.DataFrame(payload.get("studies", []))
     if frame.empty:
-        return None
-
-    evidence_records = int(len(frame))
-    unique_articles = int(
-        frame.get("PMID", pd.Series(index=frame.index, dtype=object))
-        .fillna("")
-        .astype(str)
-        .replace({"": np.nan, "None": np.nan, "nan": np.nan})
-        .nunique(dropna=True)
-    )
-    inherited_endpoint_records = int(
-        frame.get(
-            "Disease Hierarchy Inherited", pd.Series(False, index=frame.index)
-        )
-        .map(lambda value: str(value).strip().casefold() in {"true", "1", "yes"})
-        .sum()
-    )
+        return frame
     frame = meta_analysis.poolable_meta_analysis_rows(frame)
     if frame.empty:
-        return None
+        return frame
     from scripts.subexposure_views import selected_pooling_rows
     frame = pd.DataFrame(selected_pooling_rows(frame.to_dict(orient="records")))
     if frame.empty:
-        return None
+        return frame
     if dietary:
         measurement = frame.get(
             "exposure_measurement_type", pd.Series("", index=frame.index)
         ).fillna("").astype(str).str.strip().str.lower()
         frame = frame.loc[measurement.eq("dietary_intake")].copy()
     if frame.empty:
-        return None
+        return frame
 
     for column in (
         "Effect Size", "Lower CI", "Upper CI", "Cases", "Sample Size", "Estimated Cases"
     ):
         frame[column] = _numeric(frame, column)
-    cases = analysis_cases(frame, disease)
     quality = frame.get("Quality Score", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().str.lower()
     effects = frame.get("Effect Type", pd.Series("", index=frame.index)).map(eligible_effect_type)
-    valid = frame.loc[
+    return frame.loc[
         (frame["Effect Size"] > 0)
         & (frame["Lower CI"] > 0)
         & (frame["Upper CI"] > frame["Lower CI"])
         & effects
         & quality.isin({"good", "moderate"})
     ].copy()
+
+
+def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    frame = pd.DataFrame(payload.get("studies", []))
+    if frame.empty:
+        return None
+    evidence_records = int(len(frame))
+    unique_articles = int(
+        frame.get("PMID", pd.Series(index=frame.index, dtype=object))
+        .fillna("").astype(str).replace({"": np.nan, "None": np.nan, "nan": np.nan})
+        .nunique(dropna=True)
+    )
+    inherited_endpoint_records = int(
+        frame.get("Disease Hierarchy Inherited", pd.Series(False, index=frame.index))
+        .map(lambda value: str(value).strip().casefold() in {"true", "1", "yes"})
+        .sum()
+    )
+    valid = selected_summary_rows(payload, dietary)
     if valid.empty:
         return None
+    cases = analysis_cases(valid, disease)
 
     with warnings.catch_warnings(), redirect_stdout(io.StringIO()):
         warnings.simplefilter("ignore")
@@ -734,7 +737,7 @@ def heterogeneity_plot(
     kind: str,
     locale: str = "en",
 ) -> int:
-    from scripts.diagnostic_style import exposure_color, finish_diagnostic, save_diagnostic
+    from scripts.diagnostic_style import finish_diagnostic, save_diagnostic
     eligible = heterogeneity_rows(rows, kind)
     if len(eligible) < 2:
         path.unlink(missing_ok=True)
@@ -754,7 +757,7 @@ def heterogeneity_plot(
         labels = []
         for index, row in enumerate(eligible):
             category = row["category"]
-            color = exposure_color(row["Exposure"])
+            color = CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])
             x = x_values[index]
             y = float(row["I^2 (%)"])
             marker_size = 24 + 220 * row["number studies"] / max(r["number studies"] for r in eligible)

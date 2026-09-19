@@ -1,4 +1,4 @@
-/* Exact lookups in the same CSV catalog used by the analysis API. */
+/* Lookups in the same source and derived incidence catalog used by the API. */
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
@@ -7,24 +7,49 @@
     let state = {...defaults}, catalog = null, loadError = '', displayMeasure = 'RR';
     const fields = {baseline_source: 'settings-baseline-source', age: 'settings-age',
         years: 'settings-years', sex: 'settings-sex', manual_risk_percent: 'settings-manual-risk'};
+    const acrossCvds = Boolean($('cvd-summary')?.dataset?.source);
     const diseaseInput = () => $('disease') || $('summary-disease');
     const disease = () => diseaseInput()?.value || catalog?.diseases?.[0]?.label;
     const get = () => ({...state});
     function baseline() {
         const label = disease();
+        const mapping = catalog?.diseases.find(row => row.label === label);
+        const context = {disease: label, age: state.age, years: state.years, sex: state.sex,
+            end_age: state.age + state.years, rare_event_approximation: mapping?.rare_event_approximation === true};
         if (state.baseline_source === 'manual') {
             const risk = state.manual_risk_percent;
             return Number.isFinite(risk) && risk > 0 && risk < 100
-                ? {available: true, p0: risk / 100, risk_percent: risk, disease: label, source: 'manual'}
-                : {available: false, p0: NaN, disease: label, reason: 'Enter a cumulative incidence greater than 0% and less than 100%.'};
+                ? {...context, available: true, p0: risk / 100, risk_percent: risk, source: 'manual', source_disease: null}
+                : {...context, available: false, p0: NaN, risk_percent: null, reason: 'Enter a cumulative incidence greater than 0% and less than 100%.'};
         }
-        if (!catalog) return {available: false, p0: NaN, disease: label, reason: loadError || 'Loading incidence table…'};
-        const mapping = catalog.diseases.find(row => row.label === label);
+        if (!catalog) return {...context, available: false, p0: NaN, risk_percent: null, reason: loadError || 'Loading incidence tables…'};
         const row = catalog.records.find(row => row.source_disease === mapping?.source_disease && row.age === state.age && row.years === state.years);
         const risk = row?.risks[state.sex];
+        const provenance = {source: 'csv', source_disease: mapping?.source_disease,
+            source_details: catalog.sources.find(source => source.id === row?.source_id)};
+        for (const field of ['source_key', 'source_population', 'source_period', 'source_age_bands',
+            'source_measure', 'source_citation', 'source_url', 'calculation_method', 'notes',
+            'source_row', 'source_rows']) {
+            if (row && Object.hasOwn(row, field)) provenance[field] = row[field];
+        }
+        if (row?.components) provenance.components = row.components.map(component => ({
+            source_disease: component.source_disease, source_row: component.source_row,
+            risk_percent: component.risks[state.sex]
+        }));
         return Number.isFinite(risk)
-            ? {available: true, p0: risk / 100, risk_percent: risk, disease: label, source_disease: mapping.source_disease, source: 'csv'}
-            : {available: false, p0: NaN, disease: label, reason: 'No matching cumulative-incidence definition is available for this disease in the supplied table.'};
+            ? {...context, ...provenance, available: true, p0: risk / 100, risk_percent: risk}
+            : {...context, ...provenance, available: false, p0: NaN, risk_percent: null,
+                reason: 'No cumulative incidence is available for the selected disease, sex, starting age and observation period in the supplied tables.'};
+    }
+    function coverageNote(info) {
+        if (info.available || !catalog || state.baseline_source !== 'csv') return '';
+        const rows = catalog.records.filter(row => row.source_disease === info.source_disease && row.years === state.years);
+        const sameWindow = rows.find(row => row.age === state.age);
+        const sexes = catalog.sexes.filter(sex => Number.isFinite(sameWindow?.risks[sex.id]));
+        if (sexes.length) return `Available for this interval: ${sexes.map(sex => sex.label).join(', ')}.`;
+        const ages = rows.filter(row => Number.isFinite(row.risks[state.sex])).map(row => row.age);
+        if (ages.length) return `Available starting ages for this sex and observation period: ${ages.join(', ')}.`;
+        return 'Choose a supported sex and age window, or enter a manual reference risk.';
     }
     function save() {
         try {localStorage.setItem(storageKey, JSON.stringify({...state, displayMeasure}));} catch (_) { /* Storage is optional. */ }
@@ -38,18 +63,43 @@
         $('settings-effect-measure').value = displayMeasure;
         if ($('display-measure')) $('display-measure').value = displayMeasure;
         const info = baseline();
-        $('settings-disease-name').textContent = info.disease || 'Selected disease';
-        $('settings-disease-definition').textContent = info.source_disease ? `Table definition: ${info.source_disease}` : '';
-        $('settings-risk-value').textContent = info.available ? `${info.risk_percent}%` : 'Unavailable';
+        $('settings-disease-name').textContent = acrossCvds ? 'All displayed cardiovascular diseases' : (info.disease || 'Selected disease');
+        $('settings-disease-definition').textContent = acrossCvds
+            ? 'Each disease column uses its exact matching incidence record; a manual risk applies equally to every column.'
+            : (info.source_disease ? `Table definition: ${info.source_disease}` : '');
+        $('settings-risk-value').textContent = acrossCvds
+            ? (state.baseline_source === 'manual' && info.available ? `${info.risk_percent}% for every CVD` : 'Disease-specific')
+            : (info.available ? `${info.risk_percent}%` : 'Unavailable');
         const sex = catalog?.sexes.find(row => row.id === state.sex)?.label || state.sex;
         const context = `${sex}. Starting age ${state.age}; ${state.years} years of observation; through age ${state.age + state.years}.`;
         $('settings-risk-context').textContent = context;
-        const note = info.available
-            ? (info.p0 > 0 ? 'This reference risk is used to recompute the evidence-tool results.' : 'The table reports 0%; a positive manual reference risk is needed for effect conversion and sample-size calculations.')
-            : `${info.reason} Evidence remains visible; enter a manual risk to enable conversion and pooling.`;
+        const rareNote = info.rare_event_approximation ? 'Aortic stenosis uses HR = RR = OR under the rare-event approximation.' : '';
+        let note;
+        if (info.rare_event_approximation) {
+            note = `${rareNote} ${info.available && info.p0 > 0
+                ? 'The selected cumulative incidence supplies case-count estimates and sample-size calculations.'
+                : 'HR, RR and OR can be pooled without a baseline. Case-count estimates, sample-size calculations and IRR conversion require a positive reference risk.'}`;
+            if (!info.available) note += ` ${info.reason}`;
+        } else {
+            note = info.available
+                ? (info.p0 > 0 ? 'This reference risk is used to recompute the evidence-tool results.' : 'The table reports 0%; a positive manual reference risk is needed for effect conversion and sample-size calculations.')
+                : `${info.reason} Evidence remains visible; a supported or manual reference risk enables conversion and pooling.`;
+        }
+        if (acrossCvds) note = state.baseline_source === 'manual'
+            ? 'This manual cumulative incidence is used for every CVD column when the matrix is recomputed.'
+            : 'Each CVD column is recomputed with its matching cumulative incidence for this sex, starting age and observation period.';
+        note = [note, coverageNote(info), info.notes].filter(Boolean).join(' ');
         $('settings-baseline-note').textContent = note;
-        const notice = $('analysis-baseline-notice');
-        if (notice) notice.textContent = info.available ? `Reference cumulative incidence: ${info.risk_percent}%. ${context} ${state.baseline_source === 'manual' ? 'Manual reference risk.' : `Table definition: ${info.source_disease}.`}` : note;
+        if ($('settings-source-description')) $('settings-source-description').textContent = acrossCvds
+            ? 'The matrix API resolves each disease against the configured incidence tables and records that provenance in JSON and CSV downloads.'
+            : [info.source_details?.label, info.source_citation, info.source_population, info.source_period]
+                .filter(Boolean).join(' ');
+        const sourceReference = $('settings-source-reference');
+        if (sourceReference) {
+            sourceReference.hidden = acrossCvds || !info.source_url;
+            if (!acrossCvds && info.source_url) sourceReference.href = info.source_url;
+            else sourceReference.removeAttribute('href');
+        }
         if ($('pooled-incidence')) {
             $('pooled-incidence').value = info.available ? info.risk_percent : '';
             $('pooled-incidence').readOnly = true;
@@ -68,7 +118,7 @@
     async function setup() {
         try {
             const response = await fetch('/api/incidence-catalog');
-            if (!response.ok) throw new Error('The incidence table could not be loaded.');
+            if (!response.ok) throw new Error('The incidence tables could not be loaded.');
             catalog = await response.json();
             try {
                 const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');

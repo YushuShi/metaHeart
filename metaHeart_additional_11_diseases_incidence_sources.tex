@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{Age-Specific Incidence Sources for Additional \texttt{metaHeart} Outcomes}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+
+This document summarizes population-based incidence sources for 11 cardiovascular outcomes that were not adequately covered by the original IHME extraction for \texttt{metaHeart}. The accompanying CSV,
+\texttt{metaHeart\_additional\_11\_diseases\_age\_window\_incidence.csv},
+contains derived cumulative-incidence estimates for starting ages 30--80 years in 5-year increments and observation periods 5--30 years in 5-year increments, with follow-up truncated so that the maximum attained age is 90 years.
+
+The 11 unique outcomes are atherosclerotic cardiovascular disease (ASCVD), myocardial infarction (MI), non-ST elevation myocardial infarction (NSTEMI), ST-elevation myocardial infarction (STEMI), hemorrhagic stroke, heart failure (HF), heart failure with reduced ejection fraction (HFrEF), heart failure with preserved ejection fraction (HFpEF), atrial fibrillation (AF), aortic stenosis (AS), and venous thromboembolism (VTE). The duplicated atrial-fibrillation entry in the original list is represented once.
+
+\section{Source selection}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}
+                  >{\raggedright\arraybackslash}p{3.6cm}
+                  >{\raggedright\arraybackslash}p{2.6cm}
+                  >{\raggedright\arraybackslash}p{2.4cm}
+                  >{\raggedright\arraybackslash}p{3.3cm}}
+\toprule
+\textbf{Outcome} & \textbf{Primary source} & \textbf{Age support} & \textbf{Sex support} & \textbf{Use in CSV} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Outcome} & \textbf{Primary source} & \textbf{Age support} & \textbf{Sex support} & \textbf{Use in CSV} \\
+\midrule
+\endhead
+
+ASCVD &
+CANHEART primary-prevention cohort \cite{Sud2023CANHEART} &
+30--39 through 80+ &
+Overall age-specific; sex marginal only &
+Overall age-window incidence only. \\
+
+Myocardial infarction &
+National linked England hospital and mortality data \cite{Smolina2012AMIEngland} &
+5-year groups from 30--34 through 85--89 &
+Male and female &
+Sex-specific first-AMI rates are used directly; overall rates are reconstructed from event counts and implied denominators. \\
+
+NSTEMI &
+U.S. Cardiovascular Research Network \cite{Reynolds2017CVRN} &
+25--54, 55--74, 75+ &
+Overall age-specific &
+2008 overall rates; broad age groups are treated as piecewise constant. \\
+
+STEMI &
+U.S. Cardiovascular Research Network \cite{Reynolds2017CVRN} &
+25--54, 55--74, 75+ &
+Overall age-specific &
+2008 overall rates; broad age groups are treated as piecewise constant. \\
+
+Hemorrhagic stroke &
+IHME GBD 2023 \cite{GBD2023,IHMEGBDResults} &
+5-year age groups &
+Overall, male, female &
+Intracerebral hemorrhage and subarachnoid hemorrhage incidence proportions are summed within age/sex strata. \\
+
+Heart failure &
+Kaiser Permanente Georgia \cite{Goyal2010KaiserHF} &
+18--54, 55--64, 65--74, 75+ &
+Male and female &
+The 2005 age-by-sex rates are used; no combined age-specific overall rate is reported. \\
+
+HFrEF &
+Medicare beneficiaries linked to EHR \cite{Lee2020MedicareHF} &
+65--69, 70--74, 75--79, 80+ &
+Overall age-specific; sex marginal only &
+Overall estimates beginning at age 65. \\
+
+HFpEF &
+Medicare beneficiaries linked to EHR \cite{Lee2020MedicareHF} &
+65--69, 70--74, 75--79, 80+ &
+Overall age-specific; sex marginal only &
+Overall estimates beginning at age 65. \\
+
+Atrial fibrillation &
+ARIC \cite{Alonso2009ARICAF} &
+45--49 through 75--79, 80+ &
+Race-by-sex strata &
+White and African-American strata are combined by summing cases and person-years; no estimates are generated below age 45. \\
+
+Aortic stenosis &
+CANHEART Aortic Stenosis Study \cite{Yan2017CANHEARTAS} &
+65--69, 70--74, 75+ &
+Overall, male, female &
+Severe AS requiring hospitalization or intervention; no estimates below age 65. \\
+
+Venous thromboembolism &
+Rochester Epidemiology Project/Olmsted County \cite{Heit2017VTE} &
+30--39 through 80--89 &
+Male and female &
+Age-by-sex rates from 2006--2010; no combined age-specific overall rate is reported. \\
+\bottomrule
+\end{longtable}
+
+\section{Conversion to observation-window incidence}
+
+For sources reporting incidence rates \(r_a\) per person-year, the CSV converts the age-specific rates to a cumulative-incidence proxy over a requested age window using the piecewise-constant hazard approximation
+\[
+P(a,a+t)
+=
+1-\exp\left\{-\sum_j r_j\Delta t_j\right\},
+\]
+where \(r_j\) is expressed on the per-person-year scale and \(\Delta t_j=5\) years for each 5-year calculation interval.
+
+For the IHME hemorrhagic-stroke data, the downloaded \texttt{Percent} metric is stored on a 0--1 scale and is treated as an annual incidence proportion \(p_j\). The corresponding calculation is
+\[
+P(a,a+t)
+=
+1-\prod_j(1-p_j)^{5}.
+\]
+
+When a published rate spans a broader age category---for example 25--54 years for STEMI/NSTEMI or 30--39 years for ASCVD/VTE---the reported rate is treated as constant within that published age band. No interpolation across unsupported age ranges is performed.
+
+\section{Important interpretation notes}
+
+These quantities are \emph{derived cumulative-incidence proxies}, not directly reported multiyear probabilities. Except where the source itself has already incorporated competing risks, the calculations do not adjust for competing mortality. Consequently, they should not be described as DevCan-equivalent lifetime or conditional absolute risks without an additional competing-risk life-table step.
+
+The source populations and calendar periods differ across outcomes. MI uses national England data because it provides unusually complete 5-year age-by-sex first-event incidence; ASCVD and AS use Ontario population data; VTE uses Olmsted County, Minnesota; HF uses Kaiser Permanente Georgia; AF uses ARIC; and hemorrhagic stroke uses U.S. GBD 2023 estimates. These differences should be retained in the website documentation rather than presenting the values as though they came from one harmonized surveillance system.
+
+The definitions also differ. The STEMI/NSTEMI source captures first \emph{hospitalized} events \cite{Reynolds2017CVRN}; the AS source captures severe AS requiring hospitalization or intervention \cite{Yan2017CANHEARTAS}; and the HFrEF/HFpEF source has substantial uncertainty in EF classification, so only directly reported age-specific phenotype rates are used \cite{Lee2020MedicareHF}. Unsupported sex-by-age combinations and unsupported starting ages are reported as \texttt{NA} in the CSV rather than being statistically extrapolated.
+
+\bibliographystyle{unsrt}
+\bibliography{metaHeart_incidence_sources}
+
+\end{document}

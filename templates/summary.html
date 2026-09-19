@@ -19,6 +19,7 @@
             {% include '_language_picker.html' %}
             {% include '_subexposure_toggle.html' %}
             <a href="{{ url_for('summary') }}" class="header-action" aria-current="page">Summary</a>
+            <a href="{{ url_for('summary_across_cvds') }}" class="header-action">Summary across CVDs</a>
             <a href="/about" class="header-action header-action--primary">
                 <svg class="header-action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -31,8 +32,6 @@
             </a>
         </nav>
     </header>
-    {% include '_screening_coverage.html' %}
-
     <main class="summary-main">
         <a href="{{ url_for('index') }}" class="summary-back-link">← Back to evidence tool</a>
 

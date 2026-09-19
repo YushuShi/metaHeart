@@ -81,9 +81,8 @@
             <a href="{{ url_for('index') }}" class="back-link">← Back to Tool</a>
             {% include '_language_picker.html' %}
             {% include '_subexposure_toggle.html' %}
+            <a href="{{ url_for('summary_across_cvds') }}" class="header-action">Summary across CVDs</a>
         </div>
-
-        {% include '_screening_coverage.html' %}
 
         <h1>About MetaHeart: Cardiovascular Disease & Nutrition</h1>
 
@@ -128,12 +127,36 @@
         </p>
 
         <h2>Supported Conditions and Baseline Incidence</h2>
-        <p>The evidence tool’s Settings select sex, starting age and observation period from the supplied
-            <a href="/api/incidence-source">cumulative-incidence table</a>. Values describe the probability of
-            developing the selected disease over that interval. Exact matching definitions are available for CVD,
-            coronary heart disease, stroke, ischemic stroke and peripheral artery disease. Other scopes show
-            unavailable, with an option to enter a manual reference risk. These settings update effect conversions
-            and sample-size calculations; they do not filter the study population.</p>
+        <p>The evidence tool’s Settings select sex, starting age and observation period from the
+            <a href="/api/incidence-source">IHME 2023 rate-based cumulative-incidence table</a> and the
+            <a href="/api/incidence-source?source=additional">additional 11 diseases table</a>.
+            Values describe the estimated probability of developing the selected disease over that interval.
+            Starting ages range from 30 to 80 and observation periods from 5 to 30 years, in five-year steps
+            ending by age 90. The supplied age-window percentages are used directly. These settings update effect
+            conversions, estimated case counts and sample-size calculations; they do not filter the study population.</p>
+        <p>Hemorrhagic stroke is calculated by adding intracerebral hemorrhage and subarachnoid hemorrhage
+            cumulative incidences from the IHME table for the same sex and age window. Unsupported age or sex
+            combinations remain unavailable, with an option to enter a manual risk. Overall estimates are used as
+            supplied; male and female estimates are not averaged. Heart failure and venous thromboembolism have
+            only sex-specific estimates. HFrEF and HFpEF have only overall estimates beginning at age 65,
+            atrial fibrillation begins at age 45, and aortic stenosis begins at age 65.</p>
+        <p>The additional estimates use published age-specific rates and a piecewise-constant hazard model.
+            They do not add a competing-mortality adjustment. Sources include Ontario for ASCVD and aortic stenosis,
+            England for myocardial infarction, U.S. Cardiovascular Research Network for STEMI and NSTEMI,
+            Kaiser Permanente Georgia for heart failure, Medicare for HFrEF and HFpEF, ARIC for atrial fibrillation,
+            and Olmsted County for venous thromboembolism. Their populations, calendar periods and endpoint
+            definitions differ. Settings and the incidence API retain the source details.</p>
+        <p>For aortic stenosis, <strong>HR = RR = OR</strong> under the rare-event approximation, including the
+            corresponding confidence limits. These ratios can be pooled without an available baseline. Case-count
+            estimates and sample-size calculations still require one, as does IRR conversion. The supplied
+            aortic-stenosis incidence describes severe disease requiring hospitalization or intervention.</p>
+        <h3>Baseline risks used for Summary across CVDs</h3>
+        <p>The across-CVD dot matrices, their CSV/JSON data downloads and their PDF/SVG exports are recomputed from
+            the exact saved study rows with the active Settings. The default uses overall (both-sex) cumulative
+            incidence from starting age 60 over 10 years. Changing sex, starting age, observation period or the
+            manual risk reconverts eligible OR, HR and IRR estimates before each disease/exposure result is pooled.
+            The downloads record the normalized settings, disease-specific incidence provenance, source-cache hash
+            and exact source-record numbers.</p>
         <h3>Baseline risks used for saved summary estimates</h3>
         <p>
             Odds ratios and hazard ratios are converted to relative risks using the matching male or female risk when

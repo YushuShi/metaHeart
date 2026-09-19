@@ -445,19 +445,35 @@ def baseline_risk_for_disease(disease, gender=None) -> float:
     return float(baseline_risk_details(disease, gender)["risk"])
 
 
-def convert_ratio_to_rr(value, effect_type, baseline_risk: float) -> float:
-    """Convert an RR/OR/HR/IRR estimate to cumulative relative risk."""
+def uses_rare_event_approximation(disease) -> bool:
+    """Aortic stenosis uses the requested HR = RR = OR approximation."""
+    return resolve_disease(disease)['canonical_name'] == 'Aortic stenosis'
+
+
+def convert_ratio_to_rr(value, effect_type, baseline_risk: float | None,
+                        *, rare_event_approximation=False) -> float:
+    """Convert to RR, optionally retaining HR/OR under rare-event equivalence.
+
+    The aortic-stenosis approximation does not require a baseline probability.
+    IRRs retain their existing interval-risk transformation.
+    """
     try:
         estimate = float(value)
-        p0 = float(baseline_risk)
     except (TypeError, ValueError) as exc:
-        raise ValueError("Effect estimate and baseline risk must be numeric.") from exc
+        raise ValueError("Effect estimate must be numeric.") from exc
     if not math.isfinite(estimate) or estimate <= 0:
         raise ValueError("Effect estimate must be finite and greater than zero.")
+
+    canonical = normalize_effect_type(effect_type)
+    if rare_event_approximation and canonical in {'RR', 'OR', 'HR'}:
+        return estimate
+    try:
+        p0 = float(baseline_risk)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Baseline risk must be numeric.") from exc
     if not math.isfinite(p0) or not 0 < p0 < 1:
         raise ValueError("Baseline risk must be a probability between zero and one.")
 
-    canonical = normalize_effect_type(effect_type)
     if canonical == "RR":
         return estimate
     if canonical == "OR":

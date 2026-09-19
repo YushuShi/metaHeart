@@ -23,7 +23,7 @@
             <p id="settings-disease-definition" class="settings-note"></p>
             <div class="settings-grid">
                 <label class="settings-field" for="settings-baseline-source">Reference risk source
-                    <select id="settings-baseline-source"><option value="csv">Age- and sex-specific table</option><option value="manual">Manual risk</option></select>
+                    <select id="settings-baseline-source"><option value="csv">Age- and sex-specific tables</option><option value="manual">Manual risk</option></select>
                 </label>
                 <label class="settings-field" for="settings-age">Starting age
                     <select id="settings-age" disabled></select>
@@ -42,8 +42,12 @@
                 <output id="settings-risk-value">Loading…</output><p id="settings-risk-context"></p>
             </div>
             <p id="settings-baseline-note" class="settings-note" role="status"></p>
+            <p id="settings-source-context" class="settings-note"><span id="settings-source-description"></span>
+                <a id="settings-source-reference" class="settings-source-link" target="_blank"
+                    rel="noopener noreferrer" hidden>View source publication</a></p>
             <p class="settings-note">Cumulative incidence is the probability of developing the disease during the selected period. The overall column uses the table’s overall estimate.</p>
-            <a href="/api/incidence-source" class="settings-source-link">Download incidence source table</a>
+            <p><a href="/api/incidence-source" class="settings-source-link">Download IHME 2023 rate-based incidence table</a><br>
+                <a href="/api/incidence-source?source=additional" class="settings-source-link">Download additional 11 diseases incidence table</a></p>
         </section>
         <section class="settings-section">
             <h3>Effect measures</h3>
@@ -54,10 +58,11 @@
             <details class="settings-method"><summary>Conversion formulas</summary>
                 <p>OR → RR: OR / (1 − p₀ + p₀ × OR)<br>HR → RR: [1 − (1 − p₀)<sup>HR</sup>] / p₀</p>
                 <p class="settings-note">HR and incidence-rate-ratio conversion assumes proportional hazards or a constant-rate model over the selected interval.</p>
+                <p class="settings-note">For aortic stenosis, HR = RR = OR under the rare-event approximation. IRR conversion still uses the selected cumulative incidence.</p>
             </details>
         </section>
     </div>
 </dialog>
 <link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}?v=20260917">
-<script src="{{ url_for('static', filename='settings.js') }}?v=20260917" defer></script>
+<script src="{{ url_for('static', filename='settings.js') }}?v=20260919-homepage-ui" defer></script>
 <script src="{{ url_for('static', filename='subexposures.js') }}?v=settings-20260915" defer></script>
