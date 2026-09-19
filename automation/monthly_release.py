@@ -13,7 +13,17 @@ from datetime import timedelta
 from automation.monthly_pipeline import ACTIVE_PATH, MANIFEST_FILENAME, STATE_PATH, digest_json, iso_date, within_repo
 
 ROOT = Path.cwd()
-ALLOWED_ROOTS = ('Cached_results', 'static', 'Plot', 'combined', 'Subexposure_results', 'Subexposure_views', 'data/subexposure_views', 'data/metaneuro', 'cost.txt', 'additionalExposureCost.txt', 'ClaudeGeminiCost.txt', 'data/monthly_updates', 'data/monthly_reports', 'data/monthly_automation')
+PUBLISHED_RESULT_ROOTS = (
+    'Cached_results', 'ClaudeGemini_results', 'combined',
+    'Subexposure_results', 'Subexposure_views', 'data/subexposure_views',
+    'data/local_screening_views', 'data/local_screening_active.json',
+    'Plot', 'static',
+)
+ALLOWED_ROOTS = PUBLISHED_RESULT_ROOTS + (
+    'data/metaneuro',
+    'cost.txt', 'additionalExposureCost.txt', 'ClaudeGeminiCost.txt',
+    'data/monthly_updates', 'data/monthly_reports', 'data/monthly_automation',
+)
 
 def command(args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)

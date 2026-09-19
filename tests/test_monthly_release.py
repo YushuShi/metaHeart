@@ -10,6 +10,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from automation import monthly_release as release
 from automation import monthly_pipeline as pipeline
 
+def test_publish_allowlist_covers_saved_release_artifacts():
+    expected = {
+        'Cached_results', 'combined', 'Plot', 'static',
+        'data/local_screening_views', 'data/local_screening_active.json',
+    }
+    assert expected <= set(release.PUBLISHED_RESULT_ROOTS)
+    assert set(release.PUBLISHED_RESULT_ROOTS) <= set(release.ALLOWED_ROOTS)
+
 def config_for(root):
     config={'repository':'testMeta','bootstrap':{'last_successful_publication_date':'2026-06-30','provenance':'audited baseline'},'discovery_args':[],
             'validation_commands':[['{python}','-m','unittest']]}
