@@ -1,0 +1,943 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.96,
+    "ci_low": 0.9,
+    "ci_upp": 1.03,
+    "pi_low": 0.49,
+    "pi_upp": 1.91,
+    "interpretation": "Not statistically significant",
+    "i2": 62.73,
+    "tau2": 0.0,
+    "eggers_p": 0.29541942120733683,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Tajik B et al. (2022) [PMID: 34961890]",
+        "pooled_es": 1.0022113818939289,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      },
+      {
+        "omitted": "Garg PK et al. (2023) [PMID: 37769813]",
+        "pooled_es": 0.8737396248543393,
+        "ci_low": 0.6513913924025404,
+        "ci_upp": 1.17198498620754,
+        "is_significant": false
+      },
+      {
+        "omitted": "Purkayastha S et al. (2026) [PMID: 41711031]",
+        "pooled_es": 0.864561720604026,
+        "ci_low": 0.6589369325345055,
+        "ci_upp": 1.1343528216862433,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.277,
+    "baseline_risk_percent": 27.7,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an effect size of 0.96 (95% CI: 0.9–1.03), indicating no statistically significant association between linoleic acid and atrial fibrillation. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by substantial heterogeneity (I² = 62.73%), reflecting considerable variability across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Tajik B et al. (2022) [PMID: 34961890]</th>\n      <td>-0.3188</td>\n      <td>0.1373</td>\n      <td>-0.5879</td>\n      <td>-0.0496</td>\n      <td>486.0</td>\n      <td>2450.0</td>\n    </tr>\n    <tr>\n      <th>Garg PK et al. (2023) [PMID: 37769813]</th>\n      <td>-0.0347</td>\n      <td>0.0339</td>\n      <td>-0.1010</td>\n      <td>0.0317</td>\n      <td>6173.0</td>\n      <td>41335.0</td>\n    </tr>\n    <tr>\n      <th>Purkayastha S et al. (2026) [PMID: 41711031]</th>\n      <td>-0.0128</td>\n      <td>0.0033</td>\n      <td>-0.0193</td>\n      <td>-0.0064</td>\n      <td>4174.0</td>\n      <td>240628.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/linoleic_acid/forest_atrial_fibrillation_incidence_primary.png?t=3658",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/linoleic_acid/funnel_atrial_fibrillation_incidence_primary.png?t=2119",
+  "baujat_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/linoleic_acid/baujat_atrial_fibrillation_incidence_primary.png?t=3056",
+  "studies": [
+    {
+      "Effect ID": "combined:2be4cee3468272ce2fc2a7c5",
+      "Direct Exposure": "Linoleic acid",
+      "Displayed Exposure": "Linoleic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.299,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Tajik B et al. (2022) [PMID: 34961890]",
+      "PMID": "34961890",
+      "PMCID": "PMC9106603",
+      "Effect Size": 0.69,
+      "Lower CI": 0.51,
+      "Upper CI": 0.94,
+      "P Value": 0.017370631193073693,
+      "Population": "Men aged 42-60 years at baseline in the Kuopio Ischaemic Heart Disease Risk Factor Study",
+      "Location": "Kuopio",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Serum n-6 polyunsaturated fatty acids and risk of atrial fibrillation: the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "Authors": "Tajik B, Tuomainen TP, Isanejad M, Salonen JT, Virtanen JK",
+      "Journal": "European journal of nutrition",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/34961890/",
+      "Effect Type": "HR",
+      "SE": 0.1559898942962394,
+      "Sample Size": 2450,
+      "Cases": 486,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "mean follow-up of 22.4 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 90.9,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "serum LA concentration",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Cox proportional hazards regression was used to estimate hazard ratio (HR) of incident events. During the mean follow-up of 22.4 years, 486 AF cases occurred.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "comparison": {
+          "excerpt": "multivariable-adjusted extreme-quartile HR 0.69",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "confidence_interval": {
+          "excerpt": "When evaluated individually, only serum LA concentration was inversely associated with AF risk (multivariable-adjusted extreme-quartile HR 0.69, 95% CI 0.51-0.94, P trend = 0.02).",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Cox proportional hazards regression was used to estimate hazard ratio (HR) of incident events.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "effect_size": {
+          "excerpt": "When evaluated individually, only serum LA concentration was inversely associated with AF risk (multivariable-adjusted extreme-quartile HR 0.69, 95% CI 0.51-0.94, P trend = 0.02). These associations were stronger among the men without history of CHD or congestive heart failure at baseline, compared to men with such disease history (P for interaction = 0.05 for total n-6 PUFA and LA).",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "serum LA concentration",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "gender": {
+          "excerpt": "The study included 2450 men",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "location": {
+          "excerpt": "Kuopio Ischaemic Heart Disease Risk Factor Study",
+          "location": "title and abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The study included 2450 men from the Kuopio Ischaemic Heart Disease Risk Factor Study, aged 42-60 years at baseline.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        },
+        "timing": {
+          "excerpt": "During the mean follow-up of 22.4 years",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/34961890/",
+      "extraction_supporting_text": {
+        "sample_size": "The study included 2450 men from the Kuopio Ischaemic Heart Disease Risk Factor Study, aged 42-60 years at baseline.",
+        "cases": "Cox proportional hazards regression was used to estimate hazard ratio (HR) of incident events. During the mean follow-up of 22.4 years, 486 AF cases occurred.",
+        "effect_size": "When evaluated individually, only serum LA concentration was inversely associated with AF risk (multivariable-adjusted extreme-quartile HR 0.69, 95% CI 0.51-0.94, P trend = 0.02). These associations were stronger among the men without history of CHD or congestive heart failure at baseline, compared to men with such disease history (P for interaction = 0.05 for total n-6 PUFA and LA).",
+        "effect_direction": "multivariable-adjusted extreme-quartile HR 0.69",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "When evaluated individually, only serum LA concentration was inversely associated with AF risk (multivariable-adjusted extreme-quartile HR 0.69, 95% CI 0.51-0.94, P trend = 0.02).",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "multivariable-adjusted extreme-quartile HR 0.69",
+        "design": "Cox proportional hazards regression was used to estimate hazard ratio (HR) of incident events.",
+        "timing": "During the mean follow-up of 22.4 years",
+        "continent": "",
+        "gender": "The study included 2450 men",
+        "ethnicity": "",
+        "location": "Kuopio Ischaemic Heart Disease Risk Factor Study"
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "34961890|Linoleic acid|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 486,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.51,
+        "ci_scale": "ratio",
+        "ci_upper": 0.94,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.69,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Cox proportional hazards regression was used to estimate hazard ratio (HR) of incident events. During the mean follow-up of 22.4 years, 486 AF cases occurred.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "comparison": {
+            "excerpt": "multivariable-adjusted extreme-quartile HR 0.69",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "confidence_interval": {
+            "excerpt": "When evaluated individually, only serum LA concentration was inversely associated with AF risk (multivariable-adjusted extreme-quartile HR 0.69, 95% CI 0.51-0.94, P trend = 0.02).",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Cox proportional hazards regression was used to estimate hazard ratio (HR) of incident events.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "effect_size": {
+            "excerpt": "When evaluated individually, only serum LA concentration was inversely associated with AF risk (multivariable-adjusted extreme-quartile HR 0.69, 95% CI 0.51-0.94, P trend = 0.02). These associations were stronger among the men without history of CHD or congestive heart failure at baseline, compared to men with such disease history (P for interaction = 0.05 for total n-6 PUFA and LA).",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "serum LA concentration",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "gender": {
+            "excerpt": "The study included 2450 men",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "location": {
+            "excerpt": "Kuopio Ischaemic Heart Disease Risk Factor Study",
+            "location": "title and abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The study included 2450 men from the Kuopio Ischaemic Heart Disease Risk Factor Study, aged 42-60 years at baseline.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          },
+          "timing": {
+            "excerpt": "During the mean follow-up of 22.4 years",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34961890/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "male",
+        "location": "Kuopio",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.017370631193073693,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Men aged 42-60 years at baseline in the Kuopio Ischaemic Heart Disease Risk Factor Study",
+        "reported_effect_type": "HR",
+        "standard_error": 0.15598989429623936,
+        "timing": "mean follow-up of 22.4 years",
+        "total_n": 2450,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "22649136344eebc63f72d99b2cbd6f73022a0c30f908f18090e94c99dada20e6",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "ea6c7057cf5dd5613ea16b636397e0a573a162c332629a8c293976d2364867a5"
+      },
+      "Screening Record ID": "34961890|Linoleic acid|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Linoleic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "d9e2170cc8b0a60aa65516fb914090bd4f6b5af607b6b1d0a699c949ecaaf0aa",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:844cc8e1b7c0a53473ad5789",
+      "Direct Exposure": "Linoleic acid",
+      "Displayed Exposure": "Linoleic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Garg PK et al. (2023) [PMID: 37769813]",
+      "PMID": "37769813",
+      "PMCID": "",
+      "Effect Size": 0.96,
+      "Lower CI": 0.89,
+      "Upper CI": 1.04,
+      "P Value": 0.30424099216314127,
+      "Population": "Adults aged 18 years or older",
+      "Location": "global consortium of 11 prospective cohort studies",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "n-6 fatty acid biomarkers and incident atrial fibrillation: an individual participant-level pooled analysis of 11 international prospective studies.",
+      "Authors": "Garg PK, Guan W, Nomura S, Weir NL, Tintle N, Virtanen JK, Hirakawa Y, Qian F, Sun Q, Rimm E, Lemaitre RN, Jensen PN, Heckbert SR, Imamura F, Steur M, Leander K, Laguzzi F, Voortman T, Ninomiya T, Mozaffarian D, Harris WS, Siscovick DS, Tsai MY, Fatty Acids and Outcomes Research Consortium (FORCE)",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/37769813/",
+      "Effect Type": "HR",
+      "SE": 0.0397340284407787,
+      "Sample Size": 41335,
+      "Cases": 6173,
+      "Estimated Cases": null,
+      "Design": "Individual participant-level pooled analysis of 11 prospective cohort studies",
+      "Timing": "Median follow-up 14 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "circulating levels of linoleic acid (LA) and arachidonic acid (AA)",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Among 41,335 participants, 6173 incident cases of AF were ascertained, with median follow-up time of 14 y.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "comparison": {
+          "excerpt": "per interquintile range (difference between the 10th and 90th percentiles for each fatty acid)",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "confidence_interval": {
+          "excerpt": "For LA, the hazard ratio per interquintile range was 0.96 (95% confidence interval [CI]: 0.89, 1.04), and for AA, 1.02 (95% CI: 0.94, 1.10), with little evidence of heterogeneity between cohorts.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "an individual participant-level pooled analysis of 11 international prospective studies",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "effect_size": {
+          "excerpt": "For LA, the hazard ratio per interquintile range was 0.96 (95% confidence interval [CI]: 0.89, 1.04), and for AA, 1.02 (95% CI: 0.94, 1.10), with little evidence of heterogeneity between cohorts.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "circulating levels of linoleic acid (LA) and arachidonic acid (AA)",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "a global consortium of 11 prospective cohort studies",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Among 41,335 participants, 6173 incident cases of AF were ascertained, with median follow-up time of 14 y.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        },
+        "timing": {
+          "excerpt": "with median follow-up time of 14 y",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/37769813/",
+      "extraction_supporting_text": {
+        "sample_size": "Among 41,335 participants, 6173 incident cases of AF were ascertained, with median follow-up time of 14 y.",
+        "cases": "Among 41,335 participants, 6173 incident cases of AF were ascertained, with median follow-up time of 14 y.",
+        "effect_size": "For LA, the hazard ratio per interquintile range was 0.96 (95% confidence interval [CI]: 0.89, 1.04), and for AA, 1.02 (95% CI: 0.94, 1.10), with little evidence of heterogeneity between cohorts.",
+        "effect_direction": "per interquintile range (difference between the 10th and 90th percentiles for each fatty acid)",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "For LA, the hazard ratio per interquintile range was 0.96 (95% confidence interval [CI]: 0.89, 1.04), and for AA, 1.02 (95% CI: 0.94, 1.10), with little evidence of heterogeneity between cohorts.",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "per interquintile range (difference between the 10th and 90th percentiles for each fatty acid)",
+        "design": "an individual participant-level pooled analysis of 11 international prospective studies",
+        "timing": "with median follow-up time of 14 y",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "a global consortium of 11 prospective cohort studies"
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "37769813|Linoleic acid|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 6173,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.89,
+        "ci_scale": "ratio",
+        "ci_upper": 1.04,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "Individual participant-level pooled analysis of 11 prospective cohort studies",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.96,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Among 41,335 participants, 6173 incident cases of AF were ascertained, with median follow-up time of 14 y.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "comparison": {
+            "excerpt": "per interquintile range (difference between the 10th and 90th percentiles for each fatty acid)",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "confidence_interval": {
+            "excerpt": "For LA, the hazard ratio per interquintile range was 0.96 (95% confidence interval [CI]: 0.89, 1.04), and for AA, 1.02 (95% CI: 0.94, 1.10), with little evidence of heterogeneity between cohorts.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "an individual participant-level pooled analysis of 11 international prospective studies",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "effect_size": {
+            "excerpt": "For LA, the hazard ratio per interquintile range was 0.96 (95% confidence interval [CI]: 0.89, 1.04), and for AA, 1.02 (95% CI: 0.94, 1.10), with little evidence of heterogeneity between cohorts.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "circulating levels of linoleic acid (LA) and arachidonic acid (AA)",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "a global consortium of 11 prospective cohort studies",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Among 41,335 participants, 6173 incident cases of AF were ascertained, with median follow-up time of 14 y.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          },
+          "timing": {
+            "excerpt": "with median follow-up time of 14 y",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37769813/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "global consortium of 11 prospective cohort studies",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.30424099216314127,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged 18 years or older",
+        "reported_effect_type": "HR",
+        "standard_error": 0.039734028440778696,
+        "timing": "Median follow-up 14 years",
+        "total_n": 41335,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "bc3dc67d91b8333676fee7f332ae90a276bddd052253704503561caf9a348e76",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b853c70ee3b4b75f8f44405ab9ad8ebb8d97d5da0249edabe5b62dfadb8bf384"
+      },
+      "Screening Record ID": "37769813|Linoleic acid|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Linoleic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "e6cadebb6aa613aedb17c875bf40c92df280e24cd8ffec8c0310ab40bea85e7c",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:45966540d88f4e413c1d3d16",
+      "Direct Exposure": "Linoleic acid",
+      "Displayed Exposure": "Linoleic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Purkayastha S et al. (2026) [PMID: 41711031]",
+      "PMID": "41711031",
+      "PMCID": "",
+      "Effect Size": 0.985,
+      "Lower CI": 0.979,
+      "Upper CI": 0.994,
+      "P Value": 9.770170650174259e-05,
+      "Population": "UK Biobank participants",
+      "Location": "UK Biobank",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Utilization of Serum Metabolomics and Polygenic Risk Scores in a Novel Risk Stratification Tool for the Prediction of Incident Atrial Fibrillation.",
+      "Authors": "Purkayastha S, Park J, Beyer SE, Chandra A, Markowitz SM, Lerman BB, Elemento O, Krumsiek J, Lo JC, Cheung JW",
+      "Journal": "Circulation. Arrhythmia and electrophysiology",
+      "Year": "2026",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/41711031/",
+      "Effect Type": "HR",
+      "SE": 0.0038790417186242,
+      "Sample Size": 240628,
+      "Cases": 4174,
+      "Estimated Cases": null,
+      "Design": "cohort study",
+      "Timing": "5-year incidence",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "proton nuclear magnetic resonance spectroscopy measurements of 170 serum metabolites at enrollment",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During follow-up, 4174 (1.7%) participants developed AF.",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "comparison": {
+          "excerpt": "hazard ratio, 0.985 [0.979-0.994]",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "confidence_interval": {
+          "excerpt": "Creatinine level was associated with increased risk (hazard ratio, 1.01 per 1 SD log-transformed value [95% CI, 1.00-1.03]) while linoleic acid level (hazard ratio, 0.985 [0.979-0.994]) was associated with decreased risk of AF.",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We studied a cohort of 240 628 patients UK Biobank participants",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "effect_size": {
+          "excerpt": "Creatinine level was associated with increased risk (hazard ratio, 1.01 per 1 SD log-transformed value [95% CI, 1.00-1.03]) while linoleic acid level (hazard ratio, 0.985 [0.979-0.994]) was associated with decreased risk of AF.",
+          "location": "Abstract, Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "proton nuclear magnetic resonance spectroscopy measurements of 170 serum metabolites at enrollment",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "UK Biobank participants",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We studied a cohort of 240 628 patients UK Biobank participants with proton nuclear magnetic resonance spectroscopy measurements of 170 serum metabolites at enrollment.",
+          "location": "Abstract, Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        },
+        "timing": {
+          "excerpt": "We sought to investigate the predictive value of serum metabolomics for 5-year incident AF",
+          "location": "Abstract, Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/41711031/",
+      "extraction_supporting_text": {
+        "sample_size": "We studied a cohort of 240 628 patients UK Biobank participants with proton nuclear magnetic resonance spectroscopy measurements of 170 serum metabolites at enrollment.",
+        "cases": "During follow-up, 4174 (1.7%) participants developed AF.",
+        "effect_size": "Creatinine level was associated with increased risk (hazard ratio, 1.01 per 1 SD log-transformed value [95% CI, 1.00-1.03]) while linoleic acid level (hazard ratio, 0.985 [0.979-0.994]) was associated with decreased risk of AF.",
+        "effect_direction": "hazard ratio, 0.985 [0.979-0.994]",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Creatinine level was associated with increased risk (hazard ratio, 1.01 per 1 SD log-transformed value [95% CI, 1.00-1.03]) while linoleic acid level (hazard ratio, 0.985 [0.979-0.994]) was associated with decreased risk of AF.",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "hazard ratio, 0.985 [0.979-0.994]",
+        "design": "We studied a cohort of 240 628 patients UK Biobank participants",
+        "timing": "We sought to investigate the predictive value of serum metabolomics for 5-year incident AF",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "UK Biobank participants"
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "41711031|Linoleic acid|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 4174,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.979,
+        "ci_scale": "ratio",
+        "ci_upper": 0.994,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "United Kingdom",
+        "design": "cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.985,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During follow-up, 4174 (1.7%) participants developed AF.",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "comparison": {
+            "excerpt": "hazard ratio, 0.985 [0.979-0.994]",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "confidence_interval": {
+            "excerpt": "Creatinine level was associated with increased risk (hazard ratio, 1.01 per 1 SD log-transformed value [95% CI, 1.00-1.03]) while linoleic acid level (hazard ratio, 0.985 [0.979-0.994]) was associated with decreased risk of AF.",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We studied a cohort of 240 628 patients UK Biobank participants",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "effect_size": {
+            "excerpt": "Creatinine level was associated with increased risk (hazard ratio, 1.01 per 1 SD log-transformed value [95% CI, 1.00-1.03]) while linoleic acid level (hazard ratio, 0.985 [0.979-0.994]) was associated with decreased risk of AF.",
+            "location": "Abstract, Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "proton nuclear magnetic resonance spectroscopy measurements of 170 serum metabolites at enrollment",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "UK Biobank participants",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We studied a cohort of 240 628 patients UK Biobank participants with proton nuclear magnetic resonance spectroscopy measurements of 170 serum metabolites at enrollment.",
+            "location": "Abstract, Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          },
+          "timing": {
+            "excerpt": "We sought to investigate the predictive value of serum metabolomics for 5-year incident AF",
+            "location": "Abstract, Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41711031/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "UK Biobank",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 9.770170650174259e-05,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "UK Biobank participants",
+        "reported_effect_type": "HR",
+        "standard_error": 0.003879041718624226,
+        "timing": "5-year incidence",
+        "total_n": 240628,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "42292a61dfc3ee4b083c14acc28325a88eb8565b699494c7864fae2a4d4642bb",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b5ccc593fd58945bf4a06122c57c10019273aab7cc7a2fcc54fd3f1beb025579"
+      },
+      "Screening Record ID": "41711031|Linoleic acid|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Linoleic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "65650935651f16876e7901644172a033a6c2a47b1def3bab02afa7c34839ed72",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Linoleic acid",
+  "cancer": "Atrial fibrillation",
+  "disease": "Atrial fibrillation",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "f95d6c6548abb1a90570eea283299a21f84f10a9d78ff0ed786a00d5ad4cf58a",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

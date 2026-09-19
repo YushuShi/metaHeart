@@ -1,0 +1,913 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.08,
+    "ci_low": 0.67,
+    "ci_upp": 1.74,
+    "pi_low": 0.0,
+    "pi_upp": 321.88,
+    "interpretation": "Not statistically significant",
+    "i2": 81.89,
+    "tau2": 0.14,
+    "eggers_p": 0.604721961047789,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Anderson EJ et al. (2014) [PMID: 24572256]",
+        "pooled_es": 1.253903356377755,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      },
+      {
+        "omitted": "Samman Tahhan A et al. (2017) [PMID: 28757307]",
+        "pooled_es": 0.933702347836409,
+        "ci_low": 0.35084200210246386,
+        "ci_upp": 2.484879430429804,
+        "is_significant": false
+      },
+      {
+        "omitted": "Rubanenko O et al. (2023) [PMID: 37895417]",
+        "pooled_es": 0.8886608681206563,
+        "ci_low": 0.3852422280156825,
+        "ci_upp": 2.0499262051220684,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.277,
+    "baseline_risk_percent": 27.7,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an effect size of 1.08 (95% CI: 0.67–1.74), indicating no statistically significant association between glutathione and atrial fibrillation. Although the point estimate suggests a potential positive relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 81.89%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Anderson EJ et al. (2014) [PMID: 24572256]</th>\n      <td>-0.5798</td>\n      <td>0.2567</td>\n      <td>-1.0829</td>\n      <td>-0.0767</td>\n      <td>80.0</td>\n      <td>244.0</td>\n    </tr>\n    <tr>\n      <th>Samman Tahhan A et al. (2017) [PMID: 28757307]</th>\n      <td>0.2758</td>\n      <td>0.0881</td>\n      <td>0.1031</td>\n      <td>0.4485</td>\n      <td>104.0</td>\n      <td>917.0</td>\n    </tr>\n    <tr>\n      <th>Rubanenko O et al. (2023) [PMID: 37895417]</th>\n      <td>0.4193</td>\n      <td>0.2063</td>\n      <td>0.0149</td>\n      <td>0.8236</td>\n      <td>47.0</td>\n      <td>158.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glutathione/forest_atrial_fibrillation_incidence_primary.png?t=3038",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glutathione/funnel_atrial_fibrillation_incidence_primary.png?t=5252",
+  "baujat_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glutathione/baujat_atrial_fibrillation_incidence_primary.png?t=7610",
+  "studies": [
+    {
+      "Effect ID": "combined:2bc3da5dc912f5715f467b80",
+      "Direct Exposure": "Glutathione",
+      "Displayed Exposure": "Glutathione",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Anderson EJ et al. (2014) [PMID: 24572256]",
+      "PMID": "24572256",
+      "PMCID": "PMC3959694",
+      "Effect Size": 0.56,
+      "Lower CI": 0.34,
+      "Upper CI": 0.93,
+      "P Value": 0.02389866407427393,
+      "Population": "Adults undergoing primary, non-emergent coronary artery bypass graft or coronary artery bypass graft/valve surgery",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Monoamine oxidase is a major determinant of redox balance in human atrial myocardium and is associated with postoperative atrial fibrillation.",
+      "Authors": "Anderson EJ, Efird JT, Davies SW, O'Neal WT, Darden TM, Thayne KA, Katunga LA, Kindell LC, Ferguson TB, Anderson CA, Chitwood WR, Koutlas TC, Williams JM, Rodriguez E, Kypson AP",
+      "Journal": "Journal of the American Heart Association",
+      "Year": "2014",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/24572256/",
+      "Effect Type": "RR",
+      "SE": 0.2566983313148046,
+      "Sample Size": 244,
+      "Cases": 80,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "postoperative, until hospital discharge",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "GSHt quartile 4 (>23) versus quartile 1 (≤16)",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "NA",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "A total of 80 (33%) patients developed POAF.",
+          "location": "Results, Patient Characteristics, Biochemical Markers, and Relationship to POAF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+        },
+        "comparison": {
+          "excerpt": "Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+        },
+        "confidence_interval": {
+          "excerpt": "In contrast, myocardial GSHt was inversely associated with POAF (Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93; adjusted Ptrend=0.014).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "",
+          "location": "Methods, Patient Enrollment and Inclusion/Exclusion Criteria",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+        },
+        "effect_size": {
+          "excerpt": "In contrast, myocardial GSHt was inversely associated with POAF (Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93; adjusted Ptrend=0.014).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Atrial Tissue Collection and Processing; GSHt, GPx, and GR Activity",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Myocardial tissue dissected from right atrial appendage (RAA) was obtained from 244 patients undergoing cardiac surgery.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+        },
+        "timing": {
+          "excerpt": "Postoperatively, patients' heart rate and rhythm were continuously monitored with telemetry until discharge.",
+          "location": "Methods, Determination of POAF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/24572256/",
+      "extraction_supporting_text": {
+        "sample_size": "Myocardial tissue dissected from right atrial appendage (RAA) was obtained from 244 patients undergoing cardiac surgery.",
+        "cases": "A total of 80 (33%) patients developed POAF.",
+        "effect_size": "In contrast, myocardial GSHt was inversely associated with POAF (Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93; adjusted Ptrend=0.014).",
+        "effect_direction": "Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "In contrast, myocardial GSHt was inversely associated with POAF (Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93; adjusted Ptrend=0.014).",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93",
+        "design": "",
+        "timing": "Postoperatively, patients' heart rate and rhythm were continuously monitored with telemetry until discharge.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "24572256|Glutathione|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 80,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.34,
+        "ci_scale": "ratio",
+        "ci_upper": 0.93,
+        "comparison_type": "GSHt quartile 4 (>23) versus quartile 1 (≤16)",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.56,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "A total of 80 (33%) patients developed POAF.",
+            "location": "Results, Patient Characteristics, Biochemical Markers, and Relationship to POAF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+          },
+          "comparison": {
+            "excerpt": "Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+          },
+          "confidence_interval": {
+            "excerpt": "In contrast, myocardial GSHt was inversely associated with POAF (Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93; adjusted Ptrend=0.014).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "",
+            "location": "Methods, Patient Enrollment and Inclusion/Exclusion Criteria",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+          },
+          "effect_size": {
+            "excerpt": "In contrast, myocardial GSHt was inversely associated with POAF (Quartile 1 [Q1]: adjusted relative risk [ARR]=1.0; Q2: ARR=0.93, 95% confidence interval [CI]=0.60 to 1.4; Q3: ARR=0.62, 95% CI=0.36 to 1.1; Q4: ARR=0.56, 95% CI=0.34 to 0.93; adjusted Ptrend=0.014).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Atrial Tissue Collection and Processing; GSHt, GPx, and GR Activity",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Myocardial tissue dissected from right atrial appendage (RAA) was obtained from 244 patients undergoing cardiac surgery.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24572256/"
+          },
+          "timing": {
+            "excerpt": "Postoperatively, patients' heart rate and rhythm were continuously monitored with telemetry until discharge.",
+            "location": "Methods, Determination of POAF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959694/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.02389866407427393,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults undergoing primary, non-emergent coronary artery bypass graft or coronary artery bypass graft/valve surgery",
+        "reported_effect_type": "RR",
+        "standard_error": 0.25669833131480463,
+        "timing": "postoperative, until hospital discharge",
+        "total_n": 244,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "cc44b97d766fb39800ad054984e4655f3470352d285faef849c1b9cbd468c64f",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "fb66fa2dfffb86202fa05878fd185e5c24e3f0013858ab8f72be40615ccc07fc"
+      },
+      "Screening Record ID": "24572256|Glutathione|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Glutathione",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "73befec0b55a2e30dc2048d8af30782e2704646e451a8496a4731a26350c0365",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:bbd6fa228233b733a05fbdc3",
+      "Direct Exposure": "Glutathione",
+      "Displayed Exposure": "Glutathione",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Samman Tahhan A et al. (2017) [PMID: 28757307]",
+      "PMID": "28757307",
+      "PMCID": "PMC5817893",
+      "Effect Size": 1.4,
+      "Lower CI": 1.1,
+      "Upper CI": 1.7,
+      "P Value": 0.01,
+      "Population": "patients undergoing coronary angiography without atrial fibrillation in the incident analysis",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association between oxidative stress and atrial fibrillation.",
+      "Authors": "Samman Tahhan A, Sandesara PB, Hayek SS, Alkhoder A, Chivukula K, Hammadah M, Mohamed-Kelli H, O'Neal WT, Topel M, Ghasemzadeh N, Ko YA, Aida H, Gafeer M, Sperling L, Vaccarino V, Liang Y, Jones DP, Quyyumi AA",
+      "Journal": "Heart rhythm",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28757307/",
+      "Effect Type": "HR",
+      "SE": 0.1110525689991191,
+      "Sample Size": 917,
+      "Cases": 104,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "median follow-up of 6.3 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Plasma levels of aminothiols were measured in 1439 patients undergoing coronary angiography",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "comparison": {
+          "excerpt": "For each 10% increase in E<sub>h</sub>GSH",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "confidence_interval": {
+          "excerpt": "Each 10% increase in E<sub>h</sub>GSH level was associated with a 40% increase in the risk of incident AF (hazard ratio 1.4; 95% CI 1.1-1.7; P = .01).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Plasma levels of aminothiols were measured in 1439 patients undergoing coronary angiography, of whom 148 (10.3%) had a diagnosis of AF. After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+          "location": "Abstract, methods and results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "effect_size": {
+          "excerpt": "The E<sub>h</sub>GSH level above the median was more predictive of chronic AF (OR 4.0; 95% CI 1.3-12.9; P = .01) than of paroxysmal AF (OR 1.7; 95% CI 1.1-2.7; P = .03). Each 10% increase in E<sub>h</sub>GSH level was associated with a 40% increase in the risk of incident AF (hazard ratio 1.4; 95% CI 1.1-1.7; P = .01).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Plasma levels of aminothiols were measured in 1439 patients undergoing coronary angiography",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "P = .01",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "sample_size": {
+          "excerpt": "After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        },
+        "timing": {
+          "excerpt": "After a median follow-up of 6.3 years",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28757307/",
+      "extraction_supporting_text": {
+        "sample_size": "After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+        "cases": "After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+        "effect_size": "The E<sub>h</sub>GSH level above the median was more predictive of chronic AF (OR 4.0; 95% CI 1.3-12.9; P = .01) than of paroxysmal AF (OR 1.7; 95% CI 1.1-2.7; P = .03). Each 10% increase in E<sub>h</sub>GSH level was associated with a 40% increase in the risk of incident AF (hazard ratio 1.4; 95% CI 1.1-1.7; P = .01).",
+        "effect_direction": "For each 10% increase in E<sub>h</sub>GSH",
+        "p_value": "P = .01",
+        "confidence_interval": "Each 10% increase in E<sub>h</sub>GSH level was associated with a 40% increase in the risk of incident AF (hazard ratio 1.4; 95% CI 1.1-1.7; P = .01).",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "For each 10% increase in E<sub>h</sub>GSH",
+        "design": "Plasma levels of aminothiols were measured in 1439 patients undergoing coronary angiography, of whom 148 (10.3%) had a diagnosis of AF. After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+        "timing": "After a median follow-up of 6.3 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28757307|Glutathione|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 104,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.1,
+        "ci_scale": "ratio",
+        "ci_upper": 1.7,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.4,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "comparison": {
+            "excerpt": "For each 10% increase in E<sub>h</sub>GSH",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "confidence_interval": {
+            "excerpt": "Each 10% increase in E<sub>h</sub>GSH level was associated with a 40% increase in the risk of incident AF (hazard ratio 1.4; 95% CI 1.1-1.7; P = .01).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Plasma levels of aminothiols were measured in 1439 patients undergoing coronary angiography, of whom 148 (10.3%) had a diagnosis of AF. After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+            "location": "Abstract, methods and results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "effect_size": {
+            "excerpt": "The E<sub>h</sub>GSH level above the median was more predictive of chronic AF (OR 4.0; 95% CI 1.3-12.9; P = .01) than of paroxysmal AF (OR 1.7; 95% CI 1.1-2.7; P = .03). Each 10% increase in E<sub>h</sub>GSH level was associated with a 40% increase in the risk of incident AF (hazard ratio 1.4; 95% CI 1.1-1.7; P = .01).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma levels of aminothiols were measured in 1439 patients undergoing coronary angiography",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "P = .01",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "sample_size": {
+            "excerpt": "After a median follow-up of 6.3 years, 104 of 917 patients (11.5%) developed incident AF.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          },
+          "timing": {
+            "excerpt": "After a median follow-up of 6.3 years",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28757307/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.01,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "patients undergoing coronary angiography without atrial fibrillation in the incident analysis",
+        "reported_effect_type": "HR",
+        "timing": "median follow-up of 6.3 years",
+        "total_n": 917,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "19131ad982ecba2486f486c1693dde4aa80285f5a35eedf7878f865d11be6177",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "aae1108c91771859fe0a6a78006c4295de7625cf5ac4b7838bca603d34596012"
+      },
+      "Screening Record ID": "28757307|Glutathione|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Glutathione",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "cc0e4f29cc0a74d1e53ccdb6f81d243e202f0acb1d68221d42b0606e6eacb942",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:fcb1aa4aef2549af17ad58de",
+      "Direct Exposure": "Glutathione",
+      "Displayed Exposure": "Glutathione",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Rubanenko O et al. (2023) [PMID: 37895417]",
+      "PMID": "37895417",
+      "PMCID": "PMC10608173",
+      "Effect Size": 1.9,
+      "Lower CI": 1.2,
+      "Upper CI": 6.3,
+      "P Value": 0.001,
+      "Population": "Patients with coronary artery disease undergoing CABG surgery",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Comprehensive Analysis of Factors Associated with New Episode of Postoperative Atrial Fibrillation after Coronary Artery Bypass Graft Surgery.",
+      "Authors": "Rubanenko O, Rubanenko A, Davydkin I",
+      "Journal": "Life (Basel, Switzerland)",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/37895417/",
+      "Effect Type": "OR",
+      "SE": 0.4230251396667042,
+      "Sample Size": 158,
+      "Cases": 47,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "3-4 days after CABG",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Unclear",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Patients were divided into two groups: group 1 comprised 111 patients without POAF (82% males, median age-62.0 (56.0; 66.0) years), and group 2 comprised 47 patients with POAF (84.4% males, median age-65.0 (61.0; 70.0) years).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "comparison": {
+          "excerpt": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "confidence_interval": {
+          "excerpt": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "POAF occurred 5.2 (2.0; 7.0) days after CABG.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "effect_size": {
+          "excerpt": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "sample_size": {
+          "excerpt": "The study involved 158 patients who were admitted to the hospital to undergo CABG surgery. Patients were divided into two groups: group 1 comprised 111 patients without POAF (82% males, median age-62.0 (56.0; 66.0) years), and group 2 comprised 47 patients with POAF (84.4% males, median age-65.0 (61.0; 70.0) years).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        },
+        "timing": {
+          "excerpt": "we evaluated laboratory tests before and 3-4 days after CABG",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/37895417/",
+      "extraction_supporting_text": {
+        "sample_size": "The study involved 158 patients who were admitted to the hospital to undergo CABG surgery. Patients were divided into two groups: group 1 comprised 111 patients without POAF (82% males, median age-62.0 (56.0; 66.0) years), and group 2 comprised 47 patients with POAF (84.4% males, median age-65.0 (61.0; 70.0) years).",
+        "cases": "Patients were divided into two groups: group 1 comprised 111 patients without POAF (82% males, median age-62.0 (56.0; 66.0) years), and group 2 comprised 47 patients with POAF (84.4% males, median age-65.0 (61.0; 70.0) years).",
+        "effect_size": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+        "effect_direction": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+        "p_value": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+        "confidence_interval": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+        "design": "POAF occurred 5.2 (2.0; 7.0) days after CABG.",
+        "timing": "we evaluated laboratory tests before and 3-4 days after CABG",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "37895417|Glutathione|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 47,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.2,
+        "ci_scale": "ratio",
+        "ci_upper": 6.3,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.9,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Patients were divided into two groups: group 1 comprised 111 patients without POAF (82% males, median age-62.0 (56.0; 66.0) years), and group 2 comprised 47 patients with POAF (84.4% males, median age-65.0 (61.0; 70.0) years).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "comparison": {
+            "excerpt": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "confidence_interval": {
+            "excerpt": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "POAF occurred 5.2 (2.0; 7.0) days after CABG.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "effect_size": {
+            "excerpt": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "glutathione postoperative levels ≤0.194 micromole/g of hemoglobin",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "According to results of multifactorial regression analysis, the odds ratio of POAF development for left atrial diameter >41 mm was 4.3 (95% confidence interval (CI) 2.0-9.7, <i>p</i> < 0.001), interleukin (IL)-6 postoperative levels >22.07 pg/mL-3.0 (95% CI 1.4-8.2, <i>p</i> = 0.006), IL-8 postoperative levels >9.67 pg/mL-2.3 (95% CI 1.2-7.3, <i>p</i> = 0.006), superoxide dismutase postoperative levels in plasma >1100.5 U/g-3.2 (95% CI 1.4-9.2, <i>p</i> = 0.03), glutathione postoperative levels ≤0.194 micromole/g of hemoglobin-1.9 (95% CI 1.2-6.3, <i>p</i> < 0.001), glutathione peroxidase postoperative levels ≤17.36 millimole/g of hemoglobin-2.2 (95% CI 1.1-8.2, <i>p</i> < 0.001), glutathione reductase postoperative levels ≤2.99 millimole/g of hemoglobin-2.3 (95% CI, 1.1-5.7, <i>p</i> < 0.001), malondialdehyde postoperative levels >1.25 micromole/g of hemoglobin-2.0 (95% CI, 1.2-7.9, <i>p</i> < 0.001), NO postoperative levels in plasma >36.4 micromole/L-1.5 (95% CI, 1.1-5.9, <i>p</i> < 0.001) and omega-3 index ≤1.59%-2.6 (95% CI 1.5-9.1, <i>p</i> < 0.001).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "sample_size": {
+            "excerpt": "The study involved 158 patients who were admitted to the hospital to undergo CABG surgery. Patients were divided into two groups: group 1 comprised 111 patients without POAF (82% males, median age-62.0 (56.0; 66.0) years), and group 2 comprised 47 patients with POAF (84.4% males, median age-65.0 (61.0; 70.0) years).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          },
+          "timing": {
+            "excerpt": "we evaluated laboratory tests before and 3-4 days after CABG",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37895417/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.001,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "<0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Patients with coronary artery disease undergoing CABG surgery",
+        "reported_effect_type": "OR",
+        "timing": "3-4 days after CABG",
+        "total_n": 158,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "9cbaa6300ee3899448395738d6496be8aa671156bc4751ac8ba17a35efb4d422",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b3d805385ae7e31d9ff269832ce52ca0a178cb37f20dd2000d07bdd7ad0953cf"
+      },
+      "Screening Record ID": "37895417|Glutathione|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Glutathione",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "652891330c4598724a744aefadb35c886f48148632c54d3443c66f87363b5e8a",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Glutathione",
+  "cancer": "Atrial fibrillation",
+  "disease": "Atrial fibrillation",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "bfc7bb05316ba0469410fe65cdbfe2f8a4530b51de09d6ffc45912bbb5354291",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

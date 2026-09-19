@@ -1,0 +1,379 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.76,
+    "ci_low": 0.69,
+    "ci_upp": 0.83,
+    "interpretation": "statistically significant (decreased risk/odds)",
+    "baseline_risk": 0.15,
+    "baseline_risk_percent": 15.0
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>1373</td>\n      <td>7897</td>\n      <td>0.755425</td>\n      <td>0.687792</td>\n      <td>0.831782</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glutamine/forest_myocardial_infarction_incidence_primary.png?t=5392",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glutamine/funnel_myocardial_infarction_incidence_primary.png?t=4636",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:7c6a195628d947d2bfea2494",
+      "Direct Exposure": "Glutamine",
+      "Displayed Exposure": "Glutamine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Myocardial infarction",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.15,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Nogal A et al. (2023) [PMID: 37706562]",
+      "PMID": "37706562",
+      "PMCID": "PMC10757581",
+      "Effect Size": 0.74,
+      "Lower CI": 0.67,
+      "Upper CI": 0.82,
+      "P Value": 0.001,
+      "Population": "Adults from six population-based cohorts with blood metabolomic profiling who were free from myocardial infarction at baseline",
+      "Location": "Six intercontinental cohorts",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Predictive metabolites for incident myocardial infarction: a two-step meta-analysis of individual patient data from six cohorts comprising 7897 individuals from the COnsortium of METabolomics Studies.",
+      "Authors": "Nogal A, Alkis T, Lee Y, Kifer D, Hu J, Murphy RA, Huang Z, Wang-Sattler R, Kastenmüler G, Linkohr B, Barrios C, Crespo M, Gieger C, Peters A, Price J, Rexrode KM, Yu B, Menni C",
+      "Journal": "Cardiovascular research",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/37706562/",
+      "Effect Type": "HR",
+      "SE": 0.0515383520990302,
+      "Sample Size": 7897,
+      "Cases": 1373,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort study with two-step individual-participant-data meta-analysis",
+      "Timing": "Incident myocardial infarction during prospective follow-up from baseline metabolomic assessment",
+      "Continent": "Mixed: North America and Europe",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "We sought to identify biomarkers of incident MI in the COnsortium of METabolomics Studies. We included 7897 individuals aged on average 66 years from six intercontinental cohorts with blood metabolomic profiling (n = 1428 metabolites, of which 168 were present in at least three cohorts with over 80% prevalence) and MI information (1373 cases).",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Methods, Statistical analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+        },
+        "confidence_interval": {
+          "excerpt": "The largest increased risk was observed for the carbohydrate mannitol/sorbitol {hazard ratio [HR] [95% confidence interval (CI)] = 1.40 [1.26-1.56], P < 0.001}, whereas the largest decrease in risk was found for glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Methods, Study populations, cohort location table",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Methods, Study populations",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+        },
+        "effect_size": {
+          "excerpt": "The largest increased risk was observed for the carbohydrate mannitol/sorbitol {hazard ratio [HR] [95% confidence interval (CI)] = 1.40 [1.26-1.56], P < 0.001}, whereas the largest decrease in risk was found for glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Metabolomics",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "six intercontinental cohorts",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+        },
+        "p_value": {
+          "excerpt": "glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+        },
+        "sample_size": {
+          "excerpt": "We included 7897 individuals aged on average 66 years from six intercontinental cohorts with blood metabolomic profiling (n = 1428 metabolites, of which 168 were present in at least three cohorts with over 80% prevalence) and MI information (1373 cases). We performed a two-stage individual patient data meta-analysis.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+        },
+        "timing": {
+          "excerpt": "All included participants were free from MI at baseline.",
+          "location": "Results, opening paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/37706562/",
+      "extraction_supporting_text": {
+        "sample_size": "We included 7897 individuals aged on average 66 years from six intercontinental cohorts with blood metabolomic profiling (n = 1428 metabolites, of which 168 were present in at least three cohorts with over 80% prevalence) and MI information (1373 cases). We performed a two-stage individual patient data meta-analysis.",
+        "cases": "We sought to identify biomarkers of incident MI in the COnsortium of METabolomics Studies. We included 7897 individuals aged on average 66 years from six intercontinental cohorts with blood metabolomic profiling (n = 1428 metabolites, of which 168 were present in at least three cohorts with over 80% prevalence) and MI information (1373 cases).",
+        "effect_size": "The largest increased risk was observed for the carbohydrate mannitol/sorbitol {hazard ratio [HR] [95% confidence interval (CI)] = 1.40 [1.26-1.56], P < 0.001}, whereas the largest decrease in risk was found for glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+        "effect_direction": "",
+        "p_value": "glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+        "confidence_interval": "The largest increased risk was observed for the carbohydrate mannitol/sorbitol {hazard ratio [HR] [95% confidence interval (CI)] = 1.40 [1.26-1.56], P < 0.001}, whereas the largest decrease in risk was found for glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+        "outcome_definition": "Incident Myocardial infarction",
+        "exposure_definition": "Higher versus lower",
+        "design": "",
+        "timing": "All included participants were free from MI at baseline.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "six intercontinental cohorts"
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "37706562|Glutamine|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1373,
+        "ci_confidence_level": 95.0,
+        "ci_confidence_level_source": "Explicit confidence interval evidence",
+        "ci_lower": 0.67,
+        "ci_scale": "ratio",
+        "ci_upper": 0.82,
+        "comparison_type": "Higher versus lower",
+        "continent": "Mixed: North America and Europe",
+        "country": null,
+        "design": "Prospective cohort study with two-step individual-participant-data meta-analysis",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.74,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "We sought to identify biomarkers of incident MI in the COnsortium of METabolomics Studies. We included 7897 individuals aged on average 66 years from six intercontinental cohorts with blood metabolomic profiling (n = 1428 metabolites, of which 168 were present in at least three cohorts with over 80% prevalence) and MI information (1373 cases).",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Methods, Statistical analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+          },
+          "confidence_interval": {
+            "excerpt": "The largest increased risk was observed for the carbohydrate mannitol/sorbitol {hazard ratio [HR] [95% confidence interval (CI)] = 1.40 [1.26-1.56], P < 0.001}, whereas the largest decrease in risk was found for glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Methods, Study populations, cohort location table",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Methods, Study populations",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+          },
+          "effect_size": {
+            "excerpt": "The largest increased risk was observed for the carbohydrate mannitol/sorbitol {hazard ratio [HR] [95% confidence interval (CI)] = 1.40 [1.26-1.56], P < 0.001}, whereas the largest decrease in risk was found for glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Metabolomics",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "six intercontinental cohorts",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+          },
+          "p_value": {
+            "excerpt": "glutamine [HR (95% CI) = 0.74 (0.67-0.82), P < 0.001].",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+          },
+          "sample_size": {
+            "excerpt": "We included 7897 individuals aged on average 66 years from six intercontinental cohorts with blood metabolomic profiling (n = 1428 metabolites, of which 168 were present in at least three cohorts with over 80% prevalence) and MI information (1373 cases). We performed a two-stage individual patient data meta-analysis.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37706562/"
+          },
+          "timing": {
+            "excerpt": "All included participants were free from MI at baseline.",
+            "location": "Results, opening paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757581/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "Six intercontinental cohorts",
+        "needs_inversion": false,
+        "p_value": 0.001,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "<0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults from six population-based cohorts with blood metabolomic profiling who were free from myocardial infarction at baseline",
+        "reported_effect_type": "HR",
+        "timing": "Incident myocardial infarction during prospective follow-up from baseline metabolomic assessment",
+        "total_n": 7897,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "4e2c57cc5aeb29f99a6456f3882a9df734ddbca6adc936d38557ae7166f346d3",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "e3ba483d945b9d8408dac0c8e0ba9afcde73ce8246c4ff8ac17fb65c2b974829"
+      },
+      "Screening Record ID": "37706562|Glutamine|Myocardial infarction#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Glutamine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "c5ad9dd36883c4dc6fcf111ee6b89cc5af83686194f408a999f6730e2c2bba90",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Glutamine",
+  "cancer": "Myocardial infarction",
+  "disease": "Myocardial infarction",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 1,
+    "canonical_track": "combined",
+    "pooling_records": 1
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "160b100a0b6d799844b05071a585d6897414cd2e3e074e3af38992b2826b352e",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

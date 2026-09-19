@@ -1,0 +1,928 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.22,
+    "ci_low": 1.08,
+    "ci_upp": 1.38,
+    "pi_low": 0.33,
+    "pi_upp": 4.53,
+    "interpretation": "Statistically significant (increased risk/odds)",
+    "i2": 64.22,
+    "tau2": 0.01,
+    "eggers_p": 0.6573524176074038,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Tang WHW et al. (2024) [PMID: 39119698]",
+        "pooled_es": 1.2022273915499335,
+        "ci_low": null,
+        "ci_upp": null,
+        "is_significant": false
+      },
+      {
+        "omitted": "Wargny M et al. (2022) [PMID: 35681209]",
+        "pooled_es": 1.1994199386008004,
+        "ci_low": 0.9668404639141823,
+        "ci_upp": 1.4879478495232281,
+        "is_significant": false
+      },
+      {
+        "omitted": "Papandreou C et al. (2021) [PMID: 33257943]",
+        "pooled_es": 1.197187647988166,
+        "ci_low": 1.047696140215259,
+        "ci_upp": 1.3680094919515122,
+        "is_significant": true
+      }
+    ],
+    "baseline_risk": 0.2368,
+    "baseline_risk_percent": 23.68,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an overall effect size of 1.22 (95% CI: 1.08–1.38), suggesting that betaine is associated with a higher risk of heart failure. However, this association should be interpreted with caution, as there was substantial between-study heterogeneity (I² = 64.22%), reflecting considerable variability across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Tang WHW et al. (2024) [PMID: 39119698]</th>\n      <td>0.1130</td>\n      <td>0.0439</td>\n      <td>0.0270</td>\n      <td>0.1991</td>\n      <td>2102.0</td>\n      <td>11768.0</td>\n    </tr>\n    <tr>\n      <th>Wargny M et al. (2022) [PMID: 35681209]</th>\n      <td>0.2491</td>\n      <td>0.0472</td>\n      <td>0.1566</td>\n      <td>0.3417</td>\n      <td>209.0</td>\n      <td>1349.0</td>\n    </tr>\n    <tr>\n      <th>Papandreou C et al. (2021) [PMID: 33257943]</th>\n      <td>0.3576</td>\n      <td>0.1676</td>\n      <td>0.0291</td>\n      <td>0.6861</td>\n      <td>326.0</td>\n      <td>752.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/betaine/forest_heart_failure_incidence_primary.png?t=480",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/betaine/funnel_heart_failure_incidence_primary.png?t=9033",
+  "baujat_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/betaine/baujat_heart_failure_incidence_primary.png?t=6133",
+  "studies": [
+    {
+      "Effect ID": "combined:c48e150df053fccfd5020173",
+      "Direct Exposure": "Betaine",
+      "Displayed Exposure": "Betaine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Papandreou C et al. (2021) [PMID: 33257943]",
+      "PMID": "33257943",
+      "PMCID": "PMC7793226",
+      "Effect Size": 1.65,
+      "Lower CI": 1.0,
+      "Upper CI": 2.71,
+      "P Value": 0.04895180157578964,
+      "Population": "participants at high cardiovascular risk in the PREDIMED study",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Choline Metabolism and Risk of Atrial Fibrillation and Heart Failure in the PREDIMED Study.",
+      "Authors": "Papandreou C, Bulló M, Hernández-Alonso P, Ruiz-Canela M, Li J, Guasch-Ferré M, Toledo E, Clish C, Corella D, Estruch R, Ros E, Fitó M, Alonso-Gómez A, Fiol M, Santos-Lozano JM, Serra-Majem L, Liang L, Martínez-González MA, Hu FB, Salas-Salvadó J",
+      "Journal": "Clinical chemistry",
+      "Year": "2021",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/33257943/",
+      "Effect Type": "OR",
+      "SE": 0.2543283046921815,
+      "Sample Size": 752,
+      "Cases": 326,
+      "Estimated Cases": null,
+      "Design": "nested case-control study",
+      "Timing": "baseline exposure with about 10 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 80.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Plasma levels of TMAO and its precursors were semi-quantitatively profiled with liquid chromatography tandem mass spectrometry.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Two nested case-control studies were conducted, including 509 AF incident cases matched to 618 controls and 326 HF incident cases matched to 426 controls.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "comparison": {
+          "excerpt": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "confidence_interval": {
+          "excerpt": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine were 2.51 (1.57-4.03), 1.65 (1.00-2.71) and 1.65 (1.04-2.61), respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Two nested case-control studies were conducted",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "effect_size": {
+          "excerpt": "One SD increase in log-transformed dimethylglycine was positively associated with AF risk (OR, 1.17; 1.03-1.33). The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine were 2.51 (1.57-4.03), 1.65 (1.00-2.71) and 1.65 (1.04-2.61), respectively.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Plasma levels of TMAO and its precursors were semi-quantitatively profiled with liquid chromatography tandem mass spectrometry.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Prospective associations of these metabolites with incident AF and HF were examined among participants at high cardiovascular risk in the PREDIMED study (PREvención con DIeta MEDiterránea) after follow-up for about 10 years. Two nested case-control studies were conducted, including 509 AF incident cases matched to 618 controls and 326 HF incident cases matched to 426 controls.",
+          "location": "Abstract, methods; total_n derived from reported group counts 326 + 426 = 752",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        },
+        "timing": {
+          "excerpt": "after follow-up for about 10 years",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/33257943/",
+      "extraction_supporting_text": {
+        "sample_size": "Prospective associations of these metabolites with incident AF and HF were examined among participants at high cardiovascular risk in the PREDIMED study (PREvención con DIeta MEDiterránea) after follow-up for about 10 years. Two nested case-control studies were conducted, including 509 AF incident cases matched to 618 controls and 326 HF incident cases matched to 426 controls.",
+        "cases": "Two nested case-control studies were conducted, including 509 AF incident cases matched to 618 controls and 326 HF incident cases matched to 426 controls.",
+        "effect_size": "One SD increase in log-transformed dimethylglycine was positively associated with AF risk (OR, 1.17; 1.03-1.33). The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine were 2.51 (1.57-4.03), 1.65 (1.00-2.71) and 1.65 (1.04-2.61), respectively.",
+        "effect_direction": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine were 2.51 (1.57-4.03), 1.65 (1.00-2.71) and 1.65 (1.04-2.61), respectively.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine",
+        "design": "Two nested case-control studies were conducted",
+        "timing": "after follow-up for about 10 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "33257943|Betaine|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 326,
+        "ci_confidence_level": 95,
+        "ci_lower": 1,
+        "ci_scale": "ratio",
+        "ci_upper": 2.71,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "nested case-control study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.65,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Two nested case-control studies were conducted, including 509 AF incident cases matched to 618 controls and 326 HF incident cases matched to 426 controls.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "comparison": {
+            "excerpt": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "confidence_interval": {
+            "excerpt": "The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine were 2.51 (1.57-4.03), 1.65 (1.00-2.71) and 1.65 (1.04-2.61), respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Two nested case-control studies were conducted",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "effect_size": {
+            "excerpt": "One SD increase in log-transformed dimethylglycine was positively associated with AF risk (OR, 1.17; 1.03-1.33). The corresponding ORs for HF for extreme quartiles of choline, betaine, and dimethylglycine were 2.51 (1.57-4.03), 1.65 (1.00-2.71) and 1.65 (1.04-2.61), respectively.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma levels of TMAO and its precursors were semi-quantitatively profiled with liquid chromatography tandem mass spectrometry.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Prospective associations of these metabolites with incident AF and HF were examined among participants at high cardiovascular risk in the PREDIMED study (PREvención con DIeta MEDiterránea) after follow-up for about 10 years. Two nested case-control studies were conducted, including 509 AF incident cases matched to 618 controls and 326 HF incident cases matched to 426 controls.",
+            "location": "Abstract, methods; total_n derived from reported group counts 326 + 426 = 752",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          },
+          "timing": {
+            "excerpt": "after follow-up for about 10 years",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33257943/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.04895180157578964,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "participants at high cardiovascular risk in the PREDIMED study",
+        "reported_effect_type": "OR",
+        "standard_error": 0.2543283046921815,
+        "timing": "baseline exposure with about 10 years of follow-up",
+        "total_n": 752,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "496735b02aa5a8e2918c201ee6c79ca77a6269eeefd6bb25ac59067154c5c094",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "b70a3fbec7a2837e6282b46a5b19568f43f55592d6f603cc78da549dd07f0613"
+      },
+      "Screening Record ID": "33257943|Betaine|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Betaine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "c660615a9dd454ee52ebe1a36fa9802355841df3d3d12dea2612e5773c050b78",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:cb571ec4c4ca9d7ebdb63fb3",
+      "Direct Exposure": "Betaine",
+      "Displayed Exposure": "Betaine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Wargny M et al. (2022) [PMID: 35681209]",
+      "PMID": "35681209",
+      "PMCID": "PMC9185908",
+      "Effect Size": 1.34,
+      "Lower CI": 1.2,
+      "Upper CI": 1.5,
+      "P Value": 2.728709044547532e-07,
+      "Population": "patients with type 2 diabetes",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Nutritional biomarkers and heart failure requiring hospitalization in patients with type 2 diabetes: the SURDIAGENE cohort.",
+      "Authors": "Wargny M, Croyal M, Ragot S, Gand E, Jacobi D, Trochu JN, Prieur X, Le May C, Goronflot T, Cariou B, Saulnier PJ, Hadjadj S, SURDIAGENE study group",
+      "Journal": "Cardiovascular diabetology",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35681209/",
+      "Effect Type": "HR",
+      "SE": 0.0569254213532335,
+      "Sample Size": 1349,
+      "Cases": 209,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": "median follow-up of 7.3 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "TMAO and its precursors (trimethylamine [TMA], betaine, choline, and carnitine) as well as thio-amino-acids (cysteine, homocysteine and methionine) were measured by liquid chromatography-tandem mass spectrometry.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%).",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "comparison": {
+          "excerpt": "Hazard-ratios (HR) are expressed for one standard deviation.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "confidence_interval": {
+          "excerpt": "In unadjusted hazard-models, carnitine (HR = 1.20, 95% CI [1.05; 1.37]), betaine (HR = 1.34, [1.20; 1.50]), choline (HR = 1.35, [1.20; 1.52]), TMAO (HR = 1.32, [1.16; 1.50]), cysteine (HR = 1.38, [1.21; 1.58]) and homocysteine (HR = 1.28, [1.17; 1.39]) were associated with HFrH, but not TMA and methionine.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We used the SURDIAGENE (SURvival DIAbetes and GENEtics) study, a large, prospective, monocentric cohort study",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "effect_size": {
+          "excerpt": "HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%). In unadjusted hazard-models, carnitine (HR = 1.20, 95% CI [1.05; 1.37]), betaine (HR = 1.34, [1.20; 1.50]), choline (HR = 1.35, [1.20; 1.52]), TMAO (HR = 1.32, [1.16; 1.50]), cysteine (HR = 1.38, [1.21; 1.58]) and homocysteine (HR = 1.28, [1.17; 1.39]) were associated with HFrH, but not TMA and methionine.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "TMAO and its precursors (trimethylamine [TMA], betaine, choline, and carnitine) as well as thio-amino-acids (cysteine, homocysteine and methionine) were measured by liquid chromatography-tandem mass spectrometry.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The data of interest were available for 1349/1468 of SURDIAGENE participants (91.9%), including 569 (42.2%) women, with a mean age of 64.3 ± 10.7 years and a median follow-up of 7.3 years [25th-75th percentile, 4.7-10.8]. HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%).",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        },
+        "timing": {
+          "excerpt": "with a mean age of 64.3 ± 10.7 years and a median follow-up of 7.3 years [25th-75th percentile, 4.7-10.8].",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/35681209/",
+      "extraction_supporting_text": {
+        "sample_size": "The data of interest were available for 1349/1468 of SURDIAGENE participants (91.9%), including 569 (42.2%) women, with a mean age of 64.3 ± 10.7 years and a median follow-up of 7.3 years [25th-75th percentile, 4.7-10.8]. HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%).",
+        "cases": "HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%).",
+        "effect_size": "HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%). In unadjusted hazard-models, carnitine (HR = 1.20, 95% CI [1.05; 1.37]), betaine (HR = 1.34, [1.20; 1.50]), choline (HR = 1.35, [1.20; 1.52]), TMAO (HR = 1.32, [1.16; 1.50]), cysteine (HR = 1.38, [1.21; 1.58]) and homocysteine (HR = 1.28, [1.17; 1.39]) were associated with HFrH, but not TMA and methionine.",
+        "effect_direction": "Hazard-ratios (HR) are expressed for one standard deviation.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "In unadjusted hazard-models, carnitine (HR = 1.20, 95% CI [1.05; 1.37]), betaine (HR = 1.34, [1.20; 1.50]), choline (HR = 1.35, [1.20; 1.52]), TMAO (HR = 1.32, [1.16; 1.50]), cysteine (HR = 1.38, [1.21; 1.58]) and homocysteine (HR = 1.28, [1.17; 1.39]) were associated with HFrH, but not TMA and methionine.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Hazard-ratios (HR) are expressed for one standard deviation.",
+        "design": "We used the SURDIAGENE (SURvival DIAbetes and GENEtics) study, a large, prospective, monocentric cohort study",
+        "timing": "with a mean age of 64.3 ± 10.7 years and a median follow-up of 7.3 years [25th-75th percentile, 4.7-10.8].",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "35681209|Betaine|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 209,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.2,
+        "ci_scale": "ratio",
+        "ci_upper": 1.5,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.34,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%).",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "comparison": {
+            "excerpt": "Hazard-ratios (HR) are expressed for one standard deviation.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "confidence_interval": {
+            "excerpt": "In unadjusted hazard-models, carnitine (HR = 1.20, 95% CI [1.05; 1.37]), betaine (HR = 1.34, [1.20; 1.50]), choline (HR = 1.35, [1.20; 1.52]), TMAO (HR = 1.32, [1.16; 1.50]), cysteine (HR = 1.38, [1.21; 1.58]) and homocysteine (HR = 1.28, [1.17; 1.39]) were associated with HFrH, but not TMA and methionine.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We used the SURDIAGENE (SURvival DIAbetes and GENEtics) study, a large, prospective, monocentric cohort study",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "effect_size": {
+            "excerpt": "HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%). In unadjusted hazard-models, carnitine (HR = 1.20, 95% CI [1.05; 1.37]), betaine (HR = 1.34, [1.20; 1.50]), choline (HR = 1.35, [1.20; 1.52]), TMAO (HR = 1.32, [1.16; 1.50]), cysteine (HR = 1.38, [1.21; 1.58]) and homocysteine (HR = 1.28, [1.17; 1.39]) were associated with HFrH, but not TMA and methionine.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "TMAO and its precursors (trimethylamine [TMA], betaine, choline, and carnitine) as well as thio-amino-acids (cysteine, homocysteine and methionine) were measured by liquid chromatography-tandem mass spectrometry.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The data of interest were available for 1349/1468 of SURDIAGENE participants (91.9%), including 569 (42.2%) women, with a mean age of 64.3 ± 10.7 years and a median follow-up of 7.3 years [25th-75th percentile, 4.7-10.8]. HFrH was reported in 209 patients (15.5%), HFrH and/or cardiovascular death in 341 (25.3%) and all-cause death in 447 (33.1%).",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          },
+          "timing": {
+            "excerpt": "with a mean age of 64.3 ± 10.7 years and a median follow-up of 7.3 years [25th-75th percentile, 4.7-10.8].",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35681209/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 2.728709044547532e-07,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "patients with type 2 diabetes",
+        "reported_effect_type": "HR",
+        "standard_error": 0.05692542135323346,
+        "timing": "median follow-up of 7.3 years",
+        "total_n": 1349,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "ed0e6731b464f5bf72ff263d8c76e7751aec595fcc5c21b41f47d3cbc1eedf63",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "bde0965412610cbb11c88fb6d525e19725ba568aa034f3b2e40de837b5f1ebc2"
+      },
+      "Screening Record ID": "35681209|Betaine|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Betaine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "34e585b3a06dbb26410ab9bd48d148d303a3987df0e05873f06e6632c08cdf45",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:7341b6df17a6d1bfa2f9e706",
+      "Direct Exposure": "Betaine",
+      "Displayed Exposure": "Betaine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Heart failure",
+      "Displayed Disease": "Heart failure",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.2368,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Tang WHW et al. (2024) [PMID: 39119698]",
+      "PMID": "39119698",
+      "PMCID": "PMC11335438",
+      "Effect Size": 1.14,
+      "Lower CI": 1.03,
+      "Upper CI": 1.26,
+      "P Value": 0.01,
+      "Population": "community-dwelling adults without prevalent heart failure at baseline",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "diverse",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Trimethylamine <i>N</i>-Oxide and Related Gut Microbe-Derived Metabolites and Incident Heart Failure Development in Community-Based Populations.",
+      "Authors": "Tang WHW, Lemaitre RN, Jensen PN, Wang M, Wang Z, Li XS, Nemet I, Lee Y, Lai HTM, de Oliveira Otto MC, Fretts AM, Sotoodehnia N, DiDonato JA, Bäckhed F, Psaty BM, Siscovick DS, Budoff MJ, Mozaffarian D, Hazen SL",
+      "Journal": "Circulation. Heart failure",
+      "Year": "2024",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/39119698/",
+      "Effect Type": "HR",
+      "SE": 0.0514175057071625,
+      "Sample Size": 11768,
+      "Cases": 2102,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": "baseline and serial plasma measurements with time-varying follow-up",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Among the 2,102 total incident HF cases, 1,281 occurred among people without prevalent CKD at baseline, and 821 among people with prevalent CKD.",
+          "location": "Results, participant follow-up paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Table 2 footnote",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "confidence_interval": {
+          "excerpt": "After adjusting for traditional risk factors, higher concentrations of TMAO (HR 1.15, 95%CI 1.09,1.20, p<0.001), choline (HR 1.44, 95%CI 1.26,1.64, p<0.001), and crotonobetaine (HR 1.24, 95%CI 1.16,1.32, p<0.001) were associated with increased risk for incident HF.",
+          "location": "Table 2, All HF, multivariable adjusted",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Discussion",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Methods—Study Design and Population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "effect_size": {
+          "excerpt": "1.14 (1.03, 1.26)",
+          "location": "Table 2, All HF, multivariable adjusted",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "ethnicity": {
+          "excerpt": "2 well-phenotyped, diverse, community-based cohorts",
+          "location": "Conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39119698/"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods—Mass Spectrometry Quantification",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "After further adjustment for renal function (potential confounder or mediator), these associations did not reach Bonferroni- corrected statistical significance (p=0.01, 0.049, 0.006, respectively).",
+          "location": "Table 2, All HF, multivariable adjusted",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "sample_size": {
+          "excerpt": "Figure 1 depicts the flow chart of participants who were included from CHS and MESA cohorts in this analysis, as well as the pooled analysis. Table 1 shows the baseline characteristics of participants in this pooled analysis of CHS (n = 5,055) and MESA (n = 6,713) with measurements of metabolites (n = 11,768, see respective measurement ranges and sample size distributions of each metabolite in Table S1 ).",
+          "location": "Abstract, Methods—Study Design and Population",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        },
+        "timing": {
+          "excerpt": "To assess long-term (usual) exposure, TMAO and related metabolites were measured in serial samples over time in both cohorts.",
+          "location": "Methods—Mass Spectrometry Quantification",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/",
+      "extraction_supporting_text": {
+        "sample_size": "Figure 1 depicts the flow chart of participants who were included from CHS and MESA cohorts in this analysis, as well as the pooled analysis. Table 1 shows the baseline characteristics of participants in this pooled analysis of CHS (n = 5,055) and MESA (n = 6,713) with measurements of metabolites (n = 11,768, see respective measurement ranges and sample size distributions of each metabolite in Table S1 ).",
+        "cases": "Among the 2,102 total incident HF cases, 1,281 occurred among people without prevalent CKD at baseline, and 821 among people with prevalent CKD.",
+        "effect_size": "1.14 (1.03, 1.26)",
+        "effect_direction": "",
+        "p_value": "After further adjustment for renal function (potential confounder or mediator), these associations did not reach Bonferroni- corrected statistical significance (p=0.01, 0.049, 0.006, respectively).",
+        "confidence_interval": "After adjusting for traditional risk factors, higher concentrations of TMAO (HR 1.15, 95%CI 1.09,1.20, p<0.001), choline (HR 1.44, 95%CI 1.26,1.64, p<0.001), and crotonobetaine (HR 1.24, 95%CI 1.16,1.32, p<0.001) were associated with increased risk for incident HF.",
+        "outcome_definition": "Incident Heart failure",
+        "exposure_definition": "Higher versus lower",
+        "design": "",
+        "timing": "To assess long-term (usual) exposure, TMAO and related metabolites were measured in serial samples over time in both cohorts.",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "2 well-phenotyped, diverse, community-based cohorts",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.jacc.org/doi/10.1016/j.jacc.2021.10.043; https://pubmed.ncbi.nlm.nih.gov/12473553/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "39119698|Betaine|Heart failure",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 2102,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.03,
+        "ci_scale": null,
+        "ci_upper": 1.26,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 1.14,
+        "effect_type": "HR",
+        "ethnicity": "diverse",
+        "evidence": {
+          "cases": {
+            "excerpt": "Among the 2,102 total incident HF cases, 1,281 occurred among people without prevalent CKD at baseline, and 821 among people with prevalent CKD.",
+            "location": "Results, participant follow-up paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Table 2 footnote",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "confidence_interval": {
+            "excerpt": "After adjusting for traditional risk factors, higher concentrations of TMAO (HR 1.15, 95%CI 1.09,1.20, p<0.001), choline (HR 1.44, 95%CI 1.26,1.64, p<0.001), and crotonobetaine (HR 1.24, 95%CI 1.16,1.32, p<0.001) were associated with increased risk for incident HF.",
+            "location": "Table 2, All HF, multivariable adjusted",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Discussion",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Methods—Study Design and Population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "effect_size": {
+            "excerpt": "1.14 (1.03, 1.26)",
+            "location": "Table 2, All HF, multivariable adjusted",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "ethnicity": {
+            "excerpt": "2 well-phenotyped, diverse, community-based cohorts",
+            "location": "Conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39119698/"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods—Mass Spectrometry Quantification",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "After further adjustment for renal function (potential confounder or mediator), these associations did not reach Bonferroni- corrected statistical significance (p=0.01, 0.049, 0.006, respectively).",
+            "location": "Table 2, All HF, multivariable adjusted",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "sample_size": {
+            "excerpt": "Figure 1 depicts the flow chart of participants who were included from CHS and MESA cohorts in this analysis, as well as the pooled analysis. Table 1 shows the baseline characteristics of participants in this pooled analysis of CHS (n = 5,055) and MESA (n = 6,713) with measurements of metabolites (n = 11,768, see respective measurement ranges and sample size distributions of each metabolite in Table S1 ).",
+            "location": "Abstract, Methods—Study Design and Population",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          },
+          "timing": {
+            "excerpt": "To assess long-term (usual) exposure, TMAO and related metabolites were measured in serial samples over time in both cohorts.",
+            "location": "Methods—Mass Spectrometry Quantification",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335438/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.01,
+        "p_value_is_exact": true,
+        "p_value_reported_as": "0.01",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "community-dwelling adults without prevalent heart failure at baseline",
+        "reported_effect_type": "HR",
+        "timing": "baseline and serial plasma measurements with time-varying follow-up",
+        "total_n": 11768,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "02951a0de7037944f7ff0328d4d47db6806c03fb1a83efa0b1f034711f0efc2f",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "7a60527a7d19370d86d34251437f59d0601885bc273c66594bfce494ec956515"
+      },
+      "Screening Record ID": "39119698|Betaine|Heart failure#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Betaine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "b7761ddd760939a4f2f310865087472ce1cfc1903dc3f56ae029470bc6f65f99",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Betaine",
+  "cancer": "Heart failure",
+  "disease": "Heart failure",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "fb2ad64a14908478d1534b49acb38a4f8e38c7b97730d8ebc686f9802d909b0d",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

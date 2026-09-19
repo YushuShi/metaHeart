@@ -1,0 +1,2459 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.67,
+    "ci_low": 0.18,
+    "ci_upp": 2.53,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Not statistically significant",
+    "i2": 81.04,
+    "tau2": 0.76,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.082,
+    "baseline_risk_percent": 8.2,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an effect size of 0.67 (95% CI: 0.18–2.53), indicating no statistically significant association between dairy and hemorrhagic stroke. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 81.04%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Toda M et al. (2025) [PMID: 39781304]</th>\n      <td>-1.2078</td>\n      <td>0.5944</td>\n      <td>-2.3729</td>\n      <td>-0.0427</td>\n      <td>29.0</td>\n      <td>1347.0</td>\n    </tr>\n    <tr>\n      <th>Olsson E et al. (2022) [PMID: 35268043]</th>\n      <td>0.1660</td>\n      <td>0.0674</td>\n      <td>0.0339</td>\n      <td>0.2980</td>\n      <td>1470.0</td>\n      <td>79618.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/dairy/forest_hemorrhagic_stroke_incidence_primary.png?t=1421",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/dairy/funnel_hemorrhagic_stroke_incidence_primary.png?t=2752",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:2f21d5ecc556a3c531f75e09",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Shiue I et al. (2011) [PMID: 21358198]",
+      "PMID": "21358198",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Incident subarachnoid hemorrhage cases and frequency-matched community controls",
+      "Location": "4 Australasian cities",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary intake of key nutrients and subarachnoid hemorrhage: a population-based case-control study in Australasia.",
+      "Authors": "Shiue I, Arima H, Hankey GJ, Anderson CS",
+      "Journal": "Cerebrovascular diseases (Basel, Switzerland)",
+      "Year": "2011",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/21358198/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 856,
+      "Cases": 383,
+      "Estimated Cases": null,
+      "Design": "case_control",
+      "Timing": null,
+      "Continent": "Oceania",
+      "Stage": null,
+      "Quality %": 90.0,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities, a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items and alcohol in incident cases (n = 383) and frequency-matched community controls (n = 473).",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "undertaken across 4 Australasian cities",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "design": {
+          "excerpt": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "4 Australasian cities",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities, a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items and alcohol in incident cases (n = 383) and frequency-matched community controls (n = 473).",
+          "location": "abstract, methods; total_n derived from reported group counts 383 + 473 = 856",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+        },
+        "timing": null
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/21358198/",
+      "extraction_supporting_text": {
+        "sample_size": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities, a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items and alcohol in incident cases (n = 383) and frequency-matched community controls (n = 473).",
+        "cases": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities, a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items and alcohol in incident cases (n = 383) and frequency-matched community controls (n = 473).",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities",
+        "timing": "",
+        "continent": "undertaken across 4 Australasian cities",
+        "gender": "",
+        "ethnicity": "",
+        "location": "4 Australasian cities"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "21358198|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 383,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Oceania",
+        "country": null,
+        "design": "case_control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities, a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items and alcohol in incident cases (n = 383) and frequency-matched community controls (n = 473).",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "undertaken across 4 Australasian cities",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "design": {
+            "excerpt": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "4 Australasian cities",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In a population-based, case-control study of SAH undertaken across 4 Australasian cities, a standardized questionnaire was used to obtain information on the frequency of consumption of 15 common food items and alcohol in incident cases (n = 383) and frequency-matched community controls (n = 473).",
+            "location": "abstract, methods; total_n derived from reported group counts 383 + 473 = 856",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21358198/"
+          },
+          "timing": null
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "4 Australasian cities",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Incident subarachnoid hemorrhage cases and frequency-matched community controls",
+        "timing": null,
+        "total_n": 856,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "8d433f95905e09e787da0c4f39191a8745fedeef5c7d4bdc0ad50d52c9dfb64d",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "223997b9665ed4e082442fc27f9fd454f262ad4bc06d610c5e9a9f3ba16228a0"
+      },
+      "Screening Record ID": "21358198|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "2cb7f026e1d1f1c39260b791382eb97069b6a94b478d89fad60f9f46d1d1598c"
+    },
+    {
+      "exposure_measurement_type_original": "human_biospecimen",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "human_biospecimen"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:80c3cd31c33709e7088f8ad5",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Yakoob MY et al. (2014) [PMID: 25411278]",
+      "PMID": "25411278",
+      "PMCID": "PMC4232012",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Health Professionals Follow-Up Study men and Nurses’ Health Study women with stored blood samples",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Circulating biomarkers of dairy fat and risk of incident stroke in U.S. men and women in 2 large prospective cohorts.",
+      "Authors": "Yakoob MY, Shi P, Hu FB, Campos H, Rexrode KM, Orav EJ, Willett WC, Mozaffarian D",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2014",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/25411278/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 51051,
+      "Cases": 594,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort study with nested risk-set matched case-control sampling",
+      "Timing": "Prospective; median follow-up 8.3 years",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Highest versus lowest quartiles",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Total plasma and red blood cell (RBC) fatty acids were measured by using gas-liquid chromatography.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Design: In participants from 2 large US cohorts (the Health Professionals Follow-Up Study: 51,529 men; the Nurses’ Health Study: 121,700 women) with stored blood samples in 1993–1994 ( n = 18,225) and 1989–1990 ( n = 32,826), respectively, we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set–sampled control subjects by age, sex, race, and smoking.",
+          "location": "Abstract, Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": null,
+        "design": {
+          "excerpt": "we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set-sampled control subjects by age, sex, race, and smoking",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25411278/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Total plasma and red blood cell (RBC) fatty acids were measured by using gas-liquid chromatography.",
+          "location": "Abstract, Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/"
+        },
+        "gender": {
+          "excerpt": "the Health Professionals Follow-Up Study: 51,529 men; the Nurses' Health Study: 121,700 women",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25411278/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Design: In participants from 2 large US cohorts (the Health Professionals Follow-Up Study: 51,529 men; the Nurses’ Health Study: 121,700 women) with stored blood samples in 1993–1994 ( n = 18,225) and 1989–1990 ( n = 32,826), respectively, we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set–sampled control subjects by age, sex, race, and smoking.",
+          "location": "Abstract, Design; total_n derived from reported group counts 18225 + 32826 = 51051",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/"
+        },
+        "timing": {
+          "excerpt": "median follow-up: 8.3 y",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25411278/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/",
+      "extraction_supporting_text": {
+        "sample_size": "Design: In participants from 2 large US cohorts (the Health Professionals Follow-Up Study: 51,529 men; the Nurses’ Health Study: 121,700 women) with stored blood samples in 1993–1994 ( n = 18,225) and 1989–1990 ( n = 32,826), respectively, we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set–sampled control subjects by age, sex, race, and smoking.",
+        "cases": "Design: In participants from 2 large US cohorts (the Health Professionals Follow-Up Study: 51,529 men; the Nurses’ Health Study: 121,700 women) with stored blood samples in 1993–1994 ( n = 18,225) and 1989–1990 ( n = 32,826), respectively, we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set–sampled control subjects by age, sex, race, and smoking.",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Highest versus lowest quartiles",
+        "design": "we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set-sampled control subjects by age, sex, race, and smoking",
+        "timing": "median follow-up: 8.3 y",
+        "continent": "",
+        "gender": "the Health Professionals Follow-Up Study: 51,529 men; the Nurses' Health Study: 121,700 women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "25411278|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 594,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Highest versus lowest quartiles",
+        "continent": "North America",
+        "country": "United States",
+        "design": "Prospective cohort study with nested risk-set matched case-control sampling",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Design: In participants from 2 large US cohorts (the Health Professionals Follow-Up Study: 51,529 men; the Nurses’ Health Study: 121,700 women) with stored blood samples in 1993–1994 ( n = 18,225) and 1989–1990 ( n = 32,826), respectively, we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set–sampled control subjects by age, sex, race, and smoking.",
+            "location": "Abstract, Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": null,
+          "design": {
+            "excerpt": "we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set-sampled control subjects by age, sex, race, and smoking",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25411278/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Total plasma and red blood cell (RBC) fatty acids were measured by using gas-liquid chromatography.",
+            "location": "Abstract, Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/"
+          },
+          "gender": {
+            "excerpt": "the Health Professionals Follow-Up Study: 51,529 men; the Nurses' Health Study: 121,700 women",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25411278/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Design: In participants from 2 large US cohorts (the Health Professionals Follow-Up Study: 51,529 men; the Nurses’ Health Study: 121,700 women) with stored blood samples in 1993–1994 ( n = 18,225) and 1989–1990 ( n = 32,826), respectively, we prospectively identified 594 incident stroke cases (median follow-up: 8.3 y) and matched them 1:1 to risk-set–sampled control subjects by age, sex, race, and smoking.",
+            "location": "Abstract, Design; total_n derived from reported group counts 18225 + 32826 = 51051",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4232012/"
+          },
+          "timing": {
+            "excerpt": "median follow-up: 8.3 y",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25411278/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Health Professionals Follow-Up Study men and Nurses’ Health Study women with stored blood samples",
+        "timing": "Prospective; median follow-up 8.3 years",
+        "total_n": 51051,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "3f19a6514e547693c85ac88ed594f1ea17dd8142415459488fe5eb243f562dc6",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "557d671e7de72df701f7006e07b3829b0f99f0cabbbc4968f120a8bcecb4a605"
+      },
+      "Screening Record ID": "25411278|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "686fbd3c2244c277374c29498fce835e8db9ce89e304bc8e49f96ce385179549"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:cbc8a2c91319fb185021cc2f",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Laursen ASD et al. (2018) [PMID: 28608185]",
+      "PMID": "28608185",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Danish men and women aged 50-64 years without previous stroke",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Substitutions of dairy product intake and risk of stroke: a Danish cohort study.",
+      "Authors": "Laursen ASD, Dahm CC, Johnsen SP, Tjønneland A, Overvad K, Jakobsen MU",
+      "Journal": "European journal of epidemiology",
+      "Year": "2018",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28608185/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 55211,
+      "Cases": 389,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Baseline diet was assessed by a food frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a median follow-up of 13.4 years, we identified 2272 strokes, of which 1870 were ischemic (318 large artery atherosclerotic, 839 lacunar, 102 cardioembolic, 98 other determined types, 513 of unknown type), 389 were hemorrhages (273 intracerebral, 116 subarachnoid) and 13 of unknown etiology.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "comparison": {
+          "excerpt": "We observed no associations for substitutions between dairy products and hemorrhagic stroke.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "a Danish cohort study",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "design": {
+          "excerpt": "The associations were analyzed using Cox proportional hazard regression.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Baseline diet was assessed by a food frequency questionnaire.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "gender": {
+          "excerpt": "Danish men and women aged 50-64 years",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We included 55,211 Danish men and women aged 50-64 years without previous stroke.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        },
+        "timing": {
+          "excerpt": "During a median follow-up of 13.4 years",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/28608185/",
+      "extraction_supporting_text": {
+        "sample_size": "We included 55,211 Danish men and women aged 50-64 years without previous stroke.",
+        "cases": "During a median follow-up of 13.4 years, we identified 2272 strokes, of which 1870 were ischemic (318 large artery atherosclerotic, 839 lacunar, 102 cardioembolic, 98 other determined types, 513 of unknown type), 389 were hemorrhages (273 intracerebral, 116 subarachnoid) and 13 of unknown etiology.",
+        "effect_size": "",
+        "effect_direction": "We observed no associations for substitutions between dairy products and hemorrhagic stroke.",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "We observed no associations for substitutions between dairy products and hemorrhagic stroke.",
+        "design": "The associations were analyzed using Cox proportional hazard regression.",
+        "timing": "During a median follow-up of 13.4 years",
+        "continent": "a Danish cohort study",
+        "gender": "Danish men and women aged 50-64 years",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28608185|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 389,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Denmark",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a median follow-up of 13.4 years, we identified 2272 strokes, of which 1870 were ischemic (318 large artery atherosclerotic, 839 lacunar, 102 cardioembolic, 98 other determined types, 513 of unknown type), 389 were hemorrhages (273 intracerebral, 116 subarachnoid) and 13 of unknown etiology.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "comparison": {
+            "excerpt": "We observed no associations for substitutions between dairy products and hemorrhagic stroke.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "a Danish cohort study",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "design": {
+            "excerpt": "The associations were analyzed using Cox proportional hazard regression.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Baseline diet was assessed by a food frequency questionnaire.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "gender": {
+            "excerpt": "Danish men and women aged 50-64 years",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We included 55,211 Danish men and women aged 50-64 years without previous stroke.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 13.4 years",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28608185/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Danish men and women aged 50-64 years without previous stroke",
+        "timing": "prospective",
+        "total_n": 55211,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 14,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "dc9acba232c23617f7afde55b863225a78d2fef36696bcd6405314ae2f8c30d9",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "e26bae3d12e455279b223a0fe308a6bbeb66bd67c1ed9f6aa648c9ef7825c70a"
+      },
+      "Screening Record ID": "28608185|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "ab65012a42616068c1dea7c9edc3bfa6c25f48cee9cf44cbcb71120d303c39ea"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:afe34fa751cbc6c62167d5e1",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Laursen ASD et al. (2019) [PMID: 29330661]",
+      "PMID": "29330661",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Participants of the Danish Diet, Cancer and Health cohort",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Adipose tissue fatty acids present in dairy fat and risk of stroke: the Danish Diet, Cancer and Health cohort.",
+      "Authors": "Laursen ASD, Dahm CC, Johnsen SP, Schmidt EB, Overvad K, Jakobsen MU",
+      "Journal": "European journal of nutrition",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/29330661/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 5294,
+      "Cases": 351,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": null,
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "The fatty acid composition of adipose tissue biopsies was determined by gas chromatography",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "We recorded 2108 stroke cases of which 1745 were ischemic, 249 were intracerebral hemorrhages and 102 were subarachnoid hemorrhages.",
+          "location": "abstract, results; cases derived from reported group counts 249 + 102 = 351",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+        },
+        "comparison": {
+          "excerpt": "Adipose tissue percentages of 15:0 and 18:1 trans-11 were also inversely associated with intracerebral hemorrhage",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "the Danish Diet, Cancer and Health cohort",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+        },
+        "design": {
+          "excerpt": "We conducted a case-cohort study within the Danish Diet, Cancer and Health cohort",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "The fatty acid composition of adipose tissue biopsies was determined by gas chromatography",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We conducted a case-cohort study within the Danish Diet, Cancer and Health cohort, including all incident stroke cases (n = 2108) and a random sample of the total cohort (n = 3186).",
+          "location": "abstract, methods; total_n derived from reported group counts 2108 + 3186 = 5294",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+        },
+        "timing": null
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/29330661/",
+      "extraction_supporting_text": {
+        "sample_size": "We conducted a case-cohort study within the Danish Diet, Cancer and Health cohort, including all incident stroke cases (n = 2108) and a random sample of the total cohort (n = 3186).",
+        "cases": "We recorded 2108 stroke cases of which 1745 were ischemic, 249 were intracerebral hemorrhages and 102 were subarachnoid hemorrhages.",
+        "effect_size": "",
+        "effect_direction": "Adipose tissue percentages of 15:0 and 18:1 trans-11 were also inversely associated with intracerebral hemorrhage",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Adipose tissue percentages of 15:0 and 18:1 trans-11 were also inversely associated with intracerebral hemorrhage",
+        "design": "We conducted a case-cohort study within the Danish Diet, Cancer and Health cohort",
+        "timing": "",
+        "continent": "the Danish Diet, Cancer and Health cohort",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "29330661|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 351,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Denmark",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "We recorded 2108 stroke cases of which 1745 were ischemic, 249 were intracerebral hemorrhages and 102 were subarachnoid hemorrhages.",
+            "location": "abstract, results; cases derived from reported group counts 249 + 102 = 351",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+          },
+          "comparison": {
+            "excerpt": "Adipose tissue percentages of 15:0 and 18:1 trans-11 were also inversely associated with intracerebral hemorrhage",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "the Danish Diet, Cancer and Health cohort",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+          },
+          "design": {
+            "excerpt": "We conducted a case-cohort study within the Danish Diet, Cancer and Health cohort",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "The fatty acid composition of adipose tissue biopsies was determined by gas chromatography",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We conducted a case-cohort study within the Danish Diet, Cancer and Health cohort, including all incident stroke cases (n = 2108) and a random sample of the total cohort (n = 3186).",
+            "location": "abstract, methods; total_n derived from reported group counts 2108 + 3186 = 5294",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29330661/"
+          },
+          "timing": null
+        },
+        "exposure_classification_ambiguous": true,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Participants of the Danish Diet, Cancer and Health cohort",
+        "timing": null,
+        "total_n": 5294,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": true,
+      "nonpoolable_status_resolution": {
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "exclude_vs_nonpoolable",
+        "selected_source_sha256": "29d465ac7f076a639c00090fc9336e8d0a909657281709b0cc4636156e65d049",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "e4cc4ea24903394bc0fcd11cdf6e658631ddfb4fae521a8cf3e1e022041d0f86"
+      },
+      "Screening Record ID": "29330661|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "83e37d3b5926b907eb036f97e8d1112915cc1de5873279d1e9cab47d48e78d89"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:e7c1142496a5255cc4edd71b",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Laursen ASD et al. (2019) [PMID: 30868976]",
+      "PMID": "30868976",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Dutch men and women in the EPIC-NL cohort",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Substitutions between dairy products and risk of stroke: results from the European Investigation into Cancer and Nutrition-Netherlands (EPIC-NL) cohort.",
+      "Authors": "Laursen ASD, Sluijs I, Boer JMA, Verschuren WMM, van der Schouw YT, Jakobsen MU",
+      "Journal": "The British journal of nutrition",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/30868976/",
+      "Effect Type": "HR",
+      "SE": null,
+      "Sample Size": 36886,
+      "Cases": 244,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "median follow-up of 15.2 years",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Information about dairy product intake was collected through a FFQ.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a median follow-up of 15·2 years we identified 884 stroke cases (503 ischaemic and 244 haemorrhagic).",
+          "location": "abstract results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "comparison": {
+          "excerpt": "We did not observe any associations for haemorrhagic stroke.",
+          "location": "abstract results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "European Investigation into Cancer and Nutrition-Netherlands (EPIC-NL) cohort",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "design": {
+          "excerpt": "We used Cox proportional hazards regression to calculate associations for substitutions between dairy products with the rate of stroke.",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Information about dairy product intake was collected through a FFQ.",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "gender": {
+          "excerpt": "36 886 Dutch men and women",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We included 36 886 Dutch men and women.",
+          "location": "abstract methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        },
+        "timing": {
+          "excerpt": "During a median follow-up of 15·2 years",
+          "location": "abstract results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/30868976/",
+      "extraction_supporting_text": {
+        "sample_size": "We included 36 886 Dutch men and women.",
+        "cases": "During a median follow-up of 15·2 years we identified 884 stroke cases (503 ischaemic and 244 haemorrhagic).",
+        "effect_size": "",
+        "effect_direction": "We did not observe any associations for haemorrhagic stroke.",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "We did not observe any associations for haemorrhagic stroke.",
+        "design": "We used Cox proportional hazards regression to calculate associations for substitutions between dairy products with the rate of stroke.",
+        "timing": "During a median follow-up of 15·2 years",
+        "continent": "European Investigation into Cancer and Nutrition-Netherlands (EPIC-NL) cohort",
+        "gender": "36 886 Dutch men and women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "30868976|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 244,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Netherlands",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": null,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a median follow-up of 15·2 years we identified 884 stroke cases (503 ischaemic and 244 haemorrhagic).",
+            "location": "abstract results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "comparison": {
+            "excerpt": "We did not observe any associations for haemorrhagic stroke.",
+            "location": "abstract results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "European Investigation into Cancer and Nutrition-Netherlands (EPIC-NL) cohort",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "design": {
+            "excerpt": "We used Cox proportional hazards regression to calculate associations for substitutions between dairy products with the rate of stroke.",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Information about dairy product intake was collected through a FFQ.",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "gender": {
+            "excerpt": "36 886 Dutch men and women",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We included 36 886 Dutch men and women.",
+            "location": "abstract methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          },
+          "timing": {
+            "excerpt": "During a median follow-up of 15·2 years",
+            "location": "abstract results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30868976/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Dutch men and women in the EPIC-NL cohort",
+        "reported_effect_type": "HR",
+        "timing": "median follow-up of 15.2 years",
+        "total_n": 36886,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "effect_type",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 16,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "387be7ff965eea2743330ca361e5cde191277707febba365b26e483b39a3db8b",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "2193b2dbe01761651a43fd775fc48640e35419453f94e791b787f67a58426f52"
+      },
+      "Screening Record ID": "30868976|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "1dcaa65beb4655391ec0f1be3efddcfe9df29bd5c18a670029b7a1718faf326b"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:3db9f00d2238aba19901a3a7",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Tanno K et al. (2021) [PMID: 34836038]",
+      "PMID": "34836038",
+      "PMCID": "PMC8623161",
+      "Effect Size": 0.98,
+      "Lower CI": 0.59,
+      "Upper CI": 1.64,
+      "P Value": 0.9382548452787719,
+      "Population": "Japanese community-dwelling women aged 40–69 years free from cardiovascular disease at baseline",
+      "Location": "Japan",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Association between Milk Intake and Incident Stroke among Japanese Community Dwellers: The Iwate-KENCO Study.",
+      "Authors": "Tanno K, Yonekura Y, Okuda N, Kuribayashi T, Yabe E, Tsubota-Utsugi M, Omama S, Onoda T, Ohsawa M, Ogasawara K, Tanaka F, Asahi K, Itabashi R, Ito S, Ishigaki Y, Takahashi F, Koshiyama M, Sasaki R, Fujimaki D, Takanashi N, Takusari E, Sakata K, Okayama A",
+      "Journal": "Nutrients",
+      "Year": "2021",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/34836038/",
+      "Effect Type": "HR",
+      "SE": 0.2608030024996582,
+      "Sample Size": 9868,
+      "Cases": 61,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "Baseline milk intake assessed in 2002–2005; stroke events followed through 31 December 2014; mean follow-up 10.7 years",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 90.9,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Available full text did not resolve all disputed fields.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "61",
+          "location": "Table 3, Women, Haemorrhagic stroke",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+        },
+        "comparison": {
+          "excerpt": "considering the category “<2 cups/week” as a reference",
+          "location": "Section 2.5, Statistical Analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+        },
+        "confidence_interval": {
+          "excerpt": "0.98 (0.59–1.64)",
+          "location": "Table 3, Women, Haemorrhagic stroke, Model 4",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "were prospectively followed for 10.7 years",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+        },
+        "effect_size": {
+          "excerpt": "Several studies regarding the association between milk consumption and the risk of stroke have found an inverse [ 30 , 31 ], non-significant [ 32 , 33 , 34 ], or even a positive association in Western populations [ 35 ]. A recent meta-analysis showed that the relative risk of stroke (incidence and mortality) for a 200 g increase in daily milk intake was 0.98 (95% CI, 0.95–1.01) in Western countries and 0.82 (95% CI, 0.75–0.90) in East Asian countries, including Japan [ 18 ].",
+          "location": "Table 3, Women, Haemorrhagic stroke, Model 4",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Section 2.2, Frequency of Milk Intake and Other Foods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+        },
+        "gender": {
+          "excerpt": "14,121 participants (4253 men and 9868 women)",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+        },
+        "location": {
+          "excerpt": "in a Japanese population",
+          "location": "abstract, objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "In total, 14,121 participants (4253 men and 9868 women) aged 40–69 years, free from cardiovascular diseases (CVD) were prospectively followed for 10.7 years.",
+          "location": "Results, paragraph 1; Table 1",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+        },
+        "timing": {
+          "excerpt": "were prospectively followed for 10.7 years",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/",
+      "extraction_supporting_text": {
+        "sample_size": "In total, 14,121 participants (4253 men and 9868 women) aged 40–69 years, free from cardiovascular diseases (CVD) were prospectively followed for 10.7 years.",
+        "cases": "61",
+        "effect_size": "Several studies regarding the association between milk consumption and the risk of stroke have found an inverse [ 30 , 31 ], non-significant [ 32 , 33 , 34 ], or even a positive association in Western populations [ 35 ]. A recent meta-analysis showed that the relative risk of stroke (incidence and mortality) for a 200 g increase in daily milk intake was 0.98 (95% CI, 0.95–1.01) in Western countries and 0.82 (95% CI, 0.75–0.90) in East Asian countries, including Japan [ 18 ].",
+        "effect_direction": "considering the category “<2 cups/week” as a reference",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "0.98 (0.59–1.64)",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "considering the category “<2 cups/week” as a reference",
+        "design": "were prospectively followed for 10.7 years",
+        "timing": "were prospectively followed for 10.7 years",
+        "continent": "",
+        "gender": "14,121 participants (4253 men and 9868 women)",
+        "ethnicity": "",
+        "location": "in a Japanese population"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "34836038|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 61,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.59,
+        "ci_scale": null,
+        "ci_upper": 1.64,
+        "comparison_type": "Higher versus lower",
+        "continent": "Asia",
+        "country": "Japan",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 0.98,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "61",
+            "location": "Table 3, Women, Haemorrhagic stroke",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+          },
+          "comparison": {
+            "excerpt": "considering the category “<2 cups/week” as a reference",
+            "location": "Section 2.5, Statistical Analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+          },
+          "confidence_interval": {
+            "excerpt": "0.98 (0.59–1.64)",
+            "location": "Table 3, Women, Haemorrhagic stroke, Model 4",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "were prospectively followed for 10.7 years",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+          },
+          "effect_size": {
+            "excerpt": "Several studies regarding the association between milk consumption and the risk of stroke have found an inverse [ 30 , 31 ], non-significant [ 32 , 33 , 34 ], or even a positive association in Western populations [ 35 ]. A recent meta-analysis showed that the relative risk of stroke (incidence and mortality) for a 200 g increase in daily milk intake was 0.98 (95% CI, 0.95–1.01) in Western countries and 0.82 (95% CI, 0.75–0.90) in East Asian countries, including Japan [ 18 ].",
+            "location": "Table 3, Women, Haemorrhagic stroke, Model 4",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Section 2.2, Frequency of Milk Intake and Other Foods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+          },
+          "gender": {
+            "excerpt": "14,121 participants (4253 men and 9868 women)",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+          },
+          "location": {
+            "excerpt": "in a Japanese population",
+            "location": "abstract, objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "In total, 14,121 participants (4253 men and 9868 women) aged 40–69 years, free from cardiovascular diseases (CVD) were prospectively followed for 10.7 years.",
+            "location": "Results, paragraph 1; Table 1",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623161/"
+          },
+          "timing": {
+            "excerpt": "were prospectively followed for 10.7 years",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34836038/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "Japan",
+        "needs_inversion": false,
+        "p_value": 0.9382548452787719,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Japanese community-dwelling women aged 40–69 years free from cardiovascular disease at baseline",
+        "reported_effect_type": "HR",
+        "timing": "Baseline milk intake assessed in 2002–2005; stroke events followed through 31 December 2014; mean follow-up 10.7 years",
+        "total_n": 9868,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "manual_review_pending": true,
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "pending",
+        "pending_kind": "manual",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "fa4c17b20187045cd5930616c6b06766e925323daeefe11b2ac975ba9ff6105d",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "0b537fb17f9e745627c50fead7eec4f9aec62b39da280dfdc80c791b86f26581"
+      },
+      "Screening Record ID": "34836038|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Available full text did not resolve all disputed fields.",
+      "Primary Estimate": false,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "ed736badda9a97c282a2cd54bff23f734fd2c07bc7438d643bd016e94dce7ae8"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:6d1c4270ab458c1807394c5e",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Olsson E et al. (2022) [PMID: 35268043]",
+      "PMID": "35268043",
+      "PMCID": "PMC8912552",
+      "Effect Size": 1.19,
+      "Lower CI": 1.03,
+      "Upper CI": 1.36,
+      "P Value": 0.01414831011495712,
+      "Population": "Swedish women and men with a mean age of 61.3 years",
+      "Location": "NA",
+      "Gender": "mixed",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Milk and Fermented Milk Consumption and Risk of Stroke: Longitudinal Study.",
+      "Authors": "Olsson E, Larsson SC, Höijer J, Kilander L, Byberg L",
+      "Journal": "Nutrients",
+      "Year": "2022",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/35268043/",
+      "Effect Type": "HR",
+      "SE": 0.0709007664678179,
+      "Sample Size": 79618,
+      "Cases": 1470,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "mean follow-up of 17.7 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "time-updated information on milk and fermented milk consumption (1997 and 2009)",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "comparison": {
+          "excerpt": "Compared with an intake of 100 g/day of milk",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "confidence_interval": {
+          "excerpt": "Compared with an intake of 100 g/day of milk, the multivariable-adjusted hazard ratios (95% confidence interval) of cerebral infarction were 1.05 (1.02-1.08) for 0 g/day, 0.97 (0.95-0.99) for 200 g/day, 0.96 (0.92-1.00) for 400 g/day, 0.98 (0.94-1.03) for 600 g/day, and 1.01 (0.94-1.07) for 800 g/day. Corresponding estimates for hemorrhagic stroke were 0.98 (0.91-1.05) for 0 g/day, 1.02 (0.97-1.07) for 200 g/day, 1.07 (0.98-1.17) for 400 g/day, 1.13 (1.02-1.25) for 600 g/day, and 1.19 (1.03-1.36) for 800 g/day.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Milk and Fermented Milk Consumption and Risk of Stroke: Longitudinal Study.",
+          "location": "Title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "effect_size": {
+          "excerpt": "Corresponding estimates for hemorrhagic stroke were 0.98 (0.91-1.05) for 0 g/day, 1.02 (0.97-1.07) for 200 g/day, 1.07 (0.98-1.17) for 400 g/day, 1.13 (1.02-1.25) for 600 g/day, and 1.19 (1.03-1.36) for 800 g/day. No associations were observed between milk consumption and total stroke or for fermented milk consumption and any of the stroke outcomes.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "time-updated information on milk and fermented milk consumption (1997 and 2009)",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "gender": {
+          "excerpt": "Swedish women and men",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We investigated associations of time-updated information on milk and fermented milk consumption (1997 and 2009) with total stroke, cerebral infarction, and hemorrhagic stroke risk among 79,618 Swedish women and men (mean age 61.3 years). During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        },
+        "timing": {
+          "excerpt": "During a mean follow-up of 17.7 years",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/35268043/",
+      "extraction_supporting_text": {
+        "sample_size": "We investigated associations of time-updated information on milk and fermented milk consumption (1997 and 2009) with total stroke, cerebral infarction, and hemorrhagic stroke risk among 79,618 Swedish women and men (mean age 61.3 years). During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+        "cases": "During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+        "effect_size": "Corresponding estimates for hemorrhagic stroke were 0.98 (0.91-1.05) for 0 g/day, 1.02 (0.97-1.07) for 200 g/day, 1.07 (0.98-1.17) for 400 g/day, 1.13 (1.02-1.25) for 600 g/day, and 1.19 (1.03-1.36) for 800 g/day. No associations were observed between milk consumption and total stroke or for fermented milk consumption and any of the stroke outcomes.",
+        "effect_direction": "Compared with an intake of 100 g/day of milk",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Compared with an intake of 100 g/day of milk, the multivariable-adjusted hazard ratios (95% confidence interval) of cerebral infarction were 1.05 (1.02-1.08) for 0 g/day, 0.97 (0.95-0.99) for 200 g/day, 0.96 (0.92-1.00) for 400 g/day, 0.98 (0.94-1.03) for 600 g/day, and 1.01 (0.94-1.07) for 800 g/day. Corresponding estimates for hemorrhagic stroke were 0.98 (0.91-1.05) for 0 g/day, 1.02 (0.97-1.07) for 200 g/day, 1.07 (0.98-1.17) for 400 g/day, 1.13 (1.02-1.25) for 600 g/day, and 1.19 (1.03-1.36) for 800 g/day.",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Compared with an intake of 100 g/day of milk",
+        "design": "Milk and Fermented Milk Consumption and Risk of Stroke: Longitudinal Study.",
+        "timing": "During a mean follow-up of 17.7 years",
+        "continent": "",
+        "gender": "Swedish women and men",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "35268043|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1470,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.03,
+        "ci_scale": "ratio",
+        "ci_upper": 1.36,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "Sweden",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.19,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "comparison": {
+            "excerpt": "Compared with an intake of 100 g/day of milk",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "confidence_interval": {
+            "excerpt": "Compared with an intake of 100 g/day of milk, the multivariable-adjusted hazard ratios (95% confidence interval) of cerebral infarction were 1.05 (1.02-1.08) for 0 g/day, 0.97 (0.95-0.99) for 200 g/day, 0.96 (0.92-1.00) for 400 g/day, 0.98 (0.94-1.03) for 600 g/day, and 1.01 (0.94-1.07) for 800 g/day. Corresponding estimates for hemorrhagic stroke were 0.98 (0.91-1.05) for 0 g/day, 1.02 (0.97-1.07) for 200 g/day, 1.07 (0.98-1.17) for 400 g/day, 1.13 (1.02-1.25) for 600 g/day, and 1.19 (1.03-1.36) for 800 g/day.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Milk and Fermented Milk Consumption and Risk of Stroke: Longitudinal Study.",
+            "location": "Title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "effect_size": {
+            "excerpt": "Corresponding estimates for hemorrhagic stroke were 0.98 (0.91-1.05) for 0 g/day, 1.02 (0.97-1.07) for 200 g/day, 1.07 (0.98-1.17) for 400 g/day, 1.13 (1.02-1.25) for 600 g/day, and 1.19 (1.03-1.36) for 800 g/day. No associations were observed between milk consumption and total stroke or for fermented milk consumption and any of the stroke outcomes.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "time-updated information on milk and fermented milk consumption (1997 and 2009)",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "gender": {
+            "excerpt": "Swedish women and men",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We investigated associations of time-updated information on milk and fermented milk consumption (1997 and 2009) with total stroke, cerebral infarction, and hemorrhagic stroke risk among 79,618 Swedish women and men (mean age 61.3 years). During a mean follow-up of 17.7 years, we identified 9735 incident cases of total stroke, of which 7573 were cerebral infarctions, 1470 hemorrhagic strokes, and 692 unspecified strokes.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          },
+          "timing": {
+            "excerpt": "During a mean follow-up of 17.7 years",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35268043/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "mixed",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.01414831011495712,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Swedish women and men with a mean age of 61.3 years",
+        "reported_effect_type": "HR",
+        "standard_error": 0.07090076646781789,
+        "timing": "mean follow-up of 17.7 years",
+        "total_n": 79618,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "1747207d3000dc61687f31519efe725a8ef44fb2c7633684b5f6a15b78003fc2",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "4e0a8b6192c0075a5eba75c486bf14f324bfe065394a41fd597dfc28c0577c7a"
+      },
+      "Screening Record ID": "35268043|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "8b977537c60bece5585246d50b73ec1b6aac1b7078d6e72004bc5e8a9a8a1522",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Dairy",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:61f7a1cf91846256199506d6",
+      "Direct Exposure": "Dairy",
+      "Displayed Exposure": "Dairy",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Toda M et al. (2025) [PMID: 39781304]",
+      "PMID": "39781304",
+      "PMCID": "PMC11704602",
+      "Effect Size": 0.29,
+      "Lower CI": 0.09,
+      "Upper CI": 0.96,
+      "P Value": 0.040373711348431145,
+      "Population": "Japanese women aged 29–77 years without a history of stroke who completed the FFQ",
+      "Location": "O City, Ehime Prefecture, Japan",
+      "Gender": "female",
+      "Ethnicity": "Japanese",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Relationship between daily eating habits and occurrence of stroke in the O City Cohort I survey: a 26-year follow-up of residents in rural Japan.",
+      "Authors": "Toda M, Maruyama K, Saito I, Tanaka S, Takeuchi Y, Okubo H, Kato T",
+      "Journal": "Journal of rural medicine : JRM",
+      "Year": "2025",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/39781304/",
+      "Effect Type": "HR",
+      "SE": 0.6038691610670367,
+      "Sample Size": 1347,
+      "Cases": 29,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort",
+      "Timing": "Baseline dietary assessment in 1996–1998 with follow-up through December 31, 2022 (26 years)",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Yes versus no",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "The rate of HS was 29.8% (n=36; seven men and 29 women); of these patients, 26 had ICH and 10 had SAH. The baseline characteristics of patients with and without CVE are shown in Table 1 Table 1 Baseline characteristics of participants who had and did not have cerebrovascular events # Characteristic Study participants, N=1,793 Men n=446 Women n=1,347 Cerebrovascular events No cerebrovascular events P -value Cerebrovascular events No cerebrovascular events P -value Participants (%) 45 (10.1) 401 (89.9) 76 (5.6) 1,271 (94.4) Age, years 59.4 ± 8.0 53.6 ± 9.4 <0.001 * 58.9 ± 7.1 49.5 ± 10.5 <0.001 * Body mass index, kg/m 2 22.9 ± 2.3 23.4 ± 2.7 0.156 * 23.8 ± 3.5 22.8 ± 3.1 0.014 * Body weight category Underweight, number (%) 1 (2.2) 10 (2.5) 4 (5.3) 61 (4.8) Normal weight, number (%) 34 (75.6) 284 (70.8) 47 (61.8) 949 (74.7) Overweight, number (%) 10 (22.2) 107 (26.7) 25 (32.9) 261 (20.5) Blood pressure Systolic, mm Hg 136.5 ± 18.8 129.2 ± 16.7 0.016 * 134.9 ± 17.1 122.4 ± 17.6 <0.001 * Diastolic, mm Hg 81.4 ± 12.5 80.0 ± 11.0 0.47 * 79.7 ± 9.8 73.7 ± 10.9 <0.001 * Abnormal † 33 (73.3) 215 (53.6) 0.012 *** 56 (73.7) 480 (37.8) <0.001 *** HDL Cholesterol, mg/dL 52.6 ± 12.3 56.2 ± 16.8 0.074 * 60.5 ± 17.3 62.6 ± 15.4 0.309 * Triglyceride, median (IQR), mg/dL 94 (73–142) 110 (71–157) 0.452 ** 98 (68–146) 88 (64–123) 0.112 ** Serum lipid abnormality § 12 (26.7) 120 (29.9) 0.65 *** 19 (25.0) 187 (14.7) 0.016 *** Blood glucose, median (IQR), mg/dL 96 (93–104) 94 (88–104) 0.229 ** 95 (89–105) 92 (87–101) 0.038 ** Serum glucose abnormality || 5 (11.1) 40 (10.0) 0.486 *** 6 (7.9) 59 (4.6) 0.155 *** Lifestyle factors Alcohol consumption 32 (71.1) 280 (69.8) 0.858 *** 2 (2.6) 161 (12.7) 0.009 *** Smoker 33 (73.3) 275 (68.6) 0.513 *** 2 (2.6) 73 (5.7) 0.935 *** All data are n (%) or mean ± standard deviation, unless indicated otherwise.",
+          "location": "Table 5, Hemorrhagic stroke section",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Materials and Methods, Statistical methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "confidence_interval": {
+          "excerpt": "The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+          "location": "Table 5, Hemorrhagic stroke section",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "",
+          "location": "Abstract, Materials and Methods",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "effect_size": {
+          "excerpt": "The inverse correlation with either the intake of fresh fish (HR=0.46, 95% confidence interval: 0.25‒0.85) or Japanese dessert (HR=0.53, 95% confidence interval: 0.29‒0.99) with the occurrence of a CI was found to be statistically significant. The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+          "location": "Results, paragraph describing women’s cerebral infarction and hemorrhagic stroke results",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "ethnicity": {
+          "excerpt": "middle-aged Japanese participants",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39781304/"
+        },
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Materials and Methods, Dietary assessment",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "gender": {
+          "excerpt": "In women, fresh fish intake showed a significant inverse correlation with CI, while yogurt intake showed a significant inverse correlation with HS.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39781304/"
+        },
+        "location": {
+          "excerpt": "O City, Ehime Prefecture, Japan",
+          "location": "Objective",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39781304/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "The participants in our O City Cohort I Survey represented 46.3% (n=4,972 respondents out of a total of 10,730 people) of those aged 29–94 years who were enrolled in the National Health Insurance scheme of the former O City. Of the 4,972 participants in the O City Cohort I Survey, we used data from 1,793 participants (446 men and 1,347 women) who fully responded to the Food Frequency Questionnaire (FFQ) and had no history of stroke.",
+          "location": "Materials and Methods, Survey participants",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        },
+        "timing": {
+          "excerpt": "",
+          "location": "Abstract, Results",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/",
+      "extraction_supporting_text": {
+        "sample_size": "The participants in our O City Cohort I Survey represented 46.3% (n=4,972 respondents out of a total of 10,730 people) of those aged 29–94 years who were enrolled in the National Health Insurance scheme of the former O City. Of the 4,972 participants in the O City Cohort I Survey, we used data from 1,793 participants (446 men and 1,347 women) who fully responded to the Food Frequency Questionnaire (FFQ) and had no history of stroke.",
+        "cases": "The rate of HS was 29.8% (n=36; seven men and 29 women); of these patients, 26 had ICH and 10 had SAH. The baseline characteristics of patients with and without CVE are shown in Table 1 Table 1 Baseline characteristics of participants who had and did not have cerebrovascular events # Characteristic Study participants, N=1,793 Men n=446 Women n=1,347 Cerebrovascular events No cerebrovascular events P -value Cerebrovascular events No cerebrovascular events P -value Participants (%) 45 (10.1) 401 (89.9) 76 (5.6) 1,271 (94.4) Age, years 59.4 ± 8.0 53.6 ± 9.4 <0.001 * 58.9 ± 7.1 49.5 ± 10.5 <0.001 * Body mass index, kg/m 2 22.9 ± 2.3 23.4 ± 2.7 0.156 * 23.8 ± 3.5 22.8 ± 3.1 0.014 * Body weight category Underweight, number (%) 1 (2.2) 10 (2.5) 4 (5.3) 61 (4.8) Normal weight, number (%) 34 (75.6) 284 (70.8) 47 (61.8) 949 (74.7) Overweight, number (%) 10 (22.2) 107 (26.7) 25 (32.9) 261 (20.5) Blood pressure Systolic, mm Hg 136.5 ± 18.8 129.2 ± 16.7 0.016 * 134.9 ± 17.1 122.4 ± 17.6 <0.001 * Diastolic, mm Hg 81.4 ± 12.5 80.0 ± 11.0 0.47 * 79.7 ± 9.8 73.7 ± 10.9 <0.001 * Abnormal † 33 (73.3) 215 (53.6) 0.012 *** 56 (73.7) 480 (37.8) <0.001 *** HDL Cholesterol, mg/dL 52.6 ± 12.3 56.2 ± 16.8 0.074 * 60.5 ± 17.3 62.6 ± 15.4 0.309 * Triglyceride, median (IQR), mg/dL 94 (73–142) 110 (71–157) 0.452 ** 98 (68–146) 88 (64–123) 0.112 ** Serum lipid abnormality § 12 (26.7) 120 (29.9) 0.65 *** 19 (25.0) 187 (14.7) 0.016 *** Blood glucose, median (IQR), mg/dL 96 (93–104) 94 (88–104) 0.229 ** 95 (89–105) 92 (87–101) 0.038 ** Serum glucose abnormality || 5 (11.1) 40 (10.0) 0.486 *** 6 (7.9) 59 (4.6) 0.155 *** Lifestyle factors Alcohol consumption 32 (71.1) 280 (69.8) 0.858 *** 2 (2.6) 161 (12.7) 0.009 *** Smoker 33 (73.3) 275 (68.6) 0.513 *** 2 (2.6) 73 (5.7) 0.935 *** All data are n (%) or mean ± standard deviation, unless indicated otherwise.",
+        "effect_size": "The inverse correlation with either the intake of fresh fish (HR=0.46, 95% confidence interval: 0.25‒0.85) or Japanese dessert (HR=0.53, 95% confidence interval: 0.29‒0.99) with the occurrence of a CI was found to be statistically significant. The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Yes versus no",
+        "design": "",
+        "timing": "",
+        "continent": "",
+        "gender": "In women, fresh fish intake showed a significant inverse correlation with CI, while yogurt intake showed a significant inverse correlation with HS.",
+        "ethnicity": "middle-aged Japanese participants",
+        "location": "O City, Ehime Prefecture, Japan"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "39781304|Dairy|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 29,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.09,
+        "ci_scale": null,
+        "ci_upper": 0.96,
+        "comparison_type": "Yes versus no",
+        "continent": "Asia",
+        "country": "Japan",
+        "design": "Prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 0.29,
+        "effect_type": "HR",
+        "ethnicity": "Japanese",
+        "evidence": {
+          "cases": {
+            "excerpt": "The rate of HS was 29.8% (n=36; seven men and 29 women); of these patients, 26 had ICH and 10 had SAH. The baseline characteristics of patients with and without CVE are shown in Table 1 Table 1 Baseline characteristics of participants who had and did not have cerebrovascular events # Characteristic Study participants, N=1,793 Men n=446 Women n=1,347 Cerebrovascular events No cerebrovascular events P -value Cerebrovascular events No cerebrovascular events P -value Participants (%) 45 (10.1) 401 (89.9) 76 (5.6) 1,271 (94.4) Age, years 59.4 ± 8.0 53.6 ± 9.4 <0.001 * 58.9 ± 7.1 49.5 ± 10.5 <0.001 * Body mass index, kg/m 2 22.9 ± 2.3 23.4 ± 2.7 0.156 * 23.8 ± 3.5 22.8 ± 3.1 0.014 * Body weight category Underweight, number (%) 1 (2.2) 10 (2.5) 4 (5.3) 61 (4.8) Normal weight, number (%) 34 (75.6) 284 (70.8) 47 (61.8) 949 (74.7) Overweight, number (%) 10 (22.2) 107 (26.7) 25 (32.9) 261 (20.5) Blood pressure Systolic, mm Hg 136.5 ± 18.8 129.2 ± 16.7 0.016 * 134.9 ± 17.1 122.4 ± 17.6 <0.001 * Diastolic, mm Hg 81.4 ± 12.5 80.0 ± 11.0 0.47 * 79.7 ± 9.8 73.7 ± 10.9 <0.001 * Abnormal † 33 (73.3) 215 (53.6) 0.012 *** 56 (73.7) 480 (37.8) <0.001 *** HDL Cholesterol, mg/dL 52.6 ± 12.3 56.2 ± 16.8 0.074 * 60.5 ± 17.3 62.6 ± 15.4 0.309 * Triglyceride, median (IQR), mg/dL 94 (73–142) 110 (71–157) 0.452 ** 98 (68–146) 88 (64–123) 0.112 ** Serum lipid abnormality § 12 (26.7) 120 (29.9) 0.65 *** 19 (25.0) 187 (14.7) 0.016 *** Blood glucose, median (IQR), mg/dL 96 (93–104) 94 (88–104) 0.229 ** 95 (89–105) 92 (87–101) 0.038 ** Serum glucose abnormality || 5 (11.1) 40 (10.0) 0.486 *** 6 (7.9) 59 (4.6) 0.155 *** Lifestyle factors Alcohol consumption 32 (71.1) 280 (69.8) 0.858 *** 2 (2.6) 161 (12.7) 0.009 *** Smoker 33 (73.3) 275 (68.6) 0.513 *** 2 (2.6) 73 (5.7) 0.935 *** All data are n (%) or mean ± standard deviation, unless indicated otherwise.",
+            "location": "Table 5, Hemorrhagic stroke section",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Materials and Methods, Statistical methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "confidence_interval": {
+            "excerpt": "The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+            "location": "Table 5, Hemorrhagic stroke section",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "",
+            "location": "Abstract, Materials and Methods",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "effect_size": {
+            "excerpt": "The inverse correlation with either the intake of fresh fish (HR=0.46, 95% confidence interval: 0.25‒0.85) or Japanese dessert (HR=0.53, 95% confidence interval: 0.29‒0.99) with the occurrence of a CI was found to be statistically significant. The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+            "location": "Results, paragraph describing women’s cerebral infarction and hemorrhagic stroke results",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "ethnicity": {
+            "excerpt": "middle-aged Japanese participants",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39781304/"
+          },
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Materials and Methods, Dietary assessment",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "gender": {
+            "excerpt": "In women, fresh fish intake showed a significant inverse correlation with CI, while yogurt intake showed a significant inverse correlation with HS.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39781304/"
+          },
+          "location": {
+            "excerpt": "O City, Ehime Prefecture, Japan",
+            "location": "Objective",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39781304/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "The participants in our O City Cohort I Survey represented 46.3% (n=4,972 respondents out of a total of 10,730 people) of those aged 29–94 years who were enrolled in the National Health Insurance scheme of the former O City. Of the 4,972 participants in the O City Cohort I Survey, we used data from 1,793 participants (446 men and 1,347 women) who fully responded to the Food Frequency Questionnaire (FFQ) and had no history of stroke.",
+            "location": "Materials and Methods, Survey participants",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          },
+          "timing": {
+            "excerpt": "",
+            "location": "Abstract, Results",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704602/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "female",
+        "location": "O City, Ehime Prefecture, Japan",
+        "needs_inversion": false,
+        "p_value": 0.040373711348431145,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Japanese women aged 29–77 years without a history of stroke who completed the FFQ",
+        "reported_effect_type": "HR",
+        "timing": "Baseline dietary assessment in 1996–1998 with follow-up through December 31, 2022 (26 years)",
+        "total_n": 1347,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "39781304|Dairy|Hemorrhagic stroke",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "Of the 4,972 participants in the O City Cohort I Survey, we used data from 1,793 participants (446 men and 1,347 women) who fully responded to the Food Frequency Questionnaire (FFQ) and had no history of stroke.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "inclusion",
+            "quote": "In our survey, we investigated whether participants experienced their first stroke during a 26-year follow-up period.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "inclusion",
+            "quote": "Our survey questions regarding dairy product intake included two categories of dairy products: (1) cheese and (2) yogurt.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "The intake of yogurt (HR=0.29, 95% confidence interval: 0.09‒0.96) showed a significant inverse correlation with the occurrence of HS.",
+            "source_field": "full_text"
+          },
+          {
+            "field": "poolability",
+            "quote": "To determine the frequency of weekly food intake, we used the following classifications: a1=almost never, a2=seldom, a3=1–2 days per week, a4=3–4 days per week, and a5=almost every day. We divided the five answers (a1–a5) into the “no intake” group and the “intake” group. The answers a1 and a2 were classified into the “no intake” group, and the answers a3, a4, and a5 were classified into the “intake” group.",
+            "source_field": "full_text"
+          }
+        ],
+        "explanation": "The study prospectively assessed baseline yogurt intake and incident hemorrhagic stroke in participants without prior stroke. It reports a poolable adjusted hazard ratio and 95% confidence interval for women. This supports inclusion of the ChatGPT record for the disputed inclusion field; exclusion is not supported.",
+        "source_sufficient": true,
+        "verdict": "chatgpt"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "b674a82d48b06de4be2127f09700eadf09b8a53958f13b93d7b46820f506f68c",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "53043491cdb074397487c552d67dcff94e193df9c5ec139687c1bf41e8ae7307",
+        "selected_source_sha256": "dd18bc4e36b559543deb7164762c5dd05e5d0dfcd319e8124fc90ff18ce73e42",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "f8313722f2af2a5d9ff8728c241202b524d411c0311d5bfc8193a012406a87d1",
+        "stage": "full_text"
+      },
+      "Screening Record ID": "39781304|Dairy|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Dairy",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "3575928d82cdcf2dffd08316b8a73fa8d263266329e59f20136043e3a5795fe3",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Dairy",
+  "cancer": "Hemorrhagic stroke",
+  "disease": "Hemorrhagic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 8,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "6adfbba19a11b5d154febb3e51843caab885abfd34c5b1041bd1aeba17ffdd83",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

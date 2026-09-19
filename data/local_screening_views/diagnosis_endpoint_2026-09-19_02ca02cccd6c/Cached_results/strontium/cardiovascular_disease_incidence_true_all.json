@@ -1,0 +1,353 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.26,
+    "ci_low": 1.15,
+    "ci_upp": 1.37,
+    "interpretation": "statistically significant (increased risk/odds)",
+    "baseline_risk": 0.5795,
+    "baseline_risk_percent": 57.95
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>1114</td>\n      <td>3897</td>\n      <td>1.259145</td>\n      <td>1.146341</td>\n      <td>1.365907</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/strontium/forest_cardiovascular_disease_incidence_primary.png?t=6522",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/strontium/funnel_cardiovascular_disease_incidence_primary.png?t=4065",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:37ea305db58298a045f715b7",
+      "Direct Exposure": "Strontium",
+      "Displayed Exposure": "Strontium",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Cardiovascular disease",
+      "Displayed Disease": "Cardiovascular disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.5795,
+      "Baseline Risk Basis": "equal_weight_male_female",
+      "Study": "Long T et al. (2019) [PMID: 31158596]",
+      "PMID": "31158596",
+      "PMCID": "",
+      "Effect Size": 1.51,
+      "Lower CI": 1.26,
+      "Upper CI": 1.81,
+      "P Value": 8.200116283245309e-06,
+      "Population": "patients with type 2 diabetes",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Plasma metals and cardiovascular disease in patients with type 2 diabetes.",
+      "Authors": "Long T, Wang R, Wang J, Wang F, Xu Y, Wei Y, Zhou L, Zhang X, Yuan J, Yao P, Wei S, Guo H, Yang H, Wu T, He M",
+      "Journal": "Environment international",
+      "Year": "2019",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/31158596/",
+      "Effect Type": "HR",
+      "SE": 0.0924035153634084,
+      "Sample Size": 3897,
+      "Cases": 1114,
+      "Estimated Cases": null,
+      "Design": "prospective cohort study",
+      "Timing": "average 6.2 years follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 63.6,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Plasma concentrations of 23 metals were measured by inductively coupled plasma mass spectrometry (ICP-MS).",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During an average of 6.2 years follow-up, 1114 participants developed CVD.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "comparison": {
+          "excerpt": "comparing extreme quartiles",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "confidence_interval": {
+          "excerpt": "Similar results were obtained in the multiple-metal model, the HRs (95% CIs) for zinc, selenium, and strontium comparing extreme quartiles were 0.78 (95% CI: 0.65-0.93; P trend = 0.011), 0.76 (95% CI: 0.64-0.91; P trend = 0.001), and 1.51 (95% CI: 1.26-1.81; P trend <0.001), respectively.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "We conducted a prospective cohort study",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "effect_size": {
+          "excerpt": "Similar results were obtained in the multiple-metal model, the HRs (95% CIs) for zinc, selenium, and strontium comparing extreme quartiles were 0.78 (95% CI: 0.65-0.93; P trend = 0.011), 0.76 (95% CI: 0.64-0.91; P trend = 0.001), and 1.51 (95% CI: 1.26-1.81; P trend <0.001), respectively. In the joint association analyses of two metals, individuals with high plasma levels of zinc and selenium had significantly lower risk of incident CVD in patients with T2D than those with low levels (HR = 0.77, 95% CI: 0.65-0.91).",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Plasma concentrations of 23 metals were measured by inductively coupled plasma mass spectrometry (ICP-MS).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We conducted a prospective cohort study to investigate whether plasma levels of metals are associated with incident CVD risk in patients with T2D. In a prospective study of 3897 type 2 diabetes embedded in the Dongfeng-Tongji cohort, fasting blood samples were collected in 2008 at baseline and in 2013 in the first follow-up period.",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        },
+        "timing": {
+          "excerpt": "During an average of 6.2 years follow-up",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/31158596/",
+      "extraction_supporting_text": {
+        "sample_size": "We conducted a prospective cohort study to investigate whether plasma levels of metals are associated with incident CVD risk in patients with T2D. In a prospective study of 3897 type 2 diabetes embedded in the Dongfeng-Tongji cohort, fasting blood samples were collected in 2008 at baseline and in 2013 in the first follow-up period.",
+        "cases": "During an average of 6.2 years follow-up, 1114 participants developed CVD.",
+        "effect_size": "Similar results were obtained in the multiple-metal model, the HRs (95% CIs) for zinc, selenium, and strontium comparing extreme quartiles were 0.78 (95% CI: 0.65-0.93; P trend = 0.011), 0.76 (95% CI: 0.64-0.91; P trend = 0.001), and 1.51 (95% CI: 1.26-1.81; P trend <0.001), respectively. In the joint association analyses of two metals, individuals with high plasma levels of zinc and selenium had significantly lower risk of incident CVD in patients with T2D than those with low levels (HR = 0.77, 95% CI: 0.65-0.91).",
+        "effect_direction": "comparing extreme quartiles",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Similar results were obtained in the multiple-metal model, the HRs (95% CIs) for zinc, selenium, and strontium comparing extreme quartiles were 0.78 (95% CI: 0.65-0.93; P trend = 0.011), 0.76 (95% CI: 0.64-0.91; P trend = 0.001), and 1.51 (95% CI: 1.26-1.81; P trend <0.001), respectively.",
+        "outcome_definition": "Incident Cardiovascular disease",
+        "exposure_definition": "comparing extreme quartiles",
+        "design": "We conducted a prospective cohort study",
+        "timing": "During an average of 6.2 years follow-up",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://jamanetwork.com/journals/jama/fullarticle/1389613",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "31158596|Strontium|Cardiovascular disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 1114,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.26,
+        "ci_scale": "ratio",
+        "ci_upper": 1.81,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort study",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.51,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During an average of 6.2 years follow-up, 1114 participants developed CVD.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "comparison": {
+            "excerpt": "comparing extreme quartiles",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "confidence_interval": {
+            "excerpt": "Similar results were obtained in the multiple-metal model, the HRs (95% CIs) for zinc, selenium, and strontium comparing extreme quartiles were 0.78 (95% CI: 0.65-0.93; P trend = 0.011), 0.76 (95% CI: 0.64-0.91; P trend = 0.001), and 1.51 (95% CI: 1.26-1.81; P trend <0.001), respectively.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "We conducted a prospective cohort study",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "effect_size": {
+            "excerpt": "Similar results were obtained in the multiple-metal model, the HRs (95% CIs) for zinc, selenium, and strontium comparing extreme quartiles were 0.78 (95% CI: 0.65-0.93; P trend = 0.011), 0.76 (95% CI: 0.64-0.91; P trend = 0.001), and 1.51 (95% CI: 1.26-1.81; P trend <0.001), respectively. In the joint association analyses of two metals, individuals with high plasma levels of zinc and selenium had significantly lower risk of incident CVD in patients with T2D than those with low levels (HR = 0.77, 95% CI: 0.65-0.91).",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma concentrations of 23 metals were measured by inductively coupled plasma mass spectrometry (ICP-MS).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We conducted a prospective cohort study to investigate whether plasma levels of metals are associated with incident CVD risk in patients with T2D. In a prospective study of 3897 type 2 diabetes embedded in the Dongfeng-Tongji cohort, fasting blood samples were collected in 2008 at baseline and in 2013 in the first follow-up period.",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          },
+          "timing": {
+            "excerpt": "During an average of 6.2 years follow-up",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31158596/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 8.200116283245309e-06,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "patients with type 2 diabetes",
+        "reported_effect_type": "HR",
+        "standard_error": 0.09240351536340836,
+        "timing": "average 6.2 years follow-up",
+        "total_n": 3897,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "14c4b6ba70938c8196abea2a3c49e916b9202fe4d0cfb94781a8d2ed06a817dc",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "bb94a851876c48a6e0f1e7a1cb3d9f39adeadd7f3acc500cc6285d38c75717f1"
+      },
+      "Screening Record ID": "31158596|Strontium|Cardiovascular disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Strontium",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "39ef80210dba58549cb79fe9ffa71eaa4951f7315951bdc369a6a943f1a78edb",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Strontium",
+  "cancer": "Cardiovascular disease",
+  "disease": "Cardiovascular disease",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 1,
+    "canonical_track": "combined",
+    "pooling_records": 1
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "717154caded88e3c7555dae06c361b0439e011354b3d4433f0ff3f6e163930b7",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

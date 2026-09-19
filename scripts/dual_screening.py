@@ -35,6 +35,7 @@ from openai import OpenAI
 from effect_measure import normalize_effect_type
 from scripts.relaxed_poolability import complete as complete_quantitative, prefer_adjusted, POLICY_INSTRUCTIONS, VERSION as QUANTITATIVE_POLICY_VERSION
 from scripts import pdf_only_source_policy
+from scripts.incidence_endpoint import PROMPT_RULE as INCIDENCE_ENDPOINT_PROMPT
 from scripts.outcome_scope_policy import OUTCOME_SCOPE_INSTRUCTIONS
 
 
@@ -359,8 +360,11 @@ Neither exposure classification nor missing optional descriptors blocks pooling.
 
 
 from scripts.dietary_only_policy import PROMPT as DIETARY_ONLY_PROMPT
+FIRST_INSTRUCTIONS += "\n" + INCIDENCE_ENDPOINT_PROMPT + "\n"
 SECOND_INSTRUCTIONS += POLICY_INSTRUCTIONS + "\n" + DIETARY_ONLY_PROMPT + "\n" + OUTCOME_SCOPE_INSTRUCTIONS
 FULL_TEXT_INSTRUCTIONS += POLICY_INSTRUCTIONS + "\n" + DIETARY_ONLY_PROMPT + "\n" + OUTCOME_SCOPE_INSTRUCTIONS
+SECOND_INSTRUCTIONS += "\n" + INCIDENCE_ENDPOINT_PROMPT + "\n"
+FULL_TEXT_INSTRUCTIONS += "\n" + INCIDENCE_ENDPOINT_PROMPT + "\n"
 
 class ScreeningValidationError(ValueError):
     """A model response violated the screening packet contract."""

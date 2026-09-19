@@ -1,0 +1,965 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 1.43,
+    "ci_low": 1.09,
+    "ci_upp": 1.87,
+    "pi_low": null,
+    "pi_upp": null,
+    "interpretation": "Statistically significant (increased risk/odds)",
+    "i2": 0.0,
+    "tau2": 0.0,
+    "eggers_p": null,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [],
+    "baseline_risk": 0.4015,
+    "baseline_risk_percent": 40.15,
+    "results_interpretation": "The pooled analysis of 2 studies yielded an overall effect size of 1.43 (95% CI: 1.09–1.87), suggesting that l-arginine is associated with a higher risk of coronary heart disease. These findings were supported by low between-study heterogeneity (I² = 0.00%), indicating consistent findings across the included studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Venho B et al. (2002) [PMID: 12145007]</th>\n      <td>0.2469</td>\n      <td>0.2105</td>\n      <td>-0.1657</td>\n      <td>0.6595</td>\n      <td>-</td>\n      <td>1981.0</td>\n    </tr>\n    <tr>\n      <th>Bahadoran Z et al. (2016) [PMID: 26985233]</th>\n      <td>0.4392</td>\n      <td>0.1828</td>\n      <td>0.0809</td>\n      <td>0.7975</td>\n      <td>57.0</td>\n      <td>2284.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/l_arginine/forest_coronary_heart_disease_incidence_primary.png?t=7685",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/l_arginine/funnel_coronary_heart_disease_incidence_primary.png?t=9088",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "Effect ID": "combined:633c54b3d7e9f3303ad15cf4",
+      "Direct Exposure": "L-arginine",
+      "Displayed Exposure": "L-arginine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.486,
+      "Baseline Risk Basis": "reported_male",
+      "Study": "Venho B et al. (2002) [PMID: 12145007]",
+      "PMID": "12145007",
+      "PMCID": "",
+      "Effect Size": 1.28,
+      "Lower CI": 0.85,
+      "Upper CI": 1.94,
+      "P Value": 0.24093869373513294,
+      "Population": "Men aged 42-60 y free of prior coronary artery disease",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Arginine intake, blood pressure, and the incidence of acute coronary events in men: the Kuopio Ischaemic Heart Disease Risk Factor Study.",
+      "Authors": "Venho B, Voutilainen S, Valkonen VP, Virtanen J, Lakka TA, Rissanen TH, Ovaskainen ML, Laitinen M, Salonen JT",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2002",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/12145007/",
+      "Effect Type": "RR",
+      "SE": 0.2105158332199313,
+      "Sample Size": 1981,
+      "Cases": null,
+      "Estimated Cases": 963,
+      "Design": "cohort",
+      "Timing": "prediagnosis",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 72.7,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "assessed by a 4-d food intake record",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "confidence_interval": {
+          "excerpt": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "continent": {
+          "excerpt": "Finnish men aged 42-60 y",
+          "location": "abstract, background",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "design": {
+          "excerpt": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "effect_size": {
+          "excerpt": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "assessed by a 4-d food intake record",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "gender": {
+          "excerpt": "Dietary arginine intake is not associated with the risk of acute coronary events in middle-aged men in eastern Finland.",
+          "location": "abstract, conclusion",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease and who were examined in 1984-1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study (KIHD). The dietary arginine intake of 1981 men was assessed by a 4-d food intake record during the baseline phase of the KIHD.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        },
+        "timing": {
+          "excerpt": "assessed by a 4-d food intake record during the baseline phase of the KIHD",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/12145007/",
+      "extraction_supporting_text": {
+        "sample_size": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease and who were examined in 1984-1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study (KIHD). The dietary arginine intake of 1981 men was assessed by a 4-d food intake record during the baseline phase of the KIHD.",
+        "cases": "",
+        "effect_size": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+        "effect_direction": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles",
+        "design": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease",
+        "timing": "assessed by a 4-d food intake record during the baseline phase of the KIHD",
+        "continent": "Finnish men aged 42-60 y",
+        "gender": "Dietary arginine intake is not associated with the risk of acute coronary events in middle-aged men in eastern Finland.",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": 963,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 1981,
+        "risk": 0.486,
+        "risk_percent": 48.6,
+        "basis": "reported_male",
+        "gender": "male",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 1981,
+        "risk": 0.486,
+        "risk_percent": 48.6,
+        "basis": "reported_male",
+        "gender": "male",
+        "disease": "Coronary heart disease",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "12145007|L-arginine|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.85,
+        "ci_scale": "ratio",
+        "ci_upper": 1.94,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Finland",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 1.28,
+        "effect_type": "RR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "confidence_interval": {
+            "excerpt": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "continent": {
+            "excerpt": "Finnish men aged 42-60 y",
+            "location": "abstract, background",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "design": {
+            "excerpt": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "effect_size": {
+            "excerpt": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "assessed by a 4-d food intake record",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "gender": {
+            "excerpt": "Dietary arginine intake is not associated with the risk of acute coronary events in middle-aged men in eastern Finland.",
+            "location": "abstract, conclusion",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease and who were examined in 1984-1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study (KIHD). The dietary arginine intake of 1981 men was assessed by a 4-d food intake record during the baseline phase of the KIHD.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          },
+          "timing": {
+            "excerpt": "assessed by a 4-d food intake record during the baseline phase of the KIHD",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12145007/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.24093869373513294,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Men aged 42-60 y free of prior coronary artery disease",
+        "reported_effect_type": "RR",
+        "standard_error": 0.21051583321993128,
+        "timing": "prediagnosis",
+        "total_n": 1981,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "astra_adjudication": {
+        "confidence": "high",
+        "context_id": "12145007|L-arginine|Coronary heart disease",
+        "corrected_status": null,
+        "evidence": [
+          {
+            "field": "inclusion",
+            "quote": "We investigated this association in a prospective cohort study of men who were free of prior coronary artery disease and who were examined in 1984-1989 in the Kuopio Ischaemic Heart Disease Risk Factor Study (KIHD).",
+            "source_field": "abstract"
+          },
+          {
+            "field": "inclusion",
+            "quote": "The dietary arginine intake of 1981 men was assessed by a 4-d food intake record during the baseline phase of the KIHD.",
+            "source_field": "abstract"
+          },
+          {
+            "field": "poolability",
+            "quote": "Men in the highest quintile of dietary arginine intake (>or= 5691 mg/d) did not have a significantly lower risk of acute coronary events than did men in the 4 lower quintiles (relative risk after adjustment for potential coronary risk factors: 1.28; 95% CI: 0.85, 1.94).",
+            "source_field": "abstract"
+          }
+        ],
+        "explanation": "This is an eligible prospective human study of baseline dietary arginine intake and incident acute coronary events in men free of prior coronary artery disease. It is not a supplementation treatment study, and the separate blood-pressure analysis does not invalidate the coronary endpoint. The abstract reports a poolable adjusted relative risk for the highest intake quintile versus the four lower quintiles.",
+        "source_sufficient": true,
+        "verdict": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "decision_sha256": "7e1ad2c618c4d24ffd88259d03a0b70ab50142d8bf6f50e0abcc12faed74022c",
+        "kind": "astra",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "request_digest": "ce9305fcf671ea6a2ed639edd6d09ab4a8173cd49e2bb71dc98fda05de83612b",
+        "selected_source_sha256": "ba81a6abcd7c14b4160d2986909c6a8f93f91b406abe48dfce81d26ed5736e8d",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "1f8227f0c818a8fd5490a8b4847516075c21004ac5981f8d34d73def64e058f1",
+        "stage": "abstract"
+      },
+      "Screening Record ID": "12145007|L-arginine|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "L-arginine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "51a6c96dc44d296e2817d8f9993777e70ad0c5cbbffb34d8e98cd3fc28456b9d",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:60ede8ff7b1b18096517b624",
+      "Direct Exposure": "L-arginine",
+      "Displayed Exposure": "L-arginine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Coronary heart disease",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.4015,
+      "Baseline Risk Basis": "equal_weight_male_female",
+      "Study": "Bahadoran Z et al. (2016) [PMID: 26985233]",
+      "PMID": "26985233",
+      "PMCID": "PMC4793528",
+      "Effect Size": 1.9,
+      "Lower CI": 1.03,
+      "Upper CI": 3.58,
+      "P Value": 0.04342529132731268,
+      "Population": "Eligible adults participating in the Tehran Lipid and Glucose Study",
+      "Location": "Tehran",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Dietary L-arginine intake and the incidence of coronary heart disease: Tehran lipid and glucose study.",
+      "Authors": "Bahadoran Z, Mirmiran P, Tahmasebinejad Z, Azizi F",
+      "Journal": "Nutrition & metabolism",
+      "Year": "2016",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/26985233/",
+      "Effect Type": "HR",
+      "SE": 0.3178129822787071,
+      "Sample Size": 2284,
+      "Cases": 57,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "baseline dietary assessment with mean 4.7 years of follow-up",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 54.5,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "second tertile (1.45-1.78 g/d) versus first tertile (<1.45 g/d)",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Unclear",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary intake of L-arginine was assessed at baseline (2006-2008)",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "During a mean 4.7 ± 1.4 y of follow-up, 57 participants experienced CHD events.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "comparison": {
+          "excerpt": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d)",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "confidence_interval": {
+          "excerpt": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d) (HR = 1.90, 95 % CI = 1.03-3.58).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "Eligible adults (n = 2284) who participated in the Tehran Lipid and Glucose Study were followed for a mean of 4.7 years.",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "effect_size": {
+          "excerpt": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d) (HR = 1.90, 95 % CI = 1.03-3.58).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary intake of L-arginine was assessed at baseline (2006-2008)",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "participated in the Tehran Lipid and Glucose Study",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Eligible adults (n = 2284) who participated in the Tehran Lipid and Glucose Study were followed for a mean of 4.7 years.",
+          "location": "Abstract, second sentence",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        },
+        "timing": {
+          "excerpt": "Dietary intake of L-arginine was assessed at baseline (2006-2008)",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/26985233/",
+      "extraction_supporting_text": {
+        "sample_size": "Eligible adults (n = 2284) who participated in the Tehran Lipid and Glucose Study were followed for a mean of 4.7 years.",
+        "cases": "During a mean 4.7 ± 1.4 y of follow-up, 57 participants experienced CHD events.",
+        "effect_size": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d) (HR = 1.90, 95 % CI = 1.03-3.58).",
+        "effect_direction": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d)",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d) (HR = 1.90, 95 % CI = 1.03-3.58).",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d)",
+        "design": "Eligible adults (n = 2284) who participated in the Tehran Lipid and Glucose Study were followed for a mean of 4.7 years.",
+        "timing": "Dietary intake of L-arginine was assessed at baseline (2006-2008)",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "participated in the Tehran Lipid and Glucose Study"
+      },
+      "Baseline Risk Source": "https://pubmed.ncbi.nlm.nih.gov/10023892/",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "26985233|L-arginine|Coronary heart disease",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 57,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.03,
+        "ci_scale": "ratio",
+        "ci_upper": 3.58,
+        "comparison_type": "second tertile (1.45-1.78 g/d) versus first tertile (<1.45 g/d)",
+        "continent": null,
+        "country": null,
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 1.9,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "During a mean 4.7 ± 1.4 y of follow-up, 57 participants experienced CHD events.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "comparison": {
+            "excerpt": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d)",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "confidence_interval": {
+            "excerpt": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d) (HR = 1.90, 95 % CI = 1.03-3.58).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "Eligible adults (n = 2284) who participated in the Tehran Lipid and Glucose Study were followed for a mean of 4.7 years.",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "effect_size": {
+            "excerpt": "Participants in the 2(nd) tertile (1.45-1.78 g/d) had a significantly increased risk of CHD events compared to the participants in the 1(st) tertile (<1.45 g/d) (HR = 1.90, 95 % CI = 1.03-3.58).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary intake of L-arginine was assessed at baseline (2006-2008)",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "participated in the Tehran Lipid and Glucose Study",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Eligible adults (n = 2284) who participated in the Tehran Lipid and Glucose Study were followed for a mean of 4.7 years.",
+            "location": "Abstract, second sentence",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          },
+          "timing": {
+            "excerpt": "Dietary intake of L-arginine was assessed at baseline (2006-2008)",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26985233/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "NA",
+        "location": "Tehran",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.04342529132731268,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Eligible adults participating in the Tehran Lipid and Glucose Study",
+        "reported_effect_type": "HR",
+        "standard_error": 0.31781298227870713,
+        "timing": "baseline dietary assessment with mean 4.7 years of follow-up",
+        "total_n": 2284,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "c7db283389c571d58b4021cdbc348dec41b0615070d4a70ca23a221696485805",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "65505c0154872c317f1a9a4b04f05969c7caf464530f233f631a5db08275a66e"
+      },
+      "Screening Record ID": "26985233|L-arginine|Coronary heart disease#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "L-arginine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "e6815709dec7984d827efebbbec7b5cfe8936743e03717619d7a18cfa8cbd433",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:3fd3f693464e1597b4905b8c",
+      "Direct Exposure": "L-arginine",
+      "Displayed Exposure": "L-arginine",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Myocardial infarction",
+      "Displayed Disease": "Coronary heart disease",
+      "Disease Hierarchy Inherited": true,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": false,
+      "pool_in_parent_meta_analysis": false,
+      "Baseline Risk": 0.15,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Ward-Caviness CK et al. (2017) [PMID: 28255100]",
+      "PMID": "28255100",
+      "PMCID": "PMC5871235",
+      "Effect Size": 1.26,
+      "Lower CI": 1.11,
+      "Upper CI": 1.43,
+      "P Value": 0.00034842382399478435,
+      "Population": "Adults without a history of myocardial infarction at baseline",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Improvement of myocardial infarction risk prediction via inflammation-associated metabolite biomarkers.",
+      "Authors": "Ward-Caviness CK, Xu T, Aspelund T, Thorand B, Montrone C, Meisinger C, Dunger-Kaltenbach I, Zierer A, Yu Z, Helgadottir IR, Harris TB, Launer LJ, Ganna A, Lind L, Eiriksdottir G, Waldenberger M, Prehn C, Suhre K, Illig T, Adamski J, Ruepp A, Koenig W, Gudnason V, Emilsson V, Wang-Sattler R, Peters A",
+      "Journal": "Heart (British Cardiac Society)",
+      "Year": "2017",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/28255100/",
+      "Effect Type": "HR",
+      "SE": 0.064622215241118,
+      "Sample Size": 2257,
+      "Cases": 266,
+      "Estimated Cases": null,
+      "Design": "Prospective cohort study using three population-based cohorts",
+      "Timing": "Baseline serum metabolite measurement with prospective follow-up for incident myocardial infarction",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE), totalling 2257 participants without a history of MI at baseline, we identified metabolites associated with incident MI (266 cases).",
+          "location": "Abstract, methods/results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+        },
+        "comparison": {
+          "excerpt": "CI given for a 1 SD increase/decrease in the respective metabolite.",
+          "location": "Table 2 footnote",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+        },
+        "confidence_interval": {
+          "excerpt": "1.26 (1.11 to 1.43)",
+          "location": "Table 2, multivariable model, meta-analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+        },
+        "continent": {
+          "excerpt": "We incorporated samples from Germany and Iceland indicating that our associations generalise across European populations.",
+          "location": "Discussion, Strengths and limitations of our study",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+        },
+        "design": {
+          "excerpt": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE)",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+        },
+        "effect_size": {
+          "excerpt": "1.26 (1.11 to 1.43)",
+          "location": "Table 2, Risk of incident myocardial infarction via Cox regression models, multivariable model, meta-analysis, arginine",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "",
+          "location": "Methods, Metabolite quantification",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "",
+          "location": "Table 2, multivariable model, meta-analysis",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+        },
+        "sample_size": {
+          "excerpt": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE), totalling 2257 participants without a history of MI at baseline, we identified metabolites associated with incident MI (266 cases).",
+          "location": "Abstract, methods/results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+        },
+        "timing": {
+          "excerpt": "participants without a history of MI at baseline",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/",
+      "extraction_supporting_text": {
+        "sample_size": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE), totalling 2257 participants without a history of MI at baseline, we identified metabolites associated with incident MI (266 cases).",
+        "cases": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE), totalling 2257 participants without a history of MI at baseline, we identified metabolites associated with incident MI (266 cases).",
+        "effect_size": "1.26 (1.11 to 1.43)",
+        "effect_direction": "CI given for a 1 SD increase/decrease in the respective metabolite.",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "1.26 (1.11 to 1.43)",
+        "outcome_definition": "Incident Coronary heart disease",
+        "exposure_definition": "CI given for a 1 SD increase/decrease in the respective metabolite.",
+        "design": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE)",
+        "timing": "participants without a history of MI at baseline",
+        "continent": "We incorporated samples from Germany and Iceland indicating that our associations generalise across European populations.",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://academic.oup.com/eurheartj/article/46/13/1206/7926782; https://doi.org/10.1161/CIRCOUTCOMES.109.930776",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "28255100|L-arginine|Myocardial infarction",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 266,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.11,
+        "ci_scale": null,
+        "ci_upper": 1.43,
+        "comparison_type": "Higher versus lower",
+        "continent": "Europe",
+        "country": "Germany and Iceland",
+        "design": "Prospective cohort study using three population-based cohorts",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 1.26,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE), totalling 2257 participants without a history of MI at baseline, we identified metabolites associated with incident MI (266 cases).",
+            "location": "Abstract, methods/results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+          },
+          "comparison": {
+            "excerpt": "CI given for a 1 SD increase/decrease in the respective metabolite.",
+            "location": "Table 2 footnote",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+          },
+          "confidence_interval": {
+            "excerpt": "1.26 (1.11 to 1.43)",
+            "location": "Table 2, multivariable model, meta-analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+          },
+          "continent": {
+            "excerpt": "We incorporated samples from Germany and Iceland indicating that our associations generalise across European populations.",
+            "location": "Discussion, Strengths and limitations of our study",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+          },
+          "design": {
+            "excerpt": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE)",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+          },
+          "effect_size": {
+            "excerpt": "1.26 (1.11 to 1.43)",
+            "location": "Table 2, Risk of incident myocardial infarction via Cox regression models, multivariable model, meta-analysis, arginine",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "",
+            "location": "Methods, Metabolite quantification",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "",
+            "location": "Table 2, multivariable model, meta-analysis",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5871235/"
+          },
+          "sample_size": {
+            "excerpt": "Using three independent, prospective cohorts (KORA S4, KORA S2 and AGES-REFINE), totalling 2257 participants without a history of MI at baseline, we identified metabolites associated with incident MI (266 cases).",
+            "location": "Abstract, methods/results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+          },
+          "timing": {
+            "excerpt": "participants without a history of MI at baseline",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28255100/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.00034842382399478435,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "3.0×10^-4",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults without a history of myocardial infarction at baseline",
+        "reported_effect_type": "HR",
+        "timing": "Baseline serum metabolite measurement with prospective follow-up for incident myocardial infarction",
+        "total_n": 2257,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "4d4711c11988ce6b6cbf855c8111e07f1505efa54fef5f5a158400f3648b8325",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "31b03f7c35a4c1f3f8782596b373ac23e3959f624e881db8a17c7e80563e1d73"
+      },
+      "Screening Record ID": "28255100|L-arginine|Myocardial infarction#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "L-arginine",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "47102c9ef1ffb42e0f43442933b6fdfdee69feb4f6c6c87e8fde628cea8e0c2a",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "L-arginine",
+  "cancer": "Coronary heart disease",
+  "disease": "Coronary heart disease",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 3,
+    "canonical_track": "combined",
+    "pooling_records": 2
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "1def987f2685b2544b10804a1992c98ab365572fd018c528d783f2b0d71eeec1",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

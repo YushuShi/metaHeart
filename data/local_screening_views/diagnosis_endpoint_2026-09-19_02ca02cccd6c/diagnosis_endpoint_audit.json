@@ -1,0 +1,936 @@
+{
+  "correction_spec_sha256": "02ca02cccd6c91b3bc04a98c7aa18a17d889b3faeed864cd4d6ea5cb2558916a",
+  "corrections": [
+    {
+      "after": {
+        "cases": 630,
+        "ci_lower": 0.55,
+        "ci_upper": 0.95,
+        "comparison_type": "Highest versus lowest quintile",
+        "effect_size": 0.72,
+        "effect_type": "HR",
+        "endpoint": "Plasma phospholipid DHA quintile V versus I; incident total fatal and nonfatal coronary heart disease; multivariate+diet adjusted model.",
+        "p_value": null,
+        "sample_size": 2692
+      },
+      "before": {
+        "cases": 359,
+        "ci_lower": 0.41,
+        "ci_upper": 0.87,
+        "comparison_type": "Higher versus lower",
+        "effect_size": 0.6,
+        "endpoint_evidence": {
+          "excerpt": "0.60 (0.41–0.87)",
+          "location": "Table 2, Coronary Heart Disease Mortality",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698844/"
+        },
+        "p_value": 0.003
+      },
+      "context_id": "23546563|Docosahexaenoic acid|Coronary heart disease",
+      "decision": "replace_death_endpoint_with_first_incident_diagnosis",
+      "fulltext_evidence": [
+        {
+          "fields": [
+            "sample_size",
+            "population",
+            "eligibility"
+          ],
+          "location": "Full text, Participants",
+          "quote": "2,692 U.S. adults age 75±5 years, free of prevalent coronary heart disease (CHD), stroke, or heart failure."
+        },
+        {
+          "fields": [
+            "sample_size",
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, caption",
+          "quote": "Prospective Association of Plasma Phospholipid EPA, DPA and DHA Levels with Cardiovascular Mortality and Incident Cardiovascular Diseases among 2,692 US Adults."
+        },
+        {
+          "fields": [
+            "comparison"
+          ],
+          "location": "Table 2, abbreviation note",
+          "quote": "DHA=docosahexaenoic acid."
+        },
+        {
+          "fields": [
+            "effect_type",
+            "ci_level",
+            "ci_scale",
+            "comparison"
+          ],
+          "location": "Table 2, column header",
+          "quote": "Hazard Ratio (95% CI) According to Quintiles of Phospholipid Fatty Acids"
+        },
+        {
+          "fields": [
+            "comparison_direction",
+            "comparison",
+            "p_value_targets_selected_estimate"
+          ],
+          "location": "Table 2, column headers",
+          "quote": "P forTrend\n | I | II | III | IV | V"
+        },
+        {
+          "fields": [
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, selected endpoint heading",
+          "quote": "Total Fatal and Nonfatal Coronary Heart Disease (630 cases)"
+        },
+        {
+          "fields": [
+            "effect_size",
+            "ci_lower",
+            "ci_upper",
+            "reported_p_value",
+            "p_value_relation",
+            "comparison_direction"
+          ],
+          "location": "Table 2, Total Fatal and Nonfatal Coronary Heart Disease, DHA row",
+          "quote": "DHA | 1.00 (reference) | 0.94 (0.73–1.20) | 1.06 (0.83–1.35) | 0.83 (0.64–1.08) | 0.72 (0.55–0.95) | 0.010"
+        },
+        {
+          "fields": [
+            "comparison"
+          ],
+          "location": "Table 2, adjustment note",
+          "quote": "Hazard ratios (95%CI) were adjusted for the covariates in the multivariate+diet model in Table 1:"
+        }
+      ],
+      "pooling_display_gate": {
+        "Primary Estimate": "__MISSING__",
+        "display_only": true,
+        "manual_poolable": false,
+        "manual_pooling_eligible": "__MISSING__",
+        "manual_review_pending": true,
+        "policy_poolable": false,
+        "pool_in_disease_parent_meta_analysis": "__MISSING__",
+        "pool_in_exposure_parent_meta_analysis": "__MISSING__",
+        "pool_in_parent_meta_analysis": "__MISSING__",
+        "pooling_exclusion_reason": "__MISSING__",
+        "reconciliation_hold_reason": "no_verified_substantive_full_text",
+        "reconciliation_pooling_block": true,
+        "scientific_pooling_eligible": false,
+        "subexposure_pooling_selected": "__MISSING__",
+        "ui_display_only": true
+      },
+      "reason": "A matches the adjusted total incident CHD estimate; B uses the separate CHD mortality estimate. The retained Good JBI gate supports pooling, and the reported p is a trend test, unused for CI derivation.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3698844&retmode=xml"
+    },
+    {
+      "after": {
+        "cases": 406,
+        "ci_lower": 0.59,
+        "ci_upper": 1.18,
+        "comparison_type": "Highest versus lowest quintile",
+        "effect_size": 0.84,
+        "effect_type": "HR",
+        "endpoint": "Plasma phospholipid DHA quintile V versus I; incident total fatal and nonfatal stroke; multivariate+diet adjusted model.",
+        "p_value": null,
+        "sample_size": 2692
+      },
+      "before": {
+        "cases": 130,
+        "ci_lower": 0.32,
+        "ci_upper": 1.2,
+        "comparison_type": "Higher versus lower",
+        "effect_size": 0.62,
+        "endpoint_evidence": {
+          "excerpt": "0.62 (0.32–1.20)",
+          "location": "Table 2, Stroke Mortality",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698844/"
+        },
+        "p_value": 0.082
+      },
+      "context_id": "23546563|Docosahexaenoic acid|Stroke",
+      "decision": "replace_death_endpoint_with_first_incident_diagnosis",
+      "fulltext_evidence": [
+        {
+          "fields": [
+            "sample_size",
+            "population",
+            "eligibility"
+          ],
+          "location": "Full text, Participants",
+          "quote": "2,692 U.S. adults age 75±5 years, free of prevalent coronary heart disease (CHD), stroke, or heart failure."
+        },
+        {
+          "fields": [
+            "sample_size",
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, caption",
+          "quote": "Prospective Association of Plasma Phospholipid EPA, DPA and DHA Levels with Cardiovascular Mortality and Incident Cardiovascular Diseases among 2,692 US Adults."
+        },
+        {
+          "fields": [
+            "comparison"
+          ],
+          "location": "Table 2, abbreviation note",
+          "quote": "DHA=docosahexaenoic acid."
+        },
+        {
+          "fields": [
+            "effect_type",
+            "ci_level",
+            "ci_scale",
+            "comparison"
+          ],
+          "location": "Table 2, column header",
+          "quote": "Hazard Ratio (95% CI) According to Quintiles of Phospholipid Fatty Acids"
+        },
+        {
+          "fields": [
+            "comparison_direction",
+            "comparison",
+            "p_value_targets_selected_estimate"
+          ],
+          "location": "Table 2, column headers",
+          "quote": "P forTrend\n | I | II | III | IV | V"
+        },
+        {
+          "fields": [
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, selected endpoint heading",
+          "quote": "Total Fatal and Nonfatal Stroke (406 cases)"
+        },
+        {
+          "fields": [
+            "effect_size",
+            "ci_lower",
+            "ci_upper",
+            "reported_p_value",
+            "p_value_relation",
+            "comparison_direction"
+          ],
+          "location": "Table 2, Total Fatal and Nonfatal Stroke, DHA row",
+          "quote": "DHA | 1.00 (reference) | 1.08 (0.80–1.46) | 1.08 (0.80–1.45) | 0.74 (0.53–1.03) | 0.84 (0.59–1.18) | 0.092"
+        },
+        {
+          "fields": [
+            "comparison"
+          ],
+          "location": "Table 2, adjustment note",
+          "quote": "Hazard ratios (95%CI) were adjusted for the covariates in the multivariate+diet model in Table 1:"
+        }
+      ],
+      "pooling_display_gate": {
+        "Primary Estimate": "__MISSING__",
+        "display_only": true,
+        "manual_poolable": false,
+        "manual_pooling_eligible": "__MISSING__",
+        "manual_review_pending": true,
+        "policy_poolable": false,
+        "pool_in_disease_parent_meta_analysis": "__MISSING__",
+        "pool_in_exposure_parent_meta_analysis": "__MISSING__",
+        "pool_in_parent_meta_analysis": "__MISSING__",
+        "pooling_exclusion_reason": "__MISSING__",
+        "reconciliation_hold_reason": "no_verified_substantive_full_text",
+        "reconciliation_pooling_block": true,
+        "scientific_pooling_eligible": false,
+        "subexposure_pooling_selected": "__MISSING__",
+        "ui_display_only": true
+      },
+      "reason": "B matches the adjusted total incident stroke estimate; A uses the separate stroke mortality estimate. The null finding remains eligible with the retained Good JBI gate, and the reported p is a trend test, unused for CI derivation.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3698844&retmode=xml"
+    },
+    {
+      "after": {
+        "cases": 630,
+        "ci_lower": 0.63,
+        "ci_upper": 1.05,
+        "comparison_type": "Highest versus lowest quintile",
+        "effect_size": 0.82,
+        "effect_type": "HR",
+        "endpoint": "Plasma phospholipid omega-3 DPA quintile V versus I; incident total fatal and nonfatal coronary heart disease; multivariate+diet adjusted model.",
+        "p_value": null,
+        "sample_size": 2692
+      },
+      "before": {
+        "cases": 359,
+        "ci_lower": 0.56,
+        "ci_upper": 1.11,
+        "comparison_type": "Higher versus lower",
+        "effect_size": 0.79,
+        "endpoint_evidence": {
+          "excerpt": "0.79 (0.56–1.11)",
+          "location": "Table 2, Coronary Heart Disease Mortality",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698844/"
+        },
+        "p_value": 0.36
+      },
+      "context_id": "23546563|Docosapentaenoic acid (omega-3)|Coronary heart disease",
+      "decision": "replace_death_endpoint_with_first_incident_diagnosis",
+      "fulltext_evidence": [
+        {
+          "fields": [
+            "sample_size",
+            "population",
+            "eligibility"
+          ],
+          "location": "Full text, Participants",
+          "quote": "2,692 U.S. adults age 75±5 years, free of prevalent coronary heart disease (CHD), stroke, or heart failure."
+        },
+        {
+          "fields": [
+            "sample_size",
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, caption",
+          "quote": "Prospective Association of Plasma Phospholipid EPA, DPA and DHA Levels with Cardiovascular Mortality and Incident Cardiovascular Diseases among 2,692 US Adults."
+        },
+        {
+          "fields": [
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Full text, Background",
+          "quote": "docosapentaenoic acid (DPA/22:5n-3)"
+        },
+        {
+          "fields": [
+            "effect_type",
+            "ci_level",
+            "ci_scale",
+            "comparison"
+          ],
+          "location": "Table 2, column header",
+          "quote": "Hazard Ratio (95% CI) According to Quintiles of Phospholipid Fatty Acids"
+        },
+        {
+          "fields": [
+            "comparison_direction",
+            "comparison",
+            "p_value_targets_selected_estimate"
+          ],
+          "location": "Table 2, column headers",
+          "quote": "P forTrend\n | I | II | III | IV | V"
+        },
+        {
+          "fields": [
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, selected endpoint heading",
+          "quote": "Total Fatal and Nonfatal Coronary Heart Disease (630 cases)"
+        },
+        {
+          "fields": [
+            "effect_size",
+            "ci_lower",
+            "ci_upper",
+            "reported_p_value",
+            "p_value_relation",
+            "comparison_direction"
+          ],
+          "location": "Table 2, Total Fatal and Nonfatal Coronary Heart Disease, DPA row",
+          "quote": "DPA | 1.00 (reference) | 0.72 (0.56–0.93) | 0.88 (0.69–1.13) | 0.82 (0.64–1.05) | 0.82 (0.63–1.05) | 0.28"
+        },
+        {
+          "fields": [
+            "comparison"
+          ],
+          "location": "Table 2, adjustment note",
+          "quote": "Hazard ratios (95%CI) were adjusted for the covariates in the multivariate+diet model in Table 1:"
+        }
+      ],
+      "pooling_display_gate": {
+        "Primary Estimate": "__MISSING__",
+        "display_only": true,
+        "manual_poolable": false,
+        "manual_pooling_eligible": "__MISSING__",
+        "manual_review_pending": true,
+        "policy_poolable": false,
+        "pool_in_disease_parent_meta_analysis": "__MISSING__",
+        "pool_in_exposure_parent_meta_analysis": "__MISSING__",
+        "pool_in_parent_meta_analysis": "__MISSING__",
+        "pooling_exclusion_reason": "__MISSING__",
+        "reconciliation_hold_reason": "no_verified_substantive_full_text",
+        "reconciliation_pooling_block": true,
+        "scientific_pooling_eligible": false,
+        "subexposure_pooling_selected": "__MISSING__",
+        "ui_display_only": true
+      },
+      "reason": "A matches the adjusted total incident CHD estimate; B uses the separate CHD mortality estimate. The null finding remains eligible with the retained Good JBI gate, and the reported p is a trend test, unused for CI derivation.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3698844&retmode=xml"
+    },
+    {
+      "after": {
+        "cases": 406,
+        "ci_lower": 0.55,
+        "ci_upper": 1.01,
+        "comparison_type": "Highest versus lowest quintile",
+        "effect_size": 0.74,
+        "effect_type": "HR",
+        "endpoint": "Plasma phospholipid omega-3 DPA quintile V versus I; incident total fatal and nonfatal stroke; multivariate+diet adjusted model.",
+        "p_value": null,
+        "sample_size": 2692
+      },
+      "before": {
+        "cases": 130,
+        "ci_lower": 0.31,
+        "ci_upper": 0.92,
+        "comparison_type": "Higher versus lower",
+        "effect_size": 0.53,
+        "endpoint_evidence": {
+          "excerpt": "0.53 (0.31–0.92)",
+          "location": "Table 2, Stroke Mortality",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698844/"
+        },
+        "p_value": 0.056
+      },
+      "context_id": "23546563|Docosapentaenoic acid (omega-3)|Stroke",
+      "decision": "replace_death_endpoint_with_first_incident_diagnosis",
+      "fulltext_evidence": [
+        {
+          "fields": [
+            "sample_size",
+            "population",
+            "eligibility"
+          ],
+          "location": "Full text, Participants",
+          "quote": "2,692 U.S. adults age 75±5 years, free of prevalent coronary heart disease (CHD), stroke, or heart failure."
+        },
+        {
+          "fields": [
+            "sample_size",
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, caption",
+          "quote": "Prospective Association of Plasma Phospholipid EPA, DPA and DHA Levels with Cardiovascular Mortality and Incident Cardiovascular Diseases among 2,692 US Adults."
+        },
+        {
+          "fields": [
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Full text, Background",
+          "quote": "docosapentaenoic acid (DPA/22:5n-3)"
+        },
+        {
+          "fields": [
+            "effect_type",
+            "ci_level",
+            "ci_scale",
+            "comparison"
+          ],
+          "location": "Table 2, column header",
+          "quote": "Hazard Ratio (95% CI) According to Quintiles of Phospholipid Fatty Acids"
+        },
+        {
+          "fields": [
+            "comparison_direction",
+            "comparison",
+            "p_value_targets_selected_estimate"
+          ],
+          "location": "Table 2, column headers",
+          "quote": "P forTrend\n | I | II | III | IV | V"
+        },
+        {
+          "fields": [
+            "comparison",
+            "eligibility"
+          ],
+          "location": "Table 2, selected endpoint heading",
+          "quote": "Total Fatal and Nonfatal Stroke (406 cases)"
+        },
+        {
+          "fields": [
+            "effect_size",
+            "ci_lower",
+            "ci_upper",
+            "reported_p_value",
+            "p_value_relation",
+            "comparison_direction"
+          ],
+          "location": "Table 2, Total Fatal and Nonfatal Stroke, DPA row",
+          "quote": "DPA | 1.00 (reference) | 0.71 (0.53–0.97) | 0.70 (0.52–0.95) | 0.85 (0.64–1.15) | 0.74 (0.55–1.01) | 0.180"
+        },
+        {
+          "fields": [
+            "comparison"
+          ],
+          "location": "Table 2, adjustment note",
+          "quote": "Hazard ratios (95%CI) were adjusted for the covariates in the multivariate+diet model in Table 1:"
+        }
+      ],
+      "pooling_display_gate": {
+        "Primary Estimate": "__MISSING__",
+        "display_only": true,
+        "manual_poolable": false,
+        "manual_pooling_eligible": "__MISSING__",
+        "manual_review_pending": true,
+        "policy_poolable": false,
+        "pool_in_disease_parent_meta_analysis": "__MISSING__",
+        "pool_in_exposure_parent_meta_analysis": "__MISSING__",
+        "pool_in_parent_meta_analysis": "__MISSING__",
+        "pooling_exclusion_reason": "__MISSING__",
+        "reconciliation_hold_reason": "no_verified_substantive_full_text",
+        "reconciliation_pooling_block": true,
+        "scientific_pooling_eligible": false,
+        "subexposure_pooling_selected": "__MISSING__",
+        "ui_display_only": true
+      },
+      "reason": "B matches the adjusted total incident stroke estimate; A uses the separate stroke mortality estimate. The null finding remains eligible with the retained Good JBI gate, and the reported p is a trend test, unused for CI derivation.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3698844&retmode=xml"
+    },
+    {
+      "after": {
+        "cases": 720,
+        "ci_lower": 0.69,
+        "ci_upper": 1.14,
+        "comparison_type": "Highest versus lowest quintile (quintile 5 versus quintile 1)",
+        "effect_size": 0.89,
+        "effect_type": "HR",
+        "endpoint": "Baseline plasma phospholipid arachidonic acid and incident total fatal and nonfatal coronary heart disease; multivariable-adjusted model.",
+        "p_value": null,
+        "sample_size": 2792
+      },
+      "before": {
+        "cases": 720,
+        "ci_lower": 0.7,
+        "ci_upper": 1.34,
+        "comparison_type": "Higher versus lower",
+        "effect_size": 0.97,
+        "endpoint_evidence": {
+          "excerpt": "Circulating GLA, DGLA, and AA were not significantly associated with total or cause-specific mortality; e.g., for AA and CHD death, the extreme-quintile HR was 0.97 (95%CI=0.70–1.34, P -trend=0.87).",
+          "location": "Table 2, Total fatal and nonfatal CHD",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4189990/"
+        },
+        "p_value": 0.8541119177059666
+      },
+      "context_id": "25124495|Arachidonic acid|Coronary heart disease",
+      "decision": "replace_death_endpoint_with_first_incident_diagnosis",
+      "fulltext_evidence": [
+        {
+          "fields": [
+            "eligibility",
+            "population",
+            "exposure",
+            "sample_size"
+          ],
+          "location": "Abstract",
+          "quote": "Among 2792 participants(aged ≥65 years) free of cardiovascular disease at baseline, plasma phospholipid n-6 PUFA were measured at baseline using standardized methods."
+        },
+        {
+          "fields": [
+            "sample_size",
+            "population"
+          ],
+          "location": "Full text, Table 2 caption",
+          "quote": "Relative Risk of Cardiovascular Mortality and Incident Cardiovascular Disease According to Plasma Phospholipid n-6 Polyunsaturated Fatty Acids among 2792 US Adults."
+        },
+        {
+          "fields": [
+            "exposure"
+          ],
+          "location": "Full text, Table 2 abbreviation definitions",
+          "quote": "AA, arachidonic acid"
+        },
+        {
+          "fields": [
+            "effect_type",
+            "ci_level",
+            "ci_scale",
+            "comparison"
+          ],
+          "location": "Full text, Table 2 column header",
+          "quote": "Multivariable hazard ratio (95% CI), by quintiles of plasma phospholipid fatty acid levels*"
+        },
+        {
+          "fields": [
+            "comparison",
+            "comparison_direction"
+          ],
+          "location": "Full text, Table 2 quintile column labels",
+          "quote": "1 | 2 | 3 | 4 | 5 | Ptrend†"
+        },
+        {
+          "fields": [
+            "eligibility",
+            "outcome_identity"
+          ],
+          "location": "Full text, Table 2 selected endpoint heading",
+          "quote": "Total fatal and nonfatal CHD (720 cases)‖"
+        },
+        {
+          "fields": [
+            "effect_size",
+            "ci_lower",
+            "ci_upper",
+            "comparison"
+          ],
+          "location": "Full text, Table 2, Total fatal and nonfatal CHD, AA row; quintile 5 versus quintile 1",
+          "quote": "AA | 1.0 (Reference) | 0.98 (0.78, 1.24) | 1.00 (0.80, 1.27) | 1.09 (0.86, 1.37) | 0.89 (0.69, 1.14) | 0.59"
+        },
+        {
+          "fields": [
+            "eligibility",
+            "outcome_identity"
+          ],
+          "location": "Full text, Statistical Analysis",
+          "quote": "Cox proportional-hazards model were used to estimate hazard ratios (HRs), with time-at-risk until first event"
+        },
+        {
+          "fields": [
+            "outcome_identity",
+            "pooling_eligibility"
+          ],
+          "location": "Full text, Methods and Results summary",
+          "quote": "for AA and CHD death, the extreme-quintile HR was 0.97 (95%CI=0.70–1.34, P-trend=0.87)."
+        },
+        {
+          "fields": [
+            "outcome_identity",
+            "pooling_eligibility"
+          ],
+          "location": "Full text, Table 2 footnote ‖",
+          "quote": "Analyses of incident CHD deaths included an additional 125 deaths that occurred with additional follow-up after an incident nonfatal myocardial infarction."
+        }
+      ],
+      "pooling_display_gate": {
+        "Primary Estimate": "__MISSING__",
+        "display_only": true,
+        "manual_poolable": false,
+        "manual_pooling_eligible": "__MISSING__",
+        "manual_review_pending": true,
+        "policy_poolable": false,
+        "pool_in_disease_parent_meta_analysis": "__MISSING__",
+        "pool_in_exposure_parent_meta_analysis": "__MISSING__",
+        "pool_in_parent_meta_analysis": "__MISSING__",
+        "pooling_exclusion_reason": "__MISSING__",
+        "reconciliation_hold_reason": "Available full text did not resolve all disputed fields.",
+        "reconciliation_pooling_block": true,
+        "scientific_pooling_eligible": false,
+        "subexposure_pooling_selected": "__MISSING__",
+        "ui_display_only": true
+      },
+      "reason": "Candidate B selected total CHD mortality, including deaths after an earlier nonfatal myocardial infarction, rather than the separately reported first-event CHD estimate. The corrected incident-CHD bundle is poolable with the existing Good JBI assessment retained; trend and reconstructed p-values are not used.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4189990&retmode=xml"
+    },
+    {
+      "after": {
+        "cases": 720,
+        "ci_lower": 0.84,
+        "ci_upper": 1.37,
+        "comparison_type": "Highest versus lowest quintile (quintile 5 versus quintile 1)",
+        "effect_size": 1.07,
+        "effect_type": "HR",
+        "endpoint": "Baseline plasma phospholipid dihomo-gamma-linolenic acid and incident total fatal and nonfatal coronary heart disease; multivariable-adjusted model.",
+        "p_value": null,
+        "sample_size": 2792
+      },
+      "before": {
+        "cases": 720,
+        "ci_lower": 0.75,
+        "ci_upper": 1.39,
+        "comparison_type": "Higher versus lower",
+        "effect_size": 1.02,
+        "endpoint_evidence": {
+          "excerpt": "1.02 (0.75, 1.39)",
+          "location": "Table 2, Total fatal and nonfatal CHD",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4189990/"
+        },
+        "p_value": 0.899879905258965
+      },
+      "context_id": "25124495|Dihomo-gamma-linolenic acid|Coronary heart disease",
+      "decision": "replace_death_endpoint_with_first_incident_diagnosis",
+      "fulltext_evidence": [
+        {
+          "fields": [
+            "eligibility",
+            "population",
+            "exposure",
+            "sample_size"
+          ],
+          "location": "Abstract",
+          "quote": "Among 2792 participants(aged ≥65 years) free of cardiovascular disease at baseline, plasma phospholipid n-6 PUFA were measured at baseline using standardized methods."
+        },
+        {
+          "fields": [
+            "sample_size",
+            "population"
+          ],
+          "location": "Full text, Table 2 caption",
+          "quote": "Relative Risk of Cardiovascular Mortality and Incident Cardiovascular Disease According to Plasma Phospholipid n-6 Polyunsaturated Fatty Acids among 2792 US Adults."
+        },
+        {
+          "fields": [
+            "exposure"
+          ],
+          "location": "Full text, Table 2 abbreviation definitions",
+          "quote": "DGLA, di-homo-γ-linolenic acid."
+        },
+        {
+          "fields": [
+            "effect_type",
+            "ci_level",
+            "ci_scale",
+            "comparison"
+          ],
+          "location": "Full text, Table 2 column header",
+          "quote": "Multivariable hazard ratio (95% CI), by quintiles of plasma phospholipid fatty acid levels*"
+        },
+        {
+          "fields": [
+            "comparison",
+            "comparison_direction"
+          ],
+          "location": "Full text, Table 2 quintile column labels",
+          "quote": "1 | 2 | 3 | 4 | 5 | Ptrend†"
+        },
+        {
+          "fields": [
+            "eligibility",
+            "outcome_identity"
+          ],
+          "location": "Full text, Table 2 selected endpoint heading",
+          "quote": "Total fatal and nonfatal CHD (720 cases)‖"
+        },
+        {
+          "fields": [
+            "effect_size",
+            "ci_lower",
+            "ci_upper",
+            "comparison"
+          ],
+          "location": "Full text, Table 2, Total fatal and nonfatal CHD, DGLA row; quintile 5 versus quintile 1",
+          "quote": "DGLA | 1.0 (Reference) | 0.91 (0.72, 1.16) | 0.89 (0.70, 1.13) | 0.84 (0.65, 1.08) | 1.07 (0.84, 1.37) | 0.57"
+        },
+        {
+          "fields": [
+            "eligibility",
+            "outcome_identity"
+          ],
+          "location": "Full text, Statistical Analysis",
+          "quote": "Cox proportional-hazards model were used to estimate hazard ratios (HRs), with time-at-risk until first event"
+        },
+        {
+          "fields": [
+            "outcome_identity",
+            "pooling_eligibility"
+          ],
+          "location": "Full text, Table 2, Total CHD Mortality, DGLA row",
+          "quote": "DGLA | 1.0 (Reference) | 0.90 (0.66, 1.21) | 0.90 (0.67, 1.23) | 0.73 (0.52, 1.02) | 1.02 (0.75, 1.39) | 0.94"
+        },
+        {
+          "fields": [
+            "outcome_identity",
+            "pooling_eligibility"
+          ],
+          "location": "Full text, Table 2 footnote ‖",
+          "quote": "Analyses of incident CHD deaths included an additional 125 deaths that occurred with additional follow-up after an incident nonfatal myocardial infarction."
+        }
+      ],
+      "pooling_display_gate": {
+        "Primary Estimate": "__MISSING__",
+        "display_only": true,
+        "manual_poolable": false,
+        "manual_pooling_eligible": "__MISSING__",
+        "manual_review_pending": true,
+        "policy_poolable": false,
+        "pool_in_disease_parent_meta_analysis": "__MISSING__",
+        "pool_in_exposure_parent_meta_analysis": "__MISSING__",
+        "pool_in_parent_meta_analysis": "__MISSING__",
+        "pooling_exclusion_reason": "__MISSING__",
+        "reconciliation_hold_reason": "Available full text did not resolve all disputed fields.",
+        "reconciliation_pooling_block": true,
+        "scientific_pooling_eligible": false,
+        "subexposure_pooling_selected": "__MISSING__",
+        "ui_display_only": true
+      },
+      "reason": "Candidate A selected total CHD mortality, including deaths after an earlier nonfatal myocardial infarction, rather than the separately reported first-event CHD estimate. The corrected incident-CHD bundle is poolable with the existing Good JBI assessment retained; trend and reconstructed p-values are not used.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4189990&retmode=xml"
+    }
+  ],
+  "created_at": "2026-09-19T16:23:03.309023+00:00",
+  "endpoint_rule": "INCIDENCE ENDPOINT RULE FOR TIME-TO-EVENT ESTIMATES:\nFor every HR (and any other survival/time-to-event estimate), identify the\nmodeled failure event rather than inferring the outcome from the effect label.\nInclude an estimate when time runs to a first diagnosis or first incident event\nof the requested cardiovascular disease in people free of that disease at\nbaseline. A fatal first myocardial infarction or other fatal first heart event\nis eligible when the requested disease is diagnosed at that event; an incident\nendpoint may therefore combine fatal and nonfatal first events. Exclude\nmortality only when the death is not demonstrably the first incident disease\nevent, and exclude time from an earlier diagnosis to death, overall or\ndisease-free survival, recurrence, and progression as S2-WRONG-OUTCOME. A paper\nmay discuss mortality or survival and still contribute a separately reported\nincidence HR, but the selected estimate must itself model time to the first\nrequested disease event.",
+  "interpretation": {
+    "exclude": "Pure mortality not demonstrably the first incident disease event, post-diagnosis survival, recurrence, or progression.",
+    "include": "First diagnosis/first incident disease events, including a fatal first event diagnosed at that event and composite fatal-plus-nonfatal first-event endpoints."
+  },
+  "parent_coverage_sha256": "cec00c29d6d6934da23415866cbf1a690272c5342576eaa8d25a3192a1a97da0",
+  "parent_view_id": "historical_reviewed_2026-09-14_70482729fe22",
+  "policy_version": "incident-diagnosis-endpoint-2026-09-19-v1",
+  "pooling_gates_preserved": true,
+  "receipt_sha256": "9e1e51b77f59d0635b425f2ecddcfa4ec051ffb53e86717a266ff62f5739ff2b",
+  "retained_disease_mismatch_exclusions": [
+    {
+      "context_id": "25124495|Arachidonic acid|Cardiovascular disease",
+      "decision": "retain_exclusion",
+      "reason": "No separately reported composite cardiovascular-disease first-event estimate; component CHD/stroke rows remain in their exact disease scopes."
+    },
+    {
+      "context_id": "25124495|Dihomo-gamma-linolenic acid|Cardiovascular disease",
+      "decision": "retain_exclusion",
+      "reason": "No separately reported composite cardiovascular-disease first-event estimate; component CHD/stroke rows remain in their exact disease scopes."
+    },
+    {
+      "context_id": "25124495|Gamma-linolenic acid|Cardiovascular disease",
+      "decision": "retain_exclusion",
+      "reason": "No separately reported composite cardiovascular-disease first-event estimate; component CHD/stroke rows remain in their exact disease scopes."
+    },
+    {
+      "context_id": "25124495|Linoleic acid|Cardiovascular disease",
+      "decision": "retain_exclusion",
+      "reason": "No separately reported composite cardiovascular-disease first-event estimate; component CHD/stroke rows remain in their exact disease scopes."
+    }
+  ],
+  "retained_first_event_rows": [
+    {
+      "basis": "Total Fatal and Nonfatal Coronary Heart Disease (630 cases) ‡",
+      "bundle": {
+        "cases": 630,
+        "ci_lower": 0.58,
+        "ci_upper": 1,
+        "effect_size": 0.76,
+        "effect_type": "HR",
+        "sample_size": 2692
+      },
+      "context_id": "23546563|Eicosapentaenoic acid|Coronary heart disease",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "active_agreement_fulltext_evidence",
+      "source_quote": "Total Fatal and Nonfatal Coronary Heart Disease (630 cases) ‡"
+    },
+    {
+      "basis": "Total Fatal and Nonfatal Stroke (406 cases) §",
+      "bundle": {
+        "cases": 406,
+        "ci_lower": 0.76,
+        "ci_upper": 1.45,
+        "effect_size": 1.05,
+        "effect_type": "HR",
+        "sample_size": 2692
+      },
+      "context_id": "23546563|Eicosapentaenoic acid|Stroke",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "active_agreement_fulltext_evidence",
+      "source_quote": "Total Fatal and Nonfatal Stroke (406 cases) §"
+    },
+    {
+      "basis": "Baseline plasma phospholipid arachidonic acid and incident total fatal and nonfatal stroke; multivariable-adjusted model.",
+      "bundle": {
+        "cases": 463,
+        "ci_lower": 0.78,
+        "ci_upper": 1.45,
+        "effect_size": 1.06,
+        "effect_type": "HR",
+        "sample_size": 2792
+      },
+      "context_id": "25124495|Arachidonic acid|Stroke",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "later_shared_fulltext_adjudication",
+      "source_quote": "Total fatal and nonfatal stroke (463 cases)#"
+    },
+    {
+      "basis": "Baseline plasma phospholipid dihomo-gamma-linolenic acid and incident total fatal and nonfatal stroke; multivariable-adjusted model.",
+      "bundle": {
+        "cases": 463,
+        "ci_lower": 0.63,
+        "ci_upper": 1.18,
+        "effect_size": 0.87,
+        "effect_type": "HR",
+        "sample_size": 2792
+      },
+      "context_id": "25124495|Dihomo-gamma-linolenic acid|Stroke",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "later_shared_fulltext_adjudication",
+      "source_quote": "Total fatal and nonfatal stroke (463 cases)#"
+    },
+    {
+      "basis": "Baseline plasma phospholipid gamma-linolenic acid and incident total fatal and nonfatal coronary heart disease; multivariable-adjusted model.",
+      "bundle": {
+        "cases": 720,
+        "ci_lower": 0.91,
+        "ci_upper": 1.47,
+        "effect_size": 1.16,
+        "effect_type": "HR",
+        "sample_size": 2792
+      },
+      "context_id": "25124495|Gamma-linolenic acid|Coronary heart disease",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "later_shared_fulltext_adjudication",
+      "source_quote": "Total fatal and nonfatal CHD (720 cases)‖"
+    },
+    {
+      "basis": "Baseline plasma phospholipid gamma-linolenic acid and incident total fatal and nonfatal stroke; multivariable-adjusted model.",
+      "bundle": {
+        "cases": 463,
+        "ci_lower": 0.76,
+        "ci_upper": 1.41,
+        "effect_size": 1.03,
+        "effect_type": "HR",
+        "sample_size": 2792
+      },
+      "context_id": "25124495|Gamma-linolenic acid|Stroke",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "later_shared_fulltext_adjudication",
+      "source_quote": "Total fatal and nonfatal stroke (463 cases)#"
+    },
+    {
+      "basis": "Baseline plasma phospholipid linoleic acid and incident total fatal and nonfatal coronary heart disease; multivariable-adjusted model.",
+      "bundle": {
+        "cases": 720,
+        "ci_lower": 0.76,
+        "ci_upper": 1.27,
+        "effect_size": 0.98,
+        "effect_type": "HR",
+        "sample_size": 2792
+      },
+      "context_id": "25124495|Linoleic acid|Coronary heart disease",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "later_shared_fulltext_adjudication",
+      "source_quote": "Total fatal and nonfatal CHD (720 cases)‖"
+    },
+    {
+      "basis": "Baseline plasma phospholipid linoleic acid and incident total fatal and nonfatal stroke; multivariable-adjusted model.",
+      "bundle": {
+        "cases": 463,
+        "ci_lower": 0.67,
+        "ci_upper": 1.27,
+        "effect_size": 0.92,
+        "effect_type": "HR",
+        "sample_size": 2792
+      },
+      "context_id": "25124495|Linoleic acid|Stroke",
+      "decision": "retain",
+      "endpoint_classification": "eligible_first_incident_diagnosis",
+      "fatal_first_events_eligible": true,
+      "source_kind": "later_shared_fulltext_adjudication",
+      "source_quote": "Total fatal and nonfatal stroke (463 cases)#"
+    }
+  ],
+  "schema_version": 1,
+  "source_review_file": "outputs/astra_resume_2026-09-16/all_review_results.json",
+  "source_review_sha256": "f6117766c769ff7101d0562ae69bd716329dfc65862bdfba89f35928191c8c4d",
+  "view_id": "diagnosis_endpoint_2026-09-19_02ca02cccd6c"
+}

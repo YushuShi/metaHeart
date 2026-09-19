@@ -1,0 +1,710 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.43,
+    "ci_low": 0.32,
+    "ci_upp": 0.56,
+    "interpretation": "statistically significant (decreased risk/odds)",
+    "baseline_risk": 0.277,
+    "baseline_risk_percent": 27.7
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n      <th>Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pooled Result (Single Study)</th>\n      <td>401</td>\n      <td>801</td>\n      <td>0.42578</td>\n      <td>0.319009</td>\n      <td>0.563731</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/tea/forest_atrial_fibrillation_incidence_primary.png?t=5382",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/tea/funnel_atrial_fibrillation_incidence_primary.png?t=3807",
+  "baujat_plot_url": null,
+  "studies": [
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Tea",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:5c4202125a9c4cb319ccc6b6",
+      "Direct Exposure": "Tea",
+      "Displayed Exposure": "Tea",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.256,
+      "Baseline Risk Basis": "reported_female",
+      "Study": "Conen D et al. (2010) [PMID: 20573799]",
+      "PMID": "20573799",
+      "PMCID": "PMC2921535",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Women's Health Study participants",
+      "Location": "NA",
+      "Gender": "female",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Caffeine consumption and incident atrial fibrillation in women.",
+      "Authors": "Conen D, Chiuve SE, Everett BM, Zhang SM, Buring JE, Albert CM",
+      "Journal": "The American journal of clinical nutrition",
+      "Year": "2010",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/20573799/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 33638,
+      "Cases": 945,
+      "Estimated Cases": null,
+      "Design": "prospective cohort",
+      "Timing": "prospective",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 100.0,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "All women provided information on caffeine intake via food-frequency questionnaires at baseline and in 2004.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Results: During a median follow-up of 14.4 y (interquartile range: 13.8–14.8 y), 945 AF events occurred.",
+          "location": "Results",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "The Women' Health Study was supported by grants HL-043851 and HL-080467 from the National Heart, Lung, and Blood Institute",
+          "location": "Affiliations",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+        },
+        "design": {
+          "excerpt": "We prospectively assessed the relation between caffeine intake and incident AF.",
+          "location": "Objective",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+        },
+        "effect_size": {
+          "excerpt": "None of the individual components of caffeine intake (coffee, tea, cola, and chocolate) were significantly associated with incident AF.",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20573799/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "All women provided information on caffeine intake via food-frequency questionnaires at baseline and in 2004.",
+          "location": "Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+        },
+        "gender": {
+          "excerpt": "33,638 initially healthy women",
+          "location": "abstract",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20573799/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "Design: A total of 33,638 initially healthy women who participated in the Womenrsquos Health Study and who were gt 45 y of age and free of cardiovascular disease and AF at baseline were prospectively followed for incident AF from 1993 to 2 March 2009.",
+          "location": "Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+        },
+        "timing": {
+          "excerpt": "were prospectively followed for incident AF from 1993 to 2 March 2009.",
+          "location": "Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/20573799/",
+      "extraction_supporting_text": {
+        "sample_size": "Design: A total of 33,638 initially healthy women who participated in the Womenrsquos Health Study and who were gt 45 y of age and free of cardiovascular disease and AF at baseline were prospectively followed for incident AF from 1993 to 2 March 2009.",
+        "cases": "Results: During a median follow-up of 14.4 y (interquartile range: 13.8–14.8 y), 945 AF events occurred.",
+        "effect_size": "None of the individual components of caffeine intake (coffee, tea, cola, and chocolate) were significantly associated with incident AF.",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "Higher versus lower",
+        "design": "We prospectively assessed the relation between caffeine intake and incident AF.",
+        "timing": "were prospectively followed for incident AF from 1993 to 2 March 2009.",
+        "continent": "The Women' Health Study was supported by grants HL-043851 and HL-080467 from the National Heart, Lung, and Blood Institute",
+        "gender": "33,638 initially healthy women",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "20573799|Tea|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 945,
+        "ci_confidence_level": 95,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "prospective cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Results: During a median follow-up of 14.4 y (interquartile range: 13.8–14.8 y), 945 AF events occurred.",
+            "location": "Results",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "The Women' Health Study was supported by grants HL-043851 and HL-080467 from the National Heart, Lung, and Blood Institute",
+            "location": "Affiliations",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+          },
+          "design": {
+            "excerpt": "We prospectively assessed the relation between caffeine intake and incident AF.",
+            "location": "Objective",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+          },
+          "effect_size": {
+            "excerpt": "None of the individual components of caffeine intake (coffee, tea, cola, and chocolate) were significantly associated with incident AF.",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20573799/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "All women provided information on caffeine intake via food-frequency questionnaires at baseline and in 2004.",
+            "location": "Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+          },
+          "gender": {
+            "excerpt": "33,638 initially healthy women",
+            "location": "abstract",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20573799/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "Design: A total of 33,638 initially healthy women who participated in the Womenrsquos Health Study and who were gt 45 y of age and free of cardiovascular disease and AF at baseline were prospectively followed for incident AF from 1993 to 2 March 2009.",
+            "location": "Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+          },
+          "timing": {
+            "excerpt": "were prospectively followed for incident AF from 1993 to 2 March 2009.",
+            "location": "Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2921535/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "female",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Women's Health Study participants",
+        "timing": "prospective",
+        "total_n": 33638,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 13,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "ci_confidence_level",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 16,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "c6a0d995f0a8a0cceeaf7271b5c271ee17fb935098e2c71e6695ee166e0ac1f0",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "d3e7daedfb5e9c51253663d508790ccbfb0029e2beb0b6812797af165e400862"
+      },
+      "Screening Record ID": "20573799|Tea|Atrial fibrillation#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Tea",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "36f9c70ed49da57752ba85418171adb21f2f0921a90bd12804c74e85df478630"
+    },
+    {
+      "exposure_measurement_type_original": "dietary_intake",
+      "exposure_measurement_original_fields": {
+        "exposure_measurement_type": "dietary_intake"
+      },
+      "exposure_measurement_overridden": true,
+      "exposure_measurement_policy": {
+        "id": "dietary-only-exposures-2026-09-05",
+        "version": 1,
+        "source": "user_confirmed_project_classification",
+        "exposure": "Tea",
+        "label": "Dietary intake only",
+        "reason": "User-approved classification for this exposure; original source classification is retained."
+      },
+      "Effect ID": "combined:f57fc99094bd1fc9b5784613",
+      "Direct Exposure": "Tea",
+      "Displayed Exposure": "Tea",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Atrial fibrillation",
+      "Displayed Disease": "Atrial fibrillation",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.277,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Liu DC et al. (2016) [PMID: 27683043]",
+      "PMID": "27683043",
+      "PMCID": "PMC5356761",
+      "Effect Size": 0.349,
+      "Lower CI": 0.253,
+      "Upper CI": 0.483,
+      "P Value": 0.001,
+      "Population": "Chinese adults with atrial fibrillation and controls without atrial fibrillation",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Low-dose green tea intake reduces incidence of atrial fibrillation in a Chinese population.",
+      "Authors": "Liu DC, Yan JJ, Wang YN, Wang ZM, Xie ZY, Ma Y, Yang Y, Yang L, Wang LS",
+      "Journal": "Oncotarget",
+      "Year": "2016",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/27683043/",
+      "Effect Type": "OR",
+      "SE": 0.1649589405788998,
+      "Sample Size": 801,
+      "Cases": 401,
+      "Estimated Cases": null,
+      "Design": "retrospective case-control",
+      "Timing": "Retrospective assessment of tea intake in participants recruited from September 2014 to October 2015",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 80.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Yes versus no",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+      "exposure_subtype": "whole_food",
+      "pooling_stratum": "whole_food",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "No",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "No"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Participants were divided into 2 groups based on their response to the question ‘Do you drink green tea?’ (Y/N).",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Finally, the case group consisted of 401 participants (241 males and 160 females), and 400 (239 males and 161 females) individuals without history of AF as the control group.",
+          "location": "Materials and Methods, Participants",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Materials and Methods, Statistical analyses",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "confidence_interval": {
+          "excerpt": "After multivariate adjustment, green tea intake presented as a protective factor against the incidence of AF (OR: 0.349, 95% CI: 0.253-0.483, P < 0.001).",
+          "location": "Table 4, Relationship between green tea intake and risk of AF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "continent": {
+          "excerpt": "green tea was consumed predominantly in Asia",
+          "location": "Introduction, second paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "design": {
+          "excerpt": "As such, we initiated a case-control study to evaluate the hypothesis that green tea intake is inversely related to the incidence of AF.",
+          "location": "Introduction, final paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "effect_size": {
+          "excerpt": "After multivariate adjustment, green tea intake presented as a protective factor against the incidence of AF (OR: 0.349, 95% CI: 0.253-0.483, P < 0.001).",
+          "location": "Table 4, Relationship between green tea intake and risk of AF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Participants were divided into 2 groups based on their response to the question ‘Do you drink green tea?’ (Y/N).",
+          "location": "Materials and Methods, Assessment of green tea intake and other covariates",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": {
+          "excerpt": "P for the trend <0.001",
+          "location": "Table 4, Relationship between green tea intake and risk of AF",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "sample_size": {
+          "excerpt": "A total of 801 (mean age: 62 years; 56% male) subjects were enrolled: 401 AF patients and 400 controls.",
+          "location": "Abstract, first paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        },
+        "timing": {
+          "excerpt": "",
+          "location": "Materials and Methods, Participants",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 801 (mean age: 62 years; 56% male) subjects were enrolled: 401 AF patients and 400 controls.",
+        "cases": "Finally, the case group consisted of 401 participants (241 males and 160 females), and 400 (239 males and 161 females) individuals without history of AF as the control group.",
+        "effect_size": "After multivariate adjustment, green tea intake presented as a protective factor against the incidence of AF (OR: 0.349, 95% CI: 0.253-0.483, P < 0.001).",
+        "effect_direction": "",
+        "p_value": "P for the trend <0.001",
+        "confidence_interval": "After multivariate adjustment, green tea intake presented as a protective factor against the incidence of AF (OR: 0.349, 95% CI: 0.253-0.483, P < 0.001).",
+        "outcome_definition": "Incident Atrial fibrillation",
+        "exposure_definition": "Yes versus no",
+        "design": "As such, we initiated a case-control study to evaluate the hypothesis that green tea intake is inversely related to the incidence of AF.",
+        "timing": "",
+        "continent": "green tea was consumed predominantly in Asia",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11019491/; https://www.bmj.com/content/361/bmj.k1453",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "27683043|Tea|Atrial fibrillation",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 401,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.253,
+        "ci_scale": "ratio",
+        "ci_upper": 0.483,
+        "comparison_type": "Yes versus no",
+        "continent": "Asia",
+        "country": "China",
+        "design": "retrospective case-control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes yes versus no.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.349,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Finally, the case group consisted of 401 participants (241 males and 160 females), and 400 (239 males and 161 females) individuals without history of AF as the control group.",
+            "location": "Materials and Methods, Participants",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Materials and Methods, Statistical analyses",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "confidence_interval": {
+            "excerpt": "After multivariate adjustment, green tea intake presented as a protective factor against the incidence of AF (OR: 0.349, 95% CI: 0.253-0.483, P < 0.001).",
+            "location": "Table 4, Relationship between green tea intake and risk of AF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "continent": {
+            "excerpt": "green tea was consumed predominantly in Asia",
+            "location": "Introduction, second paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "design": {
+            "excerpt": "As such, we initiated a case-control study to evaluate the hypothesis that green tea intake is inversely related to the incidence of AF.",
+            "location": "Introduction, final paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "effect_size": {
+            "excerpt": "After multivariate adjustment, green tea intake presented as a protective factor against the incidence of AF (OR: 0.349, 95% CI: 0.253-0.483, P < 0.001).",
+            "location": "Table 4, Relationship between green tea intake and risk of AF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Participants were divided into 2 groups based on their response to the question ‘Do you drink green tea?’ (Y/N).",
+            "location": "Materials and Methods, Assessment of green tea intake and other covariates",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": {
+            "excerpt": "P for the trend <0.001",
+            "location": "Table 4, Relationship between green tea intake and risk of AF",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "sample_size": {
+            "excerpt": "A total of 801 (mean age: 62 years; 56% male) subjects were enrolled: 401 AF patients and 400 controls.",
+            "location": "Abstract, first paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          },
+          "timing": {
+            "excerpt": "",
+            "location": "Materials and Methods, Participants",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5356761/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "whole_food",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": 0.001,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "<0.001",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Chinese adults with atrial fibrillation and controls without atrial fibrillation",
+        "reported_effect_type": "OR",
+        "timing": "Retrospective assessment of tea intake in participants recruited from September 2014 to October 2015",
+        "total_n": 801,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "0456d9537bcdc56e51d87c03537f84ca33463f7d48125cf929c30fd007f63f57",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "f420818a393410761f41cd46e7f559505f2c05ec305a987f8b095a39e3f2f663"
+      },
+      "Screening Record ID": "27683043|Tea|Atrial fibrillation#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Tea",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "66cafd08c9c2f4f87e5611f108996a42612ac34e6241dcd8b8795a7786a4bea5",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Tea",
+  "cancer": "Atrial fibrillation",
+  "disease": "Atrial fibrillation",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 2,
+    "canonical_track": "combined",
+    "pooling_records": 1
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "746af2d60fd8a418c19c1783c2f8021bbc40bf3088efd8848a89bb256ec858b7",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}

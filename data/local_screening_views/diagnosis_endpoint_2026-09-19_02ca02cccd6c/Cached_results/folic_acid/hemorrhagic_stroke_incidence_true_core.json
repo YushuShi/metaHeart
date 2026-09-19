@@ -1,0 +1,1260 @@
+{
+  "success": true,
+  "headline": {
+    "pooled_es": 0.97,
+    "ci_low": 0.31,
+    "ci_upp": 2.99,
+    "pi_low": 0.0,
+    "pi_upp": 913072.06,
+    "interpretation": "Not statistically significant",
+    "i2": 89.47,
+    "tau2": 0.84,
+    "eggers_p": 0.8972161895043697,
+    "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
+    "loo_results": [
+      {
+        "omitted": "Van Guelpen B et al. (2005) [PMID: 15933256]",
+        "pooled_es": 1.6550209653742836,
+        "ci_low": 0.5121854607842227,
+        "ci_upp": 5.347856597948945,
+        "is_significant": false
+      },
+      {
+        "omitted": "Huo Y et al. (2015) [PMID: 25771069]",
+        "pooled_es": 0.8798830289950985,
+        "ci_low": 0.06752705318341318,
+        "ci_upp": 11.464947872236731,
+        "is_significant": false
+      },
+      {
+        "omitted": "Ghose M et al. (2023) [PMID: 37313333]",
+        "pooled_es": 0.5171484411569909,
+        "ci_low": 0.13077690745685347,
+        "ci_upp": 2.045028555820082,
+        "is_significant": false
+      }
+    ],
+    "baseline_risk": 0.082,
+    "baseline_risk_percent": 8.2,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an effect size of 0.97 (95% CI: 0.31–2.99), indicating no statistically significant association between folic acid and hemorrhagic stroke. Although the point estimate suggests a potential inverse relationship, the confidence interval includes the null. These findings were accompanied by very high heterogeneity (I² = 89.47%), reflecting highly inconsistent results across studies."
+  },
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Van Guelpen B et al. (2005) [PMID: 15933256]</th>\n      <td>-1.4937</td>\n      <td>0.6160</td>\n      <td>-2.7010</td>\n      <td>-0.2863</td>\n      <td>62.0</td>\n      <td>186.0</td>\n    </tr>\n    <tr>\n      <th>Huo Y et al. (2015) [PMID: 25771069]</th>\n      <td>-0.0696</td>\n      <td>0.1771</td>\n      <td>-0.4168</td>\n      <td>0.2776</td>\n      <td>-</td>\n      <td>20702.0</td>\n    </tr>\n    <tr>\n      <th>Ghose M et al. (2023) [PMID: 37313333]</th>\n      <td>1.1283</td>\n      <td>0.3042</td>\n      <td>0.5320</td>\n      <td>1.7246</td>\n      <td>110.0</td>\n      <td>220.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/folic_acid/forest_hemorrhagic_stroke_incidence_primary.png?t=1069",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/folic_acid/funnel_hemorrhagic_stroke_incidence_primary.png?t=7987",
+  "baujat_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/folic_acid/baujat_hemorrhagic_stroke_incidence_primary.png?t=6378",
+  "studies": [
+    {
+      "Effect ID": "combined:1d579dd58defee5e7304eb02",
+      "Direct Exposure": "Folic acid",
+      "Displayed Exposure": "Folic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "He K et al. (2004) [PMID: 14671243]",
+      "PMID": "14671243",
+      "PMCID": "",
+      "Effect Size": null,
+      "Lower CI": null,
+      "Upper CI": null,
+      "P Value": null,
+      "Population": "Men aged 40 to 75 years free of cardiovascular diseases and diabetes at baseline",
+      "Location": "NA",
+      "Gender": "male",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Folate, vitamin B6, and B12 intakes in relation to risk of stroke among men.",
+      "Authors": "He K, Merchant A, Rimm EB, Rosner BA, Stampfer MJ, Willett WC, Ascherio A",
+      "Journal": "Stroke",
+      "Year": "2004",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/14671243/",
+      "Effect Type": null,
+      "SE": null,
+      "Sample Size": 43732,
+      "Cases": 125,
+      "Estimated Cases": null,
+      "Design": "cohort",
+      "Timing": "prospective",
+      "Continent": "North America",
+      "Stage": null,
+      "Quality %": 81.8,
+      "Quality Score": "Good",
+      "display_only": true,
+      "pooling_exclusion_reason": "Retained source is not eligible for pooling.",
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "dietary_component",
+      "pooling_stratum": "dietary_component",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Unclear",
+        "q11": "Yes",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "dietary_intake",
+      "exposure_measurement_supporting_text": "Dietary information was assessed every 4 years using a detailed and validated semiquantitative food frequency questionnaire.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "A total of 725 incident strokes, including 455 ischemic, 125 hemorrhagic, and 145 unknown types of stroke, were documented during the 14-year follow-up.",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        },
+        "comparison": null,
+        "confidence_interval": null,
+        "continent": {
+          "excerpt": "",
+          "location": "MeSH terms",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        },
+        "design": {
+          "excerpt": "Participants were followed from 1986 to 2000.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        },
+        "effect_size": null,
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Dietary information was assessed every 4 years using a detailed and validated semiquantitative food frequency questionnaire.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        },
+        "gender": {
+          "excerpt": "risk of stroke among men",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        },
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "We enrolled 43 732 men, aged 40 to 75 years, who were free of cardiovascular diseases and diabetes at baseline.",
+          "location": "abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        },
+        "timing": {
+          "excerpt": "documented during the 14-year follow-up",
+          "location": "abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/14671243/",
+      "extraction_supporting_text": {
+        "sample_size": "We enrolled 43 732 men, aged 40 to 75 years, who were free of cardiovascular diseases and diabetes at baseline.",
+        "cases": "A total of 725 incident strokes, including 455 ischemic, 125 hemorrhagic, and 145 unknown types of stroke, were documented during the 14-year follow-up.",
+        "effect_size": "",
+        "effect_direction": "",
+        "p_value": "",
+        "confidence_interval": "",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "Participants were followed from 1986 to 2000.",
+        "timing": "documented during the 14-year follow-up",
+        "continent": "",
+        "gender": "risk of stroke among men",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "14671243|Folic acid|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "claude_gemini",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 125,
+        "ci_confidence_level": null,
+        "ci_lower": null,
+        "ci_scale": null,
+        "ci_upper": null,
+        "comparison_type": "Higher versus lower",
+        "continent": "North America",
+        "country": "United States",
+        "design": "cohort",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": null,
+        "effect_type": null,
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "A total of 725 incident strokes, including 455 ischemic, 125 hemorrhagic, and 145 unknown types of stroke, were documented during the 14-year follow-up.",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          },
+          "comparison": null,
+          "confidence_interval": null,
+          "continent": {
+            "excerpt": "",
+            "location": "MeSH terms",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          },
+          "design": {
+            "excerpt": "Participants were followed from 1986 to 2000.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          },
+          "effect_size": null,
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Dietary information was assessed every 4 years using a detailed and validated semiquantitative food frequency questionnaire.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          },
+          "gender": {
+            "excerpt": "risk of stroke among men",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          },
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "We enrolled 43 732 men, aged 40 to 75 years, who were free of cardiovascular diseases and diabetes at baseline.",
+            "location": "abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          },
+          "timing": {
+            "excerpt": "documented during the 14-year follow-up",
+            "location": "abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14671243/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "dietary_intake",
+        "exposure_subtype": "dietary_component",
+        "gender": "male",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_value": null,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Men aged 40 to 75 years free of cardiovascular diseases and diabetes at baseline",
+        "timing": "prospective",
+        "total_n": 43732,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "ELIGIBLE_NOT_POOLABLE",
+      "scientific_pooling_eligible": false,
+      "manual_poolable": false,
+      "policy_poolable": false,
+      "exposure_classification_ambiguous": false,
+      "nonpoolable_status_resolution": {
+        "display_selection_version": "both-nonpoolable-display-2026-09-08-v1",
+        "equal_information": false,
+        "final_status": "ELIGIBLE_NOT_POOLABLE",
+        "information_profiles": {
+          "chatgpt": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 14,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          },
+          "claude_gemini": {
+            "extraction_fields": [
+              [
+                "cases",
+                "comparison_type",
+                "continent",
+                "country",
+                "design",
+                "exposure_measurement_type",
+                "exposure_subtype",
+                "gender",
+                "population",
+                "timing",
+                "total_n"
+              ]
+            ],
+            "score": 15,
+            "study_fields": [
+              "title",
+              "authors",
+              "year",
+              "journal"
+            ]
+          }
+        },
+        "resolution_kind": "both_eligible_not_poolable",
+        "retained_track": "claude_gemini"
+      },
+      "reconciliation_receipt": {
+        "kind": "nonpoolable_policy",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "resolution_kind": "both_eligible_not_poolable",
+        "selected_source_sha256": "7f995d61162f6bb0aa9ef2977e3f7cb75c2eee907c64820d8e53a332be4c957b",
+        "selected_track": "claude_gemini",
+        "source_pair_sha256": "bd2dd421bf2f3fb5aa8f2a23f6003e16d7e24c94a1aa49daf2cb7822a07492d1"
+      },
+      "Screening Record ID": "14671243|Folic acid|Hemorrhagic stroke#combined-estimate=1",
+      "manual_pooling_eligible": false,
+      "subexposure_pooling_selected": false,
+      "display_only_reason": "Retained source is not eligible for pooling.",
+      "Primary Estimate": false,
+      "subexposure_source": "Folic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "8394a724ae54f9f581c3cddb810d9d31f0a5ecbf69f1b76e225f782f4d856626"
+    },
+    {
+      "Effect ID": "combined:db2b6897b53f9ad204414da5",
+      "Direct Exposure": "Folic acid",
+      "Displayed Exposure": "Folic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Van Guelpen B et al. (2005) [PMID: 15933256]",
+      "PMID": "15933256",
+      "PMCID": "",
+      "Effect Size": 0.21,
+      "Lower CI": 0.06,
+      "Upper CI": 0.71,
+      "P Value": 0.008,
+      "Population": "Northern Sweden Health and Disease Cohort",
+      "Location": "Northern Sweden",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Folate, vitamin B12, and risk of ischemic and hemorrhagic stroke: a prospective, nested case-referent study of plasma concentrations and dietary intake.",
+      "Authors": "Van Guelpen B, Hultdin J, Johansson I, Stegmayr B, Hallmans G, Nilsson TK, Weinehall L, Witthöft C, Palmqvist R, Winkvist A",
+      "Journal": "Stroke",
+      "Year": "2005",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/15933256/",
+      "Effect Type": "OR",
+      "SE": 0.6303484215280399,
+      "Sample Size": 186,
+      "Cases": 62,
+      "Estimated Cases": null,
+      "Design": "prospective nested case-referent study",
+      "Timing": "prospective",
+      "Continent": "Europe",
+      "Stage": null,
+      "Quality %": 60.0,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "highest versus lowest quartile",
+      "effect_inverted": false,
+      "effect_direction_imputed": false,
+      "effect_direction_imputation_reason": "",
+      "Effect Direction Imputed": false,
+      "Effect Direction Imputation Reason": "",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Unclear",
+        "q4": "Unclear",
+        "q5": "Unclear",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Yes"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Subjects were 334 ischemic and 62 hemorrhagic stroke cases and matched double referents from the population-based Northern Sweden Health and Disease Cohort.",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "comparison": {
+          "excerpt": "highest versus lowest quartile",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "confidence_interval": {
+          "excerpt": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke in an inverse linear manner, both in univariate analysis and after adjustment for conventional risk factors including hypertension (odds ratio [OR] for highest versus lowest quartile 0.21 (95% confidence interval [CI], 0.06 to 0.71; P for trend=0.008)).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "continent": {
+          "excerpt": "Northern Sweden Health and Disease Cohort",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "design": {
+          "excerpt": "prospective, nested case-referent study",
+          "location": "Abstract, aim",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "effect_size": {
+          "excerpt": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke in an inverse linear manner, both in univariate analysis and after adjustment for conventional risk factors including hypertension (odds ratio [OR] for highest versus lowest quartile 0.21 (95% confidence interval [CI], 0.06 to 0.71; P for trend=0.008)).",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "Northern Sweden Health and Disease Cohort",
+          "location": "Abstract, methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "p_value": {
+          "excerpt": "P for trend=0.008",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "sample_size": {
+          "excerpt": "",
+          "location": "Abstract, results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        },
+        "timing": {
+          "excerpt": "prospective, nested case-referent study",
+          "location": "Abstract, aim",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/15933256/",
+      "extraction_supporting_text": {
+        "sample_size": "",
+        "cases": "Subjects were 334 ischemic and 62 hemorrhagic stroke cases and matched double referents from the population-based Northern Sweden Health and Disease Cohort.",
+        "effect_size": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke in an inverse linear manner, both in univariate analysis and after adjustment for conventional risk factors including hypertension (odds ratio [OR] for highest versus lowest quartile 0.21 (95% confidence interval [CI], 0.06 to 0.71; P for trend=0.008)).",
+        "effect_direction": "highest versus lowest quartile",
+        "p_value": "P for trend=0.008",
+        "confidence_interval": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke in an inverse linear manner, both in univariate analysis and after adjustment for conventional risk factors including hypertension (odds ratio [OR] for highest versus lowest quartile 0.21 (95% confidence interval [CI], 0.06 to 0.71; P for trend=0.008)).",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "highest versus lowest quartile",
+        "design": "prospective, nested case-referent study",
+        "timing": "prospective, nested case-referent study",
+        "continent": "Northern Sweden Health and Disease Cohort",
+        "gender": "",
+        "ethnicity": "",
+        "location": "Northern Sweden Health and Disease Cohort"
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "15933256|Folic acid|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 62,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.06,
+        "ci_scale": "ratio",
+        "ci_upper": 0.71,
+        "comparison_type": "highest versus lowest quartile",
+        "continent": "Europe",
+        "country": "Sweden",
+        "design": "prospective nested case-referent study",
+        "effect_direction_imputation_reason": "",
+        "effect_direction_imputed": false,
+        "effect_scale": "ratio",
+        "effect_size": 0.21,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Subjects were 334 ischemic and 62 hemorrhagic stroke cases and matched double referents from the population-based Northern Sweden Health and Disease Cohort.",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "comparison": {
+            "excerpt": "highest versus lowest quartile",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "confidence_interval": {
+            "excerpt": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke in an inverse linear manner, both in univariate analysis and after adjustment for conventional risk factors including hypertension (odds ratio [OR] for highest versus lowest quartile 0.21 (95% confidence interval [CI], 0.06 to 0.71; P for trend=0.008)).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "continent": {
+            "excerpt": "Northern Sweden Health and Disease Cohort",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "design": {
+            "excerpt": "prospective, nested case-referent study",
+            "location": "Abstract, aim",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "effect_size": {
+            "excerpt": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke in an inverse linear manner, both in univariate analysis and after adjustment for conventional risk factors including hypertension (odds ratio [OR] for highest versus lowest quartile 0.21 (95% confidence interval [CI], 0.06 to 0.71; P for trend=0.008)).",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Plasma folate was statistically significantly associated with risk of hemorrhagic stroke",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "Northern Sweden Health and Disease Cohort",
+            "location": "Abstract, methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "p_value": {
+            "excerpt": "P for trend=0.008",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "sample_size": {
+            "excerpt": "",
+            "location": "Abstract, results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          },
+          "timing": {
+            "excerpt": "prospective, nested case-referent study",
+            "location": "Abstract, aim",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15933256/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "Northern Sweden",
+        "needs_inversion": false,
+        "p_value": 0.008,
+        "p_value_is_exact": false,
+        "p_value_reported_as": "P for trend=0.008",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Northern Sweden Health and Disease Cohort",
+        "reported_effect_type": "OR",
+        "timing": "prospective",
+        "total_n": 186,
+        "wald_inputs_same_estimate": false
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "11c61d4c8ac073f847757957516d75b3a0622ccf52d75e73352048e6a05f6fdb",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "e388127ce5dd5c531f0b6f36591d3ac5b55bd66814b21e023f47cf033d6e930b"
+      },
+      "Screening Record ID": "15933256|Folic acid|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Folic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "80db02a661c0cea5b52576f84a143da361cb3144033ca57b5ce0c8605e751e56",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:38c15947109fa060bd7cdd8c",
+      "Direct Exposure": "Folic acid",
+      "Displayed Exposure": "Folic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Huo Y et al. (2015) [PMID: 25771069]",
+      "PMID": "25771069",
+      "PMCID": "",
+      "Effect Size": 0.93,
+      "Lower CI": 0.65,
+      "Upper CI": 1.34,
+      "P Value": 0.6941612002104851,
+      "Population": "Chinese adults with hypertension without a history of stroke or myocardial infarction",
+      "Location": "NA",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Efficacy of folic acid therapy in primary prevention of stroke among adults with hypertension in China: the CSPPT randomized clinical trial.",
+      "Authors": "Huo Y, Li J, Qin X, Huang Y, Wang X, Gottesman RF, Tang G, Wang B, Chen D, He M, Fu J, Cai Y, Shi X, Zhang Y, Cui Y, Sun N, Li X, Cheng X, Wang J, Yang X, Yang T, Xiao C, Zhao G, Dong Q, Zhu D, Wang X, Ge J, Zhao L, Hu D, Liu L, Hou FF, CSPPT Investigators",
+      "Journal": "JAMA",
+      "Year": "2015",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/25771069/",
+      "Effect Type": "HR",
+      "SE": 0.1845576081401944,
+      "Sample Size": 20702,
+      "Cases": null,
+      "Estimated Cases": 1698,
+      "Design": "randomized double-blind clinical trial",
+      "Timing": "median treatment duration of 4.5 years",
+      "Continent": null,
+      "Stage": null,
+      "Quality %": 53.8,
+      "Quality Score": "Moderate",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "supplement",
+      "pooling_stratum": "supplement",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "Unclear",
+        "q12": "Yes",
+        "q13": "Yes",
+        "q2": "Unclear",
+        "q3": "Unclear",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Unclear",
+        "q7": "Yes",
+        "q8": "Unclear",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "unclear",
+      "exposure_measurement_supporting_text": "a single-pill combination containing enalapril, 10 mg, and folic acid, 0.8 mg",
+      "extraction_evidence": {
+        "cases": null,
+        "comparison": {
+          "excerpt": "compared with the enalapril alone group, the enalapril-folic acid group",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        },
+        "confidence_interval": {
+          "excerpt": "The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        },
+        "continent": null,
+        "design": {
+          "excerpt": "The China Stroke Primary Prevention Trial, a randomized, double-blind clinical trial",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        },
+        "effect_size": {
+          "excerpt": "During a median treatment duration of 4.5 years, compared with the enalapril alone group, the enalapril-folic acid group had a significant risk reduction in first stroke (2.7% of participants in the enalapril-folic acid group vs 3.4% in the enalapril alone group; hazard ratio [HR], 0.79; 95% CI, 0.68-0.93), first ischemic stroke (2.2% with enalapril-folic acid vs 2.8% with enalapril alone; HR, 0.76; 95% CI, 0.64-0.91), and composite cardiovascular events consisting of cardiovascular death, MI, and stroke (3.1% with enalapril-folic acid vs 3.9% with enalapril alone; HR, 0.80; 95% CI, 0.69-0.92). The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "a single-pill combination containing enalapril, 10 mg, and folic acid, 0.8 mg",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        },
+        "gender": null,
+        "location": null,
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 20,702 adults with hypertension without history of stroke or myocardial infarction (MI) participated in the study. Eligible participants, stratified by MTHFR C677T genotypes (CC, CT, and TT), were randomly assigned to receive double-blind daily treatment with a single-pill combination containing enalapril, 10 mg, and folic acid, 0.8 mg (n = 10,348) or a tablet containing enalapril, 10 mg, alone (n = 10,354).",
+          "location": "Methods",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        },
+        "timing": {
+          "excerpt": "During a median treatment duration of 4.5 years",
+          "location": "Results",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+        }
+      },
+      "evidence_excerpt_source": "https://pubmed.ncbi.nlm.nih.gov/25771069/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 20,702 adults with hypertension without history of stroke or myocardial infarction (MI) participated in the study. Eligible participants, stratified by MTHFR C677T genotypes (CC, CT, and TT), were randomly assigned to receive double-blind daily treatment with a single-pill combination containing enalapril, 10 mg, and folic acid, 0.8 mg (n = 10,348) or a tablet containing enalapril, 10 mg, alone (n = 10,354).",
+        "cases": "",
+        "effect_size": "During a median treatment duration of 4.5 years, compared with the enalapril alone group, the enalapril-folic acid group had a significant risk reduction in first stroke (2.7% of participants in the enalapril-folic acid group vs 3.4% in the enalapril alone group; hazard ratio [HR], 0.79; 95% CI, 0.68-0.93), first ischemic stroke (2.2% with enalapril-folic acid vs 2.8% with enalapril alone; HR, 0.76; 95% CI, 0.64-0.91), and composite cardiovascular events consisting of cardiovascular death, MI, and stroke (3.1% with enalapril-folic acid vs 3.9% with enalapril alone; HR, 0.80; 95% CI, 0.69-0.92). The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+        "effect_direction": "compared with the enalapril alone group, the enalapril-folic acid group",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "compared with the enalapril alone group, the enalapril-folic acid group",
+        "design": "The China Stroke Primary Prevention Trial, a randomized, double-blind clinical trial",
+        "timing": "During a median treatment duration of 4.5 years",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": ""
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": 1698,
+      "Cases Estimated": true,
+      "cases_estimated": true,
+      "Case Estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 20702,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "case_estimation": {
+        "method": "total_n_times_cardiovascular_lifetime_risk",
+        "total_n": 20702,
+        "risk": 0.082,
+        "risk_percent": 8.2,
+        "basis": "reported_overall",
+        "gender": "NA",
+        "disease": "Hemorrhagic stroke",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+        "rounding": "nearest_integer_ties_to_even"
+      },
+      "context_id": "25771069|Folic acid|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": null,
+        "ci_confidence_level": 95,
+        "ci_lower": 0.65,
+        "ci_scale": "ratio",
+        "ci_upper": 1.34,
+        "comparison_type": "Higher versus lower",
+        "continent": null,
+        "country": "China",
+        "design": "randomized double-blind clinical trial",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": "ratio",
+        "effect_size": 0.93,
+        "effect_type": "HR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": null,
+          "comparison": {
+            "excerpt": "compared with the enalapril alone group, the enalapril-folic acid group",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          },
+          "confidence_interval": {
+            "excerpt": "The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          },
+          "continent": null,
+          "design": {
+            "excerpt": "The China Stroke Primary Prevention Trial, a randomized, double-blind clinical trial",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          },
+          "effect_size": {
+            "excerpt": "During a median treatment duration of 4.5 years, compared with the enalapril alone group, the enalapril-folic acid group had a significant risk reduction in first stroke (2.7% of participants in the enalapril-folic acid group vs 3.4% in the enalapril alone group; hazard ratio [HR], 0.79; 95% CI, 0.68-0.93), first ischemic stroke (2.2% with enalapril-folic acid vs 2.8% with enalapril alone; HR, 0.76; 95% CI, 0.64-0.91), and composite cardiovascular events consisting of cardiovascular death, MI, and stroke (3.1% with enalapril-folic acid vs 3.9% with enalapril alone; HR, 0.80; 95% CI, 0.69-0.92). The risks of hemorrhagic stroke (HR, 0.93; 95% CI, 0.65-1.34), MI (HR, 1.04; 95% CI, 0.60-1.82), and all-cause deaths (HR, 0.94; 95% CI, 0.81-1.10) did not differ significantly between the 2 treatment groups.",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "a single-pill combination containing enalapril, 10 mg, and folic acid, 0.8 mg",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          },
+          "gender": null,
+          "location": null,
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 20,702 adults with hypertension without history of stroke or myocardial infarction (MI) participated in the study. Eligible participants, stratified by MTHFR C677T genotypes (CC, CT, and TT), were randomly assigned to receive double-blind daily treatment with a single-pill combination containing enalapril, 10 mg, and folic acid, 0.8 mg (n = 10,348) or a tablet containing enalapril, 10 mg, alone (n = 10,354).",
+            "location": "Methods",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          },
+          "timing": {
+            "excerpt": "During a median treatment duration of 4.5 years",
+            "location": "Results",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25771069/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "NA",
+        "exposure_subtype": "supplement",
+        "gender": "NA",
+        "location": "NA",
+        "needs_inversion": false,
+        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
+        "p_value": 0.6941612002104851,
+        "p_value_imputed": true,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_relation": null,
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Chinese adults with hypertension without a history of stroke or myocardial infarction",
+        "reported_effect_type": "HR",
+        "standard_error": 0.18455760814019437,
+        "timing": "median treatment duration of 4.5 years",
+        "total_n": 20702,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "09b768f09fe14f5ebd2e12360f112bc406015006c4fa9aec42b02fedf9b1501e",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "5573454d758c2bef363500b78df6c924b02c6a5048335bd3d1032f66265436ca"
+      },
+      "Screening Record ID": "25771069|Folic acid|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Folic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "083da4c6994a5b631976797769420fff4ef6b5c41137c0feba9553ebd81e1311",
+      "subexposure_pooling_selected": true
+    },
+    {
+      "Effect ID": "combined:a07a54f68b97f229c8a0cce8",
+      "Direct Exposure": "Folic acid",
+      "Displayed Exposure": "Folic acid",
+      "Hierarchy Inherited": false,
+      "Direct Disease": "Hemorrhagic stroke",
+      "Displayed Disease": "Hemorrhagic stroke",
+      "Disease Hierarchy Inherited": false,
+      "pool_in_exposure_parent_meta_analysis": true,
+      "pool_in_disease_parent_meta_analysis": true,
+      "pool_in_parent_meta_analysis": true,
+      "Baseline Risk": 0.082,
+      "Baseline Risk Basis": "reported_overall",
+      "Study": "Ghose M et al. (2023) [PMID: 37313333]",
+      "PMID": "37313333",
+      "PMCID": "PMC10259151",
+      "Effect Size": 3.8,
+      "Lower CI": 1.7,
+      "Upper CI": 8.6,
+      "P Value": 0.001246354220997737,
+      "Population": "Adults aged 35 years or older with acute hemorrhagic stroke and age- and gender-matched healthy controls",
+      "Location": "Northeast India",
+      "Gender": "NA",
+      "Ethnicity": "NA",
+      "Ethnicity Basis": "NA",
+      "Ethnicity Supporting Text": "NA",
+      "Reference": "Homocysteine, Vitamins B6, B12, and Folate and the Risk of Ischemic and Hemorrhagic Stroke: A Case-control Study from Northeast India.",
+      "Authors": "Ghose M, Das M, Das R, Barua AR, Deka P, Barman A, Lahan V, Choudhury DJ, Sharma JP, Mathur M, Borah NC, Choudhury N, Barman A",
+      "Journal": "Annals of neurosciences",
+      "Year": "2023",
+      "Link": "https://pubmed.ncbi.nlm.nih.gov/37313333/",
+      "Effect Type": "OR",
+      "SE": 0.4135621789442536,
+      "Sample Size": 220,
+      "Cases": 110,
+      "Estimated Cases": null,
+      "Design": "Case-control",
+      "Timing": "Acute stroke at hospital admission",
+      "Continent": "Asia",
+      "Stage": null,
+      "Quality %": 90.0,
+      "Quality Score": "Good",
+      "display_only": false,
+      "pooling_exclusion_reason": null,
+      "comparison_type": "Higher versus lower",
+      "effect_inverted": false,
+      "effect_direction_imputed": true,
+      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "Effect Direction Imputed": true,
+      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+      "exposure_subtype": "human_biomarker",
+      "pooling_stratum": "human_biomarker",
+      "JBI": {
+        "q1": "Yes",
+        "q10": "Yes",
+        "q11": "NA",
+        "q12": "NA",
+        "q13": "NA",
+        "q2": "Yes",
+        "q3": "Yes",
+        "q4": "Yes",
+        "q5": "Yes",
+        "q6": "Yes",
+        "q7": "Yes",
+        "q8": "Yes",
+        "q9": "Unclear"
+      },
+      "exposure_measurement_type": "human_biospecimen",
+      "exposure_measurement_supporting_text": "Vitamins B12 and folate were estimated by following the chemiluminescence illumination system.",
+      "extraction_evidence": {
+        "cases": {
+          "excerpt": "Ischemic Cases ( n = 110)",
+          "location": "Methods, Patients and Controls",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "comparison": {
+          "excerpt": "",
+          "location": "Results, multivariate regression paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "confidence_interval": {
+          "excerpt": "3.8 1.7–8.6",
+          "location": "Table 4, hemorrhagic stroke columns",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "continent": {
+          "excerpt": "",
+          "location": "Discussion",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "design": {
+          "excerpt": "",
+          "location": "Methods, Study Design",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "effect_size": {
+          "excerpt": "Risk factors for hemorrhagic stroke in our study included smoking (OR = 1.3), drinking (OR = 1.5), hypertension (OR = 17.5), irregular ECG (OR = 2.3), diabetes mellitus (OR = 5.6), high Hcy (OR = 1.9), and low folate (OR = 3.8).",
+          "location": "Table 4, Odd’s Ratio and Confidence Intervals",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "ethnicity": null,
+        "exposure_measurement": {
+          "excerpt": "Vitamins B12 and folate were estimated by following the chemiluminescence illumination system.",
+          "location": "Methods, Estimation of Plasma Analytes Levels",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "gender": null,
+        "location": {
+          "excerpt": "A Case-control Study from Northeast India.",
+          "location": "title",
+          "source": "abstract",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37313333/"
+        },
+        "p_value": null,
+        "sample_size": {
+          "excerpt": "A total of 220 patients from both stroke types and 220 controls were included in the study.",
+          "location": "Results, baseline characteristics paragraph",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        },
+        "timing": {
+          "excerpt": "",
+          "location": "Methods, Patients and Controls",
+          "source": "full_text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+        }
+      },
+      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/",
+      "extraction_supporting_text": {
+        "sample_size": "A total of 220 patients from both stroke types and 220 controls were included in the study.",
+        "cases": "Ischemic Cases ( n = 110)",
+        "effect_size": "Risk factors for hemorrhagic stroke in our study included smoking (OR = 1.3), drinking (OR = 1.5), hypertension (OR = 17.5), irregular ECG (OR = 2.3), diabetes mellitus (OR = 5.6), high Hcy (OR = 1.9), and low folate (OR = 3.8).",
+        "effect_direction": "",
+        "p_value": "Computed from the effect and 95% CI using a two-sided Wald test on the log scale.",
+        "confidence_interval": "3.8 1.7–8.6",
+        "outcome_definition": "Incident Hemorrhagic stroke",
+        "exposure_definition": "Higher versus lower",
+        "design": "",
+        "timing": "",
+        "continent": "",
+        "gender": "",
+        "ethnicity": "",
+        "location": "A Case-control Study from Northeast India."
+      },
+      "Baseline Risk Source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1804492",
+      "estimated_cases": null,
+      "Cases Estimated": false,
+      "cases_estimated": false,
+      "Case Estimation": null,
+      "case_estimation": null,
+      "context_id": "37313333|Folic acid|Hemorrhagic stroke",
+      "canonical_track": "combined",
+      "combined_source": "chatgpt",
+      "combined_source_estimate_index": 0,
+      "combined_source_extraction": {
+        "cases": 110,
+        "ci_confidence_level": 95,
+        "ci_lower": 1.7,
+        "ci_scale": null,
+        "ci_upper": 8.6,
+        "comparison_type": "Higher versus lower",
+        "continent": "Asia",
+        "country": "India",
+        "design": "Case-control",
+        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
+        "effect_direction_imputed": true,
+        "effect_scale": null,
+        "effect_size": 3.8,
+        "effect_type": "OR",
+        "ethnicity": "NA",
+        "evidence": {
+          "cases": {
+            "excerpt": "Ischemic Cases ( n = 110)",
+            "location": "Methods, Patients and Controls",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "comparison": {
+            "excerpt": "",
+            "location": "Results, multivariate regression paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "confidence_interval": {
+            "excerpt": "3.8 1.7–8.6",
+            "location": "Table 4, hemorrhagic stroke columns",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "continent": {
+            "excerpt": "",
+            "location": "Discussion",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "design": {
+            "excerpt": "",
+            "location": "Methods, Study Design",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "effect_size": {
+            "excerpt": "Risk factors for hemorrhagic stroke in our study included smoking (OR = 1.3), drinking (OR = 1.5), hypertension (OR = 17.5), irregular ECG (OR = 2.3), diabetes mellitus (OR = 5.6), high Hcy (OR = 1.9), and low folate (OR = 3.8).",
+            "location": "Table 4, Odd’s Ratio and Confidence Intervals",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "ethnicity": null,
+          "exposure_measurement": {
+            "excerpt": "Vitamins B12 and folate were estimated by following the chemiluminescence illumination system.",
+            "location": "Methods, Estimation of Plasma Analytes Levels",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "gender": null,
+          "location": {
+            "excerpt": "A Case-control Study from Northeast India.",
+            "location": "title",
+            "source": "abstract",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37313333/"
+          },
+          "p_value": null,
+          "sample_size": {
+            "excerpt": "A total of 220 patients from both stroke types and 220 controls were included in the study.",
+            "location": "Results, baseline characteristics paragraph",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          },
+          "timing": {
+            "excerpt": "",
+            "location": "Methods, Patients and Controls",
+            "source": "full_text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259151/"
+          }
+        },
+        "exposure_classification_ambiguous": false,
+        "exposure_measurement_type": "human_biospecimen",
+        "exposure_subtype": "human_biomarker",
+        "gender": "NA",
+        "location": "Northeast India",
+        "needs_inversion": false,
+        "p_value": 0.001246354220997737,
+        "p_value_is_exact": true,
+        "p_value_method": "two-sided Wald test from effect and 95% CI on the log scale",
+        "p_value_reported_as": "",
+        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
+        "population": "Adults aged 35 years or older with acute hemorrhagic stroke and age- and gender-matched healthy controls",
+        "reported_effect_type": "OR",
+        "timing": "Acute stroke at hospital admission",
+        "total_n": 220,
+        "wald_inputs_same_estimate": true
+      },
+      "final_status": "INCLUDE_META",
+      "exposure_classification_ambiguous": false,
+      "reconciliation_receipt": {
+        "kind": "agreement",
+        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
+        "selected_source_sha256": "d95d5c41c688d30c416fdfedf8a3d1e5f17ed4831c447d57dc26ab877f1071db",
+        "selected_track": "chatgpt",
+        "source_pair_sha256": "00e2e06e46f29f32202e4043a07908fd95cdc33d424fe13357dec9579bf44b91"
+      },
+      "Screening Record ID": "37313333|Folic acid|Hemorrhagic stroke#combined-estimate=1",
+      "Primary Estimate": true,
+      "subexposure_source": "Folic acid",
+      "subexposure_inherited": false,
+      "include_subexposures": "yes",
+      "subexposure_projection_id": "7c12b7f4606d13dee6b03e29ec3885549454526d3699d330eb5301fc073f8acc",
+      "subexposure_pooling_selected": true
+    }
+  ],
+  "exposure": "Folic acid",
+  "cancer": "Hemorrhagic stroke",
+  "disease": "Hemorrhagic stroke",
+  "outcome": "Incidence",
+  "canonical_track": "combined",
+  "screening_stats": {
+    "total_fetched": 74863,
+    "after_prefilter": 74863,
+    "llm_screened_in": 4179,
+    "llm_screened_out": 70684,
+    "extracted": 4,
+    "canonical_track": "combined",
+    "pooling_records": 3
+  },
+  "reconciliation_manifest": {
+    "version": "metaheart-reconciled-apply-2026-09-08-v1",
+    "reconciliation_complete": true,
+    "sources": {
+      "chatgpt": {
+        "packet_sha256": "1072608ceb6c356720950f3bd216176fdba4413afd1079ea8a1bd507df4795d1",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "gpt-5.6-sol",
+          "full_text": "gpt-5.6-luna"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+          "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+        }
+      },
+      "claude_gemini": {
+        "packet_sha256": "ec569a3ffa5c9f1adde6c3035c6a937adc646865527c6457ffe56c5375619a4e",
+        "protocol_version": 15,
+        "screening_models": {
+          "first": "gpt-5.6-luna",
+          "second": "claude-opus-5",
+          "full_text": "gemini-3.7-flash"
+        },
+        "screening_input_digests": {
+          "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+          "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+          "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+        }
+      }
+    },
+    "results_sha256": "f4502463c664927d71e552be923c07f4b85bac37d745643d14ed0d85b5aaf986",
+    "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
+  },
+  "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
+  "reconciled_cache_rows_sha256": "8e19ce37ccad9cb052441b865c0b69da8eb999f8bb5ccb3c60c664f78021308b",
+  "screening_models_by_track": {
+    "chatgpt": {
+      "first": "gpt-5.6-luna",
+      "second": "gpt-5.6-sol",
+      "full_text": "gpt-5.6-luna"
+    },
+    "claude_gemini": {
+      "first": "gpt-5.6-luna",
+      "second": "claude-opus-5",
+      "full_text": "gemini-3.7-flash"
+    }
+  },
+  "screening_input_digests_by_track": {
+    "chatgpt": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e59634b434fa1177801a09b55192296e8d482dd15dde0c4cc7073651854b2aab",
+      "full_text": "0f3c1963bbb4e24ceeec1ca9c0a05564244df2d20c99e76a9910fc5b327f4519"
+    },
+    "claude_gemini": {
+      "first": "dba0989ad5961c1b75f4b8eac2c6ccd2578dc23656ce7f245f4ab7f552ec4649",
+      "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
+      "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
+    }
+  }
+}
