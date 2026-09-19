@@ -31,7 +31,8 @@ from cvd_summary import (
     select_matrix,
 )
 from scripts.exposure_taxonomy import CATEGORY_COLORS, exposure_category
-from scripts.plot_cvd_summary import render_plot
+from scripts.plot_cvd_summary import build_figure, render_plot
+from matplotlib import pyplot as plt
 
 
 def estimate(
@@ -472,6 +473,50 @@ def test_svg_export_contains_exactly_the_classified_combined_cells():
     assert b'Request-time RR pooling' in content
     assert b'starting age 60' in content
     assert b'disease-specific incidence tables' in content
+
+
+@pytest.mark.parametrize(
+    "language, rotation, alignment, translated_label",
+    [
+        ("en", 55.0, "left", "Cardiovascular disease"),
+        ("zh-CN", 305.0, "right", "心血管疾病"),
+        ("zh-TW", 305.0, "right", "心血管疾病"),
+        ("ko", 305.0, "right", "심혈관질환"),
+    ],
+)
+def test_exported_disease_scope_labels_read_top_to_bottom_for_cjk(
+    language, rotation, alignment, translated_label
+):
+    payload = selected_payload()
+    next(disease for disease in payload["diseases"] if disease["id"] == "d1")["label"] = (
+        "Cardiovascular disease"
+    )
+    ids = set(payload["matrix"]["exposure_ids"])
+    rows = [exposure for exposure in payload["exposures"] if exposure["id"] in ids]
+    figure = build_figure(payload, "combined", rows, language)
+    try:
+        label = figure.axes[0].get_xticklabels()[0]
+        assert label.get_text() == translated_label
+        assert label.get_rotation() == rotation
+        assert label.get_ha() == alignment
+    finally:
+        plt.close(figure)
+
+
+def test_browser_cjk_disease_scope_labels_read_top_to_bottom():
+    root = Path(web.BASE_DIR)
+    stylesheet = (root / "static" / "cvd-summary.css").read_text()
+    template = (root / "templates" / "summary_across_cvds.html").read_text()
+
+    rule = re.search(
+        r"html:lang\(zh\).*?html:lang\(ko\).*?\{(?P<body>[^}]+)\}",
+        stylesheet,
+        re.DOTALL,
+    )
+    assert rule
+    assert "transform: none" in rule.group("body")
+    assert "text-orientation: upright" in rule.group("body")
+    assert "cvd-summary.css') }}?v=2" in template
 
 
 def test_pdf_export_is_a_single_valid_page_for_the_compact_fixture():

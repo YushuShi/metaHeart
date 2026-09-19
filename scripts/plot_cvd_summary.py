@@ -40,6 +40,9 @@ def build_figure(payload, dataset, rows, language='en', page=None):
     ids = set(payload['matrix']['disease_ids'])
     diseases = [d for d in payload['diseases'] if d['id'] in ids]
     pairs = {(r['exposure_id'], r['disease_id']): r for r in payload['results']}
+    top_to_bottom_labels = language in {'zh-CN', 'zh-TW', 'ko'}
+    label_rotation = -55 if top_to_bottom_labels else 55
+    label_alignment = 'right' if top_to_bottom_labels else 'left'
     width = max(11.7, 4.3 + len(diseases) * .7)
     height = 8.3 if page else max(7, 3.7 + len(rows) * .32)
     left, right, top, bottom = 3.05, 1.1, 2.95, .7
@@ -69,7 +72,8 @@ def build_figure(payload, dataset, rows, language='en', page=None):
     for label, row in zip(ax.get_yticklabels(), rows):
         label.set_color(row['color'])
     ax.set_xticks(range(len(diseases)), [_wrap(t(d['label']), 34) for d in diseases],
-                  fontsize=8, rotation=55, ha='left', rotation_mode='anchor')
+                  fontsize=8, rotation=label_rotation, ha=label_alignment,
+                  rotation_mode='anchor')
     ax.xaxis.tick_top()
     ax.tick_params(axis='both', length=0, pad=7)
     for spine in ax.spines.values():
