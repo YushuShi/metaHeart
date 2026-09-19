@@ -1,4 +1,4 @@
-import hashlib,json,sys,tempfile,unittest
+import hashlib,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from scripts.local_screening_view import load_view,public_coverage
 class ViewTests(unittest.TestCase):
@@ -31,7 +31,25 @@ class ViewTests(unittest.TestCase):
         with self.assertRaises(ValueError):load_view(self.root)
         self.write();(self.view/'Plot/unlisted.json').write_text('{}')
         with self.assertRaises(ValueError):load_view(self.root)
+    def test_unresolved_lfs_pointer_has_a_specific_error(self):
+        asset=self.view/'Cached_results/test.json'
+        asset.write_text('changed');self.write()
+        asset.write_text('version https://git-lfs.github.com/spec/v1\noid sha256:abc\nsize 1\n')
+        with self.assertRaisesRegex(ValueError, 'unresolved Git LFS pointer'):
+            load_view(self.root)
 class PublishedViewTests(unittest.TestCase):
+    def test_active_deployment_view_has_no_git_lfs_assets(self):
+        root = Path(__file__).resolve().parents[1]
+        active = json.loads((root / 'data/local_screening_active.json').read_text())
+        manifest_path = root / 'data/local_screening_views' / active['view_id'] / 'output_assets.json'
+        assets = json.loads(manifest_path.read_text())['assets']
+        checked = subprocess.run(
+            ['git', 'check-attr', '--stdin', 'filter'], cwd=root,
+            input='\n'.join(assets) + '\n', text=True, capture_output=True, check=True,
+        )
+        lfs_assets = [line for line in checked.stdout.splitlines() if line.endswith(': filter: lfs')]
+        self.assertEqual(lfs_assets, [])
+
     def test_http_reads_preserve_sealed_assets_in_both_exposure_modes(self):
         import app as web
         from unittest.mock import patch

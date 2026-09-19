@@ -8,11 +8,12 @@ cards, forest-plot download, study table, and cross-exposure summary. The primar
 color is brick red (`#a44336`). Cardiovascular disease definitions and baseline
 risks remain those in metaHeart's registry.
 
-The selected snapshot is `historical_reviewed_2026-09-14_70482729fe22`. It combines
-the historical and recovered-delta campaigns: 74,863 of 75,621 first-round-pass
-study–exposure–disease contexts have completed paired review. Screening remains
-incomplete, and unresolved discrepancies are not pooled. Coverage notices appear
-on the evidence, summary, and About pages.
+The selected snapshot is `diagnosis_endpoint_2026-09-19_02ca02cccd6c`. It combines
+the historical and recovered-delta campaigns and adds the reviewed correction of
+death-endpoint substitutions to first incident cardiovascular diagnoses: 74,863
+of 75,621 first-round-pass study–exposure–disease contexts have completed paired
+review. Screening remains incomplete, and unresolved discrepancies are not
+pooled. Coverage notices appear on the evidence, summary, and About pages.
 
 The app reads both saved subexposure modes directly. Requests cannot regenerate
 the sealed snapshot. The displayed update date comes from the coverage receipt,
@@ -20,12 +21,14 @@ so checking out the repository does not make old evidence appear newly reviewed.
 
 ## GitHub contents
 
-The repository includes application code, the complete selected asset inventory,
-earlier saved local views, summary plots and workbooks, final combined screening
-packets, coverage receipts, cost ledgers, and the final human-review package.
-Oversized JSON packets use Git LFS. Run `git lfs install` and `git lfs pull` after
-cloning and before importing the app. GitHub Actions retrieves LFS objects during
-checkout. A source ZIP containing LFS pointers alone cannot run the selected view.
+The repository includes application code, the complete selected runtime asset
+inventory, summary plots and workbooks, coverage receipts, cost ledgers, and the
+final human-review package. Superseded runtime snapshots were removed from the
+current tree and remain recoverable from Git history. The active runtime snapshot
+does not contain Git LFS assets, so platforms that do not materialize LFS objects
+can still validate and serve it. Oversized research packets outside the runtime
+snapshot may still use Git LFS and are needed only for the corresponding audit or
+replay workflow.
 
 Credentials, downloaded article full text, duplicated discovery candidates,
 per-article worker archives, retry progress, and rollback copies remain ignored.

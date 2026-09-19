@@ -3,6 +3,11 @@ import hashlib,json,os,re
 from pathlib import Path
 
 
+def _file_sha256(path):
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
 def load_view(base_dir, *, selection=None):
     root=Path(base_dir).resolve();active=root/'data/local_screening_active.json'
     if selection is None:
@@ -33,7 +38,11 @@ def load_view(base_dir, *, selection=None):
     for relative,digest in manifest['assets'].items():
         asset=(root/relative).resolve()
         if not any(asset.is_relative_to(folder) for folder in asset_roots) or asset in excluded:raise ValueError('Interim asset escapes its allowed directory')
-        if hashlib.sha256(asset.read_bytes()).hexdigest()!=digest:raise ValueError('Interim output asset changed: '+relative)
+        if _file_sha256(asset)!=digest:
+            with asset.open('rb') as handle:prefix=handle.read(43)
+            if prefix.startswith(b'version https://git-lfs.github.com/spec/v1'):
+                raise ValueError('Interim output asset is an unresolved Git LFS pointer: '+relative)
+            raise ValueError('Interim output asset changed: '+relative)
     return {'directory':str(directory),'cache_root':str(directory/'Cached_results'),'plot_root':str(directory/'Plot'),'coverage':coverage}
 
 

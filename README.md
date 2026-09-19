@@ -231,8 +231,6 @@ price may differ.
 Requires Python 3.12 or newer.
 
 ```bash
-git lfs install
-git lfs pull
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -248,9 +246,10 @@ this default; choose an unused port.
 The application loads the reviewed snapshot selected by
 `data/local_screening_active.json`, including its precomputed subexposure modes,
 plots, and workbooks. Every asset is checked against its saved SHA-256 digest at
-startup. Large evidence packets require Git LFS; download them before starting
-Flask, including on a hosting provider. With no active selection, the app uses
-`Cached_results/` and `Plot/`.
+startup. The active deployment snapshot contains ordinary Git files and does not
+depend on Git LFS. Archived research packets elsewhere in the repository may use
+Git LFS; run `git lfs install && git lfs pull` only when those audit artifacts are
+needed. With no active selection, the app uses `Cached_results/` and `Plot/`.
 
 The brick-red interface follows the latest metaFemina layout, with language
 selection, Analysis settings, forest-plot downloads, study review, and summaries.

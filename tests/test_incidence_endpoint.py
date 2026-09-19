@@ -44,12 +44,12 @@ class IncidenceEndpointContractTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         active = json.loads((root / "data/local_screening_active.json").read_text())
         view = root / "data/local_screening_views" / active["view_id"]
-        combined = json.loads((view / "combined_final_screening.json").read_text())
-        rows = {row["context_id"]: row for row in combined["results"]}
+        audit = json.loads((view / "diagnosis_endpoint_audit.json").read_text())
+        rows = {row["context_id"]: row for row in audit["corrections"]}
         for context_id, expected in EXPECTED_CORRECTIONS.items():
             with self.subTest(context_id=context_id):
                 row = rows[context_id]
-                extraction = row["extraction"]
+                extraction = row["after"]
                 self.assertEqual(
                     (
                         extraction["effect_size"],
@@ -61,13 +61,12 @@ class IncidenceEndpointContractTests(unittest.TestCase):
                 )
                 self.assertEqual(extraction["effect_type"], "HR")
                 self.assertIsNone(extraction["p_value"])
-                self.assertEqual(extraction["endpoint_type"], "first_incident_diagnosis")
-                self.assertTrue(extraction["fatal_first_events_eligible"])
-                self.assertTrue(row["display_only"])
-                self.assertFalse(row["manual_poolable"])
-                self.assertTrue(row["manual_review_pending"])
+                self.assertEqual(row["decision"], "replace_death_endpoint_with_first_incident_diagnosis")
+                gates = row["pooling_display_gate"]
+                self.assertTrue(gates["display_only"])
+                self.assertFalse(gates["manual_poolable"])
+                self.assertTrue(gates["manual_review_pending"])
 
-        audit = json.loads((view / "diagnosis_endpoint_audit.json").read_text())
         self.assertEqual(len(audit["corrections"]), 6)
         self.assertEqual(len(audit["retained_first_event_rows"]), 8)
         self.assertEqual(len(audit["retained_disease_mismatch_exclusions"]), 4)

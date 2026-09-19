@@ -6,8 +6,7 @@ combined/human_review/*.csv -text
 data/local_screening_views/** -text
 static/local_screening/** -text
 outputs/local_completion_2026-09-14/final_review/** -text
-# Large audit packets use Git LFS; working files retain their sealed bytes.
-data/local_screening_views/historical_reviewed_2026-09-14_70482729fe22/combined_final_screening.json filter=lfs diff=lfs merge=lfs -text
+# Archived research packets use Git LFS; the active deployment snapshot does not.
 data/monthly_updates/all_history_through_2026-09-02/chatgpt_first_screen.json filter=lfs diff=lfs merge=lfs -text
 outputs/local_completion_2026-09-14/combined_reviewed/7610b6db54aeca497e424f4d776316346f2bed75c4dff30f9175ddc85c8b9b39/chatgpt_final_screening.json filter=lfs diff=lfs merge=lfs -text
 outputs/local_completion_2026-09-14/combined_reviewed/7610b6db54aeca497e424f4d776316346f2bed75c4dff30f9175ddc85c8b9b39/chatgpt_second_screen.json filter=lfs diff=lfs merge=lfs -text
@@ -15,4 +14,3 @@ outputs/local_completion_2026-09-14/combined_reviewed/7610b6db54aeca497e424f4d77
 outputs/local_completion_2026-09-14/combined_reviewed/7610b6db54aeca497e424f4d776316346f2bed75c4dff30f9175ddc85c8b9b39/claude_gemini_second_screen.json filter=lfs diff=lfs merge=lfs -text
 outputs/local_completion_2026-09-14/combined_reviewed/7610b6db54aeca497e424f4d776316346f2bed75c4dff30f9175ddc85c8b9b39/combined_reviewed/combined_final_screening.json filter=lfs diff=lfs merge=lfs -text
 outputs/local_completion_2026-09-14/combined_reviewed/7610b6db54aeca497e424f4d776316346f2bed75c4dff30f9175ddc85c8b9b39/final_screening.json filter=lfs diff=lfs merge=lfs -text
-data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/combined_final_screening.json filter=lfs diff=lfs merge=lfs -text
