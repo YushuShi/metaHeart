@@ -796,7 +796,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             'Row', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
             'Lower CI', 'Upper CI', 'P Value', 'Sample Size', 'Cases', 'Estimated Cases', 'Minimum Cases',
             'Cases Estimated', 'Case Estimation', 'Effect Direction Imputed', 'Effect Direction Imputation Reason',
-            'Include subexposures', 'Source exposure', 'Quality Score', 'Verified', 'Exclusion Flags', 'Article', 'Comparison',
+            'Include subexposures', 'Source exposure', 'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
             'Direct Disease', 'Displayed Disease', 'Disease Hierarchy Inherited',
             'Design', 'Timing', 'Continent', 'Gender', 'Ethnicity', 'Exposure Measurement', 'Original Exposure Measurement', 'Exposure Measurement Override', 'Exposure Measurement Policy', 'Journal', 'Year', 'Link',
             'Reference cumulative incidence (%)', 'Reference sex', 'Reference starting age', 'Reference observation years', 'Reference risk source', 'Reference disease definition'
