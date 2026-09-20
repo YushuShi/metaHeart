@@ -204,7 +204,14 @@ def _eligible_pool_rows(rows, disease, exposure, baseline):
         return []
     selected = []
     for row in rows:
-        if meta_analysis.is_curated_meta_analysis_exclusion(row.get("PMID"), disease, exposure, "Incidence"):
+        if meta_analysis.is_curated_meta_analysis_exclusion(
+            row.get("PMID"), disease, exposure, "Incidence",
+            direct_disease=row.get("Direct Disease"),
+            direct_exposure=row.get("Direct Exposure"),
+            sample_size=row.get("Sample Size"),
+            effect_type=row.get("Effect Type"),
+            effect_size=row.get("Effect Size"),
+        ):
             continue
         if meta_analysis.is_mendelian_randomization_study(row):
             continue

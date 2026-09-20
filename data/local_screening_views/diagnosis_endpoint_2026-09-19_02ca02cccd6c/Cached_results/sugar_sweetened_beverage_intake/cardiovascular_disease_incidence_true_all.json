@@ -1,41 +1,35 @@
 {
   "success": true,
   "headline": {
-    "pooled_es": 1.12,
-    "ci_low": 1.09,
-    "ci_upp": 1.16,
-    "pi_low": 1.05,
-    "pi_upp": 1.2,
+    "n_studies": 3,
+    "pooled_es": 1.13,
+    "ci_low": 1.08,
+    "ci_upp": 1.18,
+    "pi_low": 0.8,
+    "pi_upp": 1.6,
     "interpretation": "Statistically significant (increased risk/odds)",
-    "i2": 0.0,
+    "i2": 13.5,
     "tau2": 0.0,
-    "eggers_p": 0.11540846711221538,
+    "eggers_p": 0.2917430586751926,
     "funnel_interpretation": "Egger’s test is generally not recommended when fewer than 10 studies are available.",
     "loo_results": [
       {
         "omitted": "Pacheco LS et al. (2020) [PMID: 32397792]",
-        "pooled_es": 1.1262863139718802,
-        "ci_low": 1.0844177914957303,
-        "ci_upp": 1.1697713473427083,
-        "is_significant": true
-      },
-      {
-        "omitted": "Pacheco LS et al. (2023) [PMID: 37162926]",
-        "pooled_es": 1.1267470461703648,
-        "ci_low": 1.0756788164430462,
-        "ci_upp": 1.1802397580457156,
+        "pooled_es": 1.1734689035778851,
+        "ci_low": 1.0212761983165255,
+        "ci_upp": 1.3483416826262893,
         "is_significant": true
       },
       {
         "omitted": "Pacheco LS et al. (2024) [PMID: 38185281]",
-        "pooled_es": 1.1267470461703648,
-        "ci_low": 1.0756788164430462,
-        "ci_upp": 1.1802397580457156,
+        "pooled_es": 1.1739214534085294,
+        "ci_low": 1.012664519642062,
+        "ci_upp": 1.36085697883431,
         "is_significant": true
       },
       {
         "omitted": "Dan L et al. (2023) [PMID: 37954536]",
-        "pooled_es": 1.1218035714642922,
+        "pooled_es": 1.185987691111184,
         "ci_low": null,
         "ci_upp": null,
         "is_significant": false
@@ -43,12 +37,13 @@
     ],
     "baseline_risk": 0.5795,
     "baseline_risk_percent": 57.95,
-    "results_interpretation": "The pooled analysis of 4 studies yielded an overall effect size of 1.12 (95% CI: 1.09–1.16), suggesting that sugar-sweetened beverage intake is associated with a higher risk of cardiovascular disease. These findings were supported by low between-study heterogeneity (I² = 0.00%), indicating consistent findings across the included studies."
+    "rare_event_approximation": false,
+    "results_interpretation": "The pooled analysis of 3 studies yielded an overall effect size of 1.13 (95% CI: 1.08–1.18), suggesting that sugar-sweetened beverage intake is associated with a higher risk of cardiovascular disease. These findings were supported by low between-study heterogeneity (I² = 13.50%), indicating consistent findings across the included studies."
   },
-  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pacheco LS et al. (2020) [PMID: 32397792]</th>\n      <td>0.1081</td>\n      <td>0.0354</td>\n      <td>0.0387</td>\n      <td>0.1775</td>\n      <td>8848.0</td>\n      <td>106178.0</td>\n    </tr>\n    <tr>\n      <th>Pacheco LS et al. (2023) [PMID: 37162926]</th>\n      <td>0.1140</td>\n      <td>0.0236</td>\n      <td>0.0676</td>\n      <td>0.1603</td>\n      <td>13269.0</td>\n      <td>105148.0</td>\n    </tr>\n    <tr>\n      <th>Pacheco LS et al. (2024) [PMID: 38185281]</th>\n      <td>0.1140</td>\n      <td>0.0236</td>\n      <td>0.0676</td>\n      <td>0.1603</td>\n      <td>13269.0</td>\n      <td>105148.0</td>\n    </tr>\n    <tr>\n      <th>Dan L et al. (2023) [PMID: 37954536]</th>\n      <td>0.2691</td>\n      <td>0.1018</td>\n      <td>0.0696</td>\n      <td>0.4686</td>\n      <td>205.0</td>\n      <td>1981.0</td>\n    </tr>\n  </tbody>\n</table>",
-  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/forest_cardiovascular_disease_incidence_primary.png?t=5779",
-  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/funnel_cardiovascular_disease_incidence_primary.png?t=8082",
-  "baujat_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/baujat_cardiovascular_disease_incidence_primary.png?t=5262",
+  "summary_html": "<table border=\"1\" class=\"dataframe table table-striped\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Effect</th>\n      <th>SD Effect</th>\n      <th>95% CI lower</th>\n      <th>95% CI upper</th>\n      <th>Cases</th>\n      <th>Sample Size</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>Pacheco LS et al. (2020) [PMID: 32397792]</th>\n      <td>0.1081</td>\n      <td>0.0354</td>\n      <td>0.0387</td>\n      <td>0.1775</td>\n      <td>8848.0</td>\n      <td>106178.0</td>\n    </tr>\n    <tr>\n      <th>Pacheco LS et al. (2024) [PMID: 38185281]</th>\n      <td>0.1140</td>\n      <td>0.0236</td>\n      <td>0.0676</td>\n      <td>0.1603</td>\n      <td>13269.0</td>\n      <td>105148.0</td>\n    </tr>\n    <tr>\n      <th>Dan L et al. (2023) [PMID: 37954536]</th>\n      <td>0.2691</td>\n      <td>0.1018</td>\n      <td>0.0696</td>\n      <td>0.4686</td>\n      <td>205.0</td>\n      <td>1981.0</td>\n    </tr>\n  </tbody>\n</table>",
+  "plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/forest_cardiovascular_disease_incidence_primary.png?v=b409fa410498",
+  "funnel_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/funnel_cardiovascular_disease_incidence_primary.png?v=b409fa410498",
+  "baujat_plot_url": "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/baujat_cardiovascular_disease_incidence_primary.png?v=b409fa410498",
   "studies": [
     {
       "exposure_measurement_type_original": "dietary_intake",
@@ -3359,308 +3354,6 @@
       "subexposure_projection_id": "bcf0802606253d4ec0888d06ab650f136cf96bcb762727e6dd687b2d79a4c3e4",
       "subexposure_pooling_selected": false,
       "subexposure_pooling_reason": "Another exposure estimate from this study is selected to avoid counting the same population twice."
-    },
-    {
-      "exposure_measurement_type_original": "dietary_intake",
-      "exposure_measurement_original_fields": {
-        "exposure_measurement_type": "dietary_intake"
-      },
-      "exposure_measurement_overridden": true,
-      "exposure_measurement_policy": {
-        "id": "dietary-only-exposures-2026-09-05",
-        "version": 1,
-        "source": "user_confirmed_project_classification",
-        "exposure": "Sugar-sweetened beverage intake",
-        "label": "Dietary intake only",
-        "reason": "User-approved classification for this exposure; original source classification is retained."
-      },
-      "Effect ID": "combined:939f0ec3429121bad9cea10a",
-      "Direct Exposure": "Sugar-sweetened beverage intake",
-      "Displayed Exposure": "Sugar-sweetened beverage intake",
-      "Hierarchy Inherited": false,
-      "Direct Disease": "Cardiovascular disease",
-      "Displayed Disease": "Cardiovascular disease",
-      "Disease Hierarchy Inherited": false,
-      "pool_in_exposure_parent_meta_analysis": true,
-      "pool_in_disease_parent_meta_analysis": true,
-      "pool_in_parent_meta_analysis": true,
-      "Baseline Risk": 0.5795,
-      "Baseline Risk Basis": "equal_weight_male_female",
-      "Study": "Pacheco LS et al. (2023) [PMID: 37162926]",
-      "PMID": "37162926",
-      "PMCID": "PMC10168425",
-      "Effect Size": 1.21,
-      "Lower CI": 1.12,
-      "Upper CI": 1.32,
-      "P Value": 0.001,
-      "Population": "Women in the Nurses’ Health Study and men in the Health Professionals Follow-up Study, free from chronic disease, diabetes, cancer, and cardiovascular disease at baseline",
-      "Location": "NA",
-      "Gender": "mixed",
-      "Ethnicity": "NA",
-      "Ethnicity Basis": "NA",
-      "Ethnicity Supporting Text": "NA",
-      "Reference": "Sugar- or artificially-sweetened beverage consumption, physical activity, and risk of cardiovascular disease in US adults.",
-      "Authors": "Pacheco LS, Tobias DK, Li Y, Bhupathiraju SN, Willett WC, Ludwig DS, Ebbeling CB, Haslam DE, Drouin-Chartier JP, Hu FB, Guasch-Ferré M",
-      "Journal": "medRxiv : the preprint server for health sciences",
-      "Year": "2023",
-      "Link": "https://pubmed.ncbi.nlm.nih.gov/37162926/",
-      "Effect Type": "HR",
-      "SE": 0.0419148138912954,
-      "Sample Size": 105148,
-      "Cases": 13269,
-      "Estimated Cases": null,
-      "Design": "Prospective cohort study",
-      "Timing": "NHS 1980–2016 and HPFS 1986–2016; repeated dietary assessments and incident follow-up",
-      "Continent": "North America",
-      "Stage": null,
-      "Quality %": 100.0,
-      "Quality Score": "Good",
-      "display_only": false,
-      "pooling_exclusion_reason": null,
-      "comparison_type": "Higher versus lower",
-      "effect_inverted": false,
-      "effect_direction_imputed": true,
-      "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
-      "Effect Direction Imputed": true,
-      "Effect Direction Imputation Reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
-      "exposure_subtype": "dietary_component",
-      "pooling_stratum": "dietary_component",
-      "JBI": {
-        "q1": "Yes",
-        "q10": "Yes",
-        "q11": "Yes",
-        "q12": "NA",
-        "q13": "NA",
-        "q2": "Yes",
-        "q3": "Yes",
-        "q4": "Yes",
-        "q5": "Yes",
-        "q6": "Yes",
-        "q7": "Yes",
-        "q8": "Yes",
-        "q9": "Yes"
-      },
-      "exposure_measurement_type": "dietary_intake",
-      "exposure_measurement_supporting_text": "SSBs and ASBs were assessed every 4-years",
-      "extraction_evidence": {
-        "cases": {
-          "excerpt": "A total of 13,269 cardiovascular events were ascertained during 3,001,213 person-years of follow-up.",
-          "location": "Results, first paragraph",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-        },
-        "comparison": {
-          "excerpt": "",
-          "location": "Results, Table 2 narrative",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-        },
-        "confidence_interval": {
-          "excerpt": "In multivariable model 2, compared to participants who never/rarely consumed SSBs, those consuming ≥2 SSB servings/day had a 21% higher risk of CVD (pooled HR 1.21, 95% CI, 1.12 to 1.32; p-trend<0.001).",
-          "location": "Results, Table 2 narrative",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-        },
-        "continent": {
-          "excerpt": "risk of cardiovascular disease in US adults",
-          "location": "Title",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-        },
-        "design": {
-          "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-          "location": "Abstract, methods sentence",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-        },
-        "effect_size": {
-          "excerpt": "Compared with those that never/rarely consumed SSBs or ASBs, HR and 95% CI for cardiovascular disease for participants consuming ≥2 servings/day were 1.21 (95% CI,1.12 to 1.32; P -trend<0.001) and 1.03 (95% CI, 0.97 to 1.09; P -trend=0.06), respectively.",
-          "location": "Results, Table 2 narrative",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-        },
-        "ethnicity": null,
-        "exposure_measurement": {
-          "excerpt": "SSBs and ASBs were assessed every 4-years",
-          "location": "Abstract, methods sentence",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-        },
-        "gender": {
-          "excerpt": "65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-          "location": "Abstract, methods sentence",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-        },
-        "location": null,
-        "p_value": {
-          "excerpt": "In multivariable model 2, compared to participants who never/rarely consumed SSBs, those consuming ≥2 SSB servings/day had a 21% higher risk of CVD (pooled HR 1.21, 95% CI, 1.12 to 1.32; p-trend<0.001).",
-          "location": "Abstract, Results",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-        },
-        "sample_size": {
-          "excerpt": "The final analysis included 65,730 women and 39,418 men.",
-          "location": "Methods, Study Population and Design; total_n derived from reported group counts 65730 + 39418 = 105148",
-          "source": "full_text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-        },
-        "timing": {
-          "excerpt": "Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-          "location": "Abstract, methods sentence",
-          "source": "abstract",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-        }
-      },
-      "evidence_excerpt_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/",
-      "extraction_supporting_text": {
-        "sample_size": "The final analysis included 65,730 women and 39,418 men.",
-        "cases": "A total of 13,269 cardiovascular events were ascertained during 3,001,213 person-years of follow-up.",
-        "effect_size": "Compared with those that never/rarely consumed SSBs or ASBs, HR and 95% CI for cardiovascular disease for participants consuming ≥2 servings/day were 1.21 (95% CI,1.12 to 1.32; P -trend<0.001) and 1.03 (95% CI, 0.97 to 1.09; P -trend=0.06), respectively.",
-        "effect_direction": "",
-        "p_value": "In multivariable model 2, compared to participants who never/rarely consumed SSBs, those consuming ≥2 SSB servings/day had a 21% higher risk of CVD (pooled HR 1.21, 95% CI, 1.12 to 1.32; p-trend<0.001).",
-        "confidence_interval": "In multivariable model 2, compared to participants who never/rarely consumed SSBs, those consuming ≥2 SSB servings/day had a 21% higher risk of CVD (pooled HR 1.21, 95% CI, 1.12 to 1.32; p-trend<0.001).",
-        "outcome_definition": "Incident Cardiovascular disease",
-        "exposure_definition": "Higher versus lower",
-        "design": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-        "timing": "Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-        "continent": "risk of cardiovascular disease in US adults",
-        "gender": "65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-        "ethnicity": "",
-        "location": ""
-      },
-      "Baseline Risk Source": "https://jamanetwork.com/journals/jama/fullarticle/1389613",
-      "estimated_cases": null,
-      "Cases Estimated": false,
-      "cases_estimated": false,
-      "Case Estimation": null,
-      "case_estimation": null,
-      "context_id": "37162926|Sugar-sweetened beverage intake|Cardiovascular disease",
-      "canonical_track": "combined",
-      "combined_source": "chatgpt",
-      "combined_source_estimate_index": 0,
-      "combined_source_extraction": {
-        "cases": 13269,
-        "ci_confidence_level": 95,
-        "ci_lower": 1.12,
-        "ci_scale": "ratio",
-        "ci_upper": 1.32,
-        "comparison_type": "Higher versus lower",
-        "continent": "North America",
-        "country": "United States",
-        "design": "Prospective cohort study",
-        "effect_direction_imputation_reason": "The article does not explicitly establish direction; the protocol assumes higher versus lower.",
-        "effect_direction_imputed": true,
-        "effect_scale": "ratio",
-        "effect_size": 1.21,
-        "effect_type": "HR",
-        "ethnicity": "NA",
-        "evidence": {
-          "cases": {
-            "excerpt": "A total of 13,269 cardiovascular events were ascertained during 3,001,213 person-years of follow-up.",
-            "location": "Results, first paragraph",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-          },
-          "comparison": {
-            "excerpt": "",
-            "location": "Results, Table 2 narrative",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-          },
-          "confidence_interval": {
-            "excerpt": "In multivariable model 2, compared to participants who never/rarely consumed SSBs, those consuming ≥2 SSB servings/day had a 21% higher risk of CVD (pooled HR 1.21, 95% CI, 1.12 to 1.32; p-trend<0.001).",
-            "location": "Results, Table 2 narrative",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-          },
-          "continent": {
-            "excerpt": "risk of cardiovascular disease in US adults",
-            "location": "Title",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-          },
-          "design": {
-            "excerpt": "We used Cox proportional-hazards models to calculate hazard ratios and 95% confidence interval [HR (CI)] between SSB or ASB intake and physical activity with cardiovascular disease risk among 65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-            "location": "Abstract, methods sentence",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-          },
-          "effect_size": {
-            "excerpt": "Compared with those that never/rarely consumed SSBs or ASBs, HR and 95% CI for cardiovascular disease for participants consuming ≥2 servings/day were 1.21 (95% CI,1.12 to 1.32; P -trend<0.001) and 1.03 (95% CI, 0.97 to 1.09; P -trend=0.06), respectively.",
-            "location": "Results, Table 2 narrative",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-          },
-          "ethnicity": null,
-          "exposure_measurement": {
-            "excerpt": "SSBs and ASBs were assessed every 4-years",
-            "location": "Abstract, methods sentence",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-          },
-          "gender": {
-            "excerpt": "65,730 women in the Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-            "location": "Abstract, methods sentence",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-          },
-          "location": null,
-          "p_value": {
-            "excerpt": "In multivariable model 2, compared to participants who never/rarely consumed SSBs, those consuming ≥2 SSB servings/day had a 21% higher risk of CVD (pooled HR 1.21, 95% CI, 1.12 to 1.32; p-trend<0.001).",
-            "location": "Abstract, Results",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-          },
-          "sample_size": {
-            "excerpt": "The final analysis included 65,730 women and 39,418 men.",
-            "location": "Methods, Study Population and Design; total_n derived from reported group counts 65730 + 39418 = 105148",
-            "source": "full_text",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168425/"
-          },
-          "timing": {
-            "excerpt": "Nurses' Health Study (1980-2016) and 39,418 men in the Health Professional's Follow-up Study (1986-2016)",
-            "location": "Abstract, methods sentence",
-            "source": "abstract",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37162926/"
-          }
-        },
-        "exposure_classification_ambiguous": false,
-        "exposure_measurement_type": "dietary_intake",
-        "exposure_subtype": "dietary_component",
-        "gender": "mixed",
-        "location": "NA",
-        "needs_inversion": false,
-        "p_source_ci_role": "approximately_log_symmetric_95_percent_target_effect",
-        "p_value": 0.001,
-        "p_value_imputed": true,
-        "p_value_is_exact": false,
-        "p_value_relation": null,
-        "p_value_reported_as": "<0.001",
-        "poolability_policy_version": "relaxed-poolability-2026-09-05-v2",
-        "population": "Women in the Nurses’ Health Study and men in the Health Professionals Follow-up Study, free from chronic disease, diabetes, cancer, and cardiovascular disease at baseline",
-        "reported_effect_type": "HR",
-        "standard_error": 0.041914813891295415,
-        "timing": "NHS 1980–2016 and HPFS 1986–2016; repeated dietary assessments and incident follow-up",
-        "total_n": 105148,
-        "wald_inputs_same_estimate": true
-      },
-      "final_status": "INCLUDE_META",
-      "exposure_classification_ambiguous": false,
-      "reconciliation_receipt": {
-        "kind": "agreement",
-        "protocol_version": "metaheart-astra-reconciliation-2026-09-08-v1",
-        "selected_source_sha256": "777c64c230ddf038b7e01572646e5c620c0512ab361b108c01206cd26ac92202",
-        "selected_track": "chatgpt",
-        "source_pair_sha256": "c434b578d538aa25f1f030fd1045b1974a66a9be8218df6567feb88f651f3c3b"
-      },
-      "Screening Record ID": "37162926|Sugar-sweetened beverage intake|Cardiovascular disease#combined-estimate=1",
-      "Primary Estimate": true,
-      "subexposure_source": "Sugar-sweetened beverage intake",
-      "subexposure_inherited": false,
-      "include_subexposures": "yes",
-      "subexposure_projection_id": "b22373ba4f0f66657ddfe628a85a8798c81f037462430330cee23abd95c2e907",
-      "subexposure_pooling_selected": true
     },
     {
       "exposure_measurement_type_original": "dietary_intake",
@@ -7218,9 +6911,9 @@
     "after_prefilter": 74863,
     "llm_screened_in": 4179,
     "llm_screened_out": 70684,
-    "extracted": 24,
+    "extracted": 23,
     "canonical_track": "combined",
-    "pooling_records": 4
+    "pooling_records": 3
   },
   "reconciliation_manifest": {
     "version": "metaheart-reconciled-apply-2026-09-08-v1",
@@ -7259,7 +6952,7 @@
     "adjudication_sha256": "70482729fe2254c6bab2dfd14e18230213e6eb03420fabe3e2ea57a0042bdb3c"
   },
   "reconciliation_manifest_sha256": "80b6dd73377229d585a9c777a94f9af199be504d12b8190ac159f983f248e7cf",
-  "reconciled_cache_rows_sha256": "5ef9af1e7c3772f11ddf2ab2daf79c3222ca05cc32fb0582276664c02440c45e",
+  "reconciled_cache_rows_sha256": "548077e7449b367f0a7f9843f371f10567f85a7c50c37b7455102a05bf195e7b",
   "screening_models_by_track": {
     "chatgpt": {
       "first": "gpt-5.6-luna",
@@ -7283,5 +6976,9 @@
       "second": "e82063d6392d71aa9b715e6343b48cd92fc5d55da5e29a0a0e58e6c791194279",
       "full_text": "cc8a8a1e65925511eefe507cdfd721a1672fd81da4159e258dd3aa80d7bc5515"
     }
-  }
+  },
+  "plot_layout_version": "forest-wide-baujat-inline-2026-09-07",
+  "curator_dedup_version": "metaheart-curator-publication-dedup-2026-09-19-v1",
+  "curator_dedup_decisions_sha256": "b409fa4104987a8ca50247f3410cdef8ba988c5fdd76452c08f12a8014672a53",
+  "curator_dedup_removed_rows": 1
 }

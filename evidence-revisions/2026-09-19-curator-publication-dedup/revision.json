@@ -1,0 +1,2154 @@
+{
+  "version": "metaheart-curator-publication-dedup-2026-09-19-v1",
+  "applied_at": "2026-09-20T02:42:10.593590+00:00",
+  "decision_authority": "human_curator_dedup",
+  "decisions": [
+    {
+      "exposure": "Alcohol",
+      "disease": "Hemorrhagic stroke",
+      "sample_size": 12372,
+      "effect_type": "RR",
+      "effect_size": 4.3,
+      "retained_pmid": "10776682",
+      "rejected_pmid": "10191615"
+    },
+    {
+      "exposure": "Alcohol",
+      "disease": "Hemorrhagic stroke",
+      "sample_size": 332,
+      "effect_type": "OR",
+      "effect_size": 2.1,
+      "retained_pmid": "10878744",
+      "rejected_pmid": "16479901"
+    },
+    {
+      "exposure": "Alcohol",
+      "disease": "Cardiovascular disease",
+      "sample_size": 514,
+      "effect_type": "HR",
+      "effect_size": 1.87,
+      "retained_pmid": "17121750",
+      "rejected_pmid": "17158526"
+    },
+    {
+      "exposure": "Alcohol",
+      "disease": "Coronary heart disease",
+      "sample_size": 2826,
+      "effect_type": "RR",
+      "effect_size": 0.2,
+      "retained_pmid": "8605458",
+      "rejected_pmid": "9229869"
+    },
+    {
+      "exposure": "Fish oil",
+      "disease": "Atrial fibrillation",
+      "sample_size": 466169,
+      "effect_type": "HR",
+      "effect_size": 1.0,
+      "retained_pmid": "41368832",
+      "rejected_pmid": "40236445"
+    },
+    {
+      "exposure": "Glycine",
+      "disease": "Heart failure",
+      "sample_size": 2526,
+      "effect_type": "HR",
+      "effect_size": 0.84,
+      "retained_pmid": "38972029",
+      "rejected_pmid": "37645766"
+    },
+    {
+      "exposure": "Non-nutritive sweetener intake",
+      "disease": "Cardiovascular disease",
+      "sample_size": 105148,
+      "effect_type": "HR",
+      "effect_size": 1.03,
+      "retained_pmid": "38185281",
+      "rejected_pmid": "37162926"
+    },
+    {
+      "exposure": "Sugar-sweetened beverage intake",
+      "disease": "Cardiovascular disease",
+      "sample_size": 105148,
+      "effect_type": "HR",
+      "effect_size": 1.21,
+      "retained_pmid": "38185281",
+      "rejected_pmid": "37162926"
+    }
+  ],
+  "decisions_sha256": "b409fa4104987a8ca50247f3410cdef8ba988c5fdd76452c08f12a8014672a53",
+  "prior_pointer_sha256": "645e6276ff427bfd46325fdfbceaaefe8e92bfe3e5792bb60d80700832cc1e68",
+  "prior_coverage_sha256": "4571dd23fa6c5eed1ae814edfff5bb0e5e0acfa2ef38c0a1dac33f2fe9212689",
+  "prior_output_assets_sha256": "e8bc90f18ad3d7241982b0fd848026eb6495d48c555366c7552ecff12dabffbc",
+  "cache_files_changed": 60,
+  "cache_changes": [
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 761,
+      "rows_after": 757,
+      "pooling_rows_before": 23,
+      "pooling_rows": 22,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        },
+        {
+          "pmid": "17158526",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 514,
+          "effect_type": "HR",
+          "effect_size": 1.87
+        },
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 761,
+      "rows_after": 757,
+      "pooling_rows_before": 23,
+      "pooling_rows": 22,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        },
+        {
+          "pmid": "17158526",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 514,
+          "effect_type": "HR",
+          "effect_size": 1.87
+        },
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/coronary_heart_disease_incidence_true_all.json",
+      "rows_before": 238,
+      "rows_after": 237,
+      "pooling_rows_before": 33,
+      "pooling_rows": 32,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json",
+      "rows_before": 238,
+      "rows_after": 237,
+      "pooling_rows_before": 33,
+      "pooling_rows": 32,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_all.json",
+      "rows_before": 77,
+      "rows_after": 75,
+      "pooling_rows_before": 27,
+      "pooling_rows": 25,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json",
+      "rows_before": 77,
+      "rows_after": 75,
+      "pooling_rows_before": 27,
+      "pooling_rows": 25,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/stroke_incidence_true_all.json",
+      "rows_before": 298,
+      "rows_after": 296,
+      "pooling_rows_before": 26,
+      "pooling_rows": 26,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/stroke_incidence_true_core.json",
+      "rows_before": 298,
+      "rows_after": 296,
+      "pooling_rows_before": 26,
+      "pooling_rows": 26,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/atrial_fibrillation_incidence_true_all.json",
+      "rows_before": 10,
+      "rows_after": 9,
+      "pooling_rows_before": 5,
+      "pooling_rows": 4,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json",
+      "rows_before": 10,
+      "rows_after": 9,
+      "pooling_rows_before": 5,
+      "pooling_rows": 4,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 22,
+      "rows_after": 21,
+      "pooling_rows_before": 3,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 22,
+      "rows_after": 21,
+      "pooling_rows_before": 3,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 6,
+      "rows_after": 5,
+      "pooling_rows_before": 0,
+      "pooling_rows": 0,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 6,
+      "rows_after": 5,
+      "pooling_rows_before": 0,
+      "pooling_rows": 0,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/heart_failure_incidence_true_all.json",
+      "rows_before": 4,
+      "rows_after": 3,
+      "pooling_rows_before": 3,
+      "pooling_rows": 2,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/heart_failure_incidence_true_core.json",
+      "rows_before": 4,
+      "rows_after": 3,
+      "pooling_rows_before": 3,
+      "pooling_rows": 2,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 15,
+      "rows_after": 14,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Non-nutritive sweetener intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.03
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 15,
+      "rows_after": 14,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Non-nutritive sweetener intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.03
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 24,
+      "rows_after": 23,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Sugar-sweetened beverage intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.21
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 24,
+      "rows_after": 23,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Sugar-sweetened beverage intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.21
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 761,
+      "rows_after": 757,
+      "pooling_rows_before": 23,
+      "pooling_rows": 22,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        },
+        {
+          "pmid": "17158526",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 514,
+          "effect_type": "HR",
+          "effect_size": 1.87
+        },
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 761,
+      "rows_after": 757,
+      "pooling_rows_before": 23,
+      "pooling_rows": 22,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        },
+        {
+          "pmid": "17158526",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 514,
+          "effect_type": "HR",
+          "effect_size": 1.87
+        },
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/coronary_heart_disease_incidence_true_all.json",
+      "rows_before": 238,
+      "rows_after": 237,
+      "pooling_rows_before": 33,
+      "pooling_rows": 32,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json",
+      "rows_before": 238,
+      "rows_after": 237,
+      "pooling_rows_before": 33,
+      "pooling_rows": 32,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_all.json",
+      "rows_before": 77,
+      "rows_after": 75,
+      "pooling_rows_before": 27,
+      "pooling_rows": 25,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json",
+      "rows_before": 77,
+      "rows_after": 75,
+      "pooling_rows_before": 27,
+      "pooling_rows": 25,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/stroke_incidence_true_all.json",
+      "rows_before": 298,
+      "rows_after": 296,
+      "pooling_rows_before": 38,
+      "pooling_rows": 38,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/stroke_incidence_true_core.json",
+      "rows_before": 298,
+      "rows_after": 296,
+      "pooling_rows_before": 38,
+      "pooling_rows": 38,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/atrial_fibrillation_incidence_true_all.json",
+      "rows_before": 10,
+      "rows_after": 9,
+      "pooling_rows_before": 5,
+      "pooling_rows": 4,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json",
+      "rows_before": 10,
+      "rows_after": 9,
+      "pooling_rows_before": 5,
+      "pooling_rows": 4,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 22,
+      "rows_after": 21,
+      "pooling_rows_before": 3,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 22,
+      "rows_after": 21,
+      "pooling_rows_before": 3,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 6,
+      "rows_after": 5,
+      "pooling_rows_before": 0,
+      "pooling_rows": 0,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 6,
+      "rows_after": 5,
+      "pooling_rows_before": 0,
+      "pooling_rows": 0,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/heart_failure_incidence_true_all.json",
+      "rows_before": 4,
+      "rows_after": 3,
+      "pooling_rows_before": 3,
+      "pooling_rows": 2,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/heart_failure_incidence_true_core.json",
+      "rows_before": 4,
+      "rows_after": 3,
+      "pooling_rows_before": 3,
+      "pooling_rows": 2,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 15,
+      "rows_after": 14,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Non-nutritive sweetener intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.03
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 15,
+      "rows_after": 14,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Non-nutritive sweetener intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.03
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 24,
+      "rows_after": 23,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Sugar-sweetened beverage intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.21
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 24,
+      "rows_after": 23,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Sugar-sweetened beverage intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.21
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 761,
+      "rows_after": 757,
+      "pooling_rows_before": 23,
+      "pooling_rows": 22,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        },
+        {
+          "pmid": "17158526",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 514,
+          "effect_type": "HR",
+          "effect_size": 1.87
+        },
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 761,
+      "rows_after": 757,
+      "pooling_rows_before": 23,
+      "pooling_rows": 22,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        },
+        {
+          "pmid": "17158526",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 514,
+          "effect_type": "HR",
+          "effect_size": 1.87
+        },
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/coronary_heart_disease_incidence_true_all.json",
+      "rows_before": 238,
+      "rows_after": 237,
+      "pooling_rows_before": 33,
+      "pooling_rows": 32,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json",
+      "rows_before": 238,
+      "rows_after": 237,
+      "pooling_rows_before": 33,
+      "pooling_rows": 32,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "9229869",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Coronary heart disease",
+          "sample_size": 2826,
+          "effect_type": "RR",
+          "effect_size": 0.2
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_all.json",
+      "rows_before": 77,
+      "rows_after": 75,
+      "pooling_rows_before": 27,
+      "pooling_rows": 25,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json",
+      "rows_before": 77,
+      "rows_after": 75,
+      "pooling_rows_before": 27,
+      "pooling_rows": 25,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/stroke_incidence_true_all.json",
+      "rows_before": 298,
+      "rows_after": 296,
+      "pooling_rows_before": 38,
+      "pooling_rows": 38,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/stroke_incidence_true_core.json",
+      "rows_before": 298,
+      "rows_after": 296,
+      "pooling_rows_before": 38,
+      "pooling_rows": 38,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "10191615",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 12372,
+          "effect_type": "RR",
+          "effect_size": 4.3
+        },
+        {
+          "pmid": "16479901",
+          "direct_exposure": "Alcohol",
+          "direct_disease": "Hemorrhagic stroke",
+          "sample_size": 332,
+          "effect_type": "OR",
+          "effect_size": 2.1
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/atrial_fibrillation_incidence_true_all.json",
+      "rows_before": 10,
+      "rows_after": 9,
+      "pooling_rows_before": 5,
+      "pooling_rows": 4,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json",
+      "rows_before": 10,
+      "rows_after": 9,
+      "pooling_rows_before": 5,
+      "pooling_rows": 4,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 22,
+      "rows_after": 21,
+      "pooling_rows_before": 3,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 22,
+      "rows_after": 21,
+      "pooling_rows_before": 3,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "40236445",
+          "direct_exposure": "Fish oil",
+          "direct_disease": "Atrial fibrillation",
+          "sample_size": 466169,
+          "effect_type": "HR",
+          "effect_size": 1.0
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 6,
+      "rows_after": 5,
+      "pooling_rows_before": 0,
+      "pooling_rows": 0,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 6,
+      "rows_after": 5,
+      "pooling_rows_before": 0,
+      "pooling_rows": 0,
+      "pooling_output_unchanged": true,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/heart_failure_incidence_true_all.json",
+      "rows_before": 4,
+      "rows_after": 3,
+      "pooling_rows_before": 3,
+      "pooling_rows": 2,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/heart_failure_incidence_true_core.json",
+      "rows_before": 4,
+      "rows_after": 3,
+      "pooling_rows_before": 3,
+      "pooling_rows": 2,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37645766",
+          "direct_exposure": "Glycine",
+          "direct_disease": "Heart failure",
+          "sample_size": 2526,
+          "effect_type": "HR",
+          "effect_size": 0.84
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 15,
+      "rows_after": 14,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Non-nutritive sweetener intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.03
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 15,
+      "rows_after": 14,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Non-nutritive sweetener intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.03
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_all.json",
+      "rows_before": 24,
+      "rows_after": 23,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Sugar-sweetened beverage intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.21
+        }
+      ],
+      "resumed_already_written": true
+    },
+    {
+      "path": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json",
+      "rows_before": 24,
+      "rows_after": 23,
+      "pooling_rows_before": 4,
+      "pooling_rows": 3,
+      "pooling_output_unchanged": false,
+      "removed": [
+        {
+          "pmid": "37162926",
+          "direct_exposure": "Sugar-sweetened beverage intake",
+          "direct_disease": "Cardiovascular disease",
+          "sample_size": 105148,
+          "effect_type": "HR",
+          "effect_size": 1.21
+        }
+      ],
+      "resumed_already_written": true
+    }
+  ],
+  "summary_rebuilds": [
+    {
+      "mode": "yes",
+      "scopes": [
+        "atrial_fibrillation",
+        "cardiovascular_disease",
+        "coronary_heart_disease",
+        "heart_failure",
+        "hemorrhagic_stroke",
+        "stroke"
+      ],
+      "manifest": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/summary_manifest.json"
+    },
+    {
+      "mode": "no",
+      "scopes": [
+        "atrial_fibrillation",
+        "cardiovascular_disease",
+        "coronary_heart_disease",
+        "heart_failure",
+        "hemorrhagic_stroke",
+        "stroke"
+      ],
+      "manifest": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/summary_manifest.json"
+    }
+  ],
+  "regenerated_assets": [
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/coronary_heart_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/stroke_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/stroke_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/atrial_fibrillation_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/heart_failure_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/heart_failure_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_atrial_fibrillation_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_atrial_fibrillation_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_cardiovascular_disease_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_cardiovascular_disease_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_coronary_heart_disease_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_coronary_heart_disease_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_heart_failure_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_heart_failure_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_hemorrhagic_stroke_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_hemorrhagic_stroke_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_stroke_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/exposures_meta_analysis_stroke_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/ko/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/nl/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-CN/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/locales/zh-TW/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/summary_manifest.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_atrial_fibrillation_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_atrial_fibrillation_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_cardiovascular_disease_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_cardiovascular_disease_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_coronary_heart_disease_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_coronary_heart_disease_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_heart_failure_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_heart_failure_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_hemorrhagic_stroke_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_hemorrhagic_stroke_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_stroke_combined.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/exposures_meta_analysis_stroke_dietary.xlsx",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/ko/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/nl/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-CN/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_harmful_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_atrial_fibrillation_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_cardiovascular_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_coronary_heart_disease_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_heart_failure_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_hemorrhagic_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/forest_protective_stroke_dietary.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/locales/zh-TW/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_eggers_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_atrial_fibrillation.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_atrial_fibrillation.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_cardiovascular_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_cardiovascular_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_coronary_heart_disease.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_coronary_heart_disease.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_heart_failure.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_heart_failure.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_hemorrhagic_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_hemorrhagic_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_stroke.pdf",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/plot_es_vs_heterogeneity_stroke.png",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/summary_manifest.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/coronary_heart_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/stroke_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/alcohol/stroke_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/atrial_fibrillation_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/fish_oil/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/heart_failure_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/glycine/heart_failure_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/coronary_heart_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/stroke_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/alcohol/stroke_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/atrial_fibrillation_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/fish_oil/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/heart_failure_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/glycine/heart_failure_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_all.json",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/baujat_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/baujat_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/forest_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/forest_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/funnel_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/alcohol/funnel_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/fish_oil/baujat_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/fish_oil/forest_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/fish_oil/funnel_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glycine/forest_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glycine/funnel_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/non_nutritive_sweetener_intake/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/non_nutritive_sweetener_intake/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/non_nutritive_sweetener_intake/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/baujat_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/baujat_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/forest_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/forest_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/funnel_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/alcohol/funnel_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/fish_oil/baujat_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/fish_oil/forest_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/fish_oil/funnel_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/glycine/forest_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/glycine/funnel_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/non_nutritive_sweetener_intake/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/non_nutritive_sweetener_intake/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/non_nutritive_sweetener_intake/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/sugar_sweetened_beverage_intake/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/sugar_sweetened_beverage_intake/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/sugar_sweetened_beverage_intake/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/baujat_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/baujat_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/forest_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/forest_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/funnel_coronary_heart_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/alcohol/funnel_hemorrhagic_stroke_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/fish_oil/baujat_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/fish_oil/forest_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/fish_oil/funnel_atrial_fibrillation_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/glycine/forest_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/glycine/funnel_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/non_nutritive_sweetener_intake/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/non_nutritive_sweetener_intake/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/non_nutritive_sweetener_intake/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/sugar_sweetened_beverage_intake/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/sugar_sweetened_beverage_intake/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/sugar_sweetened_beverage_intake/funnel_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/baujat_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/forest_cardiovascular_disease_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/sugar_sweetened_beverage_intake/funnel_cardiovascular_disease_incidence_primary.png"
+  ],
+  "removed_obsolete_assets": [
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/glycine/baujat_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/no/glycine/baujat_heart_failure_incidence_primary.png",
+    "static/local_screening/diagnosis_endpoint_2026-09-19_02ca02cccd6c/subexposure_plots/yes/glycine/baujat_heart_failure_incidence_primary.png"
+  ],
+  "retained_rows_verified_unchanged": [
+    {
+      "pmid": "10776682",
+      "row_sha256": "7bfc74f05341333aa88ae5295c36b8fb59684a052db03e72fb36dd87f020a7c1"
+    },
+    {
+      "pmid": "10878744",
+      "row_sha256": "6edacbbc9fc3cd9cc6667e80f3b6153c122f08123e12aac8621ff975fcbcd421"
+    },
+    {
+      "pmid": "17121750",
+      "row_sha256": "5b4e814fdc725bd6268d0dafc6d636535ec933b9f80df82f22faaff98aa2f3bb"
+    },
+    {
+      "pmid": "8605458",
+      "row_sha256": "3a8838f4c8db2a8e3689e8331878f980bdc4e01a57ddbf484c08b3ee2bb72b30"
+    },
+    {
+      "pmid": "41368832",
+      "row_sha256": "5307ce2c8c7888619e015db5417ce09a51a8f156c1d654f16eaea2d3e573a118"
+    },
+    {
+      "pmid": "38972029",
+      "row_sha256": "eaff151655b362ec907deb0b5e26ca1b4e34c4cd03c72d27404aea036d4f7e26"
+    },
+    {
+      "pmid": "38185281",
+      "row_sha256": "b72334c337e73e2c3a9cc3b5506d92c1077346ab1335759dd7ff32ea7b16b16d"
+    },
+    {
+      "pmid": "38185281",
+      "row_sha256": "391ea73f9e2b35d36af999c7a29912e7a9f5b8ea9a792e8f4ef08bbd3b52c605"
+    }
+  ],
+  "remaining_exact_rejected_rows": 0,
+  "raw_model_and_historical_packets_changed": 0,
+  "output_assets_sha256": "650d73108b55187e0ce2f01f89a5d06f875f206fb2eb9d6fa2a4f240ec576de4",
+  "coverage_sha256": "188c93b3ce8ea52a917610048ca4f161b774c74120de3779d9177654ea5f349b",
+  "active_pointer_sha256": "15c66a42dda92987d0265f3e1154521e33f3f0292eaf38f3ef98410a9c4007c1",
+  "active_view_validated": true,
+  "before_target_cache_sha256": {
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/hemorrhagic_stroke_incidence_true_core.json": "5b800e2b0a8c54b163db542617c994f3b4d04440451ece99b417677acff5e918",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/cardiovascular_disease_incidence_true_core.json": "1425894a9de2aec583ba8f7ce9dfae42eaf11680d45d0c232b7ab54e6d633f47",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/alcohol/coronary_heart_disease_incidence_true_core.json": "fb50ed76c663662cb80456a58795936fc7dcf5f5d4fb3621875221742de688b8",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/fish_oil/atrial_fibrillation_incidence_true_core.json": "c52505ae1d4410a1a9488fff3605c355590ce20bcffe57d40e31675b0ad7a6e7",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/glycine/heart_failure_incidence_true_core.json": "fd9d129fbe83b0eb1f469edc13619c96e2465576a726f8df449d3135e7e3246b",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/non_nutritive_sweetener_intake/cardiovascular_disease_incidence_true_core.json": "32fbd58aff469b57c1c0fa816626a10d5ddf106e627cad42e92a97107deea7d3",
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results/sugar_sweetened_beverage_intake/cardiovascular_disease_incidence_true_core.json": "9b69e4a5e8e7ba58eff2a5e2ca2f4d4925e80349889438a900f305d0fd95d9bd"
+  }
+}

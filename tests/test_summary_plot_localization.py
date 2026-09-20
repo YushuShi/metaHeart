@@ -276,6 +276,41 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             self.assertEqual(scope["workbooks"]["combined"]["exposure_count"], 1)
             self.assertTrue(all(plot["available"] for plot in scope["plots"].values()))
 
+    def test_targeted_build_preserves_unrelated_manifest_scopes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            cache = root / "Cached_results" / "alcohol" / "stroke_incidence_true_all.json"
+            cache.parent.mkdir(parents=True)
+            cache.write_text(json.dumps({"disease": "Stroke", "studies": [{"Study": "Example"}]}))
+            plot_root = root / "Plot"
+            plot_root.mkdir()
+            unrelated = {"label": "Heart failure", "sentinel": "unchanged"}
+            (plot_root / "summary_manifest.json").write_text(json.dumps({
+                "schema_version": 2,
+                "languages": ["en"],
+                "scopes": {"heart_failure": unrelated},
+            }))
+
+            row = {
+                "Exposure": "alcohol", "number studies": 2, "Pooled RR": 1.1,
+                "lower CI RR": 1.0, "upper CI RR": 1.2, "lower PI RR": 0.9,
+                "upper PI RR": 1.3, "I^2 (%)": 5.0, "eggers p-value": 0.5,
+                "total N": 100, "total Cases": 10, "category": "Other",
+            }
+            with (
+                patch.object(build_summary_plots, "summarize_cache", return_value=row),
+                patch.object(build_summary_plots, "workbook"),
+                patch.object(build_summary_plots, "forest_plot", return_value=1),
+                patch.object(build_summary_plots, "heterogeneity_plot", return_value=1),
+            ):
+                manifest = build_summary_plots.build(
+                    root / "Cached_results", plot_root, languages=("en",),
+                    only_scopes={"stroke"},
+                )
+
+            self.assertEqual(manifest["scopes"]["heart_failure"], unrelated)
+            self.assertIn("stroke", manifest["scopes"])
+
     def test_vitamin_k_children_share_the_vitamin_summary_group(self):
         expected = {"vitamin_k", "vitamin_k1", "vitamin_k2", "vitamin_k3"}
         self.assertTrue(

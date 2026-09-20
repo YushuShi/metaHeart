@@ -177,6 +177,12 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
     frame = pd.DataFrame(payload.get("studies", []))
     if frame.empty:
         return None
+    frame = meta_analysis.filter_curated_meta_analysis_exclusions(
+        frame, disease, exposure, "Incidence"
+    )
+    if frame.empty:
+        return None
+    payload = {**payload, "studies": frame.to_dict(orient="records")}
     evidence_records = int(len(frame))
     unique_articles = int(
         frame.get("PMID", pd.Series(index=frame.index, dtype=object))
@@ -844,9 +850,21 @@ def build(
     cache_root: Path,
     plot_root: Path,
     languages: tuple[str, ...] | None = None,
+    only_scopes: set[str] | None = None,
 ) -> dict[str, Any]:
     plot_root.mkdir(parents=True, exist_ok=True)
+    prior_manifest = None
+    if only_scopes is not None and (plot_root / "summary_manifest.json").exists():
+        prior_manifest = json.loads(
+            (plot_root / "summary_manifest.json").read_text(encoding="utf-8")
+        )
     cache_inventory = inventory(cache_root)
+    if only_scopes is not None:
+        wanted = {safe_component(scope) for scope in only_scopes}
+        cache_inventory = {
+            disease: caches for disease, caches in cache_inventory.items()
+            if safe_component(disease) in wanted
+        }
     languages = tuple(languages or supported_languages(REPO_ROOT))
     if "en" not in languages:
         languages = ("en", *languages)
@@ -867,7 +885,7 @@ def build(
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "eligibility_note": "Good or Moderate JBI, eligible ratio effect and total sample size; forest summaries require at least two studies per exposure.",
         "languages": list(languages),
-        "scopes": {},
+        "scopes": dict((prior_manifest or {}).get("scopes", {})),
     }
     for disease, caches in sorted(cache_inventory.items()):
         scope_slug = safe_component(disease)

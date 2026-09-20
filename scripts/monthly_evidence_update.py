@@ -4604,6 +4604,42 @@ def _numeric_study_frame(studies: list[dict[str, Any]]):
     return frame
 
 
+def _filter_curated_saved_studies(
+    studies: list[dict[str, Any]], cancer: str, exposure: str
+) -> list[dict[str, Any]]:
+    """Replay exact row-level curator decisions before any cache write."""
+    return [
+        row for row in studies
+        if not meta_analysis.is_curated_meta_analysis_exclusion(
+            row.get("PMID"),
+            cancer,
+            exposure,
+            "Incidence",
+            direct_disease=row.get("Direct Disease"),
+            direct_exposure=row.get("Direct Exposure"),
+            sample_size=row.get("Sample Size"),
+            effect_type=row.get("Effect Type"),
+            effect_size=row.get("Effect Size"),
+        )
+    ]
+
+
+def _curator_adjusted_screening_stats(
+    existing: dict[str, Any] | None,
+    studies: list[dict[str, Any]],
+    fallback: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Keep saved screening counts aligned with row-scoped curation."""
+    stats = dict(existing or fallback or {})
+    stats["extracted"] = len(studies)
+    if "pooling_records" in stats:
+        frame = _numeric_study_frame(studies)
+        stats["pooling_records"] = len(
+            meta_analysis.poolable_meta_analysis_rows(frame)
+        )
+    return stats
+
+
 def _default_screening_stats(final_packet: dict[str, Any], extracted: int) -> dict[str, Any]:
     return {
         "total_fetched": len(final_packet.get("results", [])),
@@ -4631,6 +4667,8 @@ def _empty_cache_result(
         or _default_screening_stats(final_packet, 0)
     )
     stats["extracted"] = 0
+    if "pooling_records" in stats:
+        stats["pooling_records"] = 0
     stats["canonical_track"] = "chatgpt"
     return {
         "studies": [],
@@ -4889,6 +4927,12 @@ def _apply_revision_authoritative(
                     index_by_effect[effect_id] = len(studies) - 1
                     appended.append(pmid)
 
+        studies = _filter_curated_saved_studies(studies, cancer, exposure)
+        screening_stats = _curator_adjusted_screening_stats(
+            source_cache.get("screening_stats"),
+            studies,
+            _default_screening_stats(final_packet, len(studies)),
+        )
         if studies:
             frame = _numeric_study_frame(studies)
             if not meta_analysis.poolable_meta_analysis_rows(frame).empty:
@@ -4899,8 +4943,7 @@ def _apply_revision_authoritative(
                     outcome="Incidence",
                     exclude_meta=True,
                     df_all=frame,
-                    screening_stats=source_cache.get("screening_stats")
-                    or _default_screening_stats(final_packet, len(studies)),
+                    screening_stats=screening_stats,
                 )
             else:
                 result = {
@@ -4911,8 +4954,7 @@ def _apply_revision_authoritative(
                         "meta-analysis.</p>"
                     ),
                     "headline": None,
-                    "screening_stats": source_cache.get("screening_stats")
-                    or _default_screening_stats(final_packet, len(studies)),
+                    "screening_stats": screening_stats,
                     "plot_url": None,
                     "funnel_plot_url": None,
                     "baujat_plot_url": None,
@@ -4921,7 +4963,14 @@ def _apply_revision_authoritative(
                 raise RuntimeError(
                     f"Meta-analysis rebuild failed for {exposure}/{cancer}: {result}"
                 )
+            result["screening_stats"] = _curator_adjusted_screening_stats(
+                {**screening_stats, **(result.get("screening_stats") or {})},
+                studies,
+            )
             result_fields = {
+                # Persist the already-filtered source rows verbatim. The
+                # analysis response may add display-only defaults or normalize
+                # scalar types and must not rewrite unrelated evidence fields.
                 "studies": studies,
                 **{
                     key: result.get(key)
@@ -5155,6 +5204,10 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
         item for item in final_packet.get("results", [])
         if is_displayable(item)
         and item.get("track") == "chatgpt"
+        # Signature-qualified curator rules intentionally do not match here:
+        # a screening context can contain other legitimate estimates from the
+        # same PMID. perform_meta_analysis applies those rules after extraction,
+        # when N, effect type, and effect size are available on each row.
         and not meta_analysis.is_curated_meta_analysis_exclusion(
             item.get("pmid"), item.get("cancer"), item.get("exposure"), "Incidence"
         )
@@ -5281,7 +5334,10 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             studies.append(new_row)
             index_by_effect[effect_id] = len(studies) - 1
             appended.append(pmid)
-        if not appended and not refreshed:
+        unfiltered_count = len(studies)
+        studies = _filter_curated_saved_studies(studies, cancer, exposure)
+        curator_rows_removed = unfiltered_count - len(studies)
+        if not appended and not refreshed and not curator_rows_removed:
             # Consolidate duplicate audit entries from an interrupted/replayed
             # run without recomputing an unchanged meta-analysis.  The first
             # existing path is the authoritative recovery source: a hard stop
@@ -5344,10 +5400,11 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
                 frame[column] = pd.to_numeric(
                     frame[column].astype(str).str.replace(",", "", regex=False).str.strip(), errors="coerce"
                 )
-        screening_stats = source_cache.get("screening_stats") or {
-            **default_screening_stats,
-            "extracted": len(studies),
-        }
+        screening_stats = _curator_adjusted_screening_stats(
+            source_cache.get("screening_stats"),
+            studies,
+            {**default_screening_stats, "extracted": len(studies)},
+        )
         if not meta_analysis.poolable_meta_analysis_rows(frame).empty:
             result = meta_analysis.perform_meta_analysis(
                 frame,
@@ -5374,6 +5431,9 @@ def apply_to_saved_results(output_dir: Path) -> dict[str, Any]:
             }
         if not result.get("success"):
             raise RuntimeError(f"Meta-analysis rebuild failed for {exposure}/{cancer}: {result}")
+        result["screening_stats"] = _curator_adjusted_screening_stats(
+            {**screening_stats, **(result.get("screening_stats") or {})}, studies
+        )
         cache_writes = []
         for path in cache_paths:
             cache = load_json(path, dict(source_cache))
@@ -5518,6 +5578,7 @@ def _rebuild_reclassified_source_cache(
     import pandas as pd
 
     cache = load_json(path, {})
+    retained = _filter_curated_saved_studies(retained, cancer, source)
     cache["studies"] = retained
     cache["exposure"] = source
     cache["cancer"] = cancer
@@ -5531,6 +5592,10 @@ def _rebuild_reclassified_source_cache(
     cache["screening_protocol_version"] = final_packet.get("protocol_version")
     cache["disease_hierarchy_sha256"] = disease_hierarchy_digest()
     cache["last_run"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    screening_stats = _curator_adjusted_screening_stats(
+        cache.get("screening_stats"), retained
+    )
+    cache["screening_stats"] = screening_stats
     updates = list(cache.get("reclassification_updates") or [])
     updates.append(
         {
@@ -5562,17 +5627,21 @@ def _rebuild_reclassified_source_cache(
             outcome="Incidence",
             exclude_meta=True,
             df_all=frame,
-            screening_stats=cache.get("screening_stats"),
+            screening_stats=screening_stats,
         )
         if not result.get("success"):
             raise RuntimeError(
                 f"Source-cache rebuild failed for {source}/{cancer}: {result}"
             )
+        result["screening_stats"] = _curator_adjusted_screening_stats(
+            {**screening_stats, **(result.get("screening_stats") or {})}, retained
+        )
         for key in (
             "summary_html", "headline", "screening_stats", "plot_url",
             "funnel_plot_url", "baujat_plot_url",
         ):
             cache[key] = result.get(key)
+        cache["studies"] = retained
     else:
         cache["summary_html"] = (
             "<p>No directly included studies remain after the audited exposure "

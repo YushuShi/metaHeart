@@ -87,7 +87,7 @@ def analysis_context_key(disease, exposure, outcome="Incidence"):
 
 @lru_cache(maxsize=1)
 def curated_meta_analysis_exclusions():
-    """Load explicit context-specific exclusions from the review store."""
+    """Load explicit row-scoped exclusions from the review store."""
     path = os.path.join(DATA_DIR, "verifications.json")
     try:
         with open(path, encoding="utf-8") as handle:
@@ -101,33 +101,130 @@ def curated_meta_analysis_exclusions():
             continue
         curated = verification.get("curated_exclusion")
         if isinstance(curated, dict) and curated.get("excluded_from_meta_analysis") is True:
-            context = str(curated.get("context") or "").strip()
-            exclusions.setdefault(str(pmid), set()).add(context)
+            rules = curated.get("rules")
+            if not isinstance(rules, list):
+                contexts = curated.get("contexts")
+                if contexts is None:
+                    contexts = [curated.get("context")]
+                elif isinstance(contexts, str):
+                    contexts = [contexts]
+                rules = [
+                    {
+                        "context": context,
+                        "sample_size": curated.get("sample_size"),
+                        "effect_type": curated.get("effect_type"),
+                        "effect_size": curated.get("effect_size"),
+                    }
+                    for context in contexts
+                ] if isinstance(contexts, (list, tuple, set)) else []
+            normalized = []
+            for rule in rules:
+                if not isinstance(rule, dict):
+                    continue
+                context = str(rule.get("context") or "").strip()
+                if context:
+                    normalized.append({**rule, "context": context})
+            if normalized:
+                exclusions.setdefault(str(pmid), []).extend(normalized)
 
     return exclusions
 
 
-def is_curated_meta_analysis_exclusion(pmid, disease, exposure, outcome="Incidence"):
-    """Return whether a PMID was explicitly excluded for this analysis context."""
-    contexts = curated_meta_analysis_exclusions().get(str(pmid or "").strip())
-    if not contexts:
+def is_curated_meta_analysis_exclusion(
+    pmid,
+    disease,
+    exposure,
+    outcome="Incidence",
+    *,
+    direct_disease=None,
+    direct_exposure=None,
+    sample_size=None,
+    effect_type=None,
+    effect_size=None,
+):
+    """Return whether a row matches an explicit curator exclusion rule."""
+    def finite_number(value):
+        if value is None or isinstance(value, (bool, np.bool_)):
+            return None
+        try:
+            parsed = float(str(value).replace(",", "").strip())
+        except (TypeError, ValueError):
+            return None
+        return parsed if math.isfinite(parsed) else None
+
+    rules = curated_meta_analysis_exclusions().get(str(pmid or "").strip())
+    if not rules:
         return False
-    return bool({"*", analysis_context_key(disease, exposure, outcome)} & set(contexts))
+    requested = {"*", analysis_context_key(disease, exposure, outcome)}
+    if direct_disease and direct_exposure:
+        requested.add(
+            analysis_context_key(direct_disease, direct_exposure, outcome)
+        )
+    for rule in rules:
+        if rule["context"] not in requested:
+            continue
+        expected = (
+            rule.get("sample_size"),
+            rule.get("effect_type"),
+            rule.get("effect_size"),
+        )
+        if all(value is None for value in expected):
+            return True
+        if any(value is None for value in (sample_size, effect_type, effect_size)):
+            continue
+        actual_sample = finite_number(sample_size)
+        expected_sample = finite_number(rule.get("sample_size"))
+        actual_effect = finite_number(effect_size)
+        expected_effect = finite_number(rule.get("effect_size"))
+        if None in (
+            actual_sample, expected_sample, actual_effect, expected_effect
+        ):
+            continue
+        sample_matches = actual_sample == expected_sample
+        effect_matches = math.isclose(
+            actual_effect, expected_effect, rel_tol=1e-12, abs_tol=1e-12
+        )
+        type_matches = (
+            str(effect_type or "").strip().upper()
+            == str(rule.get("effect_type") or "").strip().upper()
+        )
+        if sample_matches and effect_matches and type_matches:
+            return True
+    return False
 
 
-def filter_curated_meta_analysis_exclusions(frame, disease, exposure, outcome="Incidence"):
-    """Remove curator-approved records and Mendelian-randomization studies."""
+def filter_explicit_curated_exclusions(frame, disease, exposure, outcome="Incidence"):
+    """Remove only rows matching explicit curator rules."""
     if frame is None or frame.empty:
         return frame.copy() if frame is not None else frame
     excluded = pd.Series(False, index=frame.index)
     if "PMID" in frame.columns:
-        excluded |= frame["PMID"].map(
-            lambda pmid: is_curated_meta_analysis_exclusion(
-                pmid, disease, exposure, outcome
-            )
+        excluded |= frame.apply(
+            lambda row: is_curated_meta_analysis_exclusion(
+                row.get("PMID"),
+                disease,
+                exposure,
+                outcome,
+                direct_disease=row.get("Direct Disease"),
+                direct_exposure=row.get("Direct Exposure"),
+                sample_size=row.get("Sample Size"),
+                effect_type=row.get("Effect Type"),
+                effect_size=row.get("Effect Size"),
+            ),
+            axis=1,
         )
-    excluded |= frame.apply(is_mendelian_randomization_study, axis=1)
     return frame.loc[~excluded].copy()
+
+
+def filter_curated_meta_analysis_exclusions(frame, disease, exposure, outcome="Incidence"):
+    """Remove curator-approved records and Mendelian-randomization studies."""
+    filtered = filter_explicit_curated_exclusions(
+        frame, disease, exposure, outcome
+    )
+    if filtered is None or filtered.empty:
+        return filtered
+    excluded = filtered.apply(is_mendelian_randomization_study, axis=1)
+    return filtered.loc[~excluded].copy()
 
 
 def is_parent_pooling_eligible(value):
@@ -538,6 +635,16 @@ def perform_meta_analysis(
     if df_all is None:
         df_all = df_clean
 
+    # Apply curator decisions before every early return as well as the pooled
+    # path.  This keeps no-pool/minimum-case caches from restoring an excluded
+    # duplicate during a future monthly materialization.
+    df_all = filter_explicit_curated_exclusions(
+        df_all, disease, exposure, outcome
+    )
+    df_clean = filter_explicit_curated_exclusions(
+        df_clean, disease, exposure, outcome
+    )
+
     from case_counts import project_frame, filter_frame, minimum_cases
     min_cases = minimum_cases(min_cases)
     if reference_baseline is not None:
@@ -561,15 +668,18 @@ def perform_meta_analysis(
             'summary_html': '<p>A positive matching cumulative incidence is required to convert and pool estimates. Select a manual reference risk in Settings when no matching value is available.</p>',
         }
 
-    # Curator-approved context exclusions are removed here; otherwise keep every
-    # saved article in the returned list. All eligible ratio measures are
-    # converted to cumulative RR before pooling.
+    # Preserve the established Mendelian-randomization gate after the early
+    # returns. Curator decisions were already applied above so no-pool caches
+    # cannot restore them.
     df_all = filter_curated_meta_analysis_exclusions(
         df_all, disease, exposure, outcome
     )
     df_clean = filter_curated_meta_analysis_exclusions(
         df_clean, disease, exposure, outcome
     )
+
+    # Otherwise keep every saved article in the returned list. All eligible
+    # ratio measures are converted to cumulative RR before pooling.
     # Screened child evidence is visible in hierarchy parents, but correlated
     # endpoint/exposure projections are inventory rather than pooled estimates.
     df_clean = poolable_meta_analysis_rows(df_clean)
