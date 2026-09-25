@@ -8,7 +8,7 @@
     <title>MetaHeart: Cardiovascular Disease & Nutrition</title>
     <link rel="stylesheet" href="/static/style.css?v=brick-red-20260915">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="/static/i18n.js?v=1.5" defer></script>
+    <script src="/static/i18n.js?v=egger-20260921" defer></script>
 </head>
 
 <body>
@@ -19,6 +19,7 @@
         <nav class="header-actions" aria-label="Site navigation">
             {% include '_language_picker.html' %}
             {% include '_subexposure_toggle.html' %}
+            <a href="/study-selection" class="header-action" data-study-selection-link>Study selection</a>
             <a href="{{ url_for('summary') }}" class="header-action">Summary</a>
             <a href="{{ url_for('summary_across_cvds') }}" class="header-action">Summary across CVDs</a>
             <a href="/about" class="header-action header-action--primary">
@@ -364,7 +365,7 @@
     </main>
 
     <script src="/static/case-counts.js?v=20260918"></script>
-    <script src="/static/script.js?v=homepage-ui-20260919"></script>
+    <script src="/static/script.js?v=egger-20260921"></script>
     <script src="/static/plot_controls.js?v=forest-download-20260915"></script>
 </body>
 

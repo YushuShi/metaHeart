@@ -901,3 +901,29 @@ input[type="checkbox"] { accent-color: var(--primary); }
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     .spinner { animation-duration: 2s; }
 }
+
+/* Keep the expanded home navigation at the top right without covering the logo. */
+header:has([data-study-selection-link]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem 2rem 2rem;
+}
+header:has([data-study-selection-link]) .header-actions {
+    position: static;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+    width: auto;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+header:has([data-study-selection-link]) .logo { margin-top: 1rem; }
+@media (max-width: 600px) {
+    header:has([data-study-selection-link]) { padding: 1.25rem 1rem 1.5rem; }
+    header:has([data-study-selection-link]) .header-actions {
+        justify-self: stretch;
+        justify-content: center;
+        gap: .45rem;
+    }
+}

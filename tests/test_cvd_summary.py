@@ -10,6 +10,7 @@ import csv
 import io
 import math
 import re
+import sys
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
@@ -31,6 +32,7 @@ from cvd_summary import (
     select_matrix,
 )
 from scripts.exposure_taxonomy import CATEGORY_COLORS, exposure_category
+from scripts.exposure_education import decorate_exposure_education_links
 from scripts.plot_cvd_summary import build_figure, render_plot
 from matplotlib import pyplot as plt
 
@@ -318,11 +320,13 @@ def test_api_and_data_downloads_share_the_exact_snapshot(client):
 
     assert load.call_count == 3
     assert api.status_code == 200
-    assert api.get_json() == payload
+    decorated = decorate_exposure_education_links(payload, "en")
+    assert api.get_json() == decorated
+    assert all("education_link" in exposure for exposure in api.get_json()["exposures"])
     assert api.headers["Cache-Control"].startswith("no-store")
 
     assert json_download.status_code == 200
-    assert json_download.get_json() == payload
+    assert json_download.get_json() == decorated
     assert json_download.headers["Content-Disposition"] == (
         'attachment; filename="metaheart_across_cvds_both_age60_10y_subexposures_yes.json"'
     )
@@ -348,6 +352,37 @@ def test_api_normalizes_explicit_settings_before_building_the_snapshot(client):
                         "age": 65, "years": 15, "sex": "female"}
 
 
+def test_api_rejects_an_unsupported_education_link_language_without_loading_evidence(client):
+    with patch("app.current_cvd_summary") as load:
+        response = client.get("/api/summary-across-cvds?lang=fr")
+
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "Unsupported education-link language."}
+    load.assert_not_called()
+
+
+def test_api_returns_json_when_summary_code_raises_an_unexpected_error(client):
+    with patch("app.current_cvd_summary", side_effect=RuntimeError("unexpected")):
+        response = client.get("/api/summary-across-cvds")
+
+    assert response.status_code == 500
+    assert response.is_json
+    assert response.get_json() == {
+        "error": "The summary service encountered an unexpected error. Please reload the page and try again."
+    }
+
+
+def test_api_returns_json_when_education_module_is_missing(client):
+    with patch.dict(sys.modules, {"scripts.exposure_education": None}):
+        response = client.get("/api/summary-across-cvds")
+
+    assert response.status_code == 503
+    assert response.is_json
+    assert response.get_json() == {
+        "error": "The summary service is temporarily unavailable. Please reload the page after the application restarts."
+    }
+
+
 @pytest.mark.parametrize("query", [
     "sex=unknown", "age=61", "years=11",
     "baseline_source=manual", "baseline_source=manual&manual_risk_percent=100",
@@ -367,6 +402,16 @@ def test_browser_sends_settings_refreshes_and_updates_all_download_urls():
     assert "for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent'])" in script
     assert "root.querySelectorAll('a[data-cvd-download]')" in script
     assert "signal: activeRequest.signal, cache: 'no-store'" in script
+    assert "window.MetaHeartI18n?.getLanguage?.()" in script
+    assert "education_link" in script
+    assert "cvd-exposure-education-link" in script
+    assert "target = '_blank'" in script
+    assert "rel = 'noopener noreferrer'" in script
+    assert "content-type" in script
+    assert "settingsReady = true" in script
+    assert "requestLocale !== language" in script
+    assert "requestLocale = window.MetaHeartI18n?.getLanguage?.() || 'en'" in script
+    assert "const payload = await jsonResponse(response)" in script
 
 
 @pytest.mark.parametrize(
@@ -457,7 +502,9 @@ def test_plot_route_returns_requested_vector_export_with_a_safe_filename(
     assert response.headers["Content-Disposition"] == (
         f'attachment; filename="metaheart_across_cvds_{dataset}_both_age60_10y_subexposures_yes_{language}.{format}"'
     )
-    render.assert_called_once_with(payload, dataset, format, language)
+    render.assert_called_once_with(
+        decorate_exposure_education_links(payload, language), dataset, format, language
+    )
 
 
 def test_svg_export_contains_exactly_the_classified_combined_cells():
@@ -516,7 +563,7 @@ def test_browser_cjk_disease_scope_labels_read_top_to_bottom():
     assert rule
     assert "transform: none" in rule.group("body")
     assert "text-orientation: upright" in rule.group("body")
-    assert "cvd-summary.css') }}?v=2" in template
+    assert "cvd-summary.css') }}?v=3" in template
 
 
 def test_pdf_export_is_a_single_valid_page_for_the_compact_fixture():

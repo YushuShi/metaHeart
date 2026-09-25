@@ -847,6 +847,19 @@ def index():
     return response
 
 
+@app.route('/study-selection')
+def study_selection():
+    from study_selection import build_selection_flow
+    try:
+        flow = build_selection_flow(
+            disease=request.args.get('disease') or DEFAULT_DISEASE, exposure=request.args.get('exposure'),
+            outcome=request.args.get('outcome'), scopes=get_scope_config())
+    except (OSError, ValueError, KeyError) as exc:
+        return render_template('study_selection.html', flow={'available': False, 'catalog': {},
+            'notes': [str(exc)]}, site_name='MetaHeart'), 400
+    return render_template('study_selection.html', flow=flow, site_name='MetaHeart')
+
+
 @app.route('/api/review-readiness')
 def review_readiness():
     """Expose non-secret deployment checks for the review workflow."""
@@ -941,16 +954,33 @@ def requested_cvd_summary_settings():
 
 
 def cvd_summary_response():
-    from cvd_summary import SummaryDataError
+    try:
+        from cvd_summary import SummaryDataError
+        from scripts.exposure_education import (
+            ExposureEducationRegistryError,
+            decorate_exposure_education_links,
+            normalize_locale,
+        )
+    except (ImportError, OSError, ValueError):
+        app.logger.exception('Across-CVD summary dependencies are unavailable')
+        return None, (jsonify(error='The summary service is temporarily unavailable. Please reload the page after the application restarts.'), 503)
     try:
         settings = requested_cvd_summary_settings()
     except (TypeError, ValueError, KeyError) as exc:
         return None, (jsonify(error=str(exc)), 400)
     try:
-        return current_cvd_summary(settings), None
+        education_locale = normalize_locale(request.args.get('lang', 'en'))
+    except ExposureEducationRegistryError as exc:
+        return None, (jsonify(error=str(exc)), 400)
+    try:
+        payload = current_cvd_summary(settings)
+        return decorate_exposure_education_links(payload, education_locale), None
     except (SummaryDataError, OSError, ValueError) as exc:
         app.logger.warning('Across-CVD summary unavailable: %s', exc)
         return None, (jsonify(error='The saved summary data could not be loaded. Please retry after the summary tables are rebuilt.'), 503)
+    except Exception:
+        app.logger.exception('Unexpected across-CVD summary failure')
+        return None, (jsonify(error='The summary service encountered an unexpected error. Please reload the page and try again.'), 500)
 
 
 def cvd_summary_settings_slug(payload):
@@ -1215,9 +1245,18 @@ def analyze():
             else:
                 study['verification_status'] = 'unverified'
 
-        # Apply current Egger guidance to every saved cache at read time.
-        if result.get("headline") and len(result["studies"]) < meta_analysis.EGGERS_MIN_STUDIES:
-            result["headline"]["funnel_interpretation"] = meta_analysis.EGGERS_FEWER_THAN_TEN_MESSAGE
+        # Rebuild the narrative at read time so every legacy cache uses the
+        # current guidance without modifying the saved analysis artifact.
+        if result.get("headline"):
+            result["headline"]["funnel_interpretation"] = (
+                meta_analysis.get_funnel_interpretation(
+                    disease,
+                    exposure,
+                    len(result["studies"]),
+                    result["headline"].get("eggers_p"),
+                    None,
+                )
+            )
 
     log_event(
         f"[MetaHeart] Analyze complete in {time.time() - started_at:.1f}s: "

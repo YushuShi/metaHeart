@@ -374,6 +374,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
+        const hasStudyCount = lastHeadlineStudyCount !== null
+            && Number.isFinite(Number(lastHeadlineStudyCount));
+        const studyCount = Number(lastHeadlineStudyCount);
+        const hasEggerP = lastHeadlineData.eggers_p !== null
+            && lastHeadlineData.eggers_p !== undefined
+            && String(lastHeadlineData.eggers_p).trim() !== ''
+            && Number.isFinite(Number(lastHeadlineData.eggers_p));
+        const exposure = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.exposure : selectedExposureValue()
+        );
+        const disease = localizedAnalysisLabel(
+            lastAnalysisContext ? lastAnalysisContext.disease : selectedDiseaseValue()
+        );
+        if (hasStudyCount && studyCount < 10) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test was not performed because fewer than 10 studies were available. With a small number of studies, the test generally has insufficient power to reliably detect funnel plot asymmetry.'
+            );
+            return;
+        }
+        if (hasStudyCount && !hasEggerP) {
+            elements.funnelInterpretation.textContent = uiText(
+                'Egger’s test could not be reliably estimated for this meta-analysis.'
+            );
+            return;
+        }
+        if (hasStudyCount && hasEggerP) {
+            const p = Number(lastHeadlineData.eggers_p).toFixed(4);
+            const template = Number(lastHeadlineData.eggers_p) < 0.05
+                ? 'Egger’s test indicates significant funnel plot asymmetry (p={p}) for the meta-analysis of {exposure} and {disease}. This finding suggests the presence of small-study effects, which may arise from publication bias or other sources of heterogeneity related to study size. The pooled estimate should therefore be interpreted with appropriate caution.'
+                : 'Egger’s test does not indicate significant funnel plot asymmetry (p={p}) for the meta-analysis of {exposure} and {disease}. There is no statistical evidence of small-study effects based on this test, although the absence of significance does not rule out publication bias.';
+            elements.funnelInterpretation.textContent = uiText(template, {
+                p, exposure, disease
+            });
+            return;
+        }
+
         let match = original.match(
             /^Egger's test indicates no significant funnel plot asymmetry \(p=([^)]*)\)\. The distribution of studies appears symmetric, suggesting a lower risk of publication bias\.$/i
         );

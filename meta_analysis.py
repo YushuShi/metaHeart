@@ -45,7 +45,12 @@ EXPOSURE_CATALOG_FILES = (
 
 EGGERS_MIN_STUDIES = 10
 EGGERS_FEWER_THAN_TEN_MESSAGE = (
-    "Egger’s test is generally not recommended when fewer than 10 studies are available."
+    "Egger’s test was not performed because fewer than 10 studies were available. "
+    "With a small number of studies, the test generally has insufficient power to "
+    "reliably detect funnel plot asymmetry."
+)
+EGGERS_UNAVAILABLE_MESSAGE = (
+    "Egger’s test could not be reliably estimated for this meta-analysis."
 )
 
 MENDELIAN_RANDOMIZATION_PATTERN = re.compile(
@@ -502,14 +507,28 @@ def get_funnel_interpretation(disease, exposure, n_studies, eggers_p, intercept)
     """
     if n_studies < EGGERS_MIN_STUDIES:
         return EGGERS_FEWER_THAN_TEN_MESSAGE
+    try:
+        eggers_p = float(eggers_p)
+        if not np.isfinite(eggers_p):
+            eggers_p = None
+    except (TypeError, ValueError):
+        eggers_p = None
     if eggers_p is None:
-        interpretation = "Insufficient studies to perform formal publication bias testing."
-    elif eggers_p < 0.05:
-        interpretation = f"The significant funnel plot asymmetry (Egger's p={eggers_p:.4f}) indicates substantial publication bias in this meta-analysis on {exposure} and {disease}. This specific pattern suggests that smaller studies with smaller or null effects may be underrepresented, compromising the reliability of the pooled estimate and potentially leading to an overestimation of the true association."
-    else:
-        interpretation = f"Egger's test indicates no significant funnel plot asymmetry (p={eggers_p:.4f}). The distribution of studies appears symmetric, suggesting a lower risk of publication bias."
-
-    return capitalize_sentences(interpretation)
+        return EGGERS_UNAVAILABLE_MESSAGE
+    if eggers_p < 0.05:
+        return (
+            f"Egger’s test indicates significant funnel plot asymmetry (p={eggers_p:.4f}) "
+            f"for the meta-analysis of {exposure} and {disease}. This finding suggests the "
+            "presence of small-study effects, which may arise from publication bias or other "
+            "sources of heterogeneity related to study size. The pooled estimate should "
+            "therefore be interpreted with appropriate caution."
+        )
+    return (
+        f"Egger’s test does not indicate significant funnel plot asymmetry (p={eggers_p:.4f}) "
+        f"for the meta-analysis of {exposure} and {disease}. There is no statistical evidence "
+        "of small-study effects based on this test, although the absence of significance does "
+        "not rule out publication bias."
+    )
 
 
 def get_results_interpretation(disease, exposure, outcome, n_studies, pooled_es, ci_low, ci_upp, i2, stat_interpretation):

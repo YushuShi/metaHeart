@@ -27,7 +27,7 @@
     const query = new URLSearchParams(location.search);
     let measurement = query.get('measurement') === 'dietary' ? 'dietary' : 'combined';
     let data, diseases = [], exposures = [], results = new Map(), selectedDetail = null;
-    let requestSequence = 0, activeRequest = null;
+    let requestSequence = 0, activeRequest = null, settingsReady = false, requestLocale = null;
     const tooltip = $('cvd-tooltip');
     const dialog = $('cvd-result-dialog');
 
@@ -51,6 +51,9 @@
             if (value == null || value === '') url.searchParams.delete(field);
             else url.searchParams.set(field, value);
         }
+        const language = window.MetaHeartI18n?.getLanguage?.() || 'en';
+        if (language === 'en') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', language);
         return url;
     }
 
@@ -58,6 +61,23 @@
         for (const link of root.querySelectorAll('a[data-cvd-download]')) {
             link.href = applySettings(link.href, settings).href;
         }
+    }
+
+    async function jsonResponse(response) {
+        const contentType = response.headers?.get?.('content-type') || '';
+        if (!contentType.toLocaleLowerCase().includes('application/json')) {
+            throw new Error(t('The summary service returned an unexpected response. Please reload the page and try again.'));
+        }
+        let payload;
+        try {
+            payload = await response.json();
+        } catch (_) {
+            throw new Error(t('The summary service returned invalid data. Please reload the page and try again.'));
+        }
+        if (!response.ok) {
+            throw new Error(payload?.error || t('The summary data could not be recomputed. Please try again.'));
+        }
+        return payload;
     }
 
     function hideTooltip() { tooltip.hidden = true; }
@@ -148,6 +168,29 @@
         return button;
     }
 
+    function exposureLabel(exposure) {
+        const label = node('th', 'cvd-exposure-label');
+        label.scope = 'row';
+        label.style.setProperty('--category', exposure.color);
+        if (!exposure.education_link) {
+            label.textContent = t(exposure.label);
+            return label;
+        }
+        const education = node('a', 'cvd-exposure-education-link', t(exposure.label));
+        education.href = exposure.education_link.url;
+        education.target = '_blank';
+        education.rel = 'noopener noreferrer';
+        education.hreflang = exposure.education_link.fallback_locale || exposure.education_link.locale;
+        const accessibleLabel = t(
+            'Learn about {exposure} from {source} (opens in a new tab)',
+            {exposure: t(exposure.label), source: exposure.education_link.source}
+        );
+        education.title = accessibleLabel;
+        education.setAttribute('aria-label', accessibleLabel);
+        label.append(education);
+        return label;
+    }
+
     function syncUrl() {
         const url = new URL(location.href);
         for (const [key, value] of [['measurement', measurement], ['q', $('cvd-search').value], ['category', $('cvd-category').value]]) {
@@ -212,8 +255,7 @@
                     categoryRow.append(label); group.append(categoryRow); table.append(group);
                 }
                 const row = node('tr', 'cvd-exposure-row');
-                const label = node('th', 'cvd-exposure-label', t(exposure.label));
-                label.scope = 'row'; label.style.setProperty('--category', exposure.color); row.append(label);
+                row.append(exposureLabel(exposure));
                 for (const disease of diseases) {
                     const cell = node('td', 'cvd-cell');
                     const estimate = results.get(`${exposure.id}|${disease.id}`)?.[measurement];
@@ -265,15 +307,16 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
     $('cvd-close-detail').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => { selectedDetail = null; });
-    window.addEventListener('metaheart:languagechange', () => {
-        updateDownloadLinks(data?.analysis_settings || activeSettings());
-        renderSizeLegend(); render();
-        if (dialog.open && selectedDetail) showDetails(...selectedDetail);
+    window.addEventListener('metaheart:languagechange', event => {
+        renderSizeLegend();
+        const language = event.detail?.language || window.MetaHeartI18n?.getLanguage?.() || 'en';
+        if (settingsReady && (requestLocale !== language || root.dataset.ready === 'error')) loadSummary();
     });
     renderSizeLegend();
     async function loadSummary() {
         const sequence = ++requestSequence;
         const settings = activeSettings();
+        requestLocale = window.MetaHeartI18n?.getLanguage?.() || 'en';
         updateDownloadLinks(settings);
         activeRequest?.abort();
         activeRequest = new AbortController();
@@ -284,8 +327,7 @@
             const response = await fetch(applySettings(root.dataset.source, settings), {
                 signal: activeRequest.signal, cache: 'no-store'
             });
-            const payload = await response.json();
-            if (!response.ok) throw new Error(payload.error || 'The summary data could not be recomputed. Please try again.');
+            const payload = await jsonResponse(response);
             if (sequence !== requestSequence) return;
             data = payload;
             const retainedDiseases = new Set(data.matrix.disease_ids), retainedExposures = new Set(data.matrix.exposure_ids);
@@ -321,6 +363,7 @@
     (async () => {
         if (window.AnalysisSettings?.ready) await window.AnalysisSettings.ready;
         else await new Promise(resolve => window.addEventListener('analysissettingsready', resolve, {once: true}));
+        settingsReady = true;
         await loadSummary();
     })();
 })();

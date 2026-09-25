@@ -41,6 +41,9 @@
 html:lang(zh) .cvd-disease-label span,
 html:lang(ko) .cvd-disease-label span { transform: none; text-orientation: upright; }
 .cvd-matrix .cvd-exposure-label { position: sticky; left: 0; z-index: 3; width: 250px; min-width: 250px; max-width: 250px; border-right: 1px solid var(--border); background: white; padding: .4rem 1rem; text-align: left; font-weight: 500; line-height: 1.4; color: color-mix(in srgb, var(--category) 78%, #241c1a); }
+.cvd-exposure-education-link { color: inherit !important; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cvd-exposure-education-link::after { content: ' ↗'; display: inline; font-size: .72em; white-space: nowrap; }
+.cvd-exposure-education-link:hover, .cvd-exposure-education-link:focus-visible { color: var(--primary-hover) !important; text-decoration-style: solid; }
 .cvd-exposure-row { height: 36px; }
 .cvd-matrix .cvd-cell { text-align: center; vertical-align: middle; height: 36px; border-right: 1px solid #f0ecea; line-height: 0; }
 .cvd-exposure-row:nth-child(even) .cvd-cell, .cvd-exposure-row:nth-child(even) .cvd-exposure-label { background: #fcf9f8; }

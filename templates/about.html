@@ -10,7 +10,7 @@
         href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=brick-red-20260915">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=1.4" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=egger-20260921" defer></script>
     <style>
         .about-container {
             max-width: 800px;
@@ -94,7 +94,7 @@
                 ⚠️ CAUTION: AI-Generated Results
             </div>
             <p>
-                <strong>This tool uses automated algorithms to extract data from article titles, abstracts, MeSH terms, and conditionally available PMC full text.</strong>
+                <strong>This tool uses automated algorithms to extract data from scientific abstracts.</strong>
                 While we strive for accuracy, the extraction process may occasionally misinterpret extraction values,
                 sample sizes, or study designs.
             </p>
@@ -107,18 +107,15 @@
 
         <h2>How It Works</h2>
         <p>
-            MetaHeart uses large language models to facilitate rapid synthesis of evidence regarding nutritional
-            exposures and <strong>cardiovascular disease incidence</strong>. The public web app reads saved, audited
-            results. During each scheduled monthly update, the pipeline:
+            MetaHeart uses large language models to facilitate rapid synthesis of evidence regarding food supplements
+            (nutrition) and <strong>cardiovascular diseases</strong>. When you enter a nutritional exposure (e.g.,
+            "Coffee", "Vitamin D", "Soy"), the tool:
         </p>
         <ol>
             <li><strong>Searches PubMed</strong> for relevant clinical trials and observational studies linking the
-                exposure to the selected cardiovascular condition.</li>
-            <li><strong>Performs a Lenient First Screen</strong> with Luna so potentially relevant studies are retained.</li>
-            <li><strong>Performs Careful Screening and Extraction</strong> with Sol, including effect estimates,
-                confidence intervals, gender, and ethnicity when reported.</li>
-            <li><strong>Reviews Full Text When Needed</strong> with Luna through PMCID when core eligibility or extraction
-                evidence remains unresolved. Missing gender or ethnicity alone does not trigger this additional round.</li>
+                exposure to the selected cardiovascular outcome.</li>
+            <li><strong>Finds Key Studies</strong> on PubMed using natural language processing to extract effect sizes
+                (odds ratios, hazard ratios) and confidence intervals.</li>
             <li><strong>Synthesizes Evidence</strong> by pooling the results using a Random-Effects Meta-Analysis model.
             </li>
             <li><strong>Visualizes Results</strong> in a Forest Plot to show the overall trend.</li>
@@ -129,62 +126,7 @@
             supplement fact sheets.
         </p>
 
-        <h2>Supported Conditions and Baseline Incidence</h2>
-        <p>The evidence tool’s Settings select sex, starting age and observation period from the
-            <a href="/api/incidence-source">IHME 2023 rate-based cumulative-incidence table</a> and the
-            <a href="/api/incidence-source?source=additional">additional 11 diseases table</a>.
-            Values describe the estimated probability of developing the selected disease over that interval.
-            Starting ages range from 30 to 80 and observation periods from 5 to 30 years, in five-year steps
-            ending by age 90. The supplied age-window percentages are used directly. These settings update effect
-            conversions, estimated case counts and sample-size calculations; they do not filter the study population.</p>
-        <p>Hemorrhagic stroke is calculated by adding intracerebral hemorrhage and subarachnoid hemorrhage
-            cumulative incidences from the IHME table for the same sex and age window. Unsupported age or sex
-            combinations remain unavailable, with an option to enter a manual risk. Overall estimates are used as
-            supplied; male and female estimates are not averaged. Heart failure and venous thromboembolism have
-            only sex-specific estimates. HFrEF and HFpEF have only overall estimates beginning at age 65,
-            atrial fibrillation begins at age 45, and aortic stenosis begins at age 65.</p>
-        <p>The additional estimates use published age-specific rates and a piecewise-constant hazard model.
-            They do not add a competing-mortality adjustment. Sources include Ontario for ASCVD and aortic stenosis,
-            England for myocardial infarction, U.S. Cardiovascular Research Network for STEMI and NSTEMI,
-            Kaiser Permanente Georgia for heart failure, Medicare for HFrEF and HFpEF, ARIC for atrial fibrillation,
-            and Olmsted County for venous thromboembolism. Their populations, calendar periods and endpoint
-            definitions differ. Settings and the incidence API retain the source details.</p>
-        <p>For aortic stenosis, <strong>HR = RR = OR</strong> under the rare-event approximation, including the
-            corresponding confidence limits. These ratios can be pooled without an available baseline. Case-count
-            estimates and sample-size calculations still require one, as does IRR conversion. The supplied
-            aortic-stenosis incidence describes severe disease requiring hospitalization or intervention.</p>
-        <h3>Baseline risks used for Summary across CVDs</h3>
-        <p>The across-CVD dot matrices, their CSV/JSON data downloads and their PDF/SVG exports are recomputed from
-            the exact saved study rows with the active Settings. The default uses overall (both-sex) cumulative
-            incidence from starting age 60 over 10 years. Changing sex, starting age, observation period or the
-            manual risk reconverts eligible OR, HR and IRR estimates before each disease/exposure result is pooled.
-            The downloads record the normalized settings, disease-specific incidence provenance, source-cache hash
-            and exact source-record numbers.</p>
-        <h3>Baseline risks used for saved summary estimates</h3>
-        <p>
-            Odds ratios and hazard ratios are converted to relative risks using the matching male or female risk when
-            the study population is sex-specific. If that value is unavailable, MetaHeart uses the overall risk. For
-            mixed or unreported gender, it uses the overall risk when available and otherwise gives the reported male
-            and female values equal weight. Peripheral artery disease (PAD) uses the protocol-specified 20% incidence.
-        </p>
-        <p>
-            Disease scopes follow the table's explicit hierarchy. Evidence for a narrower endpoint is listed and
-            counted in each ancestor's evidence inventory, but is not pooled as though it were an independent estimate
-            of the broader endpoint. Overlap with ASCVD is descriptive unless the table declares a parent edge.
-        </p>
-        <ul style="margin-bottom: 16px; padding-left: 20px;">
-            {% for scope in scope_config.values() %}
-            <li style="margin-bottom: 8px;">
-                <strong>{{ scope.label }}</strong>: {{ scope.baseline_risk_percent }}%
-                <br><small>{{ scope.hierarchy_path }}</small>
-                {% if scope.supplemental_risk_source %}
-                <br><small><a href="{{ scope.supplemental_risk_source }}" target="_blank" rel="noopener">Supplemental overall-risk source</a></small>
-                {% endif %}
-            </li>
-            {% endfor %}
-        </ul>
-
-        <h2>Understanding Cardiovascular Meta-Analysis</h2>
+        <h2>Understanding Meta-Analysis in Cardiovascular Diseases</h2>
         <p>
             A <strong>Meta-Analysis</strong> is a statistical technique that combines the results of multiple scientific
             studies. By pooling data from various sources, we can get a more precise estimate of an effect than any
@@ -207,7 +149,7 @@
 
         <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; margin-top: 1.5rem; color: var(--text-primary);">Exposure Quantification</h3>
         <p>
-            To facilitate accurate comparison of findings, MetaHeart categorizes how each nutritional exposure was measured in each study:
+            To facilitate accurate comparison of findings, MetaHeart categorizes how exposure to food supplements or nutritional factors was measured in each study:
         </p>
         <ul style="margin-bottom: 16px; padding-left: 20px;">
             <li style="margin-bottom: 8px;">
@@ -217,7 +159,7 @@
                 <strong>Human Biospecimen:</strong> The exposure is quantified objectively using biological samples collected from study participants. This involves measuring levels of the nutrient, compound, or its metabolites in biospecimens like blood (serum/plasma), urine, adipose tissue, or other body fluids.
             </li>
             <li style="margin-bottom: 8px;">
-                <strong>Unclear:</strong> If the available article evidence does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.
+                <strong>Unclear:</strong> If the study abstract does not specify how the exposure was measured or if there is insufficient detail to categorize it, the exposure quantification type is marked as unclear.
             </li>
         </ul>
 
