@@ -39,7 +39,8 @@ from scripts.subexposure_views import view_root
 
 ROOT = Path(__file__).resolve().parent
 MODES = ("combined", "dietary")
-MIN_EVIDENCE = 3
+MIN_EVIDENCE = 2
+MIN_STUDIES = 1
 MIN_EXPOSURES = 3
 COLORS = {
     "lower": "#8DC9E8", "lower_significant": "#2475C0",
@@ -53,7 +54,7 @@ LABELS = {
 }
 OMISSIONS = {
     "missing": "No eligible estimate",
-    "insufficient_evidence": "Fewer than 3 evidence estimates",
+    "insufficient_evidence": "Fewer than 2 evidence estimates",
     "neutral": "Recomputed RR equals 1",
     "invalid_estimate": "A valid RR and 95% CI are unavailable",
     "study_count_unavailable": "Contributing study count could not be verified",
@@ -109,7 +110,7 @@ def classify(estimate):
     n, studies = integer(estimate.get("n_evidence")), integer(estimate.get("n_studies"))
     if n is None or n < MIN_EVIDENCE:
         return None, "insufficient_evidence"
-    if studies is None or not 1 <= studies <= n:
+    if studies is None or not MIN_STUDIES <= studies <= n:
         return None, "study_count_unavailable"
     rr, lo, hi = (number(estimate.get(field)) for field in ("rr", "ci_low", "ci_high"))
     if None in (rr, lo, hi) or not (0 < lo <= rr <= hi and lo < hi):
@@ -421,7 +422,8 @@ def _cached_snapshot(source_cache, mode, generated_at, settings_json, signature)
         "include_subexposures": mode, "effect_measure": "RR",
         "analysis_settings": settings,
         "estimate_basis": "Request-time RR pooling from the exact saved evidence records using the selected disease-specific finite-interval cumulative incidence.",
-        "policy": {"minimum_evidence": MIN_EVIDENCE, "minimum_combined_exposures": MIN_EXPOSURES,
+        "policy": {"minimum_evidence": MIN_EVIDENCE, "minimum_studies": MIN_STUDIES,
+                   "minimum_combined_exposures": MIN_EXPOSURES,
                    "study_count_basis": "Distinct PMIDs in the exact pooled record selection",
                    "source_record_basis": "One-based position in the source cache studies array",
                    "study_size_cap": 100},

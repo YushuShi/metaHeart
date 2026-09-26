@@ -23,7 +23,8 @@ def test_about_page_uses_metafemina_presentation_baseline():
     normalized = " ".join(about.split())
 
     assert about.index('class="background-globes"') < about.index('class="about-container"')
-    assert about.index('class="about-container"') < about.index('class="about-toolbar"')
+    assert about.index('_site_header.html') < about.index('class="about-container"')
+    assert 'class="about-toolbar"' not in about
     assert "<header" not in about
     assert "max-width: 800px" in about
     assert "background: rgba(255, 255, 255, 0.85)" in about

@@ -8,39 +8,22 @@
     <title>MetaHeart: Cardiovascular Disease & Nutrition</title>
     <link rel="stylesheet" href="/static/style.css?v=brick-red-20260915">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="/static/i18n.js?v=egger-20260921" defer></script>
+    <script src="/static/i18n.js?v=20260925-identity" defer></script>
 </head>
 
 <body>
 
-    <header style="position: relative;">
-        <div class="logo">MetaHeart</div>
-        <div class="last-updated">Last updated: <span id="last-updated">—</span></div>
-        <nav class="header-actions" aria-label="Site navigation">
-            {% include '_language_picker.html' %}
-            {% include '_subexposure_toggle.html' %}
-            <a href="/study-selection" class="header-action" data-study-selection-link>Study selection</a>
-            <a href="{{ url_for('summary') }}" class="header-action">Summary</a>
-            <a href="{{ url_for('summary_across_cvds') }}" class="header-action">Summary across CVDs</a>
-            <a href="/about" class="header-action header-action--primary">
-                <svg class="header-action-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-                About
-            </a>
-        </nav>
-    </header>
+    {% include "_site_header.html" %}
 
     <main>
         <!-- Main Content -->
         <div id="tab-meta" class="active">
             <section class="hero">
-            <h1>Synthesize Evidence on Cardiovascular Disease & Nutrition</h1>
-            <p>Explore associations between nutritional exposures and cardiovascular disease incidence</p>
+            <div class="app-identity">
+                <h1 class="notranslate" translate="no">MetaHeart</h1>
+                <p class="app-scope">Cardiovascular disease.</p>
+                <p class="app-updated">Last updated: <time id="last-updated" class="notranslate" translate="no">{{ published_updated_at }}</time></p>
+            </div>
 
             <div class="search-box">
                 <div class="input-group">
@@ -103,11 +86,8 @@
                 </div>
             </section>
 
-
-
             <section class="card">
                 <h2>Extracted Studies</h2>
-
 
                 <!-- Filter Panel -->
                 <div class="filters-container"
@@ -175,7 +155,6 @@
                     </div>
                 </div>
 
-
                 <div class="table-responsive">
                     <table id="studies-table"
                         style="table-layout: fixed; width: 100%; border-collapse: collapse; min-width: 1415px;">
@@ -215,7 +194,7 @@
             <section class="card">
                 <h2>Meta-Analysis Result</h2>
 
-                <p id="no-pooling-note" class="hidden">Screened evidence is listed for review. No studies currently meet the pooling criteria for this category.</p>
+                <p id="no-pooling-note" class="hidden">No studies meet the selected pooling criteria.</p>
                 <div id="headline-result" class="hidden"
                     style="margin-bottom: 2rem; padding: 1.5rem; border-radius: 8px; background: rgba(var(--primary-rgb),0.07); border: 1px solid rgba(var(--primary-rgb),0.25);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
@@ -309,7 +288,6 @@
                     </div>
                 </div>
 
-
             </section>
 
             <section class="card">
@@ -365,7 +343,7 @@
     </main>
 
     <script src="/static/case-counts.js?v=20260918"></script>
-    <script src="/static/script.js?v=egger-20260921"></script>
+    <script src="/static/script.js?v=20260925-identity"></script>
     <script src="/static/plot_controls.js?v=forest-download-20260915"></script>
 </body>
 

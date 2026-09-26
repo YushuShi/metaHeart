@@ -1,7 +1,11 @@
 (() => {
     const dialog = document.getElementById('analysis-settings-dialog');
-    document.getElementById('open-analysis-settings')?.addEventListener('click', () => dialog.showModal());
+    document.getElementById('open-analysis-settings')?.addEventListener('click', () => dialog.show());
     document.getElementById('close-analysis-settings')?.addEventListener('click', () => dialog.close());
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && dialog?.open) dialog.close(); });
+    document.addEventListener('click', event => {
+        if (dialog?.open && !dialog.contains(event.target) && !event.target.closest('#open-analysis-settings')) dialog.close();
+    });
     const button = document.getElementById('include-subexposures-toggle');
     if (!button) return;
     let include = button.getAttribute('aria-pressed') !== 'false';

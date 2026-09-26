@@ -19,15 +19,14 @@ class MultiLanguagePageTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
         picker_position = html.index('data-language-picker')
-        summary_position = html.index('href="/summary?include_subexposures=yes"', picker_position)
-        cvd_position = html.index(
-            'href="/summary-across-cvds?include_subexposures=yes"',
-            summary_position,
-        )
-        about_position = html.index('href="/about"', picker_position)
-        self.assertLess(picker_position, summary_position)
-        self.assertLess(summary_position, cvd_position)
-        self.assertLess(cvd_position, about_position)
+        settings_position = html.index('id="open-analysis-settings"', picker_position)
+        selection_position = html.index('>Study selection</a>', settings_position)
+        summary_position = html.index('>Summary</a>', selection_position)
+        about_position = html.index('>About</a>', summary_position)
+        self.assertLess(picker_position, settings_position)
+        self.assertLess(settings_position, selection_position)
+        self.assertLess(selection_position, summary_position)
+        self.assertLess(summary_position, about_position)
 
     def test_picker_offers_requested_languages_and_english_reset(self):
         response = self.client.get('/')
@@ -44,7 +43,7 @@ class MultiLanguagePageTests(unittest.TestCase):
         response = self.client.get('/')
         html = response.get_data(as_text=True)
 
-        self.assertIn(
+        self.assertNotIn(
             'Explore associations between nutritional exposures and cardiovascular disease incidence',
             html,
         )
@@ -268,7 +267,10 @@ class MultiLanguagePageTests(unittest.TestCase):
         engine = (ROOT / 'static' / 'i18n.js').read_text()
         index = (ROOT / 'templates' / 'index.html').read_text()
 
-        self.assertIn('<div class="logo">MetaHeart</div>', index)
+        self.assertIn('_site_header.html', index)
+        header = (ROOT / 'templates' / '_site_header.html').read_text()
+        self.assertIn('class="logo"', header)
+        self.assertIn('data-site-link', header)
         self.assertIn("const STORAGE_KEY = 'metaheart.language';", engine)
         self.assertIn("window.localStorage.setItem(STORAGE_KEY, locale)", engine)
         self.assertIn("window.localStorage.getItem(STORAGE_KEY)", engine)

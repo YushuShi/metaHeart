@@ -830,6 +830,15 @@ def local_screening_coverage_context():
     return {'screening_coverage': public_coverage(LOCAL_SCREENING_VIEW)}
 
 
+@app.context_processor
+def published_update_context():
+    if request.endpoint not in {'index', 'chatgpt_index'}:
+        return {}
+    timestamp = get_last_updated_time()
+    label = datetime.utcfromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M UTC') if timestamp else 'Unavailable'
+    return {'published_updated_at': label}
+
+
 @app.route('/')
 def index():
     scopes = get_scope_config()

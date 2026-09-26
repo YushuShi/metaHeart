@@ -90,7 +90,7 @@ def draw_hierarchy_mode(fig, path, locale):
     if mode is None:
         return
     labels = {'en': ('Include subexposures', 'Yes', 'No'),
-              'zh-CN': ('纳入子暴露', '是', '否'), 'zh-TW': ('納入子暴露', '是', '否'),
+              'zh-CN': ('纳入子营养因子', '是', '否'), 'zh-TW': ('納入子營養因子', '是', '否'),
               'nl': ('Subblootstellingen opnemen', 'Ja', 'Nee'),
               'ko': ('하위 노출 포함', '예', '아니요'),
               'es': ('Incluir subexposiciones', 'Sí', 'No'),

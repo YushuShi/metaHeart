@@ -8,35 +8,21 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=cvd-summary-20260919">
     <link rel="stylesheet" href="{{ url_for('static', filename='cvd-summary.css') }}?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="{{ url_for('static', filename='i18n.js') }}?v=egger-20260921" defer></script>
-    <script src="{{ url_for('static', filename='cvd-summary.js') }}?v=4" defer></script>
+    <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-dot-estimates" defer></script>
+    <script src="{{ url_for('static', filename='cvd-summary.js') }}?v=5" defer></script>
 </head>
 <body class="cvd-summary-page">
-    <header class="summary-header">
-        <a class="logo" href="{{ url_for('index') }}">MetaHeart</a>
-        <p>Evidence Summary</p>
-        <nav class="header-actions" aria-label="Site navigation">
-            {% include '_language_picker.html' %}
-            {% include '_subexposure_toggle.html' %}
-            <a href="{{ url_for('summary') }}" class="header-action">Summary</a>
-            <a href="{{ url_for('summary_across_cvds') }}" class="header-action" aria-current="page">Summary across CVDs</a>
-            <a href="{{ url_for('about') }}" class="header-action header-action--primary">About</a>
-        </nav>
-    </header>
+    {% include "_site_header.html" %}
     <main class="cvd-main" id="cvd-summary" data-source="{{ url_for('cvd_summary_data') }}" data-subexposures="{{ subexposure_mode }}">
-        <a href="{{ url_for('index') }}" class="summary-back-link">← Back to evidence tool</a>
         <section class="cvd-intro" aria-labelledby="cvd-title">
             <div>
-                <p class="summary-eyebrow">Across cardiovascular diseases</p>
                 <h1 id="cvd-title">Summary across CVDs</h1>
-                <p>Exposures in rows. CVDs in columns. Each dot is recomputed from its exact saved evidence rows.</p>
             </div>
             <div class="cvd-data-links">
                 <a class="header-action" data-cvd-download href="{{ url_for('cvd_summary_download', format='csv') }}">Download data (CSV)</a>
                 <a data-cvd-download href="{{ url_for('cvd_summary_download', format='json') }}">JSON</a>
             </div>
         </section>
-        <p class="cvd-saved-note">The active Settings apply to these matrices, their data downloads and PDF/SVG exports. By default, each CVD uses its matching overall (both-sex) cumulative incidence from starting age 60 over 10 years. Changing sex, starting age, observation period or manual risk recomputes OR, HR and IRR conversions before pooling.</p>
         <div class="cvd-toolbar">
             <div class="cvd-measurements" role="group" aria-label="Exposure measurements">
                 <button type="button" data-measurement="combined" aria-pressed="true">All measurements</button>
@@ -62,7 +48,7 @@
                 <span><i style="--dot:#C9354C"></i>Higher risk association, 95% CI excludes 1</span>
             </div>
             <div id="cvd-size-legend" class="cvd-size-legend" translate="no"></div>
-            <p>Dots require at least 3 evidence estimates. Size shows distinct studies, with logarithmic area capped at 100 studies. Hover or select a dot for details.</p>
+            <p>Dots require at least 2 evidence estimates, which may come from one paper. Size shows distinct studies, with logarithmic area capped at 100 studies. Hover or select a dot for details.</p>
         </section>
         <p id="cvd-status" class="cvd-status" role="status" translate="no">Loading summary matrices…</p>
         <noscript><p class="cvd-status">Enable JavaScript to explore the matrices, or download the data above.</p></noscript>

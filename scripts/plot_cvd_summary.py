@@ -101,7 +101,7 @@ def build_figure(payload, dataset, rows, language='en', page=None):
     settings_note = (f"Request-time RR pooling · {settings['sex']} · starting age {settings['age']} · "
                      f"{settings['years']} years · {source} · include subexposures: {payload['include_subexposures']}")
     fig.text(.04, .34/height, settings_note, fontsize=7, color='#685C58')
-    fig.text(.04, .13/height, t('At least 3 exact saved evidence records per dot. Parent CVDs and subtypes may share studies.'), fontsize=7, color='#685C58')
+    fig.text(.04, .13/height, t('At least 2 exact saved evidence estimates per dot. Parent CVDs and subtypes may share studies.'), fontsize=7, color='#685C58')
     return fig
 
 

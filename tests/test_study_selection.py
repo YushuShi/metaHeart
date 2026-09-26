@@ -61,7 +61,7 @@ def test_current_saved_results_remain_read_only_and_route_is_accessible():
     assert page.status_code == 200
     html = page.get_data(as_text=True)
     assert 'Disease scope' in html and 'Exposure' in html
-    assert 'PRISMA 2020' in html and 'unique publications' in html
+    assert 'PRISMA 2020' in html and 'Publications (PMID)' in html
     assert 'Study selection' in client.get('/').get_data(as_text=True)
     assert client.get('/study-selection?disease=../../unrelated').status_code == 400
     assert source.read_bytes() == before

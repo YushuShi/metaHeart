@@ -21,6 +21,7 @@ import app as web
 from cvd_summary import (
     COLORS,
     MIN_EVIDENCE,
+    MIN_STUDIES,
     MIN_EXPOSURES,
     SummaryDataError,
     _pooled_estimate,
@@ -77,6 +78,9 @@ def estimate(
         (None, (None, "missing")),
         (estimate(source_count_mismatch=True), (None, "source_count_mismatch")),
         (estimate(n_evidence=MIN_EVIDENCE - 1), (None, "insufficient_evidence")),
+        (estimate(n_evidence=2, n_studies=2), ("lower_significant", None)),
+        (estimate(n_evidence=2, n_studies=1), ("lower_significant", None)),
+        (estimate(n_evidence=3, n_studies=1), ("lower_significant", None)),
         (estimate(n_studies=None), (None, "study_count_unavailable")),
         (estimate(n_studies=0), (None, "study_count_unavailable")),
         (estimate(n_studies=4), (None, "study_count_unavailable")),
@@ -167,6 +171,7 @@ def matrix_payload():
         "estimate_basis": "Request-time fixture estimates.",
         "policy": {
             "minimum_evidence": MIN_EVIDENCE,
+            "minimum_studies": MIN_STUDIES,
             "minimum_combined_exposures": MIN_EXPOSURES,
             "study_count_basis": "Distinct PMIDs",
             "study_size_cap": 100,
@@ -307,7 +312,9 @@ def test_summary_page_exposes_matrix_controls_downloads_and_selected_subexposure
     assert 'data-measurement="combined"' in html
     assert 'data-measurement="dietary"' in html
     assert 'aria-label="Exposure by CVD dot plot"' in html
-    assert 'starting age 60 over 10 years' in html
+    assert 'Summary across CVS' in html
+    assert "Dots require at least 2 evidence estimates, which may come from one paper." in html
+    assert 'starting age 60 over 10 years' not in html
     assert 'data-cvd-download' in html
 
 
@@ -517,6 +524,7 @@ def test_svg_export_contains_exactly_the_classified_combined_cells():
     assert b'id="cell-e2-d1"' in content
     assert b'id="cell-e3-d1"' in content
     assert b'id="cell-e4-d1"' not in content  # neutral in the combined view
+    assert b'At least 2 exact saved evidence estimates per dot.' in content
     assert b'Request-time RR pooling' in content
     assert b'starting age 60' in content
     assert b'disease-specific incidence tables' in content
@@ -578,3 +586,33 @@ def test_pdf_export_is_a_single_valid_page_for_the_compact_fixture():
 def test_vector_renderer_rejects_unsupported_parameters(dataset, format):
     with pytest.raises(ValueError, match="Unsupported matrix export"):
         render_plot(selected_payload(), dataset, format)
+
+
+@pytest.mark.parametrize("dataset", ["combined", "dietary"])
+@pytest.mark.parametrize("paper_count", [1, 2])
+def test_matrix_and_vector_export_admit_two_estimates_from_one_or_two_papers(dataset, paper_count):
+    payload = matrix_payload()
+    pair = next(item for item in payload["results"] if item["exposure_id"] == "e4")
+    pair[dataset] = estimate(n_evidence=2, n_studies=paper_count)
+    selected = select_matrix(payload)
+    assert pair[dataset]["direction"] == "lower_significant"
+    assert b'id="cell-e4-d1"' in render_plot(selected, dataset, "svg", "en")
+
+    pair[dataset] = estimate(n_evidence=1, n_studies=1)
+    selected = select_matrix(payload)
+    assert pair[dataset]["direction"] is None
+    assert pair[dataset]["omission_reason"] == "insufficient_evidence"
+    assert b'id="cell-e4-d1"' not in render_plot(selected, dataset, "svg", "en")
+
+
+@pytest.mark.parametrize("paper_count", [1, 2])
+def test_two_estimates_qualify_from_actual_saved_rows_even_with_a_shared_pmid(paper_count):
+    source = {"filename": "saved/context.json", "sha256": "f" * 64}
+    baseline = {"available": True, "p0": .1, "risk_percent": 10}
+    rows = saved_ratio_rows("RR")[:2]
+    if paper_count == 1:
+        rows[1]["PMID"] = rows[0]["PMID"]
+    eligible = _pooled_estimate(_selected_records(rows), "Cardiovascular disease", "Fixture", baseline, source)
+    assert eligible["n_evidence"] == 2
+    assert eligible["n_studies"] == paper_count
+    assert classify(eligible)[0] is not None

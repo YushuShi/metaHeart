@@ -16,7 +16,7 @@
         higher: 'Higher risk association', higher_significant: 'Higher risk association, 95% CI excludes 1'
     };
     const omissions = {
-        missing: 'No eligible estimate', insufficient_evidence: 'Fewer than 3 evidence estimates',
+        missing: 'No eligible estimate', insufficient_evidence: 'Fewer than 2 evidence estimates',
         neutral: 'Recomputed RR equals 1', invalid_estimate: 'A valid RR and 95% CI are unavailable',
         study_count_unavailable: 'Contributing study count could not be verified',
         source_count_mismatch: 'Saved and source evidence counts do not match'

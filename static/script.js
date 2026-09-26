@@ -503,7 +503,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Exposure Input Handling
     if (elements.exposure) {
-        setSelectedExposure('Vitamin A'); // Default as requested
+        setSelectedExposure(new URLSearchParams(location.search).get('exposure') || 'Vitamin A');
 
         let synonymsMap = {}; // { "soy": {core: "...", downstream: "..."}, ... }
         try {
@@ -1799,7 +1799,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
         }
-        updateLastUpdated(data.last_run);
+
 
 
         // Update Table Head

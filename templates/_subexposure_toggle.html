@@ -1,9 +1,9 @@
 <button type="button" id="open-analysis-settings" class="header-action"
-    aria-haspopup="dialog" aria-controls="analysis-settings-dialog"><span aria-hidden="true">⚙</span>&nbsp; Settings</button>
+    aria-haspopup="dialog" aria-controls="analysis-settings-dialog">Settings</button>
 <dialog id="analysis-settings-dialog" class="analysis-settings-dialog" aria-labelledby="analysis-settings-title">
     <div class="settings-dialog-header">
         <div><h2 id="analysis-settings-title">Analysis settings</h2>
-            <p class="settings-note">Changes apply automatically and are saved in this browser.</p></div>
+            </div>
         <button type="button" id="close-analysis-settings" class="header-action">Done</button>
     </div>
     <div class="settings-body">
@@ -15,7 +15,7 @@
     title="Include evidence from every descendant in the saved exposure hierarchy">
     Include subexposures: <span>{{ 'Yes' if include_subexposures else 'No' }}</span>
 </button>
-            <p class="settings-note">Changes apply automatically. Your selection is kept as you move between the evidence tool and summary.</p>
+
         </section>
         <section class="settings-section" aria-labelledby="settings-incidence-title">
             <h3 id="settings-incidence-title">Reference cumulative incidence</h3>
@@ -64,5 +64,5 @@
     </div>
 </dialog>
 <link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}?v=20260917">
-<script src="{{ url_for('static', filename='settings.js') }}?v=20260919-homepage-ui" defer></script>
-<script src="{{ url_for('static', filename='subexposures.js') }}?v=settings-20260915" defer></script>
+<script src="{{ url_for('static', filename='settings.js') }}?v=20260925-identity" defer></script>
+<script src="{{ url_for('static', filename='subexposures.js') }}?v=20260925-identity" defer></script>

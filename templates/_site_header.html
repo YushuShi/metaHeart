@@ -1,0 +1,15 @@
+<header class="site-header">
+    <div class="site-brand">
+        <a class="logo" href="/" data-site-link>MetaHeart</a>
+    </div>
+    <nav class="header-actions" aria-label="Site navigation">
+        {% include '_language_picker.html' %}
+        {% include '_subexposure_toggle.html' %}
+        <a href="/study-selection" class="header-action" data-site-link data-study-selection-link{% if request.path == '/study-selection' %} aria-current="page"{% endif %}>Study selection</a>
+        <a href="/summary" class="header-action" data-site-link{% if request.path == '/summary' %} aria-current="page"{% endif %}>Summary</a>
+        <a href="/summary-across-cvds" class="header-action" data-site-link{% if request.path == '/summary-across-cvds' %} aria-current="page"{% endif %}>Summary across CVS</a>
+        <a href="/about" class="header-action" data-site-link{% if request.path == '/about' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+</header>
+<link rel="stylesheet" href="/static/site-navigation.css?v=20260925-identity">
+<script src="/static/site-navigation.js?v=20260925-identity" defer></script>
