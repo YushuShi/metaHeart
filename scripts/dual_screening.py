@@ -10,6 +10,8 @@ leaking through the rest of the application.
 
 from __future__ import annotations
 
+from scripts.p_value_guard import attach_context, retract_trend_ci, trend_evidence
+
 import fcntl
 import json
 import math
@@ -636,12 +638,14 @@ def _legacy_add_wald_derivations(extraction: dict[str, Any] | None) -> tuple[boo
     """Fill a wholly missing CI and/or p value, retaining method provenance."""
     if not isinstance(extraction, dict):
         return False, False
+    retract_trend_ci(extraction)
     ci_added = False
     p_is_exact = _p_value_supports_exact_two_sided_target(extraction)
     same_estimate = extraction.get("wald_inputs_same_estimate") is True
     if (
         extraction.get("ci_lower") is None
         and extraction.get("ci_upper") is None
+        and not trend_evidence(extraction)
         and p_is_exact
         and same_estimate
     ):
@@ -2397,6 +2401,7 @@ def _normalise_extraction(
     early_p_text = str(raw.get("p_value") or "") + " " + str(((raw.get("evidence") or {}).get("p_value") or {}).get("excerpt") or "")
     if _p_value_report_is_bounded(early_p_text) or _p_value_report_is_special_test(early_p_text) or _p_value_report_is_qualitative(early_p_text):
         extraction["p_value_is_exact"] = False
+    attach_context(extraction, raw)
     complete_quantitative(extraction, direction=False)
     extraction["gender"] = _normalise_gender(extraction.get("gender"))
     raw_effect_type = extraction.get("effect_type")

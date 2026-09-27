@@ -1,0 +1,33 @@
+{
+  "pmid": "14717057",
+  "selected_exposure": "Arachidonic acid",
+  "selected_effect": 0.59,
+  "selected_p_value": 0.016,
+  "status": "unresolved_test_type_preserve_flag_and_interval",
+  "saved_record_evidence": {
+    "screen_layer": "second",
+    "full_text_eligible": false,
+    "pmcid": "",
+    "p_value_excerpt": "(p: 0.016 and 0.024, respectively)",
+    "confidence_interval_source": null,
+    "effect_excerpt_assessment": "The abstract labels the preceding dihomo-gamma-linolenic p values (.05 and .017) as trend tests but does not explicitly label the selected arachidonic p values (.016 and .024)."
+  },
+  "source_checks": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14717057/",
+      "result": "Official abstract repeats the saved wording; no explicit selected-p test type or PMCID was obtained."
+    },
+    {
+      "url": "https://www.nmcd-journal.com/article/S0939-4753%2803%2980029-7/pdf",
+      "result": "Tool request returned HTTP 403; full text unavailable for inspection."
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0939475303800297",
+      "result": "Tool could not fetch article full text."
+    }
+  ],
+  "decision": "No source establishes that the selected p=.016 is a trend test. Do not infer this from nearby p-for-trend wording. The current imputed interval remains unchanged pending table/statistical-method review of the original full text.",
+  "saved_result_mutations": 0,
+  "model_calls": 0,
+  "checked_date": "2026-09-27"
+}

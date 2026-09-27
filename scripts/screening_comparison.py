@@ -27,6 +27,7 @@ from typing import Any, Callable, Iterable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.dual_screening import add_wald_derivations
+from scripts.p_value_guard import attach_context
 from scripts.relaxed_poolability import POLICY_INSTRUCTIONS
 
 
@@ -189,6 +190,7 @@ def _values(record: dict[str, Any] | None) -> dict[str, Any]:
     extraction = copy.deepcopy((record or {}).get("extraction") or {})
     if not isinstance(extraction, dict):
         raise ComparisonValidationError("Extraction must be an object or null.")
+    attach_context(extraction, record)
     add_wald_derivations(extraction)
     result = {field: extraction.get(field) for field in VALUE_FIELDS}
     if extraction.get("needs_inversion") is True and _line(result["effect_type"]).upper() in {"OR", "RR", "HR", "IRR"}:

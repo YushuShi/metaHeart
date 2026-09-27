@@ -1,0 +1,32 @@
+{
+  "tests": [
+    {
+      "suite": "tests/test_trend_p_ci_guard.py + tests/test_dual_screening.py -k trend-or-wald",
+      "passed": 15,
+      "subtests_passed": 22
+    },
+    {
+      "suite": "tests/test_quantitative_policy_20260905.py",
+      "passed": 4,
+      "preexisting_failure": "test_first_stage_digest_is_unchanged; AST comparison confirms FIRST_SYSTEM,FIRST_INSTRUCTIONS,FIRST_SCREEN_PROTOCOL_VERSION,CHATGPT_FIRST_MODEL,response_schema,screening_input_digest unchanged versus HEAD."
+    },
+    {
+      "suite": "tests/test_trend_p_ci_guard.py",
+      "passed": 10,
+      "post_context_replay_fix": true
+    }
+  ],
+  "diff_check": "passed",
+  "audited_file_count": 5835,
+  "source_and_result_hash_differences": [],
+  "confirmed_nested_projection_corrections": 0,
+  "saved_result_changes": 0,
+  "rebuild_rationale": "No interval or screening decision meets the evidence threshold for correction; rebuilding would not change an authorized scientific input.",
+  "implementation_sha256": {
+    "scripts/p_value_guard.py": "5843d5747e5e9d4ab076bcf06eb28bde91bffb756b3aeefd120cddea822e5f30",
+    "scripts/relaxed_poolability.py": "3b2b37995f7a2e83ed65314f1764faf5b05f870bb79db829c5cdafe13e60edcf",
+    "scripts/dual_screening.py": "dab43ec2bd0457607423754bf20061ff4994313611e15a2e65c9c7040d97345f",
+    "scripts/audit_trend_ci_sources.py": "9c0ebdea8c608f5de0e4a8d2527c71b640796cb9977a084b8e2b0d257545ba10",
+    "tests/test_trend_p_ci_guard.py": "9625d30ed89179f2c4db909671ca55e98afaba115ceecda1fd9c05ce83f41173"
+  }
+}
