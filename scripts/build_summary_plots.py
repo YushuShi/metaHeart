@@ -405,6 +405,34 @@ def _draw_bounded_interval(
     return extends_left or extends_right
 
 
+def prediction_interval_bounds(row: dict[str, Any]) -> tuple[float, float] | None:
+    """Return an estimable saved ratio PI, without deriving missing bounds."""
+    try:
+        low, high = float(row.get("lower PI RR")), float(row.get("upper PI RR"))
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(low) and math.isfinite(high) and 0 < low <= high):
+        return None
+    return low, high
+
+
+def _draw_prediction_interval(axis, row, y, x_min, x_max, *, color):
+    """Separate the PI from the CI so coincident intervals remain visible."""
+    bounds = prediction_interval_bounds(row)
+    if bounds is None:
+        return False
+    pi_y = y + 0.20
+    truncated = _draw_bounded_interval(
+        axis, *bounds, pi_y, x_min, x_max, color=color,
+        linewidth=1.1, linestyle="--", alpha=0.95, zorder=2.5,
+    )
+    for bound in bounds:
+        if x_min <= bound <= x_max:
+            axis.plot([bound, bound], [pi_y - 0.055, pi_y + 0.055],
+                      color=color, linewidth=1.1, alpha=0.95, zorder=2.5)
+    return truncated
+
+
 def forest_plot(
     path: Path,
     rows: list[dict[str, Any]],
@@ -449,8 +477,12 @@ def forest_plot(
         table_ax.axis("off")
         forest_ax.set_xscale("log")
         _use_plain_log_ticks(forest_ax)
-        low = min(float(row["lower CI RR"]) for row in rows)
-        high = max(float(row["upper CI RR"]) for row in rows)
+        prediction_bounds = [bounds for row in rows
+                             if (bounds := prediction_interval_bounds(row)) is not None]
+        low = min([float(row["lower CI RR"]) for row in rows]
+                  + [bounds[0] for bounds in prediction_bounds])
+        high = max([float(row["upper CI RR"]) for row in rows]
+                   + [bounds[1] for bounds in prediction_bounds])
         x_min = max(0.05, 10 ** math.floor(math.log10(low)))
         x_max = min(20.0, 10 ** math.ceil(math.log10(high)))
         if x_min >= 1:
@@ -529,20 +561,9 @@ def forest_plot(
             table_ax.text(0.62, y, f'{row["total N"]:,}', ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.75, y, f'{row["total Cases"]:,}', ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.98, y, f'{row["Pooled RR"]:.2f} ({row["lower CI RR"]:.2f}-{row["upper CI RR"]:.2f})', ha="right", va="center", fontsize=8.0, color=color, fontstyle="italic")
-            if pd.notna(row.get("lower PI RR")) and pd.notna(row.get("upper PI RR")):
-                interval_truncated = _draw_bounded_interval(
-                    forest_ax,
-                    row["lower PI RR"],
-                    row["upper PI RR"],
-                    y,
-                    x_min,
-                    x_max,
-                    color=color,
-                    linewidth=0.65,
-                    linestyle="--",
-                    alpha=0.75,
-                    zorder=2.0,
-                ) or interval_truncated
+            interval_truncated = _draw_prediction_interval(
+                forest_ax, row, y, x_min, x_max, color=color,
+            ) or interval_truncated
             interval_truncated = _draw_bounded_interval(
                 forest_ax,
                 row["lower CI RR"],

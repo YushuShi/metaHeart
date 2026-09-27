@@ -1,0 +1,53 @@
+{
+  "unrefreshed_tracked_forests_byte_unchanged": true,
+  "unrefreshed_tracked_forest_count": 0,
+  "base_commit": "8444891cdc7c7c86d470fd9ca7459d286425f667",
+  "protected_starting_artifact_count": 7271,
+  "byte_unchanged_count": 7266,
+  "permitted_presentation_manifest_changes": {
+    "data/local_screening_active.json": {
+      "before": "882d09a237432422414ee31a4462d3a77d373e37889bd89c9b194eef52e03780",
+      "after": "7fa071c9a89641bb6291bcb28d9cc7bcab226a46e074a0871cad5456f1761d5f"
+    },
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_no/summary_manifest.json": {
+      "before": "0203c5bb789c3a3407d8853954333e514036a1ae09790b5311d3072d6443590b",
+      "after": "93f6874b754fdf592d0631c0fbb5cc4d97e3136b95c15305868c044039d58ae4"
+    },
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Plot/subexposures_yes/summary_manifest.json": {
+      "before": "4b7b5dcd0f0e2edcf436e2665d3747fc42449b6f9d2468a15a25450bff8ab8e4",
+      "after": "badbceb833a25bb9c2da2c7771a6adf66b764119c33be0995f5174ae1f67144f"
+    },
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/output_assets.json": {
+      "before": "14c8fb7679c7f908e5fdd3508f29f3c694748772ef492751f088cc5f5dce1e23",
+      "after": "a8987a67521f153c7e46ecb7aecc05b05f2048cac67240b5af6db061e89862f0"
+    },
+    "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/screening_coverage.json": {
+      "before": "be3c5ee486217e6680378a694e4c55ffe374bc7cd4ad24af2e9313cd1c7ff8d2",
+      "after": "38c3663e98b177c13e9ff1590d3cf0ff6428e2aa2fd5ed42c6cb68dad89536b8"
+    }
+  },
+  "unexpected_changes": [],
+  "verification_errors": [],
+  "summary_pdf_count": 410,
+  "input_workbook_count": 46,
+  "all_refreshed_output_hashes_match": true,
+  "focused_tests": "12 passed, 8 subtests passed",
+  "visual_qa": {
+    "representative_languages": [
+      "en",
+      "zh-CN",
+      "zh-TW",
+      "nl",
+      "ko"
+    ],
+    "checked": "PI separation, endpoint caps, clipping arrows, intact labels and captions; actual active-mode exports visually inspected in English (Heart), Traditional Chinese (Cutis), and Korean (Thyroid)"
+  },
+  "code_sha256": {
+    "scripts/build_summary_plots.py": "08b7cb977233ea43fabf3c3e6ced912e7ee96d82543d3730a32d4b014b2f443f",
+    "scripts/plot_localization.py": "30dd0e753a40b770aff11bcc74174d782f90c904cb498ab1b8515bd22418a310",
+    "scripts/refresh_summary_prediction_intervals.py": "d22f1b893c4d012d66cbff93c674c7bd8d17f0874fa2affa18f9dc68cd1126df",
+    "tests/test_summary_prediction_intervals.py": "7683699b9922755f4838f77ab15f66fe66f9191a8078ef34a87f1b804dc14dfa",
+    "scripts/shared_pdf_batch.py": "3f4ef0a510c94fae670c2a5387f339e7b500a062e8dfb67e8b37efcedec26c4d",
+    "tests/test_shared_pdf_batch.py": "8d7aea2f8c34170bacff8329832468c627690b9f9b1c795b3bf740ca5c425254"
+  }
+}
