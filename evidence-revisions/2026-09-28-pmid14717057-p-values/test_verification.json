@@ -1,0 +1,53 @@
+{
+  "broader_check": {
+    "passed": 64,
+    "failed_preexisting": 2,
+    "tests": [
+      "tests/test_pmid14717057_adjudication.py",
+      "tests/test_trend_p_ci_guard.py",
+      "tests/test_quantitative_policy_20260905.py",
+      "tests/test_reconciled_screening_apply.py",
+      "tests/test_subexposures.py"
+    ]
+  },
+  "preexisting_failures": [
+    {
+      "test": "CurrentPolicyTests.test_first_stage_digest_is_unchanged",
+      "fixture_digest": "747beacd606344914524b098e6099310c0c75c2e7f1dec09ae7bc4f9b63b1c3d",
+      "unchanged_current_first_screen_digest": "b72446a0874f8421dbdc1528e17adbf16c6c57a708d9f96a76c4262dd48a4f9f",
+      "reason": "The preserved first-screen prompt/model/schema produces a different digest from the older fixture."
+    },
+    {
+      "test": "SubexposureTests.test_api_modes_and_derived_cache_preserve_sources",
+      "reason": "All API and source-preservation assertions passed; final obsolete assertion expects a query on a server-rendered link. The unchanged header declares href=/summary and current site-navigation handles state."
+    }
+  ],
+  "baseline_commit": "07757a3644760fbfdefcc1da220aa71a98dcade6",
+  "unchanged_baseline_files": {
+    "scripts/dual_screening.py": "dab43ec2bd0457607423754bf20061ff4994313611e15a2e65c9c7040d97345f",
+    "scripts/incidence_endpoint.py": "94c5b36bab4ee69648a3211b4e376e7c41f5f24688e1be277880ae8de100b5a5",
+    "tests/fixtures/first_screen_protocol_20260905.json": "0234a8528c07af7604d598774c2d54878e28d51a82fc0c482697f817d94ab2e4",
+    "tests/test_quantitative_policy_20260905.py": "6b7734740a0930d2ebc0d9c316936349f34f1f4c07d8e57ce2040b13bf67c37b",
+    "tests/test_subexposures.py": "d14d3b8089a8e4f1f46ffb9f12807d4d96f9afd92707afd6b0c84176ed154962",
+    "templates/_site_header.html": "c287d029a1c16e2ad76295f3aa6c12111094f9e75e4bd9c4b39274bf54e483d9",
+    "app.py": "3f5a5a8701962e17196d51120fb9ae76f43534adf984411c9f194d39c3c57eaa",
+    "static/site-navigation.js": "4e6a58f8f5317da752f1ed6189ec6d33dd906211ce046dc23cb5fe9009f48a55"
+  },
+  "focused_check": {
+    "passed": 53,
+    "new_adjudication_tests": 36,
+    "tests": [
+      "tests/test_pmid14717057_adjudication.py",
+      "tests/test_trend_p_ci_guard.py",
+      "tests/test_reconciled_screening_apply.py"
+    ],
+    "output": ".....................................................                    [100%]\n53 passed in 51.74s",
+    "log_sha256": "1921455586339adfa3a1ef838314ad7f27acf717de7a10c80acca983959d8289"
+  },
+  "syntax_checks": {
+    "python_compile": true,
+    "static/script.js": true,
+    "scripts/update_pmid14717057_workbooks.mjs": true
+  },
+  "temporary_unsealed_view_runs": "Earlier app-import checks correctly rejected workbooks before the final integrity reseal. The focused run above is after final seal."
+}

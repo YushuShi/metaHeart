@@ -9,6 +9,7 @@ import math
 import re
 from statistics import NormalDist
 from scripts.p_value_guard import retract_trend_ci, trend_evidence
+from scripts.pmid14717057_adjudication import adjudicated_contrast_p
 
 VERSION = 'relaxed-poolability-2026-09-05-v2'
 Z95 = NormalDist().inv_cdf(.975)
@@ -140,7 +141,8 @@ def complete(extraction, *, direction=True):
     ptext=' '.join(str(v or '') for v in (e.get('p_value'),e.get('p_value_relation'),e.get('p_value_reported_as'),pe.get('excerpt')))
     exact=bool(p is not None and 0<p<1 and not re.search(r'[<>≤≥≈~]|\b(?:trend|interaction|heterogeneity|homogeneity|global|nonlinearity|curvature|likelihood[- ]ratio|log[- ]rank|joint[- ]test|ANOVA|chi[- ]square|LRT|under|over|approximately|about|not exceeding|did not exceed|does not exceed|not significant|one[- ](?:sided|tailed))\b',ptext,re.I) and str(e.get('p_value_relation') or '').strip().lower() in {'', '=', 'eq', 'equal', 'exact'} and e.get('p_value_is_exact') is not False and e.get('p_value_targets_selected_estimate') is not False and e.get('wald_inputs_same_estimate') is not False)
     coherent=e.get('wald_inputs_same_estimate') is not False and e.get('ci_targets_selected_estimate') is not False
-    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and exact and not trend_evidence(e):
+    human_contrast = adjudicated_contrast_p(e)
+    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and (exact or human_contrast) and (not trend_evidence(e) or human_contrast):
         z=-NormalDist().inv_cdf(p/2)
         se=abs(math.log(effect))/z
         try: lower,upper=math.exp(math.log(effect)-Z95*se),math.exp(math.log(effect)+Z95*se)

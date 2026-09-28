@@ -150,6 +150,9 @@ def retract_trend_ci(study, context=None):
     """
     if not isinstance(study, dict):
         return False
+    from scripts.pmid14717057_adjudication import adjudicated_contrast_p
+    if adjudicated_contrast_p(study, context):
+        return False
     evidence = trend_evidence(study, context)
     if not evidence:
         return False

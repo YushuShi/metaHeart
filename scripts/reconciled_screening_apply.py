@@ -136,7 +136,9 @@ def _extractions(record):
 
 
 def _held(record,extraction):
-    return ((record.get('reconciliation_receipt') or {}).get('kind') in {'pending','nonpoolable_policy'}
+    from scripts.pmid14717057_adjudication import releases_uncertainty_hold
+    return (((record.get('reconciliation_receipt') or {}).get('kind') in {'pending','nonpoolable_policy'}
+             and not releases_uncertainty_hold(record, extraction))
             or str(record.get('final_status') or record.get('full_text_status'))!='INCLUDE_META'
             or any(obj.get(k) is False for obj in (record,extraction) for k in _FALSE_HOLDS)
             or any(obj.get(k) is True for obj in (record,extraction) for k in _TRUE_HOLDS))
@@ -144,6 +146,8 @@ def _held(record,extraction):
 
 def display_rows(record, monthly):
     """Map every estimate of one retained source and preserve all scientific holds."""
+    from scripts.pmid14717057_adjudication import effective_record, RECEIPT_FIELD
+    record = effective_record(record)
     if str(record.get('final_status') or record.get('full_text_status'))=='EXCLUDE':return []
     result=[]
     for index,extraction in enumerate(_extractions(record)):
@@ -165,7 +169,7 @@ def display_rows(record, monthly):
                        final_status=record.get('final_status') or record.get('full_text_status'))
             for field in (*_FALSE_HOLDS,*_TRUE_HOLDS,'nonpoolable_status_resolution','combined_adjudication',
                           'manual_review','decision_authority','astra_adjudication','reconciliation',
-                          'independent_population_id','Independent Population ID','subgroup','stratum','reconciliation_receipt'):
+                          'independent_population_id','Independent Population ID','subgroup','stratum','reconciliation_receipt', RECEIPT_FIELD):
                 if field in extraction or field in record:row[field]=copy.deepcopy(extraction.get(field,record.get(field)))
             row['Effect ID']='combined:'+digest([record['context_id'],index,extraction])[:24]
             row['Screening Record ID']=record['context_id']+'#combined-estimate='+str(index+1)

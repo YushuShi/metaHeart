@@ -1465,6 +1465,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             detailsTr.innerHTML = `
                 <td colspan="14" style="padding: 1.25rem 2rem; border-bottom: 1px solid var(--border);">
+                    ${study.p_value_human_adjudication?.decision_authority === 'human_user_adjudication' ? `
+                        <p style="margin: 0 0 1rem; color: #37474f; font-size: 0.88rem;">
+                            <strong>Study-specific human adjudication:</strong> the paired p value is treated as a
+                            two-sided highest-versus-lowest contrast test. The original published wording below is
+                            preserved, including the DGLA trend label. This is a curator decision, not a publisher correction.
+                        </p>` : ''}
                     <div class="snippets-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; border-left: 4px solid var(--primary); padding-left: 1.25rem; margin-left: 0.5rem;">
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Exposure Measurement Explanation</span>
@@ -1487,7 +1493,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${est.p_value ? `<span class="notranslate" translate="no">"${est.p_value}"</span>` : '<i>Not available</i>'}</span>
                         </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">
-                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Confidence Interval Quote</span>
+                            <span style="font-weight: 700; color: #555; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">${study.p_value_human_adjudication ? 'Confidence Interval Calculation' : 'Confidence Interval Quote'}</span>
                             <span style="font-size: 0.88rem; font-style: italic; color: #111; line-height: 1.45;">${est.confidence_interval ? `<span class="notranslate" translate="no">"${est.confidence_interval}"</span>` : '<i>Not available</i>'}</span>
                         </div>
                         <div class="snippet-item" style="display: flex; flex-direction: column; gap: 0.25rem;">

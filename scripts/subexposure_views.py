@@ -55,6 +55,8 @@ def hierarchy_for(cache_root):
 
 
 def projection(sources, target, hierarchy, include=True):
+    from scripts.pmid14717057_adjudication import apply_saved_row
+    sources = {name: [apply_saved_row(row) for row in rows] for name, rows in sources.items()}
     rows=project_rows(sources,target,hierarchy,include,eligible=pooling_candidate)
     from scripts.dietary_only_policy import apply_row
     rows=[apply_row(row,target) for row in rows]
@@ -100,7 +102,7 @@ def ensure_cache(cache_root, disease, exposure, include=True, use_downstream=Fal
         hierarchy=hierarchy_for(cache_root)
         paths=source_paths(cache_root,disease,exposure,hierarchy,include)
         target=cache_path(cache_root,disease,exposure,include,use_downstream)
-        signature=hashlib.sha256(canonical_json({'version':VERSION,'code_sha256':hashlib.sha256(Path(__file__).read_bytes()+(ROOT/'scripts/subexposure_policy.py').read_bytes()+(ROOT/'meta_analysis.py').read_bytes()+(ROOT/'scripts/dietary_only_policy.py').read_bytes()+(ROOT/'data/dietary_only_exposures.json').read_bytes()).hexdigest(),'hierarchy':hierarchy,'include':include,
+        signature=hashlib.sha256(canonical_json({'version':VERSION,'code_sha256':hashlib.sha256(Path(__file__).read_bytes()+(ROOT/'scripts/subexposure_policy.py').read_bytes()+(ROOT/'meta_analysis.py').read_bytes()+(ROOT/'scripts/dietary_only_policy.py').read_bytes()+(ROOT/'data/dietary_only_exposures.json').read_bytes()+(ROOT/'scripts/pmid14717057_adjudication.py').read_bytes()+(ROOT/'data/curator_p_value_adjudications.json').read_bytes()).hexdigest(),'hierarchy':hierarchy,'include':include,
             'files':{str(p):(p.stat().st_mtime_ns,p.stat().st_size) for p in paths.values()}}).encode()).hexdigest()
         if target.exists():
             prior=json.loads(target.read_text())
