@@ -19,7 +19,9 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
 
 VERSION = "monthly-incremental-v1"
-STAGES = ("discover", "first-screen", "second-screen", "full-text", "finalize", "report")
+# Match the native all-stage lifecycle: preliminary reports precede full-text
+# finalization, which owns the canonical sealed exclusion ledger.
+STAGES = ("discover", "first-screen", "second-screen", "report", "full-text", "finalize")
 STATE_PATH = "data/monthly_automation/state.json"
 ACTIVE_PATH = "data/monthly_automation/active_run.json"
 GATE_FILENAME = "monthly_application_gate.json"

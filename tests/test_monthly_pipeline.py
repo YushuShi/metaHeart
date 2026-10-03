@@ -86,6 +86,51 @@ class MonthlyPipelineTests(unittest.TestCase):
     def execute(self):
         return monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=self.adjudicator, parallel_reviewer=self.parallel_reviewer, ui_refresher=self.refresher, today=self.today, check_credentials=False)
 
+    def test_native_report_lifecycle_preserves_final_exclusions_on_resume(self):
+        from scripts import monthly_evidence_update as native
+
+        run_dir = self.root / "native_run"
+        reports = self.root / "native_reports"
+        native.save_json(run_dir / "candidates.json", {
+            "schema_version": 1,
+            "publication_date_start": "2026-08-30",
+            "publication_date_end": "2026-09-28",
+            "candidate_pmids": 0, "candidate_contexts": 0, "articles": [],
+        })
+        # Real native writers and validators, with no retrieval or model inputs.
+        # The old finalize -> report order replaced canonical human reports
+        # with preliminary R1/R2 content; replay must repair that old state.
+        actions = {
+            "first-screen": lambda: native.first_screen(run_dir),
+            "second-screen": lambda: native.second_screen(run_dir),
+            "report": lambda: native.write_reports(run_dir, reports),
+            "full-text": lambda: native.full_text_review(run_dir),
+            "finalize": lambda: native.finalize_evidence(run_dir, reports),
+        }
+        with patch.object(native, "load_runtime_environment", create=True), \
+             patch.object(native, "write_run_cost_report"):
+            for replay in (False, True):
+                if replay:
+                    # Reproduce a checkpoint made by the previously wrong order.
+                    native.write_reports(run_dir, reports)
+                for stage in monthly.STAGES:
+                    if stage in actions:
+                        actions[stage]()
+                final = native.load_json(run_dir / "final_screening.json", {})
+                exclusions = native.load_json(run_dir / "exclusions.json", {})
+                self.assertEqual(final["canonical_track"], "chatgpt")
+                self.assertEqual(final["results"], [])
+                self.assertEqual(exclusions["records"], [])
+                self.assertEqual(exclusions["count"], 0)
+                if hasattr(native, "validate_final_screening"):
+                    self.assertEqual(native.validate_final_screening(run_dir), final)
+                else:
+                    self.assertEqual(exclusions["canonical_track"], "chatgpt")
+                self.assertTrue((reports / "newCandidatePMIDs.txt").is_file())
+                self.assertTrue((reports / "newStudyExclusions.txt").is_file())
+                self.assertIn("canonical exclusion ledger",
+                              (reports / "newStudyExclusions.txt").read_text().splitlines()[0])
+
     def test_incomplete_independent_review_saves_queue_and_blocks_application(self):
         def incomplete(root, run_dir, adapter=None):
             return {"complete": False, "operational_error_type": "MissingModel"}
