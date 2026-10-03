@@ -186,3 +186,66 @@ def test_agreement_does_not_clear_native_human_review_flag(run):
     parallel.run_parallel(root,folder,driver=driver,client=object())
     compared=parallel.read(folder/parallel.COMPARISON)['records'][0]
     assert compared['different_fields']==['human_review_required']
+
+
+def test_dynamic_driver_registration_isolated_and_rolled_back(tmp_path):
+    import sys
+    roots = [tmp_path / "one", tmp_path / "two"]
+    loaded = []
+    try:
+        for root in roots:
+            script = root / "scripts/run_claude_gemini_parallel_review.py"
+            script.parent.mkdir(parents=True)
+            script.write_text("import sys\nSELF = sys.modules[__name__]\n")
+            driver = parallel.load_driver(root)
+            loaded.append(driver)
+            assert driver.SELF is driver and sys.modules[driver.__name__] is driver
+        assert loaded[0].__name__ != loaded[1].__name__
+        script = roots[0] / "scripts/run_claude_gemini_parallel_review.py"
+        script.write_text("raise RuntimeError('intentional import failure')\n")
+        with pytest.raises(RuntimeError, match="intentional import failure"):
+            parallel.load_driver(roots[0])
+        assert sys.modules[loaded[0].__name__] is loaded[0]
+        sys.modules.pop(loaded[0].__name__)
+        with pytest.raises(RuntimeError, match="intentional import failure"):
+            parallel.load_driver(roots[0])
+        assert loaded[0].__name__ not in sys.modules
+    finally:
+        for driver in loaded:
+            sys.modules.pop(driver.__name__, None)
+
+
+@pytest.mark.parametrize("has_rows", [False, True])
+def test_review_csv_git_roundtrip_preserves_receipt_bytes(run, has_rows):
+    import hashlib
+    import subprocess
+    root, folder, row = run
+    parallel.run_parallel(root, folder, driver=fake_driver(row), client=object())
+    reports = root / "data/monthly_reports" / folder.name
+    result = adjudication.adjudicate_run(folder, reports, execute=False)
+    path = Path(result["csv_path"])
+    if not has_rows:
+        queue.write_review(path, [], context={"run_id": folder.name})
+    else:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            annotated = list(csv.DictReader(stream))
+        annotated[0]["comment"] = "First line\r\nSecond line\rThird line"
+        with path.open("w", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(annotated[0]))
+            writer.writeheader(); writer.writerows(annotated)
+        adjudication.adjudicate_run(folder, reports, execute=False)
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            assert next(csv.DictReader(stream))["comment"] == "First line\nSecond line\nThird line"
+    before = path.read_bytes()
+    assert b"\r\n" not in before
+    checksum = hashlib.sha256(before).hexdigest()
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    (root / ".gitattributes").write_text("* text=auto\n")
+    relative = str(path.relative_to(root))
+    subprocess.run(["git", "-c", "core.autocrlf=input", "add", "--", relative], cwd=root, check=True)
+    staged = subprocess.check_output(["git", "cat-file", "blob", ":" + relative], cwd=root)
+    assert staged == before
+    assert hashlib.sha256(staged).hexdigest() == checksum
+    path.unlink()
+    subprocess.run(["git", "-c", "core.autocrlf=input", "checkout-index", "--", relative], cwd=root, check=True)
+    assert path.read_bytes() == before

@@ -1,6 +1,7 @@
 """Publish validated monthly outputs; retain only the current run for recovery."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -27,6 +28,15 @@ ALLOWED_ROOTS = PUBLISHED_RESULT_ROOTS + (
 
 def command(args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
+
+def verify_staged_artifact(path):
+    """Reject Git filters/normalization that change validated release bytes."""
+    source = within_repo(ROOT, path)
+    staged = subprocess.run(['git', 'cat-file', 'blob', ':' + str(path)], cwd=ROOT,
+                            check=True, capture_output=True).stdout
+    if hashlib.sha256(staged).digest() != hashlib.sha256(source.read_bytes()).digest():
+        raise RuntimeError(f'Staged release artifact differs from validated bytes: {path}')
+
 
 def read(path, default=None):
     return json.loads(path.read_text()) if path.is_file() else default
@@ -181,10 +191,11 @@ def publish(repository,branch):
     required=[str((run/MANIFEST_FILENAME).relative_to(ROOT)),config.get('state_file',STATE_PATH)]
     required.extend(str((run/name).relative_to(ROOT)) for name in manifest.get('raw_packet_sha256',{}))
     required.extend(manifest.get('review_artifacts_sha256',{}))
+    required.extend(str((run/path).relative_to(ROOT)) for path in manifest.get('independent_review',{}).get('artifact_sha256',{}))
     required.append(str((run/'monthly_application_gate.json').relative_to(ROOT)))
     for path in required:
         proofs=[path] if path not in archived else ['data/monthly_automation/archives.json',*[chunk['path'] for chunk in archived[path]['chunks']]]
-        for proof in proofs:command(['git','cat-file','-e',':'+proof],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        for proof in proofs:verify_staged_artifact(proof)
     if subprocess.run(['git','diff','--cached','--quiet']).returncode==0:
         print('No monthly publication changes.');return
     command(['git','commit','-m','Update monthly evidence, Astra review, and successful search checkpoint'])

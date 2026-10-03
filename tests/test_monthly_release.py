@@ -182,3 +182,21 @@ def test_checkpoint_and_restore_keep_only_active_root_review(tmp_path,monkeypatc
     with pytest.raises(RuntimeError,match='differs from an existing'):
         release.restore_checkpoint(artifact,config)
     assert (root/relative).read_text()=='human new edit'
+
+
+def test_staged_integrity_rejects_git_line_ending_conversion(tmp_path, monkeypatch):
+    monkeypatch.setattr(release, 'ROOT', tmp_path)
+    subprocess.run(['git', 'init', '-q', str(tmp_path)], check=True)
+    (tmp_path / '.gitattributes').write_text('* text=auto\n')
+    review = tmp_path / 'monthlyHumanReview/window.csv'
+    review.parent.mkdir()
+    review.write_bytes(b'context_id,comment\r\n1,Review required\r\n')
+    subprocess.run(['git', '-C', str(tmp_path), 'add', '--', str(review)], check=True, capture_output=True)
+    with pytest.raises(RuntimeError, match='Staged release artifact differs'):
+        release.verify_staged_artifact('monthlyHumanReview/window.csv')
+    review.write_bytes(b'context_id,comment\n1,Review required\n')
+    subprocess.run(['git', '-C', str(tmp_path), 'add', '--', str(review)], check=True, capture_output=True)
+    release.verify_staged_artifact('monthlyHumanReview/window.csv')
+    review.write_bytes(b'context_id,comment\n1,Edited after validation\n')
+    with pytest.raises(RuntimeError, match='Staged release artifact differs'):
+        release.verify_staged_artifact('monthlyHumanReview/window.csv')

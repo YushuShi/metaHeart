@@ -10,6 +10,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 from pathlib import Path
 
 VERSION = "monthly-parallel-v1"
@@ -123,9 +124,25 @@ def load_driver(root):
     path = root / "scripts/run_claude_gemini_parallel_review.py"
     if not path.is_file() and (root / "automation/monthly_parallel_heart.py").is_file():
         path = root / "automation/monthly_parallel_heart.py"
-    spec = importlib.util.spec_from_file_location("monthly_parallel_native_driver", path)
+    # Native recovery and decorators resolve their defining module through
+    # sys.modules. Give each source path a stable identity, including when two
+    # isolated scopes share a process, and roll back any failed import.
+    name = "monthly_parallel_native_driver_" + hashlib.sha256(str(path.resolve()).encode()).hexdigest()[:16]
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Independent reviewer could not be loaded")
     driver = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(driver)
+    missing = object()
+    previous = sys.modules.get(name, missing)
+    sys.modules[name] = driver
+    try:
+        spec.loader.exec_module(driver)
+    except BaseException:
+        if previous is missing:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
+        raise
     return driver
 
 

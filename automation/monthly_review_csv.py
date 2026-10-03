@@ -10,6 +10,7 @@ SIDE_FIELDS = ("pipeline", "stage", "model", "decision", "reason", "effect_size"
 
 def safe(value):
     text = "" if value is None else str(value)
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r", "\n")) else text
 
 
@@ -92,7 +93,7 @@ def write_review(path, records, *, context=None, legacy_path=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
     with temporary.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
+        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows({key: safe(value) for key, value in row.items()} for row in rows)
     temporary.replace(path)
