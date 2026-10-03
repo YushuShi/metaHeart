@@ -23,6 +23,7 @@ import shutil
 import sys
 import tempfile
 import time
+import threading
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from contextlib import contextmanager
@@ -332,19 +333,73 @@ def previous_month(today: date | None = None) -> tuple[str, str]:
     return first_previous.isoformat(), last_previous.isoformat()
 
 
+_ENTREZ_CONFIGURATION_LOCK = threading.RLock()
+_ENTREZ_REJECTED_KEY_DIGEST: str | None = None
+
+
+def _ncbi_error_is_http_400(error: BaseException) -> bool:
+    seen = set()
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        if getattr(error, "code", None) == 400 or re.search(
+            r"\b(?:HTTP(?:\s+Error)?|status(?:\s+code)?)\s*[:=]?\s*400\b",
+            str(error), re.IGNORECASE,
+        ):
+            return True
+        error = error.__cause__ or error.__context__
+    return False
+
+
+def reject_invalid_ncbi_api_key(error: BaseException, attempted_api_key: str | None) -> bool:
+    """Retry a keyed HTTP 400 publicly; an unkeyed failure still propagates."""
+    global _ENTREZ_REJECTED_KEY_DIGEST
+    if not attempted_api_key or not _ncbi_error_is_http_400(error):
+        return False
+    digest = hashlib.sha256(attempted_api_key.encode("utf-8")).hexdigest()
+    with _ENTREZ_CONFIGURATION_LOCK:
+        first = _ENTREZ_REJECTED_KEY_DIGEST != digest
+        _ENTREZ_REJECTED_KEY_DIGEST = digest
+        if Entrez.api_key == attempted_api_key:
+            Entrez.api_key = None
+    if first:
+        print("WARNING: NCBI_API_KEY was rejected (HTTP 400). Continuing through "
+              "NCBI's public rate-limited endpoint.", flush=True)
+    return True
+
+
+_NCBI_RATE_LOCK = threading.Lock()
+_NCBI_LAST_REQUEST_AT: float | None = None
+_NCBI_RATE_SLEEP = time.sleep
+
+
+def wait_for_ncbi_request_slot() -> None:
+    """Serialize request starts below the public/keyed E-utilities limits."""
+    global _NCBI_LAST_REQUEST_AT
+    with _NCBI_RATE_LOCK:
+        interval = 0.11 if Entrez.api_key else 0.37
+        now = time.monotonic()
+        if _NCBI_LAST_REQUEST_AT is not None:
+            delay = _NCBI_LAST_REQUEST_AT + interval - now
+            if delay > 0:
+                _NCBI_RATE_SLEEP(delay)
+                now = time.monotonic()
+        _NCBI_LAST_REQUEST_AT = now
+
+
 def configure_entrez(*, validate_api_key: bool = True) -> str:
     # A locally edited mykey.env should take precedence over stale variables in
     # a long-lived shell. GitHub Actions has no mykey.env, so repository secrets
     # remain authoritative there.
     load_dotenv(REPO_ROOT / "mykey.env", override=True)
-    Entrez.email = os.getenv("NCBI_EMAIL") or os.getenv("PUBMED_EMAIL")
-    Entrez.api_key = os.getenv("NCBI_API_KEY") or os.getenv("PUBMED_API_KEY")
-    strict_key = os.getenv("MONTHLY_REQUIRE_VALID_NCBI_KEY", "false").lower() == "true"
+    Entrez.email = (os.getenv("NCBI_EMAIL") or "").strip() or (os.getenv("PUBMED_EMAIL") or "").strip()
+    Entrez.api_key = (os.getenv("NCBI_API_KEY") or "").strip() or (os.getenv("PUBMED_API_KEY") or "").strip() or None
+    Entrez.max_tries = 1
     if not Entrez.email:
         raise RuntimeError("NCBI_EMAIL (or PUBMED_EMAIL) is not configured")
+    if Entrez.api_key and hashlib.sha256(Entrez.api_key.encode("utf-8")).hexdigest() == _ENTREZ_REJECTED_KEY_DIGEST:
+        Entrez.api_key = None
+        return "rejected_http_400"
     if not Entrez.api_key:
-        if strict_key:
-            raise RuntimeError("NCBI_API_KEY is missing; strict monthly validation is enabled")
         return "not_configured"
 
     # Included-only reclassification is prohibited from issuing any ESearch,
@@ -359,6 +414,7 @@ def configure_entrez(*, validate_api_key: bool = True) -> str:
     last_error: Exception | None = None
     for attempt in range(4):
         try:
+            wait_for_ncbi_request_slot()
             with Entrez.esearch(
                 db="pubmed", term="cardiovascular disease", retmax=0
             ) as handle:
@@ -373,17 +429,7 @@ def configure_entrez(*, validate_api_key: bool = True) -> str:
                 continue
             raise RuntimeError(f"NCBI API-key validation failed: {exc}") from exc
     assert last_error is not None
-    if strict_key:
-        raise RuntimeError(
-            "NCBI_API_KEY was rejected with HTTP 400 (expired or invalid); "
-            "strict monthly validation is enabled"
-        ) from last_error
-    print(
-        "WARNING: NCBI_API_KEY was rejected (HTTP 400; likely expired or invalid). "
-        "Continuing through NCBI's public rate-limited endpoint.",
-        flush=True,
-    )
-    Entrez.api_key = None
+    reject_invalid_ncbi_api_key(last_error, Entrez.api_key)
     return "rejected_http_400"
 
 
@@ -1466,7 +1512,9 @@ def entrez_search(query: str, start_date: str | None, end_date: str) -> EntrezSe
         }
         last_error: Exception | None = None
         for attempt in range(4):
+            attempted_api_key = Entrez.api_key
             try:
+                wait_for_ncbi_request_slot()
                 request_count += 1
                 with Entrez.esearch(**parameters) as handle:
                     record = Entrez.read(handle)
@@ -1475,6 +1523,8 @@ def entrez_search(query: str, start_date: str | None, end_date: str) -> EntrezSe
                 return record
             except Exception as exc:  # pragma: no cover - network retry path
                 last_error = exc
+                if reject_invalid_ncbi_api_key(exc, attempted_api_key):
+                    continue
                 if not retryable_entrez_error(exc) or attempt == 3:
                     break
                 time.sleep(2 ** attempt)
@@ -1803,9 +1853,11 @@ def entrez_fetch(pmids: list[str]) -> tuple[dict[str, dict[str, Any]], int]:
         batch = pmids[offset : offset + 200]
         last_error: Exception | None = None
         for attempt in range(6):
+            attempted_api_key = Entrez.api_key
             try:
                 # Count logical HTTP attempts, including transient failures that
                 # precede a successful response checkpoint.
+                wait_for_ncbi_request_slot()
                 request_count += 1
                 with Entrez.efetch(db="pubmed", id=",".join(batch), retmode="xml") as handle:
                     payload = Entrez.read(handle)
@@ -1847,6 +1899,8 @@ def entrez_fetch(pmids: list[str]) -> tuple[dict[str, dict[str, Any]], int]:
                 break
             except Exception as exc:  # pragma: no cover - network retry path
                 last_error = exc
+                if reject_invalid_ncbi_api_key(exc, attempted_api_key):
+                    continue
                 if not retryable_entrez_fetch_error(exc) or attempt == 5:
                     break
                 time.sleep(min(2 ** attempt, 30))
@@ -3021,11 +3075,15 @@ def jats_to_text(xml_bytes: bytes) -> str:
 def fetch_pmc_full_text(pmcid: str) -> bytes:
     last_error: Exception | None = None
     for attempt in range(4):
+        attempted_api_key = Entrez.api_key
         try:
+            wait_for_ncbi_request_slot()
             with Entrez.efetch(db="pmc", id=pmcid, retmode="xml") as handle:
                 return handle.read()
         except Exception as exc:  # pragma: no cover - network retry path
             last_error = exc
+            if reject_invalid_ncbi_api_key(exc, attempted_api_key):
+                continue
             time.sleep(2 ** attempt)
     raise RuntimeError(f"PMC EFetch failed for {pmcid}: {last_error}")
 

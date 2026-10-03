@@ -98,7 +98,7 @@ def _identity(row: dict) -> tuple[str, str, str, str]:
     disease = str(row.get("cancer") or row.get("disease") or (parts[2] if len(parts) > 2 else ""))
     if not cid:
         cid = "|".join((pmid, exposure, disease))
-    if not all((pmid, exposure, disease)) or not pmid.isdigit() or parts and len(parts) >= 3 and parts[:3] != [pmid, exposure, disease]:
+    if not all((pmid, exposure, disease)) or not pmid.isdigit() or parts and len(parts) >= 3 and parts[:3] != [pmid, exposure, str(row.get("scope_id") or disease)]:
         raise ValueError("Screening context identity does not match PMID/exposure/disease")
     return cid, pmid, exposure, disease
 
@@ -134,12 +134,15 @@ def _load_stages(run_dir: Path) -> tuple[dict, dict[str, dict], dict[str, str]]:
     return candidates, stages, hashes
 
 
-def _articles(candidates: dict) -> dict[str, dict]:
+def _articles(candidates: dict, decisions: dict | None = None) -> dict[str, dict]:
     result = {}
     for article in candidates.get("articles", []):
         for context in article.get("candidate_contexts", []):
             row = {**article, **context}
             row.pop("candidate_contexts", None)
+            if decisions is not None:
+                from automation.monthly_parallel import candidate_id
+                row["context_id"] = candidate_id(article, context, decisions)
             cid, pmid, exposure, disease = _identity(row)
             if cid in result:
                 raise ValueError("Duplicate candidate context")
@@ -226,7 +229,7 @@ def _round_differences(left: dict, right: dict) -> list[str]:
 
 def detect_discrepancies(run_dir: Path) -> tuple[list[dict], dict[str, str]]:
     candidates, stages, hashes = _load_stages(run_dir)
-    articles = _articles(candidates)
+    articles = _articles(candidates, stages["r1"])
     for rows in stages.values():
         if set(rows) - set(articles):
             raise ValueError("Screening context has no matching candidate article")
@@ -240,8 +243,9 @@ def detect_discrepancies(run_dir: Path) -> tuple[list[dict], dict[str, str]]:
             disputes.append({**article, "comparison": "R2_R3", "different_fields": fields,
                              "r1_decision": stages["r1"].get(cid, {}).get("decision"),
                              "r2": _claims(stages["r2"][cid]), "r3": _claims(stages["r3"][cid])})
-    path = run_dir / "discrepancies.json"
-    if path.is_file():
+    for path in (run_dir / "discrepancies.json", run_dir / "monthly_parallel_comparison.json"):
+        if not path.is_file():
+            continue
         packet = _read(path)
         hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
         # Pending validation is absence of a review, never a disagreeing vote.
@@ -263,8 +267,8 @@ def detect_discrepancies(run_dir: Path) -> tuple[list[dict], dict[str, str]]:
 
 def _client():
     from openai import OpenAI
-    key = os.environ.get("CORNELL_API_KEY")
-    base = os.environ.get("CORNELL_API_BASE_URL")
+    key = os.environ.get("CORNELL_API_KEY", "").strip()
+    base = next((os.environ[name].strip() for name in ("CORNELL_API_BASE_URL", "API_BASE_URI", "API_Base_URI", "CORNELL_BASE_URL") if os.environ.get(name, "").strip()), "")
     if not key or not base:
         raise RuntimeError("CORNELL_API_KEY and CORNELL_API_BASE_URL are required for Astra")
     return OpenAI(api_key=key, base_url=base, timeout=180, max_retries=0)
@@ -322,44 +326,9 @@ def _csv_safe(value: Any) -> str:
     return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r", "\n")) else text
 
 
-def _write_review(path: Path, records: list[dict]) -> None:
-    previous = {}
-    if path.exists():
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            for row in csv.DictReader(stream):
-                if row.get("review_id") in previous:
-                    raise ValueError("Duplicate human review ID")
-                previous[row.get("review_id")] = row
-    columns = ("review_id", "context_id", "pmid", "pubmed_url", "exposure", "disease", "title", "comparison",
-               "different_fields", "r1_decision", "r2_decision", "r3_decision", "r2_claims", "r3_claims",
-               "primary_claims", "validation_claims", "astra_model", "astra_status", "astra_recommendation",
-               "astra_confidence", "astra_rationale", "astra_evidence_source", "astra_evidence_quote",
-               "human_review_status", *HUMAN_FIELDS)
-    rows = []
-    for record in records:
-        source, decision = record["request"]["input"], record.get("result") or {}
-        row = {key: source.get(key) for key in ("context_id", "pmid", "exposure", "disease", "title", "comparison", "r1_decision")}
-        row.update(review_id=record["request_digest"], pubmed_url=f"https://pubmed.ncbi.nlm.nih.gov/{source['pmid']}/",
-                   different_fields="; ".join(source["different_fields"]), r2_decision=source["r2"].get("eligibility"),
-                   r3_decision=source["r3"].get("eligibility"), astra_model=MODEL, astra_status=record["status"], human_review_status="pending",
-                   **{"astra_" + key: decision.get(key) for key in ("recommendation", "confidence", "rationale", "evidence_source", "evidence_quote")})
-        for key in ("r2", "r3", "primary", "validation"):
-            row[key + "_claims"] = json.dumps(source.get(key, {}), ensure_ascii=False, sort_keys=True)
-        for key in HUMAN_FIELDS:
-            row[key] = previous.get(row["review_id"], {}).get(key, "")
-        rows.append(row)
-    # Never discard reviewer annotations when inputs change; append retired rows.
-    current = {row["review_id"] for row in rows}
-    for rid, row in previous.items():
-        if rid not in current and any(row.get(k) for k in HUMAN_FIELDS):
-            rows.append({**row, "human_review_status": "superseded_input_preserved"})
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    with temporary.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows({key: _csv_safe(value) for key, value in row.items()} for row in rows)
-    temporary.replace(path)
+def _write_review(path: Path, records: list[dict], **kwargs) -> None:
+    from automation.monthly_review_csv import write_review
+    write_review(path, records, **kwargs)
 
 
 def adjudicate_run(run_dir: Path, reports_dir: Path, transport: Callable | None = None, *,
@@ -367,7 +336,19 @@ def adjudicate_run(run_dir: Path, reports_dir: Path, transport: Callable | None 
     run_dir, reports_dir = Path(run_dir), Path(reports_dir)
     disputes, hashes = detect_discrepancies(run_dir)
     output = run_dir / "monthly_adjudication"
+    from automation.monthly_review_csv import queue_path, metadata
+    csv_path = queue_path(run_dir, reports_dir)
+    csv_context = metadata(run_dir)
+    legacy_path = reports_dir / "discrepancies_for_human_review.csv"
+    prepared = []
+    for dispute in disputes:
+        request = {"version": VERSION, "model": MODEL, "instructions": INSTRUCTIONS,
+                   "response_schema": RESULT_SCHEMA, "input": dispute}
+        prepared.append({"request_digest": _digest(request), "request": request, "model": MODEL, "status": "prepared"})
     records = []
+    def checkpoint_review():
+        _write_review(csv_path, records + prepared[len(records):], context=csv_context, legacy_path=legacy_path)
+    checkpoint_review()
     for dispute in disputes:
         request = {"version": VERSION, "model": MODEL, "instructions": INSTRUCTIONS,
                    "response_schema": RESULT_SCHEMA, "input": dispute}
@@ -389,9 +370,11 @@ def adjudicate_run(run_dir: Path, reports_dir: Path, transport: Callable | None 
                 if receipt["result"] != accepted:
                     raise ValueError("Adjudication receipt differs from the saved response")
                 records.append(receipt)
+                checkpoint_review()
                 continue
             if execute and not retry_failed:
                 records.append(receipt)
+                checkpoint_review()
                 continue
         record = {"request_digest": sha, "request": request, "model": MODEL, "status": "prepared"}
         if execute:
@@ -400,6 +383,8 @@ def adjudicate_run(run_dir: Path, reports_dir: Path, transport: Callable | None 
             if receipt:
                 _write(output / "attempts" / f"{sha}.{_digest(receipt)}.json", receipt, immutable=True)
             _write(receipt_path, record)
+            prepared[len(records)] = record
+            checkpoint_review()
             try:
                 response = (transport or cornell_transport)(request)
                 # Preserve a billed response even when schema validation fails.
@@ -412,11 +397,11 @@ def adjudicate_run(run_dir: Path, reports_dir: Path, transport: Callable | None 
                 record.update(status="failed", error_type=type(exc).__name__, error="Astra response failed transport or evidence validation")
             _write(receipt_path, record)
         records.append(record)
+        checkpoint_review()
     for name, checksum in hashes.items():
         if hashlib.sha256((run_dir / name).read_bytes()).hexdigest() != checksum:
             raise RuntimeError("Source screening packet changed during adjudication")
-    csv_path = reports_dir / "discrepancies_for_human_review.csv"
-    _write_review(csv_path, records)
+    checkpoint_review()
     resolved = sum(row.get("result", {}).get("recommendation", "UNRESOLVED") != "UNRESOLVED" for row in records)
     failed = sum(row["status"] in {"failed", "in_progress"} for row in records)
     adjudication_path = output / "adjudications.json"

@@ -25,6 +25,7 @@ ACTIVE_PATH = "data/monthly_automation/active_run.json"
 GATE_FILENAME = "monthly_application_gate.json"
 MANIFEST_FILENAME = "monthly_run_manifest.json"
 RAW_FILENAMES = (
+    "monthly_parallel_comparison.json",
     "candidates.json", "first_screen.json", "second_screen.json", "full_text_review.json",
     "chatgpt_first_screen.json", "chatgpt_second_screen.json", "chatgpt_full_text_review.json",
     "final_screening.json", "exclusions.json", "full_text_sources.json",
@@ -34,7 +35,7 @@ RAW_FILENAMES = (
     "monthly_survival_baseline.json", "monthly_survival_ncbi_discovery.json",
     "monthly_survival_initial_comparison.json",
 )
-REQUIRED_SECRETS = ("NCBI_EMAIL", "NCBI_API_KEY", "CORNELL_API_KEY", "CORNELL_API_BASE_URL")
+REQUIRED_SECRETS = ("NCBI_EMAIL", "CORNELL_API_KEY", "CORNELL_API_BASE_URL")
 
 
 class PipelineError(RuntimeError):
@@ -228,10 +229,28 @@ def native_command(root: Path, config: dict[str, Any], window: dict[str, Any], s
     return result
 
 
+def normalized_environment(environ: dict[str, str]) -> dict[str, str]:
+    """Resolve credential aliases without requiring the optional NCBI key."""
+    environment = dict(environ)
+    aliases = {
+        "NCBI_EMAIL": ("NCBI_EMAIL", "PUBMED_EMAIL", "ENTREZ_EMAIL"),
+        "NCBI_API_KEY": ("NCBI_API_KEY", "PUBMED_API_KEY", "ENTREZ_API_KEY"),
+        "CORNELL_API_KEY": ("CORNELL_API_KEY",),
+        "CORNELL_API_BASE_URL": ("CORNELL_API_BASE_URL", "API_BASE_URI"),
+    }
+    for canonical, names in aliases.items():
+        values = [str(environment.get(name) or "").strip() for name in names]
+        environment[canonical] = next((value for value in values if value), "")
+    # Older shells/workflows must not turn an optional throughput key into a
+    # prerequisite for discovering evidence through the public endpoint.
+    environment.pop("MONTHLY_REQUIRE_VALID_NCBI_KEY", None)
+    return environment
+
+
 def preflight(root: Path, config: dict[str, Any], *, environ: dict[str, str] | None = None, today: date | None = None) -> dict[str, Any]:
     """Read-only structural/credential-presence check; never sends a model request."""
     validate_config(config)
-    environment = os.environ if environ is None else environ
+    environment = normalized_environment(os.environ if environ is None else environ)
     missing = [name for name in REQUIRED_SECRETS if not environment.get(name, "").strip()]
     script = within_repo(root, config.get("monthly_script", "scripts/monthly_evidence_update.py"))
     problems = []
@@ -262,7 +281,7 @@ def write_status(root: Path, config: dict[str, Any], manifest: dict[str, Any]) -
     atomic_json(within_repo(root, config.get("status_file", "static/monthly_update_status.json")), status)
 
 
-def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., Any] = default_runner, adjudicator: Callable[..., Any] | None = None, ui_refresher: Callable[..., Any] | None = None, today: date | None = None, check_credentials: bool = True) -> dict[str, Any]:
+def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., Any] = default_runner, adjudicator: Callable[..., Any] | None = None, parallel_reviewer: Callable[..., Any] | None = None, ui_refresher: Callable[..., Any] | None = None, today: date | None = None, check_credentials: bool = True) -> dict[str, Any]:
     """Prepare a fully validated release. --finalize-state commits its watermark locally."""
     root = root.resolve()
     validate_config(config)
@@ -292,8 +311,8 @@ def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., An
     atomic_json(within_repo(root, config.get("active_file", ACTIVE_PATH)), {"repository": config["repository"], "start_date": window["start_date"], "end_date": window["end_date"], "run_id": window["run_id"]})
     atomic_json(manifest_path, manifest)
     reports_dir.mkdir(parents=True, exist_ok=True)
-    environment = dict(os.environ)
-    environment.update(MONTHLY_AUTOMATION_REQUIRE_GATE="true", MONTHLY_REQUIRE_VALID_NCBI_KEY="true")
+    environment = normalized_environment(os.environ)
+    environment.update(MONTHLY_AUTOMATION_REQUIRE_GATE="true")
 
     def execute(label: str, argv: list[str]) -> None:
         manifest["current_step"] = label
@@ -311,6 +330,16 @@ def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., An
             execute(stage, native_command(root, config, window, stage))
         if not (run_dir / "final_screening.json").is_file() or not (run_dir / "candidates.json").is_file():
             raise PipelineError("Screening completed without required final/candidate packets")
+        manifest["current_step"] = "independent-review"
+        atomic_json(manifest_path, manifest)
+        if parallel_reviewer is None:
+            from automation.monthly_parallel import run_parallel
+            parallel_reviewer = run_parallel
+        parallel = parallel_reviewer(root, run_dir, adapter=config.get("adapter"))
+        manifest["independent_review"] = copy.deepcopy(parallel)
+        if parallel.get("complete") is True:
+            manifest["steps"].append({"step": "independent-review", "completed_at": utc_now()})
+        atomic_json(manifest_path, manifest)
         raw_hashes = packet_hashes(run_dir)
         manifest["raw_packet_sha256"] = raw_hashes
         atomic_json(manifest_path, manifest)
@@ -320,10 +349,12 @@ def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., An
             else:
                 from automation.monthly_adjudication import adjudicate_run
             adjudicator = adjudicate_run
-        adjudication = adjudicator(run_dir, reports_dir, execute=True)
+        adjudication = adjudicator(run_dir, reports_dir, execute=parallel.get("complete") is True)
         manifest["review"] = copy.deepcopy(adjudication)
         atomic_json(manifest_path, manifest)
         verify_packets(run_dir, raw_hashes)
+        if parallel.get("complete") is not True:
+            raise PipelineError("Independent Claude/Gemini review is operationally incomplete; current decisions and human-review CSV are retained")
         if adjudication.get("complete") is not True:
             raise PipelineError("Astra adjudication has operationally incomplete requests; review artifacts are retained")
         blocked = adjudication.get("blocked_context_ids")
@@ -395,8 +426,15 @@ def finalize_state(root: Path, config: dict[str, Any]) -> dict[str, Any]:
             raise PipelineError("Human review artifacts changed before release")
     if sha256(run_dir / GATE_FILENAME) != manifest.get("application_gate_sha256"):
         raise PipelineError("Application hold gate changed before release")
+    parallel = manifest.get("independent_review") or {}
+    if parallel.get("complete") is not True:
+        raise PipelineError("Release requires completed independent Claude/Gemini review")
+    for relative, checksum in parallel.get("artifact_sha256", {}).items():
+        path = within_repo(root, run_dir / relative)
+        if not path.is_file() or sha256(path) != checksum:
+            raise PipelineError("Independent review receipt changed before release")
     completed = {entry["step"] for entry in manifest.get("steps", [])}
-    if not set(STAGES + ("apply", "cost-report")).issubset(completed) or not all(f"validation:{i}" in completed for i in range(len(config["validation_commands"]))):
+    if not set(STAGES + ("independent-review", "apply", "cost-report")).issubset(completed) or not all(f"validation:{i}" in completed for i in range(len(config["validation_commands"]))):
         raise PipelineError("Release manifest lacks completed screening/application/validation steps")
     # Verify continuity again to prevent replaying an older run over newer state.
     state_path = within_repo(root, config.get("state_file", STATE_PATH))

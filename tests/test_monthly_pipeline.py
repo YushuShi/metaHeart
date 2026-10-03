@@ -73,6 +73,9 @@ class MonthlyPipelineTests(unittest.TestCase):
         monthly.atomic_json(receipt, {"recommendation": "INCLUDE", "human_review_required": True})
         return {"blocked_context_ids": ["2|Tea|Cancer"], "csv_path": str(csv_path), "adjudication_path": str(receipt), "counts": {"discrepancies": 1, "resolved_recommendations": 1, "unresolved": 0, "operational_failures": 0}, "complete": True}
 
+    def parallel_reviewer(self, root, run_dir, adapter=None):
+        return {"complete": True, "artifact_sha256": {}}
+
     def refresher(self, root, run_dir, blocked):
         self.calls.append("ui")
         self.assertEqual(blocked, ["2|Tea|Cancer"])
@@ -81,7 +84,23 @@ class MonthlyPipelineTests(unittest.TestCase):
         return {"status": "complete", "updated_cache_files": 1}
 
     def execute(self):
-        return monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=self.adjudicator, ui_refresher=self.refresher, today=self.today, check_credentials=False)
+        return monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=self.adjudicator, parallel_reviewer=self.parallel_reviewer, ui_refresher=self.refresher, today=self.today, check_credentials=False)
+
+    def test_incomplete_independent_review_saves_queue_and_blocks_application(self):
+        def incomplete(root, run_dir, adapter=None):
+            return {"complete": False, "operational_error_type": "MissingModel"}
+        def prepare(run_dir, reports_dir, execute):
+            self.assertFalse(execute)
+            path = self.root / "monthlyHumanReview" / (run_dir.name + ".csv")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("context_id,human_decision\n2|Tea|Cancer,\n")
+            return {"complete": False, "csv_path": str(path), "blocked_context_ids": ["2|Tea|Cancer"]}
+        with self.assertRaisesRegex(monthly.PipelineError, "Independent Claude/Gemini"):
+            monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=prepare,
+                                 parallel_reviewer=incomplete, ui_refresher=self.refresher, today=self.today, check_credentials=False)
+        self.assertTrue((self.root / "monthlyHumanReview" / (self.run_path().name + ".csv")).is_file())
+        self.assertNotIn("apply", self.calls)
+        self.assertFalse((self.root / monthly.STATE_PATH).exists())
 
     def test_bootstrap_starts_day_after_documented_search_cutoff(self):
         result = monthly.publication_window(self.root, self.config, self.today)
@@ -202,7 +221,7 @@ class MonthlyPipelineTests(unittest.TestCase):
             response["complete"] = False
             return response
         with self.assertRaisesRegex(monthly.PipelineError, "operationally incomplete"):
-            monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=unavailable, ui_refresher=self.refresher, today=self.today, check_credentials=False)
+            monthly.run_pipeline(self.root, self.config, runner=self.fake_runner, adjudicator=unavailable, parallel_reviewer=self.parallel_reviewer, ui_refresher=self.refresher, today=self.today, check_credentials=False)
         self.assertNotIn("apply", self.calls)
         self.assertFalse((self.root / monthly.STATE_PATH).exists())
         self.assertTrue((self.root / "data/monthly_reports/2026-08-30_2026-09-28/monthly_discrepancies.csv").exists())

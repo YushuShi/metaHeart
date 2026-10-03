@@ -2322,6 +2322,7 @@ def _normalise_extraction(
     required_source: str | None = None,
     source_text: str | None = None,
     source_identifier: str | None = None,
+    durable_replay: bool = False,
 ) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ScreeningValidationError("Included records require an extraction object")
@@ -2401,7 +2402,15 @@ def _normalise_extraction(
     early_p_text = str(raw.get("p_value") or "") + " " + str(((raw.get("evidence") or {}).get("p_value") or {}).get("excerpt") or "")
     if _p_value_report_is_bounded(early_p_text) or _p_value_report_is_special_test(early_p_text) or _p_value_report_is_qualitative(early_p_text):
         extraction["p_value_is_exact"] = False
-    attach_context(extraction, raw)
+    if durable_replay:
+        # Replay reconstructs p_value from normalized p_value_reported_as.
+        # Those generated string fields are not new source excerpts. Preserve
+        # the original source context exactly while revalidating the scientific
+        # fields below, including the trend-test CI guard.
+        if isinstance(raw.get("p_value_context"), dict):
+            extraction["p_value_context"] = dict(raw["p_value_context"])
+    else:
+        attach_context(extraction, raw)
     complete_quantitative(extraction, direction=False)
     extraction["gender"] = _normalise_gender(extraction.get("gender"))
     raw_effect_type = extraction.get("effect_type")
@@ -3056,6 +3065,7 @@ def _validate_durable_screening_results(
                     required_source="abstract",
                     source_text=base.get("_abstract_text") or "",
                     source_identifier=base["pmid"],
+                    durable_replay=True,
                 )
                 jbi = _strict_jbi(raw.get("jbi"))
                 escalate = needs_full_text(extraction, jbi)

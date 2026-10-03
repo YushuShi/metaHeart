@@ -22,7 +22,7 @@ PUBLISHED_RESULT_ROOTS = (
 ALLOWED_ROOTS = PUBLISHED_RESULT_ROOTS + (
     'data/metaneuro',
     'cost.txt', 'additionalExposureCost.txt', 'ClaudeGeminiCost.txt',
-    'data/monthly_updates', 'data/monthly_reports', 'data/monthly_automation',
+    'data/monthly_updates', 'data/monthly_reports', 'data/monthly_automation', 'monthlyHumanReview',
 )
 
 def command(args, **kwargs):
@@ -35,8 +35,8 @@ def safe_checkpoint_path(path):
     parts=Path(path).parts
     suffix=Path(path).suffix.lower()
     return (not Path(path).is_absolute() and '..' not in parts and '\\' not in str(path)
-            and any(str(path).startswith(base+'/') for base in ('data/monthly_updates','data/monthly_reports','data/monthly_automation'))
-            and (suffix in {'.json','.jsonl','.csv','.txt','.xml','.html','.htm','.sqlite3'}
+            and any(str(path).startswith(base+'/') for base in ('data/monthly_updates','data/monthly_reports','data/monthly_automation','monthlyHumanReview'))
+            and (suffix in {'.json','.jsonl','.csv','.txt','.xml','.html','.htm','.pdf','.sqlite3'}
                  or str(path).endswith(('.sqlite3-wal','.sqlite3-shm'))))
 
 def configuration():
@@ -70,6 +70,9 @@ def checkpoint():
             rel=file.relative_to(ROOT)
             if not safe_checkpoint_path(rel):continue
             dest=target/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,dest)
+    review=ROOT/'monthlyHumanReview'/(run.name+'.csv')
+    if review.is_file() and not review.is_symlink():
+        dest=target/review.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(review,dest)
     print(f'Recovery checkpoint prepared for {run.name}.')
 
 def restore_checkpoint(folder,config):
@@ -116,6 +119,13 @@ def restore_checkpoint(folder,config):
                     raise RuntimeError('A recovery file differs from an existing monthly artifact; no files were overwritten.')
                 continue
             copies.append((file,dest))
+    relative=Path('monthlyHumanReview')/(run_id+'.csv')
+    review=payload/relative
+    if review.is_file() and not review.is_symlink():
+        dest=within_repo(ROOT,relative)
+        if dest.exists() and dest.read_bytes()!=review.read_bytes():
+            raise RuntimeError('A recovery file differs from an existing monthly artifact; no files were overwritten.')
+        if not dest.exists():copies.append((review,dest))
     for source,dest in copies:
         dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest)
     # A committed pointer to the previous completed month must be replaced with
@@ -150,8 +160,10 @@ def publish(repository,branch):
     if active is None:raise RuntimeError('Cannot publish without a validated active monthly run.')
     # Force-add this audited interval: inherited ignore rules exclude whole
     # monthly directories in some repos. Never force-add old ignored runs.
-    paths=[path for path in ALLOWED_ROOTS if path not in {'data/monthly_updates','data/monthly_reports'} and (ROOT/path).exists()]
+    paths=[path for path in ALLOWED_ROOTS if path not in {'data/monthly_updates','data/monthly_reports','monthlyHumanReview'} and (ROOT/path).exists()]
     paths.extend(str(Path(base)/active['run_id']) for base in ('data/monthly_updates','data/monthly_reports') if (ROOT/base/active['run_id']).exists())
+    review=Path('monthlyHumanReview')/(active['run_id']+'.csv')
+    if (ROOT/review).is_file():paths.append(str(review))
     command(['git','config','user.name','github-actions[bot]'])
     command(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'])
     archived={}

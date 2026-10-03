@@ -125,14 +125,14 @@ def test_publish_stages_ignored_current_packets_but_not_old_ignored_history(tmp_
         original_pack=monthly_archives.pack_run
         monkeypatch.setattr(monthly_archives,'pack_run',lambda root,config,run_id:original_pack(root,config,run_id,threshold=20,chunk_size=100))
     run=save_run(tmp_path,config)
-    report=tmp_path/'data/monthly_reports'/run.name/'monthly_discrepancies.csv'
+    report=tmp_path/'monthlyHumanReview'/(run.name+'.csv')
     report.parent.mkdir(parents=True);report.write_text('ContextID,HumanDecision\n')
     pipeline.atomic_json(run/'monthly_application_gate.json',{})
     pipeline.atomic_json(tmp_path/pipeline.STATE_PATH,{'status':'completed'})
     manifest=pipeline.read_json(run/pipeline.MANIFEST_FILENAME)
     manifest.update(raw_packet_sha256={'candidates.json':pipeline.sha256(run/'candidates.json')},review_artifacts_sha256={str(report.relative_to(tmp_path)):pipeline.sha256(report)})
     pipeline.atomic_json(run/pipeline.MANIFEST_FILENAME,manifest)
-    (tmp_path/'.gitignore').write_text('/data/monthly_updates/*\n/data/monthly_reports/*\n/static/*\n')
+    (tmp_path/'.gitignore').write_text('/data/monthly_updates/*\n/data/monthly_reports/*\n/static/*\n/monthlyHumanReview/*\n')
     old=tmp_path/'data/monthly_updates/all_history_old/large_ignored_source.json'
     old.parent.mkdir();old.write_text('{}')
     pushed=[];original=release.command
@@ -161,3 +161,24 @@ def test_publish_stages_ignored_current_packets_but_not_old_ignored_history(tmp_
     assert pipeline.STATE_PATH in tracked
     assert str(old.relative_to(tmp_path)) not in tracked
     assert pushed==[['git','push','origin','HEAD:main']]
+
+
+def test_checkpoint_and_restore_keep_only_active_root_review(tmp_path,monkeypatch):
+    root=tmp_path/'repo';root.mkdir();monkeypatch.setattr(release,'ROOT',root)
+    config=config_for(root);config['bootstrap']['last_successful_publication_date']='2026-07-31'
+    pipeline.atomic_json(root/'automation/monthly_config.json',config)
+    run=save_run(root,config)
+    relative=Path('monthlyHumanReview')/(run.name+'.csv')
+    (root/relative).parent.mkdir();(root/relative).write_text('human_decision,comment\nHOLD,reviewed\n')
+    historical=root/'monthlyHumanReview/2026-01-01_2026-01-31.csv';historical.write_text('old')
+    release.checkpoint()
+    artifact=root/'.monthly-checkpoint'
+    assert (artifact/relative).read_bytes()==(root/relative).read_bytes()
+    assert not (artifact/historical.relative_to(root)).exists()
+    (root/relative).unlink()
+    assert release.restore_checkpoint(artifact,config)>0
+    assert (root/relative).read_text()=='human_decision,comment\nHOLD,reviewed\n'
+    (root/relative).write_text('human new edit')
+    with pytest.raises(RuntimeError,match='differs from an existing'):
+        release.restore_checkpoint(artifact,config)
+    assert (root/relative).read_text()=='human new edit'
