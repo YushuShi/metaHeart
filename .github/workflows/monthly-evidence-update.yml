@@ -80,7 +80,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes fonts-noto-cjk
       - name: Validate automation and scientific release gates
-        run: python -m pytest tests/test_monthly_pipeline.py tests/test_monthly_adjudication.py tests/test_monthly_ui.py tests/test_monthly_release.py tests/test_wait_until.py tests/test_monthly_workflow_configuration.py tests/test_monthly_optional_ncbi.py tests/test_monthly_parallel.py tests/test_monthly_parallel_heart.py -q
+        run: python -m pytest tests/test_monthly_pipeline.py tests/test_monthly_adjudication.py tests/test_monthly_ui.py tests/test_monthly_release.py tests/test_wait_until.py tests/test_monthly_workflow_configuration.py tests/test_monthly_optional_ncbi.py tests/test_ncbi_throttle.py tests/test_monthly_parallel.py tests/test_monthly_parallel_heart.py -q
       - name: Check configuration and gateway availability
         run: |
           python -m automation.monthly_pipeline --repo-root . --config automation/monthly_config.json --preflight
