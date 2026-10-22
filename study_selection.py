@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 RETAINED = {'INCLUDE_META', 'ELIGIBLE_NOT_POOLABLE', 'ELIGIBLE_SUBTYPE_REVIEW'}
 REASON_LABELS = {
-    'S2-REVIEW': 'Review or meta-analysis without an eligible primary estimate',
+    'S2-REVIEW': 'Publication is a review or meta-analysis',
     'S2-NONPRIMARY': 'Not an eligible primary study',
     'S2-ANIMAL': 'Animal, laboratory, or preclinical study',
     'S2-EXPOSURE-MISMATCH': 'Exposure outside the review scope',
