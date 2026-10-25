@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#a44336">
     <title>MetaHeart: Cardiovascular Disease & Nutrition</title>
-    <link rel="stylesheet" href="/static/style.css?v=brick-red-20260915">
+    <link rel="stylesheet" href="/static/style.css?v=cohort-controls-20261025">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="/static/i18n.js?v=20260925-identity" defer></script>
 </head>
@@ -140,6 +140,10 @@
                             <option value="Dietary intake only">Dietary intake only</option>
                             <option value="Human biospecimen only">Human biospecimen only</option>
                         </select>
+                    </div>
+                    <div class="filter-group cohort-control">
+                        <label for="evidence-keep-latest-cohort">Records from same cohort</label>
+                        <select id="evidence-keep-latest-cohort" data-cohort-setting><option value="false">All eligible records</option><option value="true">Latest eligible publication only</option></select>
                     </div>
                     <div style="margin-left: auto; display: flex; gap: 0.5rem;">
                         <button id="select-all-btn"

@@ -119,6 +119,7 @@
         if (key === 'keep_latest_cohort' && $('summary-disease')) {
             const url = new URL(location.href);
             url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
+            url.searchParams.set('disease', $('summary-disease').value);
             location.assign(url.href);
         }
     }
@@ -132,7 +133,8 @@
                 for (const key of Object.keys(defaults)) if (Object.hasOwn(saved, key)) state[key] = saved[key];
                 displayMeasure = ['RR', 'HR', 'OR'].includes(saved.displayMeasure) ? saved.displayMeasure : 'RR';
             } catch (_) { /* Ignore invalid saved preferences. */ }
-            const requestedLatest = new URLSearchParams(location.search).get('keep_latest_cohort');
+            const cohortParams = new URLSearchParams(location.search);
+            const requestedLatest = cohortParams.get('keep_latest_cohort') ?? cohortParams.get('latest_cohort');
             if (requestedLatest !== null) state.keep_latest_cohort = ['true', 'yes', '1'].includes(requestedLatest.toLowerCase());
             else state.keep_latest_cohort = state.keep_latest_cohort === true;
             if (!catalog.ages.includes(state.age)) state.age = defaults.age;
@@ -156,6 +158,12 @@
         $('open-analysis-settings')?.addEventListener('click', sync);
         sync();
         window.dispatchEvent(new Event('analysissettingsready'));
+        // A saved global preference must match the server-rendered summary mode.
+        if ($('summary-disease') && state.keep_latest_cohort && !new URLSearchParams(location.search).has('keep_latest_cohort') && !new URLSearchParams(location.search).has('latest_cohort')) {
+            const url = new URL(location.href);
+            url.searchParams.set('keep_latest_cohort', 'true');
+            location.replace(url.href);
+        }
     }
     window.AnalysisSettings = {get, baseline, p0: () => baseline().p0, sync, measure: () => displayMeasure};
     window.AnalysisSettings.ready = setup();

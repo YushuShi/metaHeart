@@ -397,3 +397,11 @@ def test_cohort_selection_marks_only_final_eligible_records_evaluated():
     displayed = annotate_selection(rows + [{'Effect ID': 'ineligible'}], audit)
     assert [row['cohort_selection_evaluated'] for row in displayed] == [True, True, True, False]
     assert [row['cohort_latest_excluded'] for row in displayed] == [True, False, False, False]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='Node is required for browser settings behavior')
+def test_inline_cohort_controls_sync_settings_and_trigger_reanalysis():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(['node', 'tests/cohort_controls_runtime.cjs'], cwd=root,
+                            input=json.dumps(incidence_catalog()), text=True, capture_output=True)
+    assert result.returncode == 0, result.stdout + result.stderr
