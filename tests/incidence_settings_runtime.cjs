@@ -17,7 +17,8 @@ function element(id) {
 }
 element('disease').value = 'Cardiovascular disease';
 const context = {
-    document: {getElementById: element, createElement: () => ({})},
+    document: {getElementById: element, createElement: () => ({}), querySelectorAll: () => []},
+    location: {search: ''}, URLSearchParams,
     localStorage: {getItem: () => null, setItem() {}},
     fetch: async () => ({ok: true, json: async () => catalog}),
     window: {dispatchEvent() {}},

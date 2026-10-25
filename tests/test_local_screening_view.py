@@ -1,6 +1,6 @@
 import hashlib,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
-from scripts.local_screening_view import load_view,public_coverage
+from scripts.local_screening_view import load_view,public_coverage,refresh_asset_receipts
 class ViewTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name);self.view=self.root/'data/local_screening_views/test_view-2026-09-14';(self.view/'Cached_results').mkdir(parents=True);(self.view/'Plot').mkdir()
@@ -31,6 +31,18 @@ class ViewTests(unittest.TestCase):
         with self.assertRaises(ValueError):load_view(self.root)
         self.write();(self.view/'Plot/unlisted.json').write_text('{}')
         with self.assertRaises(ValueError):load_view(self.root)
+    def test_derivative_asset_refresh_preserves_screening_completion_state(self):
+        before = public_coverage(load_view(self.root))
+        plot = self.view / 'Plot/cohort_latest/forest.pdf'
+        plot.parent.mkdir()
+        plot.write_bytes(b'%PDF-test')
+        with self.assertRaisesRegex(ValueError, 'inventory changed'):
+            load_view(self.root)
+        receipt = refresh_asset_receipts(self.root)
+        self.assertEqual(receipt['assets'], 2)
+        self.assertEqual(public_coverage(load_view(self.root)), before)
+        self.assertIn(str(plot.relative_to(self.root)), json.loads((self.view / 'output_assets.json').read_text())['assets'])
+
     def test_unresolved_lfs_pointer_has_a_specific_error(self):
         asset=self.view/'Cached_results/test.json'
         asset.write_text('changed');self.write()

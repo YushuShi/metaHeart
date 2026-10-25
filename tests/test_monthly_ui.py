@@ -137,3 +137,29 @@ def test_specialized_survival_layout_never_uses_incidence_fallback(tmp_path):
     (tmp_path / "survival_app.py").write_text("# Saved survival viewer")
     with pytest.raises(UIRefreshError, match="Survival UI"):
         _profiles(tmp_path)
+
+
+def test_failed_refresh_restores_selected_view_and_pointer(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import automation.monthly_ui as ui
+    repo = tmp_path / 'repo'
+    run = repo / 'data/monthly_updates/current'
+    run.mkdir(parents=True)
+    selected = repo / 'data/local_screening_views/test-view'
+    selected.mkdir(parents=True)
+    source = selected / 'saved.json'
+    source.write_text('original source bytes')
+    pointer = repo / 'data/local_screening_active.json'
+    pointer.write_text(json.dumps({'schema_version': 1, 'view_id': 'test-view'}))
+    original_pointer = pointer.read_bytes()
+    def fail(*args, **kwargs):
+        source.write_text('unfinished refresh')
+        (selected / 'partial.pdf').write_bytes(b'partial')
+        pointer.write_text('{}')
+        return SimpleNamespace(returncode=1, stdout='', stderr='forced rendering failure')
+    monkeypatch.setattr(ui.subprocess, 'run', fail)
+    with pytest.raises(UIRefreshError, match='do not publish'):
+        ui.refresh_ui(repo, run, [])
+    assert source.read_text() == 'original source bytes'
+    assert not (selected / 'partial.pdf').exists()
+    assert pointer.read_bytes() == original_pointer

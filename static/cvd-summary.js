@@ -35,6 +35,7 @@
         const url = new URL('/summary', location.origin);
         url.searchParams.set('disease', disease.label);
         url.searchParams.set('include_subexposures', root.dataset.subexposures);
+        url.searchParams.set('keep_latest_cohort', String(activeSettings().keep_latest_cohort === true));
         return url.pathname + url.search;
     }
 
@@ -46,7 +47,7 @@
 
     function applySettings(urlValue, settings) {
         const url = new URL(urlValue, location.href);
-        for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent']) {
+        for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort']) {
             const value = settings[field];
             if (value == null || value === '') url.searchParams.delete(field);
             else url.searchParams.set(field, value);
@@ -85,6 +86,7 @@
     function detailText(exposure, disease, result) {
         return `${t(exposure.label)} · ${t(disease.label)}\nRR ${ratio(result)}\n`
             + `${t('{studies} studies · {evidence} evidence estimates', {studies: result.n_studies, evidence: result.n_evidence})}\n`
+            + (result.cohort_names?.length ? `Cohorts: ${result.cohort_names.join('; ')}\n` : '')
             + t(labels[result.direction]);
     }
 
@@ -111,6 +113,7 @@
             ['RR (95% CI)', ratio(estimate)],
             ['Studies', String(estimate.n_studies)],
             ['Evidence estimates', String(estimate.n_evidence)],
+            ['Identified cohorts', estimate.cohort_names?.join('; ') || 'Not reported'],
             ['Measurements', t(mode === 'dietary' ? 'Dietary intakes only' : 'All measurements')],
             ['Heterogeneity (I²)', estimate.i2 == null ? '—' : `${number(estimate.i2)}%`]
         ];

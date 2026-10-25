@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import json
 import math
@@ -33,6 +34,7 @@ from matplotlib.transforms import Bbox  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
+from cohort_pooling import latest_cohort_pooling
 import meta_analysis  # noqa: E402
 from effect_measure import resolve_disease  # noqa: E402
 from scripts.plot_localization import (  # noqa: E402
@@ -84,7 +86,12 @@ def exposure_category(slug: str) -> str:
     return shared_exposure_category(slug, REPO_ROOT)
 
 
+KEEP_LATEST_COHORT = False
+
+
 def draw_hierarchy_mode(fig, path, locale):
+    if KEEP_LATEST_COHORT:
+        fig.text(0.005, 1.005, "Latest publication per cohort", ha="left", va="bottom", fontsize=8, color="#37474F")
     parts = set(Path(path).parts)
     mode = 'yes' if 'subexposures_yes' in parts else 'no' if 'subexposures_no' in parts else None
     if mode is None:
@@ -172,7 +179,7 @@ def selected_summary_rows(payload: dict[str, Any], dietary: bool) -> pd.DataFram
     ].copy()
 
 
-def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> dict[str, Any] | None:
+def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep_latest_cohort: bool = False) -> dict[str, Any] | None:
     payload = json.loads(path.read_text(encoding="utf-8"))
     frame = pd.DataFrame(payload.get("studies", []))
     if frame.empty:
@@ -199,7 +206,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         return None
     cases = analysis_cases(valid, disease)
 
-    with warnings.catch_warnings(), redirect_stdout(io.StringIO()):
+    with latest_cohort_pooling(keep_latest_cohort) as cohort_context, warnings.catch_warnings(), redirect_stdout(io.StringIO()):
         warnings.simplefilter("ignore")
         result = meta_analysis.perform_meta_analysis(
             valid,
@@ -213,6 +220,11 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
     headline = result.get("headline") if isinstance(result, dict) else None
     if not isinstance(headline, dict) or headline.get("pooled_es") is None:
         return None
+    if keep_latest_cohort:
+        valid = pd.DataFrame(cohort_context.get("rows", []))
+        if valid.empty:
+            return None
+        cases = analysis_cases(valid, disease)
     sample_sizes = valid["Sample Size"].fillna(0)
     case_counts = cases.loc[valid.index].fillna(0)
     return {
@@ -231,6 +243,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool) -> d
         "unique articles": unique_articles,
         "inherited endpoint records": inherited_endpoint_records,
         "category": exposure_category(exposure),
+        "cohort_selection": cohort_context.get("audit", {}),
     }
 
 
@@ -271,6 +284,17 @@ def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
     book = load_workbook(path)
     parts = set(path.parts)
     mode = 'Yes' if 'subexposures_yes' in parts else 'No' if 'subexposures_no' in parts else None
+    if KEEP_LATEST_COHORT:
+        cohort_info = book.create_sheet('Cohort selection')
+        cohort_info.append(['Keep latest record from same cohort', 'Yes'])
+        cohort_info.append(['Policy', 'Latest publication per poolable comparison; numbered cohorts remain separate.'])
+        cohort_info.append(['Unknown cohort or date', 'Retained'])
+        cohort_info.append(['Source evidence', 'All records remain saved in original caches.'])
+        cohort_info.append([])
+        cohort_info.append(['Exposure', 'Earlier PMID', 'Retained PMID', 'Cohort identifiers', 'Earlier publication interval'])
+        for row in rows:
+            for excluded in row.get('cohort_selection', {}).get('excluded', []):
+                cohort_info.append([row['Exposure'], excluded.get('pmid'), excluded.get('retained_pmid'), '; '.join(excluded.get('cohort_ids', [])), ' to '.join(excluded.get('publication_date_interval', []))])
     if mode:
         metadata = book.create_sheet('Analysis mode')
         metadata.append(['Include subexposures', mode])
@@ -872,7 +896,10 @@ def build(
     plot_root: Path,
     languages: tuple[str, ...] | None = None,
     only_scopes: set[str] | None = None,
+    keep_latest_cohort: bool = False,
 ) -> dict[str, Any]:
+    global KEEP_LATEST_COHORT
+    KEEP_LATEST_COHORT = bool(keep_latest_cohort)
     plot_root.mkdir(parents=True, exist_ok=True)
     prior_manifest = None
     if only_scopes is not None and (plot_root / "summary_manifest.json").exists():
@@ -903,6 +930,11 @@ def build(
     )
     manifest: dict[str, Any] = {
         "schema_version": 2,
+        "keep_latest_cohort": KEEP_LATEST_COHORT,
+        "cohort_selection_audits": [],
+        "producing_code_sha256": {str(path.relative_to(REPO_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in (Path(__file__), REPO_ROOT / "meta_analysis.py", REPO_ROOT / "cohort_pooling.py", REPO_ROOT / "cohort_identity.py")},
+        "cohort_record_metadata_sha256": hashlib.sha256((REPO_ROOT / "data/cohort_record_metadata.json").read_bytes()).hexdigest() if (REPO_ROOT / "data/cohort_record_metadata.json").is_file() else None,
+        "cohort_registry_sha256": hashlib.sha256((REPO_ROOT / "data/cohort_registry.json").read_bytes()).hexdigest() if (REPO_ROOT / "data/cohort_registry.json").is_file() else None,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "eligibility_note": "Good or Moderate JBI, eligible ratio effect and total sample size; forest summaries require at least two studies per exposure.",
         "languages": list(languages),
@@ -916,12 +948,14 @@ def build(
             rows = []
             for path, exposure in caches:
                 try:
-                    row = summarize_cache(path, disease, exposure, dietary)
+                    row = summarize_cache(path, disease, exposure, dietary, keep_latest_cohort=KEEP_LATEST_COHORT)
                 except Exception as exc:
                     print(f"Skipped {path}: {exc}", file=sys.stderr)
                     continue
                 if row:
                     rows.append(row)
+                    if KEEP_LATEST_COHORT:
+                        manifest["cohort_selection_audits"].append({"disease": disease, "exposure": exposure, "dataset": name, "source_cache": str(path), **row.get("cohort_selection", {})})
             rows.sort(key=lambda row: row["Pooled RR"])
             datasets[name] = rows
             filename = f"exposures_meta_analysis_{scope_slug}_{name}.xlsx"
@@ -1000,6 +1034,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache-root", type=Path, default=REPO_ROOT / "Cached_results")
     parser.add_argument("--plot-root", type=Path, default=REPO_ROOT / "Plot")
+    parser.add_argument("--keep-latest-cohort", action="store_true", help="Write separate cohort_latest summaries using the latest publication per named cohort.")
     parser.add_argument(
         "--languages",
         nargs="+",
@@ -1009,12 +1044,15 @@ def main() -> int:
     args = parser.parse_args()
     if 'Subexposure_views' not in args.cache_root.parts:
         from scripts.subexposure_views import build_views, view_root
-        build_views(args.cache_root, generate_plots=True)
+        if not args.keep_latest_cohort:
+            build_views(args.cache_root, generate_plots=True)
         summary = {}
         for mode in ('yes', 'no'):
             destination = args.plot_root / ('subexposures_' + mode)
+            if args.keep_latest_cohort:
+                destination = destination / 'cohort_latest'
             manifest = build(view_root(args.cache_root, mode == 'yes'), destination,
-                             tuple(args.languages) if args.languages else None)
+                             tuple(args.languages) if args.languages else None, keep_latest_cohort=args.keep_latest_cohort)
             manifest['include_subexposures'] = mode
             (destination / 'summary_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
             summary[mode] = {'scopes': len(manifest['scopes']), 'plot_root': str(destination)}
@@ -1022,8 +1060,9 @@ def main() -> int:
         return 0
     manifest = build(
         args.cache_root,
-        args.plot_root,
+        args.plot_root / "cohort_latest" if args.keep_latest_cohort else args.plot_root,
         tuple(args.languages) if args.languages else None,
+        keep_latest_cohort=args.keep_latest_cohort,
     )
     print(json.dumps({
         "scopes": len(manifest["scopes"]),

@@ -356,7 +356,7 @@ def test_api_normalizes_explicit_settings_before_building_the_snapshot(client):
     assert response.status_code == 200
     settings = load.call_args.args[0]
     assert settings == {"baseline_source": "manual", "manual_risk_percent": 7.5,
-                        "age": 65, "years": 15, "sex": "female"}
+                        "age": 65, "years": 15, "sex": "female", "keep_latest_cohort": False}
 
 
 def test_api_rejects_an_unsupported_education_link_language_without_loading_evidence(client):
@@ -406,7 +406,7 @@ def test_browser_sends_settings_refreshes_and_updates_all_download_urls():
     script = (web.BASE_DIR and (Path(web.BASE_DIR) / "static" / "cvd-summary.js")).read_text()
     assert "window.AnalysisSettings?.get?.()" in script
     assert "window.addEventListener('analysissettingschange', loadSummary)" in script
-    assert "for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent'])" in script
+    assert "for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort'])" in script
     assert "root.querySelectorAll('a[data-cvd-download]')" in script
     assert "signal: activeRequest.signal, cache: 'no-store'" in script
     assert "window.MetaHeartI18n?.getLanguage?.()" in script
@@ -616,3 +616,26 @@ def test_two_estimates_qualify_from_actual_saved_rows_even_with_a_shared_pmid(pa
     assert eligible["n_evidence"] == 2
     assert eligible["n_studies"] == paper_count
     assert classify(eligible)[0] is not None
+
+
+def test_latest_cohort_dot_pooling_retains_distinct_numbered_rounds():
+    rows = [
+        {'PMID': '1', 'Cohort Name': 'NHS II', 'Publication Date': '2010-01-01',
+         'Effect Type': 'RR', 'Effect Size': .7, 'Lower CI': .5, 'Upper CI': .9, '_source_record_number': 1},
+        {'PMID': '2', 'Cohort Name': "Nurses' Health Study II", 'Publication Date': '2020-01-01',
+         'Effect Type': 'RR', 'Effect Size': 1.5, 'Lower CI': 1.1, 'Upper CI': 2, '_source_record_number': 2},
+        {'PMID': '3', 'Cohort Name': 'NHS III', 'Publication Date': '2015-01-01',
+         'Effect Type': 'RR', 'Effect Size': 1.3, 'Lower CI': 1.1, 'Upper CI': 1.8, '_source_record_number': 3},
+    ]
+    before = deepcopy(rows)
+    source = {'filename': 'fixture.json', 'sha256': '0' * 64}
+    baseline = {'available': True, 'p0': .1, 'risk_percent': 10}
+    with patch('cvd_summary._eligible_pool_rows', side_effect=lambda values, *args: values):
+        all_rows = _pooled_estimate(rows, 'CVD', 'X', baseline, source)
+        latest = _pooled_estimate(rows, 'CVD', 'X', baseline, source, True)
+    assert all_rows['n_evidence'] == 3
+    assert latest['evidence_pmids'] == ['2', '3']
+    assert latest['source_record_numbers'] == [2, 3]
+    assert latest['rr'] != all_rows['rr']
+    assert latest['cohort_selection']['excluded_rows'] == 1
+    assert rows == before

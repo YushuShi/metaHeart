@@ -1,0 +1,27 @@
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+.....................................................................                     [100%]
+=============================== warnings summary ===============================
+tests/test_incidence_settings.py: 13 warnings
+  /Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/.venv/lib/python3.14/site-packages/statsmodels/stats/meta_analysis.py:664: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    w_total_fe = weights_fe.sum(0)
+
+tests/test_incidence_settings.py: 13 warnings
+  /Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/.venv/lib/python3.14/site-packages/statsmodels/stats/meta_analysis.py:674: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    q = (weights_fe * eff**2).sum(0)
+
+tests/test_incidence_settings.py: 13 warnings
+  /Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/.venv/lib/python3.14/site-packages/statsmodels/stats/meta_analysis.py:687: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    w_total_re = weights_re.sum(0)
+
+tests/test_incidence_settings.py: 13 warnings
+  /Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/.venv/lib/python3.14/site-packages/statsmodels/stats/meta_analysis.py:688: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    weights_rel_re = weights_re / weights_re.sum(0)
+
+tests/test_incidence_settings.py::test_aortic_stenosis_mixed_ratio_pool_uses_unchanged_ci_weights
+tests/test_incidence_settings.py::test_aortic_stenosis_mixed_ratio_pool_uses_unchanged_ci_weights
+  /Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/meta_analysis.py:449: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+    model = sm.OLS(std_effect, X).fit()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+213 passed, 54 warnings, 559 subtests passed in 14.47s

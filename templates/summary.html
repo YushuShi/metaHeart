@@ -27,6 +27,9 @@
                         {% endfor %}
                     </select>
                 </label>
+                <label for="summary-latest-cohort" style="display: grid; gap: 0.35rem; text-align: left; font-weight: 700;">Keep latest record from each cohort
+                    <select id="summary-latest-cohort" name="keep_latest_cohort"><option value="false" {% if not latest_cohort %}selected{% endif %}>No — all eligible publications</option><option value="true" {% if latest_cohort %}selected{% endif %}>Yes — latest eligible publication</option></select>
+                </label>
                 <button type="submit" style="padding: 0.6rem 1rem;">View summary</button>
 
                 <input type="hidden" name="lang" value="{{ request.args.get('lang', 'en') }}" data-language-field>

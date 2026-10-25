@@ -48,3 +48,58 @@ def load_view(base_dir, *, selection=None):
 
 def public_coverage(view):
     return {key:view.get('coverage',{}).get(key) for key in ('status','title','notice','interim','full_campaign_complete','original_r1_contexts','original_r1_pass_contexts','paired_reconciled_contexts','duplicate_review_holds','updated_at')} if view else None
+
+
+def refresh_asset_receipts(base_dir):
+    """Bind a completed local derivative refresh to the selected view's receipts.
+
+    Screening coverage counts and completion state remain unchanged. Call only
+    after all planned source/plot writes have completed successfully.
+    """
+    root = Path(base_dir).resolve()
+    active = root / 'data/local_screening_active.json'
+    if not active.is_file():
+        return None
+    selection = json.loads(active.read_text())
+    view_id = selection.get('view_id', '')
+    if selection.get('schema_version') != 1 or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', view_id):
+        raise ValueError('Invalid local interim view selection')
+    directory = (root / 'data/local_screening_views' / view_id).resolve()
+    if not directory.is_relative_to((root / 'data/local_screening_views').resolve()):
+        raise ValueError('Local interim view escapes its allowed directory')
+    coverage_path, manifest_path = directory / 'screening_coverage.json', directory / 'output_assets.json'
+    coverage = json.loads(coverage_path.read_text())
+    manifest = json.loads(manifest_path.read_text())
+    if (_file_sha256(coverage_path) != selection.get('coverage_sha256')
+            or _file_sha256(manifest_path) != coverage.get('output_assets_sha256')):
+        raise ValueError('Existing active-view receipts changed before derivative refresh')
+    if (manifest.get('schema_version') != 1 or not isinstance(manifest.get('assets'), dict)
+            or coverage.get('status') != 'screening_incomplete' or coverage.get('full_campaign_complete') is not False):
+        raise ValueError('Invalid active-view receipt or completion state')
+    if manifest.get('view_id') != view_id or coverage.get('view_id') != view_id:
+        raise ValueError('Active-view receipt identity mismatch')
+    roots = (directory, root / 'static/local_screening' / view_id)
+    excluded = {coverage_path, manifest_path}
+    assets = {}
+    for folder in roots:
+        for path in folder.rglob('*') if folder.exists() else ():
+            if not path.is_file() or path in excluded:
+                continue
+            if path.is_symlink() or not path.resolve().is_relative_to(folder.resolve()):
+                raise ValueError('Active-view asset is not a regular in-scope file')
+            assets[str(path.relative_to(root))] = _file_sha256(path)
+    manifest['assets'] = dict(sorted(assets.items()))
+
+    def write(path, payload):
+        temporary = path.with_name(path.name + '.pending')
+        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
+        temporary.replace(path)
+
+    write(manifest_path, manifest)
+    coverage['output_assets_sha256'] = _file_sha256(manifest_path)
+    write(coverage_path, coverage)
+    selection['coverage_sha256'] = _file_sha256(coverage_path)
+    write(active, selection)
+    return {'view_id': view_id, 'assets': len(assets),
+            'output_assets_sha256': coverage['output_assets_sha256'],
+            'coverage_sha256': selection['coverage_sha256']}

@@ -17,7 +17,7 @@ ROOT = Path.cwd()
 PUBLISHED_RESULT_ROOTS = (
     'Cached_results', 'ClaudeGemini_results', 'combined',
     'Subexposure_results', 'Subexposure_views', 'data/subexposure_views',
-    'data/local_screening_views', 'data/local_screening_active.json',
+    'data/local_screening_views', 'data/local_screening_active.json', 'data/cohort_registry.json', 'data/cohort_record_metadata.json',
     'Plot', 'static',
 )
 ALLOWED_ROOTS = PUBLISHED_RESULT_ROOTS + (

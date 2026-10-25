@@ -203,10 +203,28 @@ def interactive_plot_namespace(data):
     return 'subexposure_plots/' + ('yes' if current_subexposure_mode() else 'no') + '/interactive/' + signature
 
 
+@app.before_request
+def validate_latest_cohort_mode():
+    try:
+        latest_cohort_mode()
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+
+
+def latest_cohort_mode():
+    if not has_request_context():
+        return False
+    value = str(request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'no'))).strip().lower()
+    if value not in {'yes', 'true', '1', 'no', 'false', '0'}:
+        raise ValueError('latest_cohort must be yes or no.')
+    return value in {'yes', 'true', '1'}
+
+
 def current_summary_root():
     mode = 'yes' if current_subexposure_mode() else 'no'
     root = os.path.join(PLOT_DIR, 'subexposures_' + mode)
-    return root if os.path.isfile(os.path.join(root, 'summary_manifest.json')) else PLOT_DIR
+    root = root if os.path.isfile(os.path.join(root, 'summary_manifest.json')) else PLOT_DIR
+    return os.path.join(root, 'cohort_latest') if latest_cohort_mode() else root
 
 
 def current_summary_manifest_file():
@@ -253,6 +271,11 @@ def requested_incidence(data, disease):
 
 def attach_incidence(result, settings, baseline, min_cases=0):
     if settings is not None:
+        from cohort_pooling import annotate_selection
+        from cohort_identity import enrich_cohort_records
+        if isinstance(result.get('studies'), list):
+            result['studies'] = annotate_selection(enrich_cohort_records(result['studies'], repo_root=BASE_DIR), result.get('cohort_selection', {}))
+            result['all_studies'] = list(result['studies'])
         result.update(analysis_settings=settings, baseline=baseline, min_cases=min_cases,
                       baseline_risk=baseline['p0'], baseline_risk_percent=baseline['risk_percent'],
                       baseline_risk_basis='selected_interval_cumulative_incidence')
@@ -304,13 +327,32 @@ def subexposure_template_context():
         if endpoint in {'index', 'summary', 'summary_plot', 'summary_workbook', 'about',
                         'summary_across_cvds', 'cvd_summary_data', 'cvd_summary_download', 'cvd_summary_plot'}:
             values.setdefault('include_subexposures', 'yes' if mode else 'no')
+            if latest_cohort_mode():
+                values.setdefault('keep_latest_cohort', 'true')
         return url_for(endpoint, **values)
-    return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'url_for': mode_url}
+    return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'latest_cohort': latest_cohort_mode(), 'url_for': mode_url}
 
 
 def load_summary_manifest():
     """Load generated cross-exposure plot metadata without trusting paths from requests."""
     manifest = load_json(current_summary_manifest_file(), {})
+    if bool(manifest.get('keep_latest_cohort', False)) != latest_cohort_mode():
+        return {'scopes': {}}
+    if latest_cohort_mode():
+        registry = os.path.join(BASE_DIR, 'data', 'cohort_registry.json')
+        current_hash = None
+        if os.path.isfile(registry):
+            with open(registry, 'rb') as handle:
+                current_hash = hashlib.sha256(handle.read()).hexdigest()
+        if manifest.get('cohort_registry_sha256') != current_hash:
+            return {'scopes': {}}
+        metadata = os.path.join(BASE_DIR, 'data', 'cohort_record_metadata.json')
+        metadata_hash = None
+        if os.path.isfile(metadata):
+            with open(metadata, 'rb') as handle:
+                metadata_hash = hashlib.sha256(handle.read()).hexdigest()
+        if manifest.get('cohort_record_metadata_sha256') != metadata_hash:
+            return {'scopes': {}}
     return manifest if isinstance(manifest.get('scopes'), dict) else {'scopes': {}}
 
 
@@ -957,8 +999,10 @@ def current_cvd_summary(settings=None):
 
 def requested_cvd_summary_settings():
     """Normalize the finite-interval settings carried by Summary GET requests."""
-    fields = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent')
+    fields = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort')
     values = {field: request.args[field] for field in fields if field in request.args}
+    if 'latest_cohort' in request.args and 'keep_latest_cohort' not in values:
+        values['keep_latest_cohort'] = latest_cohort_mode()
     return normalize_settings(values)
 
 
@@ -994,10 +1038,11 @@ def cvd_summary_response():
 
 def cvd_summary_settings_slug(payload):
     settings = payload['analysis_settings']
+    suffix = '_cohorts_latest' if settings.get('keep_latest_cohort') else ''
     if settings['baseline_source'] == 'manual':
         risk = str(settings['manual_risk_percent']).replace('.', 'p')
-        return f"manual_{risk}pct_age{settings['age']}_{settings['years']}y_{settings['sex']}"
-    return f"{settings['sex']}_age{settings['age']}_{settings['years']}y"
+        return f"manual_{risk}pct_age{settings['age']}_{settings['years']}y_{settings['sex']}{suffix}"
+    return f"{settings['sex']}_age{settings['age']}_{settings['years']}y{suffix}"
 
 
 @app.get('/api/summary-across-cvds')
@@ -1282,6 +1327,7 @@ def analyze():
             screening_stats=result.get('screening_stats'),
             plot_namespace=interactive_plot_namespace(data),
             reference_baseline=reference_baseline, min_cases=min_cases,
+            keep_latest_cohort=incidence_settings.get("keep_latest_cohort", False),
         )
         if projection.get('error'):
             if not projection['error'].startswith('No studies with eligible'):
@@ -1613,6 +1659,7 @@ def reanalyze():
         exclude_meta=data.get('exclude_meta', False),
         plot_namespace=interactive_plot_namespace(data),
         reference_baseline=reference_baseline, min_cases=min_cases,
+        keep_latest_cohort=incidence_settings.get("keep_latest_cohort", False),
     )
     if isinstance(result, dict):
         result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'

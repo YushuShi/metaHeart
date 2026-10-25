@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "at": "2026-10-25T18:00:37.567015+00:00",
+  "repository": "metaHeart",
+  "registry_sha256": "9dafe165c0bdf465d826d62556c25104e2f22b5756579dd53e4d6f1ccd710521",
+  "producing_script_sha256": "dcb57188051dc7fd456dd5eee48eae7ab9fb69655618104cd457ce0c3cf5cec3",
+  "records": 1157,
+  "status_counts": {
+    "identified": 812,
+    "not_reported": 330,
+    "ambiguous": 15
+  },
+  "release_reproducibility_proof": null,
+  "record_metadata_sha256": "0fc3ffb5d16ff164182b28a36946c903982274905d6455491acdede0b68774d8",
+  "record_metadata_coverage": {
+    "active_source_row_occurrences": 20774,
+    "active_record_keys": 4171,
+    "saved_records_including_history": 4171,
+    "status_counts": {
+      "not_screened_not_pooled": 1580,
+      "identified": 1990,
+      "not_reported": 572,
+      "ambiguous": 29
+    }
+  },
+  "strict_pooling_scope": {
+    "minimum_pooled_estimates": 2,
+    "global_pmids": 4200,
+    "source_bound_scope_sha256": "bffaf3dc74d3ac5d17e03f691df2f03ea58a0ce95dfd81db9e9be0a74a980512",
+    "repository_witnessed_pmids": 1065,
+    "name_assessment_coverage_fraction": 1.0
+  },
+  "historical_incidental_screening": {
+    "incidental_nonpooled_only_unique_pmids": 381,
+    "count_weighted_incidental_cost_estimate_usd": "0.06695777916666666281666666664",
+    "allocation_note": "Mixed-call charges are actual; incidental cost allocation is an estimate weighted by PMID input count, not separately billed per paper."
+  },
+  "shared_cost": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "xhigh",
+    "updated_at": "2026-10-25T18:00:36.897868+00:00",
+    "attempts": 324,
+    "gateway_cost_usd": "0.63376094999999996168",
+    "paper_input_occurrences": 3864,
+    "unique_pmid_inputs": 3862,
+    "repeated_pmid_inputs": {
+      "31360860": 2,
+      "24950858": 2
+    },
+    "recovery_input_occurrences": 2,
+    "recovery_reason": "Two original batch responses omitted a PMID result; only missing unsaved answers were requested again. Completed valid answers were never rerun.",
+    "estimated_cost_usd": "0",
+    "accounted_cost_usd": "0.63376094999999996168",
+    "estimated_cost_attempts": 0,
+    "in_flight_attempts": 0,
+    "unknown_cost_attempts": 0,
+    "input_tokens": 1795210,
+    "output_tokens": 818768,
+    "reasoning_tokens": 603250,
+    "published_standard_rates_per_million_usd": {
+      "input": ".10",
+      "cached_input": ".01",
+      "output": ".50",
+      "cache_write_30m": ".125",
+      "cache_write_12h": ".25"
+    },
+    "pricing_source": "https://developers.openai.com/api/docs/pricing",
+    "pricing_verified_on": "2026-10-25",
+    "cost_basis": "Actual Cornell x-litellm-response-cost header; missing charges remain unknown; reasoning tokens are included in output tokens."
+  },
+  "shared_evidence_repository": "metaMeta",
+  "shared_evidence_path": "metaOnco/data/cohort_registry_audit/screening_evidence.tar.gz",
+  "shared_evidence_sha256": "355489593bbada261d5cd3d10eae8f9b53c9c0c169a97e0fbc45705b20dcb868",
+  "shared_evidence_bytes": 33729696,
+  "shared_evidence_contains": "Exact title/abstract inputs, prompts, raw model responses, validated answers, PubMed XML, full call/cost ledger, source reviews and producing code",
+  "deferred_campaigns": []
+}

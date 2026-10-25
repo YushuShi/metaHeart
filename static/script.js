@@ -811,8 +811,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         return window.CaseCounts.refresh(study, selectedCaseBaseline());
     }
 
+    function clearCohortSelectionForCandidates() {
+        if (!window.AnalysisSettings?.get().keep_latest_cohort) return;
+        for (const study of new Set([...allStudies, ...currentStudies])) {
+            study.cohort_latest_excluded = false;
+            delete study.cohort_selection_reason;
+        }
+    }
+
     function refreshCaseSelection() {
         window.CaseCounts.rememberSelection(currentStudies);
+        clearCohortSelectionForCandidates();
         renderStudiesTable();
         window.CaseCounts.restoreSelection(currentStudies);
     }
@@ -970,6 +979,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function applyFilters() {
+        window.CaseCounts.rememberSelection(currentStudies);
+        clearCohortSelectionForCandidates();
         const timing = elements.filterTiming ? elements.filterTiming.value : 'All';
         const measure = elements.filterMeasure ? elements.filterMeasure.value : 'All';
         const exposureType = elements.filterExposureType ? elements.filterExposureType.value : 'Anything';
@@ -1017,6 +1028,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         sortCurrentStudies();
         renderStudiesTable();
+        window.CaseCounts.restoreSelection(currentStudies);
     }
 
     function selectedDiseaseOption() {
@@ -1055,8 +1067,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         updatePooledPowerAnalysis();
     }
 
-    window.addEventListener('analysissettingsready', updateBaselineIncidence);
+    let lastKeepLatestCohort = window.AnalysisSettings?.get().keep_latest_cohort || false;
+    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;updateBaselineIncidence();});
     window.addEventListener('analysissettingschange', () => {
+        const keepLatest = window.AnalysisSettings.get().keep_latest_cohort;
+        if (keepLatest !== lastKeepLatestCohort) {
+            lastKeepLatestCohort = keepLatest;
+            if (allStudies.length || !elements.loading.classList.contains('hidden')) {runAnalysis();return;}
+        }
         ++subexposureRequestSequence;
         updateBaselineIncidence();
         if (currentStudies.length) {
@@ -1286,12 +1304,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 || study.pool_in_disease_parent_meta_analysis === false
             );
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (!reviewHoldReason && !hierarchyNotSelected && parentProjectionIsPoolable && qualityIsEligible && eligibleEffectMeasurement && Number(study['Sample Size'] || study.Participants) > 0 && passesMinimum) ? 'checked' : '';
+            const isChecked = (study.cohort_latest_excluded !== true && !reviewHoldReason && !hierarchyNotSelected && parentProjectionIsPoolable && qualityIsEligible && eligibleEffectMeasurement && Number(study['Sample Size'] || study.Participants) > 0 && passesMinimum) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
             if (!isChecked) {
-                if (reviewHoldReason) unselectedReason = reviewHoldReason;
+                if (study.cohort_latest_excluded === true) unselectedReason = study.cohort_selection_reason;
+                else if (reviewHoldReason) unselectedReason = reviewHoldReason;
                 else if (!parentProjectionIsPoolable) unselectedReason = uiText('Counted as inherited evidence but not pooled as a parent-endpoint estimate');
                 else if (hierarchyNotSelected && !isFair) unselectedReason = study.subexposure_pooling_reason || 'Not selected for pooling in this hierarchy view';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
@@ -1317,7 +1336,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <td style="text-align: center; padding: 0.75rem; vertical-align: middle;">
                     <button class="expand-btn" data-index="${index}" style="background: none; border: none; color: var(--primary); padding: 0; cursor: pointer; font-size: 1.1rem; width: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onclick="window.toggleStudyDetails(${index}, this)">▶</button>
                 </td>
-                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum ? '' : 'disabled'} ${isChecked} ${(reviewHoldReason || (isFair && !study.fair_quality_opted_in) || hierarchyNotSelected) ? 'disabled title="Displayed for review; not selected for pooling in this view."' : ''}></td>
+                <td><input type="checkbox" class="study-checkbox" data-index="${index}" ${passesMinimum && study.cohort_latest_excluded !== true ? '' : 'disabled'} ${isChecked} ${(reviewHoldReason || (isFair && !study.fair_quality_opted_in) || hierarchyNotSelected) ? 'disabled title="Displayed for review; not selected for pooling in this view."' : ''}></td>
                 <td>${index + 1}</td>
                 <td title="${escapeStudyHtml(unselectedReason)}">
                     <a href="${study.Link}" target="_blank" class="notranslate" translate="no" style="color: var(--primary); text-decoration: none; font-weight: 800;">
@@ -1336,6 +1355,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             return parts[0] + ' et al.';
                         })()}
                     </a>
+                    ${study['Cohort Name'] ? `<div class="notranslate" translate="no" style="font-size:0.75em; margin-top:0.2rem;" title="${escapeStudyHtml(study['Cohort Publication Date'] || '')}">${escapeStudyHtml(study['Cohort Name'])}</div>` : ''}
                 </td>
                 <td>
                     <div style="display: flex; flex-direction: column; gap: 2px;">
@@ -1710,6 +1730,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         elements.lastUpdated.textContent = isNaN(date.getTime()) ? ts : date.toLocaleString();
     }
     function updateResultsUI(data, analysisContext = null) {
+        if (data.cohort_selection) {
+            const recordText = value => ['', '-', 'nan', 'none', 'null', 'na', 'n/a'].includes(String(value ?? '').trim().toLowerCase()) ? '' : String(value).trim();
+            const recordKey = row => recordText(row['Effect ID']) || recordText(row.record_id)
+                || ['PMID', 'Study', 'Effect Type', 'Gender', 'Direct Exposure', 'Direct Disease'].map(field => recordText(row[field])).join('|');
+            const returned = new Map((data.studies || []).map(row => [recordKey(row), row]));
+            const excluded = new Set(data.cohort_selection.excluded_record_keys || []);
+            window.CaseCounts.rememberSelection(currentStudies);
+            for (const study of new Set([...allStudies, ...currentStudies])) {
+                const key = recordKey(study), updated = returned.get(key);
+                // Omitted or ineligible rows were not evaluated by this request.
+                // Preserve their prior cohort decision until the candidates change.
+                if (!data.cohort_selection.enabled || updated?.cohort_selection_evaluated === true || excluded.has(key)) {
+                    study.cohort_latest_excluded = excluded.has(key);
+                    delete study.cohort_selection_reason;
+                    if (study.cohort_latest_excluded) study.cohort_selection_reason = 'A later publication from the same cohort was retained for this poolable comparison.';
+                }
+                for (const field of ['Cohort Name', 'Cohort Publication Date', 'cohort_provenance']) {
+                    if (updated && Object.hasOwn(updated, field)) study[field] = updated[field];
+                }
+            }
+            renderStudiesTable();
+            window.CaseCounts.restoreSelection(currentStudies);
+        }
         if (analysisContext) {
             lastAnalysisContext = {
                 disease: analysisContext.disease,

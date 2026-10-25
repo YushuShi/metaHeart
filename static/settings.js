@@ -2,10 +2,10 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null};
+    const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null, keep_latest_cohort: false};
     const storageKey = 'metaheart-incidence-settings-v1';
     let state = {...defaults}, catalog = null, loadError = '', displayMeasure = 'RR';
-    const fields = {baseline_source: 'settings-baseline-source', age: 'settings-age',
+    const fields = {keep_latest_cohort: 'settings-latest-cohort', baseline_source: 'settings-baseline-source', age: 'settings-age',
         years: 'settings-years', sex: 'settings-sex', manual_risk_percent: 'settings-manual-risk'};
     const acrossCvds = Boolean($('cvd-summary')?.dataset?.source);
     const diseaseInput = () => $('disease') || $('summary-disease');
@@ -62,6 +62,7 @@
         $('settings-manual-field').hidden = state.baseline_source !== 'manual';
         $('settings-effect-measure').value = displayMeasure;
         if ($('display-measure')) $('display-measure').value = displayMeasure;
+        for (const input of document.querySelectorAll('[data-cohort-setting]')) input.value = String(state.keep_latest_cohort);
         const info = baseline();
         $('settings-disease-name').textContent = acrossCvds ? 'All displayed cardiovascular diseases' : (info.disease || 'Selected disease');
         $('settings-disease-definition').textContent = acrossCvds
@@ -108,12 +109,18 @@
         if ($('baseline-risk-label')) $('baseline-risk-label').textContent = info.available ? info.risk_percent : 'Unavailable';
     }
     function setField(key, value) {
+        if (key === 'keep_latest_cohort') value = String(value) === 'true';
         state[key] = ['age', 'years', 'manual_risk_percent'].includes(key) ? (value === '' ? null : Number(value)) : value;
         if (catalog && !catalog.intervals.some(([age, years]) => age === state.age && years === state.years)) {
             state.years = Math.max(...catalog.intervals.filter(([age]) => age === state.age).map(([, years]) => years));
         }
         save(); sync();
         window.dispatchEvent(new CustomEvent('analysissettingschange', {detail: get()}));
+        if (key === 'keep_latest_cohort' && $('summary-disease')) {
+            const url = new URL(location.href);
+            url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
+            location.assign(url.href);
+        }
     }
     async function setup() {
         try {
@@ -125,6 +132,9 @@
                 for (const key of Object.keys(defaults)) if (Object.hasOwn(saved, key)) state[key] = saved[key];
                 displayMeasure = ['RR', 'HR', 'OR'].includes(saved.displayMeasure) ? saved.displayMeasure : 'RR';
             } catch (_) { /* Ignore invalid saved preferences. */ }
+            const requestedLatest = new URLSearchParams(location.search).get('keep_latest_cohort');
+            if (requestedLatest !== null) state.keep_latest_cohort = ['true', 'yes', '1'].includes(requestedLatest.toLowerCase());
+            else state.keep_latest_cohort = state.keep_latest_cohort === true;
             if (!catalog.ages.includes(state.age)) state.age = defaults.age;
             if (!catalog.years.includes(state.years)) state.years = defaults.years;
             if (!catalog.intervals.some(([age, years]) => age === state.age && years === state.years)) state.years = 5;
@@ -136,6 +146,7 @@
             }
         } catch (error) {loadError = error.message;}
         for (const [key, id] of Object.entries(fields)) $(id)?.addEventListener('change', event => setField(key, event.target.value));
+        for (const input of document.querySelectorAll('[data-cohort-setting]')) input.addEventListener('change', event => setField('keep_latest_cohort', event.target.value));
         $('settings-effect-measure').addEventListener('change', event => {
             displayMeasure = event.target.value; save(); sync();
             $('display-measure')?.dispatchEvent(new Event('change'));

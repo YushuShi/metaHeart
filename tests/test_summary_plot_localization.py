@@ -227,7 +227,7 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
         self.assertEqual(saved["languages"], ["en"])
 
     def test_build_keeps_multiple_disease_scopes_in_one_manifest(self):
-        def summary_row(_path, _disease, exposure, _dietary):
+        def summary_row(_path, _disease, exposure, _dietary, keep_latest_cohort=False):
             pooled = 0.9 if exposure == "vitamin_d" else 1.1
             return {
                 "Exposure": exposure,

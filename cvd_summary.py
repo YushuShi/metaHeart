@@ -26,6 +26,7 @@ from scipy.stats import t as student_t
 from statsmodels.stats.meta_analysis import combine_effects
 
 import meta_analysis
+from cohort_identity import select_latest_cohort_records, enrich_cohort_records
 from effect_measure import (
     convert_ratio_to_rr,
     load_disease_registry,
@@ -69,9 +70,17 @@ _POOLING_GATES = (
     "pool_in_parent_meta_analysis",
 )
 _POOL_FIELDS = (
-    "Study", "study", "PMID", "Effect ID", "Effect Type",
+    "Population", "population", "Direct Exposure", "direct_exposure", "Exposure", "exposure",
+    "Direct Disease", "direct_disease", "Disease", "disease", "cancer", "Outcome", "outcome", "Outcome Type", "outcome_type",
+    "Original Effect Type", "original_effect_type", "Original Effect Size", "original_effect_size",
+    "Original Lower CI", "original_lower_ci", "Original Upper CI", "original_upper_ci",
+    "independent_population_id", "Independent Population ID", "population_id", "Population ID", "independent_population",
+    "Stratum", "stratum", "Subgroup", "subgroup", "subgroup_name",
+    "Study", "study", "PMID", "Effect ID", "effect_record_id", "Screening Record ID", "record_id", "context_id", "Effect Type",
     "Design", "design", "Reference", "reference", "Title", "title",
     "exposure_measurement_supporting_text", "extraction_supporting_text",
+    "Cohort", "cohort", "Cohort Name", "cohort_name", "Study Name", "study_name",
+    "cohort_names", "Sex", "sex", "Gender", "gender", "Endpoint", "endpoint", "Publication Date", "publication_date", "pub_date", "Year", "year",
 )
 
 
@@ -251,9 +260,15 @@ def _round_finite(value, digits=2):
     return None if value is None else float(round(value, digits))
 
 
-def _pooled_estimate(rows, disease, exposure, baseline, source):
+def _pooled_estimate(rows, disease, exposure, baseline, source, keep_latest_cohort=False):
     """Convert and pool one exact saved-record selection for one dataset."""
     rows = _eligible_pool_rows(rows, disease, exposure, baseline)
+    rows = enrich_cohort_records(rows, repo_root=ROOT)
+    eligible_rows = rows
+    rows, cohort_selection = select_latest_cohort_records(rows, enabled=keep_latest_cohort, repo_root=ROOT, group_fields=[])
+    if keep_latest_cohort:
+        for excluded in cohort_selection.get("excluded", []):
+            excluded["source_record_number"] = eligible_rows[excluded["row_index"]].get("_source_record_number")
     if not rows:
         return None
     p0 = number(baseline.get("p0"))
@@ -316,7 +331,8 @@ def _pooled_estimate(rows, disease, exposure, baseline, source):
         "n_evidence": len(rows), "n_studies": len(unique_pmids) if complete_pmids else None,
         "n_selected": len(rows), "source_count_mismatch": False,
         "evidence_pmids": unique_pmids, "pi_low": pi_low, "pi_high": pi_high,
-        "i2": i2, "egger_p": eggers_p,
+        "i2": i2, "egger_p": eggers_p, "cohort_selection": cohort_selection,
+        "cohort_names": sorted({name.strip() for row in rows for name in row.get("Cohort Name", "").split(";") if name.strip()}),
         "baseline_risk": p0, "baseline_risk_percent": baseline.get("risk_percent"),
         "source_cache": source["filename"], "source_cache_sha256": source["sha256"],
         "source_record_numbers": source_records,
@@ -397,6 +413,12 @@ def load_snapshot(plot_root, manifest_path, cache_root, include=True, settings=N
         raise SummaryDataError("Saved summary does not match the selected subexposure setting.")
     files = [ROOT / name for name in (*CATALOG_FILES, "data/exposure_hierarchy.json",
                                       "data/exposure_revision_manifest.json", "data/verifications.json")]
+    registry = ROOT / "data/cohort_registry.json"
+    if registry.is_file():
+        files.append(registry)
+    metadata = ROOT / "data/cohort_record_metadata.json"
+    if metadata.is_file():
+        files.append(metadata)
     if manifest_path.is_file():
         files.append(manifest_path)
     cache_files = sorted(source_cache.glob("*/*_incidence_true_all.json"))
@@ -446,7 +468,8 @@ def _cached_snapshot(source_cache, mode, generated_at, settings_json, signature)
         pair = {"exposure_id": exposure_id, "disease_id": disease_id}
         for dataset in MODES:
             pair[dataset] = _pooled_estimate(
-                context[dataset], context["disease"], context["exposure"], baseline, context["source"]
+                context[dataset], context["disease"], context["exposure"], baseline, context["source"],
+                settings.get("keep_latest_cohort", False)
             )
         if pair["combined"] is None and pair["dietary"] is None:
             continue
@@ -478,7 +501,7 @@ def as_csv(payload):
         "baseline_source_file", "baseline_source_key", "baseline_source_row", "baseline_source_rows",
         "baseline_source_citation", "baseline_source_url", "source_cache", "source_cache_sha256",
         "source_record_numbers", "source_effect_ids", "source_effect_types", "snapshot_id",
-        "settings_id", "estimate_basis",
+        "settings_id", "estimate_basis", "keep_latest_cohort", "cohort_selection", "cohort_names",
     ]
     writer = csv.DictWriter(output, fields, extrasaction="ignore")
     writer.writeheader()
@@ -512,6 +535,9 @@ def as_csv(payload):
                     "source_record_numbers": ";".join(map(str, pair[mode]["source_record_numbers"])),
                     "source_effect_ids": ";".join(pair[mode]["source_effect_ids"]),
                     "source_effect_types": ";".join(pair[mode]["source_effect_types"]),
+                    "keep_latest_cohort": settings.get("keep_latest_cohort", False),
+                    "cohort_selection": _json_cell(pair[mode].get("cohort_selection")),
+                    "cohort_names": "; ".join(pair[mode].get("cohort_names", [])),
                     "snapshot_id": payload["snapshot_id"], "settings_id": payload["settings_id"],
                     "estimate_basis": payload["estimate_basis"],
                 })

@@ -327,3 +327,73 @@ def test_browser_and_api_incidence_match_for_every_disease_sex_and_interval():
                             input=json.dumps({'catalog': catalog, 'expected': expected}),
                             text=True, capture_output=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_native_latest_cohort_gate_keeps_inventory_and_ignores_invalid_newest():
+    baseline = resolve_incidence('Cardiovascular disease', normalize_settings({}))
+    rows = [
+        {**study('RR'), 'PMID': '991', 'Effect ID': 'old', 'Cohort Name': 'NHS II', 'Year': 2010},
+        {**study('RR'), 'PMID': '992', 'Effect ID': 'new', 'Cohort Name': "Nurses' Health Study II", 'Year': 2020,
+         'Effect Size': 1.5, 'Lower CI': 1.2, 'Upper CI': 1.9},
+        {**study('RR'), 'PMID': '993', 'Effect ID': 'round3', 'Cohort Name': 'NHS III', 'Year': 2000,
+         'Effect Size': .8, 'Lower CI': .6, 'Upper CI': .95},
+        {**study('RR'), 'PMID': '994', 'Effect ID': 'invalid', 'Cohort Name': 'NHS II', 'Year': 2025,
+         'Effect Size': -1, 'Lower CI': -2, 'Upper CI': -.5},
+    ]
+    for row in rows:
+        row['Study'] = 'Fixture ' + row['Effect ID']
+    all_rows = meta_analysis.perform_meta_analysis(pd.DataFrame(rows), 'Cardiovascular disease',
+        'Coffee', reference_baseline=baseline, generate_plots=False)
+    latest = meta_analysis.perform_meta_analysis(pd.DataFrame(rows), 'Cardiovascular disease',
+        'Coffee', reference_baseline=baseline, generate_plots=False, keep_latest_cohort=True)
+    assert all_rows['headline']['n_studies'] == 3
+    assert latest['headline']['n_studies'] == 2
+    assert latest['cohort_selection']['excluded_record_keys'] == ['old']
+    assert latest['headline']['pooled_es'] != all_rows['headline']['pooled_es']
+    assert len(latest['studies']) == 4
+    assert {row['Effect ID'] for row in latest['studies']} == {'old', 'new', 'round3', 'invalid'}
+
+
+def test_latest_summary_counts_and_workbook_audit_follow_selected_publications(tmp_path):
+    from scripts import build_summary_plots as builder
+    from openpyxl import load_workbook
+    rows = [{**study('RR'), 'Study': f'Source {i}', 'PMID': str(981 + i), 'Effect ID': f'record-{i}',
+             'Cohort Name': name, 'Year': year, 'Effect Size': effect, 'Lower CI': effect * .7, 'Upper CI': effect * 1.3}
+            for i, (name, year, effect) in enumerate([('NHS II', 2010, .8), ('NHS II', 2020, 1.5), ('NHS III', 2000, 1.2)])]
+    source = tmp_path / 'cache.json'
+    source.write_text(json.dumps({'studies': rows}))
+    summary = builder.summarize_cache(source, 'Cardiovascular disease', 'Coffee', False, True)
+    assert summary['number studies'] == 2
+    assert summary['total N'] == 2000
+    assert summary['total Cases'] == 200
+    assert summary['cohort_selection']['excluded_rows'] == 1
+    target = tmp_path / 'summary.xlsx'
+    with patch.object(builder, 'KEEP_LATEST_COHORT', True):
+        builder.workbook(target, [summary])
+    book = load_workbook(target, read_only=True)
+    audit = list(book['Cohort selection'].values)
+    assert any(row[1:3] == ('981', '982') for row in audit)
+    assert json.loads(source.read_text())['studies'] == rows
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='Node is required for browser cohort behavior')
+def test_browser_cohort_updates_preserve_unevaluated_exclusions_and_manual_choices():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(['node', 'tests/cohort_selection_runtime.cjs'], cwd=root,
+                            text=True, capture_output=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_cohort_selection_marks_only_final_eligible_records_evaluated():
+    from cohort_pooling import annotate_selection, select_pooling_frame
+    rows = [dict(study('RR'), **{'Effect ID': 'old', 'PMID': '991', 'Cohort Name': 'NHS II', 'Year': 2010}),
+            dict(study('RR'), **{'Effect ID': 'new', 'PMID': '992', 'Cohort Name': 'NHS II', 'Year': 2020}),
+            dict(study('RR'), **{'Effect ID': 'hpfs', 'PMID': '991', 'Cohort Name': 'HPFS', 'Year': 2010})]
+    selected, audit = select_pooling_frame(pd.DataFrame(rows), enabled=True)
+    # Same-paper HPFS has identical labels/ES/CI but a different exact Effect ID.
+    assert rows[0]['Study'] == rows[2]['Study']
+    assert rows[0]['Effect Size'] == rows[2]['Effect Size']
+    assert set(selected['Effect ID']) == {'new', 'hpfs'}
+    displayed = annotate_selection(rows + [{'Effect ID': 'ineligible'}], audit)
+    assert [row['cohort_selection_evaluated'] for row in displayed] == [True, True, True, False]
+    assert [row['cohort_latest_excluded'] for row in displayed] == [True, False, False, False]

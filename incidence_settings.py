@@ -16,7 +16,7 @@ from effect_measure import load_disease_registry, resolve_disease, uses_rare_eve
 SOURCE_PATH = Path(__file__).with_name('metaHeart_IHME_2023_rate_based_cumulative_incidence.csv')
 ADDITIONAL_SOURCE_PATH = Path(__file__).with_name('metaHeart_additional_11_diseases_age_window_incidence.csv')
 DEFAULTS = {'baseline_source': 'csv', 'age': 60, 'years': 10, 'sex': 'both',
-            'manual_risk_percent': None}
+            'manual_risk_percent': None, 'keep_latest_cohort': False}
 ADDITIONAL_MATCHES = {
     'Atherosclerotic cardiovascular disease': 'Atherosclerotic cardiovascular disease (ASCVD)',
     'Myocardial infarction': 'Myocardial infarction',
@@ -219,6 +219,12 @@ def normalize_settings(values):
     if not isinstance(values, dict):
         raise ValueError('analysis_settings must be an object.')
     settings = {**DEFAULTS, **{k: v for k, v in values.items() if k in DEFAULTS}}
+    latest = settings['keep_latest_cohort']
+    if isinstance(latest, str) and latest.lower() in {'true', 'false', 'yes', 'no', '1', '0'}:
+        latest = latest.lower() in {'true', 'yes', '1'}
+    if not isinstance(latest, bool):
+        raise ValueError('keep_latest_cohort must be true or false.')
+    settings['keep_latest_cohort'] = latest
     for field, choices in [('baseline_source', ('csv', 'manual')),
                            ('sex', tuple(SEX_COLUMNS))]:
         if settings[field] not in choices:

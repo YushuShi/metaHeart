@@ -647,6 +647,7 @@ def perform_meta_analysis(
     plot_namespace=None,
     reference_baseline=None,
     min_cases=0,
+    keep_latest_cohort=False,
 ):
     """
     Performs random-effects meta-analysis on the provided DataFrame.
@@ -721,6 +722,9 @@ def perform_meta_analysis(
             & df_clean['Lower CI'].le(df_clean['Effect Size'])
             & df_clean['Effect Size'].le(df_clean['Upper CI'])
         ].copy()
+
+    from cohort_pooling import select_pooling_frame
+    df_clean, cohort_selection = select_pooling_frame(df_clean, keep_latest_cohort)
 
     if df_clean.empty:
         if missing_baseline and rare_event_approximation:
@@ -1189,6 +1193,7 @@ def perform_meta_analysis(
 
         # Ensure columns exist in df_all
         from scripts.dietary_only_policy import AUDIT_FIELDS
+        cols_to_keep += [field for field in ('Cohort', 'cohort', 'Cohort Name', 'cohort_name', 'cohort_names', 'Study Name', 'study_name', 'Publication Date', 'publication_date') if field in df_all.columns]
         cols_to_keep += [field for field in AUDIT_FIELDS if field in df_all.columns and field not in cols_to_keep]
         for col in cols_to_keep:
             if col not in df_all.columns:
@@ -1254,6 +1259,7 @@ def perform_meta_analysis(
         return {
             "success": True,
             "studies": studies_data,
+            "cohort_selection": cohort_selection,
             "summary_html": summary,
             "headline": headline,
             "screening_stats": screening_stats,

@@ -18,6 +18,8 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import shutil
+import tempfile
 import sys
 from collections import defaultdict
 from typing import Any
@@ -174,6 +176,13 @@ def _profiles(repo):
                  if part in {"yes", "no"}), "no"), "plot": pairs.get(value),
                  "builder": custom.get("summary_builder", "scripts.build_summary_plots")}
                 for value in custom["cache_roots"]]
+    if (repo / "data/local_screening_active.json").is_file():
+        from scripts.local_screening_view import load_view
+        active = load_view(repo)
+        if active:
+            return [{"cache": str(Path(active['cache_root']).relative_to(repo)), "mode": "no",
+                     "plot": str(Path(active['plot_root']).relative_to(repo)),
+                     "builder": "scripts.build_summary_plots", "native_views": True}]
     if (repo / "survival_app.py").exists():
         raise UIRefreshError("Survival UI requires its native saved-survival publish stage; incidence caches are not its source")
     provisional = repo / "combined/provisional_ui"
@@ -315,7 +324,7 @@ def _calculate(repo, item, backend, policy):
 
 def _hashes(repo, roots):
     return {str(path.relative_to(repo)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for root in roots if root.exists() for path in root.rglob("*") if path.is_file()}
+            for root in roots if root.exists() for path in ([root] if root.is_file() else root.rglob("*")) if path.is_file()}
 
 
 def _worker(repo, run, blocked):
@@ -343,6 +352,10 @@ def _worker(repo, run, blocked):
     roots += [repo / "static/monthly"]
     roots += [_bound(repo, item["cache"]).parent / "Subexposure_views"
               for item in profiles if item.get("native_views")]
+    if (repo / 'data/local_screening_active.json').is_file():
+        active = _read(repo / 'data/local_screening_active.json', {})
+        active_root = repo / 'data/local_screening_views' / active['view_id']
+        roots += [repo / 'data/local_screening_active.json', active_root / 'screening_coverage.json', active_root / 'output_assets.json']
     before = _hashes(repo, roots)
     # Provisional manifests bind historical source packets. Capture exactly those
     # declared inputs and verify they remain unchanged after the refresh.
@@ -377,6 +390,10 @@ def _worker(repo, run, blocked):
                 manifest = builder.build(views.view_root(cache, mode == "yes"), destination)
                 manifest["include_subexposures"] = mode
                 _write(destination / "summary_manifest.json", manifest)
+                if (repo / 'data/cohort_registry.json').is_file():
+                    latest = builder.build(views.view_root(cache, mode == 'yes'), destination / 'cohort_latest', keep_latest_cohort=True)
+                    latest['include_subexposures'] = mode
+                    _write(destination / 'cohort_latest/summary_manifest.json', latest)
         if profile["builder"].endswith("build_subexposure_outputs"):
             manifest = builder.build_summaries(cache.parent, profile["mode"])
         elif hasattr(builder, "build"):
@@ -386,12 +403,19 @@ def _worker(repo, run, blocked):
                 if key in old:
                     manifest[key] = old[key]
             _write(plot / "summary_manifest.json", manifest)
+            if not profile.get('native_views') and (repo / 'data/cohort_registry.json').is_file():
+                latest = builder.build(cache, plot / 'cohort_latest', keep_latest_cohort=True)
+                latest['include_subexposures'] = profile['mode']
+                _write(plot / 'cohort_latest/summary_manifest.json', latest)
         else:
             raise UIRefreshError(f"No saved-cache summary builder: {profile['builder']}")
         summary_reports.append({"cache_root": profile["cache"], "plot_root": profile["plot"]})
     for relative, expected in protected.items():
         if hashlib.sha256(_bound(repo, relative).read_bytes()).hexdigest() != expected:
             raise UIRefreshError(f"Historical source changed during UI refresh: {relative}")
+    if (repo / 'data/local_screening_active.json').is_file():
+        from scripts.local_screening_view import refresh_asset_receipts
+        report['active_view_receipts'] = refresh_asset_receipts(repo)
     after = _hashes(repo, roots)
     report.update(status="refreshed", changed_paths=sorted(path for path in set(before) | set(after)
                   if before.get(path) != after.get(path)), refreshed_scopes=len(plan),
@@ -410,12 +434,35 @@ def refresh_ui(repo_root, run_dir, blocked_context_ids):
     request = run / "ui_refresh_request.json"
     report_path = run / "ui_refresh_manifest.json"
     _write(request, {"blocked_context_ids": sorted(set(map(str, blocked_context_ids)))})
-    process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker",
-                              str(repo), str(run)], cwd=repo, text=True, capture_output=True)
-    (run / "ui_refresh.log").write_text(process.stdout + process.stderr, encoding="utf-8")
-    if process.returncode:
-        raise UIRefreshError(f"UI refresh failed; do not publish derived data. See {run / 'ui_refresh.log'}")
-    return _read(report_path)
+    with tempfile.TemporaryDirectory(prefix='metaheart-ui-rollback-') as temporary:
+        active = repo / 'data/local_screening_active.json'
+        selection_bytes, selected, backup = None, None, None
+        if active.is_file():
+            selection_bytes = active.read_bytes()
+            view_id = json.loads(selection_bytes).get('view_id', '')
+            if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', view_id):
+                raise UIRefreshError('Invalid active-view rollback identity')
+            selected = _bound(repo, 'data/local_screening_views/' + view_id)
+            backup = Path(temporary) / 'selected_view'
+            shutil.copytree(selected, backup)
+
+        def restore_active_view():
+            if backup is not None:
+                shutil.rmtree(selected)
+                shutil.copytree(backup, selected)
+                active.write_bytes(selection_bytes)
+
+        try:
+            process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker",
+                                      str(repo), str(run)], cwd=repo, text=True, capture_output=True)
+        except BaseException:
+            restore_active_view()
+            raise
+        (run / "ui_refresh.log").write_text(process.stdout + process.stderr, encoding="utf-8")
+        if process.returncode:
+            restore_active_view()
+            raise UIRefreshError(f"UI refresh failed; do not publish derived data. See {run / 'ui_refresh.log'}")
+        return _read(report_path)
 
 
 if __name__ == "__main__":
