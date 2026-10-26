@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#a44336">
     <title>Evidence Summary | MetaHeart</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=cohort-controls-20261025">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=summary-cohort-row-20261025">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="{{ url_for('static', filename='i18n.js') }}?v=20260925-identity" defer></script>
 </head>
@@ -27,12 +27,12 @@
                         {% endfor %}
                     </select>
                 </label>
-                <button type="submit" style="padding: 0.6rem 1rem;">View summary</button>
                 <div class="summary-cohort-options" role="group" aria-label="Cohort records">
                     <label for="summary-latest-cohort" class="cohort-control">Records from same cohort
                         <select id="summary-latest-cohort" name="keep_latest_cohort" data-cohort-setting><option value="false" {% if not latest_cohort %}selected{% endif %}>All eligible records</option><option value="true" {% if latest_cohort %}selected{% endif %}>Latest eligible publication only</option></select>
                     </label>
                 </div>
+                <button type="submit" style="padding: 0.6rem 1rem;">View summary</button>
 
                 <input type="hidden" name="lang" value="{{ request.args.get('lang', 'en') }}" data-language-field>
             </form>

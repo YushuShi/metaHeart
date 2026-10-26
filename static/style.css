@@ -932,9 +932,9 @@ header:has([data-study-selection-link]) .logo { margin-top: 1rem; }
 .cohort-control { display: grid; gap: .4rem; text-align: left; font-size: .85rem; font-weight: 600; max-width: 100%; }
 .cohort-control select { padding: .55rem .7rem; border: 1px solid var(--border, #ccc); border-radius: 6px; background: #fff; color: var(--text-main, #333); font: inherit; max-width: 100%; }
 .summary-scope-form { display: flex; align-items: end; justify-content: center; gap: 1rem 1.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
-.summary-cohort-options { flex-basis: 100%; display: flex; justify-content: center; margin-top: .5rem; padding-top: 1.25rem; border-top: 1px solid var(--border, #ddd); }
+.summary-cohort-options { display: flex; align-items: end; max-width: 100%; }
 .cohort-options { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem 0 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border, #ddd); }
-@media (max-width: 640px) { .cohort-options .cohort-control, .summary-cohort-options .cohort-control { width: 100%; } .cohort-control select { width: 100%; } }
+@media (max-width: 640px) { .summary-cohort-options { flex-basis: 100%; } .cohort-options .cohort-control, .summary-cohort-options .cohort-control { width: 100%; } .cohort-control select { width: 100%; } }
 
 /* Fit evidence selection controls together; actions use a separate row. */
 .evidence-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem .45rem; margin-bottom: .75rem; }
