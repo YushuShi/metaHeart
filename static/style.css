@@ -954,3 +954,7 @@ header:has([data-study-selection-link]) .logo { margin-top: 1rem; }
     .evidence-filters select, .evidence-filters input { min-height: 2.5rem; }
     .evidence-actions { justify-content: flex-start; }
 }
+
+/* Source provenance: only reviewed preprint-derived entries use navy. */
+.preprint-derived, .preprint-derived a, .preprint-derived strong, .preprint-derived input { color: #000080 !important; }
+.preprint-derived .study-link, .preprint-derived .evidence-details { border-left-color: #000080; }

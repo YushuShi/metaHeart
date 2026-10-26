@@ -1068,8 +1068,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     let lastKeepLatestCohort = window.AnalysisSettings?.get().keep_latest_cohort || false;
-    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;updateBaselineIncidence();});
+    let lastIncludePreprints = window.AnalysisSettings?.get().include_preprints || false;
+    window.addEventListener('analysissettingsready', () => {lastKeepLatestCohort=window.AnalysisSettings.get().keep_latest_cohort;lastIncludePreprints=window.AnalysisSettings.get().include_preprints;updateBaselineIncidence();});
     window.addEventListener('analysissettingschange', () => {
+        const sourceChanged = window.AnalysisSettings.get().include_preprints !== lastIncludePreprints;
+        lastIncludePreprints = window.AnalysisSettings.get().include_preprints;
+        if(sourceChanged){runAnalysis();return;}
         const keepLatest = window.AnalysisSettings.get().keep_latest_cohort;
         if (keepLatest !== lastKeepLatestCohort) {
             lastKeepLatestCohort = keepLatest;
@@ -1280,6 +1284,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const sourceStudy = study;
             study = qualitySelectionRow(study);
             const tr = document.createElement('tr');
+            if(study.preprint_derived===true)tr.classList.add('preprint-derived');
             const outcomeTerm = 'Cases';
 
             if (study.verification_status === 'review_requested') tr.style.backgroundColor = '#fff8e1';
@@ -1355,6 +1360,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             return parts[0] + ' et al.';
                         })()}
                     </a>
+                    ${study.preprint_derived ? '<div><strong>Preprint-derived evidence</strong></div>' : ''}
                     ${study['Cohort Name'] ? `<div class="notranslate" translate="no" style="font-size:0.75em; margin-top:0.2rem;" title="${escapeStudyHtml(study['Cohort Publication Date'] || '')}">${escapeStudyHtml(study['Cohort Name'])}</div>` : ''}
                 </td>
                 <td>
@@ -1487,7 +1493,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Build Details row
             const detailsTr = document.createElement('tr');
-            detailsTr.className = 'details-row hidden';
+            detailsTr.className = 'details-row hidden'+(study.preprint_derived===true?' preprint-derived':'');
             detailsTr.id = `details-row-${index}`;
             if (study.verification_status === 'review_requested') detailsTr.style.backgroundColor = '#fff8e1';
             else if (!isChecked) detailsTr.style.backgroundColor = 'rgba(200, 200, 200, 0.15)';
@@ -1506,6 +1512,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             detailsTr.innerHTML = `
                 <td colspan="14" style="padding: 1.25rem 2rem; border-bottom: 1px solid var(--border);">
+                    ${study.preprint_derived ? `<p><strong>Preprint-derived evidence — not peer reviewed.</strong> ${escapeStudyHtml(study.preprint_source?.id || '')} · version ${escapeStudyHtml(study.preprint_source?.version || 'unspecified')} · ${escapeStudyHtml(study.preprint_source?.posted_date || '')}</p>` : ''}
                     ${study.p_value_human_adjudication?.decision_authority === 'human_user_adjudication' ? `
                         <p style="margin: 0 0 1rem; color: #37474f; font-size: 0.88rem;">
                             <strong>Study-specific human adjudication:</strong> the paired p value is treated as a

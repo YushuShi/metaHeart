@@ -87,9 +87,12 @@ def exposure_category(slug: str) -> str:
 
 
 KEEP_LATEST_COHORT = False
+INCLUDE_PREPRINTS = False
 
 
 def draw_hierarchy_mode(fig, path, locale):
+    if INCLUDE_PREPRINTS:
+        fig.text(.5,1.005,"Reviewed preprint recoveries included",ha="center",va="bottom",fontsize=8,color="#37474F")
     if KEEP_LATEST_COHORT:
         fig.text(0.005, 1.005, "Latest publication per cohort", ha="left", va="bottom", fontsize=8, color="#37474F")
     parts = set(Path(path).parts)
@@ -180,7 +183,12 @@ def selected_summary_rows(payload: dict[str, Any], dietary: bool) -> pd.DataFram
 
 
 def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep_latest_cohort: bool = False) -> dict[str, Any] | None:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if INCLUDE_PREPRINTS:
+        from preprint_ui import compose_preprint_view
+        mode=next((part for part in reversed(path.parts) if part in {"yes","no"}),"yes")
+        rows,_=compose_preprint_view(payload.get("studies") or [],REPO_ROOT,True,selector={"source_repo":"metaHeart","disease":disease,"exposure":meta_analysis.get_canonical_name(exposure),"outcome":"Incidence","include_subexposures":mode,"source_variant":"combined","_cache_path":str(path.resolve().relative_to(REPO_ROOT.resolve()))},allow_additions=True)
+        payload={**payload,"studies":rows}
     frame = pd.DataFrame(payload.get("studies", []))
     if frame.empty:
         return None
@@ -220,7 +228,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
     headline = result.get("headline") if isinstance(result, dict) else None
     if not isinstance(headline, dict) or headline.get("pooled_es") is None:
         return None
-    if keep_latest_cohort:
+    if keep_latest_cohort or INCLUDE_PREPRINTS:
         valid = pd.DataFrame(cohort_context.get("rows", []))
         if valid.empty:
             return None
@@ -244,6 +252,7 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
         "inherited endpoint records": inherited_endpoint_records,
         "category": exposure_category(exposure),
         "cohort_selection": cohort_context.get("audit", {}),
+        **({"Preprint sources":sum(row.get("preprint_derived") is True for row in cohort_context.get("rows",[]))} if INCLUDE_PREPRINTS else {}),
     }
 
 
@@ -569,13 +578,14 @@ def forest_plot(
                     va="center",
                 )
                 continue
+            if row.get("Preprint sources",0)>0:color="#000080"
             if y % 2 == 0:
                 table_ax.axhspan(y - 0.48, y + 0.48, color="#F5F7FA")
                 forest_ax.axhspan(y - 0.48, y + 0.48, color="#F5F7FA")
             table_ax.text(
                 0.02,
                 y,
-                exposure_label(REPO_ROOT, row["Exposure"], locale),
+                exposure_label(REPO_ROOT, row["Exposure"], locale)+(" [preprint]" if row.get("Preprint sources",0)>0 else ""),
                 color=color,
                 fontweight="bold",
                 fontsize=8.3,
@@ -808,7 +818,7 @@ def heterogeneity_plot(
         labels = []
         for index, row in enumerate(eligible):
             category = row["category"]
-            color = CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])
+            color = "#000080" if row.get("Preprint sources",0)>0 else CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])
             x = x_values[index]
             y = float(row["I^2 (%)"])
             marker_size = 24 + 220 * row["number studies"] / max(r["number studies"] for r in eligible)
@@ -897,8 +907,14 @@ def build(
     languages: tuple[str, ...] | None = None,
     only_scopes: set[str] | None = None,
     keep_latest_cohort: bool = False,
+    include_preprints: bool = False,
 ) -> dict[str, Any]:
-    global KEEP_LATEST_COHORT
+    global KEEP_LATEST_COHORT,INCLUDE_PREPRINTS
+    INCLUDE_PREPRINTS=bool(include_preprints)
+    if INCLUDE_PREPRINTS:
+        from preprint_ui import preprint_variant_root
+        from scripts.preprint_summary_paths import output_root
+        plot_root=preprint_variant_root(output_root(REPO_ROOT,cache_root,plot_root),True)
     KEEP_LATEST_COHORT = bool(keep_latest_cohort)
     plot_root.mkdir(parents=True, exist_ok=True)
     prior_manifest = None
@@ -907,6 +923,13 @@ def build(
             (plot_root / "summary_manifest.json").read_text(encoding="utf-8")
         )
     cache_inventory = inventory(cache_root)
+    if INCLUDE_PREPRINTS:
+        from preprint_ui import applicable_preprint_contexts
+        mode=next((part for part in reversed(cache_root.parts) if part in {"yes","no"}),"yes")
+        for context in applicable_preprint_contexts(REPO_ROOT,{"source_repo":"metaHeart","include_subexposures":mode}):
+            selector=context["selector"];paths=context.get("source_cache_paths") or list(context.get("baseline_files") or {})
+            source=next((REPO_ROOT/name for name in paths if name.endswith("_incidence_true_all.json")),None)
+            if source is not None and (source,selector["exposure"]) not in cache_inventory.setdefault(selector["disease"],[]):cache_inventory[selector["disease"]].append((source,selector["exposure"]))
     if only_scopes is not None:
         wanted = {safe_component(scope) for scope in only_scopes}
         cache_inventory = {
@@ -950,6 +973,7 @@ def build(
                 try:
                     row = summarize_cache(path, disease, exposure, dietary, keep_latest_cohort=KEEP_LATEST_COHORT)
                 except Exception as exc:
+                    if INCLUDE_PREPRINTS:raise
                     print(f"Skipped {path}: {exc}", file=sys.stderr)
                     continue
                 if row:
@@ -1024,9 +1048,18 @@ def build(
             "workbooks": workbook_entries,
             "plots": plots,
         }
+    if INCLUDE_PREPRINTS:
+        from preprint_ui import preprint_manifest_stamp
+        manifest["include_preprints"]=True
+        manifest["include_subexposures"]=next((part for part in reversed(cache_root.parts) if part in {"yes","no"}),"yes")
+        manifest["preprint_recovery_manifest_sha256"]=preprint_manifest_stamp(REPO_ROOT)
     (plot_root / "summary_manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
+    if INCLUDE_PREPRINTS:
+        from preprint_ui import write_preprint_summary_seal
+        namespace=next(parent for parent in (plot_root,*plot_root.parents) if parent.name=="preprints_included")
+        write_preprint_summary_seal(namespace,REPO_ROOT,{relative:hashlib.sha256((REPO_ROOT/relative).read_bytes()).hexdigest() for relative in ('app.py', 'cvd_summary.py', 'incidence_settings.py', 'case_counts.py', 'effect_measure.py', 'meta_analysis.py', 'cohort_pooling.py', 'cohort_identity.py', 'scripts/build_summary_plots.py', 'scripts/interactive_plot_layout.py', 'scripts/plot_cvd_summary.py', 'scripts/preprint_summary_paths.py', 'scripts/subexposure_views.py', 'scripts/fair_quality_selection.py')})
     return manifest
 
 
@@ -1034,6 +1067,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache-root", type=Path, default=REPO_ROOT / "Cached_results")
     parser.add_argument("--plot-root", type=Path, default=REPO_ROOT / "Plot")
+    parser.add_argument("--include-preprints",action="store_true")
     parser.add_argument("--keep-latest-cohort", action="store_true", help="Write separate cohort_latest summaries using the latest publication per named cohort.")
     parser.add_argument(
         "--languages",
@@ -1042,9 +1076,12 @@ def main() -> int:
         help="Generate only these supported language variants (default: all).",
     )
     args = parser.parse_args()
+    if args.include_preprints:
+        if args.plot_root.resolve()==(REPO_ROOT/'Plot').resolve() or args.plot_root.resolve().is_relative_to(REPO_ROOT/'data/local_screening_views'):
+            args.plot_root=REPO_ROOT/'Plot/preprint_recovery'
     if 'Subexposure_views' not in args.cache_root.parts:
         from scripts.subexposure_views import build_views, view_root
-        if not args.keep_latest_cohort:
+        if not args.keep_latest_cohort and not args.include_preprints:
             build_views(args.cache_root, generate_plots=True)
         summary = {}
         for mode in ('yes', 'no'):
@@ -1052,8 +1089,11 @@ def main() -> int:
             if args.keep_latest_cohort:
                 destination = destination / 'cohort_latest'
             manifest = build(view_root(args.cache_root, mode == 'yes'), destination,
-                             tuple(args.languages) if args.languages else None, keep_latest_cohort=args.keep_latest_cohort)
+                             tuple(args.languages) if args.languages else None, keep_latest_cohort=args.keep_latest_cohort,include_preprints=args.include_preprints)
             manifest['include_subexposures'] = mode
+            if args.include_preprints:
+                from preprint_ui import preprint_variant_root
+                destination=preprint_variant_root(destination,True)
             (destination / 'summary_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
             summary[mode] = {'scopes': len(manifest['scopes']), 'plot_root': str(destination)}
         print(json.dumps(summary, indent=2))
@@ -1062,7 +1102,7 @@ def main() -> int:
         args.cache_root,
         args.plot_root / "cohort_latest" if args.keep_latest_cohort else args.plot_root,
         tuple(args.languages) if args.languages else None,
-        keep_latest_cohort=args.keep_latest_cohort,
+        keep_latest_cohort=args.keep_latest_cohort,include_preprints=args.include_preprints,
     )
     print(json.dumps({
         "scopes": len(manifest["scopes"]),

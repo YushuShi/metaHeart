@@ -20,7 +20,7 @@ def study_label(study, fallback='Study'):
     if not pmid.isdigit():
         match = re.search(r'PMID\s*:?\s*(\d+)', original, re.I)
         pmid = match.group(1) if match else ''
-    return (surname or original) + (f' ({year_match.group(0)})' if year_match else '') + (f' [PMID: {pmid}]' if pmid else '')
+    return (surname or original) + (f' ({year_match.group(0)})' if year_match else '') + (f' [PMID: {pmid}]' if pmid else '') + (' [preprint]' if study.get('preprint_derived') is True else '')
 
 
 def render_forest(frame, *, xlabel, title, numeric_column, numeric_header, height):
@@ -45,11 +45,13 @@ def render_forest(frame, *, xlabel, title, numeric_column, numeric_header, heigh
     numbers.text(.02, -.8, numeric_header, weight='bold', fontsize=9)
     for y, (_, row) in enumerate(frame.iterrows()):
         label = str(row.get('label') or row.get('group') or study_label(row))
-        names.text(0, y, textwrap.fill(label, 54, break_long_words=False), va='center', fontsize=8)
+        if row.get('preprint_derived') is True and '[preprint]' not in label:label+=' [preprint]'
+        source_color='#000080' if row.get('preprint_derived') is True else '#377d97'
+        names.text(0,y,textwrap.fill(label,54,break_long_words=False),va='center',fontsize=8,**({'color':'#000080'} if row.get('preprint_derived') is True else {}))
         point, low, high = (float(row[key]) for key in ('est', 'lb', 'ub'))
         if all(math.isfinite(value) for value in (point, low, high)):
-            axis.plot([low, high], [y, y], color='#377d97')
-            axis.plot([point], [y], marker='o', color='#377d97')
+            axis.plot([low, high], [y, y], color=source_color)
+            axis.plot([point], [y], marker='o', color=source_color)
         numbers.text(.02, y, str(row[numeric_column]), va='center', fontsize=8)
         if logs is not None:
             logs.text(.02, y, f'{point:.2f} ({low:.2f}, {high:.2f})', va='center', fontsize=8)

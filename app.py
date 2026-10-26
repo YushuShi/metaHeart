@@ -10,6 +10,7 @@ import re
 import secrets
 import smtplib
 import tempfile
+from pathlib import Path
 import threading
 import time
 from effect_measure import (
@@ -39,6 +40,9 @@ except ImportError:  # pragma: no cover - Windows development fallback
 print = partial(print, flush=True)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+from preprint_ui import (compose_preprint_view,request_bool,install_status_endpoint,
+    PreprintViewError,preprint_variant_root,preprint_manifest_stamp,preprint_status,
+    applicable_preprint_contexts,verify_preprint_summary_asset)
 LOG_FILE = os.path.join(BASE_DIR, 'metaheart_runtime.log')
 
 def log_event(message):
@@ -73,6 +77,10 @@ try:
 except Exception as e:
     # Fallback if abspath fails (rare)
     app = Flask(__name__)
+
+install_status_endpoint(app,BASE_DIR)
+@app.errorhandler(PreprintViewError)
+def invalid_preprint_view(error):return jsonify(error=str(error)),409
 
 from scripts.local_screening_view import load_view, public_coverage
 LOCAL_SCREENING_VIEW = load_view(BASE_DIR)
@@ -224,7 +232,16 @@ def current_summary_root():
     mode = 'yes' if current_subexposure_mode() else 'no'
     root = os.path.join(PLOT_DIR, 'subexposures_' + mode)
     root = root if os.path.isfile(os.path.join(root, 'summary_manifest.json')) else PLOT_DIR
-    return os.path.join(root, 'cohort_latest') if latest_cohort_mode() else root
+    root=os.path.join(root,'cohort_latest') if latest_cohort_mode() else root
+    if include_preprint_mode():
+        status=preprint_status(BASE_DIR)
+        if not status['available']:raise PreprintViewError('Reviewed-preprint summary release is unavailable.')
+        if applicable_preprint_contexts(BASE_DIR,{'source_repo':'metaHeart','include_subexposures':mode}):
+            from scripts.preprint_summary_paths import summary_base
+            optional=summary_base(BASE_DIR,mode)
+            if latest_cohort_mode():optional=optional/'cohort_latest'
+            return str(preprint_variant_root(optional,True))
+    return root
 
 
 def current_summary_manifest_file():
@@ -261,6 +278,21 @@ def quality_request_rows(studies, data, exposure):
             (str(row.get('Quality Score') or '').strip().lower() == 'good')
             or (quality != 'Good' and str(row.get('Quality Score') or '').strip().lower() == 'moderate')
             or (is_fair_opt_in(data) and row.get('fair_quality_opted_in') is True)]
+
+
+def include_preprint_mode(data=None):
+    if data is not None:return request_bool((data.get('analysis_settings') or {}).get('include_preprints'))
+    return request_bool(request.args.get('include_preprints')) if has_request_context() else False
+
+
+def compose_heart_preprints(rows,data,disease,exposure,allow_additions=False,cache_path=None):
+    enabled=include_preprint_mode(data)
+    if not enabled and any(row.get('preprint_derived') is True for row in rows):
+        raise PreprintViewError('Reload saved evidence with preprint recoveries turned off.')
+    selector={'source_repo':'metaHeart','disease':disease,'exposure':meta_analysis.get_canonical_name(exposure),'outcome':'Incidence',
+        'include_subexposures':'yes' if current_subexposure_mode() else 'no','source_variant':'combined'}
+    if cache_path:selector['_cache_path']=str(Path(cache_path).resolve().relative_to(Path(BASE_DIR).resolve()))
+    return compose_preprint_view(rows,BASE_DIR,enabled=enabled,selector=selector,allow_additions=allow_additions)
 
 
 def requested_incidence(data, disease):
@@ -329,13 +361,16 @@ def subexposure_template_context():
             values.setdefault('include_subexposures', 'yes' if mode else 'no')
             if latest_cohort_mode():
                 values.setdefault('keep_latest_cohort', 'true')
+            if include_preprint_mode():values.setdefault('include_preprints','true')
         return url_for(endpoint, **values)
-    return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'latest_cohort': latest_cohort_mode(), 'url_for': mode_url}
+    return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'latest_cohort': latest_cohort_mode(), 'include_preprints':include_preprint_mode(), 'url_for': mode_url}
 
 
 def load_summary_manifest():
     """Load generated cross-exposure plot metadata without trusting paths from requests."""
     manifest = load_json(current_summary_manifest_file(), {})
+    if include_preprint_mode() and 'preprints_included' in Path(current_summary_root()).parts and not verify_preprint_summary_asset(current_summary_manifest_file(),BASE_DIR):
+        return {'scopes':{}}
     if bool(manifest.get('keep_latest_cohort', False)) != latest_cohort_mode():
         return {'scopes': {}}
     if latest_cohort_mode():
@@ -976,6 +1011,8 @@ def summary_plot(scope_key, plot_name):
         if localized_is_declared and os.path.isfile(os.path.join(current_summary_root(), localized_filename))
         else english_filename
     )
+    if include_preprint_mode() and 'preprints_included' in Path(current_summary_root()).parts and not verify_preprint_summary_asset(Path(current_summary_root())/filename,BASE_DIR):
+        return jsonify(error='Reviewed-preprint summary asset is unavailable or stale.'),503
     if not os.path.isfile(os.path.join(current_summary_root(), filename)):
         return jsonify({"error": "Summary plot is not available yet."}), 404
     response = send_from_directory(current_summary_root(), filename, mimetype='application/pdf')
@@ -999,7 +1036,7 @@ def current_cvd_summary(settings=None):
 
 def requested_cvd_summary_settings():
     """Normalize the finite-interval settings carried by Summary GET requests."""
-    fields = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort')
+    fields = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort','include_preprints')
     values = {field: request.args[field] for field in fields if field in request.args}
     if 'latest_cohort' in request.args and 'keep_latest_cohort' not in values:
         values['keep_latest_cohort'] = latest_cohort_mode()
@@ -1109,6 +1146,8 @@ def summary_workbook(scope_key, dataset):
     filename = os.path.basename(str(workbook.get('filename') or ''))
     if not workbook.get('available') or not filename or not os.path.isfile(os.path.join(current_summary_root(), filename)):
         return jsonify({"error": "Summary workbook is not available yet."}), 404
+    if include_preprint_mode() and 'preprints_included' in Path(current_summary_root()).parts and not verify_preprint_summary_asset(Path(current_summary_root())/filename,BASE_DIR):
+        return jsonify(error='Reviewed-preprint summary workbook is unavailable or stale.'),503
     return send_from_directory(
         current_summary_root(),
         filename,
@@ -1168,7 +1207,10 @@ def analyze():
         log_event("[MetaHeart] Force refresh requested but refresh is workflow-only.")
         return jsonify({"error": "Refreshing evidence is available only through the audited monthly workflow."}), 400
 
-    if not best_cache_path:
+    recovered_empty,preprint_audit=compose_heart_preprints([],data,disease,exposure,True,cache_path=best_cache_path) if include_preprint_mode(data) else ([],{})
+    if not best_cache_path and recovered_empty:
+        result={'studies':recovered_empty,'preprint_recovery':preprint_audit}
+    if not best_cache_path and not recovered_empty:
         log_event("[MetaHeart] No cached result found for request in read-only mode.")
         return jsonify({
             "error": (
@@ -1212,6 +1254,8 @@ def analyze():
             log_event(f"  - Final Extracted Studies: {screening_stats.get('extracted', 0)}")
             log_event("="*60 + "\n")
 
+    if include_preprint_mode(data):
+        result['studies'],result['preprint_recovery']=compose_heart_preprints(result.get('studies') or [],data,disease,exposure,True,cache_path=best_cache_path)
     # Inject advisory crowdsourcing counts. Reports never alter study data or results.
     review_store_available = True
     try:
@@ -1608,6 +1652,9 @@ def reanalyze():
         return jsonify(error=str(exc)), 400
     if is_removed_exposure(exposure):
         return jsonify({"error": "This exposure has been removed from MetaHeart."}), 400
+    recovered_submissions=[row for row in studies if row.get('preprint_derived') is True]
+    if recovered_submissions and not include_preprint_mode(data):
+        return jsonify(error='Reload saved evidence with preprint recoveries turned off.'),400
     # A hierarchy-mode selection must resolve to this mode's saved source rows.
     if is_fair_opt_in(data) or any(isinstance(row, dict) and row.get('subexposure_projection_id') for row in studies):
         path = get_cache_path(disease, exposure, 'Incidence', True)
@@ -1617,6 +1664,7 @@ def reanalyze():
         validated = []
         seen = set()
         for requested in studies:
+            if requested.get('preprint_derived') is True:continue
             identity = requested.get('subexposure_projection_id')
             if not identity or identity not in allowed or identity in seen:
                 return jsonify({'error': 'Choose saved studies from the current hierarchy view.'}), 400
@@ -1625,7 +1673,9 @@ def reanalyze():
             for field in ('Effect Type','Effect Size','Lower CI','Upper CI','SE','Cases','Sample Size','Participants'):
                 if field in requested:row[field]=requested[field]
             validated.append(row)
-        studies = validated
+        studies = validated+recovered_submissions
+    source_path=get_cache_path(disease,exposure,'Incidence',True,data.get('use_downstream',False)) if include_preprint_mode(data) else None
+    studies,preprint_audit=compose_heart_preprints(studies,data,disease,exposure,cache_path=source_path)
     from scripts.dietary_only_policy import apply_row
     studies = [apply_row(study, exposure) for study in studies]
     studies = quality_request_rows(studies, data, exposure)
@@ -1663,6 +1713,7 @@ def reanalyze():
     )
     if isinstance(result, dict):
         result['include_subexposures'] = 'yes' if current_subexposure_mode() else 'no'
+        if include_preprint_mode(data):result['preprint_recovery']=preprint_audit
         attach_incidence(result, incidence_settings, reference_baseline, min_cases)
     return jsonify(sanitize_data(result))
 

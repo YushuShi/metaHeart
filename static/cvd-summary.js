@@ -36,6 +36,7 @@
         url.searchParams.set('disease', disease.label);
         url.searchParams.set('include_subexposures', root.dataset.subexposures);
         url.searchParams.set('keep_latest_cohort', String(activeSettings().keep_latest_cohort === true));
+        url.searchParams.set('include_preprints',String(activeSettings().include_preprints===true));
         return url.pathname + url.search;
     }
 
@@ -47,7 +48,7 @@
 
     function applySettings(urlValue, settings) {
         const url = new URL(urlValue, location.href);
-        for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort']) {
+        for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort','include_preprints']) {
             const value = settings[field];
             if (value == null || value === '') url.searchParams.delete(field);
             else url.searchParams.set(field, value);
@@ -86,6 +87,7 @@
     function detailText(exposure, disease, result) {
         return `${t(exposure.label)} · ${t(disease.label)}\nRR ${ratio(result)}\n`
             + `${t('{studies} studies · {evidence} evidence estimates', {studies: result.n_studies, evidence: result.n_evidence})}\n`
+            + (result.preprint_sources?.length?`Preprint-derived evidence items: ${result.preprint_sources.length} (not peer reviewed)\n`:'')
             + (result.cohort_names?.length ? `Cohorts: ${result.cohort_names.join('; ')}\n` : '')
             + t(labels[result.direction]);
     }
@@ -158,7 +160,10 @@
         const button = node('button', 'cvd-dot');
         const text = detailText(exposure, disease, estimate);
         button.type = 'button';
-        button.style.setProperty('--dot', estimate.color);
+        const recovered=estimate.preprint_sources?.length>0;
+        if(recovered)button.classList.add('preprint-derived');
+        button.style.setProperty('--dot', recovered?'#000080':estimate.color);
+        button.style.setProperty('--association',estimate.color);
         button.style.setProperty('--diameter', `${estimate.radius_px * 2}px`);
         button.dataset.direction = estimate.direction;
         button.dataset.studies = estimate.n_studies;
@@ -226,6 +231,9 @@
             : 'disease-specific tables';
         $('cvd-snapshot').textContent = `${sexes[settings.sex] || settings.sex}; starting age ${settings.age}; ${settings.years} years; ${source} · `
             + t('Include subexposures: {mode}', {mode: t(data.include_subexposures === 'yes' ? 'Yes' : 'No')});
+        let sourceLegend=$('cvd-preprint-legend');
+        if(!sourceLegend){sourceLegend=node('p','preprint-derived');sourceLegend.id='cvd-preprint-legend';$('cvd-measurement-note').after(sourceLegend);}
+        sourceLegend.hidden=!data.results.some(pair=>pair[measurement]?.preprint_sources?.length);sourceLegend.textContent='Navy: includes preprint-derived evidence (not peer reviewed); association is stated in each result.';
         const target = $('cvd-matrix');
         const scroll = [target.scrollLeft, target.scrollTop];
         target.replaceChildren();

@@ -19,6 +19,7 @@
             <h1 id="summary-title">Summary</h1>
             <form method="get" action="{{ url_for('summary') }}" class="summary-scope-form">
                 <input type="hidden" name="include_subexposures" value="{{ subexposure_mode }}">
+                {% if include_preprints %}<input type="hidden" name="include_preprints" value="true">{% endif %}
                 <label for="summary-disease" style="display: grid; gap: 0.35rem; text-align: left; font-weight: 700;">
                     <span>Disease Scope</span>
                     <select id="summary-disease" name="disease" style="max-width: min(32rem, 82vw); padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text-bright);">

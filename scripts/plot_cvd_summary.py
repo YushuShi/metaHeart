@@ -66,7 +66,7 @@ def build_figure(payload, dataset, rows, language='en', page=None):
             if not estimate or not estimate['direction']:
                 continue
             diameter_points = 2 * estimate['radius_px'] * 72 / 96
-            artist = ax.scatter(x, y, s=diameter_points**2, color=estimate['color'], edgecolors='none', zorder=3)
+            artist = ax.scatter(x, y, s=diameter_points**2, color='#000080' if estimate.get('preprint_sources') else estimate['color'], edgecolors=estimate['color'] if estimate.get('preprint_sources') else 'none', zorder=3)
             artist.set_gid(f'cell-{row["id"]}-{disease["id"]}')
     ax.set_yticks(range(len(rows)), [_wrap(t(e['label']), 43) for e in rows], fontsize=8.5)
     for label, row in zip(ax.get_yticklabels(), rows):
@@ -100,6 +100,7 @@ def build_figure(payload, dataset, rows, language='en', page=None):
               else 'disease-specific incidence tables')
     settings_note = (f"Request-time RR pooling · {settings['sex']} · starting age {settings['age']} · "
                      f"{settings['years']} years · {source} · include subexposures: {payload['include_subexposures']}")
+    if payload.get('analysis_settings',{}).get('include_preprints'):settings_note+=' · Navy: preprint-derived evidence (not peer reviewed)'
     fig.text(.04, .34/height, settings_note, fontsize=7, color='#685C58')
     fig.text(.04, .13/height, t('At least 2 exact saved evidence estimates per dot. Parent CVDs and subtypes may share studies.'), fontsize=7, color='#685C58')
     return fig

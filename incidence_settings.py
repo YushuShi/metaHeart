@@ -16,7 +16,7 @@ from effect_measure import load_disease_registry, resolve_disease, uses_rare_eve
 SOURCE_PATH = Path(__file__).with_name('metaHeart_IHME_2023_rate_based_cumulative_incidence.csv')
 ADDITIONAL_SOURCE_PATH = Path(__file__).with_name('metaHeart_additional_11_diseases_age_window_incidence.csv')
 DEFAULTS = {'baseline_source': 'csv', 'age': 60, 'years': 10, 'sex': 'both',
-            'manual_risk_percent': None, 'keep_latest_cohort': False}
+            'manual_risk_percent': None, 'keep_latest_cohort': False, 'include_preprints': False}
 ADDITIONAL_MATCHES = {
     'Atherosclerotic cardiovascular disease': 'Atherosclerotic cardiovascular disease (ASCVD)',
     'Myocardial infarction': 'Myocardial infarction',
@@ -225,6 +225,8 @@ def normalize_settings(values):
     if not isinstance(latest, bool):
         raise ValueError('keep_latest_cohort must be true or false.')
     settings['keep_latest_cohort'] = latest
+    from preprint_ui import request_bool
+    settings['include_preprints'] = request_bool(settings.get('include_preprints', False))
     for field, choices in [('baseline_source', ('csv', 'manual')),
                            ('sex', tuple(SEX_COLUMNS))]:
         if settings[field] not in choices:

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "variant": "heart_optional_all",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+        "-B",
+        "scripts/build_summary_plots.py",
+        "--cache-root",
+        "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results",
+        "--include-preprints",
+        "--languages",
+        "en"
+      ],
+      "returncode": 0,
+      "seconds": 182.03,
+      "log": "build_logs/heart_optional_all.log"
+    },
+    {
+      "variant": "heart_optional_latest",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+        "-B",
+        "scripts/build_summary_plots.py",
+        "--cache-root",
+        "/Users/yushushi/Library/CloudStorage/OneDrive-WeillCornellMedicine/metaHeart/data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Cached_results",
+        "--include-preprints",
+        "--languages",
+        "en",
+        "--keep-latest-cohort"
+      ],
+      "returncode": 0,
+      "seconds": 171.78,
+      "log": "build_logs/heart_optional_latest.log"
+    }
+  ],
+  "model_calls": 0
+}

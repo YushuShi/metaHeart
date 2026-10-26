@@ -7,7 +7,15 @@
         <button type="button" id="close-analysis-settings" class="header-action">Done</button>
     </div>
     <div class="settings-body">
-        <section class="settings-section">
+                <section class="settings-section">
+            <h3>Preprint evidence</h3>
+            <label class="settings-field" for="settings-include-preprints">Include recovered preprint evidence
+                <select id="settings-include-preprints"><option value="false">No</option><option value="true">Yes</option></select>
+            </label>
+            <p>Yes uses reviewed preprint recoveries linked to the published article. Preprints have not been peer reviewed. The same article is counted once; all original saved evidence is preserved.</p>
+            <p id="settings-preprint-status" role="status" aria-live="polite">Checking released recovery availability…</p>
+        </section>
+    <section class="settings-section">
             <h3>Nutritional Exposure</h3>
             <p>Include eligible child exposures from the saved exposure hierarchy, or use the selected exposure alone.</p>
 <button type="button" id="include-subexposures-toggle" class="header-action subexposure-toggle"
@@ -73,3 +81,5 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}?v=20260917">
 <script src="{{ url_for('static', filename='settings.js') }}?v=cohort-controls-20261025" defer></script>
 <script src="{{ url_for('static', filename='subexposures.js') }}?v=20260925-identity" defer></script>
+
+<script src="/static/preprint-settings.js?v=20261026" defer></script>

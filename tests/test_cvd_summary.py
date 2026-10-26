@@ -356,7 +356,7 @@ def test_api_normalizes_explicit_settings_before_building_the_snapshot(client):
     assert response.status_code == 200
     settings = load.call_args.args[0]
     assert settings == {"baseline_source": "manual", "manual_risk_percent": 7.5,
-                        "age": 65, "years": 15, "sex": "female", "keep_latest_cohort": False}
+                        "age": 65, "years": 15, "sex": "female", "keep_latest_cohort": False,"include_preprints":False}
 
 
 def test_api_rejects_an_unsupported_education_link_language_without_loading_evidence(client):
@@ -406,7 +406,7 @@ def test_browser_sends_settings_refreshes_and_updates_all_download_urls():
     script = (web.BASE_DIR and (Path(web.BASE_DIR) / "static" / "cvd-summary.js")).read_text()
     assert "window.AnalysisSettings?.get?.()" in script
     assert "window.addEventListener('analysissettingschange', loadSummary)" in script
-    assert "for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort'])" in script
+    assert "for (const field of ['baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort','include_preprints'])" in script
     assert "root.querySelectorAll('a[data-cvd-download]')" in script
     assert "signal: activeRequest.signal, cache: 'no-store'" in script
     assert "window.MetaHeartI18n?.getLanguage?.()" in script

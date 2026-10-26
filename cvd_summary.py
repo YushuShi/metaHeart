@@ -26,6 +26,7 @@ from scipy.stats import t as student_t
 from statsmodels.stats.meta_analysis import combine_effects
 
 import meta_analysis
+from preprint_ui import compose_preprint_view,preprint_manifest_path,preprint_manifest_stamp
 from cohort_identity import select_latest_cohort_records, enrich_cohort_records
 from effect_measure import (
     convert_ratio_to_rr,
@@ -80,6 +81,7 @@ _POOL_FIELDS = (
     "Design", "design", "Reference", "reference", "Title", "title",
     "exposure_measurement_supporting_text", "extraction_supporting_text",
     "Cohort", "cohort", "Cohort Name", "cohort_name", "Study Name", "study_name",
+    "preprint_derived", "preprint_source", "preprint_context_id", "preprint_manifest_sha256",
     "cohort_names", "Sex", "sex", "Gender", "gender", "Endpoint", "endpoint", "Publication Date", "publication_date", "pub_date", "Year", "year",
 )
 
@@ -202,7 +204,7 @@ def _selected_records(studies, *, dietary=False):
         # comfortably cacheable without holding duplicate 200+ MB packets.
         row = {field: raw.get(field) for field in _POOL_FIELDS if field in raw}
         row.update({"Effect Size": effect, "Lower CI": lower, "Upper CI": upper,
-                    "_source_record_number": position})
+                    "_source_record_number": None if raw.get("preprint_derived") is True else raw.get("_preprint_base_record_number",position)})
         candidates.append(row)
     return candidates
 
@@ -337,6 +339,7 @@ def _pooled_estimate(rows, disease, exposure, baseline, source, keep_latest_coho
         "source_cache": source["filename"], "source_cache_sha256": source["sha256"],
         "source_record_numbers": source_records,
         "source_effect_ids": [value for value in effect_ids if value],
+        "preprint_sources": [{"effect_id":row.get("Effect ID"),"pmid":row.get("PMID"),"source":row.get("preprint_source")} for row in rows if row.get("preprint_derived") is True],
         "source_effect_types": sorted({normalize_effect_type(row.get("Effect Type")) for row in rows}),
     }
 
@@ -367,7 +370,7 @@ def _relative_source_name(path):
 
 
 @lru_cache(maxsize=4)
-def _cached_sources(source_cache, mode, signature):
+def _cached_sources(source_cache, mode, signature,include_preprints=False):
     """Read and validate invariant evidence once for repeated settings changes."""
     source_cache = Path(source_cache)
     labels = exposure_labels()
@@ -386,8 +389,14 @@ def _cached_sources(source_cache, mode, signature):
         exposure_id = key(packet.get("exposure"))
         if exposure_id not in labels or path.parent.name != exposure_id:
             raise SummaryDataError("The summary source has a different or unregistered exposure.")
-        combined = _selected_records(packet.get("studies") or [], dietary=False)
-        dietary = _selected_records(packet.get("studies") or [], dietary=True)
+        rows=packet.get('studies') or []
+        if include_preprints:
+            rows=[{**row,'_preprint_base_record_number':i} for i,row in enumerate(rows,1)]
+            rows,_=compose_preprint_view(rows,ROOT,True,selector={'source_repo':'metaHeart','disease':disease,
+                'exposure':meta_analysis.get_canonical_name(labels[exposure_id]),'outcome':'Incidence','include_subexposures':mode,'source_variant':'combined',
+                '_cache_path':_relative_source_name(path)},allow_additions=True)
+        combined = _selected_records(rows, dietary=False)
+        dietary = _selected_records(rows, dietary=True)
         if not combined and not dietary:
             continue
         contexts.append({
@@ -424,6 +433,7 @@ def load_snapshot(plot_root, manifest_path, cache_root, include=True, settings=N
     cache_files = sorted(source_cache.glob("*/*_incidence_true_all.json"))
     if not cache_files:
         raise SummaryDataError("No saved source evidence is available for this subexposure setting.")
+    if normalized.get('include_preprints') and preprint_manifest_path(ROOT).is_file():files.append(preprint_manifest_path(ROOT))
     files.extend(cache_files)
     signature = tuple(sorted(_stamp(path) for path in files if path.is_file()))
     settings_json = json.dumps(normalized, sort_keys=True, separators=(",", ":"))
@@ -434,7 +444,7 @@ def load_snapshot(plot_root, manifest_path, cache_root, include=True, settings=N
 @lru_cache(maxsize=12)
 def _cached_snapshot(source_cache, mode, generated_at, settings_json, signature):
     settings = json.loads(settings_json)
-    contexts = _cached_sources(source_cache, mode, signature)
+    contexts = _cached_sources(source_cache, mode, signature,settings.get('include_preprints',False))
     source_signature = hashlib.sha256(repr(signature).encode()).hexdigest()
     settings_signature = hashlib.sha256(settings_json.encode()).hexdigest()
     payload = {
@@ -453,6 +463,7 @@ def _cached_snapshot(source_cache, mode, generated_at, settings_json, signature)
         "exposures": [], "diseases": [], "results": [], "sources": [],
         "incidence_sources": incidence_catalog()["sources"],
     }
+    if settings.get('include_preprints'):payload['preprint_recovery_manifest_sha256']=preprint_manifest_stamp(ROOT)
     baselines = {}
     for record in load_disease_registry():
         disease, disease_id = str(record["canonical_name"]), key(record["canonical_name"])
@@ -501,7 +512,7 @@ def as_csv(payload):
         "baseline_source_file", "baseline_source_key", "baseline_source_row", "baseline_source_rows",
         "baseline_source_citation", "baseline_source_url", "source_cache", "source_cache_sha256",
         "source_record_numbers", "source_effect_ids", "source_effect_types", "snapshot_id",
-        "settings_id", "estimate_basis", "keep_latest_cohort", "cohort_selection", "cohort_names",
+        "settings_id", "estimate_basis", "keep_latest_cohort", "cohort_selection", "cohort_names","include_preprints","preprint_sources",
     ]
     writer = csv.DictWriter(output, fields, extrasaction="ignore")
     writer.writeheader()
@@ -536,6 +547,8 @@ def as_csv(payload):
                     "source_effect_ids": ";".join(pair[mode]["source_effect_ids"]),
                     "source_effect_types": ";".join(pair[mode]["source_effect_types"]),
                     "keep_latest_cohort": settings.get("keep_latest_cohort", False),
+                    "include_preprints":settings.get("include_preprints",False),
+                    "preprint_sources":_json_cell(pair[mode].get("preprint_sources")),
                     "cohort_selection": _json_cell(pair[mode].get("cohort_selection")),
                     "cohort_names": "; ".join(pair[mode].get("cohort_names", [])),
                     "snapshot_id": payload["snapshot_id"], "settings_id": payload["settings_id"],

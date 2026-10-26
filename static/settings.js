@@ -2,10 +2,10 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null, keep_latest_cohort: false};
+    const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null, keep_latest_cohort: false, include_preprints: false};
     const storageKey = 'metaheart-incidence-settings-v1';
     let state = {...defaults}, catalog = null, loadError = '', displayMeasure = 'RR';
-    const fields = {keep_latest_cohort: 'settings-latest-cohort', baseline_source: 'settings-baseline-source', age: 'settings-age',
+    const fields = {include_preprints: 'settings-include-preprints', keep_latest_cohort: 'settings-latest-cohort', baseline_source: 'settings-baseline-source', age: 'settings-age',
         years: 'settings-years', sex: 'settings-sex', manual_risk_percent: 'settings-manual-risk'};
     const acrossCvds = Boolean($('cvd-summary')?.dataset?.source);
     const diseaseInput = () => $('disease') || $('summary-disease');
@@ -109,16 +109,17 @@
         if ($('baseline-risk-label')) $('baseline-risk-label').textContent = info.available ? info.risk_percent : 'Unavailable';
     }
     function setField(key, value) {
-        if (key === 'keep_latest_cohort') value = String(value) === 'true';
+        if (['keep_latest_cohort','include_preprints'].includes(key)) value = String(value) === 'true';
         state[key] = ['age', 'years', 'manual_risk_percent'].includes(key) ? (value === '' ? null : Number(value)) : value;
         if (catalog && !catalog.intervals.some(([age, years]) => age === state.age && years === state.years)) {
             state.years = Math.max(...catalog.intervals.filter(([age]) => age === state.age).map(([, years]) => years));
         }
         save(); sync();
         window.dispatchEvent(new CustomEvent('analysissettingschange', {detail: get()}));
-        if (key === 'keep_latest_cohort' && $('summary-disease')) {
+        if (['keep_latest_cohort','include_preprints'].includes(key) && $('summary-disease')) {
             const url = new URL(location.href);
             url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
+            url.searchParams.set('include_preprints', String(state.include_preprints));
             url.searchParams.set('disease', $('summary-disease').value);
             location.assign(url.href);
         }
@@ -137,6 +138,8 @@
             const requestedLatest = cohortParams.get('keep_latest_cohort') ?? cohortParams.get('latest_cohort');
             if (requestedLatest !== null) state.keep_latest_cohort = ['true', 'yes', '1'].includes(requestedLatest.toLowerCase());
             else state.keep_latest_cohort = state.keep_latest_cohort === true;
+            const requestedPreprints=cohortParams.get('include_preprints');
+            state.include_preprints=requestedPreprints===null ? state.include_preprints===true : ['true','yes','1'].includes(requestedPreprints.toLowerCase());
             if (!catalog.ages.includes(state.age)) state.age = defaults.age;
             if (!catalog.years.includes(state.years)) state.years = defaults.years;
             if (!catalog.intervals.some(([age, years]) => age === state.age && years === state.years)) state.years = 5;
@@ -159,9 +162,10 @@
         sync();
         window.dispatchEvent(new Event('analysissettingsready'));
         // A saved global preference must match the server-rendered summary mode.
-        if ($('summary-disease') && state.keep_latest_cohort && !new URLSearchParams(location.search).has('keep_latest_cohort') && !new URLSearchParams(location.search).has('latest_cohort')) {
+        if ($('summary-disease') && ((state.keep_latest_cohort && !new URLSearchParams(location.search).has('keep_latest_cohort') && !new URLSearchParams(location.search).has('latest_cohort')) || (state.include_preprints && !new URLSearchParams(location.search).has('include_preprints')))) {
             const url = new URL(location.href);
-            url.searchParams.set('keep_latest_cohort', 'true');
+            url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
+            url.searchParams.set('include_preprints', String(state.include_preprints));
             location.replace(url.href);
         }
     }
