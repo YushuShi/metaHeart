@@ -3,7 +3,7 @@ services:
     name: metaheart
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: gunicorn app:app --timeout 120
     disk:
       name: metaheart-review-data
       mountPath: /var/data

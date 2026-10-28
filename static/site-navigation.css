@@ -93,7 +93,7 @@ header.site-header .header-actions {
     header.site-header .header-actions {
         width: 100%;
         display: grid;
-        grid-template-columns: 36px repeat(4, minmax(0, 1fr));
+        grid-template-columns: 36px repeat(3, minmax(0, 1fr));
         gap: .35rem;
     }
     .site-header .header-action,
@@ -106,6 +106,7 @@ header.site-header .header-actions {
         overflow-wrap: anywhere;
     }
     .site-header .header-action--icon { width: 36px; min-width: 36px; }
+    .site-header .header-actions > .language-picker { grid-row: span 2; align-self: start; }
     .site-header .language-picker-menu { left: 0; right: auto; }
 }
 @media print { header.site-header { display: none; } }

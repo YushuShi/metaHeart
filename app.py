@@ -222,7 +222,7 @@ def validate_latest_cohort_mode():
 def latest_cohort_mode():
     if not has_request_context():
         return False
-    value = str(request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'no'))).strip().lower()
+    value = str(request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'yes'))).strip().lower()
     if value not in {'yes', 'true', '1', 'no', 'false', '0'}:
         raise ValueError('latest_cohort must be yes or no.')
     return value in {'yes', 'true', '1'}
@@ -1837,6 +1837,9 @@ def get_exposures():
 @app.route('/static/<path:filename>')
 def serve_static(filename):
     return send_from_directory(STATIC_DIR, filename)
+
+from sample_size_summary import install_app as install_sample_size_summary
+install_sample_size_summary(app, globals())
 
 if __name__ == '__main__':
     # Keep local apps on separate ports; preserve PORT for hosted deployments.

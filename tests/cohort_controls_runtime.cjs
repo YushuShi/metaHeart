@@ -61,23 +61,24 @@ async function page(name, search = '', saved = {}) {
 
 (async () => {
     const evidence = await page('evidence');
-    assert.equal(evidence.inline.value, 'false');
+    assert.equal(evidence.inline.value, 'true');
+    evidence.change(evidence.inline, 'false');
     evidence.change(evidence.inline, 'true');
     assert.equal(evidence.dialog.value, 'true');
     assert.equal(evidence.settings.get().keep_latest_cohort, true);
     evidence.change(evidence.dialog, 'false');
     assert.equal(evidence.inline.value, 'false');
-    assert.deepEqual(evidence.analyses, [true, false], 'both controls trigger actual full reanalysis/restoration');
+    assert.deepEqual(evidence.analyses, [false, true, false], 'both controls trigger actual full reanalysis/restoration');
     const fromUrl = await page('evidence', '?keep_latest_cohort=true');
     assert.equal(fromUrl.inline.value, 'true');
     assert.equal(fromUrl.dialog.value, 'true');
-    const summary = await page('summary', '', {keep_latest_cohort: true});
-    assert.equal(summary.inline.value, 'true');
-    assert.equal(new URL(summary.navigations[0]).searchParams.get('keep_latest_cohort'), 'true', 'saved preference selects matching saved plots');
+    const summary = await page('summary', '', {keep_latest_cohort: false});
+    assert.equal(summary.inline.value, 'false');
+    assert.equal(new URL(summary.navigations[0]).searchParams.get('keep_latest_cohort'), 'false', 'saved preference selects matching saved plots');
     summary.elements.get('summary-disease').value = 'Stroke';
-    summary.change(summary.inline, 'false');
+    summary.change(summary.inline, 'true');
     const target = new URL(summary.navigations.at(-1));
-    assert.equal(target.searchParams.get('keep_latest_cohort'), 'false');
+    assert.equal(target.searchParams.get('keep_latest_cohort'), 'true');
     assert.equal(target.searchParams.get('disease'), 'Stroke');
     const explicit = await page('summary', '?keep_latest_cohort=false', {keep_latest_cohort: true});
     assert.equal(explicit.inline.value, 'false');assert.equal(explicit.navigations.length, 0);

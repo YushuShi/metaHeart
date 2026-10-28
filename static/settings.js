@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null, keep_latest_cohort: false, include_preprints: false};
+    const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null, keep_latest_cohort: true, include_preprints: false};
     const storageKey = 'metaheart-incidence-settings-v1';
     let state = {...defaults}, catalog = null, loadError = '', displayMeasure = 'RR';
     const fields = {include_preprints: 'settings-include-preprints', keep_latest_cohort: 'settings-latest-cohort', baseline_source: 'settings-baseline-source', age: 'settings-age',
@@ -162,7 +162,7 @@
         sync();
         window.dispatchEvent(new Event('analysissettingsready'));
         // A saved global preference must match the server-rendered summary mode.
-        if ($('summary-disease') && ((state.keep_latest_cohort && !new URLSearchParams(location.search).has('keep_latest_cohort') && !new URLSearchParams(location.search).has('latest_cohort')) || (state.include_preprints && !new URLSearchParams(location.search).has('include_preprints')))) {
+        if ($('summary-disease') && ((!state.keep_latest_cohort && !new URLSearchParams(location.search).has('keep_latest_cohort') && !new URLSearchParams(location.search).has('latest_cohort')) || (state.include_preprints && !new URLSearchParams(location.search).has('include_preprints')))) {
             const url = new URL(location.href);
             url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
             url.searchParams.set('include_preprints', String(state.include_preprints));
