@@ -63,7 +63,7 @@ def test_api_gates_study_count_and_returns_four_design_panels(monkeypatch):
     monkeypatch.setattr(summary, '_exposures', lambda *args: ['Two studies','One study'])
     monkeypatch.setattr(summary, '_source', lambda *args: (None, {'studies':[]}))
     monkeypatch.setattr(summary, '_native_rows', lambda *args: [])
-    monkeypatch.setattr(summary, '_pool', lambda namespace, repo, scope, exposure, rows, baseline, settings, dietary: (.8, 1 if exposure=='One study' or dietary else 2))
+    monkeypatch.setattr(summary, '_pool', lambda namespace, repo, scope, exposure, rows, baseline, settings, dietary: (.8, 1 if exposure=='One study' or dietary else 2, False))
     summary.install_app(app, {'__file__':str(Path(__file__).resolve().parents[1]/'app.py'),'DEFAULT_DISEASE':'Example disease'})
     client=app.test_client()
     response=client.get('/api/sample-size-summary')
@@ -73,6 +73,10 @@ def test_api_gates_study_count_and_returns_four_design_panels(monkeypatch):
     assert [[point['exposure'] for point in panel['points']] for panel in panels] == [['Two studies'],['Two studies'],[],[]]
     assert panels[0]['points'][0]['effect_size'] == .8
     assert panels[1]['points'][0]['effect_size'] == pytest.approx(.8*.9/.92)
+    for panel in panels[:2]:
+        point = panel['points'][0]
+        assert point['total_n'] == total_sample_size(.8, .1, panel['design'], planning({}))[0]
+        assert {key: point[key] for key in ('category', 'dot_color', 'label_color')} == summary._point_style('Two studies', Path(__file__).resolve().parents[1])
     assert client.get('/api/sample-size-summary/catalog').get_json()['diseases'][0]['aliases'] == ['Example disease','example_native']
     assert client.get('/api/sample-size-summary?disease=example_native').status_code == 200
     assert client.get('/api/sample-size-summary?alpha=0').status_code == 400
@@ -95,3 +99,58 @@ def test_subcategory_catalog_preserves_native_selection_aliases():
     assert set(uterine['aliases']) == {'Uterine cancer::clear_cell_carcinoma','uterus::clear_cell_carcinoma'}
     assert set(ovarian['aliases']) == {'Ovarian cancer::clear_cell_carcinoma','ovary::clear_cell_carcinoma'}
     assert uterine['value'] != ovarian['value']
+
+
+def test_point_colors_match_native_summary_taxonomy_and_aliases():
+    from scripts.exposure_taxonomy import CATEGORY_COLORS, exposure_category
+    repo = Path(__file__).resolve().parents[1]
+    for exposure in ('Vitamin D', 'Olive oil intake', 'Fish oil', 'Antioxidants', 'Fermented foods', 'Soy', 'Unmapped example'):
+        category = exposure_category(exposure, repo)
+        assert summary._point_style(exposure, repo) == {
+            'category': category, 'dot_color': CATEGORY_COLORS[category], 'label_color': CATEGORY_COLORS[category]}
+
+
+def test_point_color_tracks_native_hierarchy_changes(tmp_path):
+    import json
+    hierarchy = tmp_path / 'data/exposure_hierarchy.json'
+    hierarchy.parent.mkdir()
+    hierarchy.write_text(json.dumps({'Unmapped component': ['omega_3_fatty_acids']}))
+    assert summary._point_style('Unmapped component', tmp_path)['category'] == 'Fatty Acids & Lipids'
+    hierarchy.write_text(json.dumps({'Unmapped component': ['folic_acid']}))
+    assert summary._point_style('Unmapped component', tmp_path)['category'] == 'B Vitamins'
+
+
+def test_preprint_source_color_matches_native_summary_scatter_policy(tmp_path):
+    from scripts.exposure_taxonomy import CATEGORY_COLORS
+    regular = summary._point_style('Vitamin D', tmp_path, True)
+    assert regular['label_color'] == '#000080'
+    assert regular['dot_color'] == CATEGORY_COLORS['Vitamins A, C, D, E, K']
+    heart = summary._point_style('Vitamin D', tmp_path / 'metaHeart', True)
+    assert heart['label_color'] == heart['dot_color'] == '#000080'
+
+
+def test_preprint_color_depends_on_selected_pooling_rows(monkeypatch):
+    from types import SimpleNamespace
+    repo = Path(__file__).resolve().parents[1]
+    if repo.name == 'metaHeart':
+        from cohort_pooling import _CONTEXT as context
+        context_field = 'rows'
+    else:
+        from analysis_settings_backend import _ACTIVE as context
+        context_field = 'pooled_plot_rows'
+    rows = [dict(Study='A', PMID='1', **{'Effect Size':.8, 'Lower CI':.7, 'Upper CI':.9,
+             'Effect Type':'RR', 'Quality Score':'Good', 'preprint_derived':True}),
+            dict(Study='B', PMID='2', **{'Effect Size':.8, 'Lower CI':.7, 'Upper CI':.9,
+             'Effect Type':'RR', 'Quality Score':'Good'})]
+    selected = [rows[1]]
+    def engine(*args, **kwargs):
+        context.get()[context_field] = list(selected)
+        return {'headline': {'pooled_es': .8}}
+    namespace = {'meta_analysis': SimpleNamespace(perform_meta_analysis=engine)}
+    if repo.name == 'metaHeart':
+        namespace['resolve_incidence'] = lambda *args: None
+    scope = {'disease': 'Example disease', 'endpoint': 'Incidence'}
+    options = {'keep_latest_cohort': True}
+    assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 1, False)
+    selected[:] = rows
+    assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 2, True)
