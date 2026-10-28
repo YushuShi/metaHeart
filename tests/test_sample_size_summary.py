@@ -154,3 +154,28 @@ def test_preprint_color_depends_on_selected_pooling_rows(monkeypatch):
     assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 1, False)
     selected[:] = rows
     assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 2, True)
+
+
+def test_deployed_heart_preprint_colors_do_not_depend_on_directory_name(monkeypatch, tmp_path):
+    deployed = tmp_path / 'app'
+    app = Flask(__name__)
+    scope = {'value':'Example disease', 'disease':'Example disease',
+             'aliases':['Example disease'], 'endpoint':'Incidence'}
+    monkeypatch.setattr(summary, '_settings', lambda *args: {'keep_latest_cohort':True, 'include_preprints':True})
+    monkeypatch.setattr(summary, '_scopes', lambda *args: [scope])
+    monkeypatch.setattr(summary, '_baseline', lambda *args: {'p0':.1, 'risk_percent':10})
+    monkeypatch.setattr(summary, '_exposures', lambda *args: ['Vitamin D'])
+    monkeypatch.setattr(summary, '_source', lambda *args: (None, {'studies':[]}))
+    monkeypatch.setattr(summary, '_native_rows', lambda *args: [])
+    monkeypatch.setattr(summary, '_pool', lambda *args: (.8, 2, True))
+    summary.install_app(app, {'__file__':str(deployed/'app.py'),
+                             'DEFAULT_DISEASE':'Example disease', 'resolve_incidence':lambda *args: None})
+    response = app.test_client().get('/api/sample-size-summary')
+    assert response.status_code == 200
+    for panel in response.get_json()['panels']:
+        point = panel['points'][0]
+        assert point['label_color'] == point['dot_color'] == '#000080'
+        assert point['pooled_rr'] == .8 and point['study_count'] == 2
+        assert point['total_n'] == total_sample_size(.8, .1, panel['design'], planning({}))[0]
+        expected_effect = .8 if panel['design'] == 'prospective' else .8*.9/.92
+        assert point['effect_size'] == pytest.approx(expected_effect)

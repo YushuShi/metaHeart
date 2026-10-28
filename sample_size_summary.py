@@ -312,6 +312,11 @@ def install_app(app, namespace):
                         measurement == 'dietary', recovery_stamp)
                     if count < 2 or rr is None:
                         continue
+                    point_style = _point_style(exposure, repo, preprint_derived)
+                    # Hosting paths are normally /app, so identify Heart by
+                    # its native incidence adapter rather than a folder name.
+                    if preprint_derived and namespace.get('resolve_incidence'):
+                        point_style['dot_color'] = '#000080'
                     for panel in (row for row in panels if row['measurement'] == measurement):
                         p0 = baseline.get('p0')
                         total, reason = total_sample_size(rr, p0, panel['design'], options)
@@ -323,7 +328,7 @@ def install_app(app, namespace):
                         else:
                             panel['points'].append({'exposure': exposure, 'effect_size': effect, 'total_n': total,
                                                     'study_count': count, 'pooled_rr': rr,
-                                                    **_point_style(exposure, repo, preprint_derived)})
+                                                    **point_style})
             return jsonify(disease=scope['value'], baseline_percent=baseline.get('risk_percent'), baseline=baseline,
                            settings=options, analysis_settings=settings, panels=panels,
                            evidence_note='Each measurement group uses the same eligible pooled evidence for prospective and retrospective planning. At least two distinct study reports are required.')

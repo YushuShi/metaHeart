@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "metadata_only": true,
+  "repository": "metaHeart",
+  "reason": "Earlier app-navigation and default-selection code changes invalidated reader bindings; no saved scientific generation is performed.",
+  "code_transitions": {
+    "incidence_settings.py": {
+      "historical_revision": "ec9c1e073f0f3b72a229d3022d10398afbc0102e",
+      "historical_path": "incidence_settings.py",
+      "old_sha256": "729fa645005d86a1a8e4f7799aaaf63c93170fdbf6aa332c8e432dc2589966a5",
+      "new_sha256": "2fc003d2533b20453640dc8f9ee9bda3e84f18dfa0927040373e028033c03340",
+      "reviewed_diff": "--- historical/incidence_settings.py\n+++ current/incidence_settings.py\n@@ -16,7 +16,7 @@\n SOURCE_PATH = Path(__file__).with_name('metaHeart_IHME_2023_rate_based_cumulative_incidence.csv')\n ADDITIONAL_SOURCE_PATH = Path(__file__).with_name('metaHeart_additional_11_diseases_age_window_incidence.csv')\n DEFAULTS = {'baseline_source': 'csv', 'age': 60, 'years': 10, 'sex': 'both',\n-            'manual_risk_percent': None, 'keep_latest_cohort': False, 'include_preprints': False}\n+            'manual_risk_percent': None, 'keep_latest_cohort': True, 'include_preprints': False}\n ADDITIONAL_MATCHES = {\n     'Atherosclerotic cardiovascular disease': 'Atherosclerotic cardiovascular disease (ASCVD)',\n     'Myocardial infarction': 'Myocardial infarction',\n"
+    },
+    "app.py": {
+      "historical_revision": "ec9c1e073f0f3b72a229d3022d10398afbc0102e",
+      "historical_path": "app.py",
+      "old_sha256": "08348a7bd6f64506e2b012c9d45f72b857a135842f9d90a28b0ea05545e733a8",
+      "new_sha256": "5f25baeff6aca62566956149e13262cc917a3fbcb3017f6f0ce1be21690405cb",
+      "reviewed_diff": "--- historical/app.py\n+++ current/app.py\n@@ -222,7 +222,7 @@\n def latest_cohort_mode():\n     if not has_request_context():\n         return False\n-    value = str(request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'no'))).strip().lower()\n+    value = str(request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'yes'))).strip().lower()\n     if value not in {'yes', 'true', '1', 'no', 'false', '0'}:\n         raise ValueError('latest_cohort must be yes or no.')\n     return value in {'yes', 'true', '1'}\n@@ -1838,6 +1838,9 @@\n def serve_static(filename):\n     return send_from_directory(STATIC_DIR, filename)\n \n+from sample_size_summary import install_app as install_sample_size_summary\n+install_sample_size_summary(app, globals())\n+\n if __name__ == '__main__':\n     # Keep local apps on separate ports; preserve PORT for hosted deployments.\n     port = int(os.environ.get('PORT', 5005))\n"
+    }
+  },
+  "manifest_code_bindings": [],
+  "manifest_sha256_before": "75500482a22c56451f995364cff60348df5b15c7732d8b90577b1c56148d9416",
+  "noncode_bindings_sha256": "8d014ec8654bfac95607a50bcb65f1dfeeade4201bce1ae11ee60748e97db2e4",
+  "scientific_equivalence": {
+    "passed": true,
+    "explicit_modes": [
+      false,
+      true
+    ],
+    "normalizer_only_reviewed_default_change": true,
+    "pooling_and_conversion_implementations_changed": false,
+    "in_memory_only": true,
+    "cases": [
+      {
+        "keep_latest_cohort": false,
+        "include_preprints": true,
+        "sex": "both",
+        "normalized_settings_sha256": "2bd479fd3d989117bdda876e37a5b9ec97bcb53e1bb0ac22014733bd2e0d06f7",
+        "baseline_sha256": "a528b03cce42f48a4ccb8900d5df5a1ea23fe799f21c379781880788f61fcbbf",
+        "matched": true
+      },
+      {
+        "keep_latest_cohort": false,
+        "include_preprints": true,
+        "sex": "female",
+        "normalized_settings_sha256": "1d90385f1a4a5945d6d7c5ab0c6d638d5dc7fd6a1eeebafbb8c55118b8b26c89",
+        "baseline_sha256": "64a73571b4861144e8c79c9410eee382ed66273ede77e0711d88f79417a7e2f6",
+        "matched": true
+      },
+      {
+        "keep_latest_cohort": false,
+        "include_preprints": true,
+        "sex": "male",
+        "normalized_settings_sha256": "8cc68e7e0f50bcd4414c7578648698e71c88983ff2ea4a8a63ccc019054ff6bf",
+        "baseline_sha256": "8647b26169a658d2a1e5e1678005e487a7b8511f919edfd19984eb69866e8149",
+        "matched": true
+      },
+      {
+        "keep_latest_cohort": true,
+        "include_preprints": true,
+        "sex": "both",
+        "normalized_settings_sha256": "94ccdc9978b26db3cd6ce5264ef5840c2739bd4306523e901ba32096aa146145",
+        "baseline_sha256": "a528b03cce42f48a4ccb8900d5df5a1ea23fe799f21c379781880788f61fcbbf",
+        "matched": true
+      },
+      {
+        "keep_latest_cohort": true,
+        "include_preprints": true,
+        "sex": "female",
+        "normalized_settings_sha256": "ebef27afe688ebc850bcf3b6f9a7cc1c79dcf0dfee2ef74a5deb3f8418abd52d",
+        "baseline_sha256": "64a73571b4861144e8c79c9410eee382ed66273ede77e0711d88f79417a7e2f6",
+        "matched": true
+      },
+      {
+        "keep_latest_cohort": true,
+        "include_preprints": true,
+        "sex": "male",
+        "normalized_settings_sha256": "261a540182d8b87f8e22c3d32813884e8761343d817bdf128343f9409ff95b25",
+        "baseline_sha256": "8647b26169a658d2a1e5e1678005e487a7b8511f919edfd19984eb69866e8149",
+        "matched": true
+      }
+    ]
+  },
+  "namespaces": {
+    "Plot/preprint_recovery/subexposures_yes/preprints_included": {
+      "seal_sha256_before": "53d582cfb650342060f59c85fe264a5082b24cb231c0bc6d4515f45c58c2725d",
+      "assets_sha256": "84894994d2e93cb4c4da7f54054beb9e33b7c659a8417000a43e00b749a9824e"
+    },
+    "Plot/preprint_recovery/subexposures_no/preprints_included": {
+      "seal_sha256_before": "404cc1ce6b6b38d810163cb9382a9038fbeb077e9f1f4edb1e1437fd25890250",
+      "assets_sha256": "1b07a327b80f18de21f211aea35a7717ddf7d3478401abe7219da24cac1c2406"
+    }
+  }
+}
