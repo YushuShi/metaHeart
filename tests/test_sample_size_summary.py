@@ -60,22 +60,27 @@ def test_api_gates_study_count_and_returns_four_design_panels(monkeypatch):
     monkeypatch.setattr(summary, '_settings', lambda *args: settings)
     monkeypatch.setattr(summary, '_scopes', lambda *args: [scope])
     monkeypatch.setattr(summary, '_baseline', lambda *args: {'p0':.1,'risk_percent':10})
-    monkeypatch.setattr(summary, '_exposures', lambda *args: ['Two studies','One study'])
+    monkeypatch.setattr(summary, '_exposures', lambda *args: ['Two studies','No trial','One study'])
     monkeypatch.setattr(summary, '_source', lambda *args: (None, {'studies':[]}))
     monkeypatch.setattr(summary, '_native_rows', lambda *args: [])
-    monkeypatch.setattr(summary, '_pool', lambda namespace, repo, scope, exposure, rows, baseline, settings, dietary: (.8, 1 if exposure=='One study' or dietary else 2, False))
+    monkeypatch.setattr(summary, '_pool', lambda namespace, repo, scope, exposure, rows, baseline, settings, dietary: (.8, 1 if exposure=='One study' or dietary else 2, False, summary.trial_direction([] if exposure=='No trial' else [{'Design':'RCT', 'Effect Size':.9}], .8)))
     summary.install_app(app, {'__file__':str(Path(__file__).resolve().parents[1]/'app.py'),'DEFAULT_DISEASE':'Example disease'})
     client=app.test_client()
     response=client.get('/api/sample-size-summary')
     assert response.status_code == 200
     panels=response.get_json()['panels']
     assert [(p['measurement'],p['design']) for p in panels] == [('all','prospective'),('all','retrospective'),('dietary','prospective'),('dietary','retrospective')]
-    assert [[point['exposure'] for point in panel['points']] for panel in panels] == [['Two studies'],['Two studies'],[],[]]
+    assert [[point['exposure'] for point in panel['points']] for panel in panels] == [['Two studies','No trial'],['Two studies','No trial'],[],[]]
+    for panel in panels[:2]:
+        assert panel['points'][1]['rct_marker'] == ''
+        assert panel['points'][1]['rct_count'] == 0
     assert panels[0]['points'][0]['effect_size'] == .8
     assert panels[1]['points'][0]['effect_size'] == pytest.approx(.8*.9/.92)
     for panel in panels[:2]:
         point = panel['points'][0]
         assert point['total_n'] == total_sample_size(.8, .1, panel['design'], planning({}))[0]
+        assert point['rct_marker'] == '*'
+        assert point['rct_count'] == 1
         assert {key: point[key] for key in ('category', 'dot_color', 'label_color')} == summary._point_style('Two studies', Path(__file__).resolve().parents[1])
     assert client.get('/api/sample-size-summary/catalog').get_json()['diseases'][0]['aliases'] == ['Example disease','example_native']
     assert client.get('/api/sample-size-summary?disease=example_native').status_code == 200
@@ -139,7 +144,7 @@ def test_preprint_color_depends_on_selected_pooling_rows(monkeypatch):
         from analysis_settings_backend import _ACTIVE as context
         context_field = 'pooled_plot_rows'
     rows = [dict(Study='A', PMID='1', **{'Effect Size':.8, 'Lower CI':.7, 'Upper CI':.9,
-             'Effect Type':'RR', 'Quality Score':'Good', 'preprint_derived':True}),
+             'Effect Type':'RR', 'Quality Score':'Good', 'preprint_derived':True, 'Design':'RCT', 'converted_ES':1.2}),
             dict(Study='B', PMID='2', **{'Effect Size':.8, 'Lower CI':.7, 'Upper CI':.9,
              'Effect Type':'RR', 'Quality Score':'Good'})]
     selected = [rows[1]]
@@ -151,9 +156,12 @@ def test_preprint_color_depends_on_selected_pooling_rows(monkeypatch):
         namespace['resolve_incidence'] = lambda *args: None
     scope = {'disease': 'Example disease', 'endpoint': 'Incidence'}
     options = {'keep_latest_cohort': True}
-    assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 1, False)
+    assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 1, False, summary.trial_direction([], .8))
     selected[:] = rows
-    assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 2, True)
+    result = summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False)
+    assert result[:3] == (.8, 2, True)
+    assert result[3]['rct_marker'] == '#'
+    assert result[3]['rct_count'] == 1
 
 
 def test_deployed_heart_preprint_colors_do_not_depend_on_directory_name(monkeypatch, tmp_path):
@@ -167,7 +175,7 @@ def test_deployed_heart_preprint_colors_do_not_depend_on_directory_name(monkeypa
     monkeypatch.setattr(summary, '_exposures', lambda *args: ['Vitamin D'])
     monkeypatch.setattr(summary, '_source', lambda *args: (None, {'studies':[]}))
     monkeypatch.setattr(summary, '_native_rows', lambda *args: [])
-    monkeypatch.setattr(summary, '_pool', lambda *args: (.8, 2, True))
+    monkeypatch.setattr(summary, '_pool', lambda *args: (.8, 2, True, summary.trial_direction([], .8)))
     summary.install_app(app, {'__file__':str(deployed/'app.py'),
                              'DEFAULT_DISEASE':'Example disease', 'resolve_incidence':lambda *args: None})
     response = app.test_client().get('/api/sample-size-summary')

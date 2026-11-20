@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 
 from sample_size_planning import DEFAULTS, planning, total_sample_size
+from sample_size_trial_direction import trial_direction
 
 
 def _read(path):
@@ -219,7 +220,7 @@ def _point_style_version(exposure, repo, modified, size, preprint_derived):
 def _pool(namespace, repo, scope, exposure, rows, baseline, settings, dietary):
     frame = _frame(rows, dietary)
     if len(frame) < 2:
-        return None, 0, False
+        return None, 0, False, trial_direction([], 1)
     analysis = namespace['meta_analysis']
     engine = inspect.unwrap(analysis.perform_meta_analysis)
     if namespace.get('resolve_incidence'):
@@ -245,14 +246,18 @@ def _pool(namespace, repo, scope, exposure, rows, baseline, settings, dietary):
     canonical = headline.get('canonical_rr') or headline
     rr = canonical.get('pooled_es')
     if rr is None or not math.isfinite(float(rr)) or float(rr) <= 0:
-        return None, 0, False
-    return float(rr), _distinct_count(pooled), any(row.get('preprint_derived') is True for row in pooled)
+        return None, 0, False, trial_direction([], 1)
+    return (float(rr), _distinct_count(pooled), any(row.get('preprint_derived') is True for row in pooled),
+            trial_direction(pooled, float(rr)))
 
 
 def install_app(app, namespace):
     """Register APIs and the page without changing any published evidence."""
     from flask import jsonify, render_template, request
     namespace = namespace if isinstance(namespace, dict) else vars(namespace)
+    # Register shared web-only plot presentation without changing audited producers.
+    from main_plot_presentation import install_app as install_main_plot_presentation
+    install_main_plot_presentation(app, namespace)
     repo = Path(namespace['__file__']).resolve().parent
     def inputs():
         catalog = _read(repo / 'static/seer-baseline.json')
@@ -305,7 +310,7 @@ def install_app(app, namespace):
                     from preprint_ui import preprint_manifest_stamp
                     recovery_stamp += str(preprint_manifest_stamp(repo))
                 for measurement in ('all', 'dietary'):
-                    rr, count, preprint_derived = pooled_source(
+                    rr, count, preprint_derived, trials = pooled_source(
                         str(path) if path else '', stamp.st_mtime_ns if stamp else 0,
                         stamp.st_size if stamp else 0, json.dumps(scope, sort_keys=True),
                         exposure, json.dumps(settings, sort_keys=True),
@@ -328,6 +333,7 @@ def install_app(app, namespace):
                         else:
                             panel['points'].append({'exposure': exposure, 'effect_size': effect, 'total_n': total,
                                                     'study_count': count, 'pooled_rr': rr,
+                                                    **trials,
                                                     **point_style})
             return jsonify(disease=scope['value'], baseline_percent=baseline.get('risk_percent'), baseline=baseline,
                            settings=options, analysis_settings=settings, panels=panels,
