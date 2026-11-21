@@ -253,6 +253,8 @@ def _pool(namespace, repo, scope, exposure, rows, baseline, settings, dietary):
 
 def install_app(app, namespace):
     """Register APIs and the page without changing any published evidence."""
+    from sample_size_defaults import install as install_defaults
+    install_defaults(app, profile='standard')
     from flask import jsonify, render_template, request
     namespace = namespace if isinstance(namespace, dict) else vars(namespace)
     # Register shared web-only plot presentation without changing audited producers.
