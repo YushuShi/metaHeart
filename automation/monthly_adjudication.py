@@ -15,10 +15,13 @@ import json
 import math
 import os
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation import monthly_profile
 
 MODEL = monthly_profile.MODELS["adjudicator"]

@@ -51,3 +51,10 @@ def test_old_checkpoint_keeps_searches_and_leaves_older_model_decisions_in_origi
     assert (repo / relative / 'discovery_progress.json').read_bytes() == (archive / relative / 'discovery_progress.json').read_bytes()
     assert not (repo / relative / 'first_screen.json').exists()
     assert (archive / relative / 'first_screen.json').is_file()
+
+def test_preprint_producer_uses_the_scheduled_full_text_models():
+    from automation.preprint_recovery import preprint_screening
+    assert preprint_screening.MODELS == {
+        track: (profile.MODELS[role], profile.EFFORT[role])
+        for track, role in (("luna", "luna"), ("gemini", "gemini"), ("astra", "adjudicator"))
+    }

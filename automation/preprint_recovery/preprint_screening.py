@@ -16,11 +16,11 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 
-from automation import monthly_profile
-
-MODELS = {track: (monthly_profile.MODELS[role], monthly_profile.EFFORT[role])
-          for track, role in (("luna", "luna"), ("gemini", "gemini"), ("astra", "adjudicator"))}
-
+MODELS = {
+    'luna': ('gpt-6-luna', 'xhigh'),
+    'gemini': ('gemini-3.8-flash', 'high'),
+    'astra': ('gpt-6-astra', 'xhigh'),
+}
 VERSION = 'title-author-or-linked-preprint-dual-r3-astra-2026-10-26-v2'
 ADJUDICATION_POLICY = 'standalone-preprint-estimate-native-r3-2026-10-26-v2'
 PRODUCER_SOURCE_BYTES = Path(__file__).read_bytes()

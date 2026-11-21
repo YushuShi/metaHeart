@@ -3,7 +3,10 @@ import json
 import os
 from pathlib import Path
 from openai import OpenAI
-from automation import monthly_profile
+if __package__:
+    from . import monthly_profile
+else:
+    import monthly_profile
 
 MODELS = tuple(dict.fromkeys(monthly_profile.MODELS.values()))
 def required_models(config_path=None):

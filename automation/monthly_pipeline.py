@@ -7,7 +7,6 @@ advances that watermark. Human-review holds are separate from operational errors
 from __future__ import annotations
 
 import argparse
-from automation import monthly_profile
 import copy
 import hashlib
 import json
@@ -18,6 +17,10 @@ import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from automation import monthly_profile
 
 VERSION = "monthly-incremental-v1"
 # Match the native all-stage lifecycle: preliminary reports precede full-text
@@ -494,8 +497,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    if __package__ in (None, ""):
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     try:
         raise SystemExit(main())
     except PipelineError as error:
