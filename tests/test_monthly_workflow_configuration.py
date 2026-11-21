@@ -21,7 +21,7 @@ def test_gateway_accepts_saved_base_uri_alias_and_requires_independent_models(mo
     assert captured["base_url"] == "https://gateway.example/v1"
     assert "test-key" not in capsys.readouterr().out
     monkeypatch.setattr(gateway, "OpenAI", lambda **kwargs: SimpleNamespace(models=SimpleNamespace(list=lambda: [SimpleNamespace(id=name) for name in ["gpt-5.6-luna", "gpt-5.6-sol", "gpt-6-astra"]])))
-    with pytest.raises(RuntimeError, match="Requested models unavailable.*claude-opus-5.*gemini-3.7-flash"):
+    with pytest.raises(RuntimeError, match="Requested models unavailable.*claude-opus-5-5.*gemini-"):
         gateway.check()
 
 

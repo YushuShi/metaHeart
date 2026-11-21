@@ -92,6 +92,10 @@ def require_requested_model(stage: str, model: str) -> None:
         "validation-r3": (r"gemini-3[.-]7(?:-flash)?", "Gemini 3.7"),
         "adjudicate": (r"gpt-6-astra", "GPT-6 Astra"),
     }
+    if screening.monthly_profile.enabled():
+        for check, role in (("validation-r2", "opus"), ("validation-r3", "gemini")):
+            expected = screening.monthly_profile.MODELS[role]
+            contracts[check] = (re.escape(expected), expected)
     if stage not in contracts:
         return
     version, label = contracts[stage]

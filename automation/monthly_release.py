@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 from datetime import timedelta
 
+from automation import monthly_profile
 from automation.monthly_pipeline import ACTIVE_PATH, MANIFEST_FILENAME, STATE_PATH, digest_json, iso_date, within_repo
 
 ROOT = Path.cwd()
@@ -101,6 +102,46 @@ def checkpoint():
         dest=target/file.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(file,dest)
     print(f'Recovery checkpoint prepared for {run.name}.')
 
+def restore_previous_discovery(payload, active_relative, run_id):
+    """Resume the same dates with sealed retrieval work and a fresh screening generation."""
+    run_path = Path('data/monthly_updates') / run_id
+    previous = payload / run_path
+    current = within_repo(ROOT, run_path)
+    retrieval_dirs = ('discovery_efetch_batches', 'native/searches', 'native/metadata')
+    for existing in current.rglob('*'):
+        if existing.is_dir() and not existing.is_symlink():
+            continue
+        relative = existing.relative_to(current)
+        if (existing.is_symlink() or relative.as_posix() != 'discovery_progress.json'
+                and not any(relative.is_relative_to(prefix) for prefix in retrieval_dirs)):
+            raise RuntimeError('An existing monthly generation occupies this interval; preserving the local files.')
+    # Each native discovery engine validates these request-bound search/metadata
+    # receipts when it rebuilds its candidate packet. Never promote old model calls.
+    receipts = [previous / 'discovery_progress.json']
+    for directory in retrieval_dirs:
+        receipts.extend(sorted((previous / directory).glob('**/*.json')))
+    copies = []
+    for src in receipts:
+        if not src.is_file():
+            continue
+        relative = src.relative_to(previous)
+        if src.is_symlink() or not src.resolve().is_relative_to(previous.resolve()):
+            raise RuntimeError('Unexpected symbolic link in a discovery checkpoint')
+        dest = within_repo(ROOT, run_path / relative)
+        if dest.exists() and src.read_bytes() != dest.read_bytes():
+            raise RuntimeError('Conflicting NCBI checkpoint; preserving both generations')
+        if not dest.exists():
+            copies.append((src, dest))
+    for src, dest in copies:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+    active = within_repo(ROOT, active_relative)
+    active.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(payload / active_relative, active)
+    print(f'Resuming {run_id} with {len(copies)} prior NCBI retrieval files and the new screening profile.')
+    return len(copies) + 1
+
+
 def restore_checkpoint(folder,config):
     """Restore only the first unpublished interval; never roll state or old evidence back."""
     folder=Path(folder)
@@ -124,13 +165,22 @@ def restore_checkpoint(folder,config):
     if start!=watermark+timedelta(days=1):return 0
     manifest=read(payload/'data/monthly_updates'/run_id/MANIFEST_FILENAME)
     if (not isinstance(manifest,dict) or manifest.get('repository')!=config['repository']
-            or manifest.get('run_id')!=run_id or manifest.get('config_sha256')!=digest_json(config)):
+            or manifest.get('run_id')!=run_id):
+        return 0
+    previous_config = {key: value for key, value in config.items() if key != 'screening_profile'}
+    legacy = (config.get('screening_profile') == monthly_profile.PROFILE
+              and 'screening_profile' not in manifest
+              and manifest.get('config_sha256') == digest_json(previous_config))
+    if not legacy and (manifest.get('config_sha256') != digest_json(config)
+                       or config.get('screening_profile') and manifest.get('screening_profile') != monthly_profile.specification()):
         return 0
     current=active_run(config)
     if current is not None:
         current_end=iso_date(current['end_date'],'current active end')
         if current_end>watermark and current['run_id']!=run_id:
             raise RuntimeError('An unpublished monthly window already exists; refusing to replace it.')
+    if legacy:
+        return restore_previous_discovery(payload, active_relative, run_id)
     copies=[]
     for prefix in (Path('data/monthly_updates')/run_id,Path('data/monthly_reports')/run_id):
         source=payload/prefix

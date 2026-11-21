@@ -7,6 +7,7 @@ advances that watermark. Human-review holds are separate from operational errors
 from __future__ import annotations
 
 import argparse
+from automation import monthly_profile
 import copy
 import hashlib
 import json
@@ -96,6 +97,8 @@ def iso_date(value: Any, label: str) -> date:
 def validate_config(config: dict[str, Any]) -> None:
     if not str(config.get("repository") or "").strip():
         raise PipelineError("Configuration requires repository")
+    if config.get("screening_profile", monthly_profile.PROFILE) != monthly_profile.PROFILE:
+        raise PipelineError("Unknown configured monthly screening profile")
     bootstrap = config.get("bootstrap")
     if not isinstance(bootstrap, dict):
         raise PipelineError("Configuration requires explicit bootstrap date and provenance")
@@ -269,7 +272,7 @@ def preflight(root: Path, config: dict[str, Any], *, environ: dict[str, str] | N
     for commands in (config.get("ui_commands", []), config["validation_commands"]):
         for command in commands:
             render_command(command, root, window, run_dir, reports_dir)
-    return {"repository": config["repository"], "window": window, "ready": not missing and not problems, "missing_secret_names": missing, "problems": problems, "network_calls": 0, "preprint_recovery_models": ["gpt-6-luna", "gemini-3.8-flash", "gpt-6-astra"]}
+    return {"repository": config["repository"], "window": window, "ready": not missing and not problems, "missing_secret_names": missing, "problems": problems, "network_calls": 0, "screening_profile": monthly_profile.specification(), "preprint_recovery_models": [monthly_profile.MODELS[role] for role in ("luna", "gemini", "adjudicator")]}
 
 
 def default_runner(argv: list[str], cwd: Path, env: dict[str, str]) -> None:
@@ -283,6 +286,7 @@ def write_status(root: Path, config: dict[str, Any], manifest: dict[str, Any]) -
     atomic_json(within_repo(root, config.get("status_file", "static/monthly_update_status.json")), status)
 
 
+@monthly_profile.scheduled()
 def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., Any] = default_runner, adjudicator: Callable[..., Any] | None = None, parallel_reviewer: Callable[..., Any] | None = None, ui_refresher: Callable[..., Any] | None = None, today: date | None = None, check_credentials: bool = True) -> dict[str, Any]:
     """Prepare a fully validated release. --finalize-state commits its watermark locally."""
     root = root.resolve()
@@ -304,12 +308,13 @@ def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., An
     config_digest = digest_json(config)
     if manifest_path.exists():
         manifest = read_json(manifest_path)
-        if manifest.get("config_sha256") != config_digest or manifest.get("run_id") != window["run_id"]:
+        if (manifest.get("config_sha256") != config_digest or manifest.get("run_id") != window["run_id"]
+                or manifest.get("screening_profile") != monthly_profile.specification()):
             raise PipelineError("Interrupted run configuration changed; inspect the saved manifest before resuming")
     else:
         if (run_dir / "candidates.json").exists():
             raise PipelineError("Run directory already contains historical screening without this automation manifest")
-        manifest = {"schema_version": 1, "version": VERSION, "repository": config["repository"], **window, "config_sha256": config_digest, "created_at": utc_now(), "steps": [], "status": "running"}
+        manifest = {"schema_version": 1, "version": VERSION, "repository": config["repository"], **window, "screening_profile": monthly_profile.specification(), "config_sha256": config_digest, "created_at": utc_now(), "steps": [], "status": "running"}
     atomic_json(within_repo(root, config.get("active_file", ACTIVE_PATH)), {"repository": config["repository"], "start_date": window["start_date"], "end_date": window["end_date"], "run_id": window["run_id"]})
     atomic_json(manifest_path, manifest)
     reports_dir.mkdir(parents=True, exist_ok=True)
@@ -320,7 +325,11 @@ def run_pipeline(root: Path, config: dict[str, Any], *, runner: Callable[..., An
         manifest["current_step"] = label
         manifest["status"] = "running"
         atomic_json(manifest_path, manifest)
-        runner(argv, root, environment)
+        invocation_env = environment
+        if argv[1:3] == ["-m", "pytest"]:
+            # The offline suite covers both historical and scheduled contracts.
+            invocation_env = {k: v for k, v in environment.items() if k != monthly_profile.ENV}
+        runner(argv, root, invocation_env)
         manifest["steps"].append({"step": label, "command": argv, "completed_at": utc_now()})
         atomic_json(manifest_path, manifest)
 

@@ -1,7 +1,7 @@
 # MetaHeart monthly evidence update
 
-The scheduled job screens PubMed records published during the previous calendar
-month for nutritional exposures and incident cardiovascular disease. Discovery
+The scheduled job screens PubMed records after the last completed publication
+cutoff for nutritional exposures and incident cardiovascular disease. Discovery
 searches all 16 ordered endpoints in
 `CVDcombined.csv` and defaults to the
 collision-checked 446-exposure `combined` catalog: the union of
@@ -12,14 +12,12 @@ aliases, while `Diet pill` and `Diet pills` are excluded.
 
 ## Screening contract
 
-One immutable title/abstract/MeSH candidate packet is currently screened by the
-ChatGPT primary track:
-
-- ChatGPT primary/canonical: lenient `gpt-5.6-luna` first screen, careful
-  `gpt-5.6-sol` detailed screen and extraction, and `gpt-5.6-luna` conditional
-  full-text review.
-- DeepSeek validation is pending until Cornell enables V4 Flash/Pro. No
-  DeepSeek request is made in the current default mode.
+R1 screens titles, abstracts and MeSH terms with `gpt-6-luna` at `xhigh`.
+For records that pass R1, `gpt-6.1-sol` and `claude-opus-5-5` independently
+assess eligibility and extract estimates at `xhigh`. When a track requires
+full text and a usable source is available, its R3 reviewer is `gpt-6-luna`
+at `xhigh` for the Sol track or `gemini-3.8-flash` at `high` for the Opus
+track. These settings also apply to extraction from the full text.
 
 The full-text stage runs when JBI is Fair or a key quantitative field remains
 missing or invalid after Wald completion, and only when usable

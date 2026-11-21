@@ -19,7 +19,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-MODEL = "gpt-6-astra"
+from automation import monthly_profile
+
+MODEL = monthly_profile.MODELS["adjudicator"]
 VERSION = "monthly-astra-review-v1"
 HUMAN_FIELDS = ("human_decision", "reviewer", "comment")
 CLAIM_FIELDS = ("effect_size", "effect_type", "ci_lower", "ci_upper", "total_n", "cases",
@@ -281,11 +283,27 @@ def preflight(client=None) -> dict:
     return {"model": MODEL, "available": True}
 
 
+def adjudication_request(dispute, *, with_effort=None):
+    request = {"version": VERSION, "model": MODEL, "instructions": INSTRUCTIONS,
+               "response_schema": RESULT_SCHEMA, "input": dispute}
+    if with_effort is None:
+        with_effort = monthly_profile.enabled()
+    if with_effort:
+        request["reasoning_effort"] = monthly_profile.EFFORT["adjudicator"]
+    return request
+
+
 def cornell_transport(request: dict) -> dict:
+    effort = request.get("reasoning_effort")
+    options = {"reasoning": {"effort": effort}, "extra_body": {"drop_params": False}} if effort else {}
     response = _client().responses.create(model=MODEL, instructions=INSTRUCTIONS,
         input=json.dumps(request["input"], ensure_ascii=False), store=False,
+        **options,
         text={"format": {"type": "json_schema", "name": "monthly_astra_adjudication", "strict": True, "schema": RESULT_SCHEMA}})
-    return {"result": json.loads(response.output_text), "model": response.model, "response_id": response.id,
+    reported = getattr(getattr(response, "reasoning", None), "effort", None)
+    if effort and reported is not None and reported != effort:
+        raise ValueError("Adjudication gateway returned a different reasoning effort")
+    return {"reasoning_effort_reported": reported, "result": json.loads(response.output_text), "model": response.model, "response_id": response.id,
             "usage": response.usage.model_dump() if response.usage else {}}
 
 
@@ -317,7 +335,7 @@ def _validate_response(response: dict, request: dict) -> tuple[dict, dict]:
         raise ValueError("Astra rationale is missing")
     if result["recommendation"] != "UNRESOLVED" and (not grounded or result["confidence"] != "high" or result["requires_full_text"]):
         raise ValueError("Astra recommendation lacks high-confidence original-source support")
-    return result, {key: envelope.get(key) for key in ("model", "response_id", "usage")}
+    return result, {key: envelope.get(key) for key in ("model", "response_id", "usage", "reasoning_effort_reported")}
 
 
 def _csv_safe(value: Any) -> str:
@@ -342,16 +360,14 @@ def adjudicate_run(run_dir: Path, reports_dir: Path, transport: Callable | None 
     legacy_path = reports_dir / "discrepancies_for_human_review.csv"
     prepared = []
     for dispute in disputes:
-        request = {"version": VERSION, "model": MODEL, "instructions": INSTRUCTIONS,
-                   "response_schema": RESULT_SCHEMA, "input": dispute}
+        request = adjudication_request(dispute)
         prepared.append({"request_digest": _digest(request), "request": request, "model": MODEL, "status": "prepared"})
     records = []
     def checkpoint_review():
         _write_review(csv_path, records + prepared[len(records):], context=csv_context, legacy_path=legacy_path)
     checkpoint_review()
     for dispute in disputes:
-        request = {"version": VERSION, "model": MODEL, "instructions": INSTRUCTIONS,
-                   "response_schema": RESULT_SCHEMA, "input": dispute}
+        request = adjudication_request(dispute)
         sha = _digest(request)
         _write(output / "requests" / f"{sha}.json", request, immutable=True)
         receipt_path = output / "receipts" / f"{sha}.json"
