@@ -5,6 +5,7 @@ import os
 import pandas as pd
 import numpy as np
 import json
+import yaml
 import hashlib
 import re
 import secrets
@@ -22,7 +23,7 @@ from effect_measure import (
 )
 from email.message import EmailMessage
 from functools import partial
-from datetime import datetime
+from datetime import datetime, timezone
 from incidence_settings import (
     SOURCE_PATH as INCIDENCE_SOURCE_PATH,
     ADDITIONAL_SOURCE_PATH as ADDITIONAL_INCIDENCE_SOURCE_PATH,
@@ -957,9 +958,57 @@ def review_readiness():
         "review_recipient_count": len(DEVELOPER_NOTIFICATION_EMAILS),
     })
 
+
+def _monthly_utc(value):
+    """Parse a released timestamp only when it identifies a time zone."""
+    if not isinstance(value, str):
+        return None
+    try:
+        timestamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return timestamp.astimezone(timezone.utc) if timestamp.tzinfo else None
+
+
+def monthly_update_metadata():
+    """Read the deployed Actions schedule and the published monthly release receipt."""
+    root = Path(BASE_DIR)
+    workflow_path = root / '.github/workflows/monthly-evidence-update.yml'
+    workflow = yaml.load(workflow_path.read_text(), Loader=yaml.BaseLoader)
+    triggers = workflow['on']
+    schedules = triggers.get('schedule', []) if isinstance(triggers, dict) else []
+    receipt_path = root / 'data/monthly_automation/state.json'
+    try:
+        receipt = json.loads(receipt_path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        receipt = {}
+    completed = None
+    if isinstance(receipt, dict) and receipt.get('repository') == 'metaHeart' and receipt.get('status') == 'completed':
+        completed = _monthly_utc(receipt.get('completed_at'))
+    return {
+        'repository': 'metaHeart', 'crons': [entry['cron'] for entry in schedules],
+        'on_hold': False, 'completed_at': completed.isoformat().replace('+00:00', 'Z') if completed else None,
+    }
+
+
+@app.get('/api/monthly-update-status')
+def monthly_update_status():
+    return jsonify(monthly_update_metadata())
+
+
 @app.route('/about')
 def about():
-    return render_template('about.html', scope_config=get_scope_config())
+    status = monthly_update_metadata()
+    starts = []
+    for cron in status['crons']:
+        monthly = re.fullmatch(r'(\d+)\s+(\d+)\s+(\d+)\s+\*\s+\*', cron)
+        if monthly:
+            minute, hour, day = map(int, monthly.groups())
+            starts.append(f'Day {day} of each month at {hour:02}:{minute:02} UTC')
+        else:
+            starts.append(cron + ' (UTC)')
+    completed = _monthly_utc(status['completed_at'])
+    return render_template('about.html', scope_config=get_scope_config(), starts=starts, completed=completed)
 
 
 @app.route('/summary')

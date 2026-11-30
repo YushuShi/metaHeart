@@ -69,6 +69,10 @@
         .back-link:hover {
             transform: translateX(-5px);
         }
+
+        .monthly-updates { margin: 0 0 24px; }
+        .monthly-updates dt { font-weight: 600; }
+        .monthly-updates dd { margin: 4px 0 12px; }
     </style>
 </head>
 
@@ -99,6 +103,14 @@
                 This tool is intended for exploratory and educational purposes only.
             </p>
         </div>
+
+        <h2 id="monthly-evidence-updates">Monthly evidence updates</h2>
+        <dl class="monthly-updates" aria-labelledby="monthly-evidence-updates">
+            <dt>Scheduled start on GitHub Actions</dt>
+            {% for start in starts %}<dd>{{ start }}</dd>{% else %}<dd>No scheduled start</dd>{% endfor %}
+            <dt>Last published monthly update</dt>
+            <dd>{% if completed %}<time datetime="{{ completed.isoformat() }}">{{ completed.strftime('%Y-%m-%d %H:%M UTC') }}</time>{% else %}No published update recorded{% endif %}</dd>
+        </dl>
 
         <h2>How It Works</h2>
         <p>
