@@ -5,9 +5,11 @@
     const defaults = {baseline_source: 'csv', age: 60, years: 10, sex: 'both', manual_risk_percent: null, keep_latest_cohort: true, include_preprints: false};
     const storageKey = 'metaheart-incidence-settings-v1';
     let state = {...defaults}, catalog = null, loadError = '', displayMeasure = 'RR';
-    const fields = {include_preprints: 'settings-include-preprints', keep_latest_cohort: 'settings-latest-cohort', baseline_source: 'settings-baseline-source', age: 'settings-age',
+    const fields = {include_preprints: 'settings-include-preprints', baseline_source: 'settings-baseline-source', age: 'settings-age',
         years: 'settings-years', sex: 'settings-sex', manual_risk_percent: 'settings-manual-risk'};
     const acrossCvds = Boolean($('cvd-summary')?.dataset?.source);
+    const summarySettings = JSON.parse($('summary-disease')?.dataset?.summarySettings || 'null');
+    const referenceKeys = ['age', 'years', 'sex', 'baseline_source', 'manual_risk_percent', 'include_preprints'];
     const diseaseInput = () => $('disease') || $('summary-disease');
     const disease = () => diseaseInput()?.value || catalog?.diseases?.[0]?.label;
     const get = () => ({...state});
@@ -62,7 +64,6 @@
         $('settings-manual-field').hidden = state.baseline_source !== 'manual';
         $('settings-effect-measure').value = displayMeasure;
         if ($('display-measure')) $('display-measure').value = displayMeasure;
-        for (const input of document.querySelectorAll('[data-cohort-setting]')) input.value = String(state.keep_latest_cohort);
         const info = baseline();
         $('settings-disease-name').textContent = acrossCvds ? 'All displayed cardiovascular diseases' : (info.disease || 'Selected disease');
         $('settings-disease-definition').textContent = acrossCvds
@@ -84,7 +85,7 @@
         } else {
             note = info.available
                 ? (info.p0 > 0 ? 'This reference risk is used to recompute the evidence-tool results.' : 'The table reports 0%; a positive manual reference risk is needed for effect conversion and sample-size calculations.')
-                : `${info.reason} Evidence remains visible; a supported or manual reference risk enables conversion and pooling.`;
+                : `${info.reason} Reported RRs can still be pooled. Other measures may require a matching or manual reference risk.`;
         }
         if (acrossCvds) note = state.baseline_source === 'manual'
             ? 'This manual cumulative incidence is used for every CVD column when the matrix is recomputed.'
@@ -108,21 +109,28 @@
         }
         if ($('baseline-risk-label')) $('baseline-risk-label').textContent = info.available ? info.risk_percent : 'Unavailable';
     }
+    function loadSummary(replace = false) {
+        if (state.baseline_source === 'manual' && !baseline().available) return;
+        const url = new URL(location.href);
+        url.searchParams.delete('latest_cohort');
+        url.searchParams.set('keep_latest_cohort', 'true');
+        for (const key of referenceKeys) {
+            if (key === 'manual_risk_percent' && state.baseline_source !== 'manual') url.searchParams.delete(key);
+            else url.searchParams.set(key, state[key]);
+        }
+        url.searchParams.set('disease', $('summary-disease').value);
+        if (replace) location.replace(url.href);
+        else location.assign(url.href);
+    }
     function setField(key, value) {
-        if (['keep_latest_cohort','include_preprints'].includes(key)) value = String(value) === 'true';
+        if (key === 'include_preprints') value = String(value) === 'true';
         state[key] = ['age', 'years', 'manual_risk_percent'].includes(key) ? (value === '' ? null : Number(value)) : value;
         if (catalog && !catalog.intervals.some(([age, years]) => age === state.age && years === state.years)) {
             state.years = Math.max(...catalog.intervals.filter(([age]) => age === state.age).map(([, years]) => years));
         }
         save(); sync();
         window.dispatchEvent(new CustomEvent('analysissettingschange', {detail: get()}));
-        if (['keep_latest_cohort','include_preprints'].includes(key) && $('summary-disease')) {
-            const url = new URL(location.href);
-            url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
-            url.searchParams.set('include_preprints', String(state.include_preprints));
-            url.searchParams.set('disease', $('summary-disease').value);
-            location.assign(url.href);
-        }
+        if (summarySettings || (key === 'include_preprints' && $('summary-disease'))) loadSummary();
     }
     async function setup() {
         try {
@@ -131,13 +139,16 @@
             catalog = await response.json();
             try {
                 const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-                for (const key of Object.keys(defaults)) if (Object.hasOwn(saved, key)) state[key] = saved[key];
+                // Legacy saved settings may request duplicate publications. Keep all other preferences.
+                for (const key of Object.keys(defaults)) if (key !== 'keep_latest_cohort' && Object.hasOwn(saved, key)) state[key] = saved[key];
                 displayMeasure = ['RR', 'HR', 'OR'].includes(saved.displayMeasure) ? saved.displayMeasure : 'RR';
             } catch (_) { /* Ignore invalid saved preferences. */ }
             const cohortParams = new URLSearchParams(location.search);
-            const requestedLatest = cohortParams.get('keep_latest_cohort') ?? cohortParams.get('latest_cohort');
-            if (requestedLatest !== null) state.keep_latest_cohort = ['true', 'yes', '1'].includes(requestedLatest.toLowerCase());
-            else state.keep_latest_cohort = state.keep_latest_cohort === true;
+            if (summarySettings) {
+                for (const key of referenceKeys) {
+                    if (cohortParams.has(key)) state[key] = summarySettings[key];
+                }
+            }
             const requestedPreprints=cohortParams.get('include_preprints');
             state.include_preprints=requestedPreprints===null ? state.include_preprints===true : ['true','yes','1'].includes(requestedPreprints.toLowerCase());
             if (!catalog.ages.includes(state.age)) state.age = defaults.age;
@@ -151,7 +162,6 @@
             }
         } catch (error) {loadError = error.message;}
         for (const [key, id] of Object.entries(fields)) $(id)?.addEventListener('change', event => setField(key, event.target.value));
-        for (const input of document.querySelectorAll('[data-cohort-setting]')) input.addEventListener('change', event => setField('keep_latest_cohort', event.target.value));
         $('settings-effect-measure').addEventListener('change', event => {
             displayMeasure = event.target.value; save(); sync();
             $('display-measure')?.dispatchEvent(new Event('change'));
@@ -162,12 +172,8 @@
         sync();
         window.dispatchEvent(new Event('analysissettingsready'));
         // A saved global preference must match the server-rendered summary mode.
-        if ($('summary-disease') && ((!state.keep_latest_cohort && !new URLSearchParams(location.search).has('keep_latest_cohort') && !new URLSearchParams(location.search).has('latest_cohort')) || (state.include_preprints && !new URLSearchParams(location.search).has('include_preprints')))) {
-            const url = new URL(location.href);
-            url.searchParams.set('keep_latest_cohort', String(state.keep_latest_cohort));
-            url.searchParams.set('include_preprints', String(state.include_preprints));
-            location.replace(url.href);
-        }
+        if (summarySettings && referenceKeys.some(key => state[key] !== summarySettings[key] &&
+            (key !== 'manual_risk_percent' || state.baseline_source === 'manual'))) loadSummary(true);
     }
     window.AnalysisSettings = {get, baseline, p0: () => baseline().p0, sync, measure: () => displayMeasure};
     window.AnalysisSettings.ready = setup();

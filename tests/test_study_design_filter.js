@@ -41,6 +41,8 @@ function filtered(selection, studies = records, extraElements = {}) {
     const context = {
         elements: {filterTiming: {value: selection}, filterQuality: {value: 'All'}, ...extraElements},
         allStudies: studies, currentStudies: [], sortCurrentStudies() {}, renderStudiesTable() {},
+        window: {CaseCounts: {rememberSelection() {}, restoreSelection() {}}},
+        clearCohortSelectionForCandidates() {},
     };
     vm.runInNewContext(implementation + '\napplyFilters();', context);
     return Array.from(context.currentStudies, study => study.PMID);
@@ -58,7 +60,7 @@ assert.deepEqual(filtered('All'), records.map(study => study.PMID));
 assert.deepEqual(filtered('Clinical Trials', [
     {...records[0], exposure_measurement_type: 'dietary_intake'},
     {...records[1], exposure_measurement_type: 'human_biospecimen'},
-], {filterExposureType: {value: 'Dietary intake only'}}), ['19066370']);
+], {filterExposureType: {value: 'Dietary intake or supplement'}}), ['19066370']);
 
 // The original failing selenium records must pass with their unmodified saved metadata.
 const selenium = path.join(root, 'Cached_results/selenium/prostate_cancer_incidence_true_core.json');

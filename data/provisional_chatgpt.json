@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "effective_date": "2026-12-28",
+  "status": "provisional",
+  "decisions": {
+    "33932789|Eggs|Coronary heart disease": {
+      "decision": "INCLUDE_META",
+      "reviewer": "chatgpt",
+      "arm": "A",
+      "source_sha256": "a63d4ca5bb241328c98db574c9fdc04521e9eea869fbe08cb158ed4e7f7a81e9",
+      "pair_sha256": "a3b3ee4935b93eba271e36abd76c8ba6c5f237014fdc54d39533009a30f2f92f",
+      "original_hold": "Available full text did not resolve all disputed fields.",
+      "estimate": {
+        "PMID": "33932789",
+        "Effect ID": "combined:fa7c5d97cad7fbcafe934011",
+        "Direct Exposure": "Eggs",
+        "Direct Disease": "Coronary heart disease",
+        "Effect Type": "RR",
+        "Effect Size": 1.06,
+        "Lower CI": 0.92,
+        "Upper CI": 1.19,
+        "Sample Size": 79687,
+        "Cases": 5867,
+        "Gender": "NA",
+        "Quality Score": "Good"
+      }
+    },
+    "7660416|Alcohol|Stroke": {
+      "decision": "INCLUDE_META",
+      "reviewer": "chatgpt",
+      "arm": "B",
+      "source_sha256": "126c9b6b20a7f28005d243ad1f2b3f2e286970f9b9bed68529b1f7317d5c20de",
+      "pair_sha256": "223ac50a2823a5bcc7a12943d2e4b381be371b9687a3615e0065115d7db7597b",
+      "original_hold": "invalid_or_missing_pmid_pmcid",
+      "estimate": {
+        "PMID": "7660416",
+        "Effect ID": "combined:9c0bde7d55f989b7fa5f23da",
+        "Direct Exposure": "Alcohol",
+        "Direct Disease": "Stroke",
+        "Effect Type": "RR",
+        "Effect Size": 2.9,
+        "Lower CI": 1.4,
+        "Upper CI": 6.1,
+        "Sample Size": 572,
+        "Cases": 200,
+        "Gender": "mixed",
+        "Quality Score": "Moderate"
+      }
+    },
+    "33557575|Caffeine|Heart failure": {
+      "decision": "EXCLUDE",
+      "reviewer": "chatgpt",
+      "arm": "A",
+      "source_sha256": "608a8e09b2ed18cec313a20571f2048eb2db16ac9323034b4a49632932831a1f",
+      "pair_sha256": "1cc270405cdf0fcfbeeba71fc9454b9397a7c12db05de0dd7f4b2af962b8b116"
+    }
+  }
+}

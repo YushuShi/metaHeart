@@ -18,8 +18,8 @@ class CurrentPolicyTests(unittest.TestCase):
   self.assertTrue(ds.is_poolable(r,{'grade':'Good'}))
  def test_exact_p_without_explicit_wald_assertion(self):
   r={'effect_type':'RR','effect_size':2,'p_value':.02,'total_n':200}
-  self.assertTrue(ds.is_poolable(r,{'grade':'Good'}))
-  self.assertTrue(r['ci_imputed'])
+  self.assertFalse(ds.is_poolable(r,{'grade':'Good'}))
+  self.assertFalse(r.get('ci_imputed'))
  def test_first_stage_digest_is_unchanged(self):
   p=Path(__file__).parent/'fixtures/first_screen_protocol_20260905.json'
   baseline=json.loads(p.read_text())

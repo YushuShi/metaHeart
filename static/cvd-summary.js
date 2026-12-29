@@ -116,7 +116,7 @@
             ['Studies', String(estimate.n_studies)],
             ['Evidence estimates', String(estimate.n_evidence)],
             ['Identified cohorts', estimate.cohort_names?.join('; ') || 'Not reported'],
-            ['Measurements', t(mode === 'dietary' ? 'Dietary intakes only' : 'All measurements')],
+            ['Measurements', t(mode === 'dietary' ? 'Dietary intake or supplement' : 'All measurements')],
             ['Heterogeneity (I²)', estimate.i2 == null ? '—' : `${number(estimate.i2)}%`]
         ];
         const baseline = disease.baseline;
@@ -219,10 +219,10 @@
             button.setAttribute('aria-pressed', String(button.dataset.measurement === measurement));
         }
         for (const links of root.querySelectorAll('[data-download-mode]')) links.hidden = links.dataset.downloadMode !== measurement;
-        $('cvd-matrix-title').textContent = t(measurement === 'combined' ? 'All exposure measurements' : 'Dietary intakes only');
+        $('cvd-matrix-title').textContent = t(measurement === 'combined' ? 'All exposure measurements' : 'Dietary intake or supplement');
         $('cvd-measurement-note').textContent = t(measurement === 'combined'
             ? 'Dietary intake, supplements and measured levels, as included by each source.'
-            : 'Only estimates from studies measuring dietary intake.');
+            : 'Includes food, beverage, supplement and total intake.');
         $('cvd-coverage').textContent = t('{shown} / {total} exposure rows', {shown: rows.length, total: exposures.length});
         const settings = data.analysis_settings;
         const sexes = {both: 'Overall (both sexes)', male: 'Male', female: 'Female'};

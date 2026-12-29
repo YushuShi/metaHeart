@@ -107,55 +107,78 @@ and sample-size calculations still require an available baseline; IRR retains
 its usual baseline-dependent conversion and is excluded from pooling when the
 baseline is missing or zero.
 
-For other diseases, unavailable reference risks suppress converted pooled
-results while retaining the study inventory. Settings persist in the browser;
-source records and saved evidence are not rewritten. `/api/incidence-catalog`
-exposes both source files and the combined lookup catalog. `/api/incidence`
-returns the selected risk and provenance. `/api/incidence-source` downloads the
-primary IHME CSV; `?source=additional` downloads the additional CSV.
+Reported RRs remain eligible without a reference risk. Other conversions
+require a matching baseline or the aortic-stenosis exception above. The default
+is both sexes, starting at age 60 with ten years of observation. The supplied
+cardiovascular incidence tables cover 11 of 16 outcomes for this default.
+Settings persist in the browser. `/api/incidence-catalog` exposes the lookup
+catalog, `/api/incidence` returns the selected risk and provenance, and
+`/api/incidence-source` serves the primary IHME CSV. Use `?source=additional`
+for the additional table.
 
-The disease-specific saved Summary plots and offline workflow retain the
-lifetime-risk protocol below. Interactive evidence analyses and Summary across
-CVDs use the finite-interval settings; requests without settings default to
-both sexes, starting age 60, observed for 10 years.
+## Selecting estimates
 
-Offline OR, HR, and IRR estimates use the disease's lifetime incidence in the
-CSV registry, with the same aortic-stenosis HR = RR = OR exception for newly
-computed results. A male- or female-only study uses the
-matching gender-specific risk when it is available and otherwise uses the
-overall risk. A mixed or `NA` study uses the overall risk; if the overall value
-is absent, the protocol estimates it with a 50% male / 50% female average.
-Peripheral artery disease uses the protocol-specified 20% incidence. For
-Aortic stenosis, whose registry row has no overall or female estimate, the
-overall fallback is the source-backed
-[3.69% approximate lifetime prevalence](https://pmc.ncbi.nlm.nih.gov/articles/PMC9068234/);
-the table's 3.2% lifetime incidence remains the male-study value. The same
-disease- and gender-specific baseline selection is used when a saved row must
-estimate cases from a reported total sample size.
+Eligibility and analysis filters apply before cohort selection. Each pool uses
+the latest eligible publication per identified cohort. Incomplete or tied
+dates use available date information, estimate priority and stable identifiers.
+The selection audit identifies these ties. Missing or ambiguous cohort identities
+can leave residual overlap. A title or sample size alone cannot establish a match.
+Run `python scripts/audit_pooling_cohorts.py --sex all --details` to inspect the
+retained and excluded records for the selected release.
+
+For Male and Female, a matching estimate takes precedence over a combined
+estimate, followed by an estimate with unspecified sex. The opposite sex is
+excluded. Both prefers the reported overall estimate and retains single-sex
+studies. When a paper supplies only comparable independent male and female
+strata, each represents half the population. Weights are proportional to their
+baseline risks, using the study's risks first, then matching interval risks.
+Without both risks the estimate is the arithmetic mean on their shared ratio
+scale. With both risks, convert to RR within each stratum before weighting.
+The 95% CI uses the delta method for independent strata with fixed weights.
+Incompatible strata are flagged and withheld from a joint calculation.
+
+Within a population, prefer the direct exposure, the highest versus lowest
+eligible categories and the most fully adjusted estimate. Effect magnitude and
+statistical significance never determine this preference. Reported confidence
+intervals take precedence. When both bounds are missing, an exact two-sided
+Wald P value for the same coefficient can supply a labelled 95% CI on the log
+ratio scale. A missing sample size alone does not exclude a study. Incomplete
+sample totals are left blank. Other eligibility decisions and manual holds
+remain in force.
+
+## Provisional review decisions
+
+The 28 December 2026 [review receipt](data/provisional_chatgpt_receipt.json)
+accounts for 279 historical manual-review contexts. The [decision list](data/provisional_chatgpt.json)
+identifies two ChatGPT estimates for temporary use and one exclusion. The reader
+matches the exact review receipt, estimate, quality and previous hold before
+applying the decision to a copy. A revised source or new hold invalidates this
+match. The website and downloads identify the provisional estimates. Inherited
+outcome restrictions and cohort selection still apply.
+
+For the optional reviewed-preprint view, run
+`python scripts/verify_preprint_live_release.py`. This checks the reviewed
+inputs and their live analysis and verifies the original sealed files as an
+archive. The active website renders summaries from the selected evidence.
 
 ## Summary across CVDs
 
-`/summary-across-cvds` presents an exposure-by-CVD dot matrix. It does not copy
-the lifetime-baseline values from the disease-specific Summary workbooks.
-Instead, every disease/exposure cell is recomputed from the exact selected rows
-in its immutable evidence cache. Eligible OR, HR, and IRR estimates are first
-converted to RR with that disease's active cumulative incidence and then pooled.
-The default is the table's overall (both-sex) incidence from starting age 60
-through 10 years of observation; Settings can select another supported sex,
-age and period or one manual incidence applied across columns. The page offers
-combined-measurement and dietary-intake views,
-exposure search and category filters, keyboard-accessible result details, and
-the same subexposure-inclusive or subexposure-exclusive modes as the rest of
-the application.
+`/summary-across-cvds` presents an exposure-by-CVD dot matrix. The disease
+Summary page, its PDFs and its workbooks use the same request-time calculations
+from the selected evidence view. Historical release assets are preserved.
+Both pages offer combined evidence and **Dietary intake or supplement** views.
+The latter covers food, beverages, supplements and total intake. Measurements
+in human biospecimens are separate. Classification uses the saved evidence for
+the measured exposure in each estimate. Unclear measurements remain available
+in the combined view.
 
-Each dot requires a valid directional RR and 95% CI plus at least three selected
-evidence estimates. Dot color encodes direction and whether the CI excludes 1;
-dot area scales logarithmically with the number of distinct contributing PMIDs
-and is capped at 100 studies. CVD columns require at least three eligible
-exposures in the complete combined matrix. Those columns and the union of
-exposure rows stay fixed when switching to dietary-only results, so the two
-views remain directly comparable. Neutral RRs and other omitted cells remain
-available in the numeric downloads.
+Each dot requires a directional RR with a valid 95% CI, at least two selected
+estimates and a verified contributing study count. Color indicates direction
+and whether the interval excludes 1. Dot area scales logarithmically with
+distinct PMIDs and is capped at 100 studies. CVD columns require at least three
+eligible exposures in the combined matrix. Those columns and the union of
+exposure rows stay fixed when switching views. Numeric downloads include
+neutral effects and cells omitted from the plot.
 
 The JSON API and CSV/JSON downloads are served from
 `/api/summary-across-cvds` and `/summary-across-cvds/downloads/<format>`.

@@ -74,15 +74,57 @@ def test_rebind_refuses_unreviewed_drift_before_writing(tmp_path,drift):
     assert (manifest.read_bytes(),seal.read_bytes())==before
 
 
-def test_published_preprint_readers_and_existing_sealed_assets_are_current():
-    """Catch stale code bindings in the packaged scientific release itself."""
-    native_spec=importlib.util.spec_from_file_location('published_native_preprint_ui',ROOT/'preprint_ui.py')
-    native=importlib.util.module_from_spec(native_spec);native_spec.loader.exec_module(native)
-    assert native.preprint_status(ROOT)['available']
-    proof=json.loads((ROOT/'data/preprint_recovery/release_verification/sample_size_reader_binding_proof.json').read_text())
-    for namespace in proof['namespaces']:
-        path=ROOT/namespace/'preprint_view_seal.json';seal=json.loads(path.read_text())
-        for name,digest in seal['producing_code'].items():
-            assert rebinder.sha((ROOT/name).read_bytes())==digest,f'Published reader code changed: {name}'
-        asset=next(iter(seal['assets']))
-        assert native.verify_preprint_summary_asset(path.parent/asset,ROOT),f'Stale published preprint Summary: {namespace}'
+def test_live_recovery_replays_native_inputs_and_preserves_historical_seals(monkeypatch):
+    """Archived assets belong to the old model and must never pass as live results."""
+    from scripts import verify_preprint_live_release as release
+
+    monkeypatch.setattr(release, "historic", lambda name: pytest.fail(f"Git read in packaged test: {name}"))
+    receipt = release.validate()
+    assert len(receipt["scientific_replay"]) == 8
+    assert sum(a["assets_verified"] for a in receipt["archived_summaries"]) == 420
+    for item in receipt["archived_summaries"]:
+        archived = ROOT / item["namespace"] / "cohort_latest" / "summary_manifest.json"
+        assert not release.native.verify_preprint_summary_asset(archived, ROOT)
+
+
+def test_scientific_refresh_rejects_modified_recovery_values():
+    from scripts import verify_preprint_live_release as release
+
+    original = release.MANIFEST.read_bytes()
+    receipt = json.loads(release.RECEIPT.read_bytes())
+    prior = json.loads(release.PREVIOUS.read_bytes())
+    changed = original.replace(b'"decision": "include"', b'"decision": "exclude"', 1)
+    assert changed != original
+    with pytest.raises(ValueError, match="Reviewed inputs changed"):
+        release.check_preimage(changed, receipt["previous_producers"], prior)
+
+
+@pytest.mark.parametrize("mode", ["yes", "no"])
+def test_optional_summary_uses_live_recovery_and_never_serves_the_archived_seals(mode):
+    from io import BytesIO
+    from openpyxl import load_workbook
+    import app as web
+    from preprint_ui import preprint_manifest_stamp
+
+    query = {"include_subexposures": mode, "include_preprints": "true"}
+    assert web.live_summary_enabled()
+    with web.app.test_client() as client:
+        book_response = client.get("/summary/workbooks/stroke/dietary", query_string=query)
+        assert book_response.status_code == 200
+        book = load_workbook(BytesIO(book_response.data), read_only=True)
+        try:
+            settings = dict(book["Analysis mode"].values)
+            assert settings["Include subexposures"] == mode.title()
+            assert settings["Include reviewed preprints"] == "Yes"
+            assert settings["Preprint manifest SHA-256"] == preprint_manifest_stamp(ROOT)
+            rows = book["Source evidence"].values
+            fields = next(rows)
+            recovered = [dict(zip(fields, row)) for row in rows if row[fields.index("Preprint sources")]]
+            assert len(recovered) == 1 and recovered[0]["Exposure"] == "Vitamin B6"
+            assert json.loads(recovered[0]["Preprint details"])[0]["source"]["id"] == "PPR472232"
+        finally:
+            book.close()
+        pdf = client.get("/summary/plots/stroke/forest-protective-dietary", query_string=query)
+        assert pdf.status_code == 200 and pdf.data.startswith(b"%PDF")
+        archived = ROOT / "Plot/preprint_recovery" / f"subexposures_{mode}" / "preprints_included"
+        assert pdf.data != (archived / "cohort_latest/forest_protective_stroke_dietary.pdf").read_bytes()

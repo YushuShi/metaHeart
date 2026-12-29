@@ -789,6 +789,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `<span class="imputation-badge cases-estimated-badge" title="${escapeStudyHtml(explanation)}">${uiText('Cases estimated')}</span>`;
     }
 
+    function derivationBadges(study) {
+        const badges = [];
+        if (study.provisional_chatgpt?.status === 'provisional') {
+            badges.push('<span class="imputation-badge" title="Temporary reviewer selection. The original review is preserved.">Provisional ChatGPT estimate</span>');
+        }
+        const pair = study.sex_combination;
+        if (pair) {
+            const detail = pair.method + '. ' + pair.ci_method + '. ' + pair.measure + ' ' +
+                pair.effect.toFixed(3) + ' (' + pair.ci_lower.toFixed(3) + '–' + pair.ci_upper.toFixed(3) + ')';
+            badges.push('<span class="imputation-badge" title="' + escapeStudyHtml(detail) + '">Sex strata pooled once</span>');
+        }
+        if (/wald/i.test(String(study.ci_method || ''))) {
+            badges.push('<span class="imputation-badge" title="' + escapeStudyHtml(study.ci_method) + '">Derived Wald CI</span>');
+        }
+        return badges.join(' ');
+    }
+
     function directionImputationBadge(study) {
         if (!studyFlag(study, 'Effect Direction Imputed', 'effect_direction_imputed')) return '';
         const reason = study.effect_direction_imputation_reason || study['Effect Direction Imputation Reason']
@@ -816,6 +833,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         for (const study of new Set([...allStudies, ...currentStudies])) {
             study.cohort_latest_excluded = false;
             delete study.cohort_selection_reason;
+            delete study.sex_combination;
         }
     }
 
@@ -839,11 +857,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         const columns = [
             'Row', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
-            'Lower CI', 'Upper CI', 'P Value', 'Sample Size', 'Cases', 'Estimated Cases', 'Minimum Cases',
+            'Lower CI', 'Upper CI', 'CI calculation', 'Both-sex calculation', 'Provisional reviewer selection', 'P Value', 'Sample Size', 'Cases', 'Estimated Cases', 'Minimum Cases',
             'Cases Estimated', 'Case Estimation', 'Effect Direction Imputed', 'Effect Direction Imputation Reason',
             'Include subexposures', 'Source exposure', 'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
             'Direct Disease', 'Displayed Disease', 'Disease Hierarchy Inherited',
-            'Design', 'Timing', 'Continent', 'Gender', 'Ethnicity', 'Exposure Measurement', 'Original Exposure Measurement', 'Exposure Measurement Override', 'Exposure Measurement Policy', 'Journal', 'Year', 'Link',
+            'Design', 'Timing', 'Continent', 'Gender', 'Ethnicity', 'Exposure Measurement', 'Measurement Group', 'Measurement Detail', 'Original Exposure Measurement', 'Exposure Measurement Override', 'Exposure Measurement Policy', 'Journal', 'Year', 'Link',
             'Reference cumulative incidence (%)', 'Reference sex', 'Reference starting age', 'Reference observation years', 'Reference risk source', 'Reference disease definition'
         ].map(column => uiText(column));
         const rows = currentStudies.map((study, index) => {
@@ -859,6 +877,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 study['Effect Size'],
                 study['Lower CI'],
                 study['Upper CI'],
+                study.ci_method || '',
+                study.sex_combination ? JSON.stringify(study.sex_combination) : '',
+                study.provisional_chatgpt?.status === 'provisional' ? 'ChatGPT' : '',
                 study['P Value'],
                 study.Participants || study['Sample Size'],
                 study.Cases,
@@ -884,6 +905,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 demographicValue(study, ['Gender', 'gender', 'Sex', 'sex']),
                 demographicValue(study, ['Ethnicity', 'ethnicity']),
                 study.exposure_measurement_type || 'NA',
+                study.exposure_measurement_type === 'dietary_intake' ? 'Dietary intake or supplement'
+                    : study.exposure_measurement_type === 'human_biospecimen' ? 'Human biospecimen' : (study.exposure_measurement_type || 'NA'),
+                study.exposure_measurement_detail || '',
                 study.exposure_measurement_type_original || 'NA',
                 study.exposure_measurement_overridden === true,
                 study.exposure_measurement_policy ? JSON.stringify(study.exposure_measurement_policy) : '',
@@ -1018,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (measure !== 'All' && canonicalEffectMeasure(study['Effect Type']) !== measure) return false;
 
             const studyExpType = study.exposure_measurement_type || 'unclear';
-            if (exposureType === 'Dietary intake only') {
+            if (exposureType === 'Dietary intake or supplement') {
                 if (studyExpType !== 'dietary_intake') return false;
             } else if (exposureType === 'Human biospecimen only') {
                 if (studyExpType !== 'human_biospecimen') return false;
@@ -1309,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 || study.pool_in_disease_parent_meta_analysis === false
             );
             const jbiEntries = itemizedJbiEntries(study);
-            const isChecked = (study.cohort_latest_excluded !== true && !reviewHoldReason && !hierarchyNotSelected && parentProjectionIsPoolable && qualityIsEligible && eligibleEffectMeasurement && Number(study['Sample Size'] || study.Participants) > 0 && passesMinimum) ? 'checked' : '';
+            const isChecked = (study.cohort_latest_excluded !== true && !reviewHoldReason && !hierarchyNotSelected && parentProjectionIsPoolable && qualityIsEligible && eligibleEffectMeasurement && passesMinimum) ? 'checked' : '';
 
             // Build Exclusion Reason Title
             let unselectedReason = "";
@@ -1320,7 +1344,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 else if (hierarchyNotSelected && !isFair) unselectedReason = study.subexposure_pooling_reason || 'Not selected for pooling in this hierarchy view';
                 else if (!qualityIsEligible) unselectedReason = uiText('Excluded by default: JBI rating is below Moderate');
                 else if (!eligibleEffectMeasurement) unselectedReason = uiText('Excluded from meta-analysis: effect measurement must be RR, IRR, OR, or HR');
-                else if (isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
+                else if (minCases > 0 && isNaN(finalCasesVal)) unselectedReason = uiText('Excluded: Cases not specified or invalid');
                 else if (finalCasesVal < minCases) {
                     const isEst = isNaN(casesVal);
                     unselectedReason = uiText('Excluded: Cases < {minimum}{estimated}', {
@@ -1394,6 +1418,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             return '';
                         })()}
                         ${directionImputationBadge(study)}
+                        ${derivationBadges(study)}
                     </div>
                 </td>
                 <td>
@@ -1467,7 +1492,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }">
                         <option value="NA" ${(!study.exposure_measurement_type || study.exposure_measurement_type === 'NA') ? 'selected' : ''}>NA</option>
                         <option value="unclear" ${study.exposure_measurement_type === 'unclear' ? 'selected' : ''}>Unclear</option>
-                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>Dietary intake only</option>
+                        <option value="dietary_intake" ${study.exposure_measurement_type === 'dietary_intake' ? 'selected' : ''}>Dietary intake or supplement</option>
                         <option value="human_biospecimen" ${study.exposure_measurement_type === 'human_biospecimen' ? 'selected' : ''}>Biospecimen</option>
                     </select>
                     ${study.exposure_measurement_overridden === true ? '<br><small title="User-approved exposure classification; original measurement is retained in exported provenance." style="color:#456;">Project classification</small>' : ''}
@@ -1743,6 +1768,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 || ['PMID', 'Study', 'Effect Type', 'Gender', 'Direct Exposure', 'Direct Disease'].map(field => recordText(row[field])).join('|');
             const returned = new Map((data.studies || []).map(row => [recordKey(row), row]));
             const excluded = new Set(data.cohort_selection.excluded_record_keys || []);
+            const combined = new Map();
+            for (const pair of data.cohort_selection.population_selection?.combined || []) {
+                if (pair.retained) for (const key of pair.sources) combined.set(key, pair);
+            }
             window.CaseCounts.rememberSelection(currentStudies);
             for (const study of new Set([...allStudies, ...currentStudies])) {
                 const key = recordKey(study), updated = returned.get(key);
@@ -1751,7 +1780,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (!data.cohort_selection.enabled || updated?.cohort_selection_evaluated === true || excluded.has(key)) {
                     study.cohort_latest_excluded = excluded.has(key);
                     delete study.cohort_selection_reason;
-                    if (study.cohort_latest_excluded) study.cohort_selection_reason = 'A later publication from the same cohort was retained for this poolable comparison.';
+                    if (study.cohort_latest_excluded) study.cohort_selection_reason =
+                        data.cohort_selection.exclusion_reasons_by_key?.[key] || updated?.cohort_selection_reason ||
+                        'A later publication from the same cohort was retained for this poolable comparison.';
+                    study.sex_combination = combined.get(key) || null;
                 }
                 for (const field of ['Cohort Name', 'Cohort Publication Date', 'cohort_provenance']) {
                     if (updated && Object.hasOwn(updated, field)) study[field] = updated[field];

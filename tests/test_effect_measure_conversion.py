@@ -278,7 +278,7 @@ class EffectMeasureConversionTests(unittest.TestCase):
         self.assertEqual(male["Estimated Cases"], 486)
         self.assertEqual(female["Estimated Cases"], 317)
 
-    def test_pad_meta_analysis_uses_twenty_percent(self):
+    def test_pad_meta_analysis_uses_age_60_ten_year_risk(self):
         frame = pd.DataFrame([
             {"Study": "Study 1", "Effect Type": "RR", "Effect Size": 1.31, "Lower CI": 1.07, "Upper CI": 1.61},
             {"Study": "Study 2", "Effect Type": "OR", "Effect Size": 1.90, "Lower CI": 1.40, "Upper CI": 2.70},
@@ -298,11 +298,11 @@ class EffectMeasureConversionTests(unittest.TestCase):
         )
 
         self.assertNotIn("error", result)
-        self.assertEqual(result["headline"]["baseline_risk"], 0.20)
-        self.assertEqual(result["headline"]["baseline_risk_percent"], 20.0)
+        self.assertEqual(result["headline"]["baseline_risk"], 0.07900887)
+        self.assertEqual(result["headline"]["baseline_risk_percent"], 7.900887)
         self.assertGreater(result["headline"]["pooled_es"], 1)
 
-    def test_conversion_uses_row_direct_disease_and_gender_baseline(self):
+    def test_default_conversion_uses_the_selected_population_and_interval(self):
         frame = pd.DataFrame([
             {
                 "Study": "Male MI estimate viewed under CVD",
@@ -327,7 +327,7 @@ class EffectMeasureConversionTests(unittest.TestCase):
             generate_plots=False,
         )
 
-        expected = convert_ratio_to_rr(2.0, "OR", 0.1624)
+        expected = convert_ratio_to_rr(2.0, "OR", 0.24308319)
         displayed_parent_conversion = convert_ratio_to_rr(2.0, "OR", 0.5795)
         self.assertAlmostEqual(result["headline"]["pooled_es"], round(expected, 2))
         self.assertNotAlmostEqual(

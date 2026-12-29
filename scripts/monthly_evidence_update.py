@@ -4211,6 +4211,15 @@ def study_row(item: dict[str, Any]) -> dict[str, Any]:
         "Lower CI": lower,
         "Upper CI": upper,
         "P Value": p_value,
+        # Keep the test provenance available for reanalysis and exported results.
+        **{field: extraction[field] for field in (
+            "ci_confidence_level", "ci_method", "ci_imputed", "ci_source_p_value",
+            "ci_source_p_value_role", "ci_targets_selected_estimate", "p_value_method",
+            "p_value_reported_as", "p_value_relation", "p_value_is_exact", "p_value_test",
+            "p_value_type", "p_value_kind", "p_value_is_two_sided", "p_value_is_wald",
+            "p_value_is_two_sided_wald", "p_value_targets_selected_estimate",
+            "p_value_imputed", "wald_inputs_same_estimate", "p_source_ci_role",
+        ) if field in extraction},
         "Population": extraction.get("population") or "Human study population described in the cited article",
         "Location": extraction.get("location") or "NA",
         "Gender": extraction.get("gender") or "NA",

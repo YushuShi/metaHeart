@@ -137,12 +137,9 @@ def test_preprint_source_color_matches_native_summary_scatter_policy(tmp_path):
 def test_preprint_color_depends_on_selected_pooling_rows(monkeypatch):
     from types import SimpleNamespace
     repo = Path(__file__).resolve().parents[1]
-    if repo.name == 'metaHeart':
-        from cohort_pooling import _CONTEXT as context
-        context_field = 'rows'
-    else:
-        from analysis_settings_backend import _ACTIVE as context
-        context_field = 'pooled_plot_rows'
+    # This repository can be checked out under any deployment directory.
+    from cohort_pooling import _CONTEXT as context
+    context_field = 'rows'
     rows = [dict(Study='A', PMID='1', **{'Effect Size':.8, 'Lower CI':.7, 'Upper CI':.9,
              'Effect Type':'RR', 'Quality Score':'Good', 'preprint_derived':True, 'Design':'RCT', 'converted_ES':1.2}),
             dict(Study='B', PMID='2', **{'Effect Size':.8, 'Lower CI':.7, 'Upper CI':.9,
@@ -152,8 +149,7 @@ def test_preprint_color_depends_on_selected_pooling_rows(monkeypatch):
         context.get()[context_field] = list(selected)
         return {'headline': {'pooled_es': .8}}
     namespace = {'meta_analysis': SimpleNamespace(perform_meta_analysis=engine)}
-    if repo.name == 'metaHeart':
-        namespace['resolve_incidence'] = lambda *args: None
+    namespace['resolve_incidence'] = lambda *args: None
     scope = {'disease': 'Example disease', 'endpoint': 'Incidence'}
     options = {'keep_latest_cohort': True}
     assert summary._pool(namespace, repo, scope, 'Vitamin D', rows, {'p0':.1}, options, False) == (.8, 1, False, summary.trial_direction([], .8))

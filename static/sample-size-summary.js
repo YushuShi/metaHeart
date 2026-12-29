@@ -157,7 +157,7 @@
         xmax += xpad; ymin -= ypad;
         const x = value => box.left + (value - xmin) / (xmax - xmin) * plotWidth;
         const y = value => box.top + (ymax - value) / (ymax - ymin) * plotHeight;
-        const svg = svgNode('svg', {viewBox: `0 0 ${width} ${height}`, class: 'sample-chart', role: 'img', 'aria-label': `${panel.measurement === 'dietary' ? 'Dietary only' : 'All exposure measurements'}, ${panel.design}: ${axisLabel} versus log base 10 of required total sample size.`});
+        const svg = svgNode('svg', {viewBox: `0 0 ${width} ${height}`, class: 'sample-chart', role: 'img', 'aria-label': `${panel.measurement === 'dietary' ? 'Dietary intake or supplement' : 'All exposure measurements'}, ${panel.design}: ${axisLabel} versus log base 10 of required total sample size.`});
         for (let i = 0; i <= 5; i++) {
             const xv = xmin + i / 5 * (xmax - xmin), yv = ymin + i / 5 * (ymax - ymin);
             svg.append(svgNode('line', {x1: box.left, y1: y(yv), x2: width - box.right, y2: y(yv), stroke: '#e3e9ee'}));
@@ -256,7 +256,7 @@
     }
     function renderPanel(panel, maximumSampleSize, existingChart) {
         const card = element('article', undefined, 'sample-plot-card');
-        const title = `${panel.measurement === 'dietary' ? 'Dietary only' : 'All exposure measurements'} · ${panel.design === 'retrospective' ? 'Retrospective' : 'Prospective'}`;
+        const title = `${panel.measurement === 'dietary' ? 'Dietary intake or supplement' : 'All exposure measurements'} · ${panel.design === 'retrospective' ? 'Retrospective' : 'Prospective'}`;
         card.append(element('h2', title));
         const measure = panel.effect_label || panel.effect_measure || (panel.design === 'retrospective' ? 'OR' : 'RR');
         const logRatio = ['RR', 'OR'].includes(measure.toUpperCase());

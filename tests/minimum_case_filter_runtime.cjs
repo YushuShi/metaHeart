@@ -42,7 +42,7 @@ for (const rareEvent of [false, true]) for (const risk of [null, .1]) for (const
         analysisEndpointValue:()=>'Incidence',isIncidenceEndpoint:()=>true,
         selectedDiseaseValue:()=>'Example disease',studyBaselineRisk:()=>risk,
         demographicValue:()=>'-',localizedStudyValue:value=>value||'-',
-        caseEstimationBadge:()=>'',directionImputationBadge:()=>'',
+        caseEstimationBadge:()=>'',directionImputationBadge:()=>'',derivationBadges:()=>'',
         escapeStudyHtml:String,escapeHtml:String,escapeSourceText:String,numericInputValue:value=>value??'',
         studyOriginalEffect:row=>({type:row['Effect Type'],size:row['Effect Size'],lower:row['Lower CI'],upper:row['Upper CI']}),
         studyConvertedEffect:row=>({type:'RR',size:row['Effect Size'],lower:row['Lower CI'],upper:row['Upper CI']}),

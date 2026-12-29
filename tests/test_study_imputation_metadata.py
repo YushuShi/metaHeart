@@ -103,9 +103,10 @@ class StudyImputationMetadataTests(unittest.TestCase):
         self.assertNotIn('error', result)
         for study in result['studies']:
             self.assertIsNone(study['Cases'])
-            self.assertEqual(study['Estimated Cases'], 249)
+            self.assertEqual(study['Estimated Cases'], 23)
             self.assertTrue(study['Effect Direction Imputed'])
-            self.assertEqual(study['Case Estimation']['basis'], 'reported_overall')
+            self.assertEqual(study['Case Estimation']['age'], 60)
+            self.assertEqual(study['Case Estimation']['years'], 10)
 
     def test_cached_api_reconstructs_case_estimates_and_exposes_direction_flag(self):
         cached = {'canonical_track': 'chatgpt', 'studies': [{

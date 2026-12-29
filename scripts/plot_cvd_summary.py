@@ -79,7 +79,7 @@ def build_figure(payload, dataset, rows, language='en', page=None):
     for spine in ax.spines.values():
         spine.set_visible(False)
     fig.text(.04, 1-.27/height, 'MetaHeart · ' + t('Summary across CVDs'), fontsize=15, va='top', color='#382C29')
-    subtitle = t('All exposure measurements' if dataset == 'combined' else 'Dietary intakes only')
+    subtitle = t('All exposure measurements' if dataset == 'combined' else 'Dietary intake or supplement')
     subtitle += ' · ' + t('Include subexposures: {mode}', mode=t('Yes' if payload['include_subexposures'] == 'yes' else 'No'))
     if page:
         subtitle += ' · ' + t('Page {page} of {pages}', page=page[0], pages=page[1])

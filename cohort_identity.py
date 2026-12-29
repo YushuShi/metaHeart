@@ -1,8 +1,8 @@
-"""Conservative, optional cohort selection without altering recorded evidence.
+"""Identify cohorts and select eligible estimates without altering saved records.
 
-The registry is additive metadata. Unknown identities/dates and overlapping date
-intervals are retained. Cohort rounds stay distinct; inseparable multi-cohort estimates remain whole.
-Definitely older reports overlapping an accepted newer cohort are excluded. Apply selection only after ordinary eligibility checks.
+Inventories preserve date ties. For an actual pool, count overlapping populations
+once even where publication dates cannot be ordered exactly. Apply selection
+after eligibility, measurement and sex filters.
 """
 from __future__ import annotations
 
@@ -22,6 +22,72 @@ _UNKNOWN = {'', 'na', 'n/a', 'none', 'null', 'unknown', 'not reported', 'not spe
 _NAME_FIELDS = ('cohort_names', 'Cohort Names', 'cohort_name', 'Cohort Name', 'Cohort name', 'Study Name', 'Study name', 'study_name', 'Cohort', 'cohort')
 _DATE_FIELDS = ('Cohort Publication Date', 'publication_date', 'Publication Date', 'Publication date', 'pub_date', 'PubDate', 'Year', 'year', 'Publication Year')
 _STRATA = (('Exposure', 'exposure', 'exposure_name'), ('Disease', 'disease', 'disease_name', 'outcome'), ('Endpoint', 'endpoint', 'Outcome Type', 'outcome_type'))
+
+# Explicit variants in the saved registry. Match entire labels so an acronym
+# does not erase a study arm, cohort generation or geographic subcohort.
+_LABELS = (
+    ('aric', r'atherosclerosis risk in communities(?: study)?(?: aric)?'),
+    ('chs', r'cardiovascular health study(?: chs)?'),
+    ('hpfs', r'health professional s follow up study'),
+    ('cardia', r'coronary artery risk development in young adults(?: study)?(?: cardia)?'),
+    ('regards', r'reasons for geographic and racial differences in stroke(?: regards)?(?: study)?'),
+    ('interstroke', r'interstroke study'),
+    ('attica study', r'attica(?: epidemiological)? cohort study'),
+    ('caerphilly study', r'caerphilly(?: prospective)?(?: cohort)?(?: study)?'),
+    ('chns', r'china health(?: and)? nutrition survey(?: chns)?'),
+    ('ckb', r'china kadoorie biobank(?: ckb)?'),
+    ('cric', r'chronic renal insufficiency cohort(?: study)?'),
+    ('cohort of swedish men', r'cohort of swedish men study'),
+    ('diet cancer and health', r'(?:danish )?diet cancer and health(?: cohort)?(?: study)?'),
+    ('epic norfolk', r'european prospective investigation into cancer norfolk'),
+    ('fhs', r'framingham heart study(?: fhs)?'),
+    ('framingham offspring', r'framingham offspring(?: heart)?(?: study| cohort)?'),
+    ('kihd', r'kuopio isch(?:a)?emic heart disease(?: risk factor| prospective)?(?: cohort)?(?: study)?'),
+    ('prevend', r'prevend study|prevention of renal and vascular end stage disease(?: study)?'),
+    ('pure', r'prospective urban(?: and)? rural epidemiology(?: pure)? study'),
+    ('sun project', r'(?:seguimiento universidad de navarra )?sun(?: cohort| project)?'),
+    ('tlgs', r'tehran lipid and glucose study(?: tlgs)?'),
+    ('jphc', r'japan public health center based prospective cohort study'),
+    ('jphc 1', r'japan public health center based study cohort 1'),
+    ('jphc 2', r'japan public health center based study cohort 2'),
+)
+_LABEL_PATTERNS = tuple((label, re.compile(pattern)) for label, pattern in _LABELS)
+
+# The extraction schema and legacy saved tables name the same contrast and
+# model in different ways. Use the same aliases for ranking and sex matching.
+_ESTIMATE_LABELS = {
+    'contrast': ('comparison_type', 'Comparison Type', 'Comparison', 'comparison',
+                 'contrast', 'Contrast', 'exposure_contrast'),
+    'exposed': ('comparison_group', 'exposure_category', 'Comparison Group', 'Exposure Category'),
+    'reference': ('reference_group', 'reference_category', 'Reference Group', 'Reference Category'),
+    'model': ('Model', 'model', 'model_number'),
+    'adjustment_model': ('adjustment_model', 'adjusted_model', 'Adjustment Model', 'Adjusted Model'),
+    'adjustment': ('adjustment_level', 'Adjustment Level', 'adjustment', 'Adjustment'),
+}
+
+# Only these extraction fields can fill missing labels in a public projection.
+# Keep each alias group together so a nested value cannot override a row that
+# already supplies the same information under another name.
+_REPLAY_FIELDS = (
+    *_ESTIMATE_LABELS.values(),
+    ('highest_vs_lowest', 'is_highest_vs_lowest'),
+    ('Effect Direction Imputed', 'effect_direction_imputed', 'direction_imputed'),
+    ('adjusted_for', 'Adjusted For', 'covariates', 'adjustment_variables'),
+    ('fully_adjusted', 'most_fully_adjusted', 'Fully Adjusted'),
+    ('effect_is_adjusted', 'effect_adjusted', 'Effect Is Adjusted', 'adjusted', 'Adjusted'),
+    ('Primary Estimate', 'primary_estimate'),
+    ('unit', 'exposure_unit'), ('scale',), ('follow_up', 'followup_years', 'time_point'),
+    ('Subgroup', 'subgroup', 'subgroup_name'), ('Stratum', 'stratum'),
+)
+
+# Fields retained when preparing compact rows for a CVD summary.
+RANK_FIELDS = (
+    *(alias for aliases in _REPLAY_FIELDS for alias in aliases),
+    '_sex_priority', 'combined_source_extraction',
+    'subexposure_inherited', 'Displayed Exposure', 'Direct Exposure',
+    'independent_population_id', 'Independent Population ID', 'preprint_context_id',
+    'PMCID', 'DOI', 'doi', 'publication_id', 'effect_record_id', 'Effect ID',
+)
 
 
 def _text(value):
@@ -64,7 +130,7 @@ def normalize_cohort_name(value):
     # Separate redundant Arabic/Roman round annotations without changing years.
     name = re.sub(r'(?<=[1-4])(?=i{1,3}\b|iv\b)', ' ', name)
     name = re.sub(r'(?<=[a-z])(?=[1-4]\b)', ' ', name)
-    if name in _UNKNOWN:
+    if name in _UNKNOWN or name in {'n a', 'unspecified', 'not available', 'unnamed', 'unknown cohort', 'not applicable'}:
         return ''
     # Parenthesized acronyms and written names must map to the same identity.
     aliases = (
@@ -96,7 +162,7 @@ def normalize_cohort_name(value):
         return 'nhs ' + suffix
     name = re.sub(r'\b(i|ii|iii|iv)\b', lambda m: {'i':'1','ii':'2','iii':'3','iv':'4'}[m.group()], name)
     name = re.sub(r'\b([1-4]) \1\b', r'\1', name)
-    return name
+    return next((label for label, pattern in _LABEL_PATTERNS if pattern.fullmatch(name)), name)
 
 
 def _pmid(row):
@@ -157,8 +223,13 @@ def _date_interval(value):
 def _cohort_values(row, record):
     by_record = record.get('row_cohort_names', {})
     if isinstance(by_record, dict):
-        for field in ('Effect ID', 'effect_record_id', 'Screening Record ID', 'record_id', 'context_id'):
-            record_id = _text(row.get(field))
+        # Matched sex strata were grouped on the same verified identity.
+        # Keep that identity even when the derived estimate has a new ID.
+        sources = row.get('_sex_source_keys')
+        ids = list(sources) if isinstance(sources, (list, tuple)) else []
+        ids.extend(_text(row.get(field)) for field in
+                   ('Effect ID', 'effect_record_id', 'Screening Record ID', 'record_id', 'context_id'))
+        for record_id in ids:
             specific = by_record.get(record_id) if record_id else None
             if isinstance(specific, dict) and 'cohort_names' in specific:
                 specific = specific['cohort_names']
@@ -209,19 +280,255 @@ def _stratum(row, group_fields):
     return tuple(next((_text(row.get(k)).casefold() for k in keys if _text(row.get(k))), '') for keys in groups)
 
 
+def _first_known(row, *fields):
+    for field in fields:
+        value = row.get(field)
+        if _text(value).casefold() not in _UNKNOWN | {'-', '<na>'}:
+            return value
+    return None
+
+
+def _publication(row):
+    pmid = _pmid(row)
+    if pmid.casefold() not in _UNKNOWN | {'-', '<na>'}:
+        return pmid
+    doi = _first_known(row, 'DOI', 'doi', 'preprint_doi')
+    if doi:
+        return 'doi:' + re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)', '', _text(doi).casefold())
+    return _text(_first_known(row, 'PMCID', 'publication_id', 'preprint_context_id')).casefold()
+
+
+def _independent_population(row):
+    return _text(_first_known(row, 'independent_population_id', 'Independent Population ID')).casefold()
+
+
+def population_key(row, repo_root=None):
+    """Group candidates within a paper, independent of sex, model, effect and N.
+
+    The caller has already selected a target and must match exposure, contrast
+    and outcome before combining strata. Never pair anonymous rows by title.
+    """
+    names, _ = _identity(row, load_registry(repo_root))
+    return (_publication(row) or ('anonymous', id(row)), names, _independent_population(row))
+
+
+def _truth(value):
+    return _text(value).casefold() in {'true', 'yes', '1', '1.0'}
+
+
+def _normalized_label(value):
+    return re.sub(r'[_\s–—-]+', ' ', _text(value).casefold())
+
+
+def _contrast_rank(label):
+    """Distinguish explicit extreme contrasts from intermediate and continuous ones."""
+    if not label:
+        return 2
+    if re.search(r'\b(?:highest|top|uppermost|maximum|last)\b', label) and re.search(
+            r'\b(?:lowest|bottom|lowermost|minimum|first|never|none|non ?users?)\b', label):
+        return 0
+    # Respect a specified number of categories: Q4 vs Q1 is not the
+    # highest comparison when there is an eligible fifth quintile.
+    for name, last in (('tertile', 3), ('quartile', 4), ('quintile', 5), ('decile', 10)):
+        if name in label:
+            members = re.findall(r'\b(?:' + name + r's?|[qtd])\s*(\d+)\b|\b(\d+)(?:st|nd|rd|th)?\s*' + name, label)
+            if members:
+                levels = {int(a or b) for a, b in members}
+                return 0 if {1, last}.issubset(levels) else 2
+    # Bare Q4 and Q5 both occur as extreme contrasts. An explicit endpoint
+    # outranks an ambiguous one; a larger endpoint wins within one spelling.
+    for unit, last in (('q', 5), ('t', 3), ('d', 10)):
+        levels = {int(level) for level in re.findall(r'\b' + unit + r'\s*(\d+)\b', label)}
+        if 1 in levels:
+            if last in levels:
+                return 0
+            if unit == 'q' and 4 in levels:
+                return 1
+    if re.search(r'\b(?:per|continuous|increment|increase|decrease|standard deviation)\b', label):
+        return 2
+    if re.search(r'\b(?:yes|ever|users?|use|present|current)\s+(?:vs\.?|versus|compared (?:with|to))\s+(?:no|never|non ?users?|absence|none)\b', label):
+        return 0
+    if re.search(r'\bhigh(?:er)?\b', label) and re.search(r'\blow(?:er)?\b', label):
+        return 1
+    return 2
+
+
+def estimate_field(row, *aliases):
+    """Prefer explicit source-row metadata, falling back to its saved extraction."""
+    value = _first_known(row, *aliases)
+    if value is not None:
+        return value
+    extraction = row.get('combined_source_extraction')
+    if isinstance(extraction, dict):
+        return _first_known(extraction, *aliases)
+
+
+def estimate_labels(row):
+    return {name: estimate_field(row, *aliases) for name, aliases in _ESTIMATE_LABELS.items()}
+
+
+def public_estimate_row(row):
+    """Retain replay metadata without publishing the nested source extraction."""
+    output = dict(row)
+    source = output.pop('combined_source_extraction', None)
+    if not isinstance(source, dict):
+        return output
+    for aliases in _REPLAY_FIELDS:
+        if _first_known(output, *aliases) is not None:
+            continue
+        value = _first_known(source, *aliases)
+        if isinstance(value, dict) and aliases[0] == 'adjusted_for':
+            # Only the set of variable names is used when ranking models.
+            value = list(value)
+        if isinstance(value, (list, tuple)):
+            if not all(isinstance(item, (str, int, float)) for item in value):
+                continue
+            value = list(value)
+        elif not isinstance(value, (str, int, float)):
+            continue
+        output[aliases[0]] = value
+    return output
+
+
+def _category_rank(comparison, exposed, reference):
+    # A generic comparison label such as "categorical" may carry the actual
+    # exposure and reference levels separately. Ignore default higher/lower
+    # labels when a dose-response or intermediate contrast is explicit.
+    if exposed and reference and re.fullmatch(
+            r'(?:categorical|category|categories|quantiles?|quintiles?|quartiles?|'
+            r'tertiles?|deciles?|binary|dichotomous|comparison|contrast|groups?)?', comparison):
+        if exposed.isdigit() and reference.isdigit() and re.fullmatch(
+                r'(?:quintile|quartile|tertile|decile)s?', comparison):
+            unit = comparison.rstrip('s')
+            return _contrast_rank(f'{unit} {exposed} vs {unit} {reference}')
+        return _contrast_rank(f'{comparison} {exposed} vs {reference}')
+    return _contrast_rank(comparison)
+
+
+def estimate_rank(row):
+    """Lower sorts first. Never use magnitude, P value, CI width or sample size."""
+    def field(*aliases):
+        return estimate_field(row, *aliases)
+
+    try:
+        sex = int(field('_sex_priority') or 0)
+    except (TypeError, ValueError, OverflowError):
+        sex = 0
+    # Keep the direct parent in preference to a projected child when both fit.
+    direct = _normalized_label(field('Direct Exposure'))
+    displayed = _normalized_label(field('Displayed Exposure'))
+    inherited = _truth(field('subexposure_inherited')) or bool(direct and displayed and direct != displayed)
+    labels = {k: _normalized_label(v) for k, v in estimate_labels(row).items()}
+    comparison = labels['contrast']
+    imputed = _truth(field('Effect Direction Imputed', 'effect_direction_imputed', 'direction_imputed'))
+    contrast = 0 if _truth(field('highest_vs_lowest', 'is_highest_vs_lowest')) else (
+        2 if imputed else _category_rank(comparison, labels['exposed'], labels['reference']))
+    covariates = field('adjusted_for', 'Adjusted For', 'covariates', 'adjustment_variables')
+    description = ' '.join((labels['model'], labels['adjustment_model'], labels['adjustment'], comparison))
+    if (_truth(field('fully_adjusted', 'most_fully_adjusted', 'Fully Adjusted')) or
+            re.search(r'\b(?:fully|most|maximally|fully multivariable) adjusted\b', description) or
+            any(labels[k] in {'full', 'fully', 'maximal'} for k in ('adjustment', 'adjustment_model', 'model'))):
+        adjusted = 0
+    elif re.search(r'\b(?:unadjusted|crude|univariable|univariate)\b', description):
+        adjusted = 4
+    elif re.search(r'\b(?:multivaria(?:te|ble)|multiple covariates|mutually adjusted)\b', description):
+        adjusted = 1
+    elif (covariates or _truth(field('effect_is_adjusted', 'effect_adjusted', 'Effect Is Adjusted',
+                                    'adjusted', 'Adjusted')) or re.search(r'\badjusted\b', description)):
+        adjusted = 2
+    else:
+        adjusted = 3
+    count = len(covariates) if isinstance(covariates, (list, tuple, dict)) else 0
+    primary = _truth(field('Primary Estimate', 'primary_estimate'))
+    stable_id = _text(field('Effect ID', 'effect_record_id', 'record_id', 'Screening Record ID'))
+    return sex, int(inherited), contrast, adjusted, -count, int(not primary), stable_id
+
+
+def _same_population(left, right, identities, papers, independents):
+    left_names, right_names = identities[left][0], identities[right][0]
+    common = set(left_names).intersection(right_names)
+    same_article = bool(papers[left] and papers[left] == papers[right])
+    if same_article:
+        # A reported whole-population coefficient cannot be pooled with one
+        # of its constituent strata. Only respect explicit disjoint groups.
+        if independents[left] and independents[right] and independents[left] != independents[right]:
+            return False
+        return bool(common or not left_names or not right_names)
+    return bool(common)
+
+
+def _select_pool(rows, identities, audit):
+    """Greedy publication selection inside exactly one eligible analysis."""
+    papers = [_publication(row) for row in rows]
+    independents = [_independent_population(row) for row in rows]
+    ranks = [estimate_rank(row) for row in rows]
+    # A publication's verified date applies to all of its eligible estimates.
+    publication_dates = {}
+    for paper, (_, interval) in zip(papers, identities):
+        if paper and interval:
+            previous = publication_dates.get(paper)
+            if previous is None or interval[1]-interval[0] < previous[1]-previous[0]:
+                publication_dates[paper] = interval
+    dates = [publication_dates.get(paper, interval) for paper, (_, interval) in zip(papers, identities)]
+
+    def priority(i):
+        interval = dates[i]
+        start = interval[0].toordinal() if interval else 0
+        width = (interval[1] - interval[0]).days if interval else 0
+        # If dates cannot be ordered, use the clinical rank and stable
+        # publication identifier as explicit tie-breaks, never the effect.
+        return (-start, width, ranks[i][:-1], -len(identities[i][0]), papers[i], ranks[i][-1])
+
+    accepted = []
+    for i in sorted(range(len(rows)), key=priority):
+        winner = next((j for j in accepted if _same_population(i, j, identities, papers, independents)), None)
+        if winner is None:
+            accepted.append(i)
+            continue
+        j = winner
+        publication = papers[i] and papers[i] == papers[j]
+        ambiguous = not publication and (not dates[i] or not dates[j] or dates[j][0] <= dates[i][1])
+        if publication:
+            method = 'same_publication'
+            reason = 'A preferred estimate from the same article and population is retained for this analysis.'
+        elif ambiguous:
+            method = 'date_tiebreak'
+            reason = ('Publication dates are tied, incomplete or missing. One report is retained to avoid '
+                      'counting the cohort twice, using available date, estimate priority and stable IDs.')
+        else:
+            method = 'later_publication'
+            reason = 'A later eligible publication from the same cohort was retained for this analysis.'
+        names = set(identities[i][0])
+        kept = set(identities[j][0])
+        audit['excluded'].append({
+            'row_index': i, 'pmid': _pmid(rows[i]), 'cohort_ids': sorted(names),
+            'overlapping_cohort_ids': sorted(names & kept), 'retained_cohort_ids': sorted(kept),
+            'publication_date_interval': [str(x) for x in dates[i] or ()],
+            'retained_publication_date_interval': [str(x) for x in dates[j] or ()],
+            'retained_pmid': _pmid(rows[j]), 'retained_row_index': j,
+            'retained_effect_id': ranks[j][-1], 'selection_method': method, 'reason': reason,
+        })
+    audit.update(
+        enabled=True, retained_rows=len(accepted), excluded_rows=len(audit['excluded']),
+        policy='latest_eligible_publication_once_per_overlapping_cohort; sex_then_direct_exposure_then_extreme_contrast_then_adjustment; tied_dates_resolved',
+        date_tiebreaks=sum(x['selection_method'] == 'date_tiebreak' for x in audit['excluded']),
+    )
+    return [rows[i] for i in sorted(accepted)], audit
+
+
 def select_latest_cohort_records(rows, enabled=True, repo_root=None, group_fields=None):
     """Return retained rows and a complete selection audit, never mutate inputs.
 
-    Rows of one paper at the newest date are kept together. Tied/overlapping
-    dates of different papers and unknown identities or dates remain included.
-    ``group_fields=[]`` is appropriate when the caller already selected a
-    single poolable stratum. The default protects exposure/outcome strata; pass explicit sex fields only when intentionally separating cohorts by sex.
+    Pass group_fields=[] for a single pool. In this mode cohort selection
+    is mandatory, including for callers still passing the old opt-out flag.
+    Inventory views can still show every candidate or retain ambiguous ties.
     """
     rows = list(rows)
     audit = {'enabled': bool(enabled), 'input_rows': len(rows), 'retained_rows': len(rows), 'excluded_rows': 0,
              'unknown_cohort_rows': 0, 'unknown_date_rows': 0, 'multi_cohort_rows': 0, 'excluded': [],
              'policy': 'newest_first_publication_per_overlapping_identified_cohort_and_poolable_stratum; combined_estimates_whole; unknowns_and_ties_retained'}
-    if not enabled:
+    pool = group_fields == [] or group_fields == ()
+    if not enabled and not pool:
         return rows, audit
     registry = load_registry(repo_root)
     identities = [_identity(row, registry) for row in rows]
@@ -235,6 +542,8 @@ def select_latest_cohort_records(rows, enabled=True, repo_root=None, group_field
             groups.setdefault(_stratum(rows[i], group_fields), []).append(i)
         if len(names) > 1:
             audit['multi_cohort_rows'] += 1
+    if pool:
+        return _select_pool(rows, identities, audit)
     excluded = set()
     for indices in groups.values():
         # Prefer the newest usable publication before considering older reports.

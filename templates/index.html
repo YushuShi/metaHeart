@@ -127,13 +127,12 @@
                         <label for="filter-exposure-type">Exposure Measurement</label>
                         <select id="filter-exposure-type">
                             <option value="Anything">Anything</option>
-                            <option value="Dietary intake only">Dietary intake only</option>
+                            <option value="Dietary intake or supplement">Dietary intake or supplement</option>
                             <option value="Human biospecimen only">Human biospecimen only</option>
                         </select>
                     </div>
                     <div class="filter-group cohort-control evidence-filter--cohort">
-                        <label for="evidence-keep-latest-cohort">Records from same cohort</label>
-                        <select id="evidence-keep-latest-cohort" data-cohort-setting><option value="false">All eligible records</option><option value="true">Latest eligible publication only</option></select>
+                        <span id="evidence-keep-latest-cohort" data-cohort-policy>Latest eligible publication per cohort</span>
                     </div>
                 </div>
                 <div class="evidence-actions" role="group" aria-label="Evidence actions">
@@ -331,7 +330,7 @@
     </main>
 
     <script src="/static/case-counts.js?v=20260918"></script>
-    <script src="/static/script.js?v=20261018-recorded-design"></script>
+    <script src="/static/script.js?v=20261228-eligibility"></script>
     <script src="/static/plot_controls.js?v=forest-download-20260915"></script>
 </body>
 

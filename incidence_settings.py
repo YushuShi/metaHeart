@@ -224,7 +224,9 @@ def normalize_settings(values):
         latest = latest.lower() in {'true', 'yes', '1'}
     if not isinstance(latest, bool):
         raise ValueError('keep_latest_cohort must be true or false.')
-    settings['keep_latest_cohort'] = latest
+    # Legacy links may still send false. Repeated participants cannot be
+    # treated as independent contributions to a pooled estimate.
+    settings['keep_latest_cohort'] = True
     from preprint_ui import request_bool
     settings['include_preprints'] = request_bool(settings.get('include_preprints', False))
     for field, choices in [('baseline_source', ('csv', 'manual')),

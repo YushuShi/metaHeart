@@ -1,3 +1,4 @@
+import hashlib
 import inspect
 import json
 import tempfile
@@ -345,7 +346,8 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
         self.assertIn("ax.annotate", source)
         self.assertIn("exposure_label", source)
         self.assertIn('color=label["color"]', source)
-        self.assertIn('color = CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])', source)
+        self.assertIn('CATEGORY_COLORS.get(category, CATEGORY_COLORS["Other"])', source)
+        self.assertIn('row.get("Preprint sources"', source)
         self.assertIn("point and label colors identify exposure groups", plot_text("effect_diagnostic_caption", "en"))
         self.assertIn('textcoords="offset points"', source)
         self.assertIn("finish_diagnostic", source)
@@ -456,7 +458,7 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
     def test_summary_route_serves_declared_localized_pdf(self):
         filename = "forest_protective_stroke.pdf"
         with tempfile.TemporaryDirectory() as temporary:
-            plot_root = Path(temporary) / "Plot"
+            plot_root = Path(temporary) / "Plot" / "cohort_latest"
             localized = plot_root / "locales" / "zh-CN" / filename
             localized.parent.mkdir(parents=True)
             (plot_root / filename).write_bytes(b"english-pdf")
@@ -465,6 +467,11 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
             manifest_path.write_text(
                 json.dumps(
                     {
+                        "keep_latest_cohort": True,
+                        "cohort_registry_sha256": hashlib.sha256(
+                            (REPO_ROOT / "data/cohort_registry.json").read_bytes()).hexdigest(),
+                        "cohort_record_metadata_sha256": hashlib.sha256(
+                            (REPO_ROOT / "data/cohort_record_metadata.json").read_bytes()).hexdigest(),
                         "scopes": {
                             "stroke": {
                                 "plots": {
@@ -484,8 +491,8 @@ class SummaryPlotLocalizationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with (
-                patch.object(web_app, "PLOT_DIR", str(plot_root)),
-                patch.object(web_app, "SUMMARY_MANIFEST_FILE", str(manifest_path)),
+                patch.object(web_app, "PLOT_DIR", str(plot_root.parent)),
+                patch.object(web_app, "SUMMARY_MANIFEST_FILE", str(plot_root.parent / "summary_manifest.json")),
             ):
                 client = web_app.app.test_client()
                 response = client.get(

@@ -1,4 +1,4 @@
-"""Offline, auditable quantitative completion under the 2026-09-05 protocol.
+"""Offline, auditable quantitative completion under the 2026-12-28 protocol.
 
 No source excerpts are invented and no eligibility/JBI decisions are changed.
 The saved raw extraction remains the source; these are effective assumptions.
@@ -11,16 +11,25 @@ from statistics import NormalDist
 from scripts.p_value_guard import retract_trend_ci, trend_evidence
 from scripts.pmid14717057_adjudication import adjudicated_contrast_p
 
-VERSION = 'relaxed-poolability-2026-09-05-v2'
+VERSION = 'relaxed-poolability-2026-12-28-v3'
 Z95 = NormalDist().inv_cdf(.975)
 POLICY_INSTRUCTIONS = '''
-QUANTITATIVE POOLABILITY POLICY (2026-09-05, takes precedence over older field requirements):
-Total sample size is required; exact cases are optional and must not be invented.
+QUANTITATIVE POOLABILITY POLICY (2026-12-28, takes precedence over older field requirements)
+Both total sample size and case counts are optional. Never invent counts or
+substitute enrollment N for the relevant model. Return null if unavailable.
+Choose the highest versus lowest eligible exposure categories first, then the
+most fully adjusted model for that contrast. Never rank by effect magnitude.
+Classify the actual measurement for that estimate. Food, beverage, supplement
+and total intake are intake measurements. A concentration measured in a
+human specimen is a biospecimen measurement even for a dietary nutrient.
 Exposure unit and scale, adjustment model, subgroup/stratum and direct exposure
 measurement may be null/NA. Missing optional fields never alone require R3.
-For RR/OR/HR/IRR, a CI OR an exact two-sided p-value for the selected estimate
-suffices. Preserve inequalities; never turn a bound, trend, interaction or
-one-sided p into an exact coefficient p. Code completes Wald uncertainty.
+For RR/OR/HR/IRR, prefer the reported CI. If absent, only an exact two-sided
+Wald p value for the chosen coefficient can supply the CI. Return true for
+p_value_is_two_sided_wald only when the article establishes both the Wald
+method and two-sided testing. Use null if unknown. Identify the source in
+the p-value evidence. Preserve inequalities. Bounds, trend, interaction,
+global or one-sided tests cannot supply the interval.
 Assume an unstated CI level is 95%. When only CI bounds are available code uses
 the geometric midpoint on the ratio scale. For a CI reported on the log-ratio
 scale, return exponentiated bounds (and exponentiated midpoint if no estimate).
@@ -75,6 +84,96 @@ def prefer_adjusted(records):
             else:
                 selected.append((i,r))
     return [r for _,r in sorted(selected)]
+
+
+_EXACT_P = re.compile(
+    r"(?:(?:p(?:[- ]?value)?\s*)?[:=]?\s*)"
+    r"((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", re.I)
+_NON_WALD = re.compile(
+    r"[<>≤≥≈~]|\b(?:trend|interaction|heterogeneity|homogeneity|global|omnibus|"
+    r"non[- ]?linearity|curvature|likelihood[- ]?ratio|log[- ]?rank|joint|ANOVA|"
+    r"chi[- ]?squared?|LRT|score test|Wald omnibus|non[- ]?Wald|one[- ]?(?:sided|tailed)|"
+    r"less than|greater than|at (?:most|least)|approximately|about|not exceeding|"
+    r"(?:did|does) not exceed|not significant|adjusted p[- ]?value|overall test)\b", re.I)
+
+
+def _literal_p(value):
+    if value is None or isinstance(value, bool):
+        return None
+    m = _EXACT_P.fullmatch(str(value).strip().replace('−', '-'))
+    if not m:
+        return None
+    p = float(m[1])
+    return p if 0 < p < 1 else None
+
+
+def exact_two_sided_wald_p(extraction):
+    """Require affirmative same-coefficient and two-sided Wald provenance."""
+    e = extraction
+    if not isinstance(e, dict):
+        return False
+    p = _literal_p(e.get('p_value'))
+    if p is None or e.get('p_value_imputed') or e.get('p_value_is_exact') is False:
+        return False
+    target = [e.get(key) for key in ('wald_inputs_same_estimate', 'p_value_targets_selected_estimate')]
+    if not any(x is True for x in target) or any(x is False for x in target):
+        return False
+    if str(e.get('p_value_relation') or '').strip().casefold() not in {'', '=', 'eq', 'equal', 'exact'}:
+        return False
+    evidence = (e.get('evidence') or {}).get('p_value') or {}
+    quote = evidence.get('excerpt') if isinstance(evidence, dict) else evidence
+    reported = e.get('p_value_reported_as')
+    text = ' '.join(str(v or '') for v in (
+        e.get('p_value_method'), e.get('p_value_test'), e.get('p_value_type'),
+        e.get('p_value_kind'), e.get('p_value_sidedness'), reported, quote,
+    )).replace('_', ' ').replace('–', '-').replace('‑', '-')
+    if _NON_WALD.search(text) or trend_evidence(e):
+        return False
+    if reported not in (None, ''):
+        literal = _literal_p(reported)
+        if literal is not None and literal != p:
+            return False
+    flag = e.get('p_value_is_two_sided_wald')
+    if flag is False or e.get('p_value_is_two_sided') is False or e.get('p_value_is_wald') is False:
+        return False
+    wald = e.get('p_value_is_wald') is True or re.search(r'\bwald\b', text, re.I)
+    two = e.get('p_value_is_two_sided') is True or re.search(r'\b(?:two|2)[- ]?(?:sided|tailed)\b', text, re.I)
+    return flag is True or bool(wald and two)
+
+
+def _wald_interval_patch(effect, p):
+    """Invert a two-sided Wald test on the log ratio, using the lower tail."""
+    if effect is None or effect <= 0 or math.isclose(effect, 1, rel_tol=0, abs_tol=1e-15):
+        return None
+    if p is None or not 0 < p / 2 < .5:
+        return None
+    z = -NormalDist().inv_cdf(p / 2)
+    if not math.isfinite(z) or z <= 0:
+        return None
+    center = math.log(effect)
+    se = abs(center) / z
+    try:
+        lower, upper = math.exp(center - Z95 * se), math.exp(center + Z95 * se)
+    except OverflowError:
+        return None
+    if not (math.isfinite(upper) and 0 < lower < upper):
+        return None
+    return dict(ci_lower=lower, ci_upper=upper, ci_confidence_level=95.,
+                standard_error=se, ci_imputed=True,
+                ci_method='95% Wald CI from effect and two-sided p value on the log scale',
+                ci_source_p_value=p, ci_source_p_value_role='exact_two_sided_target_effect')
+
+
+def wald_ci_from_extraction(extraction):
+    """Return only a 95% CI patch. Never replace a supplied or partial interval."""
+    e = extraction
+    if not isinstance(e, dict) or not canonical_ratio(e.get('effect_type')):
+        return None
+    if e.get('ci_lower') not in (None, '') or e.get('ci_upper') not in (None, ''):
+        return None
+    if not exact_two_sided_wald_p(e):
+        return None
+    return _wald_interval_patch(number(e.get('effect_size')), _literal_p(e.get('p_value')))
 
 
 def complete(extraction, *, direction=True):
@@ -136,20 +235,17 @@ def complete(extraction, *, direction=True):
             e['ci_lower'],e['ci_upper']=lo,hi=newlo,newhi
             e['ci_confidence_level']=level=95.
             e['ci_level_conversion']='Two-sided Wald conversion of reported confidence level to 95% on log scale'
-    p=number(e.get('p_value'))
-    pe=((e.get('evidence') or {}).get('p_value') or {})
-    ptext=' '.join(str(v or '') for v in (e.get('p_value'),e.get('p_value_relation'),e.get('p_value_reported_as'),pe.get('excerpt')))
-    exact=bool(p is not None and 0<p<1 and not re.search(r'[<>≤≥≈~]|\b(?:trend|interaction|heterogeneity|homogeneity|global|nonlinearity|curvature|likelihood[- ]ratio|log[- ]rank|joint[- ]test|ANOVA|chi[- ]square|LRT|under|over|approximately|about|not exceeding|did not exceed|does not exceed|not significant|one[- ](?:sided|tailed))\b',ptext,re.I) and str(e.get('p_value_relation') or '').strip().lower() in {'', '=', 'eq', 'equal', 'exact'} and e.get('p_value_is_exact') is not False and e.get('p_value_targets_selected_estimate') is not False and e.get('wald_inputs_same_estimate') is not False)
     coherent=e.get('wald_inputs_same_estimate') is not False and e.get('ci_targets_selected_estimate') is not False
-    human_contrast = adjudicated_contrast_p(e)
-    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None and effect is not None and effect>0 and effect!=1 and (exact or human_contrast) and (not trend_evidence(e) or human_contrast):
-        z=-NormalDist().inv_cdf(p/2)
-        se=abs(math.log(effect))/z
-        try: lower,upper=math.exp(math.log(effect)-Z95*se),math.exp(math.log(effect)+Z95*se)
-        except OverflowError: lower=upper=None
-        if lower and upper and math.isfinite(upper):
-            e.update(ci_lower=lower,ci_upper=upper,ci_confidence_level=95.,standard_error=se,ci_method='95% Wald CI from effect and two-sided p value on the log scale',ci_source_p_value=p,ci_source_p_value_role='exact_two_sided_target_effect',ci_imputed=True)
-            lo,hi,level,valid_ci=lower,upper,95.,True
+    if not frozen and not valid_ci and e.get('ci_lower') is None and e.get('ci_upper') is None:
+        # Preserve the existing signed, estimate-specific human adjudication.
+        # It does not relax the ordinary exact-Wald check for any other source.
+        if adjudicated_contrast_p(e):
+            patch = _wald_interval_patch(effect, _literal_p(e.get('p_value')))
+        else:
+            patch = wald_ci_from_extraction(e)
+        if patch:
+            e.update(patch)
+            lo, hi, level, valid_ci = patch['ci_lower'], patch['ci_upper'], 95., True
     if valid_ci and level and 0<level<100 and effect is not None and lo<=effect<=hi and coherent:
         z=NormalDist().inv_cdf((1+level/100)/2)
         se=(math.log(hi)-math.log(lo))/(2*z)

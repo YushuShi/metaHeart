@@ -14,7 +14,7 @@ def extraction(**updates):
     row = {"effect_type": "RR", "effect_size": 1.5, "ci_lower": None, "ci_upper": None,
            "p_value": .03, "total_n": 1000, "wald_inputs_same_estimate": True,
            "p_value_targets_selected_estimate": True,
-           "p_value_is_two_sided": True,
+           "p_value_is_two_sided": True, "p_value_is_two_sided_wald": True,
            "p_value_sidedness_provenance": "All statistical tests were two-sided.",
            "wald_estimate_provenance": "Same adjusted exposure contrast and outcome.",
            "evidence": {"p_value": {"excerpt": "P=0.03"},

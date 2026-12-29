@@ -26,8 +26,11 @@ from scipy.stats import t as student_t
 from statsmodels.stats.meta_analysis import combine_effects
 
 import meta_analysis
+from scripts.measurement import effective_measurement
 from preprint_ui import compose_preprint_view,preprint_manifest_path,preprint_manifest_stamp
-from cohort_identity import select_latest_cohort_records, enrich_cohort_records
+from cohort_identity import RANK_FIELDS, select_latest_cohort_records, enrich_cohort_records
+from population_selection import RISK_FIELDS, prepare_population, attach_population
+from pooling_inputs import independently_held, prepare_rows
 from effect_measure import (
     convert_ratio_to_rr,
     load_disease_registry,
@@ -71,6 +74,9 @@ _POOLING_GATES = (
     "pool_in_parent_meta_analysis",
 )
 _POOL_FIELDS = (
+    *RANK_FIELDS, *RISK_FIELDS, 'exposure_measurement_type', 'Sample Size', 'Cases',
+    'ci_method', 'ci_imputed', 'ci_source_p_value', 'provisional_chatgpt',
+    'unit', 'scale', 'follow_up', 'time_point', 'followup_years', 'exposure_unit',
     "Population", "population", "Direct Exposure", "direct_exposure", "Exposure", "exposure",
     "Direct Disease", "direct_disease", "Disease", "disease", "cancer", "Outcome", "outcome", "Outcome Type", "outcome_type",
     "Original Effect Type", "original_effect_type", "Original Effect Size", "original_effect_size",
@@ -175,8 +181,9 @@ def _selected_records(studies, *, dietary=False):
     """
     candidates = []
     seen_effect_ids = set()
-    for position, raw in enumerate(studies, 1):
-        if not isinstance(raw, dict):
+    rows = prepare_rows([r if isinstance(r, dict) else {} for r in studies])
+    for position, raw in enumerate(rows, 1):
+        if not raw or independently_held(raw):
             continue
         quality = str(raw.get("Quality Score") or "").strip().casefold()
         opted_in = raw.get("fair_quality_opted_in") is True
@@ -191,7 +198,8 @@ def _selected_records(studies, *, dietary=False):
             if effect_id in seen_effect_ids:
                 continue
             seen_effect_ids.add(effect_id)
-        if dietary and str(raw.get("exposure_measurement_type") or "").strip().casefold() != "dietary_intake":
+        measurement = effective_measurement(raw)
+        if dietary and measurement != "dietary_intake":
             continue
         effect = _number_from_row(raw.get("Effect Size"))
         lower = _number_from_row(raw.get("Lower CI"))
@@ -203,6 +211,7 @@ def _selected_records(studies, *, dietary=False):
         # the two audited exclusion checks. This keeps both hierarchy modes
         # comfortably cacheable without holding duplicate 200+ MB packets.
         row = {field: raw.get(field) for field in _POOL_FIELDS if field in raw}
+        row["exposure_measurement_type"] = measurement
         row.update({"Effect Size": effect, "Lower CI": lower, "Upper CI": upper,
                     "_source_record_number": None if raw.get("preprint_derived") is True else raw.get("_preprint_base_record_number",position)})
         candidates.append(row)
@@ -210,10 +219,6 @@ def _selected_records(studies, *, dietary=False):
 
 
 def _eligible_pool_rows(rows, disease, exposure, baseline):
-    rare = uses_rare_event_approximation(disease)
-    has_baseline = baseline.get("available") is True and number(baseline.get("p0")) not in (None, 0)
-    if not has_baseline and not rare:
-        return []
     selected = []
     for row in rows:
         if meta_analysis.is_curated_meta_analysis_exclusion(
@@ -226,9 +231,6 @@ def _eligible_pool_rows(rows, disease, exposure, baseline):
         ):
             continue
         if meta_analysis.is_mendelian_randomization_study(row):
-            continue
-        effect_type = normalize_effect_type(row.get("Effect Type"))
-        if not has_baseline and effect_type not in {"HR", "RR", "OR"}:
             continue
         if not (row["Lower CI"] <= row["Effect Size"] <= row["Upper CI"]):
             continue
@@ -266,9 +268,17 @@ def _pooled_estimate(rows, disease, exposure, baseline, source, keep_latest_coho
     """Convert and pool one exact saved-record selection for one dataset."""
     rows = _eligible_pool_rows(rows, disease, exposure, baseline)
     rows = enrich_cohort_records(rows, repo_root=ROOT)
-    eligible_rows = rows
-    rows, cohort_selection = select_latest_cohort_records(rows, enabled=keep_latest_cohort, repo_root=ROOT, group_fields=[])
-    if keep_latest_cohort:
+    from cohort_pooling import record_key
+    inputs = {record_key(row): row for row in rows}
+    eligible_rows, population = prepare_population(rows, disease, baseline)
+    rows, cohort_selection = select_latest_cohort_records(eligible_rows, enabled=True, repo_root=ROOT, group_fields=[])
+    kept = {record_key(row) for row in rows}
+    cohort_selection['evaluated_record_keys'] = [key for r in eligible_rows
+                                                 for key in r.get('_sex_source_keys', [record_key(r)])]
+    cohort_selection['excluded_record_keys'] = [key for r in eligible_rows if record_key(r) not in kept
+                                                  for key in r.get('_sex_source_keys', [record_key(r)])]
+    attach_population(cohort_selection, population)
+    if cohort_selection.get('excluded'):
         for excluded in cohort_selection.get("excluded", []):
             excluded["source_record_number"] = eligible_rows[excluded["row_index"]].get("_source_record_number")
     if not rows:
@@ -318,7 +328,7 @@ def _pooled_estimate(rows, disease, exposure, baseline, source, keep_latest_coho
                     try:
                         _intercept, eggers_p = meta_analysis.eggers_test(log_effects, log_se)
                         eggers_p = number(eggers_p)
-                    except Exception:
+                    except (ValueError, FloatingPointError, np.linalg.LinAlgError):
                         eggers_p = None
         except (ValueError, ZeroDivisionError, FloatingPointError, np.linalg.LinAlgError):
             rr = ci_low = ci_high = None
@@ -326,9 +336,20 @@ def _pooled_estimate(rows, disease, exposure, baseline, source, keep_latest_coho
     pmids = [str(row.get("PMID") or "").strip().removesuffix(".0") for row in rows]
     complete_pmids = all(re.fullmatch(r"[0-9]+", pmid) for pmid in pmids)
     unique_pmids = sorted({pmid for pmid in pmids if re.fullmatch(r"[0-9]+", pmid)})
-    source_records = [row["_source_record_number"] for row in rows]
-    effect_ids = [str(row.get("Effect ID") or "").strip() for row in rows]
+    source_records = [n for row in rows for n in row.get('_sex_source_numbers', [row.get('_source_record_number')])]
+    effect_ids = [key for row in rows for key in row.get('_sex_source_keys', [str(row.get('Effect ID') or '').strip()])]
+    contributing = [inputs[key] for row in rows for key in row.get('_sex_source_keys', [record_key(row)])]
+    derived_intervals = [
+        {"record": record_key(row), "method": row.get("ci_method"), "p_value": row.get("ci_source_p_value"),
+         "lower": row["Lower CI"], "upper": row["Upper CI"]}
+        for row in contributing if row.get("ci_imputed") or row.get("ci_source_p_value") is not None
+    ]
+    from case_counts import count, effective_cases, project_cases
+    sizes = [count(row.get('Sample Size'), allow_zero=False) for row in rows]
+    cases = [effective_cases(project_cases(row, baseline)) for row in rows]
     return {
+        "total_n": sum(sizes) if None not in sizes else None,
+        "total_cases": sum(cases) if None not in cases else None,
         "rr": rr, "ci_low": ci_low, "ci_high": ci_high,
         "n_evidence": len(rows), "n_studies": len(unique_pmids) if complete_pmids else None,
         "n_selected": len(rows), "source_count_mismatch": False,
@@ -340,7 +361,10 @@ def _pooled_estimate(rows, disease, exposure, baseline, source, keep_latest_coho
         "source_record_numbers": source_records,
         "source_effect_ids": [value for value in effect_ids if value],
         "preprint_sources": [{"effect_id":row.get("Effect ID"),"pmid":row.get("PMID"),"source":row.get("preprint_source")} for row in rows if row.get("preprint_derived") is True],
-        "source_effect_types": sorted({normalize_effect_type(row.get("Effect Type")) for row in rows}),
+        "source_effect_types": sorted({normalize_effect_type(row.get("Effect Type")) for row in contributing}),
+        "derived_intervals": derived_intervals,
+        "provisional_chatgpt": [row["provisional_chatgpt"]["context"] for row in contributing
+                                if isinstance(row.get("provisional_chatgpt"),dict)],
     }
 
 
@@ -511,7 +535,7 @@ def as_csv(payload):
         "baseline_available", "baseline_risk", "baseline_risk_percent", "baseline_source_disease",
         "baseline_source_file", "baseline_source_key", "baseline_source_row", "baseline_source_rows",
         "baseline_source_citation", "baseline_source_url", "source_cache", "source_cache_sha256",
-        "source_record_numbers", "source_effect_ids", "source_effect_types", "snapshot_id",
+        "source_record_numbers", "source_effect_ids", "source_effect_types", "derived_intervals", "provisional_chatgpt", "snapshot_id",
         "settings_id", "estimate_basis", "keep_latest_cohort", "cohort_selection", "cohort_names","include_preprints","preprint_sources",
     ]
     writer = csv.DictWriter(output, fields, extrasaction="ignore")
@@ -546,6 +570,8 @@ def as_csv(payload):
                     "source_record_numbers": ";".join(map(str, pair[mode]["source_record_numbers"])),
                     "source_effect_ids": ";".join(pair[mode]["source_effect_ids"]),
                     "source_effect_types": ";".join(pair[mode]["source_effect_types"]),
+                    "derived_intervals": _json_cell(pair[mode].get("derived_intervals")),
+                    "provisional_chatgpt": _json_cell(pair[mode].get("provisional_chatgpt")),
                     "keep_latest_cohort": settings.get("keep_latest_cohort", False),
                     "include_preprints":settings.get("include_preprints",False),
                     "preprint_sources":_json_cell(pair[mode].get("preprint_sources")),

@@ -356,7 +356,7 @@ def test_api_normalizes_explicit_settings_before_building_the_snapshot(client):
     assert response.status_code == 200
     settings = load.call_args.args[0]
     assert settings == {"baseline_source": "manual", "manual_risk_percent": 7.5,
-                        "age": 65, "years": 15, "sex": "female", "keep_latest_cohort": False,"include_preprints":False}
+                        "age": 65, "years": 15, "sex": "female", "keep_latest_cohort": True,"include_preprints":False}
 
 
 def test_api_rejects_an_unsupported_education_link_language_without_loading_evidence(client):
@@ -606,16 +606,16 @@ def test_matrix_and_vector_export_admit_two_estimates_from_one_or_two_papers(dat
 
 
 @pytest.mark.parametrize("paper_count", [1, 2])
-def test_two_estimates_qualify_from_actual_saved_rows_even_with_a_shared_pmid(paper_count):
+def test_overlapping_estimates_from_one_paper_count_once(paper_count):
     source = {"filename": "saved/context.json", "sha256": "f" * 64}
     baseline = {"available": True, "p0": .1, "risk_percent": 10}
     rows = saved_ratio_rows("RR")[:2]
     if paper_count == 1:
         rows[1]["PMID"] = rows[0]["PMID"]
     eligible = _pooled_estimate(_selected_records(rows), "Cardiovascular disease", "Fixture", baseline, source)
-    assert eligible["n_evidence"] == 2
+    assert eligible["n_evidence"] == paper_count
     assert eligible["n_studies"] == paper_count
-    assert classify(eligible)[0] is not None
+    assert (classify(eligible)[0] is not None) == (paper_count == 2)
 
 
 def test_latest_cohort_dot_pooling_retains_distinct_numbered_rounds():
@@ -633,9 +633,9 @@ def test_latest_cohort_dot_pooling_retains_distinct_numbered_rounds():
     with patch('cvd_summary._eligible_pool_rows', side_effect=lambda values, *args: values):
         all_rows = _pooled_estimate(rows, 'CVD', 'X', baseline, source)
         latest = _pooled_estimate(rows, 'CVD', 'X', baseline, source, True)
-    assert all_rows['n_evidence'] == 3
+    assert all_rows['n_evidence'] == 2
     assert latest['evidence_pmids'] == ['2', '3']
     assert latest['source_record_numbers'] == [2, 3]
-    assert latest['rr'] != all_rows['rr']
+    assert latest['rr'] == all_rows['rr']
     assert latest['cohort_selection']['excluded_rows'] == 1
     assert rows == before

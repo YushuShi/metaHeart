@@ -162,7 +162,9 @@ def _native_rows(namespace, repo, scope, exposure, path, payload, settings):
 
 def _frame(rows, dietary):
     import pandas as pd
-    frame = pd.DataFrame(rows)
+    from scripts.measurement import classified_rows
+    from pooling_inputs import prepare_rows
+    frame = pd.DataFrame(prepare_rows(classified_rows(rows)))
     if frame.empty:
         return frame
     quality = frame.get('Quality Score', pd.Series('', index=frame.index)).astype(str).str.strip().str.lower()

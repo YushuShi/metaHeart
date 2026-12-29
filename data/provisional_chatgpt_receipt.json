@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "project": "metaHeart",
+  "review_date": "2026-12-28",
+  "base_view_id": "diagnosis_endpoint_2026-09-19_02ca02cccd6c",
+  "scope": "Historical combined screening records with reconciliation_receipt.pending_kind equal to manual. Includes excluded records. One context is a PMID, exposure and outcome.",
+  "reconciliation": "Use the December disposition when present. Otherwise require a resolved September adjudication. Each context is counted once.",
+  "historical_manual_contexts": 279,
+  "dispositions": {
+    "previously_resolved": 72,
+    "december_adjudicated": 153,
+    "evidence_needed": 46,
+    "paper_conflict_withheld": 5,
+    "provisional_chatgpt": 3,
+    "human_review_remaining": 0
+  },
+  "release_scope": "Previously resolved indicates a recorded review decision. Prior release activation requires separate verification. Only the three provisional decisions below are in scope for this change. All independent eligibility, hierarchy and cohort checks still apply.",
+  "provisional_decisions": [
+    {
+      "context_id": "33932789|Eggs|Coronary heart disease",
+      "chatgpt_arm": "A",
+      "decision": "INCLUDE_META",
+      "selected_source_sha256": "a63d4ca5bb241328c98db574c9fdc04521e9eea869fbe08cb158ed4e7f7a81e9",
+      "source_pair_sha256": "a3b3ee4935b93eba271e36abd76c8ba6c5f237014fdc54d39533009a30f2f92f",
+      "previous_active_state": "display_only",
+      "effect_id": "combined:fa7c5d97cad7fbcafe934011",
+      "jbi_grade": "Good",
+      "effect_type": "RR",
+      "sample_size": 79687,
+      "effect_size": 1.06,
+      "ci_level_percent": 95,
+      "ci_lower": 0.92,
+      "ci_upper": 1.19
+    },
+    {
+      "context_id": "33557575|Caffeine|Heart failure",
+      "chatgpt_arm": "A",
+      "decision": "EXCLUDE",
+      "selected_source_sha256": "608a8e09b2ed18cec313a20571f2048eb2db16ac9323034b4a49632932831a1f",
+      "source_pair_sha256": "1cc270405cdf0fcfbeeba71fc9454b9397a7c12db05de0dd7f4b2af962b8b116",
+      "previous_active_state": "excluded"
+    },
+    {
+      "context_id": "7660416|Alcohol|Stroke",
+      "chatgpt_arm": "B",
+      "decision": "INCLUDE_META",
+      "selected_source_sha256": "126c9b6b20a7f28005d243ad1f2b3f2e286970f9b9bed68529b1f7317d5c20de",
+      "source_pair_sha256": "223ac50a2823a5bcc7a12943d2e4b381be371b9687a3615e0065115d7db7597b",
+      "previous_active_state": "display_only",
+      "effect_id": "combined:9c0bde7d55f989b7fa5f23da",
+      "jbi_grade": "Moderate",
+      "effect_type": "RR",
+      "sample_size": 572,
+      "effect_size": 2.9,
+      "ci_level_percent": 95,
+      "ci_lower": 1.4,
+      "ci_upper": 6.1
+    }
+  ],
+  "lineage_sha256": {
+    "base_active_pointer": "4619a9c6c7ab1f41046af3fe1174a3ef9e13ee601dd758df984614496372f832",
+    "base_screening_coverage": "dc5791c642d51ff24bfb0101b04be7541531a44bfd87fa38abad40054d9e1afb",
+    "base_aggregate_adjudications": "71e6a592ab0eba9f854d26bd839383905e893f46ccbc5231e48b0afd23a3d794",
+    "base_combined_final_screening": "68e28037db09b4d78d1f2deaecf436135f740ac0ab97e3a23537cf6babdd8857",
+    "september_original_review_results": "f6117766c769ff7101d0562ae69bd716329dfc65862bdfba89f35928191c8c4d",
+    "september_metaheart_adjudications": "bebb434ec7b85ad3b058ed20c2b5713077e07ab1053018ba24df5edb5f918377",
+    "december_review_manifest": "a8124e112bf4c7f21e783179e3f15326bcbc7e355e7406aa0953c6cf0b114144",
+    "december_adjudications": "c950fda8c1810527c5ad4ca74853a8aa366293e2d11790362b395175174c4ce6",
+    "december_human_queue_before_provisional_selection": "6e921145c3f910e336b71f91716d064f7659613144fec8123abf238fd079e2cf",
+    "december_provisional_decisions": "eefa796c16c2b66f9b3f96273f2df4c789d8daa0d09b9600d3e756fb9cfcc0b9",
+    "december_human_queue_after_provisional_selection": "768f5c386d624936ff53eb84cb7e2766f40d9c30732b382bc91a8b0cae1a2856"
+  }
+}

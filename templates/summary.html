@@ -19,19 +19,23 @@
             <h1 id="summary-title">Summary</h1>
             <form method="get" action="{{ url_for('summary') }}" class="summary-scope-form">
                 <input type="hidden" name="include_subexposures" value="{{ subexposure_mode }}">
+                {% if summary_settings %}
+                {% for field in reference_fields if summary_settings[field] is not none %}
+                <input type="hidden" name="{{ field }}" value="{{ summary_settings[field] }}">
+                {% endfor %}
+                {% endif %}
                 {% if include_preprints %}<input type="hidden" name="include_preprints" value="true">{% endif %}
                 <label for="summary-disease" style="display: grid; gap: 0.35rem; text-align: left; font-weight: 700;">
                     <span>Disease Scope</span>
-                    <select id="summary-disease" name="disease" style="max-width: min(32rem, 82vw); padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text-bright);">
+                    <select id="summary-disease" name="disease" {% if summary_settings %}data-summary-settings='{{ summary_settings|tojson }}'{% endif %} style="max-width: min(32rem, 82vw); padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text-bright);">
                         {% for scope_key, scope in scope_config.items() %}
                         <option value="{{ scope.disease }}" title="{{ scope.hierarchy_path }}" {% if scope_key == selected_major_key %}selected{% endif %}>{{ scope.label }}</option>
                         {% endfor %}
                     </select>
                 </label>
                 <div class="summary-cohort-options" role="group" aria-label="Cohort records">
-                    <label for="summary-latest-cohort" class="cohort-control">Records from same cohort
-                        <select id="summary-latest-cohort" name="keep_latest_cohort" data-cohort-setting><option value="false" {% if not latest_cohort %}selected{% endif %}>All eligible records</option><option value="true" {% if latest_cohort %}selected{% endif %}>Latest eligible publication only</option></select>
-                    </label>
+                    <span class="cohort-control" id="summary-latest-cohort" data-cohort-policy>Latest eligible publication per cohort</span>
+                    <input type="hidden" name="keep_latest_cohort" value="true">
                 </div>
                 <button type="submit" style="padding: 0.6rem 1rem;">View summary</button>
 
@@ -44,6 +48,9 @@
             <div class="summary-results-heading">
                 <div>
                     <h2>{{ selected_scope_label }}</h2>
+                    {% if summary_settings %}
+                    <p>{{ {'both':'Both sexes', 'male':'Male', 'female':'Female'}[summary_settings.sex] }} · {{ summary_settings.years }} years from age {{ summary_settings.age }}{% if summary_settings.baseline_source == 'manual' %} · Manual risk {{ summary_settings.manual_risk_percent }}%{% endif %}</p>
+                    {% endif %}
                 </div>
             </div>
 
@@ -79,7 +86,7 @@
             <section class="summary-section" aria-labelledby="dietary-heading">
                 <div class="summary-section-heading">
                     <div>
-                        <h2 id="dietary-heading">Dietary-intake evidence</h2>
+                        <h2 id="dietary-heading">Dietary intake or supplement</h2>
                     </div>
                     {% if summary_scope.workbooks.dietary.available %}
                     <a class="summary-download" href="{{ url_for('summary_workbook', scope_key=selected_scope_key, dataset='dietary') }}">Download workbook</a>
@@ -93,7 +100,7 @@
                         {% if plot.available %}
                         <object class="summary-pdf summary-pdf--forest" data-localized-plot
                             data="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name, v=plot_version) }}#view=FitH"
-                            type="application/pdf" aria-label="Dietary {{ plot_title|lower }} for {{ selected_scope_label }}">
+                            type="application/pdf" aria-label="Dietary intake or supplement, {{ plot_title|lower }} for {{ selected_scope_label }}">
                             <p>PDF preview is unavailable. <a data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}">Open the plot</a>.</p>
                         </object>
                         <a class="plot-open-link" data-localized-plot href="{{ url_for('summary_plot', scope_key=selected_scope_key, plot_name=plot_name) }}" target="_blank" rel="noopener">Open full-size plot ↗</a>
@@ -133,8 +140,13 @@
         </div>
         {% else %}
         <section class="summary-empty-state">
+            {% if summary_settings %}
+            <h2>No eligible summary estimates for this selection</h2>
+            <p>Check the population and risk window in Settings. If the table lacks a matching risk, a manual risk can enable additional conversions.</p>
+            {% else %}
             <h2>Summary plots are not available yet</h2>
             <p>No summary data available.</p>
+            {% endif %}
         </section>
         {% endif %}
     </main>

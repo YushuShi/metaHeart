@@ -80,7 +80,6 @@ KEY_EVIDENCE_FIELDS = (
     "effect_type",
     "ci_lower",
     "ci_upper",
-    "total_n",
 )
 EXTRACTION_FIELDS = (
     "effect_size",
@@ -314,8 +313,9 @@ true when the available effect, p value and CI refer to the same target estimate
 an unreported adjustment model or stratum alone does not make them incompatible.
 Report ci_confidence_level only when stated.
 
-Total sample size is required for pooling, but exact cases are optional: the
-application separately estimates missing cases from total N and lifetime risk.
+Total sample size and cases are optional. Report the count for this specific
+analysis when available and return null when not established. Never infer
+analysis sample size from a different model, cohort or exposure group.
 Exposure unit/scale, adjustment model, subgroup/stratum, and direct exposure
 measurement are optional and may be NA. These missing descriptors and an
 unclear exposure classification must not prevent eligibility or pooling.
@@ -331,7 +331,7 @@ q1-q13 and mark questions beyond the selected checklist NA.
 
 Full-text escalation is determined in code after deterministic Wald completion.
 It occurs only for an included PMCID context when the JBI grade remains Fair,
-a required quantitative field remains missing/invalid. Missing cases, direction,
+or a required quantitative field remains missing/invalid. Missing total N, cases, direction,
 exposure classification/measurement, units, adjustment or stratum alone do not
 trigger full text. Each reason must be one short, plain-language sentence.
 """
@@ -352,12 +352,13 @@ randomization and genotype-interaction papers use their explicit exclusion codes
 For every value recovered or revised here, provide a short field-specific
 original-article excerpt, source full_text, the matching PMC URL, and a
 section/table/paragraph location. Return null for unchanged abstract values;
-the code merges them from the prior extraction. Prefer the most fully adjusted
-target-context estimate; never invent values. Supply q1-q13, with
+the code merges them from the prior extraction. Prefer the highest versus
+lowest eligible exposure categories and then the most fully adjusted model
+for that contrast. Never choose by magnitude or invent values. Supply q1-q13, with
 non-applicable questions marked NA. Each reason must be one short, plain-language sentence. The code
-will determine poolability: total N, a ratio effect and its CI (reported or
-derived from an exact two-sided p value), plus Moderate or Good JBI are poolable;
-Fair evidence is not. Cases, exposure unit/scale, adjustment model,
+will assess a ratio effect and its reported CI or an exact, two-sided Wald
+p value for that same coefficient. Moderate or Good JBI is required for
+default pooling. Total N, cases, exposure unit/scale, adjustment model,
 subgroup/stratum and direct exposure measurement may be NA. An unclear direction
 is left null for deterministic default-direction imputation with a UI marker.
 Neither exposure classification nor missing optional descriptors blocks pooling.
@@ -1291,6 +1292,7 @@ def _extraction_schema() -> dict[str, Any]:
         },
         "exposure_classification_ambiguous": {"type": "boolean"},
         "wald_inputs_same_estimate": {"type": "boolean"},
+        "p_value_is_two_sided_wald": _nullable("boolean"),
         "needs_inversion": {"type": "boolean"},
         "evidence": _evidence_schema(),
     }
@@ -2347,11 +2349,14 @@ def _normalise_extraction(
         "effect_size", "ci_lower", "ci_upper", "p_value",
         "ci_confidence_level", "total_n", "cases",
     }
-    raw_p_value = raw.get("p_value")
+    raw_p_value = raw.get("p_value_reported_as") or raw.get("p_value")
     for field in EXTRACTION_FIELDS:
         if field not in raw:
             # Older durable packets predate gender extraction. New structured
             # responses require the field, while replay treats it as unknown.
+            if field == "total_n":
+                extraction[field] = None
+                continue
             if field == "gender":
                 extraction[field] = "NA"
                 continue
@@ -2411,11 +2416,21 @@ def _normalise_extraction(
         if policy_field in raw:
             extraction[policy_field] = raw[policy_field]
     extraction["evidence"] = raw.get("evidence") or {}
-    extraction["p_value_reported_as"] = raw.get("p_value")
+    extraction["p_value_reported_as"] = raw_p_value
+    for field in ("p_value_is_two_sided_wald", "p_value_is_two_sided", "p_value_is_wald"):
+        if field in raw:
+            if raw[field] is not None and not isinstance(raw[field], bool):
+                raise ScreeningValidationError(f"{field} must be boolean or null")
+            extraction[field] = raw[field]
+    for field in ("p_value_method", "p_value_test", "p_value_type", "p_value_relation", "p_value_kind"):
+        if raw.get(field) is not None:
+            extraction[field] = raw[field]
+    if raw.get("p_value_imputed") is True:
+        extraction["p_value_imputed"] = True
     for flag in ("p_value_is_exact", "p_value_targets_selected_estimate", "ci_targets_selected_estimate", "wald_inputs_same_estimate"):
         if flag in raw:
             extraction[flag] = raw[flag]
-    early_p_text = str(raw.get("p_value") or "") + " " + str(((raw.get("evidence") or {}).get("p_value") or {}).get("excerpt") or "")
+    early_p_text = str(raw_p_value or "") + " " + str(((raw.get("evidence") or {}).get("p_value") or {}).get("excerpt") or "")
     if _p_value_report_is_bounded(early_p_text) or _p_value_report_is_special_test(early_p_text) or _p_value_report_is_qualitative(early_p_text):
         extraction["p_value_is_exact"] = False
     if durable_replay:
@@ -2503,6 +2518,7 @@ def _normalise_extraction(
     extraction["p_value_reported_as"] = one_line(raw_p_value)
     extraction["p_value_is_exact"] = bool(
         extraction.get("p_value") is not None
+        and raw.get("p_value_is_exact") is not False
         and not _p_value_report_is_bounded(raw_p_value)
         and not _p_value_report_is_bounded(p_excerpt)
         and not _p_value_report_is_special_test(raw_p_value)
@@ -5274,6 +5290,19 @@ def _run_second_track_locked(
 def _merge_extractions(abstract: dict[str, Any], full_text: dict[str, Any]) -> dict[str, Any]:
     merged = dict(abstract or {})
     full_evidence = full_text.get("evidence") or {}
+    # A P-only full-text update can carry a computed CI. A directly reported
+    # interval for the same effect still takes precedence over that calculation.
+    if (full_text.get("ci_imputed") and not merged.get("ci_imputed")
+            and merged.get("ci_lower") is not None and merged.get("ci_upper") is not None
+            and all(full_text.get(key) in (None, merged.get(key)) for key in (
+                "effect_type", "effect_size", "comparison_type", "needs_inversion"))):
+        full_text = {k: v for k, v in full_text.items() if k not in {
+            "ci_lower", "ci_upper", "ci_confidence_level", "ci_imputed", "ci_method",
+            "ci_source_p_value", "ci_source_p_value_role", "standard_error",
+        }}
+        full_evidence = {k: v for k, v in full_evidence.items() if k != "confidence_interval"}
+        full_text["wald_derivations"] = [entry for entry in full_text.get("wald_derivations") or []
+                                         if entry.get("output") != "ci_lower,ci_upper"]
     for field in EXTRACTION_FIELDS:
         if field in {"gender", "ethnicity", "location"}:
             # These are owned by R2 Sol. Conditional R3 Luna may recover
@@ -5340,24 +5369,42 @@ def _merge_extractions(abstract: dict[str, Any], full_text: dict[str, Any]) -> d
         and (abstract or {}).get("p_value_method") == WALD_P_VALUE_METHOD
         and changed(("effect_size", "effect_type", "ci_lower", "ci_upper", "ci_confidence_level"))
     )
+    ci_fields = ("ci_method", "ci_source_p_value", "ci_source_p_value_role", "ci_imputed")
     if ci_replaced or ci_expired:
-        for field in ("ci_method", "ci_source_p_value"):
+        for field in ci_fields:
             merged.pop(field, None)
         if ci_expired:
             merged["ci_lower"] = merged["ci_upper"] = None
         else:
             merged["ci_confidence_level"] = full_text.get("ci_confidence_level")
-            for field in ("ci_method", "ci_source_p_value"):
+            for field in ci_fields:
                 if full_text.get(field) is not None:
                     merged[field] = full_text[field]
+    # A P value is usable for inversion only with its own test metadata.
+    # Do not let a new point estimate inherit a different model's Wald test.
+    p_fields = (
+        "p_value_reported_as", "p_value_is_exact", "p_value_method", "p_value_test",
+        "p_value_kind", "p_value_type", "p_value_relation", "p_value_is_two_sided_wald",
+        "p_value_is_two_sided", "p_value_is_wald", "p_value_imputed",
+        "p_value_targets_selected_estimate", "p_source_ci_role",
+    )
+    if not p_replaced and changed(("effect_size", "effect_type")) and merged.get("p_value") is not None:
+        merged["p_value_targets_selected_estimate"] = False
     if p_replaced or p_expired:
-        merged.pop("p_value_method", None)
+        for field in p_fields:
+            merged.pop(field, None)
         if p_expired:
             merged.update(p_value=None, p_value_reported_as="", p_value_is_exact=False)
         else:
-            for field in ("p_value_reported_as", "p_value_is_exact", "p_value_method"):
+            if not full_evidence.get("p_value"):
+                merged_evidence["p_value"] = None
+            for field in p_fields:
                 if full_text.get(field) is not None:
                     merged[field] = full_text[field]
+    if ci_replaced or ci_expired or p_replaced or p_expired:
+        merged.pop("standard_error", None)
+        if full_text.get("standard_error") is not None:
+            merged["standard_error"] = full_text["standard_error"]
     revised_outputs = set()
     if ci_replaced or ci_expired:
         revised_outputs.add("ci_lower,ci_upper")

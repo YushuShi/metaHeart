@@ -1,4 +1,4 @@
-"""Request and offline adapters for optional latest-publication selection."""
+"""Connect calculation inputs, synthesized strata and displayed evidence."""
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
@@ -38,9 +38,26 @@ def select_pooling_frame(frame, enabled=False):
     enabled = bool(enabled or context and context['enabled'])
     rows = frame.to_dict(orient='records')
     selected, audit = select_latest_cohort_records(rows, enabled=enabled, repo_root=ROOT, group_fields=[])
-    excluded = {item['row_index'] for item in audit['excluded']}
-    audit['evaluated_record_keys'] = [record_key(row) for row in rows]
-    audit['excluded_record_keys'] = [record_key(row) for i, row in enumerate(rows) if i in excluded]
+    excluded = {item['row_index']: item for item in audit['excluded']}
+    keys = []
+    synthesis = []
+    for i, row in enumerate(rows):
+        key = record_key(row)
+        members = row.get('_sex_source_keys')
+        source_keys = [str(x) for x in members if x] if isinstance(members, (tuple, list)) else []
+        keys.append(list(dict.fromkeys([key, *source_keys])))
+        if source_keys:
+            synthesis.append({'row_index': i, 'record_key': key, 'source_keys': source_keys,
+                              'retained': i not in excluded})
+    # If legacy display identifiers collide, never mark a winning row off.
+    # The full row-index audit remains unambiguous for the numerical analysis.
+    winners = {key for i, ids in enumerate(keys) if i not in excluded for key in ids}
+    reasons = {key: excluded[i]['reason'] for i, ids in enumerate(keys)
+               if i in excluded for key in ids if key not in winners}
+    audit['evaluated_record_keys'] = list(dict.fromkeys(key for ids in keys for key in ids))
+    audit['excluded_record_keys'] = list(reasons)
+    audit['exclusion_reasons_by_key'] = reasons
+    audit['sex_syntheses'] = synthesis
     result = frame.iloc[[i for i in range(len(frame)) if i not in excluded]].copy()
     if context is not None:
         context.update(rows=selected, audit=audit)
@@ -58,6 +75,7 @@ def annotate_selection(rows, audit):
         row['cohort_latest_excluded'] = key in excluded
         row.pop('cohort_selection_reason', None)
         if row['cohort_latest_excluded']:
-            row['cohort_selection_reason'] = 'A later publication from the same cohort was retained for this poolable comparison.'
+            row['cohort_selection_reason'] = audit.get('exclusion_reasons_by_key', {}).get(
+                key, 'A later publication from the same cohort was retained for this poolable comparison.')
         output.append(row)
     return output

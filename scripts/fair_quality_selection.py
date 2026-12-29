@@ -104,15 +104,28 @@ def _complete(row):
                      'incidence_rate_ratio', 'odds_ratio', 'hazard_ratio'}
     if not ratio and kind not in {'beta', 'mean_difference'}:
         return False
+    raw_n = _get(row, 'Sample Size', 'sample_size', 'total_n')
+    if raw_n is not None and not (isinstance(raw_n, str) and _text(raw_n) in {'', 'unknown', 'not reported'}):
+        n = _number(raw_n)
+        if n is None or n <= 0 or n != int(n):
+            return False
     values = [_number(_get(row, *fields)) for fields in (
-        ('Sample Size', 'sample_size', 'total_n'),
         ('Effect Size', 'effect_size', 'rr'),
         ('Lower CI', 'ci_lower', 'ci_low', 'lower_ci'),
         ('Upper CI', 'ci_upper', 'ci_high', 'ci_upp', 'upper_ci'))]
     if any(value is None for value in values):
         return False
-    n, effect, low, high = values
-    return n > 0 and n == int(n) and low <= effect <= high and low < high and (not ratio or low > 0)
+    effect, low, high = values
+    return low <= effect <= high and low < high and (not ratio or low > 0)
+
+
+def _missing_required(value):
+    """A historical missing-N annotation is not an independent scientific hold."""
+    if not value:
+        return False
+    if isinstance(value, (tuple, list)):
+        return any(_missing_required(part) for part in value)
+    return not (isinstance(value, str) and _key(value) in {'total_n', 'sample_size', 'participants'})
 
 
 def is_fair_opt_in(data):
@@ -148,8 +161,11 @@ def eligible_for_user_selection(row, target_exposure=None):
         return False
     if any(row.get(field) is False and field not in releases for field in FALSE_HOLDS):
         return False
-    if any(row.get(field) for field in ('manual_review', 'human_adjudication',
-                                       'manual_adjudication', 'missing_quantities', 'missing_required_fields')):
+    if any(row.get(field) for field in ('manual_review', 'human_adjudication', 'manual_adjudication',
+                                        'invalid_key_fields')):
+        return False
+    if any(_missing_required(row.get(field)) for field in (
+            'missing_key_fields', 'missing_quantitative_fields', 'missing_quantities', 'missing_required_fields')):
         return False
     for field in ('final_status', 'full_text_status', 'screening_status', 'meta_analysis_status'):
         status = _text(row.get(field))
@@ -350,11 +366,12 @@ def _independent_source_hold(record):
     for field in (*FALSE_HOLDS, 'manual_poolable', 'policy_poolable', 'ratio_poolable'):
         if record.get(field) is False:
             return True
-    for field in ('manual_review', 'manual_adjudication', 'human_adjudication',
-                  'missing_key_fields', 'invalid_key_fields', 'missing_quantitative_fields',
-                  'missing_quantities', 'missing_required_fields'):
-        if record.get(field):
-            return True
+    if any(record.get(field) for field in (
+            'manual_review', 'manual_adjudication', 'human_adjudication', 'invalid_key_fields')):
+        return True
+    if any(_missing_required(record.get(field)) for field in (
+            'missing_key_fields', 'missing_quantitative_fields', 'missing_quantities', 'missing_required_fields')):
+        return True
     if _text(record.get('exposure_classification')) == 'mismatch':
         return True
     if any(_key(reason) not in {'fair_jbi', 'fair_quality', 'jbi_fair'}

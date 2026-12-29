@@ -261,7 +261,10 @@ def poolable_meta_analysis_rows(frame):
     if frame is None:
         return frame
     from scripts.evidence_display import exclude_fair_from_pooling
-    pooled = exclude_fair_from_pooling(frame).copy()
+    from pooling_inputs import prepare_frame, independently_held
+    pooled = prepare_frame(exclude_fair_from_pooling(frame))
+    if not pooled.empty:
+        pooled = pooled.loc[[not independently_held(r) for r in pooled.to_dict(orient='records')]].copy()
     if 'subexposure_pooling_selected' in pooled:
         pooled = pooled.loc[~pooled['subexposure_pooling_selected'].eq(False)].copy()
     for column in (
@@ -442,15 +445,20 @@ def eggers_test(log_es, log_se):
     if len(log_es) < 3:
         return None, None
 
-    precision = 1.0 / log_se
-    std_effect = log_es / log_se
+    # Matrix summaries pass arrays, while the evidence page passes Series.
+    # Use positional coefficients consistently for both paths.
+    se = np.asarray(log_se, dtype=float)
+    precision = 1.0 / se
+    std_effect = np.asarray(log_es, dtype=float) / se
+    if np.allclose(precision, precision[0]):
+        return None, None
 
     X = sm.add_constant(precision)
     model = sm.OLS(std_effect, X).fit()
 
     # The intercept (const) indicates asymmetry
-    intercept = model.params.get('const', 0)
-    p_value = model.pvalues.get('const', 1.0)
+    intercept = float(model.params[0])
+    p_value = float(model.pvalues[0])
 
     return intercept, p_value
 
@@ -652,8 +660,19 @@ def perform_meta_analysis(
     """
     Performs random-effects meta-analysis on the provided DataFrame.
     """
-    if df_all is None:
-        df_all = df_clean
+    from pooling_inputs import CI_FIELDS, prepare_frame
+    from population_selection import prepare_population, attach_population, RISK_FIELDS, first
+    from cohort_identity import RANK_FIELDS, public_estimate_row
+    # On a direct or offline call use the same finite interval as the website
+    # wherever a matched reference is available.
+    if reference_baseline is None:
+        from incidence_settings import DEFAULTS, resolve_incidence
+        reference_baseline = resolve_incidence(disease, DEFAULTS)
+    df_all = prepare_frame(df_clean if df_all is None else df_all)
+    df_clean = df_clean.copy()
+    for field in ('Cases','Sample Size','SE'):
+        if field not in df_clean:
+            df_clean[field] = df_clean.get('Participants' if field=='Sample Size' else field, np.nan)
 
     # Apply curator decisions before every early return as well as the pooled
     # path.  This keeps no-pool/minimum-case caches from restoring an excluded
@@ -680,14 +699,6 @@ def perform_meta_analysis(
     rare_event_approximation = uses_rare_event_approximation(disease)
     missing_baseline = reference_baseline is not None and (
         not reference_baseline['available'] or reference_baseline['p0'] == 0)
-    if missing_baseline and not rare_event_approximation:
-        return {
-            'success': True, 'studies': df_all.to_dict(orient='records'),
-            'headline': None, 'plot_url': None, 'funnel_plot_url': None,
-            'baujat_plot_url': None, 'baseline': reference_baseline,
-            'summary_html': '<p>A positive matching cumulative incidence is required to convert and pool estimates. Select a manual reference risk in Settings when no matching value is available.</p>',
-        }
-
     # Preserve the established Mendelian-randomization gate after the early
     # returns. Curator decisions were already applied above so no-pool caches
     # cannot restore them.
@@ -705,9 +716,6 @@ def perform_meta_analysis(
     df_clean = poolable_meta_analysis_rows(df_clean)
     if 'Effect Type' in df_clean.columns:
         eligible_effect = df_clean['Effect Type'].map(is_eligible_effect_type)
-        if missing_baseline:
-            # Only HR, RR and OR share the requested aortic-stenosis exception.
-            eligible_effect &= df_clean['Effect Type'].map(normalize_effect_type).isin({'HR', 'RR', 'OR'})
         df_clean = df_clean.loc[eligible_effect].copy()
     else:
         df_clean = df_clean.iloc[0:0].copy()
@@ -718,16 +726,27 @@ def perform_meta_analysis(
         df_clean = df_clean.loc[
             df_clean['Effect Size'].gt(0)
             & df_clean['Lower CI'].gt(0)
-            & df_clean['Upper CI'].gt(0)
+            & df_clean['Upper CI'].gt(df_clean['Lower CI'])
+            & np.isfinite(df_clean['Upper CI'])
             & df_clean['Lower CI'].le(df_clean['Effect Size'])
             & df_clean['Effect Size'].le(df_clean['Upper CI'])
         ].copy()
 
+    else:
+        df_clean = df_clean.iloc[0:0].copy()
+
     from cohort_pooling import select_pooling_frame
-    df_clean, cohort_selection = select_pooling_frame(df_clean, keep_latest_cohort)
+    from cohort_identity import enrich_cohort_records
+    candidates = enrich_cohort_records(df_clean.to_dict(orient='records'), repo_root=BASE_DIR)
+    candidates, population = prepare_population(candidates, disease, reference_baseline)
+    df_clean, cohort_selection = select_pooling_frame(pd.DataFrame(candidates), True)
+    attach_population(cohort_selection, population)
 
     if df_clean.empty:
-        if missing_baseline and rare_event_approximation:
+        if missing_baseline and not rare_event_approximation:
+            summary = ('<p>No eligible relative risk is available. Conversion of other measures '
+                       'requires a positive matching or manual reference risk.</p>')
+        elif missing_baseline and rare_event_approximation:
             summary = (
                 '<p>A positive matching cumulative incidence is required to convert IRR estimates. '
                 'Aortic-stenosis HR, RR and OR estimates remain eligible under the rare-event '
@@ -739,7 +758,7 @@ def perform_meta_analysis(
             'success': True, 'studies': df_all.to_dict(orient='records'),
             'headline': None, 'plot_url': None, 'funnel_plot_url': None,
             'baujat_plot_url': None, 'min_cases': min_cases,
-            'summary_html': summary,
+            'summary_html': summary, 'cohort_selection': cohort_selection,
         }
         if reference_baseline is not None:
             result['baseline'] = reference_baseline
@@ -804,7 +823,20 @@ def perform_meta_analysis(
     df_clean['log_SE'] = df_clean.apply(calc_log_se, axis=1)
     df_clean['var'] = df_clean['log_SE'] ** 2
 
-    # Set index to Study for better summary labels
+    # Leave-one-out and summary alignment require a unique label even when
+    # authors and years coincide. Never change the source study names.
+    labels = []
+    used = {'fixed effect', 'random effect', 'fixed effect wls', 'random effect wls'}
+    for i, row in enumerate(df_clean.to_dict(orient='records'), 1):
+        label = str(first(row, 'Study', 'PMID', 'Effect ID') or f'Study {i}')
+        if label in used:
+            suffix = first(row, 'PMID', 'Effect ID') or i
+            label = f'{label} [{suffix}]'
+            while label in used:
+                label += f' ({i})'
+        used.add(label)
+        labels.append(label)
+    df_clean['Study'] = labels
     analysis_df = df_clean.set_index('Study')
 
     try:
@@ -1194,7 +1226,13 @@ def perform_meta_analysis(
         # Ensure columns exist in df_all
         from scripts.dietary_only_policy import AUDIT_FIELDS
         cols_to_keep += [field for field in ('Cohort', 'cohort', 'Cohort Name', 'cohort_name', 'cohort_names', 'Study Name', 'study_name', 'Publication Date', 'publication_date') if field in df_all.columns]
-        cols_to_keep += [field for field in AUDIT_FIELDS if field in df_all.columns and field not in cols_to_keep]
+        population_fields = (*RISK_FIELDS, 'Sex', 'sex', 'gender', 'unit', 'scale', 'exposure_unit',
+                             'Subgroup', 'subgroup', 'subgroup_name', 'Stratum', 'stratum',
+                             'follow_up', 'followup_years', 'time_point', 'disease_scope_pooling_selected',
+                             'final_status', 'poolable')
+        cols_to_keep += [field for field in dict.fromkeys((*AUDIT_FIELDS, *CI_FIELDS, *RANK_FIELDS, *population_fields))
+                         if field in df_all.columns and field not in cols_to_keep
+                         and field != '_sex_priority']
         for col in cols_to_keep:
             if col not in df_all.columns:
                 if col == 'exposure_measurement_type':
@@ -1230,15 +1268,11 @@ def perform_meta_analysis(
                 }:
                     df_all[col] = True
                 elif col == 'Baseline Risk':
-                    df_all[col] = df_all.apply(
-                        lambda row: baseline_risk_for_disease(
-                            row.get('Direct Disease') or disease,
-                            row.get('Gender'),
-                        ),
-                        axis=1,
-                    )
+                    df_all[col] = p0
                 elif col == 'Baseline Risk Basis':
-                    df_all[col] = 'legacy_reconstructed'
+                    df_all[col] = 'selected_interval_cumulative_incidence'
+                elif col in ('Cases','Sample Size','Participants'):
+                    df_all[col] = df_all.get('Participants') if col=='Sample Size' else None
                 else:
                     df_all[col] = "-"
 
@@ -1252,7 +1286,9 @@ def perform_meta_analysis(
         ).fillna('NA')
 
         studies_data = [
-            normalize_study_imputation_fields(add_estimated_cases_to_row(row, disease, reference_baseline))
+            normalize_study_imputation_fields(
+                add_estimated_cases_to_row(public_estimate_row(row), disease, reference_baseline)
+            )
             for row in df_all[cols_to_keep].to_dict(orient='records')
         ]
 

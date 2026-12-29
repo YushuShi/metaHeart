@@ -5,6 +5,20 @@ import json
 import math
 import re
 from collections import defaultdict
+from cohort_identity import estimate_rank
+
+_OVERLAP_REASON = 'Another exposure estimate from this study is selected to avoid counting the same population twice.'
+_HOLD_FIELDS = ('display_only', 'ui_display_only', 'manual_review_pending', 'full_text_pooling_block',
+                'requires_key_review', 'manual_review_required', 'clinical_hold', 'operational_hold')
+_POOLING_FIELDS = ('policy_poolable', 'manual_poolable', 'manual_pooling_eligible', 'Primary Estimate',
+                   'scientific_pooling_eligible', 'scientific_poolable', 'poolable',
+                   'pool_in_disease_parent_meta_analysis', 'disease_scope_pooling_selected')
+_MISSING = {'', 'nan', 'na', 'n/a', 'nr', '-', 'none', 'null', '<na>', 'not reported', 'unknown'}
+
+
+def _flag(value, expected):
+    return str(value).strip().casefold() in (
+        {'true', 'yes', '1', '1.0'} if expected else {'false', 'no', '0', '0.0'})
 
 
 def key(value):
@@ -56,15 +70,47 @@ def row_identity(row,source):
 
 def eligible_for_selection(row):
     if str(row.get('Quality Score') or '').strip().casefold() not in {'good','moderate'}:return False
-    if row.get('display_only') is True:return False
+    if any(_flag(row.get(k), True) for k in _HOLD_FIELDS):return False
     try:
-        n,e,lo,hi=(float(str(row.get(k)).replace(',','')) for k in ['Sample Size','Effect Size','Lower CI','Upper CI'])
-        if not all(math.isfinite(x) for x in [n,e,lo,hi]) or n<=0 or n!=int(n) or not lo<=e<=hi or lo>=hi:return False
+        e,lo,hi=(float(str(row.get(k)).replace(',','')) for k in ['Effect Size','Lower CI','Upper CI'])
+        if not all(math.isfinite(x) for x in [e,lo,hi]) or not lo<=e<=hi or lo>=hi:return False
+        n = str(row.get('Sample Size')).strip().casefold()
+        if n not in _MISSING:
+            n = float(n.replace(',', ''))
+            if not math.isfinite(n) or n<=0 or not n.is_integer():return False
         if str(row.get('Effect Type') or '').upper() in {'RR','IRR','OR','HR'} and lo<=0:return False
     except (TypeError,ValueError):return False
-    if any(row.get(k) is False for k in ['policy_poolable','manual_poolable','manual_pooling_eligible','Primary Estimate']):return False
+    if any(_flag(row.get(k), False) for k in _POOLING_FIELDS):return False
     if row.get('final_status') in {'EXCLUDE','ELIGIBLE_NOT_POOLABLE','ELIGIBLE_SUBTYPE_REVIEW'}:return False
     return True
+
+
+def restore_projection_candidates(rows):
+    """Reopen earlier projection choices for the final, filtered calculation.
+
+    This operates on working copies only. A display-only row or an independent
+    restriction is not an alternate exposure projection. Legacy projections
+    could also suppress an otherwise eligible estimate for missing N alone.
+    """
+    output=[]
+    for original in rows:
+        row=dict(original)
+        output.append(row)
+        if not _flag(row.get('subexposure_pooling_selected'),False):
+            continue
+        reason=str(row.get('subexposure_pooling_reason')).strip()
+        missing_n=str(row.get('Sample Size')).strip().casefold() in _MISSING
+        generated=str(row.get('subexposure_projection_id')).strip().casefold() not in _MISSING
+        if reason!=_OVERLAP_REASON and not (missing_n and generated and reason.casefold() in _MISSING):
+            continue
+        if not eligible_for_selection(row):
+            continue
+        if any(_flag(row.get(field),False) for field in ('pool_in_parent_meta_analysis',
+                                                          'pool_in_exposure_parent_meta_analysis')):
+            continue
+        row['subexposure_pooling_selected']=True
+        row.pop('subexposure_pooling_reason',None)
+    return output
 
 
 def project_rows(sources,target,hierarchy,include=True,eligible=eligible_for_selection):
@@ -106,7 +152,7 @@ def project_rows(sources,target,hierarchy,include=True,eligible=eligible_for_sel
         disjoint_sexes=bool(sexes) and sexes.issubset({'male','female','men','women'})
         all_populations_explicit = all(r.get('independent_population_id') or r.get('Independent Population ID') for r in candidates)
         strata={}
-        for row in sorted(candidates,key=lambda r:(not (r.get('effect_is_adjusted') is True or r.get('effect_adjusted') is True or r.get('Effect Is Adjusted') is True),r.get('Primary Estimate') is not True)):
+        for row in sorted(candidates,key=estimate_rank):
             population_id=(row.get('independent_population_id') or row.get('Independent Population ID')) if all_populations_explicit else None
             sex=str(row.get('Gender') or '').strip().casefold()
             stratum=('population',str(population_id)) if population_id else ('sex', {'men':'male','women':'female'}.get(sex,sex)) if disjoint_sexes else ('study','all')
@@ -117,7 +163,9 @@ def project_rows(sources,target,hierarchy,include=True,eligible=eligible_for_sel
         selected=row['subexposure_projection_id'] in selected_ids
         row['subexposure_pooling_selected']=selected
         if not selected and eligible(row):
-            row['subexposure_pooling_reason']='Another exposure estimate from this study is selected to avoid counting the same population twice.'
+            row['subexposure_pooling_reason']=_OVERLAP_REASON
+        elif selected and row.get('subexposure_pooling_reason')==_OVERLAP_REASON:
+            row.pop('subexposure_pooling_reason',None)
     return rows
 
 

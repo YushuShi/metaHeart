@@ -114,6 +114,8 @@ class FairVisibilityTests(unittest.TestCase):
         code += source[start:end]
         js = """const assert=require('assert');
 let allStudies=[{'Quality Score':'Fair'}, {'Quality Score':'Good'}], currentStudies=[];
+const window={CaseCounts:{rememberSelection(){},restoreSelection(){}}};
+function clearCohortSelectionForCandidates(){}
 const elements={filterQuality:{value:'Moderate+'}};
 function meetsDefaultJbiThreshold(s){return ['Moderate','Good'].includes(s['Quality Score']);}
 function sortCurrentStudies(){};function renderStudiesTable(){};

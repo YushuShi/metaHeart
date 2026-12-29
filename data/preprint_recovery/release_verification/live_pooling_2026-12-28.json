@@ -1,0 +1,640 @@
+{
+  "active_manifest_sha256": "2801ea0789f064399412c1dbcfbdf0b6d89f3c8df36721639e2ca773c571fb60",
+  "archived_assets_rebuilt": false,
+  "archived_summaries": [
+    {
+      "assets_verified": 212,
+      "namespace": "Plot/preprint_recovery/subexposures_yes/preprints_included",
+      "producer_inventory_sha256": "a7fffd01fdc93388bcf989fc759c4101862e57ddcc2d378ac598f963515c4a10",
+      "seal_sha256": "fc79b1fe4078f9e53ca4ce026d69663662ed3c2f4f525a892a3013a2db5e7ed6"
+    },
+    {
+      "assets_verified": 208,
+      "namespace": "Plot/preprint_recovery/subexposures_no/preprints_included",
+      "producer_inventory_sha256": "a7fffd01fdc93388bcf989fc759c4101862e57ddcc2d378ac598f963515c4a10",
+      "seal_sha256": "90b4a2944602a0d6826205278cbb9ad31a6b5b4761ce046b1c8da2e1c51a5baf"
+    }
+  ],
+  "current_producers": {
+    "cohort_identity.py": "923547fb9ea2e0000f969bf4b9d514480157de0a1b2c1916cfc7ca176cbda975",
+    "meta_analysis.py": "6736c0e1168823417beea59a7ca51062ba3dbc2e008f560c410e0bc9d483b3e3",
+    "scripts/dual_screening.py": "6eff74ee9618aad82ea4ab2b624f08b1698d7ed6e0eeb5a27472e78f4d9b62a6",
+    "scripts/relaxed_poolability.py": "17924c4b93ea35b1738350f75b4cd3ea433628aba35cdde6a93e46474851eb38",
+    "scripts/subexposure_views.py": "7fce69c5025adc2acb17daaf1fad266cb80986c6a0ab152ddd4ef7708534528c"
+  },
+  "historical_manifest_sha256": "75500482a22c56451f995364cff60348df5b15c7732d8b90577b1c56148d9416",
+  "historical_revision": "c43bc29af2a888b4f3cf1eb5f22025e7921c7273",
+  "live_selection_modules": {
+    "case_counts.py": "174f59796e766aa3c097952e1930a7e93ffc41314ce4480faaf8b2e4d225a96d",
+    "cohort_pooling.py": "da9fd259601861d3b3603df30b4a9a97c479f98f30a55b32a61ea27a9acb9697",
+    "cvd_summary.py": "e7476f43123b86beee2aaa5ba1f9b6aebca5d4fc5c82e227385cb518a92389b8",
+    "data/provisional_chatgpt.json": "1b66f38868f5bb4e7453f62958c96ecffd91ca4fb25b0d30c767293041b729ef",
+    "effect_measure.py": "ba4cb037bad1c7bb8cd4bf8b072c2d1c0a85e278537fec5246ff091b99663045",
+    "incidence_settings.py": "d6d673583951488bccce42828d64e0394e2ac08bdfe8af5944db85dbe9f2cd75",
+    "pooling_inputs.py": "fafb60ea533702ec25c33871e02f6cdeda6bdafde871498617c41d2d53323709",
+    "population_selection.py": "bd000d2154ce4ec41644658a58b7ab244e31047481538b15db6cc9bfd3ebd11e",
+    "preprint_ui.py": "eed04da534b8e1ef77239743d1c47a0b0eb539f71d97a125db63a1794ca95f67",
+    "scripts/build_summary_plots.py": "e6984904a61b7e40cd5b6b75f71a3ca35ddcbfeece32bfb2a1bc193b68cea563",
+    "scripts/measurement.py": "ce3e6b3f3f3feb17dfabab9094dc3744a56a3a7c444ebfb0f7bc1486cb96c4a0",
+    "scripts/provisional_chatgpt.py": "48cd60f48d46fb0197bdcbeec7bf233432466b9b570d40c70aa87ed8cde65819",
+    "summary_projection.py": "9276119d51e7ccd6bb3c3c7d2b7c985385d6f3987adb938a3a8f2146729f01ff"
+  },
+  "model_calls": 0,
+  "previous_producers": {
+    "cohort_identity.py": "72dc3ab261f76c65328578ebe77f541dc47a4ea13ca196de93ebf30b32ff8b5a",
+    "meta_analysis.py": "636981a3478b6e0255bb2b36ecc2b6a756002e03cde771692c16f0b969124877",
+    "scripts/dual_screening.py": "6507d47dc0b4c1b1455ffb6e4c7d2cdb02c62c13753ba109ac64a3491e0fe4e8",
+    "scripts/relaxed_poolability.py": "96123460c919de1c1045517bdfff4285fad278b1b15e1ae56e42510fefa81cfb",
+    "scripts/subexposure_views.py": "436fe9a9d0e191a65243b11d42b165c4458ddeeda801b2f3776d54af8c6d8faa"
+  },
+  "release": "live_pooling_2026-12-28",
+  "reviewed_inputs_unchanged": true,
+  "schema_version": 1,
+  "scientific_replay": [
+    {
+      "context_id": "preprint-cell:7199e3b7e1414769b70ab7eaa5503654",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/vitamin_b6/stroke_incidence_true_all.json"
+    },
+    {
+      "context_id": "preprint-cell:7199e3b7e1414769b70ab7eaa5503654",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/vitamin_b6/stroke_incidence_true_core.json"
+    },
+    {
+      "context_id": "preprint-cell:3d668b3c2450fc23c5f1b906dd0362b8",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.01,
+              "ci_low": 0.46,
+              "n_evidence": 4,
+              "n_studies": 4,
+              "rr": 0.68,
+              "total_cases": 12856,
+              "total_n": 106396
+            },
+            "female": {
+              "ci_high": 1.01,
+              "ci_low": 0.45,
+              "n_evidence": 4,
+              "n_studies": 4,
+              "rr": 0.67,
+              "total_cases": 12435,
+              "total_n": 106396
+            },
+            "male": {
+              "ci_high": 0.76,
+              "ci_low": 0.49,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.61,
+              "total_cases": 3476,
+              "total_n": 16229
+            }
+          },
+          "preprint_ids": []
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.16,
+              "ci_low": 0.38,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.67,
+              "total_cases": 12447,
+              "total_n": 100147
+            },
+            "female": {
+              "ci_high": 1.16,
+              "ci_low": 0.37,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.66,
+              "total_cases": 12026,
+              "total_n": 100147
+            },
+            "male": {
+              "ci_high": 0.72,
+              "ci_low": 0.39,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.53,
+              "total_cases": 3067,
+              "total_n": 9980
+            }
+          },
+          "preprint_ids": []
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/vitamin_b6/cardiovascular_disease_incidence_true_all.json"
+    },
+    {
+      "context_id": "preprint-cell:3d668b3c2450fc23c5f1b906dd0362b8",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.01,
+              "ci_low": 0.46,
+              "n_evidence": 4,
+              "n_studies": 4,
+              "rr": 0.68,
+              "total_cases": 12856,
+              "total_n": 106396
+            },
+            "female": {
+              "ci_high": 1.01,
+              "ci_low": 0.45,
+              "n_evidence": 4,
+              "n_studies": 4,
+              "rr": 0.67,
+              "total_cases": 12435,
+              "total_n": 106396
+            },
+            "male": {
+              "ci_high": 0.76,
+              "ci_low": 0.49,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.61,
+              "total_cases": 3476,
+              "total_n": 16229
+            }
+          },
+          "preprint_ids": []
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.16,
+              "ci_low": 0.38,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.67,
+              "total_cases": 12447,
+              "total_n": 100147
+            },
+            "female": {
+              "ci_high": 1.16,
+              "ci_low": 0.37,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.66,
+              "total_cases": 12026,
+              "total_n": 100147
+            },
+            "male": {
+              "ci_high": 0.72,
+              "ci_low": 0.39,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.53,
+              "total_cases": 3067,
+              "total_n": 9980
+            }
+          },
+          "preprint_ids": []
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/yes/Cached_results/vitamin_b6/cardiovascular_disease_incidence_true_core.json"
+    },
+    {
+      "context_id": "preprint-cell:caf8bd1fdb2199d86d1af7a3376ecb59",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/vitamin_b6/stroke_incidence_true_all.json"
+    },
+    {
+      "context_id": "preprint-cell:caf8bd1fdb2199d86d1af7a3376ecb59",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "female": {
+              "ci_high": 0.95,
+              "ci_low": 0.82,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.88,
+              "total_cases": 8205,
+              "total_n": 237229
+            },
+            "male": {
+              "ci_high": 1.02,
+              "ci_low": 0.76,
+              "n_evidence": 1,
+              "n_studies": 1,
+              "rr": 0.88,
+              "total_cases": 1402,
+              "total_n": 115664
+            }
+          },
+          "preprint_ids": [
+            "id:preprint:metaHeart:PPR472232:v1:9fbcbf683e092208d2758379"
+          ]
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/vitamin_b6/stroke_incidence_true_core.json"
+    },
+    {
+      "context_id": "preprint-cell:07ad1fd11a39ece739b4b88b8f6135c7",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.16,
+              "ci_low": 0.38,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.67,
+              "total_cases": 12447,
+              "total_n": 100147
+            },
+            "female": {
+              "ci_high": 1.16,
+              "ci_low": 0.37,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.66,
+              "total_cases": 12026,
+              "total_n": 100147
+            },
+            "male": {
+              "ci_high": 0.72,
+              "ci_low": 0.39,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.53,
+              "total_cases": 3067,
+              "total_n": 9980
+            }
+          },
+          "preprint_ids": []
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.16,
+              "ci_low": 0.38,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.67,
+              "total_cases": 12447,
+              "total_n": 100147
+            },
+            "female": {
+              "ci_high": 1.16,
+              "ci_low": 0.37,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.66,
+              "total_cases": 12026,
+              "total_n": 100147
+            },
+            "male": {
+              "ci_high": 0.72,
+              "ci_low": 0.39,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.53,
+              "total_cases": 3067,
+              "total_n": 9980
+            }
+          },
+          "preprint_ids": []
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/vitamin_b6/cardiovascular_disease_incidence_true_all.json"
+    },
+    {
+      "context_id": "preprint-cell:07ad1fd11a39ece739b4b88b8f6135c7",
+      "recovered": 4,
+      "selections": {
+        "combined": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.16,
+              "ci_low": 0.38,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.67,
+              "total_cases": 12447,
+              "total_n": 100147
+            },
+            "female": {
+              "ci_high": 1.16,
+              "ci_low": 0.37,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.66,
+              "total_cases": 12026,
+              "total_n": 100147
+            },
+            "male": {
+              "ci_high": 0.72,
+              "ci_low": 0.39,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.53,
+              "total_cases": 3067,
+              "total_n": 9980
+            }
+          },
+          "preprint_ids": []
+        },
+        "dietary": {
+          "estimates": {
+            "both": {
+              "ci_high": 1.16,
+              "ci_low": 0.38,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.67,
+              "total_cases": 12447,
+              "total_n": 100147
+            },
+            "female": {
+              "ci_high": 1.16,
+              "ci_low": 0.37,
+              "n_evidence": 3,
+              "n_studies": 3,
+              "rr": 0.66,
+              "total_cases": 12026,
+              "total_n": 100147
+            },
+            "male": {
+              "ci_high": 0.72,
+              "ci_low": 0.39,
+              "n_evidence": 2,
+              "n_studies": 2,
+              "rr": 0.53,
+              "total_cases": 3067,
+              "total_n": 9980
+            }
+          },
+          "preprint_ids": []
+        }
+      },
+      "source": "data/local_screening_views/diagnosis_endpoint_2026-09-19_02ca02cccd6c/Subexposure_views/no/Cached_results/vitamin_b6/cardiovascular_disease_incidence_true_core.json"
+    }
+  ],
+  "validator_sha256": "f775827ceb3454bfae9f4bbd76005aa39456066f6a0775f1783dd859eb2b3b99"
+}

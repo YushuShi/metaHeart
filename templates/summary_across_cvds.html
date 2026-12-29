@@ -24,14 +24,12 @@
             </div>
         </section>
         <div class="cohort-options" role="group" aria-label="Cohort records">
-            <label for="cvd-latest-cohort" class="cohort-control">Records from same cohort
-                <select id="cvd-latest-cohort" data-cohort-setting><option value="false">All eligible records</option><option value="true">Latest eligible publication only</option></select>
-            </label>
+            <span class="cohort-control" id="cvd-latest-cohort" data-cohort-policy>Latest eligible publication per cohort</span>
         </div>
         <div class="cvd-toolbar">
             <div class="cvd-measurements" role="group" aria-label="Exposure measurements">
                 <button type="button" data-measurement="combined" aria-pressed="true">All measurements</button>
-                <button type="button" data-measurement="dietary" aria-pressed="false">Dietary intakes only</button>
+                <button type="button" data-measurement="dietary" aria-pressed="false">Dietary intake or supplement</button>
             </div>
             <p id="cvd-snapshot" class="cvd-muted" translate="no"></p>
         </div>

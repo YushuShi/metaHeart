@@ -2915,6 +2915,7 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_wald_ci_from_p_completes_key_evidence(self):
         raw = extraction()
+        raw["p_value_is_two_sided_wald"] = True
         raw["ci_lower"] = None
         raw["ci_upper"] = None
         raw["evidence"]["confidence_interval"] = None
@@ -3094,6 +3095,7 @@ class DualScreeningTests(unittest.TestCase):
 
     def test_exact_p_is_not_bounded_by_unrelated_comparison_prose(self):
         raw = extraction()
+        raw["p_value_is_two_sided_wald"] = True
         raw["ci_lower"] = None
         raw["ci_upper"] = None
         raw["p_value"] = "P = 0.03"

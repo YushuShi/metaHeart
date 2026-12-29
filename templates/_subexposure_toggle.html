@@ -27,10 +27,8 @@
         </section>
         <section class="settings-section">
             <h3>Cohort publications</h3>
-            <label class="settings-field" for="settings-latest-cohort">Keep latest record from each cohort
-                <select id="settings-latest-cohort"><option value="false">No — include all eligible publications</option><option value="true">Yes — use the latest eligible publication</option></select>
-            </label>
-            <p class="settings-note">Applies within each exposure and disease result. NHS, NHS II, and NHS III remain separate cohorts. Records without a known cohort or publication date remain eligible.</p>
+            <p data-cohort-policy>Each exposure and outcome uses the latest eligible publication per identified cohort. Independent cohorts such as NHS and NHS II remain separate.</p>
+            <p class="settings-note">When dates are tied or incomplete, one report is selected and the tie is recorded. Reports with unknown cohort identity may still overlap.</p>
         </section>
         <section class="settings-section" aria-labelledby="settings-incidence-title">
             <h3 id="settings-incidence-title">Reference cumulative incidence</h3>
@@ -61,6 +59,11 @@
                 <a id="settings-source-reference" class="settings-source-link" target="_blank"
                     rel="noopener noreferrer" hidden>View source publication</a></p>
             <p class="settings-note">Cumulative incidence is the probability of developing the disease during the selected period. The overall column uses the table’s overall estimate.</p>
+            <details class="settings-method"><summary>How study estimates are selected</summary>
+                <p class="settings-note">Both sexes uses the published overall result when available and includes single-sex studies. For comparable, independent male and female estimates, each sex represents half the population. The calculation weights each estimate by its baseline risk, or uses their arithmetic mean when separate risks are unavailable.</p>
+                <p class="settings-note">Male and Female use the matching estimate first, then a combined estimate, then one with unspecified sex. An opposite-sex estimate is excluded.</p>
+                <p class="settings-note">For the same population and exposure, the highest versus lowest eligible categories and the most fully adjusted model take priority. A missing sample size alone does not exclude an estimate. A derived 95% CI requires an exact two-sided Wald P value for that estimate.</p>
+            </details>
             <p><a href="/api/incidence-source" class="settings-source-link">Download IHME 2023 rate-based incidence table</a><br>
                 <a href="/api/incidence-source?source=additional" class="settings-source-link">Download additional 11 diseases incidence table</a></p>
         </section>
@@ -69,7 +72,7 @@
             <label class="settings-field" for="settings-effect-measure">Pooled effect display
                 <select id="settings-effect-measure"><option value="RR">Relative risk (RR)</option><option value="HR">Hazard ratio (HR)</option><option value="OR">Odds ratio (OR)</option></select>
             </label>
-            <p class="settings-note">The selected cumulative incidence supplies p₀ for effect conversion and sample-size calculations in the evidence tool. Sex, age and period specify the reference population; they do not filter studies. Forest plots show relative risks.</p>
+            <p class="settings-note">The selected cumulative incidence supplies p₀ for effect conversion and sample-size calculations in the evidence tool. Age and period set the reference population. Sex also determines which study estimates are eligible. Forest plots show relative risks.</p>
             <details class="settings-method"><summary>Conversion formulas</summary>
                 <p>OR → RR: OR / (1 − p₀ + p₀ × OR)<br>HR → RR: [1 − (1 − p₀)<sup>HR</sup>] / p₀</p>
                 <p class="settings-note">HR and incidence-rate-ratio conversion assumes proportional hazards or a constant-rate model over the selected interval.</p>
@@ -79,7 +82,7 @@
     </div>
 </dialog>
 <link rel="stylesheet" href="{{ url_for('static', filename='settings.css') }}?v=20260917">
-<script src="{{ url_for('static', filename='settings.js') }}?v=cohort-controls-20261025" defer></script>
+<script src="{{ url_for('static', filename='settings.js') }}?v=cohort-policy-20261228" defer></script>
 <script src="{{ url_for('static', filename='subexposures.js') }}?v=20260925-identity" defer></script>
 
 <script src="/static/preprint-settings.js?v=20261026" defer></script>

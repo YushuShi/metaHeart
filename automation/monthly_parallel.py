@@ -196,6 +196,10 @@ def differences(left, right):
     for section, keys in (("extraction", ("effect_size", "effect_type", "ci_lower", "ci_upper", "total_n", "cases", "comparison_direction", "comparison_group", "reference_group", "gender", "smoking_status", "exposure_measurement_type", "subgroup", "stratum", "population", "adjusted_model", "additional_records", "additional_dietary_records")), ("jbi", ("grade", "score_percent", "answers"))):
         for key in keys:
             a, b = left[section].get(key), right[section].get(key)
+            if key == "total_n" and any(str(n).strip().casefold() in {
+                    "", "na", "n/a", "none", "null", "unknown", "not reported",
+            } for n in (a, b)):
+                continue
             if a in (None, "", [], {}) and b in (None, "", [], {}):
                 continue
             if isinstance(a, (int, float)) and isinstance(b, (int, float)):

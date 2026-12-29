@@ -222,11 +222,11 @@ def validate_latest_cohort_mode():
 
 def latest_cohort_mode():
     if not has_request_context():
-        return False
+        return True
     value = str(request.args.get('latest_cohort', request.args.get('keep_latest_cohort', 'yes'))).strip().lower()
     if value not in {'yes', 'true', '1', 'no', 'false', '0'}:
         raise ValueError('latest_cohort must be yes or no.')
-    return value in {'yes', 'true', '1'}
+    return True
 
 
 def current_summary_root():
@@ -237,6 +237,10 @@ def current_summary_root():
     if include_preprint_mode():
         status=preprint_status(BASE_DIR)
         if not status['available']:raise PreprintViewError('Reviewed-preprint summary release is unavailable.')
+        # Active views render from native rows. Archived optional PDFs and
+        # their manifests belong to the earlier analysis protocol.
+        if live_summary_enabled():
+            return root
         if applicable_preprint_contexts(BASE_DIR,{'source_repo':'metaHeart','include_subexposures':mode}):
             from scripts.preprint_summary_paths import summary_base
             optional=summary_base(BASE_DIR,mode)
@@ -272,7 +276,8 @@ def annotate_quality_selection(response):
 def quality_request_rows(studies, data, exposure):
     """Apply the user's inclusion threshold only to trusted request copies."""
     quality = data.get('quality_filter', 'Moderate+')
-    trusted_rows = adapt_trusted_source_rows(studies, BASE_DIR, exposure)
+    from pooling_inputs import prepare_rows
+    trusted_rows = prepare_rows(adapt_trusted_source_rows(studies, BASE_DIR, exposure))
     rows = prepare_quality_opt_in_rows(
         trusted_rows, quality, allow_fair_quality=is_fair_opt_in(data), target_exposure=exposure)
     return [row for row in rows if
@@ -363,6 +368,10 @@ def subexposure_template_context():
             if latest_cohort_mode():
                 values.setdefault('keep_latest_cohort', 'true')
             if include_preprint_mode():values.setdefault('include_preprints','true')
+            if endpoint in {'summary_plot', 'summary_workbook'}:
+                for field in SUMMARY_REFERENCE_FIELDS:
+                    if field in request.args:
+                        values.setdefault(field, request.args[field])
         return url_for(endpoint, **values)
     return {'include_subexposures': mode, 'subexposure_mode': 'yes' if mode else 'no', 'latest_cohort': latest_cohort_mode(), 'include_preprints':include_preprint_mode(), 'url_for': mode_url}
 
@@ -1011,6 +1020,58 @@ def about():
     return render_template('about.html', scope_config=get_scope_config(), starts=starts, completed=completed)
 
 
+SUMMARY_REFERENCE_FIELDS = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent')
+
+
+def live_summary_enabled():
+    """Only the installed evidence view supports request-time projections.
+
+    Standalone manifest readers can still serve their own prebuilt assets.
+    """
+    return (CACHE_DIR == LOCAL_SCREENING_VIEW.get('cache_root')
+            and PLOT_DIR == LOCAL_SCREENING_VIEW.get('plot_root')
+            and SUMMARY_MANIFEST_FILE == os.path.join(PLOT_DIR, 'summary_manifest.json'))
+
+
+def live_summary_scope(scope_key):
+    from summary_projection import scope_for
+    if scope_key not in {safe_path_component(s['disease']) for s in get_scope_config().values()}:
+        return None, (jsonify(error='Unknown disease.'), 404)
+    try:
+        settings = requested_cvd_summary_settings()
+    except (TypeError, KeyError, ValueError) as exc:
+        return None, (jsonify(error=str(exc)), 400)
+    try:
+        return scope_for(current_cvd_summary(settings), scope_key), None
+    except PreprintViewError:
+        raise
+    except (ValueError, OSError):
+        app.logger.exception('Disease summary source unavailable')
+        return None, (jsonify(error='The saved evidence could not be loaded.'), 503)
+
+
+def live_summary_asset(scope_key, name, *, workbook=False):
+    from summary_projection import render
+    scope, error = live_summary_scope(scope_key)
+    if error:
+        return error
+    entry = (scope or {}).get('workbooks' if workbook else 'plots', {}).get(name, {})
+    if not entry.get('available'):
+        return jsonify(error='This selection has no eligible results.'), 404
+    language = request.args.get('lang', 'en')
+    if language not in SUMMARY_PLOT_LANGUAGES:
+        language = 'en'
+    with _INTERACTIVE_PLOT_LOCK:
+        body = render(scope, name, language, workbook=workbook)
+    mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' if workbook else 'application/pdf'
+    response = app.response_class(body, mimetype=mime)
+    mode = 'yes' if current_subexposure_mode() else 'no'
+    filename = f"include_subexposures_{mode}_{cvd_summary_settings_slug(scope)}_{os.path.basename(entry['filename'])}"
+    response.headers.set('Content-Disposition', 'attachment' if workbook else 'inline', filename=filename)
+    response.headers['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
+    return response
+
+
 @app.route('/summary')
 def summary():
     """Show the cross-exposure summary for one supported cardiovascular scope."""
@@ -1020,11 +1081,19 @@ def summary():
     if not major_key:
         return jsonify({"error": "Unsupported cardiovascular disease scope."}), 400
     selected_disease = scopes[major_key]['disease']
-    manifest = load_summary_manifest()
-    scope_key, summary_scope = summary_scope_for_label(selected_disease, manifest)
-    plot_version = None
-    if os.path.isfile(current_summary_manifest_file()):
-        plot_version = int(os.path.getmtime(current_summary_manifest_file()))
+    if live_summary_enabled():
+        scope_key = safe_path_component(selected_disease)
+        summary_scope, error = live_summary_scope(scope_key)
+        if error:
+            return error
+        manifest = {}
+        plot_version = (summary_scope or {}).get('snapshot_id')
+    else:
+        manifest = load_summary_manifest()
+        scope_key, summary_scope = summary_scope_for_label(selected_disease, manifest)
+        plot_version = None
+        if os.path.isfile(current_summary_manifest_file()):
+            plot_version = int(os.path.getmtime(current_summary_manifest_file()))
     return render_template(
         'summary.html',
         selected_scope_key=scope_key,
@@ -1032,6 +1101,8 @@ def summary():
         selected_major_key=major_key,
         scope_config=scopes,
         summary_scope=summary_scope,
+        summary_settings=requested_cvd_summary_settings() if live_summary_enabled() else None,
+        reference_fields=SUMMARY_REFERENCE_FIELDS,
         eligibility_note=manifest.get('eligibility_note'),
         generated_at=manifest.get('generated_at'),
         plot_version=plot_version,
@@ -1040,9 +1111,11 @@ def summary():
 
 @app.route('/summary/plots/<scope_key>/<plot_name>')
 def summary_plot(scope_key, plot_name):
-    """Serve only generated PDF plots declared in the summary manifest."""
+    """Render the selected population or serve a standalone manifest asset."""
     if plot_name not in SUMMARY_PLOT_NAMES:
         return jsonify({"error": "Summary plot not found."}), 404
+    if live_summary_enabled():
+        return live_summary_asset(scope_key, plot_name)
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     plot = (scope.get('plots') or {}).get(plot_name, {})
     english_filename = os.path.basename(str(plot.get('filename') or ''))
@@ -1085,7 +1158,7 @@ def current_cvd_summary(settings=None):
 
 def requested_cvd_summary_settings():
     """Normalize the finite-interval settings carried by Summary GET requests."""
-    fields = ('baseline_source', 'age', 'years', 'sex', 'manual_risk_percent', 'keep_latest_cohort','include_preprints')
+    fields = (*SUMMARY_REFERENCE_FIELDS, 'keep_latest_cohort','include_preprints')
     values = {field: request.args[field] for field in fields if field in request.args}
     if 'latest_cohort' in request.args and 'keep_latest_cohort' not in values:
         values['keep_latest_cohort'] = latest_cohort_mode()
@@ -1190,6 +1263,8 @@ def summary_workbook(scope_key, dataset):
     """Download a generated combined or dietary cross-exposure workbook."""
     if dataset not in {'combined', 'dietary'}:
         return jsonify({"error": "Summary workbook not found."}), 404
+    if live_summary_enabled():
+        return live_summary_asset(scope_key, dataset, workbook=True)
     scope = load_summary_manifest().get('scopes', {}).get(scope_key, {})
     workbook = (scope.get('workbooks') or {}).get(dataset, {})
     filename = os.path.basename(str(workbook.get('filename') or ''))
@@ -1325,15 +1400,17 @@ def analyze():
     context_key = build_context_key(disease, exposure, outcome)
 
     if "studies" in result:
+        from pooling_inputs import prepare_rows
+        from population_selection import sex_of
+        from scripts.dietary_only_policy import apply_row
         saved_quality_by_pmid = {}
+        result['studies'] = prepare_rows([apply_row(row, exposure) for row in result['studies']])
         for study in result['studies']:
-            study['Gender'] = normalize_gender(
-                study.get('Gender') or study.get('gender') or study.get('Sex') or study.get('sex')
-            )
+            study['Gender'] = sex_of(study)
             study['Ethnicity'] = normalize_ethnicity(
                 study.get('Ethnicity') or study.get('ethnicity')
             )
-            meta_analysis.add_estimated_cases_to_row(study, disease)
+            study.update(meta_analysis.add_estimated_cases_to_row(study, disease, reference_baseline))
             meta_analysis.normalize_study_imputation_fields(study)
             if 'exposure_measurement_type' not in study or study['exposure_measurement_type'] in [None, '', '-']:
                 study['exposure_measurement_type'] = 'NA'

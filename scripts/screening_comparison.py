@@ -68,7 +68,7 @@ genetic-instrument/genetic-focus/genotype-interaction studies without a populati
 exposure estimate, postdiagnosis exposure, treatment/prognosis/prevalence-only
 outcomes, wrong endpoints, and compounds/mixtures without a separable requested
 exposure estimate. Missing quantitative values alone do not justify exclusion.
-Only total sample size, effect size/type, CI or p value, and inclusion/exclusion
+Only conflicting reported sample sizes, effect size/type, CI or p value, and inclusion/exclusion
 disagreements matter. Ignore case-count differences and missing verbal evidence,
 biospecimen/dietary-intake labels, adjustment, scale, and exposure measurement.
 An exact two-sided same-estimate Wald p value may be converted to a 95% CI and
@@ -329,9 +329,10 @@ def compare_final_packets(
             if nonpoolable[0] != nonpoolable[1]:
                 fields.append("poolability")
                 reasons.append("One pipeline permits pooling while the other retains the context as nonpoolable")
-            if not numeric_equal(values[0]["total_n"], values[1]["total_n"], integer=True):
+            if (all(_number(value["total_n"]) is not None for value in values)
+                    and not numeric_equal(values[0]["total_n"], values[1]["total_n"], integer=True)):
                 fields.append("total_n")
-                reasons.append("Total sample sizes differ or one is missing")
+                reasons.append("Reported analysis sample sizes differ")
             types = [_line(value["effect_type"]).upper() for value in values]
             if types[0] != types[1] or not numeric_equal(values[0]["effect_size"], values[1]["effect_size"]):
                 fields.append("effect_size")

@@ -25,11 +25,11 @@ class DietaryOnlyTests(unittest.TestCase):
         for name in ['Quercetin','Curcumin','Cannabidiol','Vitamin D','Fish oil','Alcohol']:
             self.assertFalse(is_dietary_only_exposure(name),name)
 
-    def test_override_is_copying_idempotent_and_retains_source_and_fair(self):
+    def test_article_method_is_copying_idempotent_and_retains_source_and_fair(self):
         source=self.row();before=copy.deepcopy(source)
         changed=apply_row(source,'Dairy')
         self.assertEqual(source,before)
-        self.assertEqual(changed['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(changed['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(changed['exposure_measurement_type_original'],'human_biospecimen')
         for field in ['Quality Score','Sample Size','Cases','Effect Size','Lower CI','Upper CI']:
             self.assertEqual(changed[field],source[field])
@@ -46,17 +46,17 @@ class DietaryOnlyTests(unittest.TestCase):
                 'additional_extractions':[{'exposure_measurement_type':'NA'}],
                 'raw_response':{'exposure_measurement_type':'human_biospecimen'}}
         result=apply_record(source)
-        self.assertEqual(result['extraction']['exposure_measurement_type'],'dietary_intake')
-        self.assertEqual(result['additional_extractions'][0]['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(result['extraction']['exposure_measurement_type'],'human_biospecimen')
+        self.assertEqual(result['additional_extractions'][0]['exposure_measurement_type'],'NA')
         self.assertEqual(result['raw_response'],source['raw_response'])
         self.assertEqual(result['final_status'],'EXCLUDE')
 
-    def test_parent_label_changes_without_changing_isolated_child(self):
+    def test_parent_and_child_preserve_article_method(self):
         source=self.row();source['Direct Exposure']='Quercetin'
         data={'Quercetin':[source]};hierarchy={'Quercetin':['Tea']}
         parent=views.projection(data,'Tea',hierarchy,True)[0]
         child=views.projection(data,'Quercetin',hierarchy,False)[0]
-        self.assertEqual(parent['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(parent['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(parent['exposure_measurement_type_original'],'human_biospecimen')
         self.assertEqual(child['exposure_measurement_type'],'human_biospecimen')
         self.assertFalse(parent['subexposure_pooling_selected'])
@@ -67,11 +67,11 @@ class DietaryOnlyTests(unittest.TestCase):
                             'total_n':1000,'exposure_measurement_type':'human_biospecimen'}}
         before=copy.deepcopy(item)
         row=monthly.study_row(item)
-        self.assertEqual(row['exposure_measurement_type'],'dietary_intake')
+        self.assertEqual(row['exposure_measurement_type'],'human_biospecimen')
         self.assertEqual(row['exposure_measurement_type_original'],'human_biospecimen')
         self.assertEqual(item,before)
-        self.assertIn('Dietary intake only',prompt_note('Dairy'))
-        self.assertEqual(prompt_note('Quercetin'),'')
+        self.assertIn('Dietary intake or supplement',prompt_note('Dairy'))
+        self.assertEqual(prompt_note('Quercetin'),prompt_note('Dairy'))
 
     def test_adjustment_preference_preserves_original_measurement_strata(self):
         from scripts.relaxed_poolability import prefer_adjusted
@@ -104,7 +104,7 @@ class DietaryOnlyTests(unittest.TestCase):
                     response=client.post('/analyze',json={'disease':disease,'exposure':'Dairy','exclude_meta':True,'include_subexposures':mode})
                     self.assertEqual(response.status_code,200,response.get_json())
                     row=response.get_json()['studies'][0]
-                    self.assertEqual(row['exposure_measurement_type'],'dietary_intake')
+                    self.assertEqual(row['exposure_measurement_type'],'human_biospecimen')
                     self.assertEqual(row['exposure_measurement_type_original'],'human_biospecimen')
                     self.assertEqual(row['Quality Score'],'Fair')
             self.assertEqual(source.read_bytes(),before)

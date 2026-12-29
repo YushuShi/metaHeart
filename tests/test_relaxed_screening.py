@@ -34,12 +34,12 @@ class RelaxedScreeningTests(unittest.TestCase):
         self.assertIsNotNone(result["p_value"])
         self.assertEqual(result["p_value_method"], screening.WALD_P_VALUE_METHOD)
 
-    def test_total_sample_remains_required_even_if_cases_reported(self):
+    def test_missing_total_sample_is_optional_when_cases_reported(self):
         result = screening._normalise_extraction(extraction())
         result["total_n"] = None
-        self.assertIn("total_n", screening.required_quantitative_issues(result))
-        self.assertFalse(screening.is_poolable(result, {"grade": "Good"}))
-        self.assertTrue(screening.needs_full_text(result, {"grade": "Good"}))
+        self.assertNotIn("total_n", screening.required_quantitative_issues(result))
+        self.assertTrue(screening.is_poolable(result, {"grade": "Good"}))
+        self.assertFalse(screening.needs_full_text(result, {"grade": "Good"}))
 
     def test_ci_is_sufficient_when_p_cannot_be_derived(self):
         result = screening._normalise_extraction(extraction())
@@ -120,7 +120,7 @@ class RelaxedScreeningTests(unittest.TestCase):
         candidates = candidate()
         expected = screening.expected_contexts(candidates)
         raw = extraction()
-        raw.update(ci_lower=None, ci_upper=None)
+        raw.update(ci_lower=None, ci_upper=None, p_value_is_two_sided_wald=True)
         raw["evidence"]["confidence_interval"] = None
         normalised = screening.validate_second(
             second_include_payload("123", extracted=raw), expected,

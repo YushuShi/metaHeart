@@ -465,7 +465,7 @@ def convert_ratio_to_rr(value, effect_type, baseline_risk: float | None,
         raise ValueError("Effect estimate must be finite and greater than zero.")
 
     canonical = normalize_effect_type(effect_type)
-    if rare_event_approximation and canonical in {'RR', 'OR', 'HR'}:
+    if canonical == 'RR' or (rare_event_approximation and canonical in {'OR', 'HR'}):
         return estimate
     try:
         p0 = float(baseline_risk)
@@ -474,8 +474,6 @@ def convert_ratio_to_rr(value, effect_type, baseline_risk: float | None,
     if not math.isfinite(p0) or not 0 < p0 < 1:
         raise ValueError("Baseline risk must be a probability between zero and one.")
 
-    if canonical == "RR":
-        return estimate
     if canonical == "OR":
         return estimate / (1.0 - p0 + p0 * estimate)
     if canonical in {"HR", "IRR"}:

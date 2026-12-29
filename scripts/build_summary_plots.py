@@ -88,15 +88,38 @@ def exposure_category(slug: str) -> str:
 
 KEEP_LATEST_COHORT = False
 INCLUDE_PREPRINTS = False
+FOREST_PLOTS = {
+    "forest-protective": ("combined", "protective", False),
+    "forest-harmful": ("combined", "harmful", False),
+    "forest-protective-dietary": ("dietary", "protective", True),
+    "forest-harmful-dietary": ("dietary", "harmful", True),
+}
+DIAGNOSTIC_PLOTS = {"effect-heterogeneity": "effect", "egger-heterogeneity": "egger"}
 
 
-def draw_hierarchy_mode(fig, path, locale):
-    if INCLUDE_PREPRINTS:
-        fig.text(.5,1.005,"Reviewed preprint recoveries included",ha="center",va="bottom",fontsize=8,color="#37474F")
-    if KEEP_LATEST_COHORT:
-        fig.text(0.005, 1.005, "Latest publication per cohort", ha="left", va="bottom", fontsize=8, color="#37474F")
+def _render_settings(path, context):
+    """Live requests supply explicit settings. Preserve the offline CLI defaults."""
+    if context is not None:
+        return context["include_subexposures"], context["analysis_settings"]
     parts = set(Path(path).parts)
     mode = 'yes' if 'subexposures_yes' in parts else 'no' if 'subexposures_no' in parts else None
+    return mode, {"include_preprints": INCLUDE_PREPRINTS, "keep_latest_cohort": KEEP_LATEST_COHORT}
+
+
+def draw_hierarchy_mode(fig, path, locale, *, context=None):
+    mode, settings = _render_settings(path, context)
+    if context is not None:
+        risk = context["baseline"].get("risk_percent")
+        source = "Manual" if settings.get("baseline_source") == "manual" else "Reference"
+        risk_label = f"{source} risk {risk}%" if risk is not None else "Reference risk unavailable"
+        sex = "Both sexes" if settings["sex"] == "both" else settings["sex"].title()
+        annotation = (f"{sex} · Starting age {settings['age']} · "
+                      f"{settings['years']} years · {risk_label}")
+        fig.text(0.5, 0.982, annotation, ha="center", va="bottom", fontsize=8, color="#37474F")
+    if settings.get("include_preprints"):
+        fig.text(.5,1.005,"Reviewed preprint recoveries included",ha="center",va="bottom",fontsize=8,color="#37474F")
+    if settings.get("keep_latest_cohort"):
+        fig.text(0.005, 1.005, "Latest publication per cohort", ha="left", va="bottom", fontsize=8, color="#37474F")
     if mode is None:
         return
     labels = {'en': ('Include subexposures', 'Yes', 'No'),
@@ -119,23 +142,13 @@ def _numeric(frame: pd.DataFrame, column: str) -> pd.Series:
 
 
 def analysis_cases(frame: pd.DataFrame, disease: str) -> pd.Series:
-    reported = _numeric(frame, "Cases")
-    estimated = _numeric(frame, "Estimated Cases")
-    sample_size = _numeric(frame, "Sample Size")
-    def row_baseline(row: pd.Series) -> float:
-        direct_disease = row.get("Direct Disease")
-        if pd.isna(direct_disease) or str(direct_disease).strip() in {
-            "", "-", "None", "nan",
-        }:
-            direct_disease = disease
-        return meta_analysis.baseline_risk_for_disease(
-            direct_disease,
-            row.get("Gender") or row.get("gender"),
-        )
-
-    baselines = frame.apply(row_baseline, axis=1)
-    derived = np.floor(sample_size * baselines.astype(float) + 0.5)
-    return reported.fillna(estimated).fillna(derived)
+    from case_counts import effective_cases, project_cases
+    from incidence_settings import DEFAULTS, resolve_incidence
+    baseline = resolve_incidence(disease, DEFAULTS)
+    return pd.Series(
+        [effective_cases(project_cases(row, baseline)) for row in frame.to_dict(orient="records")],
+        index=frame.index, dtype="Int64",
+    )
 
 
 def eligible_effect_type(value: Any) -> bool:
@@ -149,7 +162,8 @@ def eligible_effect_type(value: Any) -> bool:
 
 def selected_summary_rows(payload: dict[str, Any], dietary: bool) -> pd.DataFrame:
     """The saved summary's pre-pooling selection, also used to audit dot counts."""
-    frame = pd.DataFrame(payload.get("studies", []))
+    from scripts.measurement import classified_rows
+    frame = pd.DataFrame(classified_rows(payload.get("studies", [])))
     if frame.empty:
         return frame
     frame = meta_analysis.poolable_meta_analysis_rows(frame)
@@ -212,8 +226,6 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
     valid = selected_summary_rows(payload, dietary)
     if valid.empty:
         return None
-    cases = analysis_cases(valid, disease)
-
     with latest_cohort_pooling(keep_latest_cohort) as cohort_context, warnings.catch_warnings(), redirect_stdout(io.StringIO()):
         warnings.simplefilter("ignore")
         result = meta_analysis.perform_meta_analysis(
@@ -228,13 +240,13 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
     headline = result.get("headline") if isinstance(result, dict) else None
     if not isinstance(headline, dict) or headline.get("pooled_es") is None:
         return None
-    if keep_latest_cohort or INCLUDE_PREPRINTS:
-        valid = pd.DataFrame(cohort_context.get("rows", []))
+    if "rows" in cohort_context:
+        valid = pd.DataFrame(cohort_context["rows"])
         if valid.empty:
             return None
-        cases = analysis_cases(valid, disease)
-    sample_sizes = valid["Sample Size"].fillna(0)
-    case_counts = cases.loc[valid.index].fillna(0)
+    from case_counts import count
+    sample_sizes = [count(row.get("Sample Size"), allow_zero=False) for row in valid.to_dict(orient="records")]
+    case_counts = analysis_cases(valid, disease)
     return {
         "Exposure": exposure,
         "number studies": int(len(valid)),
@@ -245,8 +257,8 @@ def summarize_cache(path: Path, disease: str, exposure: str, dietary: bool, keep
         "upper PI RR": headline.get("pi_upp"),
         "I^2 (%)": round(float(headline.get("i2") or 0), 1),
         "eggers p-value": headline.get("eggers_p"),
-        "total N": int(sample_sizes.sum()),
-        "total Cases": int(case_counts.sum()),
+        "total N": sum(sample_sizes) if None not in sample_sizes else None,
+        "total Cases": int(case_counts.sum()) if case_counts.notna().all() else None,
         "evidence records": evidence_records,
         "unique articles": unique_articles,
         "inherited endpoint records": inherited_endpoint_records,
@@ -287,30 +299,81 @@ def inventory(cache_root: Path) -> dict[str, list[tuple[Path, str]]]:
     return dict(grouped)
 
 
-def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
+def _live_workbook_details(book, metadata, rows, context):
+    settings = context["analysis_settings"]
+    baseline = context["baseline"]
+    for key, value in (
+        ("Disease", context["label"]),
+        ("Measurements", "Dietary intake or supplement" if context["dataset"] == "dietary" else "All measurements"),
+        ("Sex", settings["sex"].title()),
+        ("Starting age", settings["age"]),
+        ("Years", settings["years"]),
+        ("Baseline source", settings["baseline_source"]),
+        ("Cumulative risk (%)", baseline.get("risk_percent")),
+        ("Reference disease", baseline.get("source_disease")),
+        ("Reference", baseline.get("source_citation")),
+        ("Reference URL", baseline.get("source_url")),
+        ("Reference measure", baseline.get("source_measure")),
+        ("Include reviewed preprints", "Yes" if settings.get("include_preprints") else "No"),
+        ("Snapshot", context.get("snapshot_id")),
+        ("Evidence snapshot", context.get("source_snapshot_id")),
+        ("Settings", context.get("settings_id")),
+        ("Preprint manifest SHA-256", context.get("preprint_recovery_manifest_sha256")),
+        ("Cases", "Reported counts take priority. Estimates use the selected baseline risk."),
+        ("Blank totals", "At least one contributing estimate lacks a usable count."),
+    ):
+        metadata.append([key, value])
+    metadata.column_dimensions["B"].width = 80
+    audit = book.create_sheet("Source evidence")
+    audit.append(["Rank by RR", "Exposure", "Group", "Estimates", "PMIDs", "Cohorts",
+                  "Cache", "Cache SHA-256", "Source record numbers", "Effect IDs",
+                  "Effect types", "Preprint sources", "Preprint details", "Derived confidence intervals",
+                  "Combined sex estimates", "Provisional ChatGPT decisions"])
+    def group(values):
+        return json.dumps(values, ensure_ascii=False) if values else None
+
+    for row in rows:
+        source = row["source"]
+        audit.append([row["rank"], row["label"], row["category"], source["n_evidence"],
+                      group(source["evidence_pmids"]), group(source["cohort_names"]),
+                      source["source_cache"], source["source_cache_sha256"],
+                      group(source["source_record_numbers"]), group(source["source_effect_ids"]),
+                      group(source["source_effect_types"]), row["Preprint sources"],
+                      group(source["preprint_sources"]), group(source.get("derived_intervals")),
+                      group([pair for pair in row["cohort_selection"].get("population_selection", {}).get("combined", [])
+                             if pair.get("retained")]), group(source.get("provisional_chatgpt"))])
+    audit.freeze_panes = "C2"
+    audit.auto_filter.ref = audit.dimensions
+    for cell in audit[1]:
+        audit.column_dimensions[cell.column_letter].width = max(18, len(cell.value) + 4)
+        cell.font = Font(bold=True)
+
+
+def workbook(path: Path, rows: list[dict[str, Any]], *, context=None) -> None:
     export = pd.DataFrame(rows, columns=COLUMNS)
     export.to_excel(path, index=False)
     book = load_workbook(path)
-    parts = set(path.parts)
-    mode = 'Yes' if 'subexposures_yes' in parts else 'No' if 'subexposures_no' in parts else None
-    if KEEP_LATEST_COHORT:
+    mode, settings = _render_settings(path, context)
+    if settings.get("keep_latest_cohort"):
         cohort_info = book.create_sheet('Cohort selection')
         cohort_info.append(['Keep latest record from same cohort', 'Yes'])
-        cohort_info.append(['Policy', 'Latest publication per poolable comparison; numbered cohorts remain separate.'])
-        cohort_info.append(['Unknown cohort or date', 'Retained'])
+        cohort_info.append(['Policy', 'Use the latest eligible publication for each identified cohort and comparison.'])
+        cohort_info.append(['Uncertain publication order', 'Use the preferred eligible contrast and adjustment model to break ties.'])
         cohort_info.append(['Source evidence', 'All records remain saved in original caches.'])
         cohort_info.append([])
-        cohort_info.append(['Exposure', 'Earlier PMID', 'Retained PMID', 'Cohort identifiers', 'Earlier publication interval'])
+        cohort_info.append(['Exposure', 'Excluded PMID', 'Retained PMID', 'Cohort identifiers', 'Excluded publication interval', 'Reason'])
         for row in rows:
             for excluded in row.get('cohort_selection', {}).get('excluded', []):
-                cohort_info.append([row['Exposure'], excluded.get('pmid'), excluded.get('retained_pmid'), '; '.join(excluded.get('cohort_ids', [])), ' to '.join(excluded.get('publication_date_interval', []))])
+                cohort_info.append([row['Exposure'], excluded.get('pmid'), excluded.get('retained_pmid'), '; '.join(excluded.get('cohort_ids', [])), ' to '.join(excluded.get('publication_date_interval', [])), excluded.get('reason')])
     if mode:
         metadata = book.create_sheet('Analysis mode')
-        metadata.append(['Include subexposures', mode])
-        metadata.append(['Evidence rule', 'Transitive child evidence included' if mode == 'Yes' else 'Direct exposure evidence only'])
+        metadata.append(['Include subexposures', mode.title()])
+        metadata.append(['Evidence rule', 'Transitive child evidence included' if mode == 'yes' else 'Direct exposure evidence only'])
         metadata.append(['Pooling rule', 'Eligible independent populations counted once'])
         metadata.column_dimensions['A'].width = 26
         metadata.column_dimensions['B'].width = 55
+        if context is not None:
+            _live_workbook_details(book, metadata, rows, context)
     sheet = book.active
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
@@ -336,10 +399,10 @@ def workbook(path: Path, rows: list[dict[str, Any]]) -> None:
     book.save(path)
 
 
-def _ordered_plot_rows(rows: list[dict[str, Any]], direction: str) -> list[dict[str, Any]]:
+def forest_rows(rows: list[dict[str, Any]], direction: str) -> list[dict[str, Any]]:
     eligible = [
         row for row in rows
-        if row["number studies"] > 1
+        if (row["number studies"] or 0) > 1
         and ((row["Pooled RR"] < 1) if direction == "protective" else (row["Pooled RR"] >= 1))
     ]
     order = list(CATEGORY_MEMBERS) + ["Other"]
@@ -350,6 +413,9 @@ def _ordered_plot_rows(rows: list[dict[str, Any]], direction: str) -> list[dict[
             row["Pooled RR"],
         ),
     )
+
+
+_ordered_plot_rows = forest_rows  # Compatibility for the offline refresh scripts.
 
 
 def _forest_caption(
@@ -473,8 +539,9 @@ def forest_plot(
     direction: str,
     dietary: bool,
     locale: str = "en",
+    *, context=None,
 ) -> int:
-    rows = _ordered_plot_rows(rows, direction)
+    rows = forest_rows(rows, direction)
     if not rows:
         path.unlink(missing_ok=True)
         return 0
@@ -592,8 +659,10 @@ def forest_plot(
                 va="center",
             )
             table_ax.text(0.49, y, f'{row["number studies"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.62, y, f'{row["total N"]:,}', ha="center", va="center", fontsize=8.0, color=color)
-            table_ax.text(0.75, y, f'{row["total Cases"]:,}', ha="center", va="center", fontsize=8.0, color=color)
+            for x, field in ((0.62, "total N"), (0.75, "total Cases")):
+                value = row.get(field)
+                text = "" if pd.isna(value) else f"{value:,.0f}"
+                table_ax.text(x, y, text, ha="center", va="center", fontsize=8.0, color=color)
             table_ax.text(0.98, y, f'{row["Pooled RR"]:.2f} ({row["lower CI RR"]:.2f}-{row["upper CI RR"]:.2f})', ha="right", va="center", fontsize=8.0, color=color, fontstyle="italic")
             interval_truncated = _draw_prediction_interval(
                 forest_ax, row, y, x_min, x_max, color=color,
@@ -672,7 +741,7 @@ def forest_plot(
             wrap=True,
         )
         path.parent.mkdir(parents=True, exist_ok=True)
-        draw_hierarchy_mode(fig, path, locale)
+        draw_hierarchy_mode(fig, path, locale, context=context)
         fig.savefig(path, format="pdf", bbox_inches="tight", metadata={"CreationDate": None})
         plt.close(fig)
     return len(rows)
@@ -781,7 +850,7 @@ def heterogeneity_rows(rows, kind):
         except (KeyError, TypeError, ValueError):
             continue
         if (
-            row["number studies"] >= minimum_studies
+            (row["number studies"] or 0) >= minimum_studies
             and math.isfinite(heterogeneity)
             and heterogeneity >= 0
         ):
@@ -797,6 +866,7 @@ def heterogeneity_plot(
     disease: str,
     kind: str,
     locale: str = "en",
+    *, context=None,
 ) -> int:
     from scripts.diagnostic_style import finish_diagnostic, save_diagnostic
     eligible = heterogeneity_rows(rows, kind)
@@ -891,7 +961,7 @@ def heterogeneity_plot(
             )
         finish_diagnostic(fig, ax, labels)
         path.parent.mkdir(parents=True, exist_ok=True)
-        draw_hierarchy_mode(fig, path, locale)
+        draw_hierarchy_mode(fig, path, locale, context=context)
         save_diagnostic(fig, path)
         plt.close(fig)
     return len(eligible)
@@ -959,7 +1029,7 @@ def build(
         "cohort_record_metadata_sha256": hashlib.sha256((REPO_ROOT / "data/cohort_record_metadata.json").read_bytes()).hexdigest() if (REPO_ROOT / "data/cohort_record_metadata.json").is_file() else None,
         "cohort_registry_sha256": hashlib.sha256((REPO_ROOT / "data/cohort_registry.json").read_bytes()).hexdigest() if (REPO_ROOT / "data/cohort_registry.json").is_file() else None,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "eligibility_note": "Good or Moderate JBI, eligible ratio effect and total sample size; forest summaries require at least two studies per exposure.",
+        "eligibility_note": "Good or Moderate JBI and an eligible ratio with usable uncertainty. Sample size is optional. Only the latest eligible publication per identified cohort contributes. Forest summaries require at least two studies per exposure.",
         "languages": list(languages),
         "scopes": dict((prior_manifest or {}).get("scopes", {})),
     }
@@ -986,14 +1056,8 @@ def build(
             workbook(plot_root / filename, rows)
             workbook_entries[name] = {"filename": filename, "available": bool(rows), "exposure_count": len(rows)}
 
-        plot_specs = {
-            "forest-protective": ("combined", "protective", False),
-            "forest-harmful": ("combined", "harmful", False),
-            "forest-protective-dietary": ("dietary", "protective", True),
-            "forest-harmful-dietary": ("dietary", "harmful", True),
-        }
         plots = {}
-        for name, (dataset, direction, dietary) in plot_specs.items():
+        for name, (dataset, direction, dietary) in FOREST_PLOTS.items():
             suffix = f"{scope_slug}_dietary" if dietary else scope_slug
             filename = f"forest_{direction}_{suffix}.pdf"
             localized_files = {}
@@ -1018,7 +1082,7 @@ def build(
                 "exposure_count": count,
                 "locales": localized_files,
             }
-        for name, kind in (("effect-heterogeneity", "effect"), ("egger-heterogeneity", "egger")):
+        for name, kind in DIAGNOSTIC_PLOTS.items():
             filename = f"plot_{'es' if kind == 'effect' else 'eggers'}_vs_heterogeneity_{scope_slug}.pdf"
             localized_files = {}
             count = 0

@@ -1,5 +1,6 @@
 import copy
 import csv
+import hashlib
 import json
 import shutil
 import subprocess
@@ -186,7 +187,11 @@ def test_api_preview_and_invalid_settings():
     catalog = client.get('/api/incidence-catalog').json
     assert SOURCE_PATH.name == 'metaHeart_IHME_2023_rate_based_cumulative_incidence.csv'
     assert catalog['source']['filename'] == SOURCE_PATH.name
-    assert catalog['source']['sha256'] == '1d676d0cb5a2f6a0d4a84bebaef48b4a836494a731284c93b9c2da9f64f76d58'
+    source_bytes = SOURCE_PATH.read_bytes()
+    assert catalog['source']['sha256'] == hashlib.sha256(source_bytes).hexdigest()
+    # Git normalizes the original CRLF table on Linux deployments.
+    assert hashlib.sha256(source_bytes.replace(b'\r\n', b'\n')).hexdigest() == (
+        '95d3e37bee7ac93a384a6bb7cb33fa632192b014ccaf09cb2f99f62c93c74978')
     assert 'IHME 2023 rate-based' in catalog['source']['label']
     assert len(catalog['diseases']) == 16
     assert len(catalog['records']) == 1512
@@ -251,7 +256,7 @@ def test_aortic_stenosis_retains_ratio_and_ci_with_or_without_baseline(kind, val
 
 def test_aortic_stenosis_mixed_ratio_pool_uses_unchanged_ci_weights():
     baseline = resolve_incidence('Aortic stenosis', normalize_settings({}))
-    rows = [{**study(kind), 'Study': f'Study {i}', 'Effect Size': effect,
+    rows = [{**study(kind), 'Study': f'Study {i}', 'PMID':str(110 + i), 'Effect Size': effect,
              'Lower CI': effect * .7, 'Upper CI': effect * 1.5}
             for i, (kind, effect) in enumerate([('OR', .8), ('HR', 1.3), ('RR', 1.8)])]
     mixed = meta_analysis.perform_meta_analysis(pd.DataFrame(rows), 'Aortic stenosis',
@@ -346,10 +351,10 @@ def test_native_latest_cohort_gate_keeps_inventory_and_ignores_invalid_newest():
         'Coffee', reference_baseline=baseline, generate_plots=False)
     latest = meta_analysis.perform_meta_analysis(pd.DataFrame(rows), 'Cardiovascular disease',
         'Coffee', reference_baseline=baseline, generate_plots=False, keep_latest_cohort=True)
-    assert all_rows['headline']['n_studies'] == 3
+    assert all_rows['headline']['n_studies'] == 2
     assert latest['headline']['n_studies'] == 2
     assert latest['cohort_selection']['excluded_record_keys'] == ['old']
-    assert latest['headline']['pooled_es'] != all_rows['headline']['pooled_es']
+    assert latest['headline']['pooled_es'] == all_rows['headline']['pooled_es']
     assert len(latest['studies']) == 4
     assert {row['Effect ID'] for row in latest['studies']} == {'old', 'new', 'round3', 'invalid'}
 
