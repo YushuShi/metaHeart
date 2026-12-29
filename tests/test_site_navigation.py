@@ -36,8 +36,8 @@ class Navigation(HTMLParser):
             self.header = False
 
 
-@pytest.mark.parametrize('route', ['/', '/about', '/summary', '/study-selection', '/summary-across-cvds'])
-def test_all_pages_share_six_working_navigation_controls(route):
+@pytest.mark.parametrize('route', ['/', '/about', '/summary', '/study-selection', '/sample-size-summary', '/summary-across-cvds'])
+def test_all_pages_share_seven_working_navigation_controls(route):
     web.app.testing = True
     client = web.app.test_client()
     response = client.get(route + '?include_subexposures=no')
@@ -45,7 +45,7 @@ def test_all_pages_share_six_working_navigation_controls(route):
     html = response.get_data(as_text=True)
     navigation = Navigation()
     navigation.feed(html)
-    assert navigation.controls == ['Language', 'Settings', '/study-selection', '/summary', '/summary-across-cvds', '/about']
+    assert navigation.controls == ['Language', 'Settings', '/study-selection', '/sample-size-summary', '/summary', '/summary-across-cvds', '/about']
     assert navigation.dialogs == 1
     assert client.get(navigation.home, follow_redirects=True).status_code == 200
     assert 'Back to Tool' not in html and 'Back to evidence tool' not in html

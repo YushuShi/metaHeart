@@ -75,7 +75,7 @@ _POOLING_GATES = (
 )
 _POOL_FIELDS = (
     *RANK_FIELDS, *RISK_FIELDS, 'exposure_measurement_type', 'Sample Size', 'Cases',
-    'ci_method', 'ci_imputed', 'ci_source_p_value', 'provisional_chatgpt',
+    'ci_method', 'ci_imputed', 'ci_source_p_value', 'provisional_chatgpt', 'r3_matched_contrast', 'r3_sex_cohorts',
     'unit', 'scale', 'follow_up', 'time_point', 'followup_years', 'exposure_unit',
     "Population", "population", "Direct Exposure", "direct_exposure", "Exposure", "exposure",
     "Direct Disease", "direct_disease", "Disease", "disease", "cancer", "Outcome", "outcome", "Outcome Type", "outcome_type",

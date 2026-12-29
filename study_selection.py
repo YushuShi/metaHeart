@@ -242,6 +242,16 @@ def _scope_diseases(disease, scopes):
     return result
 
 
+@lru_cache(maxsize=2)
+def _reviewed_pool(signature, expected):
+    """Use the direct-view selections after population and cohort checks."""
+    bundle, provenance = _read(Path(signature[0]))
+    if provenance['sha256'] != expected or bundle['include_subexposures'] != 'no':
+        raise ValueError('Direct pooled publication ledger changed.')
+    return {pair['combined']['source_cache']: set(pair['combined']['evidence_pmids'])
+            for pair in bundle['results'] if pair.get('combined')}, provenance
+
+
 def build_selection_flow(disease=None, exposure=None, outcome=None, scopes=None):
     config = _configuration()
     catalog = selection_catalog()
@@ -262,6 +272,13 @@ def build_selection_flow(disease=None, exposure=None, outcome=None, scopes=None)
     saved = _saved_catalog(signatures)[(selected_disease, selected_exposure, selected_outcome)]
     notes = list(config['notes'])
     provenance = [saved['provenance']]
+    release = config.get('coverage', {}).get('r3_release')
+    if release:
+        path = config['cache_root'].parents[2] / 'r3_2026-12-28_pooled_no.json'
+        selections, receipt = _reviewed_pool(_signature(path), release['no']['sha256'])
+        source = provenance[0]['path'].removesuffix('_core.json') + '_all.json'
+        saved = {**saved, 'pool': selections.get(source, set())}
+        provenance.append(receipt)
     first, final = [], None
     diseases = _scope_diseases(selected_disease, scopes or {})
     try:

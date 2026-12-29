@@ -121,6 +121,22 @@ def _read_manifest(repo_root):
         raise PreprintViewError('Preprint recovery manifest is unreadable.') from exc
     if not isinstance(manifest, dict) or manifest.get('schema_version') != 1 or manifest.get('status') != 'complete' or not isinstance(manifest.get('contexts'), list):
         raise PreprintViewError('Preprint recovery dataset is not a complete supported release.')
+    # A later journal review retires the corresponding optional recovery in
+    # every display projection. New, unrelated recoveries remain supported.
+    retirements = manifest.get('retirements', [])
+    if not isinstance(retirements, list):
+        raise PreprintViewError('Invalid reviewed-preprint retirement list.')
+    for retired in retirements:
+        if (not isinstance(retired, dict) or not isinstance(retired.get('retired_context_ids'), list)
+                or not all(isinstance(retired.get(k), str) and retired[k] for k in (
+                    'review_context_id', 'pmid', 'previous_manifest', 'previous_manifest_sha256'))):
+            raise PreprintViewError('Incomplete journal review retirement.')
+        for context in manifest['contexts']:
+            if _accepted(context) and (
+                    context.get('context_id') in retired['retired_context_ids']
+                    or context.get('review_context_id') == retired['review_context_id']
+                    or str((context.get('publication_anchor') or {}).get('pmid')) == retired['pmid']):
+                raise PreprintViewError('A reviewed journal article supersedes this preprint recovery.')
     return manifest
 
 
@@ -203,6 +219,8 @@ def preprint_status(repo_root):
     if manifest is None:
         return {'available': False, 'status': 'unavailable', 'contexts': 0, 'records': 0,
                 'manifest_sha256': 'unavailable'}
+    for item in manifest.get('retirements', []):
+        _bound_file(repo_root, item['previous_manifest'], item['previous_manifest_sha256'])
     accepted = [item for item in manifest['contexts'] if _accepted(item)]
     for context in accepted:
         _validate_article_gate(context, repo_root)
@@ -215,6 +233,8 @@ def preprint_status(repo_root):
             _bound_file(repo_root, context['native_rows_file'], context.get('native_rows_sha256'))
     return {'available': True, 'status': 'complete', 'contexts': len(accepted),
             'records': sum(len(item.get('native_rows') or []) or int(item.get('native_row_count') or 0) for item in accepted),
+            **({'retired_reviews': len(manifest['retirements'])} if manifest.get('retirements') else {}),
+            **({'notice': manifest['notice']} if manifest.get('notice') and not accepted else {}),
             'manifest_sha256': preprint_manifest_stamp(repo_root)}
 
 

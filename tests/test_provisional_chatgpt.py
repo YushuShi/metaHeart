@@ -27,7 +27,7 @@ def test_public_review_receipt():
     assert len(decisions()) == 3 and len(RECEIPT['provisional_decisions']) == 3
     assert sum(RECEIPT['dispositions'].values()) == RECEIPT['historical_manual_contexts'] == 279
     assert RECEIPT['dispositions']['human_review_remaining'] == 0
-    assert hashlib.sha256((SOURCE/'screening_coverage.json').read_bytes()).hexdigest() == RECEIPT['lineage_sha256']['base_screening_coverage']
+    assert hashlib.sha256((SOURCE/'pre_r3_screening_coverage.json').read_bytes()).hexdigest() == RECEIPT['lineage_sha256']['base_screening_coverage']
     for entry in RECEIPT['provisional_decisions']:
         selection = decisions()[entry['context_id']]
         assert entry['decision'] == selection['decision']

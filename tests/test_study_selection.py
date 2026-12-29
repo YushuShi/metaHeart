@@ -79,10 +79,11 @@ def test_active_incomplete_heart_view_reports_known_counts_and_leaves_gaps_unkno
     flow = selection.build_selection_flow('Cardiovascular disease', 'Vitamin D', scopes=web.get_scope_config())
     assert flow['screened'] == flow['screening_excluded'] + flow['assessed']
     assert (flow['screened'], flow['screening_excluded'], flow['assessed']) == (5418, 3406, 2012)
-    assert (flow['included_reports'], flow['poolable_reports'], flow['nonpoolable_reports']) == (138, 32, 106)
+    assert (flow['included_reports'], flow['poolable_reports'], flow['nonpoolable_reports']) == (125, 31, 94)
     assert flow['eligibility_excluded'] is None and not flow['complete']
     assert any('Screening incomplete' in note for note in flow['notes'])
-    assert len(flow['provenance']) == 3
+    assert len(flow['provenance']) == 4
+    assert any(item['path'].endswith('_pooled_no.json') for item in flow['provenance'])
     assert all(len(item['sha256']) == 64 for item in flow['provenance'])
     assert len(flow['catalog']) == 16
 

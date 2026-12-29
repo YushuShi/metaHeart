@@ -81,6 +81,9 @@ def test_live_recovery_replays_native_inputs_and_preserves_historical_seals(monk
     monkeypatch.setattr(release, "historic", lambda name: pytest.fail(f"Git read in packaged test: {name}"))
     receipt = release.validate()
     assert len(receipt["scientific_replay"]) == 8
+    assert receipt["active_preprint_records"] == 0
+    assert receipt["retirement"]["review_context_id"] == "36100703|Vitamin B6|Stroke"
+    assert all(item["journal_effect_id"] for item in receipt["scientific_replay"])
     assert sum(a["assets_verified"] for a in receipt["archived_summaries"]) == 420
     for item in receipt["archived_summaries"]:
         archived = ROOT / item["namespace"] / "cohort_latest" / "summary_manifest.json"
@@ -90,8 +93,8 @@ def test_live_recovery_replays_native_inputs_and_preserves_historical_seals(monk
 def test_scientific_refresh_rejects_modified_recovery_values():
     from scripts import verify_preprint_live_release as release
 
-    original = release.MANIFEST.read_bytes()
-    receipt = json.loads(release.RECEIPT.read_bytes())
+    original = release.ARCHIVED_MANIFEST.read_bytes()
+    receipt = json.loads(release.ARCHIVED_RECEIPT.read_bytes())
     prior = json.loads(release.PREVIOUS.read_bytes())
     changed = original.replace(b'"decision": "include"', b'"decision": "exclude"', 1)
     assert changed != original
@@ -99,8 +102,38 @@ def test_scientific_refresh_rejects_modified_recovery_values():
         release.check_preimage(changed, receipt["previous_producers"], prior)
 
 
+def test_journal_recovery_retirement_preserves_archived_provenance_and_rejects_stale_submissions():
+    from scripts import verify_preprint_live_release as release
+
+    active = json.loads(release.MANIFEST.read_bytes())
+    archived = json.loads(release.ARCHIVED_MANIFEST.read_bytes())
+    item = release.validate_retirement(archived, active)
+    status = release.native.preprint_status(ROOT)
+    assert status["available"] and status["contexts"] == status["records"] == 0
+    assert status["retired_reviews"] == 1 and item["pmid"] in status["notice"]
+    for ctx in archived["contexts"]:
+        stale = dict(ctx["native_rows"][0], preprint_derived=True, preprint_context_id=ctx["context_id"])
+        with pytest.raises(release.native.PreprintViewError, match="stale"):
+            release.native.compose_preprint_view([stale], ROOT, True, ctx["selector"])
+    item["retired_context_ids"].pop()
+    with pytest.raises(ValueError, match="Incomplete retirement"):
+        release.validate_retirement(archived, active)
+
+
+def test_reviewed_journal_estimate_is_required_for_retirement():
+    from scripts import verify_preprint_live_release as release
+
+    row = {"context_id": release.REVIEW, "PMID": "36100703",
+           "Direct Disease": "Stroke", "Direct Exposure": "Vitamin B6",
+           **release.JOURNAL_ESTIMATE}
+    assert release.journal_row([row]) is row
+    for bad in ([], [row, row], [{**row, "Effect Size": None}], [{**row, "preprint_derived": True}]):
+        with pytest.raises(ValueError):
+            release.journal_row(bad)
+
+
 @pytest.mark.parametrize("mode", ["yes", "no"])
-def test_optional_summary_uses_live_recovery_and_never_serves_the_archived_seals(mode):
+def test_optional_summary_uses_journal_evidence_and_never_serves_the_archived_seals(mode):
     from io import BytesIO
     from openpyxl import load_workbook
     import app as web
@@ -119,9 +152,9 @@ def test_optional_summary_uses_live_recovery_and_never_serves_the_archived_seals
             assert settings["Preprint manifest SHA-256"] == preprint_manifest_stamp(ROOT)
             rows = book["Source evidence"].values
             fields = next(rows)
-            recovered = [dict(zip(fields, row)) for row in rows if row[fields.index("Preprint sources")]]
-            assert len(recovered) == 1 and recovered[0]["Exposure"] == "Vitamin B6"
-            assert json.loads(recovered[0]["Preprint details"])[0]["source"]["id"] == "PPR472232"
+            evidence = [dict(zip(fields, row)) for row in rows]
+            assert not any(row["Preprint sources"] for row in evidence)
+            assert len([row for row in evidence if row["Exposure"] == "Vitamin B6"]) == 1
         finally:
             book.close()
         pdf = client.get("/summary/plots/stroke/forest-protective-dietary", query_string=query)

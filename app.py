@@ -1152,8 +1152,11 @@ def current_cvd_summary(settings=None):
     from cvd_summary import load_snapshot
     if settings is None:
         settings = requested_cvd_summary_settings()
-    return load_snapshot(current_summary_root(), current_summary_manifest_file(),
-                         CACHE_DIR, current_subexposure_mode(), settings)
+    payload = load_snapshot(current_summary_root(), current_summary_manifest_file(),
+                            CACHE_DIR, current_subexposure_mode(), settings)
+    if live_summary_enabled() and LOCAL_SCREENING_VIEW.get('coverage', {}).get('r3_release'):
+        return {**payload, 'generated_at': LOCAL_SCREENING_VIEW['coverage']['updated_at']}
+    return payload
 
 
 def requested_cvd_summary_settings():
@@ -1432,7 +1435,7 @@ def analyze():
                     if k not in est or est[k] is None:
                         est[k] = ""
             pmid = str(study.get('PMID'))
-            if (
+            if not study.get('r3_review') and (
                 not isinstance(study.get('JBI'), dict)
                 or not study.get('JBI')
                 or not study.get('Quality Score')

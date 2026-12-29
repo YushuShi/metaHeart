@@ -154,6 +154,28 @@ def test_empty_release_and_namespace_preserve_defaults(release):
     assert preprint_variant_root(path, True) == Path('Plot/preprints_included/cohort_latest')
 
 
+def test_retirement_blocks_reactivation_but_allows_other_reviewed_sources(release):
+    root, old, context, manifest, save = release
+    previous = root / 'prior_manifest.json'
+    previous.write_text(json.dumps(manifest))
+    item = dict(review_context_id='456|Coffee|Disease', pmid='456',
+                retired_context_ids=['retired-id'], previous_manifest=previous.name,
+                previous_manifest_sha256=sha256(previous.read_bytes()).hexdigest())
+    manifest['retirements'] = [item]
+    save()
+    assert preprint_status(root)['contexts'] == 1
+    assert compose_preprint_view([old], root, True, SELECTOR)[1]['applied_contexts'] == [context['context_id']]
+    item['pmid'] = context['publication_anchor']['pmid']
+    save()
+    with pytest.raises(PreprintViewError, match='supersedes'):
+        compose_preprint_view([old], root, True, SELECTOR)
+    item['pmid'] = '456'
+    save()
+    previous.write_text('{}')
+    with pytest.raises(PreprintViewError, match='binding changed'):
+        preprint_status(root)
+
+
 def test_native_cache_view_is_overlaid_before_selection_binder(release):
     from flask import Flask, jsonify, request, g
     root, old, *_ = release

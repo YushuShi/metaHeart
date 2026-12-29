@@ -55,6 +55,10 @@ def _comparison(row):
     def label(*aliases):
         return _label(estimate_field(row, *aliases))
 
+    paired = text(row.get('r3_matched_contrast'))
+    if re.fullmatch(r'[0-9a-f]{64}', paired):
+        return ('reviewed pair', paired, label('Direct Exposure'), label('Direct Disease'),
+                normalize_effect_type(row.get('Effect Type')), label('exposure_measurement_type'))
     details = {k: _label(v) for k, v in estimate_labels(row).items()}
     models = tuple(sorted({details[k] for k in ('model', 'adjustment_model') if details[k]}))
     covariates = estimate_field(row, 'adjusted_for', 'Adjusted For', 'covariates', 'adjustment_variables')
@@ -189,6 +193,12 @@ def prepare_population(rows, disease, baseline):
             if sex not in (target, 'mixed', 'NA'):
                 omitted[record_key(row)] = 'Opposite-sex estimate excluded from this analysis.'
                 continue
+            # Two disjoint single-sex cohorts may be reported in one article.
+            # Only the cohort contributing the requested stratum can overlap.
+            by_sex = row.get('r3_sex_cohorts')
+            if sex == target and isinstance(by_sex, dict) and by_sex.get(target):
+                row['cohort_names'] = by_sex[target]
+                row.pop('cohort_provenance', None)
             row['_sex_priority'] = (target, 'mixed', 'NA').index(sex)
             eligible.append(row)
         else:

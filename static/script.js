@@ -794,6 +794,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (study.provisional_chatgpt?.status === 'provisional') {
             badges.push('<span class="imputation-badge" title="Temporary reviewer selection. The original review is preserved.">Provisional ChatGPT estimate</span>');
         }
+        if (study.paper_conflict) {
+            badges.push('<span class="imputation-badge" title="' + escapeStudyHtml(study.paper_conflict) + '">Conflicting figures in article</span>');
+        }
+        if (study.r3_review) {
+            const note = study.r3_review.history === 'Previous' ? 'Earlier review reconsidered' : 'Full-text review';
+            badges.push('<span class="imputation-badge" title="' + escapeStudyHtml(note + ' · ' + study.r3_review.date) + '">December review</span>');
+        }
         const pair = study.sex_combination;
         if (pair) {
             const detail = pair.method + '. ' + pair.ci_method + '. ' + pair.measure + ' ' +
@@ -857,7 +864,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         const columns = [
             'Row', 'Selected', 'Study', 'PMID', 'PMCID', 'Effect Type', 'Effect Size',
-            'Lower CI', 'Upper CI', 'CI calculation', 'Both-sex calculation', 'Provisional reviewer selection', 'P Value', 'Sample Size', 'Cases', 'Estimated Cases', 'Minimum Cases',
+            'Lower CI', 'Upper CI', 'CI calculation', 'Both-sex calculation', 'Provisional reviewer selection', 'Review date', 'Article conflict', 'P Value', 'Sample Size', 'Cases', 'Estimated Cases', 'Minimum Cases',
             'Cases Estimated', 'Case Estimation', 'Effect Direction Imputed', 'Effect Direction Imputation Reason',
             'Include subexposures', 'Source exposure', 'Quality Score', 'VERIFY', 'Exclusion Flags', 'Article', 'Comparison',
             'Direct Disease', 'Displayed Disease', 'Disease Hierarchy Inherited',
@@ -880,6 +887,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 study.ci_method || '',
                 study.sex_combination ? JSON.stringify(study.sex_combination) : '',
                 study.provisional_chatgpt?.status === 'provisional' ? 'ChatGPT' : '',
+                study.r3_review?.date || '', study.paper_conflict || '',
                 study['P Value'],
                 study.Participants || study['Sample Size'],
                 study.Cases,

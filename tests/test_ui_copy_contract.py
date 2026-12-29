@@ -34,7 +34,7 @@ def test_about_page_uses_metafemina_presentation_baseline():
     assert "About MetaHeart: Cardiovascular Disease & Nutrition" in about
     assert "<strong>cardiovascular diseases</strong>" in about
     assert "Understanding Meta-Analysis in Cardiovascular Diseases" in about
-    assert "This tool uses automated algorithms to extract data from scientific abstracts." in normalized
+    assert "This tool uses automated algorithms to extract data from abstracts and full-text articles." in normalized
     assert "When you enter a nutritional exposure" in normalized
     assert "<strong>Finds Key Studies</strong> on PubMed using natural language processing" in normalized
 
