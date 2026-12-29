@@ -53,6 +53,10 @@ def apply_decision(original):
     if not all(original.get(k) is False for k in released) or original.get('display_only') is not True:
         return original
     row = dict(original)
+    # Bind the participant list to this exact endpoint. The paper includes
+    # other cohorts for diabetes that do not contribute to its CHD estimate.
+    if entry.get('cohort_names'):
+        row['cohort_names'] = list(entry['cohort_names'])
     row.update(dict.fromkeys(released, True))
     row.update(manual_review_pending=False, display_only=False,
                provisional_chatgpt={'context': context, 'status': 'provisional',

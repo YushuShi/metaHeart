@@ -58,6 +58,12 @@ def test_only_matched_estimates_enter_direct_pools(context, mode):
                                   resolve_incidence(disease, DEFAULTS), {'filename':'fixture','sha256':'0'*64})
         assert result['provisional_chatgpt'].count(context) == 1
         assert result['source_effect_ids'].count(original['Effect ID']) == 1
+        if exposure == 'Eggs':
+            assert set(result['cohort_names']) >= {'ARIC','CHS','JHS','MESA','PHS','WACS','WHS'}
+            assert '25303709' not in result['evidence_pmids']
+            assert any(x['pmid']=='25303709' and x['retained_pmid']=='33932789'
+                       and x['overlapping_cohort_ids']==['aric']
+                       for x in result['cohort_selection']['excluded'])
     parent = _selected_records(packet(context, mode, parent=True))
     assert original['Effect ID'] not in {r['Effect ID'] for r in parent}
     for change in ({'context_id':'another'}, {'Effect Size':10}, {'clinical_hold':True},
